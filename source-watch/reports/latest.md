@@ -1,10 +1,13 @@
-# Source watch, 2026-11-23
+# Source watch, 2026-11-30
 
-11 of 23 sources read. 0 new item(s).
+11 of 23 sources read. 2 new item(s) in `source-watch/found/new-2026-11-30.csv`.
 
 ## New items to read and confirm
 
-None this week.
+- **SG · eLitigation published judgments: Employment of Foreign Manpower Act** (Singapore Courts): 1 new
+  - Public Prosecutor Against Lim Chit Foo  <https://www.elitigation.sg/gd/s/2026_SGDC_372>
+- **NP · Nepal Law Commission: foreign employment** (Nepal Law Commission): 1 new
+  - https://lawcommission.gov.np/content/13635/order-for-formation-of-committee-regarding-registration/  <https://lawcommission.gov.np/content/13635/order-for-formation-of-committee-regarding-registration/>
 
 ## Work for a person
 
