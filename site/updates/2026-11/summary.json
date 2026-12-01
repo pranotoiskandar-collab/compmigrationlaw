@@ -1,22 +1,25 @@
 {
  "month": "2026-11",
  "base_commit": "7b725ac7ff1a2f621bf356cbcbd906f963b28661",
- "end_commit": "7709a40c39aaef121fff7dc825302809eb1015ba",
+ "end_commit": "b670f68230cc1e0846f7ec6eb63599608bde1103",
  "published": "2026-12-01",
  "title_en": "What’s new in the databases: November 2026",
  "title_id": "Kabar terbaru basis data: November 2026",
- "brief_en": "1,014 court decisions added to Court Decisions (11 full entries with a summary, 1,003 unchecked candidates).1 earlier entry moved up a step in checking.86 laws, regulations and instruments added to the lists of legal texts.15 new or updated files of material received for review (not yet in the databases).",
- "decisions_new": 1014,
+ "brief_en": "2,051 court decisions added to Court Decisions (11 full entries with a summary, 2,040 unchecked candidates).1 earlier entry moved up a step in checking.241 laws, regulations and instruments added to the lists of legal texts.33 new or updated files of material received for review (not yet in the databases).",
+ "decisions_new": 2051,
  "decisions_checked": 1,
- "laws_new": 86,
+ "laws_new": 241,
  "developments_new": 0,
  "incoming_new": {
-  "africa": 2,
-  "countries-of-origin": 2,
-  "court-decisions": 3,
+  "africa": 5,
+  "countries-of-origin": 3,
+  "court-decisions": 8,
   "east-asia": 3,
-  "gcc": 3,
+  "gcc": 4,
   "government-hate-speech": 1,
-  "migration-law": 1
+  "middle-east": 3,
+  "migration-law": 2,
+  "pacific": 3,
+  "southeast-asia": 1
  }
 }
