@@ -6,6 +6,67 @@ labelled as such. After adding an entry run:  python3 build/feature-pages/highli
 
 HIGHLIGHTS = [
     {
+        "month": "2026-12",
+        "id": "my-fice-2022",
+        "title_en": "No permit does not mean no wages",
+        "title_id": "Tanpa izin kerja bukan berarti tanpa upah",
+        "court_en": "Court of Appeal, Malaysia, Fice Fransina Nenobais v. Lee Hee Chooi, May 2022",
+        "court_id": "Mahkamah Rayuan (Pengadilan Banding) Malaysia, Fice Fransina Nenobais v. Lee Hee Chooi, Mei 2022",
+        "basis": "S",
+        "body_en": [
+            ("What the Court decided",
+             "An Indonesian domestic worker in Malaysia went unpaid for almost five years. When she claimed her wages, the "
+             "labour office refused to hear the claim because she had no valid permit. The High Court found that she could "
+             "still claim, and in May 2022 the Court of Appeal upheld that ruling: lacking valid immigration status does not "
+             "bar a worker from seeking redress at the Labour Court."),
+            ("Why it matters",
+             "In our reading, the ruling keeps open one of the few routes a domestic worker in Malaysia has. Our Domestic "
+             "Workers data code Malaysia's Employment Act as covering domestic employees only in part: the Minimum Wages Order "
+             "excludes them, the hours, weekly rest and annual leave provisions do not apply, and there is no labour "
+             "inspection of households. The main channel our data record for these workers is a wage claim before the Labour Court. Workers "
+             "often lose their status through no act of their own, for example when an employer does not renew a permit, so "
+             "a rule that closed this channel to people without papers would leave the longest-unpaid workers with no remedy at all."),
+            ("What to watch",
+             "We have not yet been able to open the written judgment; our entry rests on reports of the decision, and the "
+             "appeal number is still to be added. We will look for the judgment, check whether labour offices now accept "
+             "claims from workers without a valid permit, and record whether the wages were in fact paid in the decision's "
+             "follow-up field."),
+        ],
+        "body_id": [
+            ("Putusan Mahkamah",
+             "Seorang pekerja rumah tangga Indonesia di Malaysia tidak menerima upah selama hampir lima tahun. Ketika ia "
+             "menuntut upahnya, kantor ketenagakerjaan menolak memeriksa tuntutan tersebut karena ia tidak memiliki izin yang "
+             "sah. Pengadilan Tinggi menyatakan bahwa ia tetap dapat menuntut, dan pada Mei 2022 Mahkamah Rayuan menguatkan "
+             "putusan tersebut, yakni bahwa ketiadaan status keimigrasian yang sah tidak menghalangi pekerja untuk mencari "
+             "pemulihan di Pengadilan Perburuhan (Labour Court)."),
+            ("Mengapa penting",
+             "Menurut pembacaan kami, putusan ini menjaga tetap terbukanya salah satu dari sedikit jalur yang dimiliki pekerja "
+             "rumah tangga di Malaysia. Data Pekerja Rumah Tangga kami mencatat bahwa Employment Act Malaysia hanya sebagian "
+             "berlaku bagi pekerja rumah tangga: Minimum Wages Order mengecualikan mereka, ketentuan jam kerja, istirahat "
+             "mingguan, dan cuti tahunan tidak berlaku, serta tidak terdapat pengawasan ketenagakerjaan di rumah tangga. "
+             "Saluran utama yang kami catat bagi pekerja tersebut merupakan tuntutan upah di Pengadilan Perburuhan. Pekerja kerap "
+             "kehilangan status bukan karena perbuatannya sendiri, misalnya ketika majikan tidak memperpanjang izin kerjanya. "
+             "Oleh karena itu, aturan yang menutup saluran tersebut bagi orang tanpa dokumen akan membuat pekerja yang paling "
+             "lama tidak dibayar tanpa jalan pemulihan sama sekali."),
+            ("Yang perlu dicermati",
+             "Kami belum dapat membuka naskah putusan tersebut; entri kami bersandar pada pemberitaan mengenai putusan, dan "
+             "nomor perkara banding masih akan ditambahkan. Kami akan mencari naskah putusan, menelaah apakah kantor "
+             "ketenagakerjaan kini menerima tuntutan dari pekerja tanpa izin yang sah, dan mencatat pada kolom tindak lanjut "
+             "putusan ini apakah upah tersebut benar-benar telah dibayarkan."),
+        ],
+        "links": [
+            ("/court-decisions/d/my-fice-2022/", "The decision in our database", "Putusan ini dalam basis data kami"),
+            ("/domestic-workers/", "Domestic workers: how Malaysia's law covers them", "Pekerja rumah tangga: cakupan hukum Malaysia"),
+            ("/legal-help/", "Free legal help near you, including Malaysia", "Bantuan hukum gratis di dekat anda, termasuk di Malaysia"),
+        ],
+        "post_en": "Case of the month: Malaysia's Court of Appeal held that an Indonesian domestic worker unpaid for almost five "
+                   "years could claim her wages, even without a valid permit. Lacking papers is no bar to the Labour Court. "
+                   "theimr.org/court-decisions/highlights/2026-12/",
+        "post_id": "Putusan bulan ini: Mahkamah Rayuan Malaysia menyatakan PRT Indonesia yang hampir lima tahun tidak digaji tetap "
+                   "dapat menuntut upahnya, meski tanpa izin yang sah. Tanpa dokumen tidak menutup jalan ke Pengadilan Perburuhan. "
+                   "theimr.org/court-decisions/highlights/2026-12/",
+    },
+    {
         "month": "2026-11",
         "id": "mk-127-2023",
         "title_en": "Fishing crew are still migrant workers",
