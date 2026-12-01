@@ -8,12 +8,32 @@ The databases keep their own version numbers. Each release lists them, so a
 reader can match a citation such as "Court Decisions, version 0.1" to the
 archived files.
 
-## Since v2026.11.1 (not yet released)
+## v2026.12 (prepared 1 December 2026; not yet published)
 
-Published on the site 21 November 2026; the next Zenodo release will archive them (documents and the release are refreshed every two weeks).
+Zenodo: DOI to be added after the release is archived; https://doi.org/10.5281/zenodo.24389324 (all versions).
 
-- Court Decisions: 1,912 -> 2,028. 116 decisions from Zambia (39), Tanzania (36), Namibia (29), Malawi (10) and Lesotho (2), found on the Laws.Africa legal information institutes. All status C ("Unverified: unchecked candidate"); the subject line comes from the portal's search summary.
-- National laws table: 133 -> 237. 82 laws from Tanzania, Zambia, Namibia, Eswatini, Lesotho and Malawi (LII consolidated texts), 17 from Türkiye (official texts on mevzuat.gov.tr) and 5 from Morocco, Tunisia, Algeria and Libya (UNODC SHERLOC, UN-hosted copies). All Unverified.
+| Database | Page | Version | Last updated |
+|---|---|---|---|
+| Migration Law Atlas (with farmworker view) | /migration-law/ | version of 20 November 2026 | 2026-11-20 |
+| National migration laws (part of the Atlas) | /migration-law/national-laws/ | version of 20 November 2026 | 2026-11-21 |
+| Court Decisions | /court-decisions/ | 0.2 | 2026-11-20 (rows added 2026-11-21) |
+| Migrant Workers in the Gulf States | /gcc/ | 1.4 | 2026-11-20 (row added 2026-11-21) |
+| Migrant Workers in East Asia | /east-asia/ | 1.5 | 2026-11-13 |
+| Migrant Workers in Southeast Asia | /southeast-asia/ | 1.0 | 2026-11-13 (rows added 2026-11-21) |
+| Countries of Origin | /countries-of-origin/ | 1.3 | 2026-11-20 (rows added 2026-11-21) |
+| Migrant Domestic Workers | /domestic-workers/ | 1.3 | 2026-11-11 |
+| Government Hate Speech: country data | /government-hate-speech/ | version of 31 October 2026 | 2026-10-31 |
+| Hate Speech, Voting and the Legal Protection of Non-Citizens | /government-hate-speech/elections/ | 1.0 | 2026-10-31 |
+
+All rows below were published on the site on 21 November 2026. Every new row is marked Unverified until a person has read the source.
+
+- Court Decisions: 1,912 -> 2,578 decisions (666 new, all status C, "Unverified: unchecked candidate"): Philippine Supreme Court 542 (E-Library screens of 21 November 2026), Zambia 39, Tanzania 36, Namibia 29, Malawi 10 and Lesotho 2 (Laws.Africa legal information institutes), Sri Lanka Court of Appeal 6, Bangladesh 2. Still 97 countries; 225 fully coded.
+- National laws table: 133 -> 254 laws, 25 -> 36 states (121 new): Tanzania 25, Zambia 19, Namibia 18, Türkiye 17, Eswatini 10, Lesotho 8, Malawi 6, Israel 4, Egypt, Jordan, Lebanon, Morocco and Papua New Guinea 2 each, Algeria, Iraq, Libya and Tunisia 1 each.
+- Countries of Origin: national laws and policies 51 -> 173 (Viet Nam 22, Bangladesh 22, Pakistan 19, Nepal 17, Sri Lanka 17, Indonesia 12, India 11, Philippines 1, Cambodia 1).
+- Southeast Asia: domestic laws 31 -> 41 (Thai laws). Gulf States: UAE Federal Decree-Law 24/2023 on human trafficking added (149 -> 150).
+- Unchanged: Migration Law Atlas 111 norms; farmworker view 106; Migrant Domestic Workers 115 instruments in 44 jurisdictions.
+- Ratifications: weekly NORMLEX and UN Treaty Collection updates (23 and 30 November 2026).
+- Documents refreshed to these counts on 1 December 2026: annual report (EN/ID), flyer (EN/ID), volunteer materials, teaching pack, data paper figures.
 
 ## v2026.11.1 (20 November 2026)
 
