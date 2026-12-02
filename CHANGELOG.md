@@ -8,9 +8,9 @@ The databases keep their own version numbers. Each release lists them, so a
 reader can match a citation such as "Court Decisions, version 0.1" to the
 archived files.
 
-## v2026.12 (prepared 1 December 2026; not yet published)
+## v2026.12 (2 December 2026)
 
-Zenodo: DOI to be added after the release is archived; https://doi.org/10.5281/zenodo.24389324 (all versions).
+Zenodo: https://doi.org/10.5281/zenodo.24737675 (this release); https://doi.org/10.5281/zenodo.24389324 (all versions).
 
 | Database | Page | Version | Last updated |
 |---|---|---|---|
