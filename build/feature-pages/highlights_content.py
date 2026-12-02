@@ -10,60 +10,71 @@ HIGHLIGHTS = [
         "id": "my-fice-2022",
         "title_en": "No permit does not mean no wages",
         "title_id": "Tanpa izin kerja bukan berarti tanpa upah",
-        "court_en": "Court of Appeal, Malaysia, Fice Fransina Nenobais v. Lee Hee Chooi, May 2022",
-        "court_id": "Mahkamah Rayuan (Pengadilan Banding) Malaysia, Fice Fransina Nenobais v. Lee Hee Chooi, Mei 2022",
+        "court_en": "Court of Appeal, Malaysia, Fice Fransina Nenobais v. Lee Hee Chooi, 2022, affirming the High Court, [2020] 3 ILR 440 (HC)",
+        "court_id": "Mahkamah Rayuan (Pengadilan Banding) Malaysia, Fice Fransina Nenobais v. Lee Hee Chooi, 2022, menguatkan putusan Mahkamah Tinggi, [2020] 3 ILR 440 (HC)",
         "basis": "S",
         "body_en": [
-            ("What the Court decided",
-             "An Indonesian domestic worker in Malaysia went unpaid for almost five years. When she claimed her wages, the "
-             "labour office refused to hear the claim because she had no valid permit. The High Court found that she could "
-             "still claim, and in May 2022 the Court of Appeal upheld that ruling: lacking valid immigration status does not "
-             "bar a worker from seeking redress at the Labour Court."),
+            ("What the courts decided",
+             "An Indonesian domestic worker, who also served as a shop assistant in her employer's shop in Klang, was not paid "
+             "from 2012 to 2017. In 2018 she claimed more than RM30,000 in unpaid wages before the Labour Court. The presiding "
+             "labour officer raised, on his own motion, whether he could hear the claim at all, since she had no work permit as "
+             "section 5(1)(a) of the Employment (Restriction) Act 1968 requires, and dismissed it for want of jurisdiction. "
+             "The High Court (Azizah Nawawi J) set that ruling aside. Once a contract of service is shown, the Labour Court must "
+             "inquire into a wage claim under sections 69 and 70 of the Employment Act 1955; the permit question was raised "
+             "prematurely, and whether an employer relies on it as a defence is for the end of the inquiry. The case went back "
+             "to the Labour Court, and the Court of Appeal dismissed the employer's appeal."),
             ("Why it matters",
-             "In our reading, the ruling keeps open one of the few routes a domestic worker in Malaysia has. Our Domestic "
-             "Workers data code Malaysia's Employment Act as covering domestic employees only in part: the Minimum Wages Order "
-             "excludes them, the hours, weekly rest and annual leave provisions do not apply, and there is no labour "
-             "inspection of households. The main channel our data record for these workers is a wage claim before the Labour Court. Workers "
-             "often lose their status through no act of their own, for example when an employer does not renew a permit, so "
-             "a rule that closed this channel to people without papers would leave the longest-unpaid workers with no remedy at all."),
+             "The High Court stressed that the duty to obtain the permit lay with the employer, who could not take the worker's "
+             "unpaid labour and then use the permit rule to defeat her claim. In our reading, the ruling keeps open one of the "
+             "few routes a domestic worker in Malaysia has. Our Domestic Workers data code Malaysia's Employment Act as covering "
+             "domestic employees only in part: the Minimum Wages Order excludes them, the hours, weekly rest and annual leave "
+             "provisions do not apply, and there is no labour inspection of households. The main channel our data record for "
+             "these workers is a wage claim before the Labour Court, and this ruling means that channel does not close when a "
+             "worker has no papers."),
             ("What to watch",
-             "We have not yet been able to open the written judgment; our entry rests on reports of the decision, and the "
-             "appeal number is still to be added. We will look for the judgment, check whether labour offices now accept "
-             "claims from workers without a valid permit, and record whether the wages were in fact paid in the decision's "
-             "follow-up field."),
+             "The ruling settles who must hear the claim, not whether the wages are owed: the employer may still raise the "
+             "permit defence at the end of the Labour Court inquiry. We will record the outcome of the rehearing in the "
+             "decision's follow-up field. We have not yet opened the written judgments; the reasoning above follows the "
+             "decision as summarised by the law firm Zul Rafique & Partners (28 October 2022), a secondary source, and the "
+             "Court of Appeal's case number is still to be added."),
         ],
         "body_id": [
-            ("Putusan Mahkamah",
-             "Seorang pekerja rumah tangga Indonesia di Malaysia tidak menerima upah selama hampir lima tahun. Ketika ia "
-             "menuntut upahnya, kantor ketenagakerjaan menolak memeriksa tuntutan tersebut karena ia tidak memiliki izin yang "
-             "sah. Pengadilan Tinggi menyatakan bahwa ia tetap dapat menuntut, dan pada Mei 2022 Mahkamah Rayuan menguatkan "
-             "putusan tersebut, yakni bahwa ketiadaan status keimigrasian yang sah tidak menghalangi pekerja untuk mencari "
-             "pemulihan di Pengadilan Perburuhan (Labour Court)."),
+            ("Putusan pengadilan",
+             "Seorang pekerja rumah tangga Indonesia, yang juga bekerja sebagai pelayan toko milik majikannya di Klang, tidak "
+             "menerima upah sejak 2012 hingga 2017. Pada 2018 ia menuntut upah yang belum dibayar lebih dari RM30.000 di "
+             "Pengadilan Perburuhan (Labour Court). Pejabat perburuhan yang memimpin pemeriksaan atas prakarsanya sendiri "
+             "mempersoalkan apakah ia berwenang memeriksa tuntutan tersebut, karena pekerja tersebut tidak memiliki izin kerja "
+             "sebagaimana disyaratkan Pasal 5 ayat (1) huruf a Employment (Restriction) Act 1968, lalu menolaknya karena tidak "
+             "berwenang. Mahkamah Tinggi (Hakim Azizah Nawawi) membatalkan putusan tersebut. Apabila terbukti terdapat hubungan "
+             "kerja, Pengadilan Perburuhan wajib memeriksa tuntutan upah menurut Pasal 69 dan 70 Employment Act 1955; soal izin "
+             "kerja diangkat terlalu dini, dan apakah majikan memakainya sebagai pembelaan merupakan soal yang diputus pada akhir "
+             "pemeriksaan. Perkara tersebut dikembalikan ke Pengadilan Perburuhan, dan Mahkamah Rayuan menolak banding majikan."),
             ("Mengapa penting",
-             "Menurut pembacaan kami, putusan ini menjaga tetap terbukanya salah satu dari sedikit jalur yang dimiliki pekerja "
-             "rumah tangga di Malaysia. Data Pekerja Rumah Tangga kami mencatat bahwa Employment Act Malaysia hanya sebagian "
-             "berlaku bagi pekerja rumah tangga: Minimum Wages Order mengecualikan mereka, ketentuan jam kerja, istirahat "
-             "mingguan, dan cuti tahunan tidak berlaku, serta tidak terdapat pengawasan ketenagakerjaan di rumah tangga. "
-             "Saluran utama yang kami catat bagi pekerja tersebut merupakan tuntutan upah di Pengadilan Perburuhan. Pekerja kerap "
-             "kehilangan status bukan karena perbuatannya sendiri, misalnya ketika majikan tidak memperpanjang izin kerjanya. "
-             "Oleh karena itu, aturan yang menutup saluran tersebut bagi orang tanpa dokumen akan membuat pekerja yang paling "
-             "lama tidak dibayar tanpa jalan pemulihan sama sekali."),
+             "Mahkamah Tinggi menegaskan bahwa kewajiban mengurus izin kerja berada pada majikan, yang tidak boleh menikmati "
+             "tenaga pekerja tanpa membayarnya lalu memakai aturan izin kerja untuk menggugurkan tuntutannya. Menurut pembacaan "
+             "kami, putusan ini menjaga tetap terbukanya salah satu dari sedikit jalur yang dimiliki pekerja rumah tangga di "
+             "Malaysia. Data Pekerja Rumah Tangga kami mencatat bahwa Employment Act Malaysia hanya sebagian berlaku bagi pekerja "
+             "rumah tangga: Minimum Wages Order mengecualikan mereka, ketentuan jam kerja, istirahat mingguan, dan cuti tahunan "
+             "tidak berlaku, serta tidak terdapat pengawasan ketenagakerjaan di rumah tangga. Saluran utama yang kami catat bagi "
+             "pekerja tersebut merupakan tuntutan upah di Pengadilan Perburuhan, dan putusan ini berarti saluran tersebut tidak "
+             "tertutup ketika pekerja tidak memiliki dokumen."),
             ("Yang perlu dicermati",
-             "Kami belum dapat membuka naskah putusan tersebut; entri kami bersandar pada pemberitaan mengenai putusan, dan "
-             "nomor perkara banding masih akan ditambahkan. Kami akan mencari naskah putusan, menelaah apakah kantor "
-             "ketenagakerjaan kini menerima tuntutan dari pekerja tanpa izin yang sah, dan mencatat pada kolom tindak lanjut "
-             "putusan ini apakah upah tersebut benar-benar telah dibayarkan."),
+             "Putusan ini menetapkan siapa yang wajib memeriksa tuntutan, bukan apakah upah tersebut terutang: majikan masih "
+             "dapat mengajukan pembelaan soal izin kerja pada akhir pemeriksaan di Pengadilan Perburuhan. Kami akan mencatat "
+             "hasil pemeriksaan ulang tersebut pada kolom tindak lanjut putusan ini. Kami belum membuka naskah putusan; uraian "
+             "pertimbangan di atas mengikuti ringkasan kantor hukum Zul Rafique & Partners (28 Oktober 2022), yakni sumber "
+             "sekunder, dan nomor perkara di Mahkamah Rayuan masih akan ditambahkan."),
         ],
         "links": [
             ("/court-decisions/d/my-fice-2022/", "The decision in our database", "Putusan ini dalam basis data kami"),
             ("/domestic-workers/", "Domestic workers: how Malaysia's law covers them", "Pekerja rumah tangga: cakupan hukum Malaysia"),
             ("/legal-help/", "Free legal help near you, including Malaysia", "Bantuan hukum gratis di dekat anda, termasuk di Malaysia"),
         ],
-        "post_en": "Case of the month: Malaysia's Court of Appeal held that an Indonesian domestic worker unpaid for almost five "
-                   "years could claim her wages, even without a valid permit. Lacking papers is no bar to the Labour Court. "
+        "post_en": "Case of the month: unpaid for five years, an Indonesian domestic worker in Malaysia was told she could not "
+                   "claim because she had no permit. The courts disagreed: the Labour Court must hear her wage claim. "
                    "theimr.org/court-decisions/highlights/2026-12/",
-        "post_id": "Putusan bulan ini: Mahkamah Rayuan Malaysia menyatakan PRT Indonesia yang hampir lima tahun tidak digaji tetap "
-                   "dapat menuntut upahnya, meski tanpa izin yang sah. Tanpa dokumen tidak menutup jalan ke Pengadilan Perburuhan. "
+        "post_id": "Putusan bulan ini: lima tahun tidak digaji, seorang PRT Indonesia di Malaysia ditolak menuntut karena tidak "
+                   "memiliki izin kerja. Pengadilan menyatakan Pengadilan Perburuhan wajib memeriksa tuntutan upahnya. "
                    "theimr.org/court-decisions/highlights/2026-12/",
     },
     {
