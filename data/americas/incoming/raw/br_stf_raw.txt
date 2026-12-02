@@ -1,0 +1,37 @@
+RE 587970 RG|2009-06-25|Tribunal Pleno|SP|repercussao-geral1105|Social assistance (minimum wage benefit) for foreign residents: general repercussion recognised (Theme 173)|migration
+ACO 3121|2020-10-13|Tribunal Pleno|RR|sjur435469|Mass inflow of Venezuelan refugees into Roraima; federative conflict over reinforcement of federal measures|migration
+RE 161243|1996-10-29|Segunda Turma|DF|sjur106108|Equality principle: Brazilian worker employed by a foreign company (Air France) and the company's staff rules|labour-nationality
+RE 1454936 AgR|2023-12-19|Tribunal Pleno|PR|sjur494156|FGTS (severance fund) on payments to foreign workers for services in Brazil|labour-migration
+RE 1018911|2021-11-11|Tribunal Pleno|RR|sjur456921|Fees for registration of foreigners' stay; equality and fee waiver for poor migrants|migration
+RE 1052420 AgR|2017-11-17|Segunda Turma|SP|sjur378398|National Foreigner Registry (RNE) issue fee; waiver for economically vulnerable migrants|migration
+RE 1545151 AgR|2025-05-26|Primeira Turma|SP|sjur533284|Municipal law on immigration (Lei Municipal 4.789/2024) and federal competence|migration
+RE 1518833 AgR|2024-12-09|Primeira Turma|SC|sjur519965|Haitian children: entry and family reunion under the Migration Law and Refugee Law; visa waiver (Theme 173 cited)|migration
+Inq 3412|2012-03-29|Tribunal Pleno|AL|sjur218367|Reduction to a condition analogous to slavery (Penal Code art. 149): modern slavery does not require direct coercion|forced-labour
+ADPF 509|2020-09-16|Tribunal Pleno|DF|sjur433102|Register ("dirty list") of employers that used slave-like labour upheld|forced-labour
+RE 398041|2006-11-30|Tribunal Pleno|PA|sjur88431|Slave-like labour (art. 149): federal courts have jurisdiction|forced-labour
+RE 1562740 RG|2025-09-12|Tribunal Pleno|DF|repercussao-geral15308|Crime of reduction to slave-like condition: constitutional status of treaties (art. 5 paras 2-3), general repercussion|forced-labour
+ARE 1306496 AgR|2021-03-15|Segunda Turma|PR|sjur442290|Worker in slave-like condition: criminal procedure|forced-labour
+RHC 224794 AgR|2023-03-13|Primeira Turma|SP|sjur476045|Slave-like labour: federal jurisdiction|forced-labour
+RE 466508|2007-10-02|Primeira Turma|MA|sjur4526|Slave labour: breach of labour protection rules alone is not slave labour|forced-labour
+RE 1323708 RG|2021-08-06|Tribunal Pleno|PA|repercussao-geral11944|Slave-like labour (art. 149): general repercussion|forced-labour
+ARE 1150960 AgR|2018-09-21|Primeira Turma|PA|sjur391831|Crime of reduction to slave-like condition|forced-labour
+Inq 3564|2014-08-19|Segunda Turma|MG|sjur281002|Indictment for slave-like labour and enticement of workers (aliciamento)|forced-labour
+RE 541627|2008-10-14|Segunda Turma|PA|sjur87129|Federal jurisdiction over slave-like labour crimes|forced-labour
+ARE 1315207 AgR|2021-05-24|Segunda Turma|SC|sjur447256|Reduction to slave-like condition|forced-labour
+Rcl 62654 AgR|2023-11-21|Primeira Turma|SP|sjur491697|Alleged breach of STF precedent on slave-like labour|forced-labour
+HC 102439|2012-12-11|Segunda Turma|MT|sjur223943|Habeas corpus: slave-like labour (art. 149 caput and para 2 I)|forced-labour
+HC 264978 AgR|2025-12-16|Segunda Turma|BA|sjur550777|Conviction for reduction to slave-like condition|forced-labour
+Inq 2131|2012-02-23|Tribunal Pleno|DF|sjur212251|Enticement of workers (art. 207 para 1) and frustration of labour rights|forced-labour
+ARE 1547781 AgR|2025-06-25|Tribunal Pleno|SP|sjur536384|Reduction to slave-like condition|forced-labour
+HC 91959|2007-10-09|Segunda Turma|TO|sjur3850|Slave-like labour case: extension of prescription ruling to co-accused|forced-labour
+RE 1279023 AgR|2021-05-11|Segunda Turma|BA|sjur454645|Legal requalification of facts in slave-like labour case|forced-labour
+RE 507110 ED|2008-10-14|Segunda Turma|MT|sjur87123|Jurisdiction in slave-like labour case (embargos)|forced-labour
+RHC 127528|2015-11-17|Segunda Turma|PR|sjur331655|Slave-like labour, frustration of labour rights|forced-labour
+HC 84860|2005-09-27|Segunda Turma|MS|sjur89794|Abuse of authority, slave-like labour and related crimes|forced-labour
+RE 459510|2015-11-26|Tribunal Pleno|MT|sjur344964|Federal jurisdiction over reduction to slave-like condition|forced-labour
+RHC 277141 AgR|2026-10-20|Segunda Turma|SP|sjur576580|Crime of reduction to slave-like condition|forced-labour
+HC 165581 AgR|2019-02-22|Primeira Turma|RO|sjur399479|Slave-like labour and frustration of labour rights|forced-labour
+HC 119645|2014-02-18|Primeira Turma|SP|sjur259215|Slave-like labour and frustration of labour rights|forced-labour
+ADI 5465|2025-04-09|Tribunal Pleno|SP|sjur534504|São Paulo Law 14.946/2013 (sanctions on firms using slave labour) and federal competence|forced-labour
+RvC 5532 AgR|2023-10-09|Tribunal Pleno|BA|sjur490034|Criminal revision: reduction to slave-like condition|forced-labour
+Ext 1726|2023-06-26|Segunda Turma|DF|sjur484641|Extradition to Portugal: illegal labour recruitment and aiding illegal immigration|migration-trafficking

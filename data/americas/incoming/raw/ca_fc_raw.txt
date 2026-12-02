@@ -1,0 +1,151 @@
+2022 FC 1544|2022-11-15|Virgen v. Canada (Attorney General)|fc-cf|522442|0.1.10
+2020 FC 1035|2020-11-05|Bernard v. Canada (Public Safety and Emergency Preparedness)|fc-cf|488533|0.2.10
+2010 FC 879|2010-09-07|Kiselus v. Canada (Citizenship and Immigration)|fc-cf|58433|0.10
+2024 FC 1416|2024-09-10|Fearon Edwards v. Canada (Citizenship and Immigration)|fc-cf|526421|0.10
+2025 FC 1312|2025-07-22|Sosa Sanchez v. Canada (Citizenship and Immigration)|fc-cf|528659|0.4.10.11
+2017 FC 302|2017-03-23|Farms v. Canada (Employment and Social Development)|fc-cf|228752|0.1.2.6.8.10.12
+2023 FC 233|2023-02-17|Bonilla Monge v. Canada (Citizenship and Immigration)|fc-cf|522972|0.1.2.5.10.12
+2023 FC 254|2023-02-21|Smith v. Canada (Citizenship and Immigration)|fc-cf|523472|0.2.10
+2017 FC 782|2017-08-24|Kaur v. Canada (Citizenship and Immigration)|fc-cf|233964|0.6.10
+2009 FC 53|2009-01-21|Kachmazov v. Canada (Citizenship and Immigration)|fc-cf|56287|0.10
+2024 FC 213|2024-02-08|Zepeda Rosales v. Canada (Citizenship and Immigration)|fc-cf|524956|0.1.10
+2023 FC 1420|2023-10-26|Whyte v. Canada (Citizenship and Immigration)|fc-cf|524314|0.1.10
+2022 FC 1091|2022-07-25|Levin v. Canada (Public Safety and Emergency Preparedness)|fc-cf|521906|0.2.6.10
+2013 FCA 264|2013-11-19|De Jesus v. Canada (Attorney General)|fca-caf|64661|0.1.4.5.10
+2006 FC 1479|2006-12-13|Singh v. Canada (Minister of Citizenship and Immigration)|fc-cf|53297|0.10
+2022 FC 597|2022-04-25|Lockhart v. Canada (Citizenship and Immigration)|fc-cf|521452|2.6.8.10
+2023 FC 1036|2023-07-28|Singh v. Canada (Citizenship and Immigration)|fc-cf|523880|2.4.6.8
+2022 FC 1004|2022-07-07|Pal v. Canada (Citizenship and Immigration)|fc-cf|521828|2.4.6
+2024 FC 1612|2024-10-11|Singh v. Canada (Citizenship and Immigration)|fc-cf|526646|2.4.6
+2022 FC 1486|2022-10-31|Singh v. Canada (Citizenship and Immigration)|fc-cf|522397|2
+2023 FC 209|2023-02-13|Lin v. Canada (Citizenship and Immigration)|fc-cf|522956|2.6.10
+2025 FC 1851|2025-11-20|Singh Chahal v. Canada (Citizenship and Immigration)|fc-cf|529366|2
+2024 FC 1933|2024-11-29|Clarke v. Canada (Citizenship and Immigration)|fc-cf|526994|2
+2022 FC 1344|2022-09-27|Dhaliwal v. Canada (Citizenship and Immigration)|fc-cf|522224|2.4.6
+2025 FC 887|2025-05-14|Singh v. Canada (Citizenship and Immigration)|fc-cf|528172|2.4
+2019 TCC 114|2019-05-10|Godoy Enriquez v. M.N.R.|tcc-cci|406004|2.5.7.8.10.12
+2022 FC 960|2022-06-28|Millenium Pacific Greenhouses Partneship v. Canada (Employment and Social Development)|fc-cf|521758|2.6.8
+2022 FC 1304|2022-09-16|Munoz Gallardo v. Canada (Citizenship and Immigration)|fc-cf|522240|2.3
+2025 FC 1873|2025-11-25|Acevedo Virgen v. Canada (Attorney General)|fc-cf|529412|2.10
+2022 FC 1144|2022-07-29|Singh v. Canada (Citizenship and Immigration)|fc-cf|521975|2.6
+2016 FC 1370|2016-12-14|Shrestha v. Canada (Citizenship and Immigration)|fc-cf|214051|2
+2018 FC 1083|2018-10-30|Alvarez Vasquez v. Canada (Public Safety and Emergency Preparedness)|fc-cf|350045|2.12
+2021 FC 717|2021-07-07|Ritual v. Canada (Citizenship and Immigration)|fc-cf|501215|2.10.12
+2025 FC 458|2025-03-12|Northern Tropic Homes Ltd v. Canada (Employment and Social Development)|fc-cf|527693|2.6.8.12
+2024 FC 1631|2024-10-15|Singh v. Canada (Citizenship and Immigration)|fc-cf|526700|2.8
+2025 FC 130|2025-01-22|Brar v. Canada (Citizenship and Immigration)|fc-cf|527320|2
+2024 FC 1446|2024-09-13|Luigi's Concrete Ltd. v. Canada (Employment and Social Development)|fc-cf|526457|2.6.8.12
+2022 FC 1423|2022-10-19|Miranda Miranda v. Canada (Citizenship and Immigration)|fc-cf|522384|2
+2026 FC 377|2026-03-20|Casa Manila Inc. v. Canada (Employment and Social Development)|fc-cf|530197|2.6.8
+2009 FC 938|2009-09-18|Baylon v. Canada (Citizenship and Immigration)|fc-cf|57114|2
+2009 FC 729|2009-07-16|Dhanoa v. Canada (Citizenship and Immigration)|fc-cf|56901|2
+2012 FC 1305|2012-11-08|Brown v. Canada (Citizenship and Immigration)|fc-cf|61552|2.4.12
+2021 FC 790|2021-07-27|Singh v. Canada (Citizenship and Immigration)|fc-cf|500782|2.6
+2022 FC 603|2022-04-26|Fonseca v. Canada (Immigration, Refugees and Citizenship)|fc-cf|521368|2.4
+2021 FC 854|2021-08-19|Feng v. Canada (Citizenship and Immigration)|fc-cf|512024|2.4
+2024 FC 842|2024-06-04|Alegroso v. Canada (Citizenship and Immigration)|fc-cf|525762|2.6
+2005 FC 1378|2005-10-11|Chen v. Canada (Minister of Citizenship and Immigration)|fc-cf|45684|2
+2011 FC 1494|2011-12-20|Calaunan v. Canada (Citizenship and Immigration)|fc-cf|60337|2
+2022 FC 910|2022-06-16|Ceguerra v. Canada (Citizenship and Immigration)|fc-cf|521700|2.5
+2021 FC 991|2021-09-23|Singh v. Canada (Citizenship and Immigration)|fc-cf|513481|2.4.6
+2025 FC 413|2025-03-05|Kisana v. Canada (Citizenship and Immigration)|fc-cf|527646|2.6.8
+2023 FC 852|2023-06-16|Chambers v. Canada (Citizenship and Immigration)|fc-cf|523661|2
+2022 FC 130|2022-02-03|Lopez Alvarez v. Canada (Citizenship and Immigration)|fc-cf|520820|2.12
+2026 FC 461|2026-04-09|Kataria v. Canada (Citizenship and Immigration)|fc-cf|530315|2.6
+2007 FC 486|2007-05-03|Ramzi v. Canada (Citizenship and Immigration)|fc-cf|53871|2
+2018 FC 83|2018-01-26|Salazar v. Canada (Citizenship and Immigration)|fc-cf|305379|2.12
+2024 FC 792|2024-05-24|Singh v. Canada (Citizenship and Immigration)|fc-cf|525715|4.6
+2026 FC 1221|2026-10-02|Singh v. Canada (Citizenship and Immigration)|fc-cf|531538|4.6
+2026 FC 659|2026-05-22|Gill v. Canada (Citizenship and Immigration)|fc-cf|530625|4.6.10
+2025 FC 539|2025-03-24|Grewal v. Canada (Citizenship and Immigration)|fc-cf|527774|4
+2022 FC 847|2022-06-08|Brar v. Canada (Citizenship and Immigration)|fc-cf|521633|4.6
+2025 FC 537|2025-03-24|Malik v. Canada (Citizenship and Immigration)|fc-cf|527772|4
+2024 FC 2063|2024-12-18|Chamdal v. Canada (Citizenship and Immigration)|fc-cf|527256|4
+2023 FC 197|2023-02-10|Singh Hundal v. Canada (Citizenship and Immigration)|fc-cf|523000|4
+2026 FC 806|2026-06-16|Sekhon v. Canada (Citizenship and Immigration)|fc-cf|530832|4.6
+2017 FC 894|2017-10-06|Singh v. Canada (Citizenship and Immigration)|fc-cf|235982|4
+2026 FC 835|2026-06-19|Singh v. Canada (Citizenship and Immigration)|fc-cf|530882|4.6
+2022 FC 1683|2022-12-06|Morrison v. Canada (Citizenship and Immigration)|fc-cf|522592|4
+2005 FC 716|2005-05-18|Salguero v. Canada (Minister of Citizenship and Immigration)|fc-cf|49806|4
+2020 FC 747|2020-07-07|McLeish v. Canada (Citizenship and Immigration)|fc-cf|482351|4
+2026 FC 631|2026-05-15|Brar v. Canada (Citizenship and Immigration)|fc-cf|530576|4.6
+2019 FC 234|2019-02-26|Ffrench v. Canada (Public Safety and Emergency Preparedness)|fc-cf|364136|4
+2005 TCC 24|2005-01-12|Kang v. M.N.R.|tcc-cci|26321|4
+2010 FC 1299|2010-12-17|Cho v. Canada (Citizenship and Immigration)|fc-cf|58978|5
+2023 FC 1471|2023-11-06|Safe Food Matters Inc. v. Canada (Attorney General)|fc-cf|524377|5.10
+2010 FC 810|2010-08-06|Toussaint v. Canada (Attorney General)|fc-cf|58374|5
+2024 FC 350|2024-03-01|Wahyudini v. Canada (Citizenship and Immigration)|fc-cf|525202|5.7.12
+2025 FC 1083|2025-06-16|John Doe 1 v. Canada (Attorney General)|fc-cf|528400|5
+2024 FC 660|2024-04-30|Marsoniya v. Canada (Citizenship and Immigration)|fc-cf|525519|6.10
+2025 FC 1852|2025-11-20|Singh v. Canada (Citizenship and Immigration)|fc-cf|529367|6
+2005 FC 931|2005-07-08|Pacis v. Canada (Minister of Citizenship and Immigration)|fc-cf|49170|7.14
+2009 FC 734|2009-07-20|Aoanan v. Canada (Citizenship and Immigration)|fc-cf|57295|7
+2009 FC 155|2009-02-11|Marte v. Canada (Citizenship and Immigration)|fc-cf|56373|7
+2022 FC 1265|2022-09-07|Ynzon v. Canada (Citizenship and Immigration)|fc-cf|522108|7.14
+2005 FC 657|2005-05-10|Lim v. Canada (Minister of Citizenship and Immigration)|fc-cf|51853|7.14
+2011 FC 1382|2011-11-29|Massey v. Canada (Citizenship and Immigration)|fc-cf|60225|7
+2010 FC 726|2010-07-05|Ramos De Luna v. Canada (Citizenship and Immigration)|fc-cf|58272|7
+2009 FC 615|2009-06-11|Lynch v. Canada (Citizenship and Immigration)|fc-cf|56798|7
+2005 FC 853|2005-06-15|Jhattu v. Canada (Minister of Citizenship and Immigration)|fc-cf|49835|7
+2008 FC 304|2008-03-05|Singh Bhullar v. Canada (Citizenship and Immigration)|fc-cf|55141|7
+2008 FC 627|2008-05-21|Artica Vila v. Canada (Citizenship and Immigration)|fc-cf|55425|7
+2016 FC 1217|2016-11-02|Cedana v. Canada (Citizenship and Immigration)|fc-cf|182152|7.14
+2018 FC 92|2018-01-30|Catindig v. Canada (Citizenship and Immigration)|fc-cf|306354|7
+2008 FC 350|2008-03-17|Ramos Tarayao v. Canada (Citizenship and Immigration)|fc-cf|55119|7
+2018 FC 762|2018-07-19|Apura v. Canada (Citizenship and Immigration)|fc-cf|317139|7
+2022 FC 962|2022-06-28|Kadiravelupillai v. Canada (Citizenship and Immigration)|fc-cf|521761|7
+2023 FC 1717|2023-12-18|Ferrera v. Canada (Citizenship and Immigration)|fc-cf|524655|7.8.12
+2022 FC 526|2022-04-12|Pagaling v. Canada (Citizenship and Immigration)|fc-cf|521311|7.14
+2017 FC 816|2017-09-08|Bailey v. Canada (Citizenship and Immigration)|fc-cf|235579|7
+2018 FC 420|2018-04-19|Zafra v. Canada (Citizenship and Immigration)|fc-cf|308975|7
+2004 FC 335|2004-02-25|Linaogo v. Canada (Minister of Citizenship and Immigration)|fc-cf|43921|7
+2017 FC 630|2017-06-28|Cedana v. Canada (Citizenship and Immigration)|fc-cf|232337|7.14
+2019 FC 1630|2019-12-18|Pooni v. Canada (Citizenship and Immigration)|fc-cf|458163|7.12
+2026 FC 1476|2026-11-26|Whylie v. Canada (Citizenship and Immigration)|fc-cf|531995|7
+2009 FC 850|2009-08-27|Sabanal v. Canada (Citizenship and Immigration)|fc-cf|57024|7
+2018 FC 821|2018-08-09|Magsanoc v. Canada (Citizenship and Immigration)|fc-cf|336292|7
+2015 FC 778|2015-06-23|Nika v. Canada (Citizenship and Immigration)|fc-cf|110544|7
+2025 FC 609|2025-04-02|Rubio v. Canada (Citizenship and Immigration)|fc-cf|527858|7
+2016 FC 1336|2016-12-01|Mangat v. Canada (Citizenship and Immigration)|fc-cf|212771|7
+2026 FC 575|2026-04-30|Marquiller v. Canada (Citizenship and Immigration)|fc-cf|530481|7
+2005 FC 1039|2005-07-28|Tallon v. Canada (Minister of Citizenship and Immigration)|fc-cf|49439|7
+2022 FC 1024|2022-07-12|Shakes v. Canada (Immigration, Refugees and Citizenship)|fc-cf|521832|7
+2018 FC 994|2018-10-04|Arachchilage v. Canada (Citizenship and Immigration)|fc-cf|349048|7
+2021 FC 200|2021-03-04|Senay v. Canada (Citizenship and Immigration)|fc-cf|494736|7
+2008 FC 123|2008-02-01|Sahota v. Canada (Citizenship and Immigration)|fc-cf|54900|7
+2023 FC 599|2023-04-25|Ollivierre v. Canada (Citizenship and Immigration)|fc-cf|523358|7
+2010 FC 223|2010-02-25|Samuel v. Canada (Citizenship and Immigration)|fc-cf|57749|7
+2017 FC 705|2017-07-24|Nwaeme v. Canada (Citizenship and Immigration)|fc-cf|233148|7
+2024 FC 150|2024-01-30|Francis v. Canada (Citizenship and Immigration)|fc-cf|524866|7
+2014 FC 1159|2014-12-02|Notario v. Canada (Citizenship and Immigration)|fc-cf|99788|7
+2003 FC 1430|2003-12-09|Adviento v. Canada (Minister of Citizenship and Immigration)|fc-cf|45582|7
+2012 FC 521|2012-05-03|Rosenberry v. Canada (Citizenship and Immigration)|fc-cf|60824|7
+2018 FC 715|2018-07-10|Kameron Coal Management Ltd. v. Canada (Employment and Social Development)|fc-cf|316339|8
+2026 FC 1367|2026-11-06|Rogami Services Limited v. Canada (Employment and Social Development)|fc-cf|531805|8
+2016 FC 174|2016-02-09|Babic v. Canada (Employment and Social Development)|fc-cf|142584|8
+2017 FC 514|2017-05-19|Ayr Motors Express Inc. v. Canada (Employment Workforce Development and Labour)|fc-cf|231177|8.12
+2022 FC 1105|2022-07-25|P.P. Minerals Canada Corporation v. Canada (Employment and Social Development)|fc-cf|521935|8
+2021 FC 1350|2021-12-03|Tufor Holdings Ltd. v. Canada (Employment and Social Development)|fc-cf|517563|8
+2017 FC 7|2017-01-03|Fredy's Welding Inc. v. Canada (Employment and Social Development)|fc-cf|214444|8
+2018 FC 692|2018-07-05|Forefront Placement Ltd. v. Canada (Employment and Social Development)|fc-cf|316587|12
+2025 FC 1656|2025-11-03|Rodríguez Ortega v. Canada (Citizenship and Immigration)|fc-cf|529105|10
+2014 TCC 271|2014-09-12|Pépinière A. Massé Inc. v. The Queen|tcc-cci|73377|10
+2026 FC 496|2026-04-14|Singh v. Canada (Citizenship and Immigration)|fc-cf|530445|10
+2022 FC 1396|2022-10-11|Friesen Letkeman v. Canada (Citizenship and Immigration)|fc-cf|522306|10
+2007 FC 1051|2007-10-15|Dhaliwal v. Canada (Citizenship and Immigration)|fc-cf|54461|10
+2008 FC 51|2008-01-15|Parshottam v. Canada (Citizenship and Immigration)|fc-cf|54833|10
+2023 FC 510|2023-04-11|Khadka v. Canada (Citizenship and Immigration)|fc-cf|523286|10
+2012 FC 345|2012-03-21|Flores Jacobo v. Canada (Citizenship and Immigration)|fc-cf|60654|10
+2004 FC 1120|2004-08-13|Powell v. Canada (Minister of Citizenship and Immigration)|fc-cf|37915|10
+2006 FC 1134|2006-09-28|Velasquez Guzman v. Canada (Minister of Citizenship and Immigration)|fc-cf|52978|10
+2010 FCA 182|2010-07-08|Gill v. Canada (Attorney General)|fca-caf|36850|11
+2026 FC 669|2026-05-25|Cespedes Leon v. Canada (Citizenship and Immigration)|fc-cf|530631|11
+2023 FC 65|2023-01-16|Trinidad v. Canada (Citizenship and Immigration)|fc-cf|522782|12
+2016 FC 37|2016-01-12|Lorenzo v. Canada (Citizenship and Immigration)|fc-cf|127610|12
+2018 FC 29|2018-01-15|Chamma v. Canada (Citizenship and Immigration)|fc-cf|305566|12
+2025 FC 329|2025-02-19|Cadougan v. Canada (Citizenship and Immigration)|fc-cf|527554|12
+2020 FC 709|2020-06-18|Canada (Public Safety and Emergency Preparedness) v. Rios|fc-cf|481444|12
+2014 FC 940|2014-10-03|Mao v. Canada (Citizenship and Immigration)|fc-cf|97826|12
+2011 FC 1267|2011-11-07|Castor v. Canada (Citizenship and Immigration)|fc-cf|60123|12
+2020 FC 889|2020-09-09|Tapia Fernandez v. Canada (Citizenship and Immigration)|fc-cf|485537|12
+2015 FC 526|2015-04-24|Gonzalo v. Canada (Citizenship and Immigration)|fc-cf|109460|12
