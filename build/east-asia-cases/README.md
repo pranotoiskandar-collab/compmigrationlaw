@@ -41,3 +41,11 @@ robots.txt was checked for every site on 17 November 2026. The sites cannot be r
 ## Korea, 2 December 2026 (law.go.kr retry)
 
 law.go.kr refuses connections from the cloud, so the search was run in a browser on oto's computer. Precedent search: GET `/LSW/precSc.do?menuId=7&subMenuId=47&tabMenuId=213&outmax=50&pg=N&query=...`, paging until no new results; each decision's permanent link is `/LSW/precInfoP.do?precSeq=N`. The exported list is `data/east-asia/incoming/raw/kr_lawgokr_2026-12-02.txt`; `kr_lawgokr_2026-12-02.py` turns it into `court-decisions-kr-2026-12-02.csv`. Laws were looked up one by one at `/법령/<name>` and are linked by `lsInfoP.do?lsiSeq=N`.
+
+## Japan, Hong Kong and Macau, 2 December 2026
+
+Run in a browser on oto's computer (the sites refuse cloud connections).
+- Macau courts: court.gov.mo judgment search, subject field, Court of Second Instance and Court of Final Appeal (the Administrative and First Instance Courts returned nothing for these subjects). 19 subject terms; results are paged in the session (`?court=tui&page=N`, 10 per page). Script: `mo_court_2026-12-02.py`.
+- Macau laws: the Official Gazette at bo.dsaj.gov.mo (bo.io.gov.mo and io.gov.mo did not load). Stable links: `https://bo.dsaj.gov.mo/isapi/go.asp?d=lei-16-2021cn` (lei = law, rega = administrative regulation). Pages are Big5-encoded. The labour-law list on dsal.gov.mo gave the starting set.
+- Japan: courts.go.jp `hanrei/search1/index.html?query1=...&offset=N` (30 per page); full text, so most hits for 研修生 or 家事使用人 are unrelated. Script: `jp_courts_2026-12-02.py`.
+- Hong Kong: legalref.judiciary.hk loads, but its quick search is full text, so matching the 5,221 HKLII decisions to official Judiciary links needs case number plus date matching; not done yet.
