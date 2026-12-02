@@ -1,0 +1,25 @@
+country,title,title_local,number,year,kind,covers_farm_or_domestic_work,where_to_look,note
+PE,Migration Law,"Decreto Legislativo 1350, Ley de Migraciones",DL 1350,2017,statute,no,El Peruano / SPIJ (spij.minjus.gob.pe),gob.pe answered 'Acceso restringido' (HTTP 418) from oto's computer.
+PE,Law on the Agrarian Labour Regime,"Ley 31110, Ley del Régimen Laboral Agrario",Ley 31110,2020,statute,yes,El Peruano / SPIJ,Replaced Ley 27360 after the 2020 farmworker protests.
+PE,Law on the hiring of foreign workers,Decreto Legislativo 689,DL 689,1991,statute,no,SPIJ,
+PE,Domestic Workers Law,"Ley 31047, Ley de las Trabajadoras y Trabajadores del Hogar",Ley 31047,2020,statute,yes,SPIJ,
+CR,General Law on Migration and Foreigners,Ley General de Migración y Extranjería,Ley 8764,2009,statute,no,SCIJ (sinalevi.go.cr),SCIJ search is a form; no stable link found from here.
+CR,Labour Code,Código de Trabajo,Ley 2,1943,statute,yes,SCIJ (sinalevi.go.cr),Check the chapter on domestic work and the seasonal coffee-harvest rules.
+EC,Organic Law on Human Mobility,Ley Orgánica de Movilidad Humana,R.O. Suplemento 938,2017,statute,no,Registro Oficial / Cancillería,Several articles struck down or reformed by the Constitutional Court (see court-decisions-ec-2026-12-02.csv).
+EC,Labour Code,Código del Trabajo,,2005,statute,yes,Ministerio del Trabajo,
+PY,Migration Law,Ley 6984/2022 de Migraciones,Ley 6984,2022,statute,no,BACN (bacn.gov.py),
+BO,Migration Law,Ley 370 de Migración,Ley 370,2013,statute,no,Gaceta Oficial de Bolivia,
+VE,Law on Foreigners and Migration,Ley de Extranjería y Migración,G.O. 37.944,2004,statute,no,Gaceta Oficial / TSJ,
+GT,Migration Code,Código de Migración,Decreto 44-2016,2016,statute,no,Congreso de la República / Instituto Guatemalteco de Migración,Main origin state for Mexico's southern farm work and Canada's agricultural stream.
+HN,Migration and Foreigners Law,Ley de Migración y Extranjería,Decreto 208-2003,2003,statute,no,La Gaceta / Congreso Nacional,
+SV,Special Law on Migration and Foreigners,Ley Especial de Migración y de Extranjería,Decreto Legislativo 286,2019,statute,no,Asamblea Legislativa,asamblea.gob.sv is blocked from the cloud.
+NI,General Law on Migration and Foreigners,Ley General de Migración y Extranjería,Ley 761,2011,statute,no,Asamblea Nacional (legislacion.asamblea.gob.ni),
+PA,Decree-Law creating the National Migration Service,Decreto Ley 3 de 2008,DL 3,2008,statute,no,Gaceta Oficial de Panamá,gacetaoficial.gob.pa is blocked from the cloud.
+DO,General Migration Law,Ley General de Migración,Ley 285-04,2004,statute,no,Consultoría Jurídica del Poder Ejecutivo,
+DO,Regulations of the General Migration Law,Reglamento de aplicación de la Ley 285-04,Decreto 631-11,2011,regulation,no,Consultoría Jurídica del Poder Ejecutivo,
+DO,National Regularisation Plan for Foreigners,Plan Nacional de Regularización de Extranjeros,Decreto 327-13,2013,regulation,yes,Consultoría Jurídica / Ministerio de Interior y Policía,Haitian agricultural and construction workers.
+DO,Special regime for persons born in the country (naturalisation),Ley 169-14,Ley 169-14,2014,statute,no,Consultoría Jurídica del Poder Ejecutivo,Response to Constitutional Tribunal TC/0168/13.
+DO,Labour Code,Código de Trabajo,Ley 16-92,1992,statute,yes,Ministerio de Trabajo,80% nationals hiring quota (art. 135); farm workers in sugar (bateyes).
+JM,Foreign Nationals and Commonwealth Citizens (Employment) Act,,,1964,statute,no,Ministry of Justice laws portal (laws.moj.gov.jm),Jamaica is a SAWP origin state; the Ministry of Labour runs its Overseas Employment Programme.
+TT,Immigration Act,,Chap. 18:01,1969,statute,no,laws.gov.tt,
+HT,Labour Code,Code du travail,,1984,statute,yes,Le Moniteur,Haiti as origin state for the Dominican Republic and Brazil.
