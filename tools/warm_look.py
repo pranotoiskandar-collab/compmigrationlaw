@@ -186,7 +186,10 @@ main h1{line-height:1.08}
 [data-home=f] .qgrid .n{font-family:SERIF!important;font-size:64px!important;color:#1E6B4A!important;font-weight:400!important}
 .hc-cap{font-size:26px!important;line-height:1.2!important;color:#2E2116}
 .hc-lab text{font-family:'Figtree',system-ui,sans-serif!important;font-weight:500!important;font-size:16px!important;fill:#2E2116!important;letter-spacing:.01em}
-.hc-lab tspan{font-family:SERIF!important;font-weight:400!important;font-size:19px!important;fill:#1E6B4A!important}
+.hc-lab tspan{font-family:SERIF!important;font-weight:400!important;font-size:19px!important;fill:#9A4F2A!important}
+.hc-dots circle{fill:rgba(181,101,58,.40)!important;stroke:#9A4F2A!important;stroke-width:1!important;transition:fill .2s}
+.hc-dots circle:hover{fill:rgba(154,79,42,.85)!important}
+.hc-lab text{stroke:#FBF6EC!important;stroke-width:5px!important}
 .hc-tiers{grid-gap:0!important;gap:0!important}
 .hc-tiers div{background:none!important;border-radius:0!important;border-left:1px solid #C9B898;padding:2px 16px!important}
 .hc-tiers div:first-child{border-left:0;padding-left:0!important}
