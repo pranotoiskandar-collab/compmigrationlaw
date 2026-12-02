@@ -116,12 +116,90 @@ STORIES = [
 
 HERO_OLD = re.compile(r'<section class="hero split">\s*<div>.*?</div>\s*(<!-- imr-home-cases:start -->.*?<!-- imr-home-cases:end -->)\s*</section>', re.S)
 HERO_NEW = """<section class="hero split wm-hero">
-<div><span class="kick">From Cianjur, West Java, since 2007</span><h1 style="font-size:clamp(32px,4.2vw,54px)">Working abroad should never mean losing your rights.</h1>
+<div><span class="kick">From Cianjur, West Java, since 2007</span><h1>Working abroad should never mean losing your rights.</h1>
 <p>We are a small team of lawyers, researchers and students. We help migrant workers and their families understand the law and use it, free of charge, and we share every court decision and law we gather so others can check our work.</p>
-<p style="margin-top:18px;display:flex;flex-wrap:wrap;gap:10px"><a class="btn" href="/legal-clinic/" style="background:#1E6B4A">Get free legal help →</a><a class="btn" href="/databases/">Explore the data →</a></p></div>
+<p class="wm-act"><a class="btn" href="/legal-clinic/">Get free legal help →</a><a class="wm-link" href="/databases/">Explore the data →</a></p></div>
 <figure class="wm-ill"><img src="/images/borobudur/ship-relief-1899.jpg" srcset="/images/borobudur/ship-relief-1899-640.jpg 640w, /images/borobudur/ship-relief-1899.jpg 1200w" sizes="(max-width:760px) 100vw, 560px" alt="Stone relief of an outrigger sailing ship at Borobudur, Central Java" width="1200" height="770" decoding="async" fetchpriority="high">
 <figcaption>Ship relief at Borobudur, 9th century. Boats like this are thought to have carried people from the archipelago as far as Madagascar. Print, 1899. <a href="https://commons.wikimedia.org/wiki/File:%27Fragment_van_een_bas-relief_aan_den_Boroboedoer%27_(foto),_NG-1972-28-20-125.jpg" rel="noopener">Rijksmuseum, CC0</a></figcaption></figure>
 </section>"""
+
+
+# Magazine layer (oto, 2026-12-02: "more like the New Yorker website"; picked C): serif
+# headlines in Libre Caslon Display (one 25 KB file, OFL), Figtree stays for text and labels;
+# the name as a wordmark instead of the IMR square; quiet outline buttons; hairline rubrics;
+# open, box-free sections on the homepage; Bentham as a large rotating quote on the homepage.
+SERIF = "'Libre Caslon Display',Georgia,'Times New Roman',serif"
+MAG_CSS = """<style id="imr-mag">
+@font-face{font-family:'Libre Caslon Display';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/libre-caslon-display-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+main h1,main h2,.hero h1,.shead h2,.wm-q,.qgrid .q,.hc-cap,.mag-bq q{font-family:SERIF!important;font-weight:400!important;letter-spacing:-.005em!important;font-synthesis:none}
+main h1{line-height:1.08}
+.ed-brand>i{display:none!important}
+.ed-brand b{font-family:SERIF!important;font-weight:400!important;font-size:27px!important;line-height:1.05!important;color:#2E2116!important;font-synthesis:none}
+.ed-brand small{font-weight:600!important;font-size:10.5px!important;line-height:1.4!important;letter-spacing:.13em!important;text-transform:uppercase!important;color:#5B5446!important;margin-top:3px!important}
+.btn,a.btn,.ed-navrow>nav>a.cta-clinic,.go a.help{background:transparent!important;color:#2E2116!important;border:1.5px solid #2E2116!important;border-radius:2px!important;box-shadow:none!important;font-weight:600!important}
+.btn:hover,a.btn:hover,.ed-navrow>nav>a.cta-clinic:hover,.go a.help:hover,.btn:focus-visible,.ed-navrow>nav>a.cta-clinic:focus-visible{background:#2E2116!important;color:#FBF6EC!important}
+.ed-navrow>nav>a.cta-clinic{padding:8px 14px!important}
+#clinic-cta .btn{border-color:#FBF6EC!important;color:#FBF6EC!important}
+#clinic-cta .btn:hover,#clinic-cta .btn:focus-visible{background:#FBF6EC!important;color:#2E2116!important}
+.wm-link{display:inline-block;padding:12px 4px;color:#2E2116!important;font-weight:600;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1.5px}
+.imr-bentham{background:#F2EADB!important;color:#2E2116!important;border-bottom:1px solid #DCCDB4}
+.imr-bentham q{font-family:SERIF;font-size:17px}
+.imr-bentham a,.imr-bentham button{color:#1E6B4A!important}
+.imr-bentham q:not([hidden]),.mag-bq q:not([hidden]){animation:imr-fade .9s ease both}
+@keyframes imr-fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.kick,.wm-k{display:block;font-size:12px!important;font-weight:700!important;letter-spacing:.14em!important;text-transform:uppercase!important;color:#1E6B4A!important;background:none!important;padding:0!important;border:0!important;margin:0 0 14px!important}
+[data-home=f] .shead{display:block!important;border-top:1px solid #2E2116!important;padding-top:14px!important;margin-bottom:28px!important}
+[data-home=f] .shead h2{font-size:44px!important;font-size:clamp(28px,4vw,44px)!important;line-height:1.08!important;margin:0 0 6px!important}
+[data-home=f] .shead span,[data-home=f] .shead a{display:block;font-size:15px!important;color:#5B5446!important}
+.wm-hero{display:-ms-grid;display:grid!important;grid-template-columns:minmax(0,7fr) minmax(0,5fr)!important;grid-gap:0 48px!important;gap:0 48px!important;align-items:start!important;padding-top:40px!important}
+.wm-hero>div{display:contents}
+.wm-hero .kick,.wm-hero h1{grid-column:1/-1}
+.wm-hero h1{font-size:64px!important;font-size:clamp(38px,6.2vw,76px)!important;line-height:1.02!important;max-width:17ch;margin:0 0 32px!important;color:#2E2116}
+.wm-hero figure{grid-column:1;grid-row:3/6;margin:0!important}
+.wm-hero figure img{border-radius:0!important}
+.wm-hero p{grid-column:2;font-size:18px;line-height:1.6}
+.wm-hero p:first-of-type::first-letter{font-family:SERIF;float:left;font-size:4.1em;line-height:.82;padding:6px 8px 0 0;color:#2E2116}
+.wm-act{display:flex;flex-wrap:wrap;align-items:center;grid-gap:10px 18px;gap:10px 18px;margin-top:18px}
+.mag-bq{max-width:860px;margin:56px auto 8px;text-align:center;padding:36px 16px 30px;border-top:1px solid #2E2116}
+.mag-bq q{display:block;font-style:italic;font-size:48px;font-size:clamp(30px,5vw,56px);line-height:1.1;color:#2E2116;min-height:2.2em}
+.mag-bq q[hidden],.imr-bentham q[hidden]{display:none!important}
+.mag-bq cite{display:block;margin-top:16px;font-weight:700;font-size:12px;line-height:1.3;letter-spacing:.14em;text-transform:uppercase;color:#1E6B4A;font-style:normal}
+.mag-bq cite a{color:inherit;text-decoration:none}
+.mag-bq button{margin-top:12px;background:none;border:0;padding:6px;color:#5B5446;font:inherit;font-size:14px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.wm-story{grid-template-columns:minmax(0,2fr) minmax(0,1fr)!important;grid-gap:0!important;gap:0!important}
+.wm-story blockquote,.wm-who{background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:0 40px 0 0!important}
+.wm-who{border-left:1px solid #C9B898!important;padding:0 0 0 32px!important}
+.wm-story .wm-q{font-style:italic;font-size:34px!important;font-size:clamp(26px,3.2vw,38px)!important;line-height:1.18!important;color:#2E2116!important}
+[data-home=f] .qgrid{grid-gap:0!important;gap:0!important;border:0!important;background:none!important}
+[data-home=f] .qgrid>a{background:none!important;border:0!important;border-left:1px solid #C9B898!important;border-radius:0!important;box-shadow:none!important;padding:4px 28px 8px!important}
+[data-home=f] .qgrid>a:first-child{border-left:0!important;padding-left:0!important}
+[data-home=f] .qgrid .q{font-size:26px!important;line-height:1.2!important;color:#2E2116!important}
+[data-home=f] .qgrid .n{font-family:SERIF!important;font-size:64px!important;color:#1E6B4A!important;font-weight:400!important}
+.hc-cap{font-size:26px!important;line-height:1.2!important;color:#2E2116}
+.hc-lab text{font-family:'Figtree',system-ui,sans-serif!important;font-weight:500!important;font-size:16px!important;fill:#2E2116!important;letter-spacing:.01em}
+.hc-lab tspan{font-family:SERIF!important;font-weight:400!important;font-size:19px!important;fill:#1E6B4A!important}
+.hc-tiers{grid-gap:0!important;gap:0!important}
+.hc-tiers div{background:none!important;border-radius:0!important;border-left:1px solid #C9B898;padding:2px 16px!important}
+.hc-tiers div:first-child{border-left:0;padding-left:0!important}
+.hc-tiers b{font-family:SERIF!important;font-weight:400!important;font-size:34px!important;line-height:1.05!important;color:#2E2116;font-synthesis:none}
+@media (max-width:760px){
+.ed-brand b{font-size:21px!important}
+.hc-tiers b{font-size:26px!important}.hc-tiers div{padding:2px 10px!important}
+.wm-hero{grid-template-columns:minmax(0,1fr)!important;padding-top:24px!important}
+.wm-hero figure,.wm-hero p{grid-column:1!important;grid-row:auto!important}
+.wm-hero figure{margin:0 -16px 22px!important;order:1}.wm-hero p{order:2}
+.wm-hero h1{margin-bottom:22px!important}
+.wm-story{grid-template-columns:minmax(0,1fr)!important}
+.wm-story blockquote{padding:0!important}.wm-who{border-left:0!important;border-top:1px solid #C9B898!important;padding:24px 0 0!important;margin-top:24px}
+[data-home=f] .qgrid>a,[data-home=f] .qgrid>a:first-child{border-left:0!important;border-top:1px solid #C9B898!important;padding:18px 0!important}
+.mag-bq{margin:36px 0 0}
+}
+</style>""".replace("SERIF", SERIF)
+
+BQ = """<section class="mag-bq" aria-label="Jeremy Bentham"><q class="imr-bq">Every man his own lawyer!</q><q class="imr-bq" hidden>Whatever is not in the code of laws, ought not to be law.</q><cite><a href="/databases/#bentham">Jeremy Bentham, Legislator of the World</a></cite><button type="button" class="imr-bnext">Another maxim</button></section>
+<script>(function(){var b=document.currentScript.previousElementSibling,q=b.querySelectorAll(".imr-bq"),i=0;function sw(){q[i].hidden=true;i=(i+1)%q.length;q[i].hidden=false;}b.querySelector(".imr-bnext").addEventListener("click",sw);if(!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches))setInterval(function(){if(!b.matches(":hover"))sw();},9000);})();</script>
+"""
+BENTHAM_STRIP = re.compile(r'<nav class="imr-bentham".*?</nav>\s*<script>\(function\(\)\{var b=document\.currentScript\.previousElementSibling.*?</script>\s*', re.S)
 
 
 def story_block():
@@ -134,7 +212,7 @@ def story_block():
 <div class="wm-who"><span class="wm-k">Who we are</span>
 <p class="wm-l">A small institute in Cianjur, West Java, founded in 2007, working with law lecturers, students and volunteers in Indonesia and abroad.</p>
 <p class="wm-b">We link what we publish to its official source, and we say plainly what is still being checked.</p>
-<a class="btn" href="/people.html" style="background:#1E6B4A">Meet the people →</a></div>
+<a class="btn" href="/people.html">Meet the people →</a></div>
 </div></section>
 """
 
@@ -162,9 +240,11 @@ def warm_home(html):
     # The world map with the case counts follows the hero; then the story and "Who we are".
     journey = '<section class="band"><div class="shead"><h2>Where are you on the journey?'
     if journey in html:
-        html = html.replace(journey, DATA_HEAD + cases + "</section>\n" + story_block() + journey, 1)
+        html = html.replace(journey, BQ + DATA_HEAD + cases + "</section>\n" + story_block() + journey, 1)
     for old, new in COPY:
         html = html.replace(old, new, 1)
+    # On the homepage Bentham moves from the top strip into the large quote above.
+    html = BENTHAM_STRIP.sub("", html, count=1)
     return html
 
 
@@ -206,7 +286,7 @@ def main():
                 n["home"] += 1
             head = text.find("</head>")
             if head >= 0:
-                text = text[:head] + MARK + WARM_CSS + text[head:]
+                text = text[:head] + MARK + WARM_CSS + MAG_CSS + text[head:]
             lang = '<script src="/assets/lang.js'
             if lang in text and "/assets/lang-warm.js" not in text:
                 text = text.replace(lang, '<script src="/assets/lang-warm.js" defer></script>\n' + lang, 1)
