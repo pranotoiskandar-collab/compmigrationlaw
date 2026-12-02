@@ -28,3 +28,11 @@ The 162 Chilean Supreme Court decisions and the Andean regional instruments adde
 Colombia's Constitutional Court (403), Mexico's Supreme Court (Imperva block) and Chamber of Deputies (did not load), Argentina's CSJN search (reCAPTCHA), Peru's gob.pe (HTTP 418), the Dominican Constitutional Tribunal (406) and Costa Rica's Nexus did not open from our browser on 2 December 2026. These are listed for a person in the IMR follow-up document.
 
 `raw/` holds the search results as copied from each official site. The script that turns them into the CSV files is [build/americas-crawl/build_2026_12_02.py](../../../build/americas-crawl/build_2026_12_02.py).
+
+## Published on theimr.org (2 December 2026)
+
+Pranoto's standing rule is to publish new data right away, marked unchecked (same method as the East Asia batch). On 2 December 2026:
+
+- **170 court decisions** went to Court Decisions with status C ("Unverified: unchecked candidate"): Canada 105, Brazil 52, Ecuador 11, and 2 Inter-American Court cases (Habbal v. Argentina; Miskito Divers v. Honduras; the Fireworks Factory case is counted under Brazil). The count went from 3,689 to 3,859. The script is [build/merge-incoming/decisions_americas_2026_12_02.py](../../../build/merge-incoming/decisions_americas_2026_12_02.py), and it lists what was left out and why. In short: 50 Canadian hits were left out (routine work-permit refusals to applicants abroad, passing mentions, provision quotes, Tax Court rows other than Godoy Enriquez, and three Supreme Court cases that are context only), along with Brazil's RE 161243 (not migration), the 2 Brazilian rows already on the site, and the 8 general labour cases from the Inter-American Court.
+- **32 laws** went to [National laws: other regions](https://theimr.org/migration-law/national-laws/) under a new "Americas (outside the United States)" heading. Script: [build/merge-incoming/laws_americas_2026_12_02.py](../../../build/merge-incoming/laws_americas_2026_12_02.py).
+- **11 regional instruments** went to the Migration Law Atlas regional tier: the IACHR resolutions and report, the MERCOSUR instruments, Andean Decision 503 and the OAS Convention against Racism. The CARICOM row was already there. Script: [build/merge-incoming/regional_americas_2026_12_02.py](../../../build/merge-incoming/regional_americas_2026_12_02.py).

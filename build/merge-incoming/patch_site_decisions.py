@@ -24,7 +24,13 @@ J = (CD / "cd.js").read_text(encoding="utf-8")
 EXTRA = {"MO": ["Macau", "Makau"], "GH": ["Ghana", "Ghana"], "UG": ["Uganda", "Uganda"], "EG": ["Egypt", "Mesir"], "MM": ["Myanmar", "Myanmar"],
          # 2026-11-20 round (Pacific, UN treaty bodies)
          "NR": ["Nauru", "Nauru"], "FJ": ["Fiji", "Fiji"], "VU": ["Vanuatu", "Vanuatu"], "UZ": ["Uzbekistan", "Uzbekistan"],
-         "LY": ["Libya", "Libya"]}
+         "LY": ["Libya", "Libya"],
+         # 2026-12-02 Americas round
+         "HN": ["Honduras", "Honduras"], "GT": ["Guatemala", "Guatemala"], "SV": ["El Salvador", "El Salvador"],
+         "CR": ["Costa Rica", "Kosta Rika"], "HT": ["Haiti", "Haiti"], "PY": ["Paraguay", "Paraguay"],
+         "VE": ["Venezuela", "Venezuela"], "UY": ["Uruguay", "Uruguay"], "JM": ["Jamaica", "Jamaika"],
+         "TT": ["Trinidad and Tobago", "Trinidad dan Tobago"], "BZ": ["Belize", "Belize"], "GY": ["Guyana", "Guyana"],
+         "CU": ["Cuba", "Kuba"]}
 # Ecuador now has a decision of its own (UN Human Rights Committee), so the label no longer names only the advisory request.
 J = J.replace('EC: ["Americas (requested by Ecuador)", "Amerika (atas permintaan Ekuador)"]', 'EC: ["Ecuador", "Ekuador"]')
 for k, v in EXTRA.items():
