@@ -35,9 +35,10 @@
 
 ## South Asia, second attempt (2026-12-02)
 
-- `court-decisions-south-asia-2026-12-02b.csv`: 286 more decisions from official court sites, all `unverified`.
+- `court-decisions-south-asia-2026-12-02b.csv`: 290 more decisions from official court sites, all `unverified`.
   - Islamabad High Court (229): the judgment search works now. Keyword searches (emigration, immigration, refugee, Afghan, smuggling, trafficking, overseas Pakistani, foreign national, citizenship, deport, Exit from Pakistan, Proof of Registration, alien, Foreigners Act) gave 1,267 hits. Kept 229 that mention migration law, refugees, foreigners or citizenship. Exit-control cases (ECL, PCL, blacklist) were kept only when reported.
   - Supreme Court of Nepal (46): Nepal Kanoon Patrika case categories for trafficking (jiu masne bechne; human trafficking and transportation), foreign employment, citizenship, passport and immigration. Only decisions not already on the site. Dates are Bikram Sambat, with the approximate AD year in `date`.
   - Supreme Court of Sri Lanka (9): screened from all 2,799 judgments on the court list by party names (Bureau of Foreign Employment, Controller General of Immigration and Emigration).
   - Supreme Court of the Maldives (2): screened from 726 judgments by their English summaries. Most summaries are in Dhivehi only, so more cases may exist.
-- Still not reachable: Supreme Court of Pakistan (search returns 403), Lahore High Court judgment portal (does not load), Sindh High Court search (request never returns), Supreme Court of India (captcha).
+  - Supreme Court of India (4): its judgment search and the SCR search (scr.sci.gov.in) both need a captcha, and Digital SCR does not load, so these come from the Landmark Judgment Summaries page (126 summaries, 2000-2026, screened by keyword). In re Section 6A of the Citizenship Act is already on the site.
+- Still not reachable: Supreme Court of Pakistan (search returns 403), Lahore High Court judgment portal (does not load), Sindh High Court search (request never returns), Supreme Court of India full judgment search (captcha).
