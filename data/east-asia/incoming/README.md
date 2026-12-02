@@ -21,3 +21,7 @@ New East Asia material waits here for review before it is merged into the East A
 How these were collected, and the scripts that rebuild them, are in [build/east-asia-cases/](../../../build/east-asia-cases/README.md).
 
 Further East Asia laws, decisions and corrections from other projects go in this folder as new CSV files.
+
+## Published 2 December 2026
+
+On Pranoto's decision (2 December 2026), the Taiwan, Korea, Macau and Japan decision files above were published to Court Decisions as unchecked candidates (status C) by `build/merge-incoming/decisions_east_asia_2026_12_02.py`: 1,111 new entries (Taiwan 813, Korea 179, Macau 92, Japan 27). Eight rows were already on the site, and two Taiwan apex judgments that the AI first pass found to be about something other than migrant workers were left out. The files stay here as the record of what was crawled; checking each judgment is still to do (follow-up items 281, 282 and 287).
