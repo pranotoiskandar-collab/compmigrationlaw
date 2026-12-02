@@ -36,3 +36,26 @@ Pranoto's standing rule is to publish new data right away, marked unchecked (sam
 - **170 court decisions** went to Court Decisions with status C ("Unverified: unchecked candidate"): Canada 105, Brazil 52, Ecuador 11, and 2 Inter-American Court cases (Habbal v. Argentina; Miskito Divers v. Honduras; the Fireworks Factory case is counted under Brazil). The count went from 3,689 to 3,859. The script is [build/merge-incoming/decisions_americas_2026_12_02.py](../../../build/merge-incoming/decisions_americas_2026_12_02.py), and it lists what was left out and why. In short: 50 Canadian hits were left out (routine work-permit refusals to applicants abroad, passing mentions, provision quotes, Tax Court rows other than Godoy Enriquez, and three Supreme Court cases that are context only), along with Brazil's RE 161243 (not migration), the 2 Brazilian rows already on the site, and the 8 general labour cases from the Inter-American Court.
 - **32 laws** went to [National laws: other regions](https://theimr.org/migration-law/national-laws/) under a new "Americas (outside the United States)" heading. Script: [build/merge-incoming/laws_americas_2026_12_02.py](../../../build/merge-incoming/laws_americas_2026_12_02.py).
 - **11 regional instruments** went to the Migration Law Atlas regional tier: the IACHR resolutions and report, the MERCOSUR instruments, Andean Decision 503 and the OAS Convention against Racism. The CARICOM row was already there. Script: [build/merge-incoming/regional_americas_2026_12_02.py](../../../build/merge-incoming/regional_americas_2026_12_02.py).
+
+## Round 2 (2 December 2026): Latin America beyond the first batch
+
+Pranoto asked us to look beyond North America, because most of the first batch was Canadian. We went back through a browser to the official court portals:
+
+| File | Rows | What it is |
+|---|---|---|
+| `court-decisions-pe-2026-12-02.csv` | 62 | Peru's Constitutional Tribunal. The searches were: migrants, the Migration Superintendency, the agrarian labour regime, forced labour and labour exploitation, refugees, and migration status. Rows were picked from 224 hits by looking at the parties and the matching terms. |
+| `court-decisions-gt-2026-12-02.csv` | 21 | Guatemala's Constitutional Court: cases that cite the Migration Code (Decree 44-2016). 14 hits whose case sheet shows another subject were left out. |
+| `court-decisions-bo-2026-12-02.csv` | 19 | Bolivia's Plurinational Constitutional Tribunal: decisions on migrant workers, foreigners, refugees and one sugar-cane harvest worker. The topic comes from the excerpt that the search returned. |
+
+The raw search results are in `raw/{pe_tc,gt_cc,bo_tcp}_raw.txt`. The build script is [build/americas-crawl/build_round2_2026_12_02.py](../../../build/americas-crawl/build_round2_2026_12_02.py). All 102 rows were published the same day as unchecked (status C) by [build/merge-incoming/decisions_latam_round2_2026_12_02.py](../../../build/merge-incoming/decisions_latam_round2_2026_12_02.py), which brought the site total to 3,961.
+
+These sources could still not be used on 2 December 2026, and they are listed for a person in the follow-up document:
+
+- Colombia's Constitutional Court returned 403, even through a browser in Taipei.
+- Mexico's SCJN (bj and sjf2) blocked us with Imperva.
+- El Salvador's jurisprudencia.gob.sv blocked us with Cloudflare.
+- Argentina's SAIJ search returned 502, so its backend appears to be down.
+- Uruguay's BJN says a new database is coming.
+- The Dominican Constitutional Tribunal's certificate was invalid.
+- Costa Rica's Nexus did not load.
+- Paraguay's CSJ search works, but "Migraciones" gives 369 hits that are mostly habeas corpus and need a person to screen them.
