@@ -76,7 +76,7 @@ WARM_CSS = """<style id="imr-warm">
 .ed-brand i{border-radius:10px}
 .hc-tiers div{border-radius:14px!important}
 .imr-bentham{background:#24493A!important}
-[data-home=f] .qgrid{gap:14px;border:0!important}
+[data-home=f] .qgrid{grid-gap:14px;gap:14px;border:0!important}
 [data-home=f] .qgrid a{background:#fff;border:1px solid #ECE2CF!important;border-radius:18px;box-shadow:0 2px 12px rgba(80,60,30,.06);padding:22px!important}
 [data-home=f] .stop .dot{box-shadow:0 0 0 6px #F7F0E3}
 [data-home=f] #clinic-cta{background:transparent!important;padding:0!important;margin:8px 0 28px}
@@ -86,7 +86,7 @@ WARM_CSS = """<style id="imr-warm">
 .wm-ill{margin:0}
 .wm-ill img{display:block;width:100%;height:auto;border-radius:22px;box-shadow:0 10px 30px rgba(80,60,30,.14);background:#EFE2CB}
 .wm-ill figcaption{margin:10px 4px 0;font-size:13px;line-height:1.45;color:#5B5446}
-.wm-story{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px;align-items:stretch}
+.wm-story{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);grid-gap:28px;gap:28px;align-items:stretch}
 .wm-story blockquote{margin:0;background:#fff;border-radius:22px;padding:30px 32px;box-shadow:0 2px 14px rgba(80,60,30,.07);border-left:6px solid #E8A93C}
 .wm-story .wm-k{display:block;font-weight:600;margin-bottom:10px;color:#A3502C}
 .wm-story .wm-q{font-size:24px;line-height:1.35;margin:0 0 14px;font-weight:700;color:#23302A}
@@ -98,7 +98,7 @@ WARM_CSS = """<style id="imr-warm">
 .wm-who .wm-b{margin:0 0 18px}
 .imr-cite .imr-cite-lab{text-transform:none!important;letter-spacing:.01em!important}
 .wm-data .hc{max-width:900px;margin:0 auto!important}.wm-data .hc-map,.wm-data .hc-tiers,.wm-data .hc-bar,.wm-data p.hc-legend{max-width:900px}
-@media (max-width:760px){.wm-story{grid-template-columns:minmax(0,1fr);gap:16px}.wm-story blockquote,.wm-who{padding:22px}.wm-story .wm-q{font-size:20px}[data-home=f] #clinic-cta>.w{border-radius:20px;padding:24px 20px!important;margin:0 12px}}
+@media (max-width:760px){.wm-story{grid-template-columns:minmax(0,1fr);grid-gap:16px;gap:16px}.wm-story blockquote,.wm-who{padding:22px}.wm-story .wm-q{font-size:20px}[data-home=f] #clinic-cta>.w{border-radius:20px;padding:24px 20px!important;margin:0 12px}}
 </style>"""
 
 # One short, hand-written story per Case of the month (newest first). Each must be a real,
