@@ -128,9 +128,16 @@ HERO_NEW = """<section class="hero split wm-hero">
 # headlines in Libre Caslon Display (one 25 KB file, OFL), Figtree stays for text and labels;
 # the name as a wordmark instead of the IMR square; quiet outline buttons; hairline rubrics;
 # open, box-free sections on the homepage; Bentham as a large rotating quote on the homepage.
+TEXT = "'Libre Caslon Text',Georgia,'Times New Roman',serif"
 SERIF = "'Libre Caslon Display',Georgia,'Times New Roman',serif"
 MAG_CSS = """<style id="imr-mag">
 @font-face{font-family:'Libre Caslon Display';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/libre-caslon-display-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Libre Caslon Text';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/libre-caslon-text-400-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Libre Caslon Text';font-style:normal;font-weight:700;font-display:swap;src:url(/assets/fonts/libre-caslon-text-700-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Libre Caslon Text';font-style:italic;font-weight:400;font-display:swap;src:url(/assets/fonts/libre-caslon-text-italic-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+main p,main li,main dd,main dt,main blockquote,main summary,.wm-who p,.clinic p{font-family:TEXT!important}
+main p,main li,main dd{line-height:1.6}
+main table p,main table li,main form p,main form li,main nav li,main .menu,main .src,main p.src,main .hc-sub,main p.hc-sub,main .hc-legend,main p.hc-legend,main .meter,main .what,main p.what,main .ans,main .lk,main .stop ul li,main .list small,main .imr-cite p,main .imr-cite li,main .wm-act,main p.wm-act,main figcaption p,main [data-noserif] p,main details.imr-plain p{font-family:'Figtree',system-ui,sans-serif!important}
 main h1,main h2,.hero h1,.shead h2,.wm-q,.qgrid .q,.hc-cap,.mag-bq q{font-family:SERIF!important;font-weight:400!important;letter-spacing:-.005em!important;font-synthesis:none}
 main h1{line-height:1.08}
 .ed-brand>i{display:none!important}
@@ -194,7 +201,7 @@ main h1{line-height:1.08}
 [data-home=f] .qgrid>a,[data-home=f] .qgrid>a:first-child{border-left:0!important;border-top:1px solid #C9B898!important;padding:18px 0!important}
 .mag-bq{margin:36px 0 0}
 }
-</style>""".replace("SERIF", SERIF)
+</style>""".replace("SERIF", SERIF).replace("TEXT", TEXT)
 
 BQ = """<section class="mag-bq" aria-label="Jeremy Bentham"><q class="imr-bq">Every man his own lawyer!</q><q class="imr-bq" hidden>Whatever is not in the code of laws, ought not to be law.</q><cite><a href="/databases/#bentham">Jeremy Bentham, Legislator of the World</a></cite><button type="button" class="imr-bnext">Another maxim</button></section>
 <script>(function(){var b=document.currentScript.previousElementSibling,q=b.querySelectorAll(".imr-bq"),i=0;function sw(){q[i].hidden=true;i=(i+1)%q.length;q[i].hidden=false;}b.querySelector(".imr-bnext").addEventListener("click",sw);if(!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches))setInterval(function(){if(!b.matches(":hover"))sw();},9000);})();</script>
