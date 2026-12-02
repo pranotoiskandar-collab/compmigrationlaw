@@ -28,7 +28,7 @@ Run `python3 build/east-asia-cases/build_candidates.py` and then `python3 build/
 | Japan | courts.go.jp judgment search | 9 terms (出入国管理及び難民認定法, 難民, 退去強制, 在留資格, 技能実習 …) | Intellectual property cases dropped. Farm flags come from titles only. |
 | Hong Kong | HKLII | "non-refoulement", "foreign domestic helper", "deportation order", "removal order", "right of abode", "trafficking" | HKLII shows at most 2,500 results per search, so the non-refoulement list holds the most recent 2,500 (from 2021). Many "domestic helper" hits are non-refoulement claims by former helpers. |
 | Macau | court.gov.mo | 11 subject terms (居留許可, 驅逐出境, 非本地勞工 …) in the Court of Final Appeal; residence and expulsion only in the Court of Second Instance | Partial: the site's search stopped answering during the Second Instance crawl. |
-| Taiwan | Judicial Yuan | not crawled | Bots are disallowed; the open-data bulk files must be downloaded by hand and filtered. |
+| Taiwan | Judicial Yuan (judgment.judicial.gov.tw) | 16 searches on 2 December 2026 (外籍漁工, 境外僱用, 人口販運&勞力剝削, 家庭看護工, 轉換雇主&就業服務法, 仲介費&外籍勞工, 移工&職業災害, 外國人&收容&驅逐出國, 難民 …), results sorted by court level, at most 20 pages each | The site has no robots.txt (the address returns an error page). Listing pages only, read in the Claude app's browser with pauses between pages. 2,235 hits were filtered by the court's cause line to 821; personal-injury suits where a caregiver appears only as a cost item were dropped. Script: `round2_2026_12_02.py`. |
 | Mongolia | shuukh.mn | not crawled | |
 | China | China Judgements Online | not crawled | Requires login and forbids scraping. |
 
