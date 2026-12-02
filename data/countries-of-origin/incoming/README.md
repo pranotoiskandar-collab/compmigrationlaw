@@ -32,3 +32,12 @@
 - `court-decisions-south-asia-2026-12-02.csv`: 42 new decisions found on official court sites, all `unverified`. Sri Lanka Court of Appeal (13, from the yearly judgment lists 2010-2026, screened by keyword), Peshawar High Court (28: Afghan refugees and Proof of Registration cards, citizenship, the Emigration Ordinance, migrant smuggling, exit controls), Supreme Court of Bangladesh (1). Cases already on the site were left out.
 - `laws-in-2026-12-02.csv`: two Indian central Acts from India Code (Immoral Traffic (Prevention) Act 1956; Bharatiya Nyaya Sanhita 2023).
 - Not reachable from here: Supreme Court of Pakistan search (403), Sindh High Court (timeouts), Islamabad High Court (404), Supreme Court of India and eCourts judgment search (captcha or refused). These are listed in the follow-up document for a manual check.
+
+## South Asia, second attempt (2026-12-02)
+
+- `court-decisions-south-asia-2026-12-02b.csv`: 286 more decisions from official court sites, all `unverified`.
+  - Islamabad High Court (229): the judgment search works now. Keyword searches (emigration, immigration, refugee, Afghan, smuggling, trafficking, overseas Pakistani, foreign national, citizenship, deport, Exit from Pakistan, Proof of Registration, alien, Foreigners Act) gave 1,267 hits. Kept 229 that mention migration law, refugees, foreigners or citizenship. Exit-control cases (ECL, PCL, blacklist) were kept only when reported.
+  - Supreme Court of Nepal (46): Nepal Kanoon Patrika case categories for trafficking (jiu masne bechne; human trafficking and transportation), foreign employment, citizenship, passport and immigration. Only decisions not already on the site. Dates are Bikram Sambat, with the approximate AD year in `date`.
+  - Supreme Court of Sri Lanka (9): screened from all 2,799 judgments on the court list by party names (Bureau of Foreign Employment, Controller General of Immigration and Emigration).
+  - Supreme Court of the Maldives (2): screened from 726 judgments by their English summaries. Most summaries are in Dhivehi only, so more cases may exist.
+- Still not reachable: Supreme Court of Pakistan (search returns 403), Lahore High Court judgment portal (does not load), Sindh High Court search (request never returns), Supreme Court of India (captcha).
