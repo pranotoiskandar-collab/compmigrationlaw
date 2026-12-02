@@ -146,6 +146,8 @@ main h1{line-height:1.08}
 .btn,a.btn,.ed-navrow>nav>a.cta-clinic,.go a.help{background:transparent!important;color:#2E2116!important;border:1.5px solid #2E2116!important;border-radius:2px!important;box-shadow:none!important;font-weight:600!important}
 .btn:hover,a.btn:hover,.ed-navrow>nav>a.cta-clinic:hover,.go a.help:hover,.btn:focus-visible,.ed-navrow>nav>a.cta-clinic:focus-visible{background:#2E2116!important;color:#FBF6EC!important}
 .ed-navrow>nav>a.cta-clinic{padding:8px 14px!important}
+.gp-copy,.gp-btn,a.gp-btn{background:transparent!important;color:#2E2116!important;border:1.5px solid #2E2116!important;border-radius:2px!important;box-shadow:none!important;font-family:'Figtree',system-ui,sans-serif!important;font-weight:600!important}
+.gp-copy:hover,.gp-btn:hover,.gp-copy:focus-visible,.gp-btn:focus-visible{background:#2E2116!important;color:#FBF6EC!important}
 #clinic-cta .btn{border-color:#FBF6EC!important;color:#FBF6EC!important}
 #clinic-cta .btn:hover,#clinic-cta .btn:focus-visible{background:#FBF6EC!important;color:#2E2116!important}
 .wm-link{display:inline-block;padding:12px 4px;color:#2E2116!important;font-weight:600;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1.5px}
@@ -250,8 +252,15 @@ footer .imr-foot-ai a{color:#E9DECB!important;text-underline-offset:3px}
 </style>""".replace("SERIF", SERIF).replace("TEXT", TEXT)
 
 
+# A few pages (the Atlas, the thank-you pages) had only a one-line footer; they get the full one.
+FOOT_SHORT = re.compile(r'<footer class="imr-foot-ai"[^>]*><div[^>]*><span>Institute for Migrant Rights</span>\s*·\s*(.*?)</div></footer>', re.S)
+
+
 def warm_footer(html):
-    return FOOT_GRID.sub(FOOT_NEW, html, count=1)
+    html, n = FOOT_GRID.subn(FOOT_NEW, html, count=1)
+    if not n:
+        html = FOOT_SHORT.sub(lambda m: '<footer>' + FOOT_NEW + '<div class="imr-foot-ai" style="max-width:1120px;margin:32px auto 0;padding:0 24px;font-size:14px"><p style="margin:0;padding-top:16px;border-top:1px solid #5B5446">' + m.group(1) + '</p></div></footer>', html, count=1)
+    return html
 
 
 def story_block():
