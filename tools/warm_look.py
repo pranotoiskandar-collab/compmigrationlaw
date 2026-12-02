@@ -96,6 +96,7 @@ WARM_CSS = """<style id="imr-warm">
 .wm-who .wm-k{color:#1E6B4A}
 .wm-who .wm-l{font-size:19px;line-height:1.45;margin:0 0 14px;color:#23302A}
 .wm-who .wm-b{margin:0 0 18px}
+.imr-cite .imr-cite-lab{text-transform:none!important;letter-spacing:.01em!important}
 .wm-data .hc{max-width:900px;margin:0 auto!important}.wm-data .hc-map,.wm-data .hc-tiers,.wm-data .hc-bar,.wm-data p.hc-legend{max-width:900px}
 @media (max-width:760px){.wm-story{grid-template-columns:minmax(0,1fr);gap:16px}.wm-story blockquote,.wm-who{padding:22px}.wm-story .wm-q{font-size:20px}[data-home=f] #clinic-cta>.w{border-radius:20px;padding:24px 20px!important;margin:0 12px}}
 </style>"""
@@ -167,11 +168,25 @@ def warm_home(html):
     return html
 
 
-def warm_text(path, text):
+# Blocks that tools/cite_blocks.py owns: left byte-for-byte as it writes them, so that
+# "cite_blocks.py --check" still passes on the built site. WARM_CSS restyles them instead.
+OWNED = re.compile(r"<!-- imr-cite(?:as)?:start -->.*?<!-- imr-cite(?:as)?:end -->", re.S)
+
+
+def warm_part(path, text):
     text = HEX.sub(warm_hex, text)
     if path.suffix in (".html", ".css", ".js"):
         text = sentence_case(text)
     return text
+
+
+def warm_text(path, text):
+    out, last = [], 0
+    for m in OWNED.finditer(text) if path.suffix == ".html" else ():
+        out += [warm_part(path, text[last:m.start()]), m.group(0)]
+        last = m.end()
+    out.append(warm_part(path, text[last:]))
+    return "".join(out)
 
 
 def main():
