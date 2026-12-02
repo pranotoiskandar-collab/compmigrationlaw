@@ -37,3 +37,7 @@ robots.txt was checked for every site on 17 November 2026. The sites cannot be r
 ## Farmworker view
 
 `farm_terms` marks cases whose title (or targeted search) involves farm, livestock or fishing work. Titles rarely say so, so this flag misses most farm cases; a full-text pass over the judgments is the next step.
+
+## Korea, 2 December 2026 (law.go.kr retry)
+
+law.go.kr refuses connections from the cloud, so the search was run in a browser on oto's computer. Precedent search: GET `/LSW/precSc.do?menuId=7&subMenuId=47&tabMenuId=213&outmax=50&pg=N&query=...`, paging until no new results; each decision's permanent link is `/LSW/precInfoP.do?precSeq=N`. The exported list is `data/east-asia/incoming/raw/kr_lawgokr_2026-12-02.txt`; `kr_lawgokr_2026-12-02.py` turns it into `court-decisions-kr-2026-12-02.csv`. Laws were looked up one by one at `/법령/<name>` and are linked by `lsInfoP.do?lsiSeq=N`.
