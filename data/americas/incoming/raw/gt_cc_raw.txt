@@ -1,0 +1,27 @@
+# Guatemala, Corte de Constitucionalidad. Source: consultajur.cc.gob.gt (Texto libre en sentencias), 2026-12-02.
+# Search "Código de Migración" (35 hits). The case sheet (ficha jurisprudencial, wfAtributos.aspx) gives a description only for recent cases.
+# Kept: cases whose description concerns migration or that have no description yet (listing only). Left out: 14 cases whose description
+# shows another subject (airline fees, criminal cassation, labour suits brought by the State, environmental permits, civil nullity).
+# A separate search "migrantes+trabajadores" (48 hits, mostly the Court's own human rights standards pages) gave no case with a usable description.
+# ficha id ¦ expediente ¦ date (d/m/yyyy) ¦ type ¦ PDF ¦ description from the case sheet
+836590 ¦ 6351-2016, 6362-2016 y 6371-2016 ¦ 16/08/2017 ¦ Amparo en Única Instancia ¦ https://jurisprudencia.cc.gob.gt/Sentencias/836590.6351-2016.pdf ¦
+838147 ¦ 1972-2017 ¦ 30/01/2018 ¦ Inconstitucionalidad de Carácter General ¦ https://jurisprudencia.cc.gob.gt/Sentencias/838147.1972-2017.pdf ¦
+838790 ¦ 1975-2017 ¦ ¦ Opinión Consultiva ¦ https://jurisprudencia.cc.gob.gt/Sentencias/838790.1975-2017.pdf ¦
+841009 ¦ 3239-2017 ¦ 29/01/2019 ¦ Inconstitucionalidad de Carácter General ¦ https://jurisprudencia.cc.gob.gt/Sentencias/841009.3239-2017.pdf ¦
+845332 ¦ 4205-2018 y 4234-2018 ¦ 24/06/2020 ¦ Amparo en Única Instancia ¦ https://jurisprudencia.cc.gob.gt/Sentencias/845332.4205-2018 y 4234-2018.pdf ¦
+845347 ¦ 1532-2020 ¦ 25/06/2020 ¦ Apelación de Sentencia de Amparo ¦ https://jurisprudencia.cc.gob.gt/Sentencias/845347.1532-2020.pdf ¦
+845357 ¦ 5426-2019 ¦ 25/06/2020 ¦ Inconstitucionalidad de Carácter General ¦ https://jurisprudencia.cc.gob.gt/Sentencias/845357.5426-2019.pdf ¦
+845726 ¦ 6515-2019 ¦ 27/07/2020 ¦ Apelación de Sentencia de Amparo ¦ https://jurisprudencia.cc.gob.gt/Sentencias/845726.6515-2019.pdf ¦
+846223 ¦ 5364-2018 ¦ 29/09/2020 ¦ Amparo en Única Instancia ¦ https://jurisprudencia.cc.gob.gt/Sentencias/846223.5364-2018.pdf ¦
+847376 ¦ 4480-2020 ¦ 1/06/2021 ¦ Apelación de Sentencia de Amparo ¦ https://jurisprudencia.cc.gob.gt/Sentencias/847376.4480-2020.pdf ¦
+847524 ¦ 152-2020 ¦ 1/07/2021 ¦ Inconstitucionalidad de Carácter General ¦ https://jurisprudencia.cc.gob.gt/Sentencias/847524.152-2020.pdf ¦
+847821 ¦ 417-2019 ¦ 11/08/2021 ¦ Amparo en Única Instancia ¦ https://jurisprudencia.cc.gob.gt/Sentencias/847821.417-2019.pdf ¦
+847962 ¦ 3829-2019, 3849-2019, 3881-2019, 4113-2019, 4116-2019 y 4129-2019 ¦ 31/08/2021 ¦ Amparo en Única Instancia ¦ https://jurisprudencia.cc.gob.gt/Sentencias/847962.3829-2019, 3849-2019, 3881-2019, 4113-2019, 4116-2019 y 4129-2019.pdf ¦
+848589 ¦ 4077-2021 ¦ 11/11/2021 ¦ Apelación de Sentencia de Amparo ¦ https://jurisprudencia.cc.gob.gt/Sentencias/848589.4077-2021.pdf ¦
+849098 ¦ 4094-2021 ¦ 3/02/2022 ¦ Apelación de Sentencia de Amparo ¦ https://jurisprudencia.cc.gob.gt/Sentencias/849098.4094-2021.pdf ¦
+849118 ¦ 4129-2021 ¦ 7/02/2022 ¦ Apelación de Sentencia de Amparo ¦ https://jurisprudencia.cc.gob.gt/Sentencias/849118.4129-2021.pdf ¦
+849147 ¦ 4228-2021 ¦ 15/11/2021 ¦ Apelación de Sentencia de Amparo ¦ https://jurisprudencia.cc.gob.gt/Sentencias/849147.4228-2021.pdf ¦
+849285 ¦ 4501-2021 ¦ 22/02/2022 ¦ Inconstitucionalidad de Carácter General ¦ https://jurisprudencia.cc.gob.gt/Sentencias/849285.4501-2021.pdf ¦
+849671 ¦ 5978-2021 ¦ 31/03/2022 ¦ Apelación de Sentencia de Amparo ¦ https://jurisprudencia.cc.gob.gt/Sentencias/849671.5978-2021.pdf ¦
+850326 ¦ 6698-2021 ¦ 30/08/2022 ¦ Apelación de Sentencia de Amparo ¦ https://jurisprudencia.cc.gob.gt/Sentencias/850326.6698-2021.pdf ¦
+852273 ¦ 3975-2022 ¦ 14/06/2023 ¦ Apelación de Sentencia de Amparo ¦ https://jurisprudencia.cc.gob.gt/Sentencias/852273.3975-2022.pdf ¦ Amparo by the Human Rights Ombudsman (Procurador de los Derechos Humanos) against the National Migration Authority for failing to decide refugee status applications within the constitutional time limit.
