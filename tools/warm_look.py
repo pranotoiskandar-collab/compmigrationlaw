@@ -135,9 +135,9 @@ MAG_CSS = """<style id="imr-mag">
 @font-face{font-family:'Libre Caslon Text';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/libre-caslon-text-400-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:'Libre Caslon Text';font-style:normal;font-weight:700;font-display:swap;src:url(/assets/fonts/libre-caslon-text-700-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:'Libre Caslon Text';font-style:italic;font-weight:400;font-display:swap;src:url(/assets/fonts/libre-caslon-text-italic-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-main p,main li,main dd,main dt,main blockquote,main summary,.wm-who p,.clinic p{font-family:TEXT!important}
-main p,main li,main dd{line-height:1.6}
-main table p,main table li,main form p,main form li,main nav li,main .menu,main .src,main p.src,main .hc-sub,main p.hc-sub,main .hc-legend,main p.hc-legend,main .meter,main .what,main p.what,main .ans,main .lk,main .stop ul li,main .list small,main .imr-cite p,main .imr-cite li,main .wm-act,main p.wm-act,main figcaption p,main [data-noserif] p,main details.imr-plain p{font-family:'Figtree',system-ui,sans-serif!important}
+body p,body li,body dd,body dt,body blockquote,body summary{font-family:TEXT!important}
+main p,main li,main dd,#imr-research p{line-height:1.6}
+body table p,body table li,body form p,body form li,body nav li,body .menu,body .src,body p.src,body .hc-sub,body p.hc-sub,body .hc-legend,body p.hc-legend,body .meter,body .what,body p.what,body .ans,body .lk,body .stop ul li,body .list small,body .imr-cite p,body .imr-cite li,body .wm-act,body p.wm-act,body figcaption p,body [data-noserif] p,body details.imr-plain p,body header p,body header li,body nav li,body .ed-mast li,body .menu p,body .imr-updates p,body .imr-updates li,body .imr-save p,body [role=dialog] p,footer .imr-foot-ai p{font-family:'Figtree',system-ui,sans-serif!important}
 main h1,main h2,.hero h1,.shead h2,.wm-q,.qgrid .q,.hc-cap,.mag-bq q{font-family:SERIF!important;font-weight:400!important;letter-spacing:-.005em!important;font-synthesis:none}
 main h1{line-height:1.08}
 .ed-brand>i{display:none!important}
@@ -207,6 +207,51 @@ BQ = """<section class="mag-bq" aria-label="Jeremy Bentham"><q class="imr-bq">Ev
 <script>(function(){var b=document.currentScript.previousElementSibling,q=b.querySelectorAll(".imr-bq"),i=0;function sw(){q[i].hidden=true;i=(i+1)%q.length;q[i].hidden=false;}b.querySelector(".imr-bnext").addEventListener("click",sw);if(!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches))setInterval(function(){if(!b.matches(":hover"))sw();},9000);})();</script>
 """
 BENTHAM_STRIP = re.compile(r'<nav class="imr-bentham".*?</nav>\s*<script>\(function\(\)\{var b=document\.currentScript\.previousElementSibling.*?</script>\s*', re.S)
+
+
+# Footer (oto, 2026-12-02: footer font and layout to match): the name as a large wordmark,
+# then four columns (help, research, about, contact) under a hairline. Same address, email
+# and phones as before; the small links row (imr-foot-ai) is kept and restyled.
+FOOT_GRID = re.compile(r'<div style="max-width: 1120px; margin: 0 auto; padding: 0 24px; display: grid;[^"]*">\s*<div><p[^>]*>Institute for Migrant Rights</p>.*?</div>\s*(?=<div class="imr-foot-ai")', re.S)
+FOOT_NEW = """<div class="wm-foot">
+<div class="wm-foot-top"><p class="wm-foot-name">Institute for Migrant Rights</p><p class="wm-foot-sub"><span>and IMR Press</span> · <span>Founded in Cianjur in 2007</span></p></div>
+<div class="wm-foot-cols">
+<div><p class="wm-foot-h">Get help</p><ul><li><a href="/legal-clinic/">Prepare a rights communication</a></li><li><a href="/legal-help/">Find free legal help</a></li><li><a href="/rights-checklist/">Know your rights before you go</a></li></ul></div>
+<div><p class="wm-foot-h">Research and data</p><ul><li><a href="/databases/">All databases</a></li><li><a href="/court-decisions/">Court Decisions</a></li><li><a href="/migration-law/">Migration Law Atlas</a></li><li><a href="/publications.html">Publications</a></li></ul></div>
+<div><p class="wm-foot-h">About IMR</p><ul><li><a href="/people.html">People</a></li><li><a href="/volunteer/">Volunteer</a></li><li><a href="/impact/">Our impact</a></li></ul></div>
+<div><p class="wm-foot-h">Contact</p><p data-noi18n>Jl. Amalia Rubini 35, Sayang<br>Cianjur, Jawa Barat 43213<br>Indonesia</p><p><a href="mailto:secretariat@theimr.org" data-noi18n>secretariat@theimr.org</a><br><span data-noi18n>+62 263 271 769<br>+62 263 271 284</span></p></div>
+</div>
+</div>
+"""
+FOOT_CSS = """<style id="imr-foot">
+footer{background:#2A2119!important;color:#E9DECB!important;padding:56px 0 40px!important}
+footer .banana{display:none!important}
+.imr-ridge svg path:last-child{fill:#2A2119}
+.wm-foot{max-width:1120px;margin:0 auto;padding:0 24px}
+.wm-foot-top{padding-bottom:26px;border-bottom:1px solid #5B5446;margin-bottom:28px}
+.wm-foot p.wm-foot-name{margin:0;font-family:SERIF;font-size:40px;font-size:clamp(30px,4.4vw,48px);line-height:1.05;color:#FBF6EC;font-synthesis:none}
+.wm-foot p.wm-foot-sub{margin:8px 0 0;font-family:TEXT;font-style:italic;font-size:17px;color:#D8C9AE}
+.wm-foot-cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-gap:28px;gap:28px}
+.wm-foot-h{margin:0 0 12px!important;font:700 12px/1.3 'Figtree',system-ui,sans-serif!important;letter-spacing:.14em;text-transform:uppercase;color:#C9B898!important}
+.wm-foot ul{list-style:none;margin:0;padding:0}
+.wm-foot li{margin:0 0 9px}
+.wm-foot li a,.wm-foot p{font-family:TEXT;font-size:16px;line-height:1.55;color:#E9DECB}
+.wm-foot p{margin:0 0 10px}
+.wm-foot a{color:#FBF6EC!important;text-decoration:none;border-bottom:1px solid rgba(251,246,236,.28)}
+.wm-foot a:hover,.wm-foot a:focus-visible{border-bottom-color:#FBF6EC}
+.imr-updates button{background:transparent!important;color:#2E2116!important;border:1.5px solid #2E2116!important;border-radius:2px!important}
+.imr-updates button:hover,.imr-updates button:focus-visible{background:#2E2116!important;color:#FBF6EC!important}
+.imr-updates input[type=email]{border-radius:2px!important}
+footer .imr-foot-ai{margin-top:34px!important}
+footer .imr-foot-ai p{border-top-color:#5B5446!important;color:#C9B898!important;font-size:13.5px!important}
+footer .imr-foot-ai a{color:#E9DECB!important;text-underline-offset:3px}
+@media (max-width:900px){.wm-foot-cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:420px){.wm-foot-cols{grid-template-columns:minmax(0,1fr);grid-gap:22px;gap:22px}}
+</style>""".replace("SERIF", SERIF).replace("TEXT", TEXT)
+
+
+def warm_footer(html):
+    return FOOT_GRID.sub(FOOT_NEW, html, count=1)
 
 
 def story_block():
@@ -291,9 +336,10 @@ def main():
             if path == SITE / "index.html" and 'data-home="f"' in text:
                 text = warm_home(text)
                 n["home"] += 1
+            text = warm_footer(text)
             head = text.find("</head>")
             if head >= 0:
-                text = text[:head] + MARK + WARM_CSS + MAG_CSS + text[head:]
+                text = text[:head] + MARK + WARM_CSS + MAG_CSS + FOOT_CSS + text[head:]
             lang = '<script src="/assets/lang.js'
             if lang in text and "/assets/lang-warm.js" not in text:
                 text = text.replace(lang, '<script src="/assets/lang-warm.js" defer></script>\n' + lang, 1)

@@ -22,7 +22,16 @@
 "Let’s start together →": "Mari mulai bersama →",
 "Short answers, from real court cases": "Jawaban singkat dari perkara pengadilan yang nyata",
 "Ship relief at Borobudur, 9th century. Boats like this are thought to have carried people from the archipelago as far as Madagascar. Print, 1899.": "Relief kapal di Borobudur, abad ke-9. Perahu seperti ini diperkirakan membawa orang dari Nusantara hingga ke Madagaskar. Cetakan tahun 1899.",
-"Rijksmuseum, CC0": "Rijksmuseum, CC0"
+"Rijksmuseum, CC0": "Rijksmuseum, CC0",
+"Get help": "Bantuan",
+"Research and data": "Riset dan data",
+"About IMR": "Tentang IMR",
+"All databases": "Semua basis data",
+"Our impact": "Dampak kami",
+"Founded in Cianjur in 2007": "Didirikan di Cianjur pada 2007",
+"Materials": "Bahan ajar",
+"Partner badge": "Lencana mitra",
+"How we check our data": "Cara kami memeriksa data"
 };
   function merge(D) { D.id = D.id || {}; for (var k in A) if (!Object.prototype.hasOwnProperty.call(D.id, k)) D.id[k] = A[k]; return D; }
   if (window.SITE_I18N) { merge(window.SITE_I18N); return; }
