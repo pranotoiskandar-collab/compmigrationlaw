@@ -59,3 +59,7 @@ Portals on this retry:
 | nidcom.gov.ng | The "Diaspora Act" link is still empty. |
 | adala.justice.gov.ma | Still does not finish loading. |
 | rwandalii.org | Legislation only; no judgments. |
+
+## 2026-12-03 (later): GhaLII
+
+Pranoto sent ghalii.org. `court-decisions-ghalii-2026-12-03.csv` (25 Ghanaian decisions on deportation, aliens, nationality, trafficking, immigration offences and migrant workers) was built with `build/africa-crawl/build_ghalii_2026_12_03.py` from `raw-2026-12-03/ghalii_raw.tsv`, after screening about 900 search hits by hand. Regional decisions hosted on GhaLII were left out. Published the same day (status C), with three laws (Citizenship Act 2000, Immigration Service Act 2016, Labour (Domestic Workers) Regulations 2020) added to `data/migration-law/national-laws.csv`. GhaLII document pages showed a Cloudflare check to scripted fetches; the search listing worked.
