@@ -172,6 +172,11 @@
 };
   function merge(D) { D.id = D.id || {}; for (var k in A) if (!Object.prototype.hasOwnProperty.call(D.id, k)) D.id[k] = A[k]; return D; }
   if (window.SITE_I18N) { merge(window.SITE_I18N); return; }
+  // A page dictionary (for example ea-i18n.js) may already be waiting for lang.js: chain onto its setter.
+  var d = Object.getOwnPropertyDescriptor(window, "SITE_I18N");
+  if (d && d.set && d.get) {
+    try { Object.defineProperty(window, "SITE_I18N", {configurable: true, enumerable: true, get: d.get, set: function (v) { d.set.call(window, v); merge(d.get.call(window)); }}); return; } catch (e) {}
+  }
   var cur;
   try { Object.defineProperty(window, "SITE_I18N", {configurable: true, enumerable: true, get: function () { return cur; }, set: function (v) { cur = merge(v || {}); }}); }
   catch (e) { window.SITE_I18N = merge({}); }

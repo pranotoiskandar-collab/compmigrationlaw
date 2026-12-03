@@ -6,6 +6,7 @@
   var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); };
   var ID = function () { return document.documentElement.lang === "id"; };
   var t = function (en, id) { return ID() && id ? id : en; };
+  var tt = function (s) { return ID() && window.IMR_tt ? window.IMR_tt(s) : s; };
   var sname = function (k) { var s = (G.states || []).filter(function (x) { return x.k === k; })[0]; return s ? t(s.n, s.n_id) : k; };
   var fmt = function (n) { return n == null ? "" : Number(n).toLocaleString(ID() ? "id-ID" : "en-GB"); };
   var ISO3 = {SA:"SAU",AE:"ARE",QA:"QAT",KW:"KWT",BH:"BHR",OM:"OMN"};
@@ -28,7 +29,7 @@
     S.forEach(function (s) {
       h += "<tr><td><b>" + esc(t(s.n, s.n_id)) + "</b></td><td>" + pill(FARM[s.farm], FARM_L[s.farm][0], FARM_L[s.farm][1]) + "</td>";
       ["mobility", "minwage", "wps", "union"].forEach(function (k) { var v = s[k], c = lv(v); h += "<td>" + pill(c, LVL[c][0], LVL[c][1]) + "</td>"; });
-      h += "<td>" + treatyPill(s.icescr) + "</td><td>" + treatyPill(s.p29 === "in force 2021" ? "party 2021" : s.p29) + '</td><td class="c g-mono">' + esc(s.heat) + "</td></tr>";
+      h += "<td>" + treatyPill(s.icescr) + "</td><td>" + treatyPill(s.p29 === "in force 2021" ? "party 2021" : s.p29) + '</td><td class="c g-mono">' + esc(tt(s.heat)) + "</td></tr>";
     });
     $("g-glance").innerHTML = h + "</tbody>";
     $("g-legend").innerHTML = ["yes", "partial", "no", "unclear"].map(function (k) { return pill(k, LVL[k][0], LVL[k][1]); }).join(" ") +
@@ -90,7 +91,7 @@
     var F = (G.frameworks || []).filter(function (a) { return a.s === s.k; });
     var nb = F.filter(function (a) { return a.level === "bilateral"; }).length;
     var rows = [
-      [t("General labor law", "UU ketenagakerjaan umum"), esc(s.law)],
+      [t("General labor law", "UU ketenagakerjaan umum"), esc(tt(s.law))],
       [t("Farmworkers", "Buruh tani"), pill(FARM[s.farm], FARM_L[s.farm][0], FARM_L[s.farm][1]) + " " + esc(t(s.farm_t, s.farm_t_id))],
       [t("Domestic workers", "Pekerja rumah tangga"), esc(t(s.dw, s.dw_id))],
       [t("Domestic workers in 2017 (ITUC baseline)", "Pekerja rumah tangga pada 2017 (garis dasar ITUC)"), esc(t(s.dw2017 || "", s.dw2017_id || ""))],
@@ -100,7 +101,7 @@
       [t("Remittances paid abroad", "Remitansi yang dikirim ke luar negeri"), s.remit != null ? "US$ " + s.remit.toFixed(1) + t(" billion in ", " miliar pada ") + s.remit_y + " <span class=\"g-mono\">(World Bank)</span>" : "—"],
       [t("Minimum wage", "Upah minimum"), esc(t(s.mw_t, s.mw_t_id))],
       [t("Wage protection", "Perlindungan upah"), esc(t(s.wps_t, s.wps_t_id))],
-      [t("Summer midday ban", "Larangan kerja siang"), esc(s.heat)],
+      [t("Summer midday ban", "Larangan kerja siang"), esc(tt(s.heat))],
       [t("Where to complain", "Tempat mengadu"), esc(t(s.complaints, s.complaints_id))],
       [t("Instruments on record", "Instrumen tercatat"), F.length ? fmt(F.length) + " " + t("in total, of which " + nb + " bilateral", "total, " + nb + " di antaranya bilateral") + ' · <a href="#agreements" data-fs="' + s.k + '">' + t("see the list", "lihat daftar") + "</a>" : t("Being compiled", "Sedang dihimpun")]
     ];
@@ -151,7 +152,7 @@
   var FEAT = {farm:["Farmworkers under labor law","Buruh tani dalam UU ketenagakerjaan"], mobility:["Change jobs without consent","Pindah kerja tanpa izin"], minwage:["Minimum wage for migrants","Upah minimum bagi migran"], wps:["Wage protection","Perlindungan upah"], union:["Unions allowed","Serikat pekerja"], icescr:["ICESCR","ICESCR"], p29:["ILO forced labor protocol","Protokol kerja paksa ILO"], heat:["Summer midday ban","Larangan siang musim panas"]};
   function cellVal(st, f) {
     if (f === "farm") return t(FARM_L[st.farm][0], FARM_L[st.farm][1]);
-    if (f === "heat") return st.heat;
+    if (f === "heat") return tt(st.heat);
     if (f === "icescr" || f === "p29") return st[f];
     var c = lv(st[f]); return t(LVL[c][0], LVL[c][1]);
   }
@@ -204,10 +205,10 @@
     if (D.sectors && D.sectors.length) {
       var mx = Math.max.apply(null, D.sectors.map(function (x) { return x[1]; })), sum = D.sectors.reduce(function (a, x) { return a + x[1]; }, 0);
       h += '<h3 style="font-weight:500;font-size:22px;margin:22px 0 8px">' + esc(t(D.sec_title || "Employed non-nationals by sector", D.sec_title_id || "Pekerja bukan warga negara menurut sektor")) + ' <span class="g-mono">' + esc(D.sec_year || "") + '</span></h3><div class="g-bars">' +
-        D.sectors.map(function (x) { var hi = /agri|farm|fish|pertanian/i.test(x[0]); return '<div class="g-bar"><span>' + esc(t(x[0], x[2])) + '</span><span class="tr"><span class="fl' + (hi ? " hi" : "") + '" style="width:' + (100 * x[1] / mx).toFixed(1) + '%"></span></span><span class="v">' + (100 * x[1] / sum).toFixed(0) + "%</span></div>"; }).join("") + "</div>";
+        D.sectors.map(function (x) { var hi = /agri|farm|fish|pertanian/i.test(x[0]); return '<div class="g-bar"><span>' + esc(t(x[0], x[2] || tt(x[0]))) + '</span><span class="tr"><span class="fl' + (hi ? " hi" : "") + '" style="width:' + (100 * x[1] / mx).toFixed(1) + '%"></span></span><span class="v">' + (100 * x[1] / sum).toFixed(0) + "%</span></div>"; }).join("") + "</div>";
     }
     if (D.origins && D.origins.length) {
-      h += '<p class="g-note">' + t("Largest nationalities: ", "Kewarganegaraan terbanyak: ") + esc(D.origins.join(", ")) + "</p>";
+      h += '<p class="g-note">' + t("Largest nationalities: ", "Kewarganegaraan terbanyak: ") + esc(D.origins.map(tt).join(", ")) + "</p>";
     }
     h += '<p class="g-note">' + t("Source: ", "Sumber: ") + (D.src || []).map(function (x) { return '<a href="' + esc(x[1]) + '">' + esc(x[0]) + "</a>"; }).join("; ") + "</p>";
     $("g-demog").innerHTML = h;
@@ -255,7 +256,7 @@
     $("g-acount").textContent = fmt(R.length) + t(" of ", " dari ") + fmt(G.frameworks.length) + t(" instruments", " instrumen");
     $("g-atable").innerHTML = "<thead><tr><th>" + t("Gulf state", "Negara Teluk") + "</th><th>" + t("Partner", "Mitra") + "</th><th>" + t("Instrument", "Instrumen") + "</th><th>" + t("Level", "Tingkat") + "</th><th>" + t("Nature", "Sifat") + "</th><th>" + t("Signed / ratified", "Ditandatangani / diratifikasi") + "</th><th>" + t("In force", "Berlaku") + "</th></tr></thead><tbody>" +
       R.map(function (a) {
-        return "<tr><td class=\"c\">" + esc(sname(a.s)) + "</td><td>" + esc(a.partner) + "</td><td>" + (a.url ? '<a href="' + esc(a.url) + '">' + esc(a.title) + "</a>" : esc(a.title)) + (a.scope ? '<br><span class="g-mono">' + esc(a.scope) + "</span>" : "") + '</td><td class="c">' + esc(lname(LEVELS, a.level)) + "</td><td>" + esc(lname(NATURES, a.nature)) + '</td><td class="c g-mono">' + esc(a.signed || "") + '</td><td class="c g-mono">' + esc(a.in_force || "") + "</td></tr>";
+        return "<tr><td class=\"c\">" + esc(sname(a.s)) + "</td><td>" + esc(tt(a.partner)) + "</td><td>" + (a.url ? '<a href="' + esc(a.url) + '">' + esc(tt(a.title)) + "</a>" : esc(tt(a.title))) + (a.scope ? '<br><span class="g-mono">' + esc(tt(a.scope)) + "</span>" : "") + '</td><td class="c">' + esc(lname(LEVELS, a.level)) + "</td><td>" + esc(lname(NATURES, a.nature)) + '</td><td class="c g-mono">' + esc(tt(a.signed || "")) + '</td><td class="c g-mono">' + esc(tt(a.in_force || "")) + "</td></tr>";
       }).join("") + "</tbody>";
   }
   function agreements() { amap(); atools(); alist(); }
@@ -284,7 +285,7 @@
     var LK = {text: t("text", "teks"), db: t("database", "basis data"), glmm: "GLMM (secondary)", guidance: t("official guidance", "panduan resmi")};
     $("g-ltable").innerHTML = "<thead><tr><th>" + t("Gulf state", "Negara Teluk") + "</th><th>" + t("Instrument", "Instrumen") + "</th><th>" + t("Year", "Tahun") + "</th><th>" + t("Type", "Jenis") + "</th><th>" + t("Topic", "Topik") + "</th><th>" + t("Who it covers", "Siapa yang dicakup") + "</th><th>" + t("Link", "Tautan") + "</th></tr></thead><tbody>" +
       R.map(function (r) {
-        return '<tr><td class="c">' + esc(sname(r.s)) + "</td><td>" + esc(r.title) + (r.no ? '<br><span class="g-mono">' + esc(r.no) + "</span>" : "") + (r.orig ? '<br><span dir="rtl" lang="ar">' + esc(r.orig) + "</span>" : "") + '</td><td class="c g-mono">' + esc(r.year) + (r.amended ? "<br>" + t("amended ", "diubah ") + esc(r.amended) : "") + "</td><td>" + esc(lname(LTYP, r.type)) + "</td><td>" + esc(lname(LTOP, r.topic)) + "</td><td>" + esc(r.groups) + '</td><td class="c">' + (r.url ? '<a href="' + esc(r.url) + '">' + esc(LK[r.link] || r.link) + "</a>" : "") + (r.checked === "yes" ? "" : '<br><span class="g-mono">' + t("unchecked", "belum dicek") + "</span>") + "</td></tr>";
+        return '<tr><td class="c">' + esc(sname(r.s)) + "</td><td>" + (tt(r.title) !== r.title ? "<b>" + esc(tt(r.title)) + "</b> (" + esc(r.title) + ")" : esc(r.title)) + (r.no ? '<br><span class="g-mono">' + esc(r.no) + "</span>" : "") + (r.orig ? '<br><span dir="rtl" lang="ar">' + esc(r.orig) + "</span>" : "") + '</td><td class="c g-mono">' + esc(r.year) + (r.amended ? "<br>" + t("amended ", "diubah ") + esc(r.amended) : "") + "</td><td>" + esc(lname(LTYP, r.type)) + "</td><td>" + esc(lname(LTOP, r.topic)) + "</td><td>" + esc(tt(r.groups)) + '</td><td class="c">' + (r.url ? '<a href="' + esc(r.url) + '">' + esc(LK[r.link] || r.link) + "</a>" : "") + (r.checked === "yes" ? "" : '<br><span class="g-mono">' + t("unchecked", "belum dicek") + "</span>") + "</td></tr>";
       }).join("") + "</tbody>";
   }
 
@@ -297,7 +298,7 @@
     var mx = R[0].v;
     $("g-corr").innerHTML = R.map(function (r) {
       var n = (G.frameworks || []).filter(function (a) { return a.s === curC && a.level === "bilateral" && a.partner === r.o; }).length;
-      return '<div class="g-bar"><span>' + esc(r.o) + (n ? ' <span class="g-mono" title="' + t("bilateral instruments", "instrumen bilateral") + '">· ' + n + "</span>" : "") + '</span><span class="tr"><span class="fl' + (n ? " hi" : "") + '" style="width:' + (100 * r.v / mx).toFixed(1) + '%"></span></span><span class="v">' + (r.v >= 1e6 ? (r.v / 1e6).toFixed(1) + "M" : Math.round(r.v / 1e3) + "k") + "</span></div>";
+      return '<div class="g-bar"><span>' + esc(tt(r.o)) + (n ? ' <span class="g-mono" title="' + t("bilateral instruments", "instrumen bilateral") + '">· ' + n + "</span>" : "") + '</span><span class="tr"><span class="fl' + (n ? " hi" : "") + '" style="width:' + (100 * r.v / mx).toFixed(1) + '%"></span></span><span class="v">' + (r.v >= 1e6 ? (r.v / 1e6).toFixed(1) + "M" : Math.round(r.v / 1e3) + "k") + "</span></div>";
     }).join("") + '<p class="g-note">' + t("The number after a country is how many bilateral instruments are on record.", "Angka setelah nama negara adalah jumlah instrumen bilateral yang tercatat.") + (function () { var s = (G.states || []).filter(function (x) { return x.k === curC; })[0]; return s && s.remit != null ? " " + t("Remittances paid from this state in ", "Remitansi yang dikirim dari negara ini pada ") + s.remit_y + ": US$ " + s.remit.toFixed(1) + t(" billion (World Bank). Income gaps and origin conditions per corridor are in the corridor tests below.", " miliar (World Bank). Kesenjangan pendapatan dan kondisi negara asal per koridor ada di uji koridor di bawah.") : ""; })() + "</p>";
   }
 
