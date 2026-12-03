@@ -6,6 +6,7 @@
   var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); };
   var ID = function () { return document.documentElement.lang === "id"; };
   var t = function (en, id) { return ID() && id ? id : en; };
+  var nt = function (s) { return ID() && window.HV_NOTES_ID && window.HV_NOTES_ID[s] || s; }; // coded notes in Indonesian (hv-notes-id.js)
   var fn = function (v, d) { if (v == null || !isFinite(v)) return "–"; return Number(v).toLocaleString(ID() ? "id-ID" : "en-US", {minimumFractionDigits: d == null ? 2 : d, maximumFractionDigits: d == null ? 2 : d}); };
   var fp = function (p) { return p == null || !isFinite(p) ? "–" : p < 0.001 ? "< 0.001" : fn(p, 3); };
   var S = G.countries || [], CB = G.codebook || [], C = G.codes || {}, R = G.rows || [];
@@ -28,7 +29,7 @@
         var r = row(s.k);
         h += "<tr><td><b>" + esc(t(s.n, s.n_id)) + "</b></td>" + CB.map(function (d) {
           var c = (C[s.k] || {})[d.k] || [], on = sel && sel[0] === s.k && sel[1] === d.k;
-          return '<td class="c"><button type="button" class="g-cell" data-g="' + s.k + '" data-d="' + d.k + '" aria-pressed="' + !!on + '" title="' + esc(c[1] || "") + '">' + pill(c[0]) + "</button></td>";
+          return '<td class="c"><button type="button" class="g-cell" data-g="' + s.k + '" data-d="' + d.k + '" aria-pressed="' + !!on + '" title="' + esc(nt(c[1] || "")) + '">' + pill(c[0]) + "</button></td>";
         }).join("") + '<td class="c g-mono">' + r.expl_index + '</td><td class="c">' + (r.explicit ? t("Explicit", "Eksplisit") : t("Conventional", "Konvensional")) + "</td></tr>";
       });
     });
@@ -138,12 +139,12 @@
       h += '<tr><td colspan="6" style="background:#DCE8E1;font-family:\'Figtree\',monospace;font-size:12.5px">' + esc(t(GRP[g][0], GRP[g][1])).toUpperCase() + "</td></tr>";
       S.filter(function (s) { return s.g === g; }).forEach(function (s) {
         var r = row(s.k), c = HC[s.k] || [];
-        h += "<tr><td><b>" + esc(t(s.n, s.n_id)) + '</b></td><td class="c"><button type="button" class="g-cell" data-h="' + s.k + '" aria-pressed="' + (impSel === s.k) + '" title="' + esc(c[1] || "") + '">' + pill(c[0]) + '</button></td><td class="c g-mono">' + fn(r.acjst) + '</td><td class="c g-mono">' + fn(r.eqprotec) + '</td><td class="c g-mono">' + fn(r.rule) + '</td><td class="c g-mono">' + (r.osce_total_pm != null ? (r.osce_pros_rate == null && r.osce_sent_rate == null ? t("not reported", "tidak dilaporkan") : fn(r.osce_pros_rate, 1) + " · " + fn(r.osce_sent_rate, 1)) : t("not covered", "tidak dicakup")) + "</td></tr>";
+        h += "<tr><td><b>" + esc(t(s.n, s.n_id)) + '</b></td><td class="c"><button type="button" class="g-cell" data-h="' + s.k + '" aria-pressed="' + (impSel === s.k) + '" title="' + esc(nt(c[1] || "")) + '">' + pill(c[0]) + '</button></td><td class="c g-mono">' + fn(r.acjst) + '</td><td class="c g-mono">' + fn(r.eqprotec) + '</td><td class="c g-mono">' + fn(r.rule) + '</td><td class="c g-mono">' + (r.osce_total_pm != null ? (r.osce_pros_rate == null && r.osce_sent_rate == null ? t("not reported", "tidak dilaporkan") : fn(r.osce_pros_rate, 1) + " · " + fn(r.osce_sent_rate, 1)) : t("not covered", "tidak dicakup")) + "</td></tr>";
       });
     });
     $("g-imp").innerHTML = h + "</tbody>";
     var c = impSel && HC[impSel];
-    $("g-impnote").innerHTML = c ? '<div class="g-card" style="margin-top:18px"><h3>' + esc(cname(impSel)) + " · " + t("Hate crime aggravation", "Pemberatan kejahatan kebencian") + "</h3><p>" + pill(c[0]) + " " + esc(c[1]) + '</p><p class="g-mono">' + t("Source: ", "Sumber: ") + esc(c[2]) + (c[3] ? " · " + t("in force since ", "berlaku sejak ") + c[3] : "") + " · " + t("evidence S", "bukti S") + "</p></div>" : '<p class="g-mono" style="margin-top:12px">' + t("Explicit: names nationality, nation, xenophobia or migrant status · General: race, ethnicity, colour, religion or national origin only · None: no general provision. Click a cell for the provision.", "Eksplisit: menyebut kewarganegaraan, bangsa, xenofobia atau status migran · Umum: hanya ras, etnis, warna kulit, agama atau asal kebangsaan · Tidak ada: tidak ada ketentuan umum. Klik sel untuk ketentuannya.") + "</p>";
+    $("g-impnote").innerHTML = c ? '<div class="g-card" style="margin-top:18px"><h3>' + esc(cname(impSel)) + " · " + t("Hate crime aggravation", "Pemberatan kejahatan kebencian") + "</h3><p>" + pill(c[0]) + " " + esc(nt(c[1])) + '</p><p class="g-mono">' + t("Source: ", "Sumber: ") + esc(c[2]) + (c[3] ? " · " + t("in force since ", "berlaku sejak ") + c[3] : "") + " · " + t("evidence S", "bukti S") + "</p></div>" : '<p class="g-mono" style="margin-top:12px">' + t("Explicit: names nationality, nation, xenophobia or migrant status · General: race, ethnicity, colour, religion or national origin only · None: no general provision. Click a cell for the provision.", "Eksplisit: menyebut kewarganegaraan, bangsa, xenofobia atau status migran · Umum: hanya ras, etnis, warna kulit, agama atau asal kebangsaan · Tidak ada: tidak ada ketentuan umum. Klik sel untuk ketentuannya.") + "</p>";
   }
 
   /* ---------- VI. build your own definition ---------- */
@@ -368,14 +369,14 @@
     $("g-states").innerHTML = S.map(function (s) { return '<button type="button" class="g-btn" data-c="' + s.k + '" aria-pressed="' + (s.k === cur) + '">' + esc(t(s.n, s.n_id)) + "</button>"; }).join("");
     var r = row(cur), ic = (G.intl || {})[cur] || [], yn = function (v) { return v == null ? t("Not applicable", "Tidak berlaku") : v ? t("Yes", "Ya") : t("No", "Tidak"); };
     var h = '<div class="g-grid2"><div class="g-card"><h3>' + t("Domestic law", "Hukum nasional") + "</h3>";
-    CB.forEach(function (d) { var c = (C[cur] || {})[d.k] || []; h += '<p class="g-h4">' + esc(t(d.en, d.id)) + " " + pill(c[0]) + "</p><p style=\"margin:0\">" + esc(c[1]) + '</p><p class="g-mono" style="margin:4px 0 0">' + esc(c[2] || "–") + "</p>"; });
+    CB.forEach(function (d) { var c = (C[cur] || {})[d.k] || []; h += '<p class="g-h4">' + esc(t(d.en, d.id)) + " " + pill(c[0]) + "</p><p style=\"margin:0\">" + esc(nt(c[1])) + '</p><p class="g-mono" style="margin:4px 0 0">' + esc(c[2] || "–") + "</p>"; });
     h += '</div><div class="g-card"><h3>' + t("International layer and outcomes", "Lapisan internasional dan hasil") + '</h3><dl class="g-dl">' +
       "<dt>" + t("ICERD party", "Pihak ICERD") + "</dt><dd>" + yn(ic[0]) + "</dd>" +
       "<dt>" + t("ICERD Art. 14 complaints", "Pengaduan Pasal 14 ICERD") + "</dt><dd>" + (ic[1] === null && ic[0] !== null ? t("To check", "Perlu dicek") : yn(ic[1])) + "</dd>" +
       "<dt>" + t("UN migrant workers convention", "Konvensi Pekerja Migran PBB") + "</dt><dd>" + yn(ic[2]) + "</dd>" +
       "<dt>" + t("Regime, 2025 (V-Dem)", "Rezim, 2025 (V-Dem)") + "</dt><dd>" + [t("Closed autocracy", "Otokrasi tertutup"), t("Electoral autocracy", "Otokrasi elektoral"), t("Electoral democracy", "Demokrasi elektoral"), t("Liberal democracy", "Demokrasi liberal")][r.regime] + "</dd>" +
       "<dt>" + t("Party hate speech, 2025", "Ucapan kebencian partai, 2025") + "</dt><dd>" + fn(r.polhate) + " (" + t("change since 2015: ", "perubahan sejak 2015: ") + fn(r.polhate_chg) + ")</dd>" +
-      "<dt>" + t("Hate crime aggravation", "Pemberatan kejahatan kebencian") + "</dt><dd>" + pill((HC[cur] || [])[0]) + " " + esc((HC[cur] || [])[1] || "") + "</dd>" +
+      "<dt>" + t("Hate crime aggravation", "Pemberatan kejahatan kebencian") + "</dt><dd>" + pill((HC[cur] || [])[0]) + " " + esc(nt((HC[cur] || [])[1] || "")) + "</dd>" +
       "<dt>" + t("Access to justice (V-Dem)", "Akses keadilan (V-Dem)") + "</dt><dd>" + fn(r.acjst) + "</dd>" +
       "<dt>" + t("Electoral system", "Sistem pemilu") + "</dt><dd>" + esc(r.system) + "</dd>" +
       "<dt>" + t("Migrants (% of population)", "Migran (% penduduk)") + "</dt><dd>" + fn(r.migstock, 1) + "</dd></dl>";

@@ -102,7 +102,7 @@
     var F = (G.frameworks || []).filter(function (a) { return covers(a, s.k); });
     var L = (G.laws || []).filter(function (x) { return x.s === s.k; });
     var rows = [
-      [t("Main legislation", "Peraturan utama"), esc(s.law)],
+      [t("Main legislation", "Peraturan utama"), esc(tt(s.law))],
       [t("Policy", "Kebijakan"), esc(t(s.policy, s.policy_id))],
       [t("Institutions", "Lembaga"), esc(t(s.inst, s.inst_id))],
       [t("International status", "Status internasional"), esc(t(s.status, s.status_id))],

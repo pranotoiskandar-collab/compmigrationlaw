@@ -107,7 +107,7 @@
     var F = (G.frameworks || []).filter(function (a) { return a.s === s.k; });
     var rows = [
       [t("Focus of this page", "Fokus halaman ini"), esc(t(s.focus, s.focus_id))],
-      [t("Main legislation", "Peraturan utama"), esc(s.law)],
+      [t("Main legislation", "Peraturan utama"), esc(tt(s.law))],
       [t("International status", "Status internasional"), esc(t(s.status, s.status_id))],
       [t("Worker groups coded", "Kelompok pekerja yang dikodekan"), gs.map(function (g) { return "<b>" + esc(t(g.n, g.n_id)) + "</b><br>" + esc(t(g.basis, g.basis_id)) + (g.size && g.size[0] ? '<br><span class="g-mono">' + t("About ", "Sekitar ") + fmt(g.size[0]) + " (" + esc(g.size[1]) + "; " + esc(g.size[2]) + ")</span>" : ""); }).join("<br><br>")],
       [t("Where to complain", "Tempat mengadu"), esc(t(s.complaints, s.complaints_id))],
