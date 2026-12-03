@@ -40,7 +40,7 @@ window.EA = {
      complaints:"Labour Department conciliation; Labour Tribunal and Minor Employment Claims Adjudication Board; Labour Department hotline for helpers; Equal Opportunities Commission; consulates of the sending states.",
      complaints_id:"Konsiliasi Departemen Tenaga Kerja; Pengadilan Perburuhan dan Badan Ajudikasi Klaim Kecil; saluran khusus Departemen Tenaga Kerja untuk PRT; Komisi Kesetaraan Kesempatan; konsulat negara pengirim."},
     {k:"JP", iso3:"JPN", n:"Japan", n_id:"Jepang",
-     focus:"Technical Intern Training (to be replaced by Employment for Skill Development in April 2027) and Specified Skilled Worker", focus_id:"Pemagangan Teknis (diganti Pengembangan Keterampilan Kerja pada April 2027) dan Pekerja Berketerampilan Spesifik",
+     focus:"Technical Intern Training (to be replaced by Employment for Skill Development in April 2027) and Specified Skilled Worker", focus_id:"Pemagangan Teknis (diganti Pengembangan Keterampilan Kerja pada April 2027) dan Pekerja Berketerampilan Khusus",
      law:"Labor Standards Act 1947 (Art. 41 excludes agriculture, livestock and fisheries from working-time rules); Immigration Control and Refugee Recognition Act; Technical Intern Training Act 2016; amending act of June 2024 creating Employment for Skill Development",
      status:"UN and ILO member. Has accepted no UN individual complaints procedure.",
      status_id:"Anggota PBB dan ILO. Belum menerima prosedur pengaduan individu PBB mana pun.",
@@ -174,9 +174,9 @@ window.EA = {
       comp:[2, "OTIT consultation in eight languages; labor inspection offices.", "Organization for Technical Intern Training (official guidance)"],
       res:[1, "Maximum five years as a trainee; may move to Specified Skilled Worker, from which (ii) can lead to permanent residence.", "Immigration Control Act; Immigration Services Agency"],
       fam:[0, "Technical intern training is excluded from the statuses whose families may hold Dependent status.", "Immigration Control Act, Appended Table I(4)"]}},
-    {k:"JP-SSW", s:"JP", n:"Japan · specified skilled workers", n_id:"Jepang · pekerja berketerampilan spesifik",
+    {k:"JP-SSW", s:"JP", n:"Japan · specified skilled workers", n_id:"Jepang · pekerja berketerampilan khusus",
      basis:"Specified Skilled Worker (i) and (ii), created April 2019, in designated fields including fishery and agriculture.",
-     basis_id:"Pekerja Berketerampilan Spesifik (i) dan (ii), dibuat April 2019, di bidang tertentu termasuk perikanan dan pertanian.",
+     basis_id:"Pekerja Berketerampilan Khusus (i) dan (ii), dibuat April 2019, di bidang tertentu termasuk perikanan dan pertanian.",
      size:[390296, "2025", "Immigration Services Agency, end of 2025, via Adnkronos (27 Mar 2026)"],
      codes:{
       lab:[2, "The Labor Standards Act applies.", "Labor Standards Act"],
@@ -280,7 +280,7 @@ window.EA = {
          note:"Foreign workers were close to half of all fishing crew in 2022 (Ministry of Oceans and Fisheries) and about 80% on distant-water vessels. No official count of E-9 fishers by nationality was found. Irregular stay is large: an estimated 188,000 Thai workers were in Korea in 2018, of whom only 66,011 held work permits, which led to a voluntary-return amnesty to March 2019 (Niyomsilpa 2020). Foreign residents rose from under 50,000 in 1990 to about 2 million by the end of 2018 (Wang et al. 2020).", note_id:"Pekerja asing mendekati separuh dari seluruh awak kapal ikan pada 2022 dan sekitar 80% di kapal jarak jauh. Belum ditemukan data resmi nelayan E-9 menurut kewarganegaraan. Jumlah pekerja tanpa dokumen besar: sekitar 188.000 pekerja Thailand berada di Korea pada 2018, hanya 66.011 yang memiliki izin kerja, sehingga diadakan amnesti pulang sukarela hingga Maret 2019 (Niyomsilpa 2020). Penduduk asing naik dari kurang dari 50.000 pada 1990 menjadi sekitar 2 juta pada akhir 2018 (Wang dkk. 2020)."},
     HK: {rows:[["Foreign domestic helpers", "Pekerja rumah tangga asing", 378830, "end 2025"], ["Philippines", "Filipina", 205764, "end 2025"], ["Indonesia", "Indonesia", 163718, "end 2025"]],
          note:"Almost all helpers are women. Figures are from the Immigration Department's open data.", note_id:"Hampir semua PRT adalah perempuan. Angka dari data terbuka Departemen Imigrasi."},
-    JP: {rows:[["All foreign workers", "Semua pekerja asing", 2571037, "Oct 2025"], ["Specified skilled workers", "Pekerja berketerampilan spesifik", 390296, "end 2025"], ["Technical intern trainees", "Peserta pemagangan teknis", 499394, "Oct 2025"]],
+    JP: {rows:[["All foreign workers", "Semua pekerja asing", 2571037, "Oct 2025"], ["Specified skilled workers", "Pekerja berketerampilan khusus", 390296, "end 2025"], ["Technical intern trainees", "Peserta pemagangan teknis", 499394, "Oct 2025"]],
          note:"Vietnam is the largest origin of foreign workers (605,906 in October 2025). Fishery is a small share of both schemes.", note_id:"Vietnam adalah asal pekerja asing terbesar (605.906 pada Oktober 2025). Perikanan adalah bagian kecil dari kedua skema."}
   },
 
@@ -298,7 +298,7 @@ window.EA = {
     ["2016-07", "TW", "Act for Distant Water Fisheries adopted; crew regulations follow in January 2017.", "UU Perikanan Jarak Jauh disahkan; peraturan awak menyusul Januari 2017.", "law"],
     ["2016-11", "TW", "Rule requiring migrant workers to leave Taiwan for one day before a new contract deleted (Employment Service Act Art. 52(4)).", "Aturan wajib keluar Taiwan satu hari sebelum kontrak baru dihapus (UU Layanan Ketenagakerjaan Pasal 52(4)).", "real"],
     ["2017-11", "JP", "Technical Intern Training Act in force; Organization for Technical Intern Training created.", "UU Pemagangan Teknis berlaku; Organisasi Pemagangan Teknis dibentuk.", "partial"],
-    ["2019-04", "JP", "Specified Skilled Worker status introduced, with change of employer allowed within a field.", "Status Pekerja Berketerampilan Spesifik diperkenalkan; boleh pindah majikan dalam bidang yang sama.", "real"],
+    ["2019-04", "JP", "Specified Skilled Worker status introduced, with change of employer allowed within a field.", "Status Pekerja Berketerampilan Khusus diperkenalkan; boleh pindah majikan dalam bidang yang sama.", "real"],
     ["2020-09", "TW", "US Department of Labor adds Taiwan-caught fish to its forced-labor goods list.", "Departemen Tenaga Kerja AS memasukkan ikan tangkapan Taiwan ke daftar barang kerja paksa.", "market"],
     ["2021-04", "KR", "Ratifies ILO C29, C87 and C98 (in force April 2022).", "Meratifikasi ILO C29, C87 dan C98 (berlaku April 2022).", "law"],
     ["2021-05", "KR", "Government-to-government arrangement with Indonesia for fishers on coastal vessels.", "Pengaturan antarpemerintah dengan Indonesia untuk nelayan di kapal pesisir.", "origin"],
@@ -359,7 +359,7 @@ window.EA = {
     JP: {
       args: [
         ["The move from Technical Intern Training to Employment for Skill Development in April 2027 is still being written into ordinances and operating policies: rules on changing employer, fees and supervision can still be shaped.", "Peralihan dari Pemagangan Teknis ke Pengembangan Keterampilan Kerja pada April 2027 masih dituangkan dalam peraturan pelaksana: aturan pindah majikan, biaya dan pengawasan masih bisa dipengaruhi."],
-        ["Labor Standards Act Art. 41 removes working-time limits for agriculture and fisheries, sectors where interns and specified skilled workers are concentrated.", "Pasal 41 UU Standar Ketenagakerjaan menghapus batas waktu kerja untuk pertanian dan perikanan, sektor tempat banyak peserta magang dan pekerja berketerampilan spesifik bekerja."]
+        ["Labor Standards Act Art. 41 removes working-time limits for agriculture and fisheries, sectors where interns and specified skilled workers are concentrated.", "Pasal 41 UU Standar Ketenagakerjaan menghapus batas waktu kerja untuk pertanian dan perikanan, sektor tempat banyak peserta magang dan pekerja berketerampilan khusus bekerja."]
       ],
       avenues: [
         ["Public comment procedures on the implementing ordinances of the 2024 amending act.", "Prosedur komentar publik atas peraturan pelaksana UU perubahan 2024."],

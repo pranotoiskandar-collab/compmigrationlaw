@@ -6,6 +6,8 @@
   var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); };
   var ID = function () { return document.documentElement.lang === "id"; };
   var t = function (en, id) { return ID() && id ? id : en; };
+  var tt = function (s) { return ID() && window.IMR_tt ? window.IMR_tt(s) : s; };
+  var lawT = function (s) { var v = tt(s); return "<b>" + esc(v) + "</b>" + (v !== s ? " (" + esc(s) + ")" : ""); };
   var fmt = function (n) { return n == null ? "" : Number(n).toLocaleString(ID() ? "id-ID" : "en-GB"); };
   var S = G.states || [], GR = G.groups || [], CB = G.codebook || [];
   var stateOf = function (k) { return S.filter(function (x) { return x.k === k; })[0]; };
@@ -171,7 +173,7 @@
     var R = all.filter(function (a) { return (!AF.s || a.s === AF.s || a.s === "ASEAN") && (!AF.level || a.level === AF.level) && (!AF.nature || a.nature === AF.nature) && (!q || (a.partner + " " + a.title + " " + (a.scope || "")).toLowerCase().indexOf(q) >= 0); });
     $("g-acount").textContent = fmt(R.length) + t(" of ", " dari ") + fmt(all.length) + t(" instruments", " instrumen");
     $("g-atable").innerHTML = "<thead><tr><th>" + t("Destination", "Negara tujuan") + "</th><th>" + t("Partner", "Mitra") + "</th><th>" + t("Instrument", "Instrumen") + "</th><th>" + t("Level", "Tingkat") + "</th><th>" + t("Nature", "Sifat") + "</th><th>" + t("Adopted", "Diadopsi") + "</th><th>" + t("In force / ended", "Berlaku / berakhir") + "</th></tr></thead><tbody>" +
-      R.map(function (a) { return '<tr><td class="c">' + esc(sname(a.s)) + "</td><td>" + esc(a.partner) + "</td><td>" + esc(a.title) + (a.scope ? '<br><span class="g-mono">' + esc(a.scope) + "</span>" : "") + '</td><td class="c">' + esc(lname(LEVELS, a.level)) + "</td><td>" + esc(lname(NATURES, a.nature)) + '</td><td class="c g-mono">' + esc(a.signed || "") + '</td><td class="c g-mono">' + esc(a.in_force || "") + "</td></tr>"; }).join("") + "</tbody>";
+      R.map(function (a) { return '<tr><td class="c">' + esc(sname(a.s)) + "</td><td>" + esc(tt(a.partner)) + "</td><td>" + esc(tt(a.title)) + (a.scope ? '<br><span class="g-mono">' + esc(tt(a.scope)) + "</span>" : "") + '</td><td class="c">' + esc(lname(LEVELS, a.level)) + "</td><td>" + esc(lname(NATURES, a.nature)) + '</td><td class="c g-mono">' + esc(a.signed || "") + '</td><td class="c g-mono">' + esc(a.in_force || "") + "</td></tr>"; }).join("") + "</tbody>";
   }
   function memos() {
     $("g-memos").innerHTML = (G.memos || []).map(function (m) { return "<p><b>" + esc(t(m[0], m[1])) + "</b>: " + esc(t(m[2], m[3])) + "</p>"; }).join("");
@@ -197,7 +199,7 @@
     var R = L.filter(function (x) { return (!LF.s || x.s === LF.s) && (!LF.type || x.type === LF.type) && (!q || (x.title + " " + x.orig + " " + x.topic).toLowerCase().indexOf(q) >= 0); });
     $("g-lcount").textContent = fmt(R.length) + t(" of ", " dari ") + fmt(L.length) + t(" laws and instruments", " hukum dan instrumen");
     $("g-ltable").innerHTML = "<thead><tr><th>" + t("Jurisdiction", "Yurisdiksi") + "</th><th>" + t("Title", "Judul") + "</th><th>" + t("Type", "Jenis") + "</th><th>" + t("Adopted", "Diadopsi") + "</th><th>" + t("Last amended", "Perubahan terakhir") + "</th><th>" + t("Relevance", "Relevansi") + "</th><th>" + t("Official text", "Teks resmi") + "</th></tr></thead><tbody>" +
-      R.map(function (x) { return '<tr><td class="c">' + esc(sname(x.s)) + "</td><td><b>" + esc(x.title) + "</b>" + (x.orig ? '<br><span class="g-mono" lang="' + ({MY:"ms", BN:"ms", TH:"th", SG:"en"}[x.s] || "und") + '">' + esc(x.orig) + "</span>" : "") + "</td><td>" + esc(t(LTYPE[x.type][0], LTYPE[x.type][1])) + '</td><td class="c g-mono">' + esc(x.year) + '</td><td class="c g-mono">' + esc(x.amended || "") + "</td><td>" + esc(x.topic) + '</td><td class="c"><a href="' + esc(x.url) + '" rel="noopener">' + (x.link === "text" ? t("Read the text", "Baca teks") : t("Official database", "Basis data resmi")) + "</a></td></tr>"; }).join("") + "</tbody>";
+      R.map(function (x) { return '<tr><td class="c">' + esc(sname(x.s)) + "</td><td>" + lawT(x.title) + (x.orig ? '<br><span class="g-mono" lang="' + ({MY:"ms", BN:"ms", TH:"th", SG:"en"}[x.s] || "und") + '">' + esc(x.orig) + "</span>" : "") + "</td><td>" + esc(t(LTYPE[x.type][0], LTYPE[x.type][1])) + '</td><td class="c g-mono">' + esc(x.year) + '</td><td class="c g-mono">' + esc(x.amended || "") + "</td><td>" + esc(tt(x.topic)) + '</td><td class="c"><a href="' + esc(x.url) + '" rel="noopener">' + (x.link === "text" ? t("Read the text", "Baca teks") : t("Official database", "Basis data resmi")) + "</a></td></tr>"; }).join("") + "</tbody>";
   }
 
   /* ---------- VI. corridors ---------- */
@@ -207,10 +209,10 @@
     var R = (G.stock || []).filter(function (r) { return r.s === curC; }).sort(function (a, b) { return b.v - a.v; });
     if (!R.length) { $("g-corr").innerHTML = '<p class="g-empty">' + t("Corridor figures are being compiled.", "Data koridor sedang dihimpun.") + "</p>"; return; }
     var mx = R[0].v;
-    $("g-corr").innerHTML = '<p class="g-mono" style="margin:0 0 6px">' + esc(R[0].pop) + " · " + esc(R[0].y) + "</p>" + R.map(function (r) {
+    $("g-corr").innerHTML = '<p class="g-mono" style="margin:0 0 6px">' + esc(tt(R[0].pop)) + " · " + esc(R[0].y) + "</p>" + R.map(function (r) {
       var n = (G.frameworks || []).filter(function (a) { return a.s === curC && a.level === "bilateral" && a.partner === r.o; }).length + (curC === "KR" && (G.eps || []).indexOf(r.o) >= 0 ? 1 : 0) + (curC === "JP" && (G.ssw || []).some(function (x) { return x[0] === r.o; }) ? 1 : 0);
-      return '<div class="g-bar"><span>' + esc(r.o) + (n ? ' <span class="g-mono">· ' + n + "</span>" : "") + '</span><span class="tr"><span class="fl' + (n ? " hi" : "") + '" style="width:' + (100 * r.v / mx).toFixed(1) + '%"></span></span><span class="v">' + (r.v >= 1e6 ? (r.v / 1e6).toFixed(1) + "M" : r.v >= 1e4 ? Math.round(r.v / 1e3) + "k" : fmt(r.v)) + "</span></div>";
-    }).join("") + '<p class="g-note">' + t("Source: ", "Sumber: ") + ((G.stock_src || {})[curC] || []).map(function (x) { return '<a href="' + esc(x[1]) + '">' + esc(x[0]) + "</a>"; }).join("; ") + ". " + t("A red bar and number mark bilateral instruments on record. Each state counts a different population, so compare within a state, not across.", "Batang merah dan angka menandai instrumen bilateral yang tercatat. Setiap negara menghitung populasi yang berbeda, jadi bandingkan di dalam satu negara, bukan antarnegara.") + "</p>";
+      return '<div class="g-bar"><span>' + esc(tt(r.o)) + (n ? ' <span class="g-mono">· ' + n + "</span>" : "") + '</span><span class="tr"><span class="fl' + (n ? " hi" : "") + '" style="width:' + (100 * r.v / mx).toFixed(1) + '%"></span></span><span class="v">' + (r.v >= 1e6 ? (r.v / 1e6).toFixed(1) + "M" : r.v >= 1e4 ? Math.round(r.v / 1e3) + "k" : fmt(r.v)) + "</span></div>";
+    }).join("") + '<p class="g-note">' + t("Source: ", "Sumber: ") + ((G.stock_src || {})[curC] || []).map(function (x) { return '<a href="' + esc(x[1]) + '">' + esc(x[0]) + "</a>"; }).join("; ") + ". " + t("A green bar and number mark bilateral instruments on record. Each state counts a different population, so compare within a state, not across.", "Batang hijau dan angka menandai instrumen bilateral yang tercatat. Setiap negara menghitung populasi yang berbeda, jadi bandingkan di dalam satu negara, bukan antarnegara.") + "</p>";
   }
 
   /* ---------- VII. explore ---------- */

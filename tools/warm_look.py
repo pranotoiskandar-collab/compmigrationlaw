@@ -45,6 +45,9 @@ NAMED = {
     "#D8E5DE": "#EADFCB",  # light text on the dark Bentham strip
     "#F2E3B3": "#F4C46B",  # sun in the drawn banners
 }
+# Pale greens that carry meaning in charts and status labels ("binding", "full", "won"): they
+# stay green so captions such as "Green: binding" stay true (oto, 2026-12-03).
+KEEP = {"#CFE6D8", "#D5E6D0", "#DCEBE4", "#C9E3D7", "#E3F1EA"}
 HEX = re.compile(r"#([0-9A-Fa-f]{6})\b")
 
 
@@ -52,6 +55,8 @@ def warm_hex(m):
     raw = "#" + m.group(1).upper()
     if raw in NAMED:
         return NAMED[raw]
+    if raw in KEEP:
+        return m.group(0)
     r, g, b = (int(raw[i:i + 2], 16) / 255 for i in (1, 3, 5))
     h, l, s = colorsys.rgb_to_hls(r, g, b)
     if 85 <= h * 360 <= 175 and s < 0.4 and l > 0.76:
