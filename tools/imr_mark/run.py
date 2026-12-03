@@ -197,6 +197,25 @@ def write_pages(entries, today):
     (SITE / "v" / "register.json").write_text(json.dumps(register, ensure_ascii=False, indent=0), encoding="utf-8")
 
 
+TAG = '<script src="/assets/imr-download-mark.js" defer></script>'
+
+
+def add_download_script():
+    """Mark tables that pages build in the browser (download-mark.js) on every page."""
+    (SITE / "assets" / "imr-download-mark.js").write_text((HERE / "download-mark.js").read_text(encoding="utf-8"), encoding="utf-8")
+    n = 0
+    for page in SITE.rglob("*.html"):
+        rel = page.relative_to(SITE).parts
+        if rel[0] in ("press", "pagefind") or rel[0].startswith("google"):
+            continue
+        html = page.read_text(encoding="utf-8", errors="surrogateescape")
+        if "imr-download-mark.js" in html or "</head>" not in html:
+            continue
+        page.write_text(html.replace("</head>", TAG + "\n</head>", 1), encoding="utf-8", errors="surrogateescape")
+        n += 1
+    return n
+
+
 def main():
     only_list = "--list" in sys.argv
     today = datetime.date.today().isoformat()
@@ -222,8 +241,9 @@ def main():
     if only_list:
         return
     write_pages(entries, today)
+    pages = add_download_script()
     summary = ", ".join(f"{n} {ext[1:].upper()}" for ext, n in sorted(counts.items()))
-    print(f"IMR mark: {len(entries)} downloads marked ({summary}); check pages at /v/")
+    print(f"IMR mark: {len(entries)} downloads marked ({summary}); check pages at /v/; browser downloads marked on {pages} pages")
 
 
 if __name__ == "__main__":
