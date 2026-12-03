@@ -940,7 +940,7 @@ document.addEventListener('DOMContentLoaded', function () {
   function draw() {
     var k = document.getElementById('vi-m').value;
     grid.innerHTML = ORDER.map(function (o) {
-      var e = D[o[0]], head = '<h4>' + o[1] + ' · ' + o[2] + '</h4><p class="vi-sub">' + o[3] + '. Statement month: ' + (e ? mlabel(e.start, 12) : '') + '</p>';
+      var e = D[o[0]], head = '<h4>' + o[1] + ' · ' + o[2] + '</h4><p class="vi-sub"><span>' + o[3] + '</span>. <span>Statement month:</span> <span>' + (e ? mlabel(e.start, 12) : '') + '</span></p>';
       if (!e) return '';
       var s = e[k];
       if (!s || s.every(function (v) { return v == null; })) return '<div class="vi-card">' + head + '<p class="vi-na">ACLED has no data for this country in these months.</p></div>';
@@ -959,7 +959,7 @@ document.addEventListener('DOMContentLoaded', function () {
         '<text x="' + W + '" y="' + (H - 4) + '" font-size="10" fill="#3D5A4D" text-anchor="end">' + mlabel(e.start, 24) + '</text>' +
         '<text x="' + W + '" y="10" font-size="10" fill="#3D5A4D" text-anchor="end">max ' + fmt(max) + '</text></svg>';
       var b = sum(s.slice(0, 12)), a = sum(s.slice(12));
-      return '<div class="vi-card">' + head + svg + '<p class="vi-sum">12 months before: <strong>' + fmt(b) + '</strong> · Statement month and 12 after: <strong>' + fmt(a) + '</strong></p></div>';
+      return '<div class="vi-card">' + head + svg + '<p class="vi-sum"><span>12 months before:</span> <strong>' + fmt(b) + '</strong> · <span>Statement month and 12 after:</span> <strong>' + fmt(a) + '</strong></p></div>';
     }).join('');
   }
   document.getElementById('vi-m').addEventListener('change', draw);

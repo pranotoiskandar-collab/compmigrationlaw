@@ -217,7 +217,7 @@
   function corrRows() {
     return (G.stock || []).filter(function (r) { return r.o !== "Others"; }).map(function (r) {
       var bil = (G.frameworks || []).some(function (a) { return a.s === r.s && a.level === "bilateral" && a.partner === r.o; }) || (r.s === "KR" && (G.eps || []).indexOf(r.o) >= 0) || (r.s === "JP" && (G.ssw || []).some(function (x) { return x[0] === r.o; }));
-      return {id: r.o + " → " + sname(r.s), destination: sname(r.s), origin: r.o, workers: r.v, log_workers: Math.log10(r.v), bilateral: bil ? 1 : 0, origin_icrmw: ICRMW[r.o] ? 1 : 0, population: r.pop, year: r.y};
+      return {id: tt(r.o) + " → " + sname(r.s), destination: sname(r.s), origin: r.o, workers: r.v, log_workers: Math.log10(r.v), bilateral: bil ? 1 : 0, origin_icrmw: ICRMW[r.o] ? 1 : 0, population: r.pop, year: r.y};
     });
   }
   function stats() {

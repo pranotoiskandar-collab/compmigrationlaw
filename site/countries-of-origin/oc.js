@@ -253,7 +253,7 @@
     var O = G.outflow || {};
     return (G.stock || []).map(function (r) {
       var o = O[r.s] || {}, x = (G.intl[r.s] || {});
-      return {id: sname(r.s) + " → " + r.d, origin: sname(r.s), destination: r.d, region: GULF.indexOf(r.d) >= 0 ? "Gulf" : "Other", workers: r.v, share: o.v ? +(100 * r.v / o.v).toFixed(2) : null, bilateral: hasBil(r.s, r.d) ? 1 : 0, origin_icrmw: x.icrmw ? 1 : 0, year: r.y, derived: r.derived ? 1 : 0};
+      return {id: sname(r.s) + " → " + tt(r.d), origin: sname(r.s), destination: r.d, region: GULF.indexOf(r.d) >= 0 ? "Gulf" : "Other", workers: r.v, share: o.v ? +(100 * r.v / o.v).toFixed(2) : null, bilateral: hasBil(r.s, r.d) ? 1 : 0, origin_icrmw: x.icrmw ? 1 : 0, year: r.y, derived: r.derived ? 1 : 0};
     });
   }
   function stats() {
