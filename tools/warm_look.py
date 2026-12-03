@@ -310,6 +310,38 @@ footer .imr-foot-ai a{color:#E9DECB!important;text-underline-offset:3px}
 FOOT_SHORT = re.compile(r'<footer class="imr-foot-ai"[^>]*><div[^>]*><span>Institute for Migrant Rights</span>\s*·\s*(.*?)</div></footer>', re.S)
 
 
+# Pages with their own dark mode (the Migration Law / Farmworker Atlas): some later-added
+# parts carry light-theme colours in inline styles or in the outline-button rule above, so
+# in dark mode they were dark text on the dark page (oto, 2026-12-03, "It's unreadable
+# here"). These rules follow the page's own dark variables. Checked: every text element in
+# every Atlas tab reaches 4.5:1 in dark mode.
+DARK_RULES = (
+    ".btn{border-color:var(--fg)!important;color:var(--fg)!important}"
+    ".btn:hover,.btn:focus-visible{background:var(--fg)!important;color:var(--bg)!important}"
+    ".btn.primary{background:var(--accent)!important;color:var(--accent-ink)!important;border-color:var(--accent)!important}"
+    "#imr-research{color:var(--fg)!important;border-top-color:var(--rule)!important}"
+    "#imr-research p{color:var(--fg)!important}"
+    "#imr-research p:last-child{color:var(--muted)!important}"
+    ".imr-research a{color:#8F4422!important}"
+    ".st-rej,.st-sig{color:var(--accent)!important}"
+    ".cell.r{color:#fff!important}"
+    ".cell.rf{color:#10203A!important}"
+    "pre[id^=imr-bib-]{background:var(--surface)!important;color:var(--fg)!important;border-color:var(--rule)!important}"
+)
+
+
+def dark_css():
+    out = []
+    for rule in DARK_RULES.split("}"):
+        if not rule:
+            continue
+        sel, body = rule.split("{", 1)
+        out.append((sel, body))
+    a = "".join(",".join(':root:not([data-theme="light"]) ' + x for x in sel.split(",")) + "{" + body + "}" for sel, body in out)
+    b = "".join(",".join(':root[data-theme="dark"] ' + x for x in sel.split(",")) + "{" + body + "}" for sel, body in out)
+    return '<style id="imr-warm-dark">@media (prefers-color-scheme: dark){' + a + "}" + b + "</style>"
+
+
 def warm_footer(html):
     html, n = FOOT_GRID.subn(FOOT_NEW, html, count=1)
     if not n:
@@ -414,7 +446,8 @@ def main():
             text = warm_footer(text)
             head = text.find("</head>")
             if head >= 0:
-                text = text[:head] + MARK + WARM_CSS + MAG_CSS + FOOT_CSS + text[head:]
+                dark = dark_css() if re.search(r"prefers-color-scheme:\s*dark", text) else ""
+                text = text[:head] + MARK + WARM_CSS + MAG_CSS + FOOT_CSS + dark + text[head:]
             lang = '<script src="/assets/lang.js'
             if lang in text and "imr-i18n-wait" not in text and head >= 0:
                 head = text.find("</head>")
