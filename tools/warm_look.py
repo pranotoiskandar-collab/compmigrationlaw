@@ -8,8 +8,13 @@ What it does, on the copy Netlify publishes:
 
 1. Colours. The cool mint-grey neutrals (page backgrounds, panels, rules, pale sky of the
    drawn tea hills) become warm paper tones: every pale, low-saturation green is moved to
-   hue 38 at the same lightness. The tea green accent (#1E6B4A), the dark ink, the hill
-   greens and all chart and status colours stay as they are, so charts keep their meaning.
+   hue 38 at the same lightness. Since 3 December 2026 (oto: "the farmworker law page is
+   still green", "check all other pages") the dark tea greens go too: the green accent
+   becomes the warm rust of the homepage Clinic box (#8F4422, PR #89), the green-black ink
+   becomes warm ink, and other dark tea greens move to the same warm hue (UI_GREENS,
+   warm_dark). Status and chart colours that carry meaning stay green (STATUS_KEEP,
+   MEANING), so captions such as "Green: binding" or "A green bar marks a corridor with a
+   bilateral instrument" stay true. The drawn hills in images/ keep their greens.
    Muted grey-green text becomes a warm grey-brown with the same contrast.
 2. Labels. Small capitals labels (in pages, style sheets and scripts that write styles) (eyebrows, kickers) are shown in sentence case with
    normal letter spacing, which reads less like a form.
@@ -50,6 +55,40 @@ NAMED = {
 KEEP = {"#CFE6D8", "#D5E6D0", "#DCEBE4", "#C9E3D7", "#E3F1EA"}
 HEX = re.compile(r"#([0-9A-Fa-f]{6})\b")
 
+# Dark tea greens of the old Puncak theme used for buttons, links, borders, selected
+# toggles and text (oto, 2026-12-03: no green left in the page design).
+UI_GREENS = {
+    "#1E6B4A": "#8F4422",  # accent: links, selected buttons, rules (rust of the Clinic box, PR #89)
+    "#134A33": "#6E3319",  # accent hover / dark
+    "#17553A": "#6E3319",
+    "#172D24": "#2E2116",  # ink
+    "#182E24": "#2E2116",
+    "#23302A": "#2E2116",
+    "#24493A": "#4A3423",  # old dark Bentham strip / Clinic box green
+    "#9CC9B2": "#E6C29B",  # light mint lines and text (border of the Clinic box, PR #89)
+}
+# Greens that mean something in charts and status labels: never changed.
+STATUS_KEEP = {"#2F7D4A", "#0F4A30", "#2E6B27", "#1F4D1A", "#E8EFC9", "#24572C", "#1F5A2E"}
+# Rules whose green is named in a caption ("A green bar marks a corridor with a bilateral
+# instrument") or is the "won" status: pinned to the status greens before the colour pass.
+MEANING = [
+    (".fl.hi{background:#1E6B4A}", ".fl.hi{background:#2E6B27}"),
+    (".cd-pill.o-won{background:#DCE8E1;border-color:#9CC9B2;color:#134A33}",
+     ".cd-pill.o-won{background:#D5E6D0;border-color:#A9CDA0;color:#1F4D1A}"),
+]
+
+
+def warm_dark(raw):
+    """Any other dark or mid tea green (hue 135-165) -> the same lightness at a warm hue."""
+    if raw in STATUS_KEEP:
+        return raw
+    r, g, b = (int(raw[i:i + 2], 16) / 255 for i in (1, 3, 5))
+    h, l, s = colorsys.rgb_to_hls(r, g, b)
+    if 135 <= h * 360 <= 165 and s >= 0.12 and l <= 0.76:
+        r, g, b = colorsys.hls_to_rgb(24 / 360, l, s)
+        return "#%02X%02X%02X" % (round(r * 255), round(g * 255), round(b * 255))
+    return raw
+
 
 def warm_hex(m):
     raw = "#" + m.group(1).upper()
@@ -57,6 +96,11 @@ def warm_hex(m):
         return NAMED[raw]
     if raw in KEEP:
         return m.group(0)
+    if raw in UI_GREENS:
+        return UI_GREENS[raw]
+    new = warm_dark(raw)
+    if new != raw:
+        return new
     r, g, b = (int(raw[i:i + 2], 16) / 255 for i in (1, 3, 5))
     h, l, s = colorsys.rgb_to_hls(r, g, b)
     if 85 <= h * 360 <= 175 and s < 0.4 and l > 0.76:
@@ -80,13 +124,13 @@ WARM_CSS = """<style id="imr-warm">
 .btn{padding-left:24px!important;padding-right:24px!important}
 .ed-brand i{border-radius:10px}
 .hc-tiers div{border-radius:14px!important}
-.imr-bentham{background:#24493A!important}
+.imr-bentham{background:#F3DCC1!important}
 [data-home=f] .qgrid{grid-gap:14px;gap:14px;border:0!important}
 [data-home=f] .qgrid a{background:#fff;border:1px solid #ECE2CF!important;border-radius:18px;box-shadow:0 2px 12px rgba(80,60,30,.06);padding:22px!important}
 [data-home=f] .stop .dot{box-shadow:0 0 0 6px #F7F0E3}
 [data-home=f] #clinic-cta{background:transparent!important;padding:0!important;margin:8px 0 28px}
-[data-home=f] #clinic-cta>.w{background:#F3DCC1;color:#23302A;border:1px solid #E6C29B;border-radius:28px;padding:32px 36px!important;max-width:1132px}
-[data-home=f] #clinic-cta h2{color:#23302A!important}
+[data-home=f] #clinic-cta>.w{background:#F3DCC1;color:#2E2116;border:1px solid #E6C29B;border-radius:28px;padding:32px 36px!important;max-width:1132px}
+[data-home=f] #clinic-cta h2{color:#2E2116!important}
 [data-home=f] #clinic-cta p{color:#4A4236!important}
 [data-home=f] #clinic-cta .kick{color:#8F4422!important}
 .wm-hero{align-items:center!important}
@@ -96,12 +140,12 @@ WARM_CSS = """<style id="imr-warm">
 .wm-story{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);grid-gap:28px;gap:28px;align-items:stretch}
 .wm-story blockquote{margin:0;background:#fff;border-radius:22px;padding:30px 32px;box-shadow:0 2px 14px rgba(80,60,30,.07);border-left:6px solid #E8A93C}
 .wm-story .wm-k{display:block;font-weight:600;margin-bottom:10px;color:#A3502C}
-.wm-story .wm-q{font-size:24px;line-height:1.35;margin:0 0 14px;font-weight:700;color:#23302A}
+.wm-story .wm-q{font-size:24px;line-height:1.35;margin:0 0 14px;font-weight:700;color:#2E2116}
 .wm-story .wm-b{margin:0 0 12px;font-size:16.5px;line-height:1.55;color:#3E463A}
 .wm-story .wm-c{margin:0;font-size:14px;color:#5B5446}
 .wm-who{background:#F2EADB;border-radius:22px;padding:28px 30px}
-.wm-who .wm-k{color:#1E6B4A}
-.wm-who .wm-l{font-size:19px;line-height:1.45;margin:0 0 14px;color:#23302A}
+.wm-who .wm-k{color:#8F4422}
+.wm-who .wm-l{font-size:19px;line-height:1.45;margin:0 0 14px;color:#2E2116}
 .wm-who .wm-b{margin:0 0 18px}
 .imr-cite .imr-cite-lab{text-transform:none!important;letter-spacing:.01em!important}
 .wm-data .hc{max-width:900px;margin:0 auto!important}.wm-data .hc-map,.wm-data .hc-tiers,.wm-data .hc-bar,.wm-data p.hc-legend{max-width:900px}
@@ -160,10 +204,10 @@ main h1{line-height:1.08}
 .wm-link{display:inline-block;padding:12px 4px;color:#2E2116!important;font-weight:600;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1.5px}
 .imr-bentham{background:#F2EADB!important;color:#2E2116!important;border-bottom:1px solid #DCCDB4}
 .imr-bentham q{font-family:SERIF;font-size:17px}
-.imr-bentham a,.imr-bentham button{color:#1E6B4A!important}
+.imr-bentham a,.imr-bentham button{color:#8F4422!important}
 .imr-bentham q:not([hidden]),.mag-bq q:not([hidden]){animation:imr-fade .9s ease both}
 @keyframes imr-fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-.kick,.wm-k{display:block;font-size:12px!important;font-weight:700!important;letter-spacing:.14em!important;text-transform:uppercase!important;color:#1E6B4A!important;background:none!important;padding:0!important;border:0!important;margin:0 0 14px!important}
+.kick,.wm-k{display:block;font-size:12px!important;font-weight:700!important;letter-spacing:.14em!important;text-transform:uppercase!important;color:#8F4422!important;background:none!important;padding:0!important;border:0!important;margin:0 0 14px!important}
 [data-home=f] .shead{display:block!important;border-top:1px solid #2E2116!important;padding-top:14px!important;margin-bottom:28px!important}
 [data-home=f] .shead h2{font-size:44px!important;font-size:clamp(28px,4vw,44px)!important;line-height:1.08!important;margin:0 0 6px!important}
 [data-home=f] .shead span,[data-home=f] .shead a{display:block;font-size:15px!important;color:#5B5446!important}
@@ -179,7 +223,7 @@ main h1{line-height:1.08}
 .mag-bq{max-width:860px;margin:56px auto 8px;text-align:center;padding:36px 16px 30px;border-top:1px solid #2E2116}
 .mag-bq q{display:block;font-style:italic;font-size:48px;font-size:clamp(30px,5vw,56px);line-height:1.1;color:#2E2116;min-height:2.2em}
 .mag-bq q[hidden],.imr-bentham q[hidden]{display:none!important}
-.mag-bq cite{display:block;margin-top:16px;font-weight:700;font-size:12px;line-height:1.3;letter-spacing:.14em;text-transform:uppercase;color:#1E6B4A;font-style:normal}
+.mag-bq cite{display:block;margin-top:16px;font-weight:700;font-size:12px;line-height:1.3;letter-spacing:.14em;text-transform:uppercase;color:#8F4422;font-style:normal}
 .mag-bq cite a{color:inherit;text-decoration:none}
 .mag-bq button{margin-top:12px;background:none;border:0;padding:6px;color:#5B5446;font:inherit;font-size:14px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .wm-story{grid-template-columns:minmax(0,2fr) minmax(0,1fr)!important;grid-gap:0!important;gap:0!important}
@@ -190,7 +234,7 @@ main h1{line-height:1.08}
 [data-home=f] .qgrid>a{background:none!important;border:0!important;border-left:1px solid #C9B898!important;border-radius:0!important;box-shadow:none!important;padding:4px 28px 8px!important}
 [data-home=f] .qgrid>a:first-child{border-left:0!important;padding-left:0!important}
 [data-home=f] .qgrid .q{font-size:26px!important;line-height:1.2!important;color:#2E2116!important}
-[data-home=f] .qgrid .n{font-family:SERIF!important;font-size:64px!important;color:#1E6B4A!important;font-weight:400!important}
+[data-home=f] .qgrid .n{font-family:SERIF!important;font-size:64px!important;color:#8F4422!important;font-weight:400!important}
 .hc-cap{font-size:26px!important;line-height:1.2!important;color:#2E2116}
 .hc-lab text{font-family:'Figtree',system-ui,sans-serif!important;font-weight:500!important;font-size:16px!important;fill:#2E2116!important;letter-spacing:.01em}
 .hc-lab tspan{font-family:SERIF!important;font-weight:400!important;font-size:19px!important;fill:#9A4F2A!important}
@@ -325,7 +369,15 @@ OWNED = re.compile(r"<!-- imr-cite(?:as)?:start -->.*?<!-- imr-cite(?:as)?:end -
 
 
 def warm_part(path, text):
-    text = HEX.sub(warm_hex, text)
+    for old, new in MEANING:
+        text = text.replace(old, new)
+    if "images" in path.relative_to(SITE).parts:
+        # Drawn hills and photographs: only the pale-sky rule, the landscape keeps its greens.
+        text = HEX.sub(lambda m: m.group(0) if (("#" + m.group(1).upper()) in UI_GREENS
+                       or warm_dark("#" + m.group(1).upper()) != "#" + m.group(1).upper())
+                       else warm_hex(m), text)
+    else:
+        text = HEX.sub(warm_hex, text)
     if path.suffix in (".html", ".css", ".js"):
         text = sentence_case(text)
     return text
