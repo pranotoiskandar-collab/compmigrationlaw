@@ -28,3 +28,17 @@ Descriptive only: rows record what the law says, with no ranking or assessment.
 Turkish rows link to the official Presidency legislation portal (mevzuat.gov.tr) and give the Official Gazette (Resmî Gazete) date and number read from the portal. The English titles are our translations. Where a note says "check", the point comes from our reading of the law's scope and must be confirmed against the text. North African rows are kept here with Egypt; they are UN-hosted copies and still need gazette links.
 
 Türkiye Constitutional Court decisions and Moroccan, Tunisian, Algerian and Libyan gazette links are in the follow-up Google Doc, Part N.
+
+## 2026-12-03: retry of blocked portals (Gulf, Iraq, Israel, Türkiye)
+
+| File | Rows | What it holds |
+| --- | --- | --- |
+| `court-decisions-2026-12-03.csv` | 189 | Iraq 4: Federal Supreme Court rulings on the Residence of Foreigners Law (2016, two in 2018) and on nationality for Palestinians (2010), with the court's own one-line principle. Israel 76: Supreme Court judgments (2005-2026) found by searching the court's database for "foreign workers", "foreign worker" (f.), "Foreign Workers Law", "asylum seekers", "infiltrators" and "agricultural workers" (Hebrew), kept where the parties show a migration case (Ministry of Interior or Population Authority, Kav LaOved, Hotline for Refugees and Migrants, manpower companies, named migrants). Türkiye 109: Constitutional Court individual-application judgments on the merits (2015-2026) that mention deportation (*sınır dışı etme*); 89 found a violation and 20 found none. |
+| `laws-ae-2026-12-03.csv` | 8 | UAE federal texts not yet on the Gulf page: Executive Regulation of the Entry and Residence Law (Cabinet Resolution 65/2022), classification of establishments (18/2022), unemployment insurance rules (97/2022), the 2025 workers' insurance benefits fund (210/2025), family and domestic worker sponsorship (9/1995), and others. |
+| `link-upgrades-2026-12-03.csv` | 9 | Official full-text links for 8 Israeli decisions already on the site (most now point to the court homepage) and a direct link for UAE Federal Decree-Law 29/2021. |
+
+**How to read the status.** Iraqi rows give the court's published principle. Israeli and Turkish rows come from the courts' own search lists: case number, parties, date, and (for Türkiye) the outcome. The topic is inferred from the parties and the search term and must be confirmed by reading the judgment. Rows marked "check" are the least certain. Turkish rows that looked like cases about Turkish citizens (the keyword appears in passing) were left out.
+
+**Portals.** The UAE federal legislation portal and Iraq's Federal Supreme Court site opened this time; Israel's Supreme Court database (supremedecisions.court.gov.il) and the Türkiye Constitutional Court database opened in the browser on the editor's computer. Still unreachable: Saudi Bureau of Experts (laws.boe.gov.sa), Kuwait Constitutional Court, gov.il (blank page). Egypt's Supreme Constitutional Court search works but the free-text search gave no migration rulings on a first try.
+
+Descriptive only: rows record what the court or the law says, with no ranking or assessment.
