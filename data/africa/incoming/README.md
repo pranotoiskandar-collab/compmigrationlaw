@@ -34,3 +34,28 @@ A new round for six southern and eastern African states that had no laws in the 
 All rows come from the national legal information institutes (TanzLII, ZambiaLII, MalawiLII, NamibLII, LesLII, EswatiniLII). These are free law portals run with each judiciary, so `source_tier` says "LII", not "official". Decision rows are `status` C and Unverified: the `note` repeats the portal's own one-line summary, and the judgments have not been read yet. Some Namibian rows say "issue to be read" because the search showed only a text snippet. Law rows give the year from the citation; exact dates and Gazette numbers still need checking. EswatiniLII's version date 1998-12-01 is the revised edition, not the date of the law.
 
 What a person still has to do is in the follow-up Google Doc, Part N (items 244 onward), and in `unreachable-portals-2026-11-21.md`.
+
+## 2026-12-03: retry of blocked portals, and new countries
+
+Built by `build/africa-crawl/build_2026_12_03.py` from the raw lists in `raw-2026-12-03/`. Rows already on the site or in earlier incoming files (same neutral citation or same link) were left out.
+
+| File | Rows | What it holds |
+| --- | --- | --- |
+| `court-decisions-2026-12-03.csv` | 251 | South Africa 183 (LawLibrary full-text search: immigration detention and deportation, asylum and refugee status, ZEP termination, critical-skills and spousal visas, s 29 prohibitions, dismissal of foreign workers without permits, RAF claims by undocumented workers, trafficking and xenophobic violence), Seychelles 47 (SeyLII: prohibited-immigrant notices, Gainful Occupation Permits, trafficking of Bangladeshi workers, Employment Tribunal appeals by foreign workers), Mauritius 16 (Supreme Court of Mauritius website: work permits, unlicensed recruitment, illegal stay, trafficking, foreign workers' lodging), Sierra Leone 2, African Court 3. |
+| `laws-2026-12-03.csv` | 27 | Rwanda 9, Mauritius 7 (incl. Workers' Rights (Labour Contractor) (Agricultural Sector) Regulations 2026 and Private Recruitment Agencies Regulations 2025), Sierra Leone 5 (incl. Overseas Employment and Migrant Workers Act 2023), Liberia 5, Ethiopia 1 (Labour Proclamation 1156/2019). |
+
+All decision rows are `status` C and Unverified: the `note` repeats the portal's one-line summary and the judgments have not been read. `source_tier` is "official" for the Supreme Court of Mauritius site, SierraLII (a .gov.sl portal), AJUDATA (the African Court's own database) and the Ethiopian Ministry of Labour; "LII" for LawLibrary, SeyLII, RwandaLII and LiberLII.
+
+Portals on this retry:
+
+| Portal | Result |
+| --- | --- |
+| saflii.org | Opens in Pranoto's Chrome now, but its search page is gone (410) and year listings rate-limit after a few hundred pages. Labour Court title lists were checked: the "Home Affairs" cases are about the Department as employer, not migration. lawlibrary.org.za has the same judgments with summaries and was used instead. |
+| courtecowas.org | Decisions list (201 rows) read; titles do not show the subject and the PDFs could not be read from the browser. Candidates listed for a person in the follow-up doc. |
+| ajudata.african-court.org | Works; the Court's own "Migrants and refugees" and "Nationality and statelessness" tags were used. |
+| eacj.org | Works; migration cases found (deportation, non-citizen business ban) show no judgment yet. Listed for a person. |
+| mols.gov.et | Works; only the Labour Proclamation is posted. Overseas Employment Proclamations are not on the site. |
+| labour.gov.ng | 502 Bad Gateway. |
+| nidcom.gov.ng | The "Diaspora Act" link is still empty. |
+| adala.justice.gov.ma | Still does not finish loading. |
+| rwandalii.org | Legislation only; no judgments. |
