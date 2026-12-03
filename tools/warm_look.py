@@ -338,7 +338,7 @@ def main():
     for path in sorted(SITE.rglob("*")):
         if not path.is_file() or path.suffix not in (".html", ".css", ".svg", ".js"):
             continue
-        if SKIP_DIRS & set(path.relative_to(SITE).parts[:-1]) or path.name in ("sw.js", "lang-warm.js"):
+        if SKIP_DIRS & set(path.relative_to(SITE).parts[:-1]) or path.name in ("sw.js", "lang-warm.js", "lang-pages.js"):
             continue
         text = path.read_text(encoding="utf-8", errors="surrogateescape")
         if path.suffix == ".html":
@@ -355,6 +355,8 @@ def main():
             lang = '<script src="/assets/lang.js'
             if lang in text and "/assets/lang-warm.js" not in text:
                 text = text.replace(lang, '<script src="/assets/lang-warm.js" defer></script>\n' + lang, 1)
+            if lang in text and "/assets/lang-pages.js" not in text:
+                text = text.replace(lang, '<script src="/assets/lang-pages.js" defer></script>\n' + lang, 1)
             n["pages"] += 1
         else:
             new = warm_text(path, text)
