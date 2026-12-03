@@ -42,7 +42,7 @@
 "Five modules on decisions of the Indonesian Constitutional Court and foreign courts about Indonesian migrant workers. 13 pages, A4.": "Lima modul tentang putusan Mahkamah Konstitusi dan pengadilan negara lain mengenai pekerja migran Indonesia. 13 halaman, A4.",
 "Flyers, country sheets, volunteer briefs and teaching packs. Print them, send them on WhatsApp or put them on your notice board. Everything here is free to share under CC BY 4.0.": "Selebaran, lembar negara, panduan relawan dan bahan ajar. Cetaklah, kirimkan lewat WhatsApp, atau tempelkan di papan pengumuman anda. Semua bahan di sini bebas dibagikan di bawah lisensi CC BY 4.0.",
 "France": "Prancis",
-"From courts in 93 countries, and from regional and international bodies.": "Dari pengadilan di 93 negara, serta dari badan kawasan dan internasional.",
+"From courts in 101 countries, and from regional and international bodies.": "Dari pengadilan di 101 negara, serta dari badan kawasan dan internasional.",
 "Germany": "Jerman",
 "Get the badge code": "Ambil kode lencananya",
 "Ghana": "Ghana",
