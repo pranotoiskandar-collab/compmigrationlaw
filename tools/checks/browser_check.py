@@ -8,6 +8,10 @@ For each page, in English and then with the Indonesian switch on, it records:
     chosen (the static check in site_check.py only sees text in the HTML)
 and, on a 320 px wide touch phone (the narrowest cheap Android phones):
   * a page wider than the screen, so readers must scroll sideways
+and, in English, an accessibility check (axe-core, WCAG 2 A and AA rules: contrast, missing labels and
+alternative text, broken landmarks...). It runs when AXE_JS names axe.min.js (the workflow installs it);
+serious and critical problems count as errors, the rest as warnings. Like every check here, only
+problems a pull request adds make it fail.
 
     python3 tools/checks/browser_check.py --site site --out browser.json
 
@@ -20,6 +24,7 @@ import argparse
 import functools
 import http.server
 import json
+import os
 import pathlib
 import re
 import socketserver
@@ -31,6 +36,11 @@ sys.path.insert(0, str(HERE))
 from site_check import i18n_level, looks_indonesian, needs_translation, problem  # noqa: E402
 
 SAMPLE_DECISIONS = 4
+AXE_JS = os.environ.get("AXE_JS", "")
+AXE_RUN = """async () => {
+  const r = await axe.run(document, {runOnly: {type: 'tag', values: ['wcag2a', 'wcag2aa']}, resultTypes: ['violations']});
+  return r.violations.map(v => ({id: v.id, impact: v.impact, help: v.help, nodes: v.nodes.slice(0, 5).map(n => n.target.join(' '))}));
+}"""
 
 # Runs in the page after it has settled. Mirrors the rules in /assets/lang.js.
 FIND_ENGLISH = r"""
@@ -143,6 +153,12 @@ def run(site, out_path, shard=(0, 1)):
                     except Exception:  # noqa: BLE001  (maps keep fetching tiles)
                         pass
                     page.wait_for_timeout(800)
+                    if lang == "en" and AXE_JS:
+                        page.add_script_tag(path=AXE_JS)
+                        for v in page.evaluate(AXE_RUN):
+                            level = "error" if v["impact"] in ("serious", "critical") else "warning"
+                            problems.append(problem("a11y", level, f"{url}|{v['id']}", where,
+                                                    f"Accessibility on {url}: {v['help']} ({v['id']}, {v['impact']}) at " + "; ".join(v["nodes"])))
                     if lang == "phone":
                         wide = page.evaluate(PHONE_WIDTH)
                         if wide:

@@ -183,7 +183,7 @@
   function agreements() { amap(); atools(); alist(); }
 
   /* ---------- VII. domestic laws and policies ---------- */
-  var LTYPE = {constitution:["Constitution","Konstitusi"], statute:["Statute","Undang-undang"], regulation:["Regulation","Peraturan"], policy:["Policy","Kebijakan"], draft:["Draft law","Rancangan undang-undang"]};
+  var LTYPE = {constitution:["Constitution","Konstitusi"], statute:["Statute","Undang-undang"], regulation:["Regulation","Peraturan"], policy:["Policy","Kebijakan"], draft:["Draft law","Rancangan undang-undang"], guidance:["Official guidance","Panduan resmi"]};
   var LANG = {ID:"id", VN:"vi", NP:"ne", BD:"bn"};
   var LF = {s:"", type:"", q:""};
   function laws() {
@@ -200,7 +200,7 @@
     var R = L.filter(function (x) { return inSel(LF.s, x.s) && (!LF.type || x.type === LF.type) && (!q || (x.title + " " + x.orig + " " + x.topic).toLowerCase().indexOf(q) >= 0); });
     $("g-lcount").textContent = fmt(R.length) + t(" of ", " dari ") + fmt(L.length) + t(" laws and policies", " hukum dan kebijakan");
     $("g-ltable").innerHTML = "<thead><tr><th>" + t("Country", "Negara") + "</th><th>" + t("Title", "Judul") + "</th><th>" + t("Type", "Jenis") + "</th><th>" + t("Adopted", "Diadopsi") + "</th><th>" + t("Last amended", "Perubahan terakhir") + "</th><th>" + t("Relevance", "Relevansi") + "</th><th>" + t("Official source", "Sumber resmi") + "</th></tr></thead><tbody>" +
-      R.map(function (x) { return '<tr><td class="c">' + esc(sname(x.s)) + "</td><td>" + lawT(x.title) + (x.orig && !(ID() && tt(x.title) === x.orig) ? '<br><span class="g-mono"' + (LANG[x.s] ? ' lang="' + LANG[x.s] + '"' : "") + ">" + esc(x.orig) + "</span>" : "") + "</td><td>" + esc(t(LTYPE[x.type][0], LTYPE[x.type][1])) + '</td><td class="c g-mono">' + esc(x.year) + '</td><td class="c g-mono">' + esc(x.amended || "") + "</td><td>" + esc(tt(x.topic)) + '</td><td class="c"><a href="' + esc(x.url) + '" rel="noopener">' + (x.link === "text" ? t("Read the text", "Baca teks") : x.link === "secondary" ? t("Secondary copy", "Salinan sekunder") : x.link === "un" ? t("UN-hosted copy", "Salinan di situs PBB") : x.link === "guidance" ? t("Official guidance", "Panduan resmi") : t("Official database", "Basis data resmi")) + "</a></td></tr>"; }).join("") + "</tbody>";
+      R.map(function (x) { return '<tr><td class="c">' + esc(sname(x.s)) + "</td><td>" + lawT(x.title) + (x.orig && !(ID() && tt(x.title) === x.orig) ? '<br><span class="g-mono"' + (LANG[x.s] ? ' lang="' + LANG[x.s] + '"' : "") + ">" + esc(x.orig) + "</span>" : "") + "</td><td>" + esc(LTYPE[x.type] ? t(LTYPE[x.type][0], LTYPE[x.type][1]) : x.type) + '</td><td class="c g-mono">' + esc(x.year) + '</td><td class="c g-mono">' + esc(x.amended || "") + "</td><td>" + esc(tt(x.topic)) + '</td><td class="c"><a href="' + esc(x.url) + '" rel="noopener">' + (x.link === "text" ? t("Read the text", "Baca teks") : x.link === "secondary" ? t("Secondary copy", "Salinan sekunder") : x.link === "un" ? t("UN-hosted copy", "Salinan di situs PBB") : x.link === "guidance" ? t("Official guidance", "Panduan resmi") : t("Official database", "Basis data resmi")) + "</a></td></tr>"; }).join("") + "</tbody>";
   }
 
   /* ---------- VIII. protection from violence ---------- */
