@@ -5,6 +5,7 @@
   var $ = function (id) { return document.getElementById(id); };
   var ID = function () { return document.documentElement.lang === "id"; };
   var t = function (en, id) { return ID() && id ? id : en; };
+  var tt = function (s) { return ID() && window.IMR_tt ? window.IMR_tt(s) : s; };
   var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); };
   var S = G.countries, DEST = S.filter(function (s) { return s.role === "dest"; }), ORIG = S.filter(function (s) { return s.role === "origin"; });
   var BY = {}; S.forEach(function (s) { BY[s.k] = s; });
@@ -59,8 +60,8 @@
     if (!CMP.length) { $("g-ctable").innerHTML = ""; $("g-cmsg").textContent = t("Choose up to four countries.", "Pilih hingga empat negara."); return; }
     $("g-cmsg").textContent = t("Up to four countries. Notes and sources are shown under each code.", "Hingga empat negara. Catatan dan sumber ditampilkan di bawah tiap kode.");
     $("g-ctable").innerHTML = "<thead><tr><th>" + t("Feature", "Fitur") + "</th>" + CMP.map(function (k) { return "<th>" + esc(sname(k)) + "</th>"; }).join("") + "</tr></thead><tbody>" +
-      cb.map(function (d) { return "<tr><th scope=\"row\"><b>" + esc(lab(d)) + '</b><br><span class="g-bench">' + esc(d.bench) + "</span></th>" + CMP.map(function (k) { var c = cell(k, d.k); return "<td>" + pill(c[0]) + " " + evTag(c[3]) + '<div class="g-small">' + esc(c[1]) + '</div><div class="g-src">' + esc(c[2]) + "</div></td>"; }).join("") + "</tr>"; }).join("") +
-      "<tr><th scope=\"row\">" + t("Instruments in this database", "Instrumen dalam basis data ini") + "</th>" + CMP.map(function (k) { return '<td class="g-small">' + insFor(k).map(function (x) { return esc(x.title); }).join("<br>") + "</td>"; }).join("") + "</tr></tbody>";
+      cb.map(function (d) { return "<tr><th scope=\"row\"><b>" + esc(lab(d)) + '</b><br><span class="g-bench">' + esc(d.bench) + "</span></th>" + CMP.map(function (k) { var c = cell(k, d.k); return "<td>" + pill(c[0]) + " " + evTag(c[3]) + '<div class="g-small">' + esc(tt(c[1])) + '</div><div class="g-src">' + esc(c[2]) + "</div></td>"; }).join("") + "</tr>"; }).join("") +
+      "<tr><th scope=\"row\">" + t("Instruments in this database", "Instrumen dalam basis data ini") + "</th>" + CMP.map(function (k) { return '<td class="g-small">' + insFor(k).map(function (x) { return esc(tt(x.title)); }).join("<br>") + "</td>"; }).join("") + "</tr></tbody>";
   }
   var VIEWC = "dest";
   function insFor(k) { return G.ins.filter(function (x) { return (x.tier === "nat" || x.tier === "bil") && x.countries.split(",").indexOf(k) >= 0; }); }
@@ -115,15 +116,15 @@
     var s = BY[PK], cb = cbOf(PK), ins = insFor(PK);
     var tr = G.treaties.map(function (x) { return "<li>" + tsPill(G.ts[PK][x[0]]) + " " + esc(x[1]) + "</li>"; }).join("");
     $("g-profile").innerHTML = '<div class="g-grid2"><div class="g-card"><h3>' + esc(sname(PK)) + '</h3><p class="g-mono">' + esc(s.role === "dest" ? t("Country of destination", "Negara tujuan") : t("Country of origin", "Negara asal")) + " · " + esc(rname(s.region)) + " · " + s.iso3 + "</p>" +
-      '<h4 class="g-h4">' + t("Instruments", "Instrumen") + "</h4><ul class=\"g-list\">" + ins.map(function (x) { return "<li><b>" + esc(x.title) + "</b> (" + x.year + ") " + evTag(x.evidence) + '<br><span class="g-small">' + esc(t(x.sum, x.sum_id)) + "</span></li>"; }).join("") + "</ul>" +
+      '<h4 class="g-h4">' + t("Instruments", "Instrumen") + "</h4><ul class=\"g-list\">" + ins.map(function (x) { return "<li><b>" + esc(tt(x.title)) + "</b> (" + x.year + ") " + evTag(x.evidence) + '<br><span class="g-small">' + esc(t(x.sum, x.sum_id)) + "</span></li>"; }).join("") + "</ul>" +
       '<h4 class="g-h4">' + t("Treaty status", "Status traktat") + '</h4><ul class="g-list">' + tr + "</ul></div>" +
-      '<div class="g-card"><h3>' + t("Coded features", "Fitur terkode") + "</h3><dl class=\"g-dl\">" + cb.map(function (d) { var c = cell(PK, d.k); return "<dt>" + esc(lab(d)) + "</dt><dd>" + pill(c[0]) + " " + evTag(c[3]) + " " + esc(c[1]) + (c[2] ? '<br><span class="g-src">' + esc(c[2]) + "</span>" : "") + "</dd>"; }).join("") + "</dl></div></div>";
+      '<div class="g-card"><h3>' + t("Coded features", "Fitur terkode") + "</h3><dl class=\"g-dl\">" + cb.map(function (d) { var c = cell(PK, d.k); return "<dt>" + esc(lab(d)) + "</dt><dd>" + pill(c[0]) + " " + evTag(c[3]) + " " + esc(tt(c[1])) + (c[2] ? '<br><span class="g-src">' + esc(c[2]) + "</span>" : "") + "</dd>"; }).join("") + "</dl></div></div>";
   }
   function tsPill(x) {
     if (!x) return "";
     var y = (String(x[1]).match(/\d{4}/) || [""])[0];
     var m = {yes: ["p-yes", t("Party", "Pihak") + (y ? " " + y : "")], pending: ["p-partial", t("Ratified " + y + ", not yet in force", "Diratifikasi " + y + ", belum berlaku")], sig: ["p-partial", t("Signed only", "Hanya ditandatangani")], no: ["p-no", t("Not party", "Bukan pihak")], ne: ["p-unclear", t("Not eligible", "Tidak bisa menjadi pihak")], na: ["p-unclear", t("Not coded", "Tidak dikodekan")]}[x[0]];
-    return '<span class="g-pill ' + m[0] + '"' + (x[2] ? ' title="' + esc(x[2]) + '"' : "") + ">" + esc(m[1]) + "</span>" + (x[3] === "S" && x[0] !== "ne" && x[0] !== "na" ? '<span class="g-ev s">S</span>' : "");
+    return '<span class="g-pill ' + m[0] + '"' + (x[2] ? ' title="' + esc(tt(x[2])) + '"' : "") + ">" + esc(m[1]) + "</span>" + (x[3] === "S" && x[0] !== "ne" && x[0] !== "na" ? '<span class="g-ev s">S</span>' : "");
   }
 
   /* ---------- VI. corridors ---------- */
@@ -140,11 +141,11 @@
     var bil = G.ins.filter(function (x) { if (x.tier !== "bil") return false; var c = x.countries.split(","); return c.indexOf(CO) >= 0 && c.indexOf(CD) >= 0; });
     var reg = G.ins.filter(function (x) { if (x.tier !== "reg") return false; var m = MEMB[x.countries]; if (m) return x.id === "COLOMBO" ? m.indexOf(CO) >= 0 : m.indexOf(CO) >= 0 && m.indexOf(CD) >= 0; return BY[CO].region === x.region && BY[CD].region === x.region; });
     var both = G.treaties.map(function (x) { return "<tr><td>" + esc(x[1]) + "</td><td>" + tsPill(G.ts[CO][x[0]]) + "</td><td>" + tsPill(G.ts[CD][x[0]]) + "</td></tr>"; }).join("");
-    $("g-corr").innerHTML = '<div class="g-grid3"><div class="g-card"><h3>' + t("Before departure", "Sebelum berangkat") + " · " + esc(sname(CO)) + '</h3><ul class="g-list">' + OCB.map(function (d) { var c = cell(CO, d.k); return "<li>" + pill(c[0]) + " <b>" + esc(lab(d)) + '</b><br><span class="g-small">' + esc(c[1]) + "</span></li>"; }).join("") + "</ul></div>" +
-      '<div class="g-card"><h3>' + t("Between the two", "Di antara keduanya") + '</h3><h4 class="g-h4">' + t("Bilateral instruments", "Instrumen bilateral") + "</h4>" + (bil.length ? '<ul class="g-list">' + bil.map(function (x) { return "<li><b>" + esc(x.title) + "</b> (" + x.year + ')<br><span class="g-small">' + esc(t(x.sum, x.sum_id)) + "</span></li>"; }).join("") + "</ul>" : '<p class="g-small">' + esc(t("None recorded in this database.", "Tidak ada yang tercatat dalam basis data ini.")) + "</p>") +
-      (reg.length ? '<h4 class="g-h4">' + t("Regional and interregional", "Kawasan dan antarkawasan") + '</h4><ul class="g-list">' + reg.map(function (x) { return "<li>" + esc(x.title) + " (" + x.year + ")</li>"; }).join("") + "</ul>" : "") +
+    $("g-corr").innerHTML = '<div class="g-grid3"><div class="g-card"><h3>' + t("Before departure", "Sebelum berangkat") + " · " + esc(sname(CO)) + '</h3><ul class="g-list">' + OCB.map(function (d) { var c = cell(CO, d.k); return "<li>" + pill(c[0]) + " <b>" + esc(lab(d)) + '</b><br><span class="g-small">' + esc(tt(c[1])) + "</span></li>"; }).join("") + "</ul></div>" +
+      '<div class="g-card"><h3>' + t("Between the two", "Di antara keduanya") + '</h3><h4 class="g-h4">' + t("Bilateral instruments", "Instrumen bilateral") + "</h4>" + (bil.length ? '<ul class="g-list">' + bil.map(function (x) { return "<li><b>" + esc(tt(x.title)) + "</b> (" + x.year + ')<br><span class="g-small">' + esc(t(x.sum, x.sum_id)) + "</span></li>"; }).join("") + "</ul>" : '<p class="g-small">' + esc(t("None recorded in this database.", "Tidak ada yang tercatat dalam basis data ini.")) + "</p>") +
+      (reg.length ? '<h4 class="g-h4">' + t("Regional and interregional", "Kawasan dan antarkawasan") + '</h4><ul class="g-list">' + reg.map(function (x) { return "<li>" + esc(tt(x.title)) + " (" + x.year + ")</li>"; }).join("") + "</ul>" : "") +
       '<h4 class="g-h4">' + t("Treaties", "Traktat") + '</h4><div class="g-scroll"><table class="g-t"><thead><tr><th scope="col">' + t("Treaty", "Traktat") + '</th><th>' + esc(sname(CO)) + "</th><th>" + esc(sname(CD)) + "</th></tr></thead><tbody>" + both + "</tbody></table></div></div>" +
-      '<div class="g-card"><h3>' + t("At work", "Saat bekerja") + " · " + esc(sname(CD)) + '</h3><ul class="g-list">' + DCB.map(function (d) { var c = cell(CD, d.k); return "<li>" + pill(c[0]) + " <b>" + esc(lab(d)) + '</b><br><span class="g-small">' + esc(c[1]) + "</span></li>"; }).join("") + "</ul></div></div>";
+      '<div class="g-card"><h3>' + t("At work", "Saat bekerja") + " · " + esc(sname(CD)) + '</h3><ul class="g-list">' + DCB.map(function (d) { var c = cell(CD, d.k); return "<li>" + pill(c[0]) + " <b>" + esc(lab(d)) + '</b><br><span class="g-small">' + esc(tt(c[1])) + "</span></li>"; }).join("") + "</ul></div></div>";
   }
 
   /* ---------- VII. instruments ---------- */
@@ -177,7 +178,7 @@
     }).sort(function (a, b) { return ["intl", "reg", "bil", "nat"].indexOf(a.tier) - ["intl", "reg", "bil", "nat"].indexOf(b.tier) || a.year - b.year; });
     $("g-icount").textContent = t(R.length + " of " + G.ins.length + " instruments", R.length + " dari " + G.ins.length + " instrumen");
     $("g-itable").innerHTML = "<thead><tr><th>" + t("Instrument", "Instrumen") + "</th><th>" + t("Level", "Tingkat") + "</th><th>" + t("Kind", "Jenis") + "</th><th>" + t("Adopted", "Diadopsi") + "</th><th>" + t("Covers", "Mencakup") + "</th></tr></thead><tbody>" +
-      (R.length ? R.map(function (x) { return "<tr><td><b>" + esc(x.title) + "</b> " + evTag(x.evidence) + '<br><span class="g-small">' + esc(t(x.sum, x.sum_id)) + '</span><br><span class="g-src">' + esc(x.issuer) + "</span></td><td>" + esc(t(TIER[x.tier][0], TIER[x.tier][1])) + (x.tier === "nat" || x.tier === "bil" ? "<br>" + esc(x.countries.split(",").map(sname).join(" · ")) : x.tier === "reg" ? "<br>" + esc(x.countries) : "") + "</td><td>" + esc(t(TYPE[x.type][0], TYPE[x.type][1])) + "<br>" + (x.binding ? '<span class="g-pill p-yes">' + t("Binding", "Mengikat") + "</span>" : '<span class="g-pill p-unclear">' + t("Not binding", "Tidak mengikat") + "</span>") + '</td><td class="c g-mono">' + x.year + (x.in_force && x.in_force != x.year ? "<br>" + t("in force ", "berlaku ") + x.in_force : "") + '</td><td class="g-small">' + x.topics.map(function (k) { var d = ALLF.filter(function (z) { return z.k === k; })[0]; return d ? esc(lab(d)) : ""; }).join(", ") + "</td></tr>"; }).join("") : '<tr><td colspan="5">' + esc(t("No instrument matches these filters.", "Tidak ada instrumen yang cocok.")) + "</td></tr>") + "</tbody>";
+      (R.length ? R.map(function (x) { return "<tr><td><b>" + esc(tt(x.title)) + "</b>" + (tt(x.title) !== x.title ? " (" + esc(x.title) + ")" : "") + " " + evTag(x.evidence) + '<br><span class="g-small">' + esc(t(x.sum, x.sum_id)) + '</span><br><span class="g-src">' + esc(x.issuer) + "</span></td><td>" + esc(t(TIER[x.tier][0], TIER[x.tier][1])) + (x.tier === "nat" || x.tier === "bil" ? "<br>" + esc(x.countries.split(",").map(sname).join(" · ")) : x.tier === "reg" ? "<br>" + esc(x.countries) : "") + "</td><td>" + esc(t(TYPE[x.type][0], TYPE[x.type][1])) + "<br>" + (x.binding ? '<span class="g-pill p-yes">' + t("Binding", "Mengikat") + "</span>" : '<span class="g-pill p-unclear">' + t("Not binding", "Tidak mengikat") + "</span>") + '</td><td class="c g-mono">' + x.year + (x.in_force && x.in_force != x.year ? "<br>" + t("in force ", "berlaku ") + x.in_force : "") + '</td><td class="g-small">' + x.topics.map(function (k) { var d = ALLF.filter(function (z) { return z.k === k; })[0]; return d ? esc(lab(d)) : ""; }).join(", ") + "</td></tr>"; }).join("") : '<tr><td colspan="5">' + esc(t("No instrument matches these filters.", "Tidak ada instrumen yang cocok.")) + "</td></tr>") + "</tbody>";
     // coded notes that match the search
     if (q.length > 2) {
       var hits = [];
@@ -197,7 +198,7 @@
     var h = '<div class="g-hist" role="img" aria-label="' + esc(t("Number of instruments adopted per five-year period", "Jumlah instrumen yang diadopsi per lima tahun")) + '">';
     for (var d = y0; d <= y1; d += 5) { var n = (by[d] || []).length; h += '<div class="g-hcol"><span class="g-hbar" style="height:' + (100 * n / mx) + '%" title="' + d + "-" + (d + 4) + ": " + n + '"></span><span class="g-hlab">' + (d % 10 === 0 ? d : "") + "</span></div>"; }
     $("g-hist").innerHTML = h + "</div>";
-    $("g-tl").innerHTML = R.map(function (x) { return '<li class="' + x.tier + '"><span class="d">' + x.year + " · " + esc(t(TIER[x.tier][0], TIER[x.tier][1])) + (x.tier === "nat" || x.tier === "bil" ? " · " + esc(x.countries.split(",").map(sname).join(" · ")) : "") + "</span><br>" + esc(x.title) + "</li>"; }).join("");
+    $("g-tl").innerHTML = R.map(function (x) { return '<li class="' + x.tier + '"><span class="d">' + x.year + " · " + esc(t(TIER[x.tier][0], TIER[x.tier][1])) + (x.tier === "nat" || x.tier === "bil" ? " · " + esc(x.countries.split(",").map(sname).join(" · ")) : "") + "</span><br>" + esc(tt(x.title)) + "</li>"; }).join("");
   }
 
   /* ---------- IX. treaty status ---------- */
