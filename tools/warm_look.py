@@ -80,8 +80,10 @@ WARM_CSS = """<style id="imr-warm">
 [data-home=f] .qgrid a{background:#fff;border:1px solid #ECE2CF!important;border-radius:18px;box-shadow:0 2px 12px rgba(80,60,30,.06);padding:22px!important}
 [data-home=f] .stop .dot{box-shadow:0 0 0 6px #F7F0E3}
 [data-home=f] #clinic-cta{background:transparent!important;padding:0!important;margin:8px 0 28px}
-[data-home=f] #clinic-cta>.w{background:#24493A;color:#fff;border-radius:28px;padding:32px 36px!important;max-width:1132px}
-[data-home=f] #clinic-cta .btn{background:#F4C46B!important;color:#23302A!important}
+[data-home=f] #clinic-cta>.w{background:#F3DCC1;color:#23302A;border:1px solid #E6C29B;border-radius:28px;padding:32px 36px!important;max-width:1132px}
+[data-home=f] #clinic-cta h2{color:#23302A!important}
+[data-home=f] #clinic-cta p{color:#4A4236!important}
+[data-home=f] #clinic-cta .kick{color:#8F4422!important}
 .wm-hero{align-items:center!important}
 .wm-ill{margin:0}
 .wm-ill img{display:block;width:100%;height:auto;border-radius:22px;box-shadow:0 10px 30px rgba(80,60,30,.14);background:#EFE2CB}
@@ -148,8 +150,8 @@ main h1{line-height:1.08}
 .ed-navrow>nav>a.cta-clinic{padding:8px 14px!important}
 .gp-copy,.gp-btn,a.gp-btn{background:transparent!important;color:#2E2116!important;border:1.5px solid #2E2116!important;border-radius:2px!important;box-shadow:none!important;font-family:'Figtree',system-ui,sans-serif!important;font-weight:600!important}
 .gp-copy:hover,.gp-btn:hover,.gp-copy:focus-visible,.gp-btn:focus-visible{background:#2E2116!important;color:#FBF6EC!important}
-#clinic-cta .btn{border-color:#FBF6EC!important;color:#FBF6EC!important}
-#clinic-cta .btn:hover,#clinic-cta .btn:focus-visible{background:#FBF6EC!important;color:#2E2116!important}
+#clinic-cta .btn{border-color:#2E2116!important;color:#2E2116!important}
+#clinic-cta .btn:hover,#clinic-cta .btn:focus-visible{background:#2E2116!important;color:#FBF6EC!important}
 .wm-link{display:inline-block;padding:12px 4px;color:#2E2116!important;font-weight:600;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1.5px}
 .imr-bentham{background:#F2EADB!important;color:#2E2116!important;border-bottom:1px solid #DCCDB4}
 .imr-bentham q{font-family:SERIF;font-size:17px}
@@ -333,6 +335,16 @@ def warm_text(path, text):
     return "".join(out)
 
 
+# A reader who chose Bahasa Indonesia should not see the English text first while /assets/lang.js
+# loads. The page stays blank until it is translated, for at most 2.5 seconds; lang.js lifts this.
+LANG_WAIT = (
+    "<script>try{var l=new URLSearchParams(location.search).get('lang')||localStorage.getItem('imr-lang');"
+    "if(l&&l!=='en'){var h=document.documentElement;h.classList.add('imr-i18n-wait');"
+    "setTimeout(function(){h.classList.remove('imr-i18n-wait')},2500)}}catch(e){}</script>"
+    "<style>html.imr-i18n-wait body{visibility:hidden}</style>\n"
+)
+
+
 def main():
     n = {"pages": 0, "css": 0, "svg": 0, "js": 0, "home": 0}
     for path in sorted(SITE.rglob("*")):
@@ -353,6 +365,9 @@ def main():
             if head >= 0:
                 text = text[:head] + MARK + WARM_CSS + MAG_CSS + FOOT_CSS + text[head:]
             lang = '<script src="/assets/lang.js'
+            if lang in text and "imr-i18n-wait" not in text and head >= 0:
+                head = text.find("</head>")
+                text = text[:head] + LANG_WAIT + text[head:]
             if lang in text and "/assets/lang-warm.js" not in text:
                 text = text.replace(lang, '<script src="/assets/lang-warm.js" defer></script>\n' + lang, 1)
             n["pages"] += 1

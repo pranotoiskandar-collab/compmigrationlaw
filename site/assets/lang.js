@@ -92,6 +92,10 @@ window.SITE_I18N={"id":{"286 national laws from Africa, the Middle East, East As
   var TITLE;
   function setLang(l, fromClinic) {
     LANG = l === 'en' || D[l] ? l : 'en'; store(LANG);
+    // An address that says ?lang= must not undo a choice made on the page.
+    var u = new URL(location.href);
+    var ql = u.searchParams.get('lang');
+    if ((ql === 'en' || (ql && D[ql])) && ql !== LANG) { u.searchParams.set('lang', LANG); try { history.replaceState(history.state, '', u.href); } catch (e) {} }
     apply();
     if (CLINIC && !fromClinic) { var b = document.querySelector('#langs [data-lang="' + LANG + '"]'); if (b) b.click(); }
   }
@@ -112,6 +116,27 @@ window.SITE_I18N={"id":{"286 national laws from Africa, the Middle East, East As
     box.addEventListener('click', function (e) { var b = e.target.closest('[data-sl]'); if (b) setLang(b.dataset.sl); });
   }
 
+  // Carry the chosen language to the next page. The choice is saved in this browser, but a saved
+  // choice stays with one address: it does not reach press.theimr.org, www.theimr.org or a
+  // preview copy of the site, and some browsers do not save it at all. Those links get ?lang=.
+  var SAVES = (function () { try { localStorage.setItem(KEY + '-t', '1'); localStorage.removeItem(KEY + '-t'); return true; } catch (e) { return false; } })();
+  var FILE = /\/data\/|\.(csv|json|zip|pdf|bib|docx?|xlsx?|png|jpe?g|svg|xml|txt)$/i;
+  function carry(e) {
+    var a = e.target && e.target.closest && e.target.closest('a[href]');
+    if (!a || a.hasAttribute('download')) return;
+    var u; try { u = new URL(a.getAttribute('href'), location.href); } catch (x) { return; }
+    if (!/^https?:$/.test(u.protocol) || FILE.test(u.pathname)) return;
+    var same = u.origin === location.origin;
+    if (!same && !/(^|\.)theimr\.org$/.test(u.hostname)) return;
+    if (same && SAVES) return;
+    var cur = u.searchParams.get('lang');
+    if (cur === LANG || (cur && cur !== 'en' && !D[cur])) return; // a Clinic-only language chosen on purpose stays
+    if (!cur && LANG === 'en' && same) return;
+    u.searchParams.set('lang', LANG);
+    a.setAttribute('href', u.href);
+  }
+  ['click', 'auxclick', 'contextmenu'].forEach(function (t) { document.addEventListener(t, carry, true); });
+
   function init() {
     TITLE = document.title;
     build();
@@ -126,6 +151,8 @@ window.SITE_I18N={"id":{"286 national laws from Africa, the Middle East, East As
       if (LANG !== 'en' && (!cur || cur.dataset.lang === 'en')) { var b = document.querySelector('#langs [data-lang="' + LANG + '"]'); if (b) b.click(); }
     }
     setLang(LANG, true);
+    // Pages hide their text for a moment while a non-English page is translated (see tools/warm_look.py).
+    document.documentElement.classList.remove('imr-i18n-wait');
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
