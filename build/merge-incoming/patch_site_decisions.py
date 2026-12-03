@@ -30,7 +30,10 @@ EXTRA = {"MO": ["Macau", "Makau"], "GH": ["Ghana", "Ghana"], "UG": ["Uganda", "U
          "CR": ["Costa Rica", "Kosta Rika"], "HT": ["Haiti", "Haiti"], "PY": ["Paraguay", "Paraguay"],
          "VE": ["Venezuela", "Venezuela"], "UY": ["Uruguay", "Uruguay"], "JM": ["Jamaica", "Jamaika"],
          "TT": ["Trinidad and Tobago", "Trinidad dan Tobago"], "BZ": ["Belize", "Belize"], "GY": ["Guyana", "Guyana"],
-         "CU": ["Cuba", "Kuba"]}
+         "CU": ["Cuba", "Kuba"],
+         # 2026-12-03 Africa retry
+         "SC": ["Seychelles", "Seychelles"], "MU": ["Mauritius", "Mauritius"], "BJ": ["Benin", "Benin"],
+         "SL": ["Sierra Leone", "Sierra Leone"]}
 # Ecuador now has a decision of its own (UN Human Rights Committee), so the label no longer names only the advisory request.
 J = J.replace('EC: ["Americas (requested by Ecuador)", "Amerika (atas permintaan Ekuador)"]', 'EC: ["Ecuador", "Ekuador"]')
 for k, v in EXTRA.items():
