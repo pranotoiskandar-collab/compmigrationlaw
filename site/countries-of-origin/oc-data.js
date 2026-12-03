@@ -36,7 +36,7 @@ window.OC = {
      status:"Not party to the UN migrant workers convention or to ILO C97, C143, C181 or C189. Ratified ILO C98 in 2019 and C105 in 2020.",
      status_id:"Bukan pihak Konvensi Pekerja Migran PBB maupun ILO C97, C143, C181 atau C189. Meratifikasi ILO C98 pada 2019 dan C105 pada 2020.",
      complaints:"Department of Overseas Labor and provincial labor departments; labor management sections at embassies; the Overseas Employment Support Fund for risk support; administrative sanctions under Decree 12/2022; people's courts.",
-     complaints_id:"Departemen Tenaga Kerja Luar Negeri dan dinas tenaga kerja provinsi; bagian pengelolaan tenaga kerja di kedutaan; Dana Dukungan Kerja Luar Negeri; sanksi administratif menurut Dekret 12/2022; pengadilan rakyat."},
+     complaints_id:"Departemen Tenaga Kerja Luar Negeri dan dinas tenaga kerja provinsi; bagian pengelolaan tenaga kerja di kedutaan; Dana Dukungan Kerja Luar Negeri; sanksi administratif menurut Dekrit 12/2022; pengadilan rakyat."},
     {k:"NP", iso3:"NPL", n:"Nepal", n_id:"Nepal",
      law:"Foreign Employment Act 2007 (2064 BS); Foreign Employment Rules 2008; Foreign Employment Policy 2012",
      policy:"Labor approval required for each worker; 'free visa, free ticket' policy (2015) for Malaysia and six Gulf states with a capped service charge; government-to-government schemes for South Korea and Israel; destination- and age-based rules for women in domestic work.",

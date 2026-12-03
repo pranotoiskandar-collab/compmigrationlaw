@@ -144,7 +144,7 @@
   [].push.apply(G.reforms, [
     ["1999-07","MM","Law Relating to Overseas Employment enacted.","UU tentang Penempatan Kerja Luar Negeri diundangkan.","law"],
     ["2004-01","TL","Timor-Leste accedes to the UN migrant workers convention.","Timor-Leste mengaksesi Konvensi Pekerja Migran PBB.","law"],
-    ["2011-08","KH","Sub-Decree No. 190 on sending workers abroad through private agencies.","Sub-Dekret No. 190 tentang pengiriman pekerja melalui agensi swasta.","law"],
+    ["2011-08","KH","Sub-Decree No. 190 on sending workers abroad through private agencies.","Sub-Dekrit No. 190 tentang pengiriman pekerja melalui agensi swasta.","law"],
     ["2011-10","KH","Suspension of domestic worker placements to Malaysia (lifted with the 2015 memorandum).","Penangguhan penempatan PRT ke Malaysia (dicabut dengan nota kesepahaman 2015).","restrict"],
     ["2013-07","LA","New Labour Law, with provisions on Lao workers abroad.","UU Ketenagakerjaan baru, dengan ketentuan tentang pekerja Laos di luar negeri.","law"],
     ["2017-10","MM","Myanmar ratifies the ICESCR.","Myanmar meratifikasi ICESCR.","law"],
@@ -155,7 +155,7 @@
     avenues:[["For workers in Thailand and Malaysia, the destination's labor courts and hotlines are usually more reachable than remedies at home.","Bagi pekerja di Thailand dan Malaysia, pengadilan perburuhan dan saluran bantuan negara tujuan biasanya lebih terjangkau daripada upaya di dalam negeri."]]};
   G.advocacy.KH = {args:[["Cambodia signed the UN migrant workers convention in 2004; ratification and a dedicated labor migration law have long been discussed, and the Prakas show what a statute could take over.","Kamboja menandatangani Konvensi Pekerja Migran PBB pada 2004; ratifikasi dan UU migrasi tenaga kerja khusus telah lama dibahas, dan Prakas menunjukkan apa yang bisa diangkat ke undang-undang."]],
     avenues:[["Complaints to the Ministry of Labour and Vocational Training under the 2013 complaint mechanism, which can lead to compensation from the agency.","Pengaduan ke Kementerian Tenaga Kerja dan Pelatihan Vokasi menurut mekanisme pengaduan 2013, yang bisa menghasilkan ganti rugi dari agensi."]]};
-  G.advocacy.LA = {args:[["Most Lao workers in Thailand move outside the memorandum channel; the protections of the 2020 Decree reach only those sent through licensed enterprises.","Kebanyakan pekerja Laos di Thailand berpindah di luar jalur nota kesepahaman; perlindungan Dekret 2020 hanya menjangkau yang dikirim melalui perusahaan berizin."]],
+  G.advocacy.LA = {args:[["Most Lao workers in Thailand move outside the memorandum channel; the protections of the 2020 Decree reach only those sent through licensed enterprises.","Kebanyakan pekerja Laos di Thailand berpindah di luar jalur nota kesepahaman; perlindungan Dekrit 2020 hanya menjangkau yang dikirim melalui perusahaan berizin."]],
     avenues:[["The labor attaché in Bangkok and the Thai hotlines.","Atase tenaga kerja di Bangkok dan saluran bantuan Thailand."]]};
   G.advocacy.TL = {args:[["As a party to the UN migrant workers convention since 2004, Timor-Leste reports to the Committee on Migrant Workers, which can review the protection of scheme workers abroad.","Sebagai pihak Konvensi Pekerja Migran PBB sejak 2004, Timor-Leste melapor kepada Komite Pekerja Migran, yang bisa meninjau perlindungan pekerja skema di luar negeri."]],
     avenues:[["SEFOPE and the labor attachés, and the complaint channels of the destination scheme.","SEFOPE dan atase tenaga kerja, serta saluran pengaduan skema negara tujuan."]]};
