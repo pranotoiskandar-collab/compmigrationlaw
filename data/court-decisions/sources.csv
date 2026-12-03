@@ -1,6 +1,7 @@
 database,run_by,site,kind,decisions_linked,home
 Supreme Court E-Library,Supreme Court of the Philippines,elibrary.judiciary.gov.ph,official,944,https://elibrary.judiciary.gov.ph/
 Judicial Yuan Law and Regulations Retrieving System (judgment.judicial.gov.tw),,judgment.judicial.gov.tw,official,813,https://judgment.judicial.gov.tw/
+"LawLibrary (Laws.Africa, South Africa); secondary, not the court's own site",,lawlibrary.org.za,secondary,183,https://lawlibrary.org.za/
 National Law Information Center (law.go.kr),,www.law.go.kr,official,179,https://www.law.go.kr/
 Courts of Macau (court.gov.mo),,www.court.gov.mo,official,172,https://www.court.gov.mo/
 law.go.kr (National Law Information Center),,www.law.go.kr,official,170,https://www.law.go.kr/
@@ -13,6 +14,7 @@ Courts in Japan,Supreme Court of Japan,courts.go.jp,official,84,https://www.cour
 "Constitutional Tribunal of Peru, jurisprudence search (jurisprudencia.sedetc.gob.pe; PDF on tc.gob.pe)",,tc.gob.pe,official,62,https://tc.gob.pe/
 lawlibrary.org.za,,lawlibrary.org.za,report,59,https://lawlibrary.org.za/
 Lawphil,"Arellano Law Foundation, Philippines",lawphil.net,legaldb,50,https://lawphil.net/
+SeyLII (Seychelles Legal Information Institute),,www.seylii.org,official,47,https://www.seylii.org/
 ZambiaLII (Zambia),Laws.Africa with the judiciary,zambialii.org,legaldb,42,https://zambialii.org/
 HUDOC,European Court of Human Rights,hudoc.echr.coe.int,official,41,https://hudoc.echr.coe.int/
 Kenya Law,"National Council for Law Reporting, Kenya",kenyalaw.org,legaldb,39,https://new.kenyalaw.org/
@@ -31,6 +33,7 @@ Inter-American Court of Human Rights,Inter-American Court of Human Rights,cortei
 Constitutional Court of Korea,Constitutional Court of Korea,ccourt.go.kr,official,18,https://english.ccourt.go.kr/
 Supreme Court of Canada judgments,Supreme Court of Canada / Lexum,scc-csc.lexum.com,official,18,https://scc-csc.lexum.com/
 Superior Labour Court case search (tst.jus.br),,consultaprocessual.tst.jus.br,official,17,https://consultaprocessual.tst.jus.br/
+Supreme Court of Mauritius (official site),,supremecourt.govmu.org,official,16,https://supremecourt.govmu.org/
 MalawiLII (Malawi),Laws.Africa with the judiciary,malawilii.org,legaldb,15,https://malawilii.org/
 UN Official Document System,United Nations,docs.un.org,official,13,https://docs.un.org/
 ICJ,International Court of Justice,icj-cij.org,official,12,https://www.icj-cij.org/
@@ -61,6 +64,7 @@ Amnesty International,Amnesty International,amnesty.org,report,3,https://www.amn
 Business & Human Rights Resource Centre,Business & Human Rights Resource Centre,business-humanrights.org,report,3,https://www.business-humanrights.org/
 African Court,African Court on Human and Peoples’ Rights,african-court.org,official,3,https://www.african-court.org/
 "Fair Work Ombudsman, Australia: media release (official guidance)",,www.fairwork.gov.au,official,3,https://www.fairwork.gov.au/
+"African Court on Human and Peoples' Rights, AJUDATA (official)",,ajudata.african-court.org,official,3,https://ajudata.african-court.org/
 Supreme Court of Bangladesh (court's own short note),,www.supremecourt.gov.bd,official,2,https://www.supremecourt.gov.bd/
 Mahkamah Konstitusi,Constitutional Court of Indonesia,mkri.id,official,2,https://mkri.id/
 kathmandupost.com,,kathmandupost.com,report,2,https://kathmandupost.com/
@@ -77,6 +81,7 @@ UK Supreme Court,UK Supreme Court,supremecourt.uk,official,2,https://www.supreme
 ohchr.org,,ohchr.org,report,2,https://www.ohchr.org/
 hrlibrary.umn.edu,,hrlibrary.umn.edu,report,2,https://hrlibrary.umn.edu/
 Employment Court of New Zealand,,employmentcourt.govt.nz,official,2,https://employmentcourt.govt.nz/
+"SierraLII (Sierra Leone, .gov.sl)",,sierralii.gov.sl,official,2,https://sierralii.gov.sl/
 mongabay.co.id,,mongabay.co.id,report,1,https://mongabay.co.id/
 Notable judgments,"Department of Justice, Hong Kong",doj.gov.hk,official,1,https://www.doj.gov.hk/
 ITUC,International Trade Union Confederation,ituc-csi.org,report,1,https://ituc-csi.org/
