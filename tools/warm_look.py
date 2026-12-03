@@ -342,6 +342,109 @@ def dark_css():
     return '<style id="imr-warm-dark">@media (prefers-color-scheme: dark){' + a + "}" + b + "</style>"
 
 
+# Banner: old photographs of Cianjur that change in turn (oto, 2026-12-03: the drawn hills
+# looked "robotic"; "make them slide, so readers can see in turn"). KITLV, Leiden University
+# Libraries, CC BY 4.0: each slide shows its own caption and credit link. Warm sepia copies in
+# images/cianjur-warm/ (2000 px, 1000 px for phones). The ink-brush hills (build/ink/inkhills.py,
+# oto's idea) move down to sit just above the footer ("the brush put in below").
+COMMONS = "https://commons.wikimedia.org/wiki/File:"
+SLIDES = [
+    ("gede-rice-fields", "Rice fields at Sindanglaya, with Mount Gede behind, c. 1900",
+     "Sawah di Sindanglaya dengan Gunung Gede di belakangnya, sekitar 1900",
+     "KITLV_A1143_-_Rijstvelden_met_op_de_achtergrond_de_Gede_te_Sindanglaja_bij_Tjiandjoer,_KITLV_159390.tiff"),
+    ("sindanglaya-plain", "The plain of Sindanglaya near Cianjur, c. 1900",
+     "Dataran Sindanglaya dekat Cianjur, sekitar 1900",
+     "Vlakte_van_Sindanglaja_bij_Tjiandjoer,_KITLV_407957.tiff"),
+    ("pasir-nangka-tea-fields", "Pasir Nangka tea estate south of Cianjur, with dry rice fields, c. 1920",
+     "Perkebunan teh Pasir Nangka di selatan Cianjur, dengan ladang padi, sekitar 1920",
+     "Theeonderneming_Pasir_Nangka_ten_zuiden_van_Tjiandjoer_met_droge_rijstvelden_op_de_achtergrond,_KITLV_18544.tiff"),
+    ("sawah-priangan", "Wet rice fields in the Priangan highlands, before 1874",
+     "Sawah di dataran tinggi Priangan, sebelum 1874",
+     "KITLV_A750_-_Sawah_in_de_Preanger,_KITLV_111077.tiff"),
+    ("cimacan-road", "The road from Cianjur to Sindanglaya through Cimacan, c. 1880",
+     "Jalan dari Cianjur ke Sindanglaya melalui Cimacan, sekitar 1880",
+     "Weg_van_Tjiandjoer_naar_Sindanglaja_door_Tjimatjan,_KITLV_151303.tiff"),
+    ("pasir-nangka-tea-estate", "Pasir Nangka tea and cinchona estate, c. 1920",
+     "Perkebunan teh dan kina Pasir Nangka, sekitar 1920",
+     "Thee-_en_kinaonderneming_Pasir_Nangka_ten_zuiden_van_Tjiandjoer,_KITLV_18539.tiff"),
+    ("cianjur-alun-alun", "The town square (alun-alun) of Cianjur, before 1880",
+     "Alun-alun Cianjur, sebelum 1880",
+     "Aloen-aloen_te_Tjiandjoer,_KITLV_3194.tiff"),
+    ("cianjur-railway-station", "Cianjur railway station, c. 1890",
+     "Stasiun kereta api Cianjur, sekitar 1890",
+     "Station_te_Tjiandjoer,_KITLV_40312.tiff"),
+    ("cisokan-bridge", "A train on the Cisokan bridge near Ciranjang, c. 1890",
+     "Kereta api di jembatan Cisokan dekat Ciranjang, sekitar 1890",
+     "Trein_met_twee_locomotieven_op_een_spoorbrug_van_de_Staatsspoorwegen_over_de_Tjisokan_bij_Tjirandjang_in_de_lijn_van_Tjiandjoer_naar_Bandoeng,_KITLV_19385.tiff"),
+]
+HILLS_FIG = re.compile(r'<figure class="imr-band imr-hills"[^>]*>\s*<img src="/images/puncak/hills-\d\.svg"[^>]*>\s*</figure>')
+SLIDE_CSS = (
+    "<style id=\"imr-slides-css\">"
+    ".imr-slides{margin:0;position:relative;background:#EFE4D2}"
+    ".imr-slides .sl{position:relative;height:120px;height:clamp(120px,16vw,230px);overflow:hidden}"
+    ".imr-slides .sl img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 55%;opacity:0;transition:opacity 1.6s ease}"
+    ".imr-slides .sl img.on{opacity:1}"
+    ".imr-slides figcaption{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;max-width:1180px;margin:0 auto;padding:7px 16px 8px;font:13px/1.45 'Figtree',system-ui,sans-serif;color:#5B5446}"
+    ".imr-slides figcaption a{color:#5B5446}"
+    ".imr-slides .dots{margin-left:auto;display:flex;gap:2px}"
+    ".imr-slides .dots button{width:24px;height:24px;padding:0;border:0;background:none;cursor:pointer;display:grid;place-items:center}"
+    ".imr-slides .dots button::before{content:'';width:8px;height:8px;border-radius:50%;border:1px solid #8F4422}"
+    ".imr-slides .dots button[aria-current=true]::before{background:#8F4422}"
+    "@media (prefers-reduced-motion:reduce){.imr-slides .sl img{transition:none}}"
+    ".imr-ink{margin:48px 0 0;line-height:0;background:#F7F0E3}"
+    ".imr-ink img{display:block;width:100%;height:90px;height:clamp(90px,12vw,170px);object-fit:cover;object-position:center bottom}"
+    "</style>"
+)
+SLIDE_JS = r"""<script>(function(){var f=document.currentScript.previousElementSibling;if(!f||!f.classList.contains('imr-slides'))return;
+var im=f.querySelectorAll('.sl img'),cap=f.querySelector('.cap'),cr=f.querySelector('.cr'),ds=f.querySelectorAll('.dots button'),i=0,t,paused=false,
+rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+function lang(){return (document.documentElement.lang||'en').slice(0,2)==='id'?'id':'en'}
+function load(k){var g=im[k];if(g&&!g.getAttribute('src')){g.srcset=g.dataset.srcset;g.src=g.dataset.src}}
+function show(k){im[i].classList.remove('on');ds[i].removeAttribute('aria-current');i=(k+im.length)%im.length;load(i);load(i+1);
+im[i].classList.add('on');ds[i].setAttribute('aria-current','true');cap.textContent=im[i].dataset[lang()];cr.href=im[i].dataset.href}
+function go(){clearInterval(t);if(!rm)t=setInterval(function(){if(!paused&&!document.hidden)show(i+1)},7000)}
+ds.forEach(function(b,k){b.onclick=function(){show(k);go()}});
+f.onmouseenter=function(){paused=true};f.onmouseleave=function(){paused=false};
+window.addEventListener('load',function(){load(1)});setTimeout(function(){cap.textContent=im[i].dataset[lang()]},800);go()})();</script>"""
+
+
+def slides_html():
+    imgs, dots = [], []
+    for k, (n, en, idn, f) in enumerate(SLIDES):
+        big, small = f"/images/cianjur-warm/{n}.jpg", f"/images/cianjur-warm/{n}-1000.jpg"
+        srcset = f"{small} 1000w, {big} 2000w"
+        common = (f'alt="" width="2000" height="500" decoding="async" sizes="100vw" '
+                  f'data-en="{en}" data-id="{idn}" data-href="{COMMONS}{f}"')
+        if k == 0:
+            imgs.append(f'<img class="on" src="{big}" srcset="{srcset}" {common}>')
+        else:
+            imgs.append(f'<img data-src="{big}" data-srcset="{srcset}" loading="lazy" {common}>')
+        dots.append(f'<button type="button" aria-label="Photo {k + 1} of {len(SLIDES)}"' + (' aria-current="true"' if k == 0 else "") + "></button>")
+    n, en, idn, f = SLIDES[0]
+    return ('<figure class="imr-band imr-slides" aria-label="Old photographs of Cianjur, where IMR was founded">'
+            '<div class="sl">' + "".join(imgs) + "</div>"
+            f'<figcaption><span class="cap" data-noi18n>{en}</span>'
+            f'<span>KITLV, Leiden University Libraries, <a class="cr" href="{COMMONS}{f}" rel="noopener">CC BY 4.0</a></span>'
+            '<span class="dots">' + "".join(dots) + "</span></figcaption></figure>" + SLIDE_JS)
+
+
+INK_BAND = '<figure class="imr-ink" aria-hidden="true"><img src="/images/ink/hills-ink.svg" alt="" width="2400" height="340" loading="lazy" decoding="async"></figure>\n'
+
+
+def warm_banner(html):
+    html, n = HILLS_FIG.subn(lambda m: slides_html(), html, count=1)
+    if not n:
+        return html
+    html = HILLS_FIG.sub("", html)
+    i = html.rfind("<footer")
+    if i >= 0:
+        html = html[:i] + INK_BAND + html[i:]
+    head = html.find("</head>")
+    if head >= 0:
+        html = html[:head] + SLIDE_CSS + html[head:]
+    return html
+
+
 def warm_footer(html):
     html, n = FOOT_GRID.subn(FOOT_NEW, html, count=1)
     if not n:
@@ -444,6 +547,7 @@ def main():
                 text = warm_home(text)
                 n["home"] += 1
             text = warm_footer(text)
+            text = warm_banner(text)
             head = text.find("</head>")
             if head >= 0:
                 dark = dark_css() if re.search(r"prefers-color-scheme:\s*dark", text) else ""
