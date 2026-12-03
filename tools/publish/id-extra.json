@@ -261,5 +261,12 @@
  "Search the whole site": "Cari di seluruh situs",
  "For example: unpaid wages, Malaysia": "Misalnya: gaji tidak dibayar, Malaysia",
  "Search the site · Institute for Migrant Rights": "Cari di situs ini · Institute for Migrant Rights",
- "Search the site": "Cari di situs ini"
+ "Search the site": "Cari di situs ini",
+ "Check an IMR file": "Periksa berkas IMR",
+ "Check a copy you have": "Periksa salinan yang anda miliki",
+ "Choose the file on your phone or computer. It is checked inside your browser and is not uploaded.": "Pilih berkas di ponsel atau komputer anda. Berkas diperiksa di dalam peramban anda dan tidak diunggah.",
+ "This file is published by the Institute for Migrant Rights (IMR). Its seal and QR code lead here, so you can see where it comes from and get the current version.": "Berkas ini diterbitkan oleh Institute for Migrant Rights (IMR). Segel dan kode QR-nya mengarah ke halaman ini, sehingga anda dapat melihat asal berkas dan mengunduh versi terbaru.",
+ "All IMR files and how the mark works": "Semua berkas IMR dan cara kerja tanda IMR",
+ "Fingerprint taken": "Sidik digital diambil",
+ "Fingerprint (SHA-256)": "Sidik digital (SHA-256)"
 }
