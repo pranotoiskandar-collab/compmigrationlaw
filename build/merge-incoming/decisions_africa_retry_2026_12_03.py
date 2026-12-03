@@ -17,7 +17,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 SITE = Path(sys.argv[1])
-IN = ROOT / "data/africa/incoming/court-decisions-2026-12-03.csv"
+import os
+# AFRICA_IN picks another incoming file of the same shape (GhaLII round: court-decisions-ghalii-2026-12-03.csv)
+IN = ROOT / "data/africa/incoming" / os.environ.get("AFRICA_IN", "court-decisions-2026-12-03.csv")
 
 src = (SITE / "court-decisions/cd-data.js").read_text(encoding="utf-8")
 existing = json.loads(src.split("window.CD=", 1)[1].rstrip().rstrip(";"))["decisions"]
@@ -45,7 +47,8 @@ HOST = {"lawlibrary.org.za": "LawLibrary (Laws.Africa, South Africa); secondary,
         "www.seylii.org": "SeyLII (Seychelles Legal Information Institute)",
         "supremecourt.govmu.org": "Supreme Court of Mauritius (official site)",
         "ajudata.african-court.org": "African Court on Human and Peoples' Rights, AJUDATA (official)",
-        "sierralii.gov.sl": "SierraLII (Sierra Leone, .gov.sl)"}
+        "sierralii.gov.sl": "SierraLII (Sierra Leone, .gov.sl)",
+        "ghalii.org": "GhaLII (Ghana Legal Information Institute, judiciary partnership)"}
 ID_TEXT = "Ringkasan bahasa Indonesia sedang disiapkan. Perkara ini baru ditemukan dan belum dibaca."
 
 # keyword -> (situation, issue, stage); first-read coding from the one-line issue
