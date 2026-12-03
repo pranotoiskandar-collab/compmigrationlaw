@@ -10,7 +10,7 @@
 
 ## Official links, second round (2026-12-03)
 
-`official-links-2026-12-03.csv` adds 17 official links for 15 cells in `elections/codings.csv` (Austria, Belgium, Brazil, Canada, Denmark, France). These are sites that blocked the first round (RIS, Legifrance, Planalto); Pranoto opened them in Chrome and the assistant read each page there on 2026-12-03.
+`official-links-2026-12-03.csv` adds 20 official links for 17 cells in `elections/codings.csv` (Austria, Belgium, Brazil, Canada, Denmark, France, Indonesia). These are sites that blocked the first round (RIS, Legifrance, Planalto); Pranoto opened them in Chrome and the assistant read each page there on 2026-12-03.
 
 This time the cited provision was also read. `section_check` says what was found: `matches` (the wording supports the coding), `not re-read` (only the title was checked) or `CHANGED`.
 
@@ -20,3 +20,4 @@ This time the cited provision was also read. `section_check` says what was found
 - Still without an official link: India (India Code returned an error page in Chrome on 2026-12-03), Greece (kodiko.gr is a private database; the official Government Gazette text at et.gr is still to be located), and the remaining cells listed in the first round.
 
 `checked_official_text` in `codings.csv` is left at `no` until an editor confirms these rows.
+- Indonesia: UU 40/2008 art. 17 raises the maximum penalty by one third for violent crimes motivated by racial or ethnic discrimination, but the `hca` cell is coded 0. An editor should review it.
