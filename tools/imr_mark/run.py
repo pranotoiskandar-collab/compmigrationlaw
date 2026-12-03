@@ -149,15 +149,17 @@ def write_pages(entries, today):
     for e in entries:
         if not e["page"]:
             continue
-        rows = [("File", f'<a href="{H.escape(e["url"])}">{H.escape(e["name"])}</a>'),
-                ("Type", f'{KIND.get(e["ext"], "File")}, {size_text(e["bytes"])}'),
-                ("Published by", "Institute for Migrant Rights (IMR)"),
-                ("Licence", f'<a href="{mark.LICENSE_URL}">{mark.LICENSE}</a>: you may share and adapt it if you credit IMR'),
-                ("Cite", H.escape(mark.provenance("")["cite"])),
-                ("Fingerprint taken", f'{today} (a new edition gets a new fingerprint)'),
-                ("Fingerprint (SHA-256)", f'<code>{e["sha256"]}</code>')]
-        body = (CSS + f'<div class="imr-v-head">{seal_img()}<div><p style="margin:0">IMR file {e["id"]}</p>'
-                f'<h1 style="margin:4px 0 0">{H.escape(e["title"])}</h1></div></div>'
+        # File names, titles, numbers and the citation stay as published (data-noi18n);
+        # the labels and sentences have Indonesian in tools/publish/id-extra.json.
+        rows = [("File", f'<a href="{H.escape(e["url"])}" data-noi18n>{H.escape(e["name"])}</a>'),
+                ("Type", f'<span>{KIND.get(e["ext"], "File")}</span> <span data-noi18n>({size_text(e["bytes"])})</span>'),
+                ("Published by", '<span data-noi18n>Institute for Migrant Rights (IMR)</span>'),
+                ("Licence", f'<a href="{mark.LICENSE_URL}" data-noi18n>{mark.LICENSE}</a> <span>You may share and adapt it if you credit IMR.</span>'),
+                ("Cite", f'<span data-noi18n>{H.escape(mark.provenance("")["cite"])}</span>'),
+                ("Fingerprint taken", f'<span data-noi18n>{today}</span> <span>A new edition gets a new fingerprint.</span>'),
+                ("Fingerprint (SHA-256)", f'<code data-noi18n>{e["sha256"]}</code>')]
+        body = (CSS + f'<div class="imr-v-head">{seal_img()}<div><p style="margin:0"><span>IMR file</span> <span data-noi18n>{e["id"]}</span></p>'
+                f'<h1 style="margin:4px 0 0" data-noi18n>{H.escape(e["title"])}</h1></div></div>'
                 '<p>This file is published by the Institute for Migrant Rights (IMR). Its seal and QR code lead here, '
                 'so you can see where it comes from and get the current version.</p>'
                 '<table class="imr-v-table">' + "".join(f"<tr><th>{k}</th><td>{v}</td></tr>" for k, v in rows) + "</table>"
@@ -171,8 +173,8 @@ def write_pages(entries, today):
     for e in listed:
         groups.setdefault(e["url"].split("/")[1], []).append(e)
     items = "".join(
-        f'<h3>{H.escape(section.replace("-", " ").capitalize())}</h3><ul class="imr-v-list">'
-        + "".join(f'<li><a href="/v/{e["id"]}/">{H.escape(e["title"])}</a> <small>({e["id"]})</small></li>'
+        f'<h3 data-noi18n>{H.escape(section.replace("-", " ").capitalize())}</h3><ul class="imr-v-list">'
+        + "".join(f'<li data-noi18n><a href="/v/{e["id"]}/">{H.escape(e["title"])}</a> <small>({e["id"]})</small></li>'
                   for e in sorted(group, key=lambda x: x["title"].lower())) + "</ul>"
         for section, group in sorted(groups.items()))
     body = (CSS + f'<div class="imr-v-head">{seal_img()}<h1 style="margin:0">Check an IMR file</h1></div>'
@@ -183,10 +185,10 @@ def write_pages(entries, today):
             'If your copy has the same fingerprint, it is exactly the file IMR published.</p>'
             + checker() +
             '<h2>Data files</h2><p>Spreadsheets and data files (CSV) are not changed, so that programs can still read them. '
-            'Each one has a description file next to it (<code>.csv-metadata.json</code>, a W3C standard) that names IMR, '
-            'the licence and the citation. Downloads in ZIP archives include <code>IMR-README.txt</code>.</p>'
-            f'<p>All fingerprints in one file: <a href="/v/register.json">register.json</a>.</p>'
-            f'<h2>Files ({len(listed)})</h2>{items}' + CHECKER_JS)
+            'Each one has a description file next to it, in a W3C standard format, that names IMR, the licence and the citation. '
+            'ZIP downloads include a read-me file from IMR.</p>'
+            '<p><span>All fingerprints in one file</span>: <a href="/v/register.json" data-noi18n>register.json</a></p>'
+            f'<h2><span>Files</span> <span data-noi18n>({len(listed)})</span></h2>{items}' + CHECKER_JS)
     make_page("v", f"{mark.SITE_URL}/v/", "Check an IMR file",
               "Check that a file is genuine: every download from theimr.org carries the IMR seal, and its fingerprint is published here.", body)
     register = {"provenance": mark.provenance(""), "generated": today,
