@@ -14,7 +14,7 @@ What it does, on the copy Netlify publishes:
    becomes warm ink, and other dark tea greens move to the same warm hue (UI_GREENS,
    warm_dark). Status and chart colours that carry meaning stay green (STATUS_KEEP,
    MEANING), so captions such as "Green: binding" or "A green bar marks a corridor with a
-   bilateral instrument" stay true. The drawn hills in images/ keep their greens.
+   bilateral instrument" stay true. The drawn tea-hill banners in images/ turn warm as well.
    Muted grey-green text becomes a warm grey-brown with the same contrast.
 2. Labels. Small capitals labels (in pages, style sheets and scripts that write styles) (eyebrows, kickers) are shown in sentence case with
    normal letter spacing, which reads less like a form.
@@ -371,13 +371,7 @@ OWNED = re.compile(r"<!-- imr-cite(?:as)?:start -->.*?<!-- imr-cite(?:as)?:end -
 def warm_part(path, text):
     for old, new in MEANING:
         text = text.replace(old, new)
-    if "images" in path.relative_to(SITE).parts:
-        # Drawn hills and photographs: only the pale-sky rule, the landscape keeps its greens.
-        text = HEX.sub(lambda m: m.group(0) if (("#" + m.group(1).upper()) in UI_GREENS
-                       or warm_dark("#" + m.group(1).upper()) != "#" + m.group(1).upper())
-                       else warm_hex(m), text)
-    else:
-        text = HEX.sub(warm_hex, text)
+    text = HEX.sub(warm_hex, text)
     if path.suffix in (".html", ".css", ".js"):
         text = sentence_case(text)
     return text
