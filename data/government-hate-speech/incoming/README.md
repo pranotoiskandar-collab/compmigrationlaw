@@ -10,7 +10,7 @@
 
 ## Official links, second round (2026-12-03)
 
-`official-links-2026-12-03.csv` adds 20 official links for 17 cells in `elections/codings.csv` (Austria, Belgium, Brazil, Canada, Denmark, France, Indonesia). These are sites that blocked the first round (RIS, Legifrance, Planalto); Pranoto opened them in Chrome and the assistant read each page there on 2026-12-03.
+`official-links-2026-12-03.csv` adds 22 official links for 19 cells in `elections/codings.csv` (Austria, Belgium, Brazil, Canada, Denmark, France, Indonesia, Italy). These are sites that blocked the first round (RIS, Legifrance, Planalto); Pranoto opened them in Chrome and the assistant read each page there on 2026-12-03.
 
 This time the cited provision was also read. `section_check` says what was found: `matches` (the wording supports the coding), `not re-read` (only the title was checked) or `CHANGED`.
 
