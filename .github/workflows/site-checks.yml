@@ -53,6 +53,9 @@ jobs:
       - name: Citation blocks match the page versions
         working-directory: head
         run: python3 tools/cite_blocks.py --check
+      - name: Every Dataset has description, licence and creator (Google Dataset Search)
+        working-directory: head
+        run: python3 tools/checks/dataset_markup.py --site site
       - name: Build the base version
         id: basebuild
         if: steps.base.outcome == 'success'
