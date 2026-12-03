@@ -19,3 +19,7 @@ These feed several databases: the domestic workers database (Regulations 90/2009
 | Eurasian Economic Union | 1 | 2014 Treaty, labour migration section (the main text for Central Asia) |
 
 Every link goes to the body's own site. Some dates and article numbers come from background knowledge rather than the page; the `note` column says which ones to check. The OAS treaty pages and the League of Arab States sit behind a bot check. They are in the follow-up doc.
+
+## Austria and Belgium (2026-12-03)
+
+`europe-laws-2026-12-03.csv`: 7 laws opened by the assistant in Pranoto's Chrome on 2026-12-03, all on the official portals (RIS for Austria, Justel for Belgium). The main farmworker point: Austria's Equal Treatment Act (GlBG) excludes farm and forestry workers, who are covered instead by the Landarbeitsgesetz 2021; the Foreign Nationals Employment Act s. 5 sets the seasonal and harvest worker quotas. Region `europe` is new in this table; the national-laws page lists only states without a regional page, so an editor should decide where these rows are shown. All rows Unverified.

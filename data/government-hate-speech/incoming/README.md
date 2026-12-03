@@ -7,3 +7,16 @@
 - Sources are the state's own legislation portal (legislation.gov.uk, gesetze-im-internet.de, wetten.overheid.nl, boe.es, normattiva.it, riksdagen.se, retsinformation.dk, diariodarepublica.pt, irishstatutebook.ie, laws-lois.justice.gc.ca, govinfo.gov, legislation.gov.au, legislation.govt.nz, laws.e-gov.go.jp, law.go.kr, law.moj.gov.tw, gov.za, kenyalaw.org, infoleg.gob.ar, bcn.cl, secretariasenado.gov.co) or the court's own site (scc-csc.lexum.com).
 - Only the page was opened. The section-level wording behind each coding was not re-read, so `checked_official_text` in `codings.csv` should stay `no` until an editor does that.
 - 32 cells could not be linked yet (Cloudflare or security checks on legifrance, RIS Austria, peraturan.bpk.go.id, planalto; slow pages on fedlex, indiacode, diputados.gob.mx; two wrong guesses). They are on the assistant's follow-up list.
+
+## Official links, second round (2026-12-03)
+
+`official-links-2026-12-03.csv` adds 17 official links for 15 cells in `elections/codings.csv` (Austria, Belgium, Brazil, Canada, Denmark, France). These are sites that blocked the first round (RIS, Legifrance, Planalto); Pranoto opened them in Chrome and the assistant read each page there on 2026-12-03.
+
+This time the cited provision was also read. `section_check` says what was found: `matches` (the wording supports the coding), `not re-read` (only the title was checked) or `CHANGED`.
+
+- **Belgium, hate speech (`hsl`): CHANGED.** Arts. 20-25 of the Law of 30 July 1981 were repealed by the Law of 3 March 2026 from 1 September 2026, when the new Criminal Code took effect. The cell must cite the new Criminal Code article. Not yet recoded.
+- Austria `adl`: the Equal Treatment Act excludes farm and forestry workers (ss. 1(2), 16(2)).
+- Denmark: the link sent (eli/lta/2024/1079) is an unrelated Finance Ministry order; the two laws the cell cites were found on Retsinformation instead.
+- Still without an official link: India (India Code returned an error page in Chrome on 2026-12-03), Greece (kodiko.gr is a private database; the official Government Gazette text at et.gr is still to be located), and the remaining cells listed in the first round.
+
+`checked_official_text` in `codings.csv` is left at `no` until an editor confirms these rows.
