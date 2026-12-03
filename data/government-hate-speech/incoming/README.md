@@ -28,4 +28,4 @@ This time the cited provision was also read. `section_check` says what was found
 - IDN `hca`: 0 -> 1 (general), citing UU 40/2008 art. 17 (race and ethnicity only). Not part of the index, so no scores change.
 - AUT `adl`: now cites the Landarbeitsgesetz 2021 for farmworkers and AuslBG s. 5 (seasonal and harvest quotas), and notes that the GlBG excludes agriculture. Value unchanged (1).
 - IDN `mig`: official link added for UU 6/2011 (BPK).
-- PRT `mig` (added 2026-12-03, after #100): the Foreigners Act (Lei 23/2007) has equal-treatment clauses, art. 83(2) for residence-permit holders and art. 56-D(2) for seasonal workers, so the coding 'none' looks wrong. Waiting on Pranoto's decision.
+- PRT `mig` (added 2026-12-03, after #100): the Foreigners Act (Lei 23/2007) has equal-treatment clauses, art. 83(2) for residence-permit holders and art. 56-D(2) for seasonal workers, so the coding 'none' looks wrong. Pranoto chose to recode to 1 (general); applied 2026-12-03 (index 5 -> 6).
