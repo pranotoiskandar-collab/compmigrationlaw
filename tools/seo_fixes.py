@@ -290,8 +290,64 @@ def split_all():
     return len(parts)
 
 
+def split_dlist():
+    """/court-decisions/d/ is one long list of plain links. Past about 600 KB it is split into pages of at most
+    PART_BYTES: the first stays at /court-decisions/d/, the rest go to /court-decisions/d/page-2/ and so on.
+    Decision ids never start with "page-", so these paths cannot clash with a decision page."""
+    page = SITE / "court-decisions" / "d" / "index.html"
+    if not page.exists():
+        return 0
+    s = page.read_text(encoding="utf-8")
+    if len(s.encode("utf-8")) <= PART_BYTES * 1.5 or 'id="cd-list-pages"' in s:
+        return 0
+    h = s.find("<h1>All decisions: list</h1>")
+    a = s.find("<ul>", h)
+    b = s.find("</ul>", a)
+    if h < 0 or a < 0 or b < 0:
+        print("seo_fixes: /court-decisions/d/ is not in the expected form; left as it is")
+        return 0
+    items = re.findall(r"<li>.*?</li>\n?", s[a + 4:b], re.S)
+    parts, cur, size = [], [], 0
+    for x in items:
+        n = len(x.encode("utf-8"))
+        if cur and size + n > PART_BYTES:
+            parts.append(cur)
+            cur, size = [], 0
+        cur.append(x)
+        size += n
+    if cur:
+        parts.append(cur)
+    if len(parts) < 2:
+        return 0
+    url = lambda k: "/court-decisions/d/" if k == 1 else "/court-decisions/d/page-%d/" % k
+    top, end = s[:a], s[b:]
+    sitemap_urls = []
+    for k, items_k in enumerate(parts, 1):
+        nav = '<p id="cd-list-pages">Page %d of %d: %s</p>' % (k, len(parts), " · ".join(
+            ("<b>%d</b>" % j) if j == k else '<a href="%s">%d</a>' % (url(j), j) for j in range(1, len(parts) + 1)))
+        t = top
+        if k > 1:
+            t = re.sub(r'<link rel="canonical" href="[^"]*">', '<link rel="canonical" href="%s%s">' % (BASE, url(k)), t, count=1)
+            t = re.sub(r'(<meta property="og:url" content=")[^"]*(")', r"\g<1>%s%s\2" % (BASE, url(k)), t, count=1)
+            t = TITLE_RE.sub(lambda m: "<title>%s</title>" % H.escape("All decisions: list, page %d · IMR" % k), t, count=1)
+            t = t.replace("<h1>All decisions: list</h1>", "<h1>All decisions: list, page %d</h1>" % k, 1)
+        out = page if k == 1 else SITE / "court-decisions" / "d" / ("page-%d" % k) / "index.html"
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(t + nav + "<ul>\n" + "".join(items_k) + end.replace("</ul>", "</ul>" + nav.replace('id="cd-list-pages"', 'class="cd-list-pages"'), 1), encoding="utf-8")
+        if k > 1:
+            sitemap_urls.append(BASE + url(k))
+    sm = SITE / "sitemap.xml"
+    if sm.exists():
+        x = sm.read_text(encoding="utf-8")
+        add = "".join("  <url><loc>%s</loc></url>\n" % u for u in sitemap_urls if "<loc>%s</loc>" % u not in x)
+        if add:
+            sm.write_text(x.replace("</urlset>", add + "</urlset>"), encoding="utf-8")
+    return len(parts)
+
+
 def main():
     n_parts = split_all()
+    n_list = split_dlist()
     changed = total = 0
     for p in SITE.rglob("*.html"):
         s = p.read_text(encoding="utf-8", errors="surrogateescape")
@@ -300,7 +356,7 @@ def main():
         if ch:
             p.write_text(s2, encoding="utf-8", errors="surrogateescape")
             changed += 1
-    print("seo_fixes: titles shortened on %d of %d pages; /court-decisions/all/ split into %d parts" % (changed, total, n_parts))
+    print("seo_fixes: titles shortened on %d of %d pages; /court-decisions/all/ split into %d parts, /court-decisions/d/ into %d pages" % (changed, total, n_parts, n_list))
 
 
 if __name__ == "__main__":
