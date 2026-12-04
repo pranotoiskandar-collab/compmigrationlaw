@@ -8,7 +8,7 @@
   var box = document.getElementById('ask-imr');
   if (!box) return;
   var BASE = '/legal-clinic/ask/';
-  var INDEX = null, CACHE = {}, LAST = null;
+  var INDEX = null, CACHE = {}, LAST = null, INTL = null;
 
   var T = {
     en: {
@@ -28,6 +28,13 @@
       noneAtAll: 'We do not have records for this country yet. Free legal help that works across borders:',
       wiz: 'Prepare a rights communication with the Clinic', finder: 'All free legal help on the map', works: 'What works where (arguments courts accepted)',
       call: 'Call', site: 'Website', origin: 'country of origin',
+      treaties: 'International treaties', joined: 'joined', signedOnly: 'signed, not yet ratified', notJoined: 'not joined', notYet: 'not yet binding',
+      impl: 'How treaties are put into practice', dev: 'Recent changes in the law', intl: 'International rules on this',
+      stds: 'International standards:', searchAll: 'Search the whole IMR site for your question', guide: 'Field guide for people helping migrant workers',
+      stdPage: 'International standards and our records', ratPage: 'Who has joined which treaty', checklist: 'Rights checklist before you go',
+      tr: {C097: 'ILO C97 Migration for Employment', C143: 'ILO C143 Migrant Workers (Supplementary Provisions)', C189: 'ILO C189 Domestic Workers',
+        C190: 'ILO C190 Violence and Harassment', ICRMW: 'UN Migrant Workers Convention (ICRMW)', C181: 'ILO C181 Private Employment Agencies',
+        P029: 'ILO Forced Labour Protocol (P29)', ICESCR: 'UN Covenant on Economic, Social and Cultural Rights'},
       topics: {wage: 'Wages', hours: 'Hours and rest', passport: 'Passport and documents', fees: 'Recruitment and fees', employer: 'Changing or losing a job',
         violence: 'Violence and abuse', trafficking: 'Trafficking and forced labor', status: 'Visa, arrest and deportation', union: 'Unions', health: 'Injury, sickness and insurance',
         complain: 'Complaints and legal help', family: 'Family', housing: 'Housing', domestic: 'Domestic work', farm: 'Farm and plantation work', fishing: 'Fishing and sea work',
@@ -50,6 +57,14 @@
       noneAtAll: 'Kami belum memiliki catatan untuk negara ini. Bantuan hukum gratis yang bekerja lintas negara:',
       wiz: 'Siapkan pengaduan hak bersama Klinik', finder: 'Semua bantuan hukum gratis di peta', works: 'Apa yang berhasil di mana (argumen yang diterima pengadilan)',
       call: 'Telepon', site: 'Situs web', origin: 'negara asal',
+      treaties: 'Perjanjian internasional', joined: 'sudah meratifikasi', signedOnly: 'sudah menandatangani, belum meratifikasi', notJoined: 'belum meratifikasi', notYet: 'belum mengikat',
+      impl: 'Bagaimana perjanjian itu dijalankan', dev: 'Perubahan hukum terbaru', intl: 'Aturan internasional tentang hal ini',
+      stds: 'Standar internasional:', searchAll: 'Cari pertanyaan anda di seluruh situs IMR', guide: 'Buku saku untuk pendamping pekerja migran',
+      stdPage: 'Standar internasional dan catatan kami', ratPage: 'Negara mana meratifikasi perjanjian apa', checklist: 'Daftar periksa hak sebelum berangkat',
+      tr: {C097: 'Konvensi ILO No. 97 tentang Migrasi untuk Bekerja (Migration for Employment)', C143: 'Konvensi ILO No. 143 tentang Pekerja Migran (Ketentuan Tambahan)',
+        C189: 'Konvensi ILO No. 189 tentang Pekerja Rumah Tangga (Domestic Workers)', C190: 'Konvensi ILO No. 190 tentang Kekerasan dan Pelecehan (Violence and Harassment)',
+        ICRMW: 'Konvensi PBB tentang Pekerja Migran (ICRMW)', C181: 'Konvensi ILO No. 181 tentang Agen Penempatan Swasta (Private Employment Agencies)',
+        P029: 'Protokol ILO tentang Kerja Paksa (P29)', ICESCR: 'Kovenan PBB tentang Hak Ekonomi, Sosial dan Budaya (ICESCR)'},
       topics: {wage: 'Gaji dan upah', hours: 'Jam kerja dan libur', passport: 'Paspor dan dokumen', fees: 'Perekrutan dan biaya', employer: 'Pindah atau kehilangan pekerjaan',
         violence: 'Kekerasan dan penganiayaan', trafficking: 'Perdagangan orang dan kerja paksa', status: 'Visa, penangkapan dan deportasi', union: 'Serikat pekerja', health: 'Kecelakaan, sakit dan asuransi',
         complain: 'Pengaduan dan bantuan hukum', family: 'Keluarga', housing: 'Tempat tinggal', domestic: 'Pekerja rumah tangga', farm: 'Pertanian dan perkebunan', fishing: 'Perikanan dan kerja di kapal',
@@ -98,6 +113,14 @@
   function loadCountry(c) {
     if (CACHE[c]) return Promise.resolve(CACHE[c]);
     return fetch(BASE + 'c/' + c + '.json').then(function (r) { if (!r.ok) throw r; return r.json(); }).then(function (j) { CACHE[c] = j; return j; });
+  }
+
+  // International rules (not tied to one country), loaded with the first answer. If it fails, the
+  // answer is shown without them.
+  function loadIntl() {
+    if (INTL) return Promise.resolve(INTL);
+    return fetch(BASE + 'intl.json').then(function (r) { if (!r.ok) throw r; return r.json(); })
+      .then(function (j) { INTL = j; return j; }, function () { return {norms: [], standards: {}}; });
   }
 
   function findCountry(q) {
@@ -172,18 +195,30 @@
       '<details><summary>' + esc(t('details')) + '</summary><p>' + esc(r.n) + '</p><p class="ai-src">' + esc(t('source')) + ': ' + linkify(r.s) + '</p></details>' +
       '<p class="ai-m">' + ev + ' · <a href="' + esc(r.p) + '">' + esc(t('page')) + ' →</a></p></article>';
   }
+  // "ILO-C111" -> "ILO C111", "ICRMW-25" -> "ICRMW 25", "GCM-6" -> "GCM 6"; the full name is in the tooltip.
+  function stdLine(codes) {
+    if (!codes || !codes.length) return '';
+    var S = (INTL && INTL.standards) || {}, L = lang();
+    return '<p class="ai-std">' + esc(t('stds')) + ' ' + codes.map(function (c) {
+      var x = S[c], label = c.replace(/^ILO-/, 'ILO ').replace(/-/, ' ');
+      return '<a href="/international-standards/" title="' + esc(x ? (L === 'id' ? x.id || x.en : x.en) : c) + '">' + esc(label) + '</a>';
+    }).join(' · ') + '</p>';
+  }
   function rLaw(r) {
     var u = r.u ? '<a href="' + esc(r.u) + '" target="_blank" rel="noopener">' + esc(t('official')) + ' ↗</a> · ' : '';
+    var d = lang() === 'id' && r.pi ? r.pi : r.tp;
     return '<article class="ai-card"><p class="ai-t"><b>' + esc(r.ti) + '</b>' + (r.y ? ' (' + esc(r.y) + ')' : '') + '</p>' +
-      (r.or_ && r.or_ !== r.ti ? '<p class="ai-k">' + esc(r.or_) + '</p>' : '') + (r.tp ? '<p class="ai-d">' + esc(r.tp) + '</p>' : '') +
-      '<p class="ai-m">' + u + '<a href="' + esc(r.p) + '">' + esc(t('page')) + ' →</a></p></article>';
+      (r.or_ && r.or_ !== r.ti ? '<p class="ai-k">' + esc(r.or_) + '</p>' : '') + (d ? '<p class="ai-d">' + esc(d) + '</p>' : '') +
+      stdLine(r.sd) + '<p class="ai-m">' + u + '<a href="' + esc(r.p) + '">' + esc(t('page')) + ' →</a></p></article>';
   }
   function rDec(r) {
     var L = lang(), txt = L === 'id' ? (r.pi || r.pe) : (r.pe || r.pi);
+    var head = '<article class="ai-card"><p class="ai-t"><b>' + esc(r.nm) + '</b></p><p class="ai-k">' + esc(r.ct) + (r.d ? ', ' + esc(r.d) : '') + '</p>' +
+      (txt ? '<p class="ai-d">' + esc(txt) + '</p>' : '') + stdLine(r.sd);
+    // International and foreign cases from the farmworker atlas have no page of their own: link to the court's.
+    if (!r.id) return head + (r.u ? '<p class="ai-m"><a href="' + esc(r.u) + '" target="_blank" rel="noopener">' + esc(t('source')) + ' ↗</a></p>' : '') + '</article>';
     var oc = '<span class="ai-oc ai-' + esc(r.oc) + '">' + esc(t(r.oc) || r.oc) + '</span>';
-    return '<article class="ai-card"><p class="ai-t"><b>' + esc(r.nm) + '</b></p><p class="ai-k">' + esc(r.ct) + (r.d ? ', ' + esc(r.d) : '') + '</p>' +
-      (txt ? '<p class="ai-d">' + esc(txt) + '</p>' : '') +
-      '<p class="ai-m">' + oc + (r.st !== 'P' ? ' · <span class="ai-warn">' + esc(t('unverified')) + '</span>' : '') +
+    return head + '<p class="ai-m">' + oc + (r.st !== 'P' ? ' · <span class="ai-warn">' + esc(t('unverified')) + '</span>' : '') +
       ' · <a href="/court-decisions/d/' + esc(r.id) + '/">' + esc(t('readDecision')) + ' →</a></p></article>';
   }
   function rHelp(r) {
@@ -192,8 +227,45 @@
     return '<article class="ai-card"><p class="ai-t"><b>' + esc(r.nm) + '</b></p>' + (r.city ? '<p class="ai-k">' + esc(r.city) + '</p>' : '') +
       (d ? '<p class="ai-d">' + esc(d) + '</p>' : '') + '<p class="ai-m">' + tel + (r.web ? ' <a href="' + esc(r.web) + '" target="_blank" rel="noopener">' + esc(t('site')) + ' ↗</a>' : '') + '</p></article>';
   }
-  function nextSteps() {
-    return '<h4 class="ai-h">' + esc(t('next')) + '</h4><p class="ai-next"><a href="#wiz">' + esc(t('wiz')) + ' →</a><a href="/legal-help/">' + esc(t('finder')) + ' →</a><a href="/legal-clinic/what-works/">' + esc(t('works')) + ' →</a></p>';
+  function rImpl(r) {
+    return '<article class="ai-card"><p class="ai-t"><b>' + esc(r.ins) + ':</b> ' + esc(r.st) + '</p>' + (r.dm ? '<p class="ai-k">' + esc(r.dm) + '</p>' : '') +
+      (r.n ? '<details><summary>' + esc(t('details')) + '</summary><p>' + esc(r.n) + '</p></details>' : '') + '</article>';
+  }
+  function rDev(r) {
+    var x = lang() === 'id' && r.xi ? r.xi : r.x;
+    return '<article class="ai-card"><p class="ai-k">' + esc(r.d) + '</p><p class="ai-d">' + esc(x) + '</p><p class="ai-m"><a href="' + esc(r.p) + '">' + esc(t('page')) + ' →</a></p></article>';
+  }
+  function rNorm(r) {
+    var u = r.u ? '<a href="' + esc(r.u) + '" target="_blank" rel="noopener">' + esc(t('official')) + ' ↗</a>' : '';
+    var pg = r.p ? (u ? ' · ' : '') + '<a href="' + esc(r.p) + '">' + esc(t('page')) + ' →</a>' : '';
+    return '<article class="ai-card"><p class="ai-t"><b>' + esc(r.nm) + '</b>' + (r.y ? ' (' + esc(r.y) + ')' : '') + '</p><p class="ai-k">' + esc(r.fa) + (r.ci ? ' · ' + esc(r.ci) : '') + '</p>' +
+      (r.pv ? '<p class="ai-d">' + esc(r.pv) + '</p>' : '') + (u || pg ? '<p class="ai-m">' + u + pg + '</p>' : '') + '</article>';
+  }
+  // The core migrant-worker treaties are listed for every country, joined or not (the ratification
+  // data lists every state that has joined them, so a missing row means "not joined").
+  var CORE_TREATIES = ['ICRMW', 'C097', 'C143', 'C189', 'C190'];
+  function treatyBlock(c, data) {
+    var got = {}, L = lang();
+    (data.treaties || []).forEach(function (r) { got[r.k] = r; });
+    var keys = CORE_TREATIES.concat(Object.keys(got).filter(function (k) { return CORE_TREATIES.indexOf(k) < 0; }));
+    var li = keys.map(function (k) {
+      var r = got[k], name = T[L].tr[k] || k, st;
+      if (!r) st = '<span class="ai-warn">' + esc(t('notJoined')) + '</span>';
+      else if (r.st === 'signed') st = esc(t('signedOnly'));
+      else st = '<span class="ai-ok">' + esc(t('joined')) + (r.d ? ' ' + esc(r.d) : '') + '</span>' + (r.b === 'no' ? ' (' + esc(t('notYet')) + ')' : '');
+      return '<li>' + esc(name) + ': ' + st + (r && r.u ? ' <a href="' + esc(r.u) + '" target="_blank" rel="noopener">' + esc(t('source')) + ' ↗</a>' : '') + '</li>';
+    }).join('');
+    var rat = page('ratifications') ? '<p class="ai-m"><a href="/ratifications/">' + esc(t('ratPage')) + ' →</a></p>' : '';
+    return '<h4 class="ai-h">' + esc(t('treaties')) + '</h4><ul class="ai-tr">' + li + '</ul>' + rat;
+  }
+  function page(p) { return INDEX && (INDEX.pages || []).indexOf(p) >= 0; }
+  function nextSteps(q) {
+    var more = '';
+    if (page('search') && q) more += '<a href="/search/?q=' + encodeURIComponent(q) + '">' + esc(t('searchAll')) + ' →</a>';
+    if (page('rights-checklist')) more += '<a href="/rights-checklist/">' + esc(t('checklist')) + ' →</a>';
+    if (page('field-guide')) more += '<a href="/field-guide/">' + esc(t('guide')) + ' →</a>';
+    if (page('international-standards')) more += '<a href="/international-standards/">' + esc(t('stdPage')) + ' →</a>';
+    return '<h4 class="ai-h">' + esc(t('next')) + '</h4><p class="ai-next"><a href="#wiz">' + esc(t('wiz')) + ' →</a><a href="/legal-help/">' + esc(t('finder')) + ' →</a><a href="/legal-clinic/what-works/">' + esc(t('works')) + ' →</a>' + more + '</p>';
   }
 
   function rank(items, topics, ws, textOf, extra) {
@@ -211,7 +283,7 @@
       LAST = {q: q, c: c, topic: forceTopic};
       if (!c) { return showCountryPicker(out, topics); }
       count('event/ask/' + c + '/' + (topics[0] || 'general'));
-      return loadCountry(c).then(function (data) { render(out, q, c, topics, data); });
+      return Promise.all([loadCountry(c), loadIntl()]).then(function (x) { render(out, q, c, topics, x[0], x[1]); });
     }).catch(function () { out.innerHTML = '<p class="ai-wait">' + esc(t('failed')) + '</p>'; });
   }
 
@@ -225,7 +297,7 @@
     out.dataset.topics = topics.join(',');
   }
 
-  function render(out, q, c, topics, data) {
+  function render(out, q, c, topics, data, intl) {
     var L = lang(), co = INDEX.countries[c], ws = words(q);
     var cname = norm(co.en + ' ' + co.id + ' ' + co.a).trim().split(' ');
     ws = ws.filter(function (w) { return cname.indexOf(w) < 0; });
@@ -233,6 +305,10 @@
     var laws = rank(data.laws, topics, ws, function (r) { return r.ti + ' ' + r.tp; });
     var decs = rank(data.decisions, topics, ws, function (r) { return r.nm + ' ' + r.pe + ' ' + r.pi; },
       function (r) { return (r.oc === 'won' || r.oc === 'lost' ? 1 : 0) + (r.pe ? 0.5 : 0) + (parseInt(r.d, 10) || 0) / 10000; });
+    var impl = rank(data.impl || [], topics, ws, function (r) { return r.ins + ' ' + r.n + ' ' + r.dm; });
+    var dev = topics.length ? rank(data.dev || [], topics, ws, function (r) { return r.x + ' ' + r.xi; }) : (data.dev || []);
+    var norms = rank((intl && intl.norms) || [], topics, ws, function (r) { return r.nm + ' ' + r.pv; }, function (r) { return r.w / 100; });
+    if (!topics.length) norms = norms.slice(0, 10);  // without a topic, only the weightiest few
     var help = data.help.concat(INDEX.cross || []);
     var narrowed = topics.length > 0;
     var empty = narrowed && !rules.length && !laws.length && !decs.length;
@@ -242,7 +318,7 @@
     }
     // topic chips available for this country
     var avail = {};
-    data.rules.concat(data.laws, data.decisions).forEach(function (r) { (r.t || []).forEach(function (x) { avail[x] = (avail[x] || 0) + 1; }); });
+    data.rules.concat(data.laws, data.decisions, data.impl || [], data.dev || []).forEach(function (r) { (r.t || []).forEach(function (x) { avail[x] = (avail[x] || 0) + 1; }); });
     var tchips = chip(t('anyTopic'), 'data-t=""', !narrowed) + Object.keys(T[L].topics).filter(function (k) { return avail[k]; })
       .map(function (k) { return chip(T[L].topics[k], 'data-t="' + k + '"', topics[0] === k); }).join('');
     var head = '<p class="ai-q">' + esc(t('understood')) + ' <b>' + esc(co[L]) + '</b> · <b>' + esc(narrowed ? T[L].topics[topics[0]] || topics[0] : t('anyTopic')) + '</b></p>' +
@@ -250,7 +326,8 @@
     var body = '';
     if (!data.rules.length && !data.laws.length && !data.decisions.length) body = '<p class="ai-none">' + esc(t('noneAtAll')) + '</p>';
     else if (empty) body = '<p class="ai-none">' + esc(t('none')) + '</p>';
-    body += list('rules', rules, rRule, 3) + list('laws', laws, rLaw, 3) + list('decisions', decs, rDec, 3) + list('help', help, rHelp, 3) + nextSteps();
+    body += list('rules', rules, rRule, 3) + list('laws', laws, rLaw, 3) + list('decisions', decs, rDec, 3) + treatyBlock(c, data) +
+      list('impl', impl, rImpl, 2) + list('dev', dev, rDev, 3) + list('intl', norms, rNorm, 3) + list('help', help, rHelp, 3) + nextSteps(q);
     out.innerHTML = head + body;
     out.dataset.c = c;
   }

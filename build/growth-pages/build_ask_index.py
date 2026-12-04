@@ -27,6 +27,20 @@ def rows(path):
         return list(csv.DictReader(f))
 
 
+def optional(path):
+    """Rows of a data file that may not exist in every checkout; missing means none."""
+    return rows(path) if (DATA / path).exists() else []
+
+
+def iso2(name):
+    """Two-letter code for a country written out in full ("Indonesia", "United Kingdom")."""
+    n = (name or "").strip().lower()
+    for code, c in WORLD.items():
+        if n in (c["en"].lower(), c["id"].lower()) or n in (a.lower() for a in c.get("aliases", [])):
+            return code
+    return ""
+
+
 def short(text, n=320):
     text = re.sub(r"\s+", " ", (text or "")).strip()
     return text if len(text) <= n else text[: n - 1].rsplit(" ", 1)[0] + "…"
@@ -183,13 +197,35 @@ def main():
                           t=sorted(set(tags_for([r["feature"]])) | {"domestic"}), o=1 if r["role"] != "destination" else 0))
 
     # 2. Laws and policies, with the official link the database gives
+    # International standards each law and decision is tagged to (data/international-standards/).
+    def std_codes(r):
+        return [x.strip() for col in ("ilo", "icrmw", "gcm", "other_un") for x in r.get(col, "").split(";") if x.strip()]
+    law_std = {(r["database"], r["law_id"]): std_codes(r) for r in optional("international-standards/laws.csv")}
+    dec_std = {r["id"]: std_codes(r) for r in optional("international-standards/decisions.csv")}
+    # Two-line Indonesian summaries of laws (data/plain-summaries/laws-id.csv), shown when the page is in Indonesian.
+    plain_id = {r["key"]: (r["line1"] + " " + r["line2"]).strip() for r in optional("plain-summaries/laws-id.csv")}
     for path, page in (("southeast-asia/domestic-laws.csv", "/southeast-asia/"), ("east-asia/domestic-laws.csv", "/east-asia/"),
                        ("gcc/domestic-laws.csv", "/gcc/"), ("countries-of-origin/laws-policies.csv", "/countries-of-origin/"),
                        ("migration-law/national-laws.csv", "/migration-law/national-laws/")):
+        db = path.split("/")[0]
         for r in rows(path):
-            laws.append(dict(c=r["s"], ti=r["title"], or_=r.get("orig", ""), y=r.get("year", ""),
-                             tp=short(r.get("topic", ""), 240), u=r.get("url", ""), p=page,
-                             t=tags_for([], r.get("topic", "") + " " + r["title"] + " " + r.get("groups", ""))))
+            rec = dict(c=r["s"], ti=r["title"], or_=r.get("orig", ""), y=r.get("year", ""),
+                       tp=short(r.get("topic", ""), 240), u=r.get("url", ""), p=page,
+                       t=tags_for([], r.get("topic", "") + " " + r["title"] + " " + r.get("groups", "")))
+            sd = law_std.get((db, r.get("id", "")))
+            if sd:
+                rec["sd"] = sd
+            pi = plain_id.get(db + "|" + r["s"] + "|" + r["title"])
+            if pi:
+                rec["pi"] = short(pi, 300)
+            laws.append(rec)
+    # Gulf treaties, bilateral agreements and memoranda (data/gcc/frameworks.csv)
+    for r in optional("gcc/frameworks.csv"):
+        kind = {"international": "International treaty", "regional": "Regional instrument",
+                "interregional": "Interregional declaration"}.get(r["level"], "Agreement with " + r["partner"])
+        laws.append(dict(c=r["s"], ti=r["title"], or_="", y=(r.get("in_force") or r.get("signed") or "")[:4],
+                         tp=short(kind + ". " + r.get("scope", ""), 240), u=r.get("url", ""), p="/gcc/",
+                         t=tags_for([], r["title"] + " " + r.get("scope", ""))))
 
     # 3. Court decisions (plain-language summaries in English and Indonesian)
     for r in rows("court-decisions/decisions.csv"):
@@ -197,6 +233,51 @@ def main():
         decisions.append(dict(id=r["id"], c=r["country"], nm=short(r["name"], 160), ct=r["court"], d=r["date"][:4],
                               oc=r["outcome"], st=r["status"], pe=short(r["plain_en"]), pi=short(r["plain_id"]),
                               t=tags_for(codes, r["name"] + " " + r["sector"] + " " + r["plain_en"])))
+        if dec_std.get(r["id"]):
+            decisions[-1]["sd"] = dec_std[r["id"]]
+    # International and foreign cases on farmworkers (data/atlas/cases.csv), linked to the court's own page
+    for r in optional("atlas/cases.csv"):
+        code = iso2(r["country"])
+        if code:
+            decisions.append(dict(id="", c=code, nm=short(r["case"], 160), ct=r["forum"], d=r["year"][:4], oc="",
+                                  st="", pe=short(r["decision"]), pi="", u=r.get("link", ""),
+                                  t=sorted(set(tags_for([], r["case"] + " " + r["decision"])) | ({"farm"} if r.get("farm_relevant") == "yes" else set()))))
+
+    # 3b. Treaties each country has joined, how they are applied, and recent changes in the law
+    treaties, impl, devs = [], [], []
+    for r in optional("ratifications/ratifications.csv"):
+        treaties.append(dict(c=r["iso2"], k=r["instrument"], st=r["status"], d=(r["date_ratified"] or r["date_signed"])[:4],
+                             b=r["binding_now"], u=r.get("source_url", "")))
+    seen = {(x["c"], x["k"]) for x in treaties}
+    dw_names = {"C97": "C097", "P29": "P029"}
+    for r in optional("domestic-workers/treaty-status.csv"):
+        k = dw_names.get(r["instrument"], r["instrument"])
+        if (r["country"], k) in seen or r["status"] != "yes":
+            continue
+        seen.add((r["country"], k))
+        treaties.append(dict(c=r["country"], k=k, st="ratified", d=r.get("date", "")[:4], b="", u=""))
+    for r in optional("atlas/implementation.csv"):
+        code = iso2(r["country"])
+        if code:
+            impl.append(dict(c=code, ins=r["instrument"], st=r["status"], sc=r["status_code"], dm=short(r["domestic_measures"], 200),
+                             n=short(r["note"], 320), t=tags_for([], r["instrument"] + " " + r["note"])))
+    for path, col, page in (("southeast-asia/developments.csv", "state", "/southeast-asia/"),
+                            ("east-asia/developments.csv", "jurisdiction", "/east-asia/"),
+                            ("countries-of-origin/developments.csv", "country", "/countries-of-origin/")):
+        for r in optional(path):
+            devs.append(dict(c=r[col], d=r["date"], x=r["change"], xi=r.get("change_id", ""), p=page,
+                             t=tags_for([], r["change"])))
+
+    # 3c. International rules, not tied to one country: migration and farmworker norms, and the
+    # ILO / ICRMW / GCM standards the records are tagged to. One shared file, loaded with the first answer.
+    norms = []
+    for path, page in (("migration-law/migration-norms.csv", "/migration-law/"), ("atlas/farmworker-norms.csv", "")):
+        for r in optional(path):
+            norms.append(dict(nm=r["name"], ci=r["citation"], fa=r["family"], y=r["adopted"][:4], pv=short(r["provisions"], 300),
+                              u=r.get("link", ""), p=page, w=int(r.get("relevance_R") or 0) + int(r.get("authority_B") or 0),
+                              t=sorted(set(tags_for([], r["name"] + " " + r["provisions"] + " " + r.get("topics", "")))
+                                       | ({"farm"} if "atlas" in path else set()))))
+    standards = {r["code"]: dict(en=r["short_en"], id=r["short_id"], u=r["url"]) for r in optional("international-standards/standards.csv")}
 
     # 4. Free legal help (verified phone numbers only, as on /legal-help/)
     places_js = str(ROOT / "site" / "legal-help" / "places.js")
@@ -210,7 +291,8 @@ def main():
                                 tel=p.get("tel", []), web=p.get("web", ""), de=short(p.get("d", ""), 220),
                                 di=short(p.get("d_id", ""), 220)))
 
-    used = {r["c"] for r in rules} | {r["c"] for r in laws} | {r["c"] for r in decisions} | {r["c"] for r in help_places}
+    used = {r["c"] for r in rules} | {r["c"] for r in laws} | {r["c"] for r in decisions} | {r["c"] for r in help_places} \
+        | {r["c"] for r in impl} | {r["c"] for r in devs}
     countries = {k: dict(en=v[0], id=v[1], a=v[2]) for k, v in COUNTRIES.items() if k in used}
     for k, v in lh["countries"].items():
         if k in used and k not in countries:
@@ -238,16 +320,23 @@ def main():
         old.unlink()
     for code in countries:
         part = dict(rules=[r for r in rules if r["c"] == code], laws=[r for r in laws if r["c"] == code],
-                    decisions=[r for r in decisions if r["c"] == code], help=[r for r in help_places if r["c"] == code])
+                    decisions=[r for r in decisions if r["c"] == code], help=[r for r in help_places if r["c"] == code],
+                    treaties=[r for r in treaties if r["c"] == code], impl=[r for r in impl if r["c"] == code],
+                    dev=sorted([r for r in devs if r["c"] == code], key=lambda r: r["d"], reverse=True))
         countries[code]["n"] = [len(part["rules"]), len(part["laws"]), len(part["decisions"]), len(part["help"])]
         (OUT.parent / "c" / f"{code}.json").write_text(dumps(part), encoding="utf-8")
     # Help that works across borders is shown with every country.
     cross = [r for r in help_places if r["c"] == "XB"]
-    index = dict(built=datetime.date.today().isoformat(), countries=countries, cross=cross,
-                 totals=[len(rules), len(laws), len(decisions), len(help_places)])
+    (OUT.parent / "intl.json").write_text(dumps(dict(norms=norms, standards=standards)), encoding="utf-8")
+    # Pages the answer can point to, if this build has them (some arrive in later pull requests).
+    pages = [p for p in ("field-guide", "international-standards", "ratifications", "rights-checklist", "search", "legal-clinic/what-works")
+             if (ROOT / "site" / p / "index.html").exists()]
+    index = dict(built=datetime.date.today().isoformat(), countries=countries, cross=cross, pages=pages,
+                 totals=[len(rules), len(laws), len(decisions), len(help_places), len(treaties), len(impl), len(devs), len(norms)])
     OUT.write_text(dumps(index), encoding="utf-8")
     print(f"{OUT.relative_to(ROOT)}: {len(rules)} rules, {len(laws)} laws, {len(decisions)} decisions, "
-          f"{len(help_places)} help places, {len(countries)} countries, index {OUT.stat().st_size // 1024} KB")
+          f"{len(help_places)} help places, {len(treaties)} treaty records, {len(impl)} implementation notes, "
+          f"{len(devs)} changes, {len(norms)} international norms, {len(countries)} countries, index {OUT.stat().st_size // 1024} KB")
 
 
 if __name__ == "__main__":
