@@ -1,6 +1,7 @@
 database,run_by,site,kind,decisions_linked,home
 Supreme Court E-Library,Supreme Court of the Philippines,elibrary.judiciary.gov.ph,official,944,https://elibrary.judiciary.gov.ph/
 Judicial Yuan Law and Regulations Retrieving System (judgment.judicial.gov.tw),,judgment.judicial.gov.tw,official,813,https://judgment.judicial.gov.tw/
+"Islamabad High Court, judgments search (mis.ihc.gov.pk)",,mis.ihc.gov.pk,official,229,https://mis.ihc.gov.pk/
 "LawLibrary (Laws.Africa, South Africa); secondary, not the court's own site",,lawlibrary.org.za,secondary,183,https://lawlibrary.org.za/
 National Law Information Center (law.go.kr),,www.law.go.kr,official,179,https://www.law.go.kr/
 Courts of Macau (court.gov.mo),,www.court.gov.mo,official,172,https://www.court.gov.mo/
@@ -18,9 +19,11 @@ lawlibrary.org.za,,lawlibrary.org.za,report,59,https://lawlibrary.org.za/
 Lawphil,"Arellano Law Foundation, Philippines",lawphil.net,legaldb,50,https://lawphil.net/
 "Supreme Court of the Union, Myanmar Law Reports (rcms.usc.gov.mm); site of the government in power since February 2021",,rcms.usc.gov.mm,official,49,https://rcms.usc.gov.mm/
 SeyLII (Seychelles Legal Information Institute),,www.seylii.org,official,47,https://www.seylii.org/
+"Nepal Kanoon Patrika, Supreme Court of Nepal (nkp.gov.np)",,nkp.gov.np,official,46,https://nkp.gov.np/
 ZambiaLII (Zambia),Laws.Africa with the judiciary,zambialii.org,legaldb,42,https://zambialii.org/
 HUDOC,European Court of Human Rights,hudoc.echr.coe.int,official,41,https://hudoc.echr.coe.int/
 Kenya Law,"National Council for Law Reporting, Kenya",kenyalaw.org,legaldb,39,https://new.kenyalaw.org/
+"Supreme Court Reports, Supreme Court of India; search run with a captcha typed by Pranoto (scr.sci.gov.in)",,scr.sci.gov.in,official,39,https://scr.sci.gov.in/
 TanzLII (Tanzania),Laws.Africa with the judiciary,tanzlii.org,legaldb,37,https://tanzlii.org/
 HKLII,Hong Kong Legal Information Institute,hklii.hk,legaldb,35,https://www.hklii.hk/
 SAFLII,Southern African Legal Information Institute,saflii.org,legaldb,34,https://www.saflii.org/
@@ -29,6 +32,7 @@ Supreme Federal Court jurisprudence search (jurisprudencia.stf.jus.br),,jurispru
 GhaLII (Ghana),,ghalii.org,official,34,https://ghalii.org/
 OHCHR jurisprudence database,UN Human Rights Office,juris.ohchr.org,official,31,https://juris.ohchr.org/
 Corte Constitucional,"Constitutional Court, Colombia",corteconstitucional.gov.co,official,30,https://www.corteconstitucional.gov.co/
+"Peshawar High Court, reported judgments (peshawarhighcourt.gov.pk)",,www.peshawarhighcourt.gov.pk,official,29,https://www.peshawarhighcourt.gov.pk/
 Indian Kanoon,Indian Kanoon,indiankanoon.org,legaldb,25,https://indiankanoon.org/
 africanlii.org,,africanlii.org,report,23,https://africanlii.org/
 Inter-American Court of Human Rights,Inter-American Court of Human Rights,corteidh.or.cr,official,22,https://www.corteidh.or.cr/
@@ -42,6 +46,7 @@ Superior Labour Court case search (tst.jus.br),,consultaprocessual.tst.jus.br,of
 Supreme Court of Mauritius (official site),,supremecourt.govmu.org,official,16,https://supremecourt.govmu.org/
 MalawiLII (Malawi),Laws.Africa with the judiciary,malawilii.org,legaldb,15,https://malawilii.org/
 UN Official Document System,United Nations,docs.un.org,official,13,https://docs.un.org/
+"Court of Appeal of Sri Lanka, judgments by year (courtofappeal.lk)",,courtofappeal.lk,official,13,https://courtofappeal.lk/
 ICJ,International Court of Justice,icj-cij.org,official,12,https://www.icj-cij.org/
 African Commission decisions,African Commission on Human and Peoples’ Rights,achpr.au.int,official,12,https://achpr.au.int/
 ZimLII (Zimbabwe),,zimlii.org,official,12,https://zimlii.org/
@@ -51,6 +56,7 @@ Constitutional Court,"Constitutional Court, Taiwan",cons.judicial.gov.tw,officia
 tbinternet.ohchr.org,,tbinternet.ohchr.org,report,10,https://tbinternet.ohchr.org/
 "Al Meezan, Qatar legal portal (official)",,almeezan.qa,official,9,https://almeezan.qa/
 "Constitutional Court of South Africa, judgment archive",,hdl.handle.net,official,9,https://hdl.handle.net/
+"Supreme Court of Sri Lanka, judgments (supremecourt.lk)",,supremecourt.lk,official,9,https://supremecourt.lk/
 Supreme Court of Israel,Judicial Authority of Israel,supreme.court.gov.il,official,8,https://supreme.court.gov.il/
 CanLII,Canadian Legal Information Institute,canlii.org,legaldb,8,https://www.canlii.org/
 WorldLII,World Legal Information Institute,worldlii.org,legaldb,8,https://www.worldlii.org/
@@ -67,6 +73,7 @@ NORMLEX,International Labour Organization,normlex.ilo.org,official,4,https://nor
 zimlii.org,,zimlii.org,report,4,https://zimlii.org/
 LesLII (Lesotho),Laws.Africa with the judiciary,lesotholii.org,legaldb,4,https://lesotholii.org/
 "Federal Supreme Court of Iraq (official, Arabic)",,www.iraqfsc.iq,official,4,https://www.iraqfsc.iq/
+"Supreme Court of India, Landmark Judgment Summaries (sci.gov.in)",,www.sci.gov.in,official,4,https://www.sci.gov.in/
 Amnesty International,Amnesty International,amnesty.org,report,3,https://www.amnesty.org/
 Business & Human Rights Resource Centre,Business & Human Rights Resource Centre,business-humanrights.org,report,3,https://www.business-humanrights.org/
 African Court,African Court on Human and Peoples’ Rights,african-court.org,official,3,https://www.african-court.org/
@@ -89,6 +96,8 @@ ohchr.org,,ohchr.org,report,2,https://www.ohchr.org/
 hrlibrary.umn.edu,,hrlibrary.umn.edu,report,2,https://hrlibrary.umn.edu/
 Employment Court of New Zealand,,employmentcourt.govt.nz,official,2,https://employmentcourt.govt.nz/
 "SierraLII (Sierra Leone, .gov.sl)",,sierralii.gov.sl,official,2,https://sierralii.gov.sl/
+"Supreme Court of Bangladesh, High Court Division judgments (supremecourt.gov.bd)",,www.supremecourt.gov.bd,official,2,https://www.supremecourt.gov.bd/
+"Supreme Court of the Maldives, judgments (supremecourt.mv)",,old.supremecourt.mv,official,2,https://old.supremecourt.mv/
 mongabay.co.id,,mongabay.co.id,report,1,https://mongabay.co.id/
 Notable judgments,"Department of Justice, Hong Kong",doj.gov.hk,official,1,https://www.doj.gov.hk/
 ITUC,International Trade Union Confederation,ituc-csi.org,report,1,https://ituc-csi.org/
