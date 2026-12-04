@@ -1,0 +1,17 @@
+tzhc/1988/247/eng@1988-10-25|Siegfried Milchberger vs The Director of Immigration Service|[1988] TZHC 247|Foreign national challenges Director of Immigration decision
+tzhc/2021/4036/eng@2021-07-05|Virginia Rukunda Mafuko vs the Commissioner General of Immigration and Another|[2021] TZHC 4036|Challenge to an immigration decision (status or removal)
+tzhc/2013/2204/eng@2013-11-01|Winnie Cessy Soka vs Regional Immigration Officer Mtwara & Another|[2013] TZHC 2204|Challenge to a regional immigration officer's decision
+tzhc/2004/32/eng@2004-03-11|V.G. Chavda vs Director of Immigration Services & Others|[2004] TZHC 32|Foreign national challenges immigration decision on permit or residence
+tzhc/2008/502/eng@2008-06-21|Mandiki Bin Luyeye vs Director of Immigration Services and Others|[2008] TZHC 502|Foreign national challenges immigration action
+tzhc/2000/32/eng@2000-08-23|Farida Shakirhasan Muraj vs Director of Immigration Services|[2000] TZHC 32|Challenge to Director of Immigration decision on residence
+tzhc/1991/2120/eng@1991-07-30|In Re: Application by Severino Consiglio; Decision of the Director of Immigration Services to Impound Mr. Severino Consiglio|[1991] TZHC 2120|Certiorari against Director of Immigration decision to detain a foreign national
+tzhc/2016/3231/eng@2016-07-21|Richard Onyango Odongo vs Mwanza Region Immigration Office and 2 Others|[2016] TZHC 3231|Foreign national (Kenyan) challenges regional immigration office
+tzhc/2017/2772/eng@2017-10-23|Mulilenge Mukobamyondi Kameka vs Director of Immigration Services and Another|[2017] TZHC 2772|Challenge to immigration detention or removal
+tzhc/2019/226/eng@2019-12-30|Mulilege Mkombo Myondi Kameka vs Director of Immigration Service & Another|[2019] TZHC 226|Challenge to immigration detention or removal (later ruling)
+tzhc/1990/9/eng@1990-07-23|Jama Yusuph vs Minister for Home Affairs|[1990] TZHC 9|Deportation order under s 24 of the Immigration Act
+tzhc/1984/35/eng@1984-08-23|Mohamed Jawad Mrouch vs Minister for Home Affairs|[1984] TZHC 35|Deportation of a foreign national
+tzhc/1985/16/eng@1985-06-04|In Re: Detention of Dishon Susa Yamo and John Yamo vs Republic|[1985] TZHC 16|Detention under a 1983 deportation order
+tzhc/2017/3006/eng@2017-04-12|In Re: Abdulkarim Abdala Miliongita Bailanya vs Commissioner General of Immigration and Another|[2017] TZHC 3006|Habeas corpus for a person held by immigration
+tzhc/2026/3594/eng@2026-06-30|Amar Ally Salehe and Others vs Commissioner General, Tanzania Immigration Services Department and Attorney General|[2026] TZHC 3594|Challenge against the Immigration Services Department
+tzhc/1985/18/eng@1985-06-15|Director of Public Prosecution vs Ophant Monyancha|[1985] TZHC 18|Police custody for contravening the Immigration Act
+tzhc/1987/31/eng@1987-09-28|John Straton Bihigimondo vs Republic|[1987] TZHC 31|Criminal appeal; false information under immigration law

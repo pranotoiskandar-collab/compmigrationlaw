@@ -1,0 +1,38 @@
+zwhhc/2022/749/eng@2022-10-25|Siduna and Another v Tanyanyiwa and Another|749 of 2022; [2022] ZWHHC 749|Dispute turning on a foreign worker's work permit and a dependant's status riding on it
+zwhhc/2015/159/eng@2015-02-17|Goba v ZIMRA & Anor|HC 4561 of 2012; [2015] ZWHHC 159|Status of a foreign worker's child after the father was denied a work permit
+zwhhc/2026/325/eng@2026-02-02|Kingross Investments (Private) Limited and Others v Telmap Mining Syndicate and Masviba|283 of 2026; [2026] ZWHHC 325|Foreign national working in mining without a work permit, s 21 Immigration Act
+zwhhc/2006/124/eng@2006-12-19|Beckford v Beckford|HC 3480 of 2003; [2006] ZWHHC 124|Foreign spouse without a work permit; risk of deportation in family proceedings
+zwhhc/2015/266/eng@2015-03-15|Zucula v Officer in Charge (Harare Remand Prison) & Ors|HC 2153 of 2015; [2015] ZWHHC 266|Detention of a foreign national pending deportation
+zwhhc/2012/150/eng@2012-02-20|Anueyiangu v Chief Immigration Officer & Ors|HC 1665 of 2012; [2012] ZWHHC 150|Deportation and prohibited-person status of a foreign national
+zwsc/2012/150/eng@2012-07-04|Anueyiangu v Chief Immigration Officer & Others|Civil Appeal 63 of 2012; SC 15 of 2013; [2012] ZWSC 150|Appeal on deportation and prohibited immigrant status; non-disclosure of earlier deportation
+zwhhc/2016/337/eng@2016-06-01|Uzoigwe & Anor v Immigration Department Principal Director & Anor|HC 499 of 2016; HH 337 of 2016; [2016] ZWHHC 337|Repeat deportation; imprisonment pending deportation
+zwbhc/2003/109/eng@2003-10-06|Ndlovu v Chief Immigration Officer and Anor|HC 2040 of 2003; [2003] ZWBHC 109|Interdict against unlawful arrest, detention and deportation
+zwhhc/2012/36/eng@2012-09-25|Principal Chief Immigration Officer & Anor v Okeke|HC 11000 of 2012; [2012] ZWHHC 36|Deportation carried out despite a magistrate's order
+zwhhc/2016/230/eng@2016-03-31|Shabbir & Anor v Commissioner of Prisons N.O. & Ors|HC 3043 of 2016; HH 230 of 2016; [2016] ZWHHC 230|Prolonged detention of prohibited immigrants awaiting group deportation
+zwhhc/2023/125/eng@2023-02-16|Masengesho v Minister of Public Service, Labour and Social Welfare|125 of 2023; [2023] ZWHHC 125|Refugee held in prison awaiting deportation
+zwhhc/2023/376/eng@2023-08-30|Mashauri and 2 Others v Chief Immigration Officer and 3 Others|497 of 2023; [2023] ZWHHC 376|Children of foreign nationals held pending deportation; Tongogara Refugee Camp
+zwhhc/2020/229/eng@2020-03-13|Portllo v Chief Immigration Officer N.O & 5 Ors|HC 1329 of 2020; HH 229 of 2020; [2020] ZWHHC 229|Detention beyond 48 hours pending deportation
+zwhhc/2011/77/eng@2011-03-13|Muhammad & Anor v Principal Director of Immigration & Anor|HC 2395 of 2011; [2011] ZWHHC 77|Interdict against deportation
+zwhhc/2011/229/eng@2011-10-09|Ihekwoaba v Chief Immigration Officer & Ors|HC 9821 of 2011; [2011] ZWHHC 229|Detention of a foreign woman pending deportation as a prohibited immigrant
+zwhhc/2011/82/eng@2011-03-23|Udoh v Principal Chief Immigration Officer & Anor|HC 1151 of 2011; [2011] ZWHHC 82|Interim protection against deportation of a prohibited immigrant
+zwcc/2016/102/eng@2016-06-15|Berry & Anor v The Chief Immigration Officer & Ors|CCZ 2 of 2016; [2016] ZWCC 102|Constitutional challenge to prohibited-immigrant declaration and deportation
+zwhhc/2015/36/eng@2015-01-20|John v Principal Immigration Officer & Anor|HC 9062 of 2010; [2015] ZWHHC 36|Setting aside prohibited-person status and deportation
+zwhhc/2011/128/eng@2011-07-05|Piroro v Registrar General of Citizenship & Ors|HC 7248 of 2010; [2011] ZWHHC 128|Deprivation of citizenship of a person of migrant descent; prohibited immigrant
+zwsc/2017/48/eng@2017-07-25|Lutzkie v Chief Immigration Officer|SC 277 of 2016; SC 48 of 2017; [2017] ZWSC 48|Whether contravening the Immigration Act made the appellant a prohibited immigrant
+zwhhc/2025/429/eng@2025-07-16|Mupenzi v The Chief Immigration Officer N.O. and Others|429 of 2025; [2025] ZWHHC 429|Refugee/foreign national challenge under s 8 Immigration Act
+zwbhc/2013/46/eng@2013-02-20|Ndlovu v S|HCB 17 of 2013; [2013] ZWBHC 46|Sentence for assisting border jumpers, s 36 Immigration Act
+zwhhc/2023/577/eng@2023-10-05|Sibanda v Chief Immigration Officer|198 of 2023; [2023] ZWHHC 577|Review of an immigration decision under the Immigration Act and Regulations 1998
+zwbhc/2017/86/eng@2017-04-06|S v Phiri|HB 86 of 2017; [2017] ZWBHC 86|Penalty for illegal entry, s 11(1) Immigration Act
+zwhhc/2010/185/eng@2010-08-12|Zakir v Chief Immigration Officer & Anor|HC 5320 of 2010; [2010] ZWHHC 185|Strict observance of Immigration Act safeguards in removing a foreign national
+zwhhc/2015/824/eng@2015-10-20|S v Hewit & Ors|B 914 of 2015; [2015] ZWHHC 824|Smuggling of foreign nationals, s 24 Immigration Act
+zwbhc/2016/159/eng@2016-06-16|S v Mulauzi|HB 159 of 2016; [2016] ZWBHC 159|Unlawful exit/smuggling, s 36(1)(c) Immigration Act
+zwhhc/2002/29/eng@2002-02-26|Tsvangirai v Registrar General & Ors|HH 29 of 2002; [2002] ZWHHC 29|Citizenship and domicile of persons of foreign parentage (Immigration Act s 3)
+zwsc/2002/12/eng@2002-02-27|Registrar General of Elections and Others v Tsvangirai|Civil Appeal 30 of 2002; SC 12 of 2002; [2002] ZWSC 12|Appeal: voting rights of persons of foreign descent and domicile under the Immigration Act
+zwhhc/2014/294/eng@2014-06-02|In Re: Chikombingo & Ors|JV 23 of 2006; [2014] ZWHHC 294|Estate of a migrant farm worker who died at Maizelands Farm with no relatives
+zwhhc/2009/48/eng@2009-04-20|Attorney General v Bombo & Ors|CRB 2316 of 2009; [2009] ZWHHC 48|Congolese refugees prosecuted for leaving designated places
+zwhhc/2022/250/eng@2022-03-25|Shaw and Another v Registrar General of Citizenship and 3 Others|250 of 2022; [2022] ZWHHC 250|Revocation of citizenship; dual citizenship of persons with South African citizenship
+zwcc/2013/4/eng@2013-06-25|Mawere v Registrar General & Ors|CCZ 27 of 2013; [2013] ZWCC 4|Dual citizenship and renunciation under the 2013 Constitution
+zwcc/2014/5/eng@2014-06-04|Madzimbamuto v Registrar General & Ors|CCZ 114 of 2013; [2014] ZWCC 5|Loss of citizenship by holding foreign citizenship
+zwhhc/2021/302/eng@2021-06-23|Stooks v The Registrar General N.O and 2 Others|302 of 2021; [2021] ZWHHC 302|Dual citizenship of citizens by birth
+zwmsvhc/2023/18/eng@2023-02-15|Marowa v Mabaya & Sons Transport & General Contractors CC and Another|2 of 2023; [2023] ZWMSVHC 18|Claim by a Zimbabwean worker holding a South African Zimbabwe Exemption Permit
+zwchhc/2023/28/eng@2023-06-24|Masaka v Commissioner Customs and Excise (N.O.) and 2 Others|25 of 2023; [2023] ZWCHHC 28|Employer and a foreign national's temporary permit
