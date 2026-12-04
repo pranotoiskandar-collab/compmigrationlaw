@@ -64,3 +64,9 @@
   personnel, land and other non-migration disputes. All 17 kept are civil registration and status claims, mostly by
   people without Thai nationality or registration status against district registrars. Party names left out. Listing
   only (status C). Script `build/merge-incoming/decisions_th_admincourt_2026_12_04e.py`.
+- `court-decisions-th-admincourt-2026-12-04f.csv`: 6 more Thai Administrative Court rulings (sixth round, night of 4-5
+  December), found through the court's official judgment search with six further terms (Lao, Vietnamese, displaced
+  persons, birth certificate, unlawful entry, pink card). 139 distinct results; 36 concerned civil registration, status
+  or immigration and 30 of those were already on the site. Kept: four registration claims (two for children) and two
+  claims by foreign nationals against the Commissioner-General of the Royal Thai Police. Published as unverified
+  (status C) by `build/merge-incoming/decisions_th_admincourt_2026_12_04f.py`; judgments not read.
