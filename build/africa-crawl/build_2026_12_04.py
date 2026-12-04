@@ -8,6 +8,10 @@ Court, EACJ and the old Court of Appeal for Eastern Africa that ULII hosts), Zim
 their legislation listings. About 1,500 search hits were screened by hand from the title and summary line; the kept
 rows are in raw-2026-12-04/ (one pipe-separated list per source). Judgments are not yet read: status C, Unverified.
 
+Round 2 (same day, evening): MalawiLII, LesLII, ZambiaLII, TanzLII and NamibLII search APIs (mw/ls/zm/tz/na.txt) and
+more African Commission decisions hosted on TanzLII (regional.txt). SierraLII and ZanzibarLII gave nothing relevant;
+the Ethiopian parliament's published-laws page and NigeriaLII legislation listing did not give usable lists.
+
 Output:
   data/africa/incoming/court-decisions-2026-12-04.csv
   data/africa/incoming/laws-2026-12-04.csv
@@ -44,6 +48,13 @@ COURTS = {
     # Eswatini
     "szhc": "High Court of Eswatini", "szsc": "Supreme Court of Eswatini", "szic": "Industrial Court of Eswatini",
     "szica": "Industrial Court of Appeal of Eswatini", "szcmac": "Conciliation, Mediation and Arbitration Commission (Eswatini)",
+    # Round 2 (same day): Malawi, Lesotho, Zambia, Tanzania, Namibia
+    "mwhc": "High Court of Malawi", "mwhcciv": "High Court of Malawi, Civil Division", "mwsc": "Supreme Court of Appeal of Malawi",
+    "lshc": "High Court of Lesotho", "lsca": "Court of Appeal of Lesotho",
+    "zmhc": "High Court for Zambia", "zmsc": "Supreme Court of Zambia", "zmca": "Court of Appeal of Zambia",
+    "zmcc": "Constitutional Court of Zambia",
+    "tzhc": "High Court of Tanzania", "tzca": "Court of Appeal of Tanzania",
+    "nahc": "High Court of Namibia", "nahcmd": "High Court of Namibia, Main Division", "nasc": "Supreme Court of Namibia",
 }
 PORTALS = {
     "KE": ("https://new.kenyalaw.org/akn/ke/judgment/", "Kenya Law",
@@ -51,6 +62,11 @@ PORTALS = {
     "UG": ("https://ulii.org/en/akn/ug/judgment/", "ULII", "official (ULII, Law Development Centre with the Judiciary)"),
     "ZW": ("https://zimlii.org/akn/zw/judgment/", "ZimLII", "LII (judiciary partnership)"),
     "SZ": ("https://eswatinilii.org/akn/sz/judgment/", "EswatiniLII", "LII (EswatiniLII, judiciary partnership)"),
+    "MW": ("https://malawilii.org/akn/mw/judgment/", "MalawiLII", "LII (MalawiLII, judiciary partnership)"),
+    "LS": ("https://lesotholii.org/akn/ls/judgment/", "LesLII", "LII (LesLII, judiciary partnership)"),
+    "ZM": ("https://zambialii.org/akn/zm/judgment/", "ZambiaLII", "LII (ZambiaLII, judiciary partnership)"),
+    "TZ": ("https://tanzlii.org/en/akn/tz/judgment/", "TanzLII", "LII (TanzLII, Judiciary of Tanzania partnership)"),
+    "NA": ("https://namiblii.org/en/akn/na/judgment/", "NamibLII", "LII (NamibLII, judiciary partnership)"),
 }
 ORIGIN = re.compile(r"abroad|Saudi|Middle East|recruit|foreign employment|foreign contract|work abroad|employed in Mozambique|"
                     r"employed abroad|Kenyan worker employed|Ugandan women|Exemption Permit", re.I)
@@ -58,7 +74,7 @@ STATE = re.compile(r"^(Republic|Rex|R|S|The State|THE STATE|State|Uganda|King|Th
                    r" v (Republic|Rex|R|S|Uganda|The King|State)$|v Republic\b|v Uganda\b|v Rex\b|v The King\b|v S\b")
 ADMIN = re.compile(r"Immigration|Minister|Cabinet Secretary|Director|Attorney[- ]General|Registrar|Commissioner|"
                    r"Ministry|Principal Secretary|Inspector[- ]General|National Employment Authority|Council of Legal Education|"
-                   r"Government", re.I)
+                   r"Government|Department|Home Affairs|Homeland Security|Immigration Selection Board", re.I)
 slug = lambda s: re.sub(r"-+", "-", re.sub(r"[^a-z0-9]+", "-", s.lower())).strip("-")
 norm = lambda s: re.sub(r"[^a-z]", "", s.lower())
 
@@ -98,7 +114,7 @@ def known():
 
 
 def level(code, court):
-    if code in ("ugsc", "kesc", "zwsc", "zwcc", "szsc") or "Supreme" in court or "Constitutional" in court:
+    if code in ("ugsc", "kesc", "zwsc", "zwcc", "szsc", "lsca") or "Supreme" in court or "Constitutional" in court:
         return "apex"
     if code in ("keca", "ugca", "szica") or "Appeal" in court:
         return "appeal"
@@ -106,6 +122,13 @@ def level(code, court):
 
 
 def branch(name, code, issue):
+    # Judicial review styled "S (on the application of X) v Minister" / "State v Director ... ex parte X"
+    if re.search(r"on the application|\(oao|ex[ -]parte", name, re.I) and ADMIN.search(name):
+        return "administrative"
+    if re.match(r"(S|State|The State) v ", name) and ADMIN.search(name.split(" v ", 1)[1]):
+        return "administrative"
+    if re.search(r"^(The )?People v |^Director of Public Prosecutions? v|\bvs? Republic$", name) or "Detention of" in name:
+        return "administrative" if ("Detention of" in name or "ex-parte" in name.lower()) else "criminal"
     if code in ("keelrc", "keic", "ugic", "szic", "szica", "szcmac"):
         return "private"
     if STATE.search(name) or re.search(r"traffick|unlawful presence|illegal entry|smuggling|offence|sentence|bail|convict", issue, re.I) \
@@ -136,7 +159,7 @@ def main():
         rows.append(row)
 
     # National courts on Laws.Africa platforms
-    for cc in ("KE", "UG", "ZW", "SZ"):
+    for cc in ("KE", "UG", "ZW", "SZ", "MW", "LS", "ZM", "TZ", "NA"):
         base, portal, tier = PORTALS[cc]
         dates = {}
         if cc == "KE":
@@ -153,7 +176,9 @@ def main():
             code = path.split("/")[0]
             court = COURTS[code]
             url = base + path
-            party = re.sub(r"^(Re:? |In re:? |In the matter of |Republic|Rex|R|S|Uganda|The King|King|THE STATE|The State) v ", "", name)
+            party = re.sub(r"^(Re:? |In re:? |In Re:? |In the matter of |Republic|Rex|R|S|State|The People|Uganda|The King|King|THE STATE|The State|Director of Public Prosecutions?|Director of Public Prosecution) v[s]? ", "", name)
+            party = re.sub(r"^(In Re:? (an )?Application by |In Re:? Detention of |In Re:? )", "", party)
+            party = party.split(" vs ")[0]
             party = party.split(" v ")[0].split(";")[0].split(" & ")[0].split(" and ")[0]
             add(dict.fromkeys(DEC_COLS, "") | dict(
                 id=f"af-{cc.lower()}-{slug(party)[:40].strip('-')}-{date[:4]}", name=name, court=court, tier="national",

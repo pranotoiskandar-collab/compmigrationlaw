@@ -9,3 +9,9 @@ aa-au/judgment/eacj/2022/33/eng@2022-11-30|Luc and Others v Attorney General of 
 aa/judgment/eaca/1947/9/eng@1947-01-01|Singh v Principal Immigration Officer, Nairobi|Civil Appeal 24 of 1947; [1947] EACA 9|Court of Appeal for Eastern Africa|KE|Prohibited immigrant declaration and removal (colonial Kenya)
 aa/judgment/eaca/1955/291/eng@1955-01-01|Shah v Attorney General for Kenya and Another|Civil Appeal 23 of 1955; [1955] EACA 291|Court of Appeal for Eastern Africa|KE|Prohibited immigrant and deportation (colonial Kenya)
 aa/judgment/eaca/1950/20/eng@1950-01-01|Ramji v Attorney General of Kenya|Civil Appeal 85 of 1954; [1950] EACA 20|Court of Appeal for Eastern Africa|KE|Prohibited immigrant status (colonial Kenya)
+aa-au/judgment/achpr/1997/4/eng@1997-11-11|Mouvement des Refugies Mauritaniens au Senegal v Senegal|[1997] ACHPR 4|African Commission on Human and Peoples' Rights|SN|Treatment of Mauritanian refugees in Senegal
+aa-au/judgment/achpr/2003/48/eng@2003-05-29|Mouvement des Refugies Mauritaniens in Senegal v Senegal|[2003] ACHPR 48|African Commission on Human and Peoples' Rights|SN|Arrest of Mauritanian refugees after a demonstration
+aa-au/judgment/achpr/1996/6/eng@1996-10-31|Organisation Mondiale Contre La Torture and Others v Rwanda|[1996] ACHPR 6|African Commission on Human and Peoples' Rights|RW|Expulsion of refugees without a hearing
+aa-au/judgment/achpr/2003/43/eng@2003-05-29|Institute for Human Rights and Development in Africa v Democratic Republic of Congo|[2003] ACHPR 43|African Commission on Human and Peoples' Rights|CD|Burundian refugee in the DRC
+aa-au/judgment/achpr/1999/10/eng@1999-11-15|Rights International v Nigeria|[1999] ACHPR 10|African Commission on Human and Peoples' Rights|NG|Complainant recognised as a refugee abroad
+aa-au/judgment/achpr/2000/27/eng@2000-11-06|Ouko v Kenya|[2000] ACHPR 27|African Commission on Human and Peoples' Rights|KE|Complainant forced into exile and recognised as a refugee
