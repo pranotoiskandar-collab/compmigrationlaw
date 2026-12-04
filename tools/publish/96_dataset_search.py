@@ -331,4 +331,16 @@ if cat_page.exists() and catalogue:
             out = out[:start] + json.dumps(obj, ensure_ascii=False) + out[end:]
     cat_page.write_text(out, encoding="utf-8")
 
+# ---------------------------------------------------------------- 4. citation blocks
+# The "How to cite" blocks read version and date from the page's Dataset markup,
+# which this step may have moved forward; render them again so they match.
+sys.path.insert(0, str(ROOT / "tools"))
+import cite_blocks  # noqa: E402
+
+collection_meta = cite_blocks.meta_of((SITE / "databases" / "index.html").read_text(encoding="utf-8"))
+for cp in cite_blocks.CFG["pages"]:
+    f, old, new = cite_blocks.process(cp, collection_meta)
+    if new != old:
+        f.write_text(new, encoding="utf-8")
+
 print(f"  dataset search: {len(pages)} database pages completed, {len(catalogue)} datasets in the catalogue")
