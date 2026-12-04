@@ -20,7 +20,7 @@ R = list(csv.DictReader(open(os.path.join(ROOT, "data/migration-law/national-law
 NAMES = {"ZA": "South Africa", "KE": "Kenya", "UG": "Uganda", "GH": "Ghana", "NG": "Nigeria", "ZW": "Zimbabwe",
          "EG": "Egypt", "LB": "Lebanon", "IQ": "Iraq", "IL": "Israel", "JO": "Jordan", "MO": "Macau", "MN": "Mongolia",
          "CN": "China", "FJ": "Fiji", "PG": "Papua New Guinea", "WS": "Samoa", "TO": "Tonga", "VU": "Vanuatu",
-         "SB": "Solomon Islands", "KI": "Kiribati", "TV": "Tuvalu", "NR": "Nauru", "AU": "Australia", "NZ": "New Zealand",
+         "SB": "Solomon Islands", "KI": "Kiribati", "TV": "Tuvalu", "NR": "Nauru", "CK": "Cook Islands", "AU": "Australia", "NZ": "New Zealand",
          # round of 2026-11-21
          "TZ": "Tanzania", "ZM": "Zambia", "MW": "Malawi", "NA": "Namibia", "LS": "Lesotho", "SZ": "Eswatini",
          "TR": "Türkiye", "IR": "Iran", "MA": "Morocco", "TN": "Tunisia", "DZ": "Algeria", "LY": "Libya",
