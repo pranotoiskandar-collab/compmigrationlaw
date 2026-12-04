@@ -110,3 +110,13 @@
   (2023), amendment of the anti-trafficking commission decree (2023), allowance for nationals abroad (2020) and visas on
   arrival and in transit (2010). All migration laws on the laws list were already on the site. Script
   `build/merge-incoming/laws_tl_jornal_2026_12_04.py`.
+- `laws-id-bpk-perda-2026-12-05.csv`: 42 Indonesian regulations on migrant worker protection from the legal database of
+  the Audit Board of Indonesia (peraturan.bpk.go.id, part of the national JDIH network), searched on 5 December 2026 for
+  "pelindungan pekerja migran" and "perlindungan tenaga kerja indonesia" (650 results). 39 are provincial and district
+  regulations (Peraturan Daerah, Peraturan Gubernur, Peraturan Bupati) from East, Central and West Java, Yogyakarta,
+  Lampung, West and East Nusa Tenggara, West Sulawesi and West and South Kalimantan; eight older district regulations
+  made under the 2004 overseas workers law are kept with a note that they may no longer be applied. Also the 2023
+  Social Affairs regulation on trafficking victims and migrant workers in difficulty and the two 2024 Presidential
+  Regulations on the ministry and agency. Regulations the database shows as repealed or replaced, and national
+  regulations already on the page or revoked in 2026, were left out. Published by
+  `build/merge-incoming/laws_id_bpk_perda_2026_12_05.py`.
