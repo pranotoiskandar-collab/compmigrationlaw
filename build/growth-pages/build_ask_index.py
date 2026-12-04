@@ -17,6 +17,9 @@ import subprocess
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 DATA = ROOT / "data"
 OUT = ROOT / "site" / "legal-clinic" / "ask" / "ask-index.json"
+# The site's full country table (English and Indonesian names, other spellings), used for
+# countries that are not in COUNTRIES below.
+WORLD = {c["iso2"]: c for c in json.loads((ROOT / "tools" / "publish" / "countries.json").read_text(encoding="utf-8"))}
 
 
 def rows(path):
@@ -212,6 +215,17 @@ def main():
     for k, v in lh["countries"].items():
         if k in used and k not in countries:
             countries[k] = dict(en=v["en"], id=v["id"], a=v["en"].lower() + " " + v["id"].lower())
+    # Every other country in the databases gets its names from the site's country table, so a
+    # question about Türkiye, Brazil or Nauru finds its records. Before 5 Dec 2026 these were
+    # left out, and Ask IMR knew only 49 of the 118 countries with court decisions.
+    # Only one-word names go in the alias list (the page splits it on spaces and tries the
+    # full English and Indonesian names whole anyway), and never the
+    # three-letter codes, which are also English words ("can", "per", "are").
+    for k, v in WORLD.items():
+        if k in used and k not in countries:
+            names = [v["en"], v["id"]] + [a for a in v.get("aliases", []) if a != v.get("iso3")]
+            one = list(dict.fromkeys(n.lower() for n in names if " " not in n.strip()))
+            countries[k] = dict(en=v["en"], id=v["id"], a=" ".join(one))
 
     # One small file per country, loaded only when a visitor asks about that country,
     # so the page stays light on weak phone connections.

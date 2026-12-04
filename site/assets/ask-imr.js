@@ -63,7 +63,7 @@
     hours: 'jam libur istirahat cuti hari minggu hours rest day off leave holiday',
     passport: 'paspor dokumen ktp identitas passport document documents',
     fees: 'biaya agen agensi calo sponsor pt p3mi utang hutang perekrut perekrutan penempatan kontrak fee fees agent agency recruiter recruitment debt contract broker',
-    employer: 'pindah ganti majikan kabur dipecat phk berhenti putus change employer abscond runaway fired dismissed terminated quit',
+    employer: 'pindah ganti kabur dipecat phk berhenti putus change employer abscond runaway fired dismissed terminated quit',
     violence: 'kekerasan dipukul pukul disiksa siksa pelecehan diperkosa perkosaan dianiaya aniaya ancam diancam violence abuse abused beaten harassment rape assault threat',
     trafficking: 'perdagangan tppo trafficking trafficked dijual kerja paksa paksa forced',
     status: 'visa izin ditangkap tangkap razia deportasi dideportasi dipenjara penjara ilegal overstay imigrasi tahanan detention detained arrest arrested deport deported deportation immigration permit undocumented illegal jail prison',
@@ -72,13 +72,14 @@
     complain: 'mengadu adu pengaduan lapor melapor laporan pengadilan hakim pengacara advokat gugat gugatan complain complaint report court lawyer judge sue claim',
     family: 'keluarga anak istri suami family child children spouse wife husband',
     housing: 'tempat tinggal asrama mes kamar housing dormitory accommodation room',
-    domestic: 'prt pembantu art pekerja rumah tangga majikan perempuan domestic maid helper housemaid',
+    domestic: 'prt pembantu domestic maid helper housemaid',
     farm: 'kebun perkebunan sawit pertanian ladang tani petani farm plantation agriculture palm',
     fishing: 'nelayan kapal abk ikan laut pelaut fishing fisher fishermen vessel ship crew seafarer',
     'return': 'pulang kepulangan purna kembali return returned home',
     equality: 'diskriminasi setara sama rata discrimination equal equality'
   };
   // Some topics only make sense together, for example "pindah majikan" should not also mean domestic work.
+  // "Majikan", "pekerja" and "rumah" alone are left out of the word lists: almost every question has them.
   var PHRASES = [[/pindah majikan|ganti majikan|change (my )?employer/, 'employer'], [/rumah tangga|domestic work/, 'domestic'], [/kerja paksa|forced labou?r/, 'trafficking'], [/tempat tinggal/, 'housing']];
 
   function lang() {
@@ -119,8 +120,23 @@
     pool.sort(function (a, b) { return a.i - b.i || b.len - a.len; });
     return pool[0].c;
   }
+  // Indonesian verbs carry prefixes ("memukul", "dipukul", "menahan"), so each word is also tried
+  // without them: "memukul" also counts as "pukul", "menyiksa" as "siksa", "mengadu" as "adu".
+  function stem(w) {
+    var m;
+    if ((m = /^meny([aiueo].{2,})$/.exec(w))) return 's' + m[1];
+    if ((m = /^mem([aiueo].{2,})$/.exec(w))) return 'p' + m[1];
+    if ((m = /^meng(.{3,})$/.exec(w))) return m[1];
+    if ((m = /^men([aiueo].{2,})$/.exec(w))) return 't' + m[1];
+    if ((m = /^(?:mem|men|me|di|ber|ter|per|ke)(.{3,})$/.exec(w))) return m[1];
+    return '';
+  }
+  function withStems(n) {
+    var extra = n.trim().split(' ').map(stem).filter(function (w) { return w; });
+    return extra.length ? n + extra.join(' ') + ' ' : n;
+  }
   function findTopics(q) {
-    var n = norm(q), found = {};
+    var n = withStems(norm(q)), found = {};
     PHRASES.forEach(function (p) { if (p[0].test(n)) found[p[1]] = 3; });
     Object.keys(TOPIC_WORDS).forEach(function (k) {
       TOPIC_WORDS[k].split(' ').forEach(function (w) { if (w && n.indexOf(' ' + w) >= 0) found[k] = (found[k] || 0) + 1; });
