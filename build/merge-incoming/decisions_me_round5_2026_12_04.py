@@ -1,7 +1,7 @@
 """Turn the Middle East crawl round 5 (4 December 2026, evening) into Court Decisions entries.
 
 Usage: python3 build/merge-incoming/decisions_me_round5_2026_12_04.py SITE OUT.json
-Reads   data/gcc/incoming/court-decisions-bh-2026-12-04.csv (1: Constitutional Court of Bahrain)
+Reads   data/gcc/incoming/court-decisions-bh-2026-12-04.csv (2: Constitutional Court of Bahrain)
 Copied from decisions_me_round4_2026_12_04.py with a Bahrain branch; the other branches are kept for reuse.
 Writes  OUT.json with {"new": [...], "links": {}, "cites": {}} for patch_site_decisions.py.
 
@@ -49,13 +49,18 @@ for r in csv.DictReader(open(INC / "court-decisions-bh-2026-12-04.csv", encoding
                 branch=r["branch"], sector="", issues=iss, situations=[SIT.get(iss[0], "residence")],
                 stages=[int(r["stages"])], outcome=r["outcome"])
     if cc == "BH":
-        m = re.match(r"Case D/(\d+) of (\d{4})", r["case_no"])
-        e = dict(base, region="gulf", id=f"c-l-bh-cc-d-{m.group(1)}-{m.group(2)}", name=r["topic_from_official_summary"],
-                 cite=f"Case No. D/{m.group(1)}/{m.group(2)}", court="Constitutional Court of Bahrain",
+        m = re.match(r"Case ([A-Z-]+)/(\d+) of (\d{4})", r["case_no"])
+        pre, no, yr = m.groups()
+        plain = ("An employer prosecuted under the Labour Market Regulation Law for employing a foreign worker without "
+                 "a work permit challenged the rule that the fine cannot be suspended. The Constitutional Court rejected "
+                 "the challenge.") if pre == "D" else (
+                 "A request asked the Constitutional Court to review the 2011 royal decree declaring a State of National "
+                 "Safety, including the measures it allowed on revoking nationality and on removal from the country. "
+                 "The Court rejected the request and held the decree consistent with the Constitution.")
+        e = dict(base, region="gulf", id=f"c-l-bh-cc-{pre.lower()}-{no}-{yr}", name=r["topic_from_official_summary"],
+                 cite=f"Case No. {pre}/{no}/{yr}", court="Constitutional Court of Bahrain",
                  held=r["holding_from_official_principles"],
-                 plain=("An employer prosecuted under the Labour Market Regulation Law for employing a foreign worker without "
-                        "a work permit challenged the rule that the fine cannot be suspended. The Constitutional Court rejected "
-                        "the challenge. Summary drawn from the judgment's text; not yet checked by a person."),
+                 plain=plain + " Summary drawn from the judgment's text; not yet checked by a person.",
                  src=[{"t": "Constitutional Court of Bahrain, judgments list (official, Arabic; the PDF opens from the list entry)", "u": u}])
     elif cc == "EG":
         m = re.match(r"Case (\d+) of Judicial Year (\d+)", r["case_no"])
@@ -80,7 +85,7 @@ for r in csv.DictReader(open(INC / "court-decisions-bh-2026-12-04.csv", encoding
                  court=r["court"], held=r["holding_from_official_principles"], plain=r["holding_from_official_principles"],
                  src=[{"t": "Federal Supreme Court of Iraq (official, Arabic)", "u": u}])
     k = norm(e["cite"])
-    if k in seen or u.rstrip("/") in seen or e["id"] in ids:
+    if k in seen or (cc != "BH" and u.rstrip("/") in seen) or e["id"] in ids:  # BH rows share the court's list URL
         skipped.append((e["id"], e["cite"])); continue
     seen.add(k); seen.add(u.rstrip("/")); ids.add(e["id"])
     new.append(e)
