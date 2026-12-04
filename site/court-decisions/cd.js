@@ -141,7 +141,7 @@
       (CD.tools || []).map(function (x) { return '<option value="' + x.k + '"' + (S.tool === x.k ? " selected" : "") + ">" + esc(t(x.en, x.id)) + " (" + tc(x.k) + ")</option>"; }).join("") + '</select> <a class="g-note" href="#cd-reasoning" style="margin:0">' + esc(t("What these are", "Apa artinya")) + "</a></div>";
     if (STD) {
       var sc = {}; v.forEach(function (d) { stdList(d).forEach(function (i) { sc[i] = (sc[i] || 0) + 1; }); });
-      h += '<div class="cd-frow"><span class="cd-flab">' + esc(t("International standard", "Standar internasional")) + '</span><select id="cd-std" aria-label="' + esc(t("International standard", "Standar internasional")) + '"><option value="all">' + esc(t("All standards", "Semua standar")) + "</option>" +
+      h += '<div class="cd-frow"><span class="cd-flab">' + esc(t("International standard", "Standar internasional")) + '</span><select id="cd-std" style="max-width:min(560px,100%)" aria-label="' + esc(t("International standard", "Standar internasional")) + '"><option value="all">' + esc(t("All standards", "Semua standar")) + "</option>" +
         STD.fams.map(function (f) {
           var opts = STD.codes.map(function (c, i) { return [c, i]; }).filter(function (x) { return x[0][1] === f[0] && sc[x[1]]; });
           return opts.length ? '<optgroup label="' + esc(t(f[1], f[2])) + '">' + opts.map(function (x) { return '<option value="' + x[1] + '"' + (S.std === String(x[1]) ? " selected" : "") + ">" + esc(t(x[0][2], x[0][3])) + " (" + sc[x[1]] + ")</option>"; }).join("") + "</optgroup>" : "";
