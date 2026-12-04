@@ -17,3 +17,17 @@ Reading κ: 1 is perfect agreement, 0 is no better than chance, and above about 
     python3 build/second-coding/kappa_papers.py --selftest
 
 The answer keys (`OUTDIR/keys/`) stay out of this repository and away from the coders. Kappa per single feature rests on 2 to 7 cells, so report kappa per dataset and per court variable, and raw agreement per feature. The first coding was AI-assisted and edited by people; say so when reporting agreement with IMR's codes.
+
+## More coders, more double coding (4 December 2026)
+
+`add_coders.py` adds coders to the same sample without redrawing it. Each new coder shadows one of the first five: they get every item on that person's sheet that so far has a single coder. If the first coder also returns the sheet, those items are coded by two people; if not, the new coder still covers them.
+
+    python3 build/second-coding/add_coders.py SHEETS_DIR KEYS_DIR OUTDIR "Muhammad Hafiz R=Chris Cason" "Sanjana Raveendran=Felicia Nathania"
+
+It writes blank workbooks (same rows and drop-downs as the first five, no IMR codes) and `keys/assignment-v2.csv`, which `kappa_papers.py` now prefers. With these two coders, 123 of the 229 items have two human coders planned, up from 46.
+
+`kappa_papers.py` changes in the same round:
+
+- a progress table per coder (items, coded, unclear, seen, median minutes), so the report can be run on partly returned sheets;
+- an item counts for "IMR vs second coder" with the first listed coder who returned it, and for "coder vs coder" with the first two who returned it (items marked "seen" are skipped);
+- argument entries that are not codes from `data/court-decisions/argument-codes.csv` are listed and left out of the scores. Map them in `RETURNED_DIR/argument-map.csv` (columns `written,code`) and run again.
