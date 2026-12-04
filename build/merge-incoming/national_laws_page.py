@@ -23,7 +23,7 @@ NAMES = {"ZA": "South Africa", "KE": "Kenya", "UG": "Uganda", "GH": "Ghana", "NG
          "SB": "Solomon Islands", "KI": "Kiribati", "TV": "Tuvalu", "NR": "Nauru", "AU": "Australia", "NZ": "New Zealand",
          # round of 2026-11-21
          "TZ": "Tanzania", "ZM": "Zambia", "MW": "Malawi", "NA": "Namibia", "LS": "Lesotho", "SZ": "Eswatini",
-         "TR": "Türkiye", "MA": "Morocco", "TN": "Tunisia", "DZ": "Algeria", "LY": "Libya",
+         "TR": "Türkiye", "IR": "Iran", "MA": "Morocco", "TN": "Tunisia", "DZ": "Algeria", "LY": "Libya",
          # Americas, 2026-12-02
          "CA": "Canada", "MX": "Mexico", "CL": "Chile", "AR": "Argentina", "BR": "Brazil", "UY": "Uruguay", "CO": "Colombia",
          "PE": "Peru", "EC": "Ecuador", "BO": "Bolivia", "PY": "Paraguay", "VE": "Venezuela", "GT": "Guatemala", "HN": "Honduras",

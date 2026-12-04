@@ -60,3 +60,15 @@ Descriptive only: rows record what the court or the law says, with no ranking or
 - `../../gcc/incoming/court-decisions-bh-2026-12-04.csv`: 1 Constitutional Court of Bahrain ruling (Case D/7/2011, Labour Market Regulation Law art. 36(d), employer fined for employing a foreign worker without a permit; claim rejected). All 93 rulings on ccb.bh were downloaded from the court's list and screened by their text layer for foreign workers, residence, nationality, sponsorship and deportation. A second ruling, Case T-H/1/2011 (constitutional review of the 2011 National Safety decree, including its measures on revoking nationality and removal; request rejected), was added after Pranoto agreed on 4 December, listed plainly like any other entry. About 20 older rulings (2003-2006 and a few 2010-2014) are scans with no text layer and were not screened.
 - `../../gcc/incoming/laws-om-2026-12-04.csv`: 6 Oman decisions from the official portal mjla.gov.om (4 Royal Oman Police amendments to the Foreigners' Residence Law regulation, 2021-2024; 2 Social Protection Fund decisions on non-Omani workers' maternity and sick-leave insurance). Found by reading decision pages /decisions/ar/1095/show/1300-2320.
 - Still unreachable on 4 December evening: cco.gov.jo (hangs in Chrome too), iraqld.hjc.iq (Cloudflare "you have been blocked" in Chrome too), sjp.moj.gov.sa (fails).
+
+## 2026-12-04, round 6 (Iran)
+
+- `laws-ir-2026-12-04.csv`: 16 Iranian laws, regulations and decisions on foreign nationals, refugees and foreign
+  workers, from title searches on the National Laws and Regulations Portal (qavanin.ir, Vice-Presidency for Legal
+  Affairs). Solar Hijri dates converted. Titles translated by us; texts not read in full. Merged by
+  `build/merge-incoming/laws_ir_2026_12_04.py`.
+- `court-decisions-ir-2026-12-04.csv`: 5 rulings of the Court of Administrative Justice whose texts are posted on
+  qavanin.ir. Merged by `build/merge-incoming/decisions_me_round6_2026_12_04.py`. The court's own site
+  (divan-edalat.ir) refused access from outside Iran.
+- Retries the same evening: Jordan Constitutional Court (cco.gov.jo) hangs, Iraq HJC legal database blocked by
+  Cloudflare, Saudi MoJ judgments portal does not load.
