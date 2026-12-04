@@ -114,6 +114,7 @@ h2,h3{break-after:avoid}
 """
 
 WEB = """
+a{text-decoration:underline;text-underline-offset:.15em}
 body{font-size:17px;line-height:1.55;max-width:44rem;margin:0 auto;padding:1.2rem 1.1rem 4rem}
 h2{font-size:2rem;margin-top:2.4rem} .num{font-size:2.6rem;margin-top:2.6rem}
 .withshot{grid-template-columns:1fr 12rem}
