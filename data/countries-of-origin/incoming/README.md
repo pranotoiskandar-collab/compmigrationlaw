@@ -120,3 +120,8 @@
   Regulations on the ministry and agency. Regulations the database shows as repealed or replaced, and national
   regulations already on the page or revoked in 2026, were left out. Published by
   `build/merge-incoming/laws_id_bpk_perda_2026_12_05.py`.
+- `laws-vn-vbpl-2026-12-05.csv`: 3 more Vietnamese instruments from the National Database of Legal Documents (vbpl.vn),
+  title searches on 5 December 2026 (workers going abroad, foreign workers, exit, trafficking; 289 hits): Circular
+  71/2026/TT-BCA on exit bans and refusal of entry, Circular 04/2015/TT-BCA on entry, exit and residence forms for
+  foreigners, and Joint Circular 01/2013 on prosecuting trafficking. The other in-force national hits were already on the
+  page. Published by `build/merge-incoming/laws_vn_vbpl_2026_12_05.py`.
