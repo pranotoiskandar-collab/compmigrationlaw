@@ -63,9 +63,26 @@ def line(label, pairs, ordinal=False, cats=None):
     return f"| {label}{flag} | {n} | {agr:.0%} | {f(k)} | {cis} | {f(kw) if ordinal else ''} |"
 
 
+# Indonesian-language sheets (Bambang Suryowidodo, 4 Dec 2026): dropdown values, tab names and headers
+ID_VALUES = {"pidana": "criminal", "perdata": "private", "administrasi": "administrative", "konstitusional": "constitutional",
+             "menang": "won", "kalah": "lost", "nasihat": "advisory", "dilaksanakan": "carried", "sebagian": "partly",
+             "tidak dilaksanakan": "not", "tidak diketahui": "unknown", "tidak ada": "none", "ya": "yes", "tidak": "no",
+             "tidak jelas": "unclear"}
+ID_TABS = {"Putusan pengadilan": "Court decisions", "Pekerja rumah tangga": "Domestic workers", "Halaman perbandingan": "Comparison pages",
+           "Baca dulu": "Read me"}
+ID_HEAD = {"Butir": "Item", "Jenis perkara": "Type of case", "Hasil bagi pihak migran": "Outcome for migrant side",
+           "Yang terjadi sesudahnya": "What happened afterwards", "Tahap 1 perekrutan": "Stage 1 recruitment",
+           "Tahap 2 keberangkatan": "Stage 2 leaving", "Tahap 3 bekerja di luar negeri": "Stage 3 working abroad",
+           "Tahap 4 pindah atau kehilangan pekerjaan": "Stage 4 changing or losing job",
+           "Tahap 5 kepulangan dan sesudahnya": "Stage 5 return and after",
+           "Argumen (kode=1 diterima, kode=0 ditolak)": "Arguments (code=1 accepted, code=0 rejected)",
+           "Catatan atau keraguan": "Notes or doubts", "Menit yang dipakai": "Minutes spent", "Kode anda": "Your code"}
+
+
 def norm(v):
     v = "" if v is None else str(v).strip().lower()
-    return v[:-2] if v.endswith(".0") else v
+    v = v[:-2] if v.endswith(".0") else v
+    return ID_VALUES.get(v, v)
 
 
 ARG_CODES, ARG_MAP, UNKNOWN = set(), {}, Counter()
@@ -100,12 +117,15 @@ def read_returned(folder):
     got = defaultdict(dict)  # coder -> item -> dict
     for p in sorted(Path(folder).glob("*.xlsx")):
         wb = load_workbook(p, data_only=True)
-        title = str(wb["Read me"]["A1"].value or "")
+        for t in wb.sheetnames:
+            if t in ID_TABS:
+                wb[t].title = ID_TABS[t]
+        title = str(wb["Read me"]["A1"].value or "").replace("lembar kerja untuk", "worksheet for")
         coder = title.split("worksheet for", 1)[-1].strip() or p.stem
         for name in ("Court decisions", "Domestic workers", "Comparison pages"):
             if name not in wb.sheetnames:
                 continue
-            ws = wb[name]; head = [c.value for c in ws[1]]
+            ws = wb[name]; head = [ID_HEAD.get(c.value, c.value) for c in ws[1]]
             for row in ws.iter_rows(min_row=2, values_only=True):
                 if row[0]:
                     got[coder][row[0]] = dict(zip(head, row))

@@ -31,3 +31,9 @@ It writes blank workbooks (same rows and drop-downs as the first five, no IMR co
 - a progress table per coder (items, coded, unclear, seen, median minutes), so the report can be run on partly returned sheets;
 - an item counts for "IMR vs second coder" with the first listed coder who returned it, and for "coder vs coder" with the first two who returned it (items marked "seen" are skipped);
 - argument entries that are not codes from `data/court-decisions/argument-codes.csv` are listed and left out of the scores. Map them in `RETURNED_DIR/argument-map.csv` (columns `written,code`) and run again.
+
+## Indonesian-language sheets (4 December 2026)
+
+`translate_sheet_id.py` turns a coder's sheet into Bahasa Indonesia (tabs, headers, Read me, codebook,
+benchmarks, dropdowns). Item ids, case names and law titles stay as they are. `kappa_papers.py` maps the
+Indonesian tab names, headers and dropdown values back, so Indonesian and English sheets score together.
