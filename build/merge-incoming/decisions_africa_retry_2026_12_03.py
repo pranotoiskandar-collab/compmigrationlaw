@@ -48,7 +48,13 @@ HOST = {"lawlibrary.org.za": "LawLibrary (Laws.Africa, South Africa); secondary,
         "supremecourt.govmu.org": "Supreme Court of Mauritius (official site)",
         "ajudata.african-court.org": "African Court on Human and Peoples' Rights, AJUDATA (official)",
         "sierralii.gov.sl": "SierraLII (Sierra Leone, .gov.sl)",
-        "ghalii.org": "GhaLII (Ghana Legal Information Institute, judiciary partnership)"}
+        "ghalii.org": "GhaLII (Ghana Legal Information Institute, judiciary partnership)",
+        # 2026-12-04 five more rounds
+        "africanlii.org": "AfricanLII (Laws.Africa); secondary copy, not the body's own site",
+        "new.kenyalaw.org": "Kenya Law (National Council for Law Reporting, official)",
+        "ulii.org": "ULII (Uganda Legal Information Institute, Law Development Centre with the Judiciary)",
+        "tanzlii.org": "TanzLII (Judiciary of Tanzania partnership)",
+        "namiblii.org": "NamibLII (judiciary partnership)", "malawilii.org": "MalawiLII (judiciary partnership)"}
 ID_TEXT = "Ringkasan bahasa Indonesia sedang disiapkan. Perkara ini baru ditemukan dan belum dibaca."
 
 # keyword -> (situation, issue, stage); first-read coding from the one-line issue

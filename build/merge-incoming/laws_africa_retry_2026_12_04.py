@@ -31,7 +31,9 @@ def link_kind(tier):
 
 
 added = Counter()
-for f in ["africa/incoming/laws-2026-12-04.csv"]:
+# LAWS_IN picks the second batch of the same day (laws-2026-12-04b.csv, the "five more rounds")
+import os
+for f in ["africa/incoming/" + os.environ.get("LAWS_IN", "laws-2026-12-04.csv")]:
     for r in csv.DictReader(open(D / f, encoding="utf-8")):
         s, title, url = r["country"], r["title"], r["official_link"]
         if r["site_status"] != "new" or not s or url in have or (s, norm(title)) in have:

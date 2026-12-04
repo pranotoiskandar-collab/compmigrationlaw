@@ -47,7 +47,9 @@ EXTRA = {"MO": ["Macau", "Makau"], "GH": ["Ghana", "Ghana"], "UG": ["Uganda", "U
          "MV": ["Maldives", "Maladewa"],
          # 2026-12-04 Africa crawl retry (PR #119)
          "SZ": ["Eswatini", "Eswatini"], "SN": ["Senegal", "Senegal"], "GM": ["Gambia", "Gambia"],
-         "ET": ["Ethiopia", "Etiopia"], "LR": ["Liberia", "Liberia"]}
+         "ET": ["Ethiopia", "Etiopia"], "LR": ["Liberia", "Liberia"],
+         # 2026-12-04 Africa, five more rounds (regional decisions against these states)
+         "CM": ["Cameroon", "Kamerun"], "MZ": ["Mozambique", "Mozambik"]}
 # Ecuador now has a decision of its own (UN Human Rights Committee), so the label no longer names only the advisory request.
 J = J.replace('EC: ["Americas (requested by Ecuador)", "Amerika (atas permintaan Ekuador)"]', 'EC: ["Ecuador", "Ekuador"]')
 for k, v in EXTRA.items():
