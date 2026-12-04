@@ -88,3 +88,8 @@
   instruction, Law on Representative Offices Abroad (2018) and labour dispute decree (2018). Foreign exchange, trade and
   transit-of-goods items that matched only on "foreign" or "transit" were dropped. Script
   `build/merge-incoming/laws_la_gazette_2026_12_04.py`.
+- `laws-mm-mol-2026-12-04b.csv` (4 Dec 2026, evening): 10 more Myanmar Ministry of Labour notices (2022-2026) from
+  mol.gov.mm, found with the site's search for "ပြည်ပ" (abroad) and "OWIC": departure permits, agency licences and tax,
+  Overseas Worker Identification Card rules and fees, pre-departure orientation. Type "guidance"; the site is run by
+  the government in power since February 2021. News items, a warning naming two agencies, and lists of names were left
+  out. Script `build/merge-incoming/laws_mm_mol_2026_12_04b.py`.
