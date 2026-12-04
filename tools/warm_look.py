@@ -275,10 +275,27 @@ FOOT_NEW = """<div class="wm-foot">
 <div><p class="wm-foot-h">Get help</p><ul><li><a href="/legal-clinic/">Prepare a rights communication</a></li><li><a href="/legal-help/">Find free legal help</a></li><li><a href="/rights-checklist/">Know your rights before you go</a></li></ul></div>
 <div><p class="wm-foot-h">Research and data</p><ul><li><a href="/databases/">All databases</a></li><li><a href="/court-decisions/">Court Decisions</a></li><li><a href="/migration-law/">Migration Law Atlas</a></li><li><a href="/publications.html">Publications</a></li></ul></div>
 <div><p class="wm-foot-h">About IMR</p><ul><li><a href="/people.html">People</a></li><li><a href="/volunteer/">Volunteer</a></li><li><a href="/impact/">Our impact</a></li></ul></div>
-<div><p class="wm-foot-h">Contact</p><p data-noi18n>Jl. Amalia Rubini 35, Sayang<br>Cianjur, Jawa Barat 43213<br>Indonesia</p><p><a href="mailto:secretariat@theimr.org" data-noi18n>secretariat@theimr.org</a><br><span data-noi18n>+62 263 271 769<br>+62 263 271 284</span></p></div>
+<div><p class="wm-foot-h">Contact</p><p data-noi18n>Jl. Amalia Rubini 35, Sayang<br>Cianjur, Jawa Barat 43213<br>Indonesia</p><p><a href="mailto:secretariat@theimr.org" data-noi18n>secretariat@theimr.org</a><br><span data-noi18n>+62 263 271 769<br>+62 263 271 284</span></p>@@SOCIAL@@</div>
 </div>
 </div>
 """
+
+# IMR's official social media accounts (oto, 2026-12-04). Add new ones here for the footer, and
+# to SAME_AS in tools/publish/30_structured_data.py for the Organization markup.
+SOCIAL = [
+    ("Instagram", "https://www.instagram.com/theimr.official/",
+     '<path d="M12 2.2c3.2 0 3.58.01 4.85.07 3.25.15 4.77 1.69 4.92 4.92.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.15 3.23-1.66 4.77-4.92 4.92-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-3.26-.15-4.77-1.7-4.92-4.92C2.17 15.58 2.16 15.2 2.16 12s.01-3.58.07-4.85C2.38 3.92 3.9 2.38 7.15 2.23 8.42 2.17 8.8 2.16 12 2.16zm0 4.68a5.12 5.12 0 1 0 0 10.24 5.12 5.12 0 0 0 0-10.24zm0 8.45a3.33 3.33 0 1 1 0-6.66 3.33 3.33 0 0 1 0 6.66zm5.34-9.87a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4z"/>'),
+    ("X", "https://x.com/theimrofficial",
+     '<path d="M17.75 3h3.07l-6.71 7.67L22 21h-6.18l-4.84-6.33L5.44 21H2.37l7.18-8.2L2 3h6.34l4.37 5.78zm-1.08 16.18h1.7L7.4 4.73H5.58z"/>'),
+    ("LinkedIn", "https://www.linkedin.com/in/theimrofficial/",
+     '<path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1V21h-4v-5.2c0-1.24-.02-2.84-1.73-2.84-1.73 0-2 1.35-2 2.75V21h-4z"/>'),
+]
+SOCIAL_HTML = '<p class="wm-social">' + "".join(
+    f'<a href="{u}" rel="me noopener" aria-label="IMR on {n}" title="IMR on {n}">'
+    f'<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true">{icon}</svg></a>'
+    for n, u, icon in SOCIAL) + "</p>"
+FOOT_NEW = FOOT_NEW.replace("@@SOCIAL@@", SOCIAL_HTML)
+
 FOOT_CSS = """<style id="imr-foot">
 footer{background:#2A2119!important;color:#E9DECB!important;padding:56px 0 40px!important}
 footer .banana{display:none!important}
@@ -303,6 +320,7 @@ footer .imr-foot-ai p{border-top-color:#5B5446!important;color:#C9B898!important
 footer .imr-foot-ai a{color:#E9DECB!important;text-underline-offset:3px}
 @media (max-width:900px){.wm-foot-cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:420px){.wm-foot-cols{grid-template-columns:minmax(0,1fr);grid-gap:22px;gap:22px}}
+.wm-social{display:flex;gap:14px;margin-top:14px!important}.wm-social a{color:#EADFCB!important;display:inline-flex;text-decoration:none!important;border-bottom:0!important;background-image:none!important;padding:3px}.wm-social a:hover,.wm-social a:focus-visible{color:#F4C46B!important}
 </style>""".replace("SERIF", SERIF).replace("TEXT", TEXT)
 
 
