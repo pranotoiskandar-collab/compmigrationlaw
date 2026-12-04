@@ -3,7 +3,7 @@ circulars, 2023-2026 (seafarers and fishers, adjudication, Kuwait and Qatar depl
 agency housing, AKSYON assistance), found on 4 December 2026 on the DMW issuances pages (dmw.gov.ph). Official guidance
 tier: ministry issuances, not legislation.
 
-Usage: python3 build/merge-incoming/laws_ph_elibrary_2026_12_04.py SITE
+Usage: python3 build/merge-incoming/laws_ph_dmw_2026_12_04.py SITE
 Reads data/countries-of-origin/incoming/laws-ph-dmw-issuances-2026-12-04.csv; writes site/countries-of-origin/oc-data.js
 and data/countries-of-origin/laws-policies.csv. Idempotent (rows already on the page by title are skipped).
 """

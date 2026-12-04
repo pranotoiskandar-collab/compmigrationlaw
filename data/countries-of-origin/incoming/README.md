@@ -99,3 +99,9 @@
   placement, one-stop services, service standards, pre-departure briefing, seafarers and fishing crew on foreign ships,
   overseas job exchange. Repealed items and internal administration rules were left out. Script
   `build/merge-incoming/laws_id_jdih_bp2mi_2026_12_04.py`.
+- `laws-ph-dmw-advisories-2026-12-04.csv` (4 Dec 2026, evening): 22 more Department of Migrant Workers issuances
+  (2022-2026) from dmw.gov.ph: five department orders not on the site, the 2024 whitelisting memorandum circular, and 16
+  of the 191 listed advisories (fees and escrow, agency licences, domestic workers' minimum pay and reform, insurance,
+  OFW Pass, watchlist clearance, deployment bans and restricted markets). Office notices, maintenance, awards and the
+  routine IBF war-zone list updates were left out. POEA issuances on both the new and the old DMW site are "under
+  maintenance". Script `build/merge-incoming/laws_ph_dmw_2026_12_04b.py`.
