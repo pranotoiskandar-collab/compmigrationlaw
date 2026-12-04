@@ -20,22 +20,24 @@ R = list(csv.DictReader(open(os.path.join(ROOT, "data/migration-law/national-law
 NAMES = {"ZA": "South Africa", "KE": "Kenya", "UG": "Uganda", "GH": "Ghana", "NG": "Nigeria", "ZW": "Zimbabwe",
          "EG": "Egypt", "LB": "Lebanon", "IQ": "Iraq", "IL": "Israel", "JO": "Jordan", "MO": "Macau", "MN": "Mongolia",
          "CN": "China", "FJ": "Fiji", "PG": "Papua New Guinea", "WS": "Samoa", "TO": "Tonga", "VU": "Vanuatu",
-         "SB": "Solomon Islands", "KI": "Kiribati", "TV": "Tuvalu", "NR": "Nauru", "AU": "Australia", "NZ": "New Zealand",
+         "SB": "Solomon Islands", "KI": "Kiribati", "TV": "Tuvalu", "NR": "Nauru", "CK": "Cook Islands", "AU": "Australia", "NZ": "New Zealand",
          # round of 2026-11-21
          "TZ": "Tanzania", "ZM": "Zambia", "MW": "Malawi", "NA": "Namibia", "LS": "Lesotho", "SZ": "Eswatini",
-         "TR": "Türkiye", "MA": "Morocco", "TN": "Tunisia", "DZ": "Algeria", "LY": "Libya",
+         "TR": "Türkiye", "IR": "Iran", "MA": "Morocco", "TN": "Tunisia", "DZ": "Algeria", "LY": "Libya",
          # Americas, 2026-12-02
          "CA": "Canada", "MX": "Mexico", "CL": "Chile", "AR": "Argentina", "BR": "Brazil", "UY": "Uruguay", "CO": "Colombia",
          "PE": "Peru", "EC": "Ecuador", "BO": "Bolivia", "PY": "Paraguay", "VE": "Venezuela", "GT": "Guatemala", "HN": "Honduras",
          "SV": "El Salvador", "NI": "Nicaragua", "CR": "Costa Rica", "PA": "Panama", "DO": "Dominican Republic", "HT": "Haiti",
-         "JM": "Jamaica", "TT": "Trinidad and Tobago", "BZ": "Belize", "GY": "Guyana", "CU": "Cuba"}
+         "JM": "Jamaica", "TT": "Trinidad and Tobago", "BZ": "Belize", "GY": "Guyana", "CU": "Cuba",
+         # South Asia, 2026-12-04
+         "BT": "Bhutan", "MV": "Maldives"}
 REG = OrderedDict([("africa", ("Africa", "Afrika")), ("mideast", ("Middle East and North Africa (outside the Gulf States)", "Timur Tengah dan Afrika Utara (di luar Negara-Negara Teluk)")),
-                   ("asia", ("East Asia (outside the East Asia page)", "Asia Timur (di luar halaman Asia Timur)")),
+                   ("asia", ("Asia (outside the East Asia and Southeast Asia pages)", "Asia (di luar halaman Asia Timur dan Asia Tenggara)")),
                    ("pacific", ("Pacific, with Australia and New Zealand", "Pasifik, dengan Australia dan Selandia Baru")),
                    ("americas", ("Americas (outside the United States)", "Amerika (di luar Amerika Serikat)"))])
 # The regions this page covers, as they appear in its description, the Atlas link and the databases card.
-REGIONS = "Africa, the Middle East, East Asia, the Pacific and the Americas"
-REGIONS_ID = "Afrika, Timur Tengah, Asia Timur, Pasifik, dan Amerika"
+REGIONS = "Africa, the Middle East, other parts of Asia, the Pacific and the Americas"
+REGIONS_ID = "Afrika, Timur Tengah, bagian lain Asia, Pasifik, dan Amerika"
 TYPE = {"statute": "Statute", "regulation": "Regulation", "decision": "Ministerial decision", "policy": "Policy",
         "guidance": "Official guidance", "agreement": "Agreement", "draft": "Bill"}
 LINK = {"text": "Official text", "guidance": "Official guidance", "db": "Official database", "secondary": "PacLII (secondary source)",
@@ -78,13 +80,13 @@ if 'href="/court-decisions/highlights/"' not in HEAD:
 title = "National laws: other regions"
 n_c = len({r["s"] for r in R})
 desc = (f"{len(R)} national migration, labour and trafficking laws from {n_c} states in Africa, the Middle East outside the Gulf, "
-        "East Asia, the Pacific and the Americas (outside the United States), each with a link to its source. Gathered with AI help from official portals; not yet read by a person.")
+        "other parts of Asia, the Pacific and the Americas (outside the United States), each with a link to its source. Gathered with AI help from official portals; not yet read by a person.")
 h = re.sub(r"<title>.*?</title>", f"<title>{E(title)} · Institute for Migrant Rights</title>", HEAD, count=1, flags=re.S)
 h = re.sub(r'<meta name="description" content="[^"]*">', f'<meta name="description" content="{E(desc)}">', h, count=1)
 h = re.sub(r'<link rel="canonical" href="[^"]*">', f'<link rel="canonical" href="https://theimr.org{PATH}">', h, count=1)
 ld = {"@context": "https://schema.org", "@type": "Dataset", "name": "National laws: other regions", "description": desc,
       "url": "https://theimr.org" + PATH, "version": "2026.11.20", "dateModified": DATE, "inLanguage": ["en", "id"],
-      "isPartOf": {"@type": "DataCatalog", "name": "Migration Jurisprudence from the South", "url": "https://theimr.org/databases/"},
+      "includedInDataCatalog": {"@type": "DataCatalog", "name": "Migration Jurisprudence from the South", "url": "https://theimr.org/databases/"},
       "creator": {"@type": "Organization", "name": "Institute for Migrant Rights", "url": "https://theimr.org/"},
       "license": "https://creativecommons.org/licenses/by/4.0/",
       "distribution": [{"@type": "DataDownload", "encodingFormat": "text/csv",

@@ -42,3 +42,60 @@ Türkiye Constitutional Court decisions and Moroccan, Tunisian, Algerian and Lib
 **Portals.** The UAE federal legislation portal and Iraq's Federal Supreme Court site opened this time; Israel's Supreme Court database (supremedecisions.court.gov.il) and the Türkiye Constitutional Court database opened in the browser on the editor's computer. Still unreachable: Saudi Bureau of Experts (laws.boe.gov.sa), Kuwait Constitutional Court, gov.il (blank page). Egypt's Supreme Constitutional Court search works but the free-text search gave no migration rulings on a first try.
 
 Descriptive only: rows record what the court or the law says, with no ranking or assessment.
+
+## 2026-12-04: new sources (Egypt, Jordan, more Türkiye and Iraq)
+
+| File | Rows | What it holds |
+| --- | --- | --- |
+| `court-decisions-2026-12-04.csv` | 15 | Egypt 5: Supreme Constitutional Court rulings on nationality through a foreign mother (2019), the tax on Egyptians working abroad (1999), passport refusals and wives' passports (2000), and housing leases of non-Egyptian tenants whose residence ends (2002, 2016), with the court's own subject line and operative part. Türkiye 6: Constitutional Court individual applications on the merits found by searching for administrative detention of foreigners ("idari gözetim", "geri gönderme merkezi"), kept only where the applicant appears to be a foreign national. Iraq 4: Federal Supreme Court appeal rulings (2007-2009) that a child of an Iraqi mother and a foreign father is Iraqi. |
+| `laws-jo-2026-12-04.csv` | 9 | Jordan Ministry of Labour texts posted on mol.gov.jo: 2012 Instructions on employing and recruiting non-Jordanian workers, 2020 Instructions on Syrian workers, 2024 Instructions on domestic worker recruitment offices, the decision on domestic worker recruitment costs, a 2017 decision on domestic worker insurance, the 2025 day-labourer free permit and 2024 specialised-skills permit principles, and two farm texts (inspection of agricultural activity, safety and health at agricultural worksites, 2021). |
+| `link-upgrades-2026-12-04.csv` | 1 | The ministry now posts an Arabic edition of the Comprehensive Guide on work permits dated 30 November 2026. |
+
+**How to read the status.** Egyptian and Iraqi rows give the court's own words (subject line, operative part or published principle). Turkish rows come from the court's search list only; that the applicant is a foreign national is inferred from the name. Jordanian titles come from the ministry's lists and PDF headings; two of the PDFs are scans, and gazette numbers are still to be read.
+
+**Not reachable or not usable on 4 December 2026** (details in the follow-up Google Doc): Egypt Court of Cassation (cc.gov.eg) is subscription-only and its terms ban bulk copying; Iraq's Legal Database (iraqld.hjc.iq) blocks our address; Jordan Constitutional Court (cco.gov.jo), Morocco (sgg.gov.ma, adala.justice.gov.ma), Tunisia (legislation.tn) and the Saudi Ministry of Justice judicial portal (sjp.moj.gov.sa) did not load; Lebanon's Ministry of Justice legal database (ldb.justice.gov.lb) needs a login; Bahrain Constitutional Court (ccb.bh) posts about 90 judgments as untitled PDFs, which a person needs to screen; Oman's legal portal (mjla.gov.om) has a certificate error today.
+
+## 2026-12-04, round 5 (Gulf files in data/gcc/incoming/)
+
+- `../../gcc/incoming/court-decisions-bh-2026-12-04.csv`: 1 Constitutional Court of Bahrain ruling (Case D/7/2011, Labour Market Regulation Law art. 36(d), employer fined for employing a foreign worker without a permit; claim rejected). All 93 rulings on ccb.bh were downloaded from the court's list and screened by their text layer for foreign workers, residence, nationality, sponsorship and deportation. A second ruling, Case T-H/1/2011 (constitutional review of the 2011 National Safety decree, including its measures on revoking nationality and removal; request rejected), was added after Pranoto agreed on 4 December, listed plainly like any other entry. About 20 older rulings (2003-2006 and a few 2010-2014) are scans with no text layer and were not screened.
+- `../../gcc/incoming/laws-om-2026-12-04.csv`: 6 Oman decisions from the official portal mjla.gov.om (4 Royal Oman Police amendments to the Foreigners' Residence Law regulation, 2021-2024; 2 Social Protection Fund decisions on non-Omani workers' maternity and sick-leave insurance). Found by reading decision pages /decisions/ar/1095/show/1300-2320.
+- Still unreachable on 4 December evening: cco.gov.jo (hangs in Chrome too), iraqld.hjc.iq (Cloudflare "you have been blocked" in Chrome too), sjp.moj.gov.sa (fails).
+
+## 2026-12-04, round 6 (Iran)
+
+- `laws-ir-2026-12-04.csv`: 16 Iranian laws, regulations and decisions on foreign nationals, refugees and foreign
+  workers, from title searches on the National Laws and Regulations Portal (qavanin.ir, Vice-Presidency for Legal
+  Affairs). Solar Hijri dates converted. Titles translated by us; texts not read in full. Merged by
+  `build/merge-incoming/laws_ir_2026_12_04.py`.
+- `court-decisions-ir-2026-12-04.csv`: 5 rulings of the Court of Administrative Justice whose texts are posted on
+  qavanin.ir. Merged by `build/merge-incoming/decisions_me_round6_2026_12_04.py`. The court's own site
+  (divan-edalat.ir) refused access from outside Iran.
+- Retries the same evening: Jordan Constitutional Court (cco.gov.jo) hangs, Iraq HJC legal database blocked by
+  Cloudflare, Saudi MoJ judgments portal does not load.
+
+## Round 7 (4 December 2026): Bahrain, Kuwait and Qatar
+
+Files are in `data/gcc/incoming/`; merged by `build/merge-incoming/decisions_gulf_2026_12_04.py`. All entries are status C (unverified): the holding paraphrases the court's own published principle, and the full judgment has not been read.
+
+| File | Rows | What it holds |
+|---|---|---|
+| `../../gcc/incoming/court-decisions-qa-2026-12-04.csv` | 38 | Qatar Court of Cassation rulings found through the text search of the Supreme Judiciary Council's encyclopedia (encyclop.sjc.gov.qa). 34 added; 4 skipped because the same appeal number and date are already on the site (further principles of the same ruling). |
+| `../../gcc/incoming/court-decisions-bh-cassation-2026-12-04.csv` | 101 | Bahrain Court of Cassation rulings, 1990-2025, from the Supreme Judicial Council's official collection of principles (ahkam.sjc.bh): work permits and void contracts, repatriation, domestic workers, recruitment fees, transfer between employers, residence and family visas, passports, LMRA offences, expulsion, trafficking, nationality. Rulings on nationality revocation under the terrorism law are listed in four grouped entries with descriptive wording only. |
+
+**Kuwait.** Nothing new: the Ministry of Justice legislation pages hold only laws already on the site. The Constitutional Court (ccourt.gov.kw), the Public Authority for Manpower (pam.gov.kw) and the Fatwa and Legislation Department (fatwa.gov.kw) did not open. Bahrain legislation (lloc.gov.bh, labour category) and Qatar legislation (Al Meezan) are already current on the site. Qatar Court of Appeal (ct=2) holds two labour rulings only and was not taken.
+
+## Round 8 (4 December 2026): Lebanon
+
+`court-decisions-lb-2026-12-04.csv` (72 rows), merged by `build/merge-incoming/decisions_lb_2026_12_04.py`. Status C (unverified): the holding paraphrases the published principle, and the full judgment has not been read.
+
+Source: legiliban.ul.edu.lb, the legal database of the Lebanese University's Centre for Research and Studies in Legal Informatics. It is a public-university database, not a court's own site, and each entry says so. Thirty search terms gave 2,519 hits; 381 carried migration subject tags, 317 were kept after screening and 72 were picked.
+
+| Court | Rows | Topics |
+|---|---|---|
+| Labour Arbitration Councils | 31 | work permits and reciprocity for foreign workers, exclusion of domestic workers (Labour Code art. 7), dismissal |
+| State Shura Council | 16 | expulsion and residence decisions, passports, social security for foreign and Palestinian workers, naturalisation |
+| Court of Cassation (Civil) | 12 | nationality (mother's nationality, Alexandretta refugees, Decision 2825, unregistered persons) |
+| Criminal Court of Appeal and Criminal Courts | 12 | illegal entry and residence (arts 32 and 36 of the 1962 law), removal after sentence, forged work permits, domestic workers |
+| Civil Court of Appeal | 1 | nationality |
+
+Rulings that print no decision number are cited by date. Not reachable this round: Saudi Board of Grievances (bog.gov.sa), Dubai Courts (dc.gov.ae), Jordan Judicial Council (jc.jo), Oman Administrative Court (ac.gov.om), Kuwait Constitutional Court (ccourt.gov.kw), UAE MOHRE. Lebanese laws seen on legiliban but not yet added: Decree 17561/1964 (work of foreigners), Laws 128 and 129/2010 (Palestinian workers), Decision 15/1925 (nationality), Law 3/2025 (Labour Code arts 1, 2, 12).

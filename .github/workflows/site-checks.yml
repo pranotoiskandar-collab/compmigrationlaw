@@ -47,7 +47,7 @@ jobs:
       - name: Build the site as Netlify does
         working-directory: head
         # The same steps as the build command in netlify.toml, so a publish step that breaks a page is caught here.
-        run: python3 tools/copy_data.py && python3 tools/features/publish.py && python3 build/growth-pages/publish.py && python3 tools/warm_look.py && python3 tools/para_numbers.py && python3 tools/upgrades.py && python3 tools/optimize_site.py && python3 tools/phone_compat.py && python3 tools/press_subdomain.py && python3 tools/imr_mark/run.py && python3 tools/search_prep.py && npx -y pagefind@1.3.0 --site site --force-language en --quiet
+        run: python3 tools/copy_data.py && python3 tools/features/publish.py && python3 build/growth-pages/publish.py && python3 tools/warm_look.py && python3 tools/para_numbers.py && python3 tools/upgrades.py && python3 tools/optimize_site.py && python3 tools/phone_compat.py && python3 tools/press_subdomain.py && python3 tools/imr_mark/run.py && python3 tools/seo_fixes.py && python3 tools/search_prep.py && npx -y pagefind@1.3.0 --site site --force-language en --quiet
       - name: Python scripts compile
         working-directory: head
         run: python3 -m py_compile tools/*.py tools/checks/*.py tools/watch/*.py tools/imr_mark/*.py
@@ -60,6 +60,9 @@ jobs:
       - name: Every download carries the IMR mark
         working-directory: head
         run: python3 tools/checks/download_marks.py --site site
+      - name: Images have alt text, titles fit in 60 characters, no page over 1 MB (Bing site scan)
+        working-directory: head
+        run: python3 tools/checks/seo_basics.py --site site
       - name: Build the base version
         id: basebuild
         if: steps.base.outcome == 'success'
@@ -67,7 +70,7 @@ jobs:
         working-directory: base
         run: |
           python3 tools/copy_data.py
-          for s in tools/features/publish.py build/growth-pages/publish.py tools/warm_look.py tools/para_numbers.py tools/upgrades.py tools/optimize_site.py tools/phone_compat.py tools/press_subdomain.py tools/imr_mark/run.py tools/search_prep.py; do
+          for s in tools/features/publish.py build/growth-pages/publish.py tools/warm_look.py tools/para_numbers.py tools/upgrades.py tools/optimize_site.py tools/phone_compat.py tools/press_subdomain.py tools/imr_mark/run.py tools/seo_fixes.py tools/search_prep.py; do
             if [ -f "$s" ]; then python3 "$s"; fi
           done
 

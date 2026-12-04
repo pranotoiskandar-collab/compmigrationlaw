@@ -24,11 +24,36 @@
       keys.map(function (k) { return '<option value="' + FT.esc(k) + '">' + FT.esc(gname(k)) + ' (' + cs[k] + ')</option>'; }).join('');
     $('lw-c').value = cur;
   }
+  /* International standards tags (from /international-standards/laws-tags.json, made at publish); optional. */
+  var ST = null;
+  function stOf(x) { return ST && ST.k[x.k] || []; }
+  function stFill() {
+    if (!ST) return;
+    var sel = $('lw-st');
+    if (!sel) {
+      var lab = document.createElement('label');
+      lab.innerHTML = '<span></span><select id="lw-st"></select>';
+      $('lw-q').parentNode.parentNode.insertBefore(lab, $('lw-q').parentNode.nextSibling);
+      sel = $('lw-st'); sel.addEventListener('change', render);
+    }
+    sel.previousSibling.textContent = FT.t('International standard', 'Standar internasional');
+    var cur = sel.value || FT.param('st') || '', n = {};
+    D.laws.forEach(function (x) { stOf(x).forEach(function (i) { n[i] = (n[i] || 0) + 1; }); });
+    sel.innerHTML = '<option value="">' + FT.esc(FT.t('All standards', 'Semua standar')) + '</option>' + ST.fams.map(function (f) {
+      var o = ST.codes.map(function (c, i) { return [c, i]; }).filter(function (x) { return x[0][1] === f[0] && n[x[1]]; });
+      return o.length ? '<optgroup label="' + FT.esc(FT.t(f[1], f[2])) + '">' + o.map(function (x) { return '<option value="' + x[1] + '">' + FT.esc(FT.t(x[0][2], x[0][3])) + ' (' + n[x[1]] + ')</option>'; }).join('') + '</optgroup>' : '';
+    }).join('');
+    sel.value = cur;
+  }
+  function stLine(x) {
+    var L = stOf(x);
+    return L.length ? '<p class="m ft-small">' + FT.esc(FT.t('International standards', 'Standar internasional')) + ': ' + L.map(function (i) { var c = ST.codes[i]; return '<a href="/international-standards/?s=' + c[0] + '">' + FT.esc(FT.t(c[2], c[3]).split(':')[0]) + '</a>'; }).join(', ') + '</p>' : '';
+  }
   function render() {
-    var c = $('lw-c').value, q = ($('lw-q').value || '').toLowerCase(), chk = $('lw-chk').checked;
-    FT.setParams({c: c});
+    var c = $('lw-c').value, q = ($('lw-q').value || '').toLowerCase(), chk = $('lw-chk').checked, st = $('lw-st') ? $('lw-st').value : '';
+    FT.setParams({c: c, st: st});
     var l = D.laws.filter(function (x) {
-      return (!c || x.c === c) && (!chk || x.chk === 'yes') &&
+      return (!c || x.c === c) && (!chk || x.chk === 'yes') && (!st || stOf(x).indexOf(+st) >= 0) &&
         (!q || [x.t, x.o, x.tp, x.s1, x.s2, gname(x.c)].join(' ').toLowerCase().indexOf(q) >= 0);
     });
     var nchk = l.filter(function (x) { return x.chk === 'yes'; }).length;
@@ -41,12 +66,13 @@
         '<p class="m">' + FT.esc(gname(x.c)) + (x.y ? ' · ' + x.y : '') + ' · ' + FT.dsLink(D.meta, x.ds) +
         (x.chk === 'yes' ? ' · <span class="ft-pill part" title="' + FT.esc(x.why || '') + '">' + FT.t('Summary to be checked', 'Ringkasan perlu dicek') + '</span>' +
           (x.why ? ' <span class="ft-small">' + FT.esc(x.why) + '</span>' : '') : x.s2 ? ' · <span class="ft-pill">' + FT.t('Summary, not legal advice', 'Ringkasan, bukan nasihat hukum') + '</span>' : '') +
-        ' · ' + FT.report(x.k) + '</p></article>';
+        ' · ' + FT.report(x.k) + '</p>' + stLine(x) + '</article>';
     }).join('') + (l.length > 400 ? '<p class="ft-note">' + FT.t('Showing the first 400. Choose a country or search to see the rest.', 'Menampilkan 400 entri pertama. Pilih negara atau gunakan pencarian untuk melihat sisanya.') + '</p>' : '');
   }
   FT.json('/features/laws.json').then(function (d) {
     D = d; fill(); render();
     $('lw-c').addEventListener('change', render); $('lw-q').addEventListener('input', render); $('lw-chk').addEventListener('change', render);
-    FT.onLang(function () { fill(); render(); });
+    FT.onLang(function () { fill(); stFill(); render(); });
+    FT.json('/international-standards/laws-tags.json').then(function (t) { ST = t; stFill(); render(); }, function () {});
   });
 })();

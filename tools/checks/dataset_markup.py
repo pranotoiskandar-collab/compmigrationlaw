@@ -5,6 +5,11 @@ recommend "license" and "creator". The check reads every JSON-LD block of every
 page, follows nested objects (isPartOf, hasPart, dataset, ...) and fails if any
 Dataset lacks one of them, or if a JSON-LD block does not parse.
 
+It also fails when a Dataset's "isPartOf" or "hasPart" holds anything but a URL
+or a Dataset (Search Console, 4 Dec 2026: 'Invalid object type for field
+"isPartOf"' for a DataCatalog there; a catalogue goes in "includedInDataCatalog"),
+or when "includedInDataCatalog" is not a DataCatalog.
+
     python3 tools/checks/dataset_markup.py --site site
 """
 import argparse
@@ -25,6 +30,15 @@ def nodes(o, path=""):
         yield path or "/", o
         for k, v in o.items():
             yield from nodes(v, path if k == "@graph" else f"{path}/{k}")
+
+
+def is_type(o, name):
+    t = o.get("@type")
+    return name in (t if isinstance(t, list) else [t])
+
+
+def type_name(v):
+    return str(v.get("@type")) if isinstance(v, dict) else type(v).__name__
 
 
 def main():
@@ -57,6 +71,15 @@ def main():
                     issues.append("license missing")
                 if not n.get("creator"):
                     issues.append("creator missing")
+                for field in ("isPartOf", "hasPart"):
+                    vals = n.get(field, [])
+                    for v in vals if isinstance(vals, list) else [vals]:
+                        if not (isinstance(v, str) or (isinstance(v, dict) and is_type(v, "Dataset"))):
+                            issues.append(f"{field} is a {type_name(v)}, not a URL or Dataset")
+                cats = n.get("includedInDataCatalog", [])
+                for v in cats if isinstance(cats, list) else [cats]:
+                    if not (isinstance(v, dict) and is_type(v, "DataCatalog")):
+                        issues.append(f"includedInDataCatalog is a {type_name(v)}, not a DataCatalog")
                 for i in issues:
                     problems[(i, path)] += 1
                     example.setdefault((i, path), rel)

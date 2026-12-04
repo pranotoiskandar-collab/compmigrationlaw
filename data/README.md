@@ -18,6 +18,7 @@ Each folder is one database or region. Inside it:
 | `countries-of-origin/` | Origin states | |
 | `domestic-workers/` | Migrant domestic workers | list of cited documents (not copied) |
 | `government-hate-speech/` | Government hate speech; `elections/` for votes and non-citizens | ODIHR, V-Dem and V-Party extracts |
+| `international-standards/` | Tags linking every court decision and national law to ILO conventions, UN Migrant Workers Convention articles and Global Compact objectives | (none; rules in `tools/standards/`) |
 
 ## Columns every record file shares
 

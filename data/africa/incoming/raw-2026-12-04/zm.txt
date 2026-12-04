@@ -1,0 +1,22 @@
+zmhc/1983/9/eng@1983-03-12|Joel Constantine Barnett v the Chief Immigration Officer and 2 Ors|1983/HP/417; [1983] ZMHC 9|Deportation or prohibited immigrant order challenged
+zmhc/1991/7/eng@1991-06-26|Seanyana v Chief Immigration Officer and Others|HP 1949 of 1989; [1991] ZMHC 7|Detention and removal by immigration officers
+zmhc/2024/338/eng@2024-01-26|The People v Director General Of Immigration and Another|2023/HP/2307; [2024] ZMHC 338|Judicial review against the Director General of Immigration
+zmsc/1994/28/eng@1994-10-24|Banda v Chief Immigration Officer & Another|S.C.Z. Judgment 16 of 1994; [1994] ZMSC 28|Deportation of a person said to be a prohibited immigrant; citizenship disputed
+zmsc/1993/145/eng@1993-01-14|Banda v The Chief Immigration Officer and anor|SCZ/8/117/92; [1993] ZMSC 145|Deportation; interim appeal (Banda)
+zmhc/2016/99/eng@2016-04-14|Pole Pole v Director-General of Immigrations and Another|Appeal 39 of 2014; [2016] ZMHC 99|Appeal against an immigration decision
+zmhc/1974/1/eng@1974-01-02|In Re Chirwa|[1974] ZMHC 1|Minister's discretion under the Immigration and Deportation Act
+zmsc/1984/14/eng@1984-11-08|Walulya v Attorney-General|S.C.Z. Judgment 15 of 1984; [1984] ZMSC 14|Detention under the Immigration and Deportation Act
+zmhc/1981/16/eng@1981-11-24|Walulya v Attorney- General and Another|HP 1531 of 1981; [1981] ZMHC 16|Deportation of a prohibited immigrant
+zmhc/1993/3/eng@1993-03-30|Patel v Attorney General|HC 366 of 1993; [1993] ZMHC 3|Bail for a person detained under the Immigration and Deportation Act
+zmsc/1974/1/eng@1974-07-08|Director of Public Prosecutions v Brown|S.C.Z. Judgment 10 of 1974; [1974] ZMSC 1|Offence under the Immigration and Deportation Act
+zmsc/1994/26/eng@1994-10-19|Buchman v Attorney General|S.C.Z. Judgment 14 of 1994; [1994] ZMSC 26|Section 24 Immigration and Deportation Act; deportation
+zmhc/1993/6/eng@1993-12-01|Harrison v Attorney General|[1993] ZMHC 6|Deportation order against a suspected prohibited immigrant
+zmsc/1993/31/eng@1993-12-01|Harrison v Attorney-General|S.C.Z. Judgment 15 of 1993; [1993] ZMSC 31|Deportation order; appeal
+zmhc/1991/12/eng@1991-12-15|Wise v Attorney-General|HP 668 of 1989; [1991] ZMHC 12|Detention in prison pending deportation
+zmca/2024/59/eng@2024-04-05|Mohamed Abdi Mohamed v The Commissioner for Refugees and The Attorney General|Appeal No. 278/2022; [2024] ZMCA 59|Refugee status or refugee decision on appeal
+zmcc/2026/11/eng@2026-04-27|Zambia Civil Liberties Union (ZCLU) v Commissioner for Refugees and Ors|2025/CCZ/003; [2026] ZMCC 11|Constitutional petition on refugee rights
+zmhc/1976/6/eng@1976-01-08|Agholor v Cheesebrough Pond's (Zambia) Limited|(1976) Z.R. 1 (H.C.); [1976] ZMHC 6|Foreign worker's contract subject to a work permit
+zmhc/2013/203/eng@2013-11-28|People v Mohan, Patel|HP 3 of 2010; [2013] ZMHC 203|Employer held a foreign worker's passport and work permit
+zmsc/2014/17/eng@2014-02-13|Owusu & Others v Attorney General|Appeal 53 of 2011; [2014] ZMSC 17|Claims by foreign nationals against the State
+zmsc/1999/33/eng@1999-07-21|Edith Tshabalala and Attorney-General|S.C.Z. Judgment 17 of 1999; [1999] ZMSC 33|Citizenship; non-Zambians
+zmhc/2025/54/eng@2025-07-29|The People v The Registrar-General of the Department of National Registration, Passport and Citizenship (Ex-parte Lindy Claudette Kopecky)|2025/HP/0484; [2025] ZMHC 54|Judicial review on a citizenship decision

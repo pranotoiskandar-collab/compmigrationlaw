@@ -1,0 +1,30 @@
+file,variable,definition,values
+standards.csv,code,"Identifier of the standard: ILO-<convention> (ILO-C097, ILO-P029, ILO-MLC), ICRMW-<article> (ICRMW for the Convention as a whole), GCM-<objective>, or CSR51 / TIP / SOM for the Refugee Convention and the Trafficking and Smuggling Protocols",text
+standards.csv,family,"ILO = ILO conventions and protocols; ICRMW = International Convention on the Protection of the Rights of All Migrant Workers and Members of Their Families (1990); GCM = Global Compact for Safe, Orderly and Regular Migration (A/RES/73/195, 2018); UN = other UN treaties",ILO | ICRMW | GCM | UN
+standards.csv,short_en,"Short label in English. ICRMW articles have no official headings; the label says what the article protects, in IMR's words",text
+standards.csv,short_id,Short label in Indonesian,text
+standards.csv,title_en,Full title of the instrument (and article or objective),text
+standards.csv,title_id,"Full title in Indonesian, with the English title in brackets",text
+standards.csv,reference,"For GCM objectives, the paragraph of A/RES/73/195; for ICRMW, the article",text
+standards.csv,url,"Official text: ILO NORMLEX, OHCHR, UNODC or the UN document system",URL
+decisions.csv,id,Decision id as in court-decisions/decisions.csv,text
+decisions.csv,ilo,"ILO standards that address the subject of the decision, semicolon separated",list of codes
+decisions.csv,icrmw,Articles of the UN Migrant Workers Convention that address the subject,list of codes
+decisions.csv,gcm,Global Compact objectives that address the subject,list of codes
+decisions.csv,other_un,Other UN treaties that address the subject,list of codes
+decisions.csv,rules,Rules (rules.csv) that matched the record,list of rule ids
+decisions.csv,method,"rule = tags from the rules only; rule, candidate = the same for an unchecked candidate decision (provisional); rule, reviewed = corrected by hand (review.csv)",text
+decisions.csv,last_checked,Date the tags were made or last checked,YYYY-MM-DD
+laws.csv,id,<database>/<law id>,text
+laws.csv,database,Database the law comes from,migration-law | gcc | east-asia | southeast-asia | countries-of-origin
+laws.csv,law_id,Id of the law in that database,text
+laws.csv,country,ISO 3166 code,code
+laws.csv,title,Title as in the source database,text
+laws.csv,"ilo, icrmw, gcm, other_un, rules, method, last_checked",As in decisions.csv,
+rules.csv,rule,"Rule id: D = court decisions, L = laws",text
+rules.csv,applies_to,Record type,decision | law
+rules.csv,when,What the record must show for the rule to apply,text
+rules.csv,standards,Standards the rule adds,list of codes
+review.csv,"record, record_id","Record type and id (laws: <database>/<law id>)",text
+review.csv,"add, remove",Standards added or removed by hand,list of codes
+review.csv,"note, reviewer, date",Why the correction was made; who made it; when,text
