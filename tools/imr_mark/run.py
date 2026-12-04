@@ -131,7 +131,7 @@ CSS = """<style>
 def seal_img():
     return ('<span style="position:relative;display:block;width:72px;height:72px;flex:none">'
             '<img src="/v/seal.png" alt="IMR seal" width="72" height="72">'
-            '<img src="/favicon.svg" alt="" width="34" height="34" style="position:absolute;left:19px;top:19px;border-radius:8px"></span>')
+            '<img src="/favicon.svg" alt="IMR boat emblem" width="34" height="34" style="position:absolute;left:19px;top:19px;border-radius:8px"></span>')
 
 
 def checker(sha=""):
