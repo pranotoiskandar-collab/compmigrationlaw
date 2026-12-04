@@ -10,6 +10,7 @@ Every pull request, and every push to `main`, runs `.github/workflows/site-check
 | Site addresses | `_redirects` sends visitors to a theimr.org address that has no DNS record or does not answer (this is what took the press pages offline on 19 November 2026). This is checked even if it was already broken. | |
 | English and Indonesian | English menu, heading, button, label or table-header text with no Indonesian entry in `site/assets/lang.js` or the page's own `*-i18n.js`, either in the HTML or written by the page's scripts | other untranslated text, case names, people's names, book titles |
 | Pages in a browser | a script error on a page, or a page asking for a file that is missing (each main page and a sample of decision pages, in English and in Indonesian) | |
+| Search engines (Bing site scan) | any `<img>` without alt text (an empty `alt=""` counts as missing for Bing: put decorative pictures in CSS), a page title over 60 characters after `tools/seo_fixes.py`, or a page over 1 MB of HTML. Checked on the whole site by `tools/checks/seo_basics.py`, so it fails even for an old problem. | a page over 800 KB |
 | External links | | a new external link (on a page or in a data file) that does not answer. Government sites often turn away automated visitors, so these are never errors. |
 
 To keep a piece of text in English on purpose (a name, a quotation, a legal term), add `data-noi18n` to its element.

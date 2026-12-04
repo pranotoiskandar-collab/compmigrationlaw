@@ -30,6 +30,7 @@ TITLES = {
     "government-hate-speech/elections": "Elections and non-citizens", "africa": "Africa",
     "ratifications": "Ratification tracker",
     "plain-summaries": "Laws in plain words (Indonesian summaries)",
+    "international-standards": "International standards tags",
 }
 # Columns that name a state. Values may be names, ISO-2 or ISO-3 codes, or lists.
 COUNTRY_COLS = ["country", "iso3", "s", "state", "gcc", "gcc_state", "origin", "destination", "jurisdiction", "o",
@@ -79,7 +80,7 @@ for path, db, fname in published_csvs():
         continue
     key = f"{db}/{fname}"
     wide = [c for c in columns if len(c) == 2 and c.isupper() and c in BY_ISO2]
-    if fname == "decisions.csv":
+    if key == "court-decisions/decisions.csv":
         decision_country = {r["id"]: r["country"] for r in rows}
     file_codes = {iso2(r.get("country") or r.get("s") or "") for r in rows} - {None}
     for r in rows:

@@ -153,6 +153,11 @@ SAME_AS = [
     "https://ror.org/03jwtma89",
     "https://doi.org/10.5281/zenodo.24389324",
     "https://github.com/pranotoiskandar-collab/compmigrationlaw",
+    # IMR's official social media accounts (oto, 2026-12-04); also in the footer (tools/warm_look.py SOCIAL).
+    "https://www.linkedin.com/in/theimrofficial/",
+    "https://www.instagram.com/theimr.official/",
+    "https://x.com/theimrofficial",
+    "https://www.facebook.com/profile.php?id=61596901794349",
 ]
 
 

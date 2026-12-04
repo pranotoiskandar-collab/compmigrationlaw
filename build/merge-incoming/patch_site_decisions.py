@@ -23,7 +23,10 @@ E = html.escape
 J = (CD / "cd.js").read_text(encoding="utf-8")
 EXTRA = {"MO": ["Macau", "Makau"], "GH": ["Ghana", "Ghana"], "UG": ["Uganda", "Uganda"], "EG": ["Egypt", "Mesir"], "MM": ["Myanmar", "Myanmar"],
          # 2026-11-20 round (Pacific, UN treaty bodies)
-         "NR": ["Nauru", "Nauru"], "FJ": ["Fiji", "Fiji"], "VU": ["Vanuatu", "Vanuatu"], "UZ": ["Uzbekistan", "Uzbekistan"],
+         "NR": ["Nauru", "Nauru"], "KI": ["Kiribati", "Kiribati"], "CK": ["Cook Islands", "Kepulauan Cook"],
+         "SB": ["Solomon Islands", "Kepulauan Solomon"], "WS": ["Samoa", "Samoa"], "TO": ["Tonga", "Tonga"],
+         "MH": ["Marshall Islands", "Kepulauan Marshall"], "FM": ["Micronesia (Federated States)", "Mikronesia"],
+         "PW": ["Palau", "Palau"], "TV": ["Tuvalu", "Tuvalu"], "AS": ["American Samoa", "Samoa Amerika"], "FJ": ["Fiji", "Fiji"], "VU": ["Vanuatu", "Vanuatu"], "UZ": ["Uzbekistan", "Uzbekistan"],
          "LY": ["Libya", "Libya"],
          # 2026-12-02 Americas round
          "HN": ["Honduras", "Honduras"], "GT": ["Guatemala", "Guatemala"], "SV": ["El Salvador", "El Salvador"],
@@ -37,7 +40,11 @@ EXTRA = {"MO": ["Macau", "Makau"], "GH": ["Ghana", "Ghana"], "UG": ["Uganda", "U
          # 2026-12-03 Southeast Asia re-crawl
          "VN": ["Viet Nam", "Vietnam"], "BN": ["Brunei Darussalam", "Brunei Darussalam"],
          # 2026-12-03 Middle East retry
-         "TR": ["Türkiye", "Turki"], "IQ": ["Iraq", "Irak"]}
+         "TR": ["Türkiye", "Turki"], "IQ": ["Iraq", "Irak"],
+         # 2026-12-04 Middle East round 6
+         "IR": ["Iran", "Iran"],
+         # 2026-12-04 South Asia crawl
+         "MV": ["Maldives", "Maladewa"]}
 # Ecuador now has a decision of its own (UN Human Rights Committee), so the label no longer names only the advisory request.
 J = J.replace('EC: ["Americas (requested by Ecuador)", "Amerika (atas permintaan Ekuador)"]', 'EC: ["Ecuador", "Ekuador"]')
 for k, v in EXTRA.items():

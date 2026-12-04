@@ -1,0 +1,104 @@
+rule,applies_to,when,standards
+D01,decision,"Unpaid or withheld wages, overtime or end-of-service pay (issue or situation 'wages', argument 'wagededuct', or wage words in the summary)",ILO-C095; ICRMW-25; GCM-6
+D02,decision,Wage claim decided in the destination country (equal treatment of migrant workers in remuneration),ILO-C097
+D03,decision,"Working hours, rest days and leave (issue 'hours' or argument 'hours')",ICRMW-25; GCM-6
+D04,decision,"Injury, illness or death at work, and compensation for it, on land (issue 'injury', or situation 'injury' where no issue is coded)",ICRMW-25; ICRMW-27; GCM-6
+D05,decision,Injury compensation claimed in the destination country (equal treatment of foreign workers in accident compensation),ILO-C019
+D06,decision,"Seafarers: pay, injury, disability and other claims under seafarers' contracts (sector 'seafarers', or seafarer words where no sector is coded)",ILO-MLC; GCM-6
+D07,decision,Fishers on fishing vessels,ILO-C188; GCM-6
+D08,decision,Injury or illness of farm workers,ILO-C184
+D09,decision,Migrant domestic and care workers,ILO-C189
+D10,decision,"Dismissal or being sent home (issue 'dismissal', situation 'dismissed', argument 'pregnancy' or 'retaliation')",ILO-C158; ICRMW-54; GCM-6
+D11,decision,"Employment contract terms (issue 'contract', argument 'minterms')",ICRMW-25; GCM-6
+D12,decision,"Recruitment, recruitment agencies and fees, illegal recruitment (issue 'recruitment' or 'fees', situation 'fees', argument 'recruiter')",ILO-C181; ILO-C097; ICRMW-66; GCM-6
+D13,decision,"Forced labour, servitude or slavery (issue 'forced', argument 'punish', or forced-labour words)",ILO-C029; ILO-P029; ICRMW-11; GCM-6
+D14,decision,"Trafficking in persons (issue 'trafficking', arguments 'investigate' or 'nonpunish', or trafficking words)",TIP; ILO-P029; ICRMW-68; GCM-10
+D15,decision,Situation 'forced labour or trafficking' where no issue is coded (candidate entries),ILO-C029; GCM-10
+D16,decision,Smuggling of migrants,SOM; GCM-9
+D17,decision,"Abuse, violence or harassment of a migrant (issue 'abuse' or 'violence')",ICRMW-16; GCM-7
+D17a,decision,Violence or harassment in the world of work (D17 where the abuser is the employer or the abuse happened at work),ILO-C190
+D18,decision,"Torture or cruel, inhuman or degrading treatment of a migrant named in the summary (not the risk of it after removal, which is a non-refoulement question)",ICRMW-10
+D19,decision,"Immigration detention (issue 'detention', argument 'detreview')",ICRMW-16; ICRMW-17; GCM-13
+D20,decision,"Expulsion, deportation or removal (issue 'expulsion', argument 'expulsion')",ICRMW-22; GCM-21
+D21,decision,"Situation 'arrested, detained or expelled' with no issue coded (candidate entries)",ICRMW-16; ICRMW-22
+D22,decision,Collective expulsion,ICRMW-22
+D23,decision,"Residence, visas and permission to stay (issue 'residence' or 'status', or situation 'residence' where no issue is coded and the summary is not about nationality)",ICRMW-49; GCM-5
+D24,decision,"Permission to work, work permits (issue 'work permission' or 'work', argument 'worktoright')",ICRMW-49; GCM-5; GCM-6
+D25,decision,"Being tied to one employer, changing employer (situation 'employer', argument 'mobility', or issue 'mobility' where the summary is about employers or workplaces)",ICRMW-52; ILO-C143; GCM-6
+D26,decision,"Workers' rights that do not depend on immigration status; irregular workers' claims (arguments 'status', 'illegality', 'statusdisc' together with a work issue or a named sector)",ILO-C143; ICRMW-25; GCM-7
+D27,decision,"Regularization or an irregular situation (issue 'status', or regularization words)",ICRMW-69; GCM-7
+D28,decision,"Leaving the country, exit bans and exit permits (issue 'exit', argument 'exitban')",ICRMW-8
+D29,decision,Passport or identity papers kept by the employer (situation 'passport'),ICRMW-21; GCM-6
+D30,decision,"Equality and discrimination (issues 'equality' or 'discrimination', situation 'discrimination', arguments 'equality', 'noncitizen', 'excluded', 'checks', 'statusdisc')",ICRMW-7; GCM-17
+D31,decision,Discrimination in employment (D30 together with a work issue),ILO-C111; ILO-C097; ICRMW-25
+D32,decision,"Coverage of migrant workers by labour or protection laws (issue or situation 'coverage', argument 'coverage')",ICRMW-25; GCM-6
+D33,decision,Trade unions (issue or situation 'union'),ILO-C087; ICRMW-26; GCM-6
+D34,decision,"Freedom of expression (issue 'expression', argument 'expression')",ICRMW-13
+D35,decision,"Criminal proceedings against a migrant (issue 'criminal', argument 'nocrim', 'retaliation' or 'burden')",ICRMW-18
+D36,decision,Irregular entry or stay punished as a crime (argument 'nocrim'),ICRMW-16; GCM-13
+D37,decision,"Consular notification and protection (issue 'consular', argument 'consular')",ICRMW-23; ICRMW-16; GCM-14
+D38,decision,"Health care (issue or situation 'health', argument 'health')",ICRMW-28; GCM-15
+D39,decision,"Social security and welfare (issue or situation 'welfare', argument 'welfare')",ICRMW-27; GCM-15; GCM-22
+D39a,decision,Equal treatment of foreigners in social security and welfare (D39 together with equality or discrimination),ILO-C097
+D49,decision,Detention named in the summary where no issue is coded (candidate entries),ICRMW-16; ICRMW-17; GCM-13
+D50,decision,Schooling and education of migrants' children,ICRMW-30; GCM-15
+D40,decision,"Housing, living in the employer's home (situation 'housing')",ICRMW-43; GCM-15
+D41,decision,"Family unity (issue 'family', argument 'family')",ICRMW-44; GCM-5
+D42,decision,"Nationality, statelessness and legal identity (issue 'nationality', argument 'nationality', or nationality words where no issue is coded)",GCM-4
+D42a,decision,A child's nationality and birth registration (D42 with a child in the summary or the sector),ICRMW-29
+D43,decision,Voting from abroad (argument 'vote'),ICRMW-41
+D44,decision,"Asylum seekers and refugees (issue 'asylum', sector 'asylum seekers and refugees', or asylum and refugee words in the summary); a non-refoulement argument alone is not enough, since it can rest on other treaties",CSR51
+D45,decision,"Deaths and rescue at sea, missing migrants",GCM-8
+D46,decision,"Border control, pushbacks and interdiction",GCM-11
+D47,decision,"Transfer of earnings home, remittances",ICRMW-32; GCM-20
+D48,decision,"Claims brought from the country of origin after return against the recruiter there (stage 5, argument 'recruiter'), seafarers excepted",GCM-21
+L01,law,"Recruitment and placement of workers, recruitment agencies, overseas employment",ILO-C181; ILO-C097; ICRMW-66; GCM-6
+L02,law,Laws on the protection of migrant workers abroad (country of origin),ICRMW-65; GCM-3; GCM-6; GCM-14
+L03,law,General labour or employment laws,ICRMW-25; ILO-C097; GCM-6
+L04,law,"Wages, wage protection systems, end-of-service pay",ILO-C095; ICRMW-25; GCM-6
+L05,law,"Working hours, rest and leave",ICRMW-25; GCM-6
+L06,law,"Occupational safety and health, work injury and compensation",ICRMW-25; GCM-6
+L07,law,Work injury compensation (equal treatment of foreign workers),ILO-C019
+L08,law,Safety and health in agriculture,ILO-C184
+L09,law,Labour inspection in agriculture,ILO-C129
+L10,law,"Social security, insurance and pensions",ICRMW-27; GCM-22
+L11,law,Domestic workers,ILO-C189
+L12,law,Seafarers and maritime labour,ILO-MLC
+L13,law,Fishers and work on fishing vessels,ILO-C188
+L14,law,"Forced labour, servitude and slavery",ILO-C029; ILO-P029; ICRMW-11
+L15,law,Trafficking in persons,TIP; ILO-P029; ICRMW-68; GCM-10
+L16,law,Smuggling of migrants,SOM; GCM-9
+L17,law,Violence and harassment,ILO-C190
+L18,law,"Entry, residence and immigration status, visas and sponsorship",ICRMW-49; GCM-5
+L19,law,"Employment of foreign workers, work permits",ICRMW-49; GCM-5; GCM-6
+L20,law,"Changing employer, job mobility, sponsorship transfer",ICRMW-52; ILO-C143; GCM-6
+L21,law,"Deportation, removal, return and readmission",ICRMW-22; GCM-21
+L22,law,Immigration detention,ICRMW-16; ICRMW-17; GCM-13
+L23,law,Border management,GCM-11
+L24,law,"Regularization, amnesty and irregular stay",ICRMW-69; GCM-7
+L25,law,"Citizenship, nationality, civil registration and identity documents",GCM-4
+L26,law,Birth registration and nationality of children,ICRMW-29
+L27,law,Passport retention by employers prohibited,ICRMW-21
+L28,law,Refugees and asylum,CSR51
+L29,law,Equality and non-discrimination,ICRMW-7; ILO-C111; GCM-17
+L30,law,Trade unions and freedom of association,ILO-C087; ICRMW-26
+L31,law,"Labour disputes, courts and complaints",ICRMW-18; GCM-6
+L32,law,Dismissal and termination of employment,ILO-C158; ICRMW-54
+L33,law,Consular and labour attaché services,ICRMW-23; GCM-14
+L34,law,Pre-departure information and orientation,ICRMW-65; GCM-3
+L35,law,"Skills, training and recognition of qualifications",GCM-18
+L36,law,Remittances and transfer of earnings,ICRMW-32; GCM-20
+L37,law,Reintegration of returning migrants,GCM-21
+L38,law,Diaspora engagement,GCM-19
+L39,law,Voting from abroad,ICRMW-41
+L40,law,Bilateral labour agreements and memoranda of understanding,GCM-5; GCM-23
+L41,law,"Migration data, registration and information systems",GCM-1
+L42,law,Health care for migrants,ICRMW-28; GCM-15
+L43,law,Housing and accommodation of workers,ICRMW-43; GCM-15
+L44,law,Family members and family reunification,ICRMW-44; GCM-5
+L45,law,Exit permits and leaving the country,ICRMW-8
+L47,law,Labour inspection,GCM-6
+L48,law,"Inclusion and social cohesion: support for migrant families, language education, integration",GCM-16
+L49,law,Torture and ill-treatment,ICRMW-10
+L50,law,Laws that ratify or give effect to the UN Migrant Workers Convention as a whole,ICRMW
+L46,law,Seasonal and temporary labour schemes (including farm schemes),GCM-5; GCM-6

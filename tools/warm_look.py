@@ -275,10 +275,29 @@ FOOT_NEW = """<div class="wm-foot">
 <div><p class="wm-foot-h">Get help</p><ul><li><a href="/legal-clinic/">Prepare a rights communication</a></li><li><a href="/legal-help/">Find free legal help</a></li><li><a href="/rights-checklist/">Know your rights before you go</a></li></ul></div>
 <div><p class="wm-foot-h">Research and data</p><ul><li><a href="/databases/">All databases</a></li><li><a href="/court-decisions/">Court Decisions</a></li><li><a href="/migration-law/">Migration Law Atlas</a></li><li><a href="/publications.html">Publications</a></li></ul></div>
 <div><p class="wm-foot-h">About IMR</p><ul><li><a href="/people.html">People</a></li><li><a href="/volunteer/">Volunteer</a></li><li><a href="/impact/">Our impact</a></li></ul></div>
-<div><p class="wm-foot-h">Contact</p><p data-noi18n>Jl. Amalia Rubini 35, Sayang<br>Cianjur, Jawa Barat 43213<br>Indonesia</p><p><a href="mailto:secretariat@theimr.org" data-noi18n>secretariat@theimr.org</a><br><span data-noi18n>+62 263 271 769<br>+62 263 271 284</span></p></div>
+<div><p class="wm-foot-h">Contact</p><p data-noi18n>Jl. Amalia Rubini 35, Sayang<br>Cianjur, Jawa Barat 43213<br>Indonesia</p><p><a href="mailto:secretariat@theimr.org" data-noi18n>secretariat@theimr.org</a><br><span data-noi18n>+62 263 271 769<br>+62 263 271 284</span></p>@@SOCIAL@@</div>
 </div>
 </div>
 """
+
+# IMR's official social media accounts (oto, 2026-12-04). Add new ones here for the footer, and
+# to SAME_AS in tools/publish/30_structured_data.py for the Organization markup.
+SOCIAL = [
+    ("Instagram", "https://www.instagram.com/theimr.official/",
+     '<path d="M12 2.2c3.2 0 3.58.01 4.85.07 3.25.15 4.77 1.69 4.92 4.92.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.15 3.23-1.66 4.77-4.92 4.92-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-3.26-.15-4.77-1.7-4.92-4.92C2.17 15.58 2.16 15.2 2.16 12s.01-3.58.07-4.85C2.38 3.92 3.9 2.38 7.15 2.23 8.42 2.17 8.8 2.16 12 2.16zm0 4.68a5.12 5.12 0 1 0 0 10.24 5.12 5.12 0 0 0 0-10.24zm0 8.45a3.33 3.33 0 1 1 0-6.66 3.33 3.33 0 0 1 0 6.66zm5.34-9.87a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4z"/>'),
+    ("Facebook", "https://www.facebook.com/profile.php?id=61596901794349",
+     '<path d="M22 12.06C22 6.5 17.52 2 12 2S2 6.5 2 12.06c0 5 3.66 9.15 8.44 9.94v-7.03H7.9v-2.91h2.54V9.84c0-2.52 1.49-3.91 3.78-3.91 1.1 0 2.24.2 2.24.2v2.47h-1.26c-1.24 0-1.63.78-1.63 1.57v1.89h2.78l-.44 2.91h-2.34V22c4.78-.79 8.43-4.94 8.43-9.94z"/>'),
+    ("X", "https://x.com/theimrofficial",
+     '<path d="M17.75 3h3.07l-6.71 7.67L22 21h-6.18l-4.84-6.33L5.44 21H2.37l7.18-8.2L2 3h6.34l4.37 5.78zm-1.08 16.18h1.7L7.4 4.73H5.58z"/>'),
+    ("LinkedIn", "https://www.linkedin.com/in/theimrofficial/",
+     '<path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1V21h-4v-5.2c0-1.24-.02-2.84-1.73-2.84-1.73 0-2 1.35-2 2.75V21h-4z"/>'),
+]
+SOCIAL_HTML = '<p class="wm-social">' + "".join(
+    f'<a href="{u}" rel="me noopener" aria-label="IMR on {n}" title="IMR on {n}">'
+    f'<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true">{icon}</svg></a>'
+    for n, u, icon in SOCIAL) + "</p>"
+FOOT_NEW = FOOT_NEW.replace("@@SOCIAL@@", SOCIAL_HTML)
+
 FOOT_CSS = """<style id="imr-foot">
 footer{background:#2A2119!important;color:#E9DECB!important;padding:56px 0 40px!important}
 footer .banana{display:none!important}
@@ -303,6 +322,7 @@ footer .imr-foot-ai p{border-top-color:#5B5446!important;color:#C9B898!important
 footer .imr-foot-ai a{color:#E9DECB!important;text-underline-offset:3px}
 @media (max-width:900px){.wm-foot-cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:420px){.wm-foot-cols{grid-template-columns:minmax(0,1fr);grid-gap:22px;gap:22px}}
+.wm-social{display:flex;gap:14px;margin-top:14px!important}.wm-social a{color:#EADFCB!important;display:inline-flex;text-decoration:none!important;border-bottom:0!important;background-image:none!important;padding:3px}.wm-social a:hover,.wm-social a:focus-visible{color:#F4C46B!important}
 </style>""".replace("SERIF", SERIF).replace("TEXT", TEXT)
 
 
@@ -391,8 +411,8 @@ SLIDE_CSS = (
     ".imr-slides .dots button::before{content:'';width:8px;height:8px;border-radius:50%;border:1px solid #8F4422}"
     ".imr-slides .dots button[aria-current=true]::before{background:#8F4422}"
     "@media (prefers-reduced-motion:reduce){.imr-slides .sl img{transition:none}}"
-    ".imr-ink{margin:48px 0 0;line-height:0;background:#F7F0E3}"
-    ".imr-ink img{display:block;width:100%;height:90px;height:clamp(90px,12vw,170px);object-fit:cover;object-position:center bottom}"
+    ".imr-ink{margin:48px 0 0}"
+    ".imr-ink{height:90px;height:clamp(90px,12vw,170px);background:#F7F0E3 url(/images/ink/hills-ink.svg) center bottom/cover no-repeat}"
     "</style>"
 )
 SLIDE_JS = r"""<script>(function(){var f=document.currentScript.previousElementSibling;if(!f||!f.classList.contains('imr-slides'))return;
@@ -400,8 +420,8 @@ var im=f.querySelectorAll('.sl img'),cap=f.querySelector('.cap'),cr=f.querySelec
 rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 function lang(){return (document.documentElement.lang||'en').slice(0,2)==='id'?'id':'en'}
 function load(k){var g=im[k];if(g&&!g.getAttribute('src')){g.srcset=g.dataset.srcset;g.src=g.dataset.src}}
-function show(k){im[i].classList.remove('on');ds[i].removeAttribute('aria-current');i=(k+im.length)%im.length;load(i);load(i+1);
-im[i].classList.add('on');ds[i].setAttribute('aria-current','true');cap.textContent=im[i].dataset[lang()];cr.href=im[i].dataset.href}
+function show(k){im[i].classList.remove('on');im[i].setAttribute('aria-hidden','true');ds[i].removeAttribute('aria-current');i=(k+im.length)%im.length;load(i);load(i+1);
+im[i].classList.add('on');im[i].removeAttribute('aria-hidden');ds[i].setAttribute('aria-current','true');cap.textContent=im[i].dataset[lang()];cr.href=im[i].dataset.href}
 function go(){clearInterval(t);if(!rm)t=setInterval(function(){if(!paused&&!document.hidden)show(i+1)},7000)}
 ds.forEach(function(b,k){b.onclick=function(){show(k);go()}});
 f.onmouseenter=function(){paused=true};f.onmouseleave=function(){paused=false};
@@ -413,12 +433,14 @@ def slides_html():
     for k, (n, en, idn, f) in enumerate(SLIDES):
         big, small = f"/images/cianjur-warm/{n}.jpg", f"/images/cianjur-warm/{n}-1000.jpg"
         srcset = f"{small} 1000w, {big} 2000w"
-        common = (f'alt="" width="2000" height="500" decoding="async" sizes="100vw" '
+        # Each photo is described by its caption (Bing and screen readers ask for alt text); lang.js
+        # shows the Indonesian caption from tools/publish/id-extra.json. Only the photo on show is read out.
+        common = (f'alt="{en}" width="2000" height="500" decoding="async" sizes="100vw" '
                   f'data-en="{en}" data-id="{idn}" data-href="{COMMONS}{f}"')
         if k == 0:
             imgs.append(f'<img class="on" src="{big}" srcset="{srcset}" {common}>')
         else:
-            imgs.append(f'<img data-src="{big}" data-srcset="{srcset}" loading="lazy" {common}>')
+            imgs.append(f'<img data-src="{big}" data-srcset="{srcset}" loading="lazy" aria-hidden="true" {common}>')
         dots.append(f'<button type="button" aria-label="Photo {k + 1} of {len(SLIDES)}"' + (' aria-current="true"' if k == 0 else "") + "></button>")
     n, en, idn, f = SLIDES[0]
     return ('<figure class="imr-band imr-slides" aria-label="Old photographs of Cianjur, where IMR was founded">'
@@ -428,7 +450,8 @@ def slides_html():
             '<span class="dots">' + "".join(dots) + "</span></figcaption></figure>" + SLIDE_JS)
 
 
-INK_BAND = '<figure class="imr-ink" aria-hidden="true"><img src="/images/ink/hills-ink.svg" alt="" width="2400" height="340" loading="lazy" decoding="async"></figure>\n'
+# Purely decorative, so it is a CSS background rather than an <img> (an empty alt counts as "missing" in Bing).
+INK_BAND = '<div class="imr-ink" aria-hidden="true"></div>\n'
 
 
 def warm_banner(html):
