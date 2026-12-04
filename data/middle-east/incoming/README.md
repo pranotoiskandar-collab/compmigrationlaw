@@ -83,3 +83,19 @@ Files are in `data/gcc/incoming/`; merged by `build/merge-incoming/decisions_gul
 | `../../gcc/incoming/court-decisions-bh-cassation-2026-12-04.csv` | 101 | Bahrain Court of Cassation rulings, 1990-2025, from the Supreme Judicial Council's official collection of principles (ahkam.sjc.bh): work permits and void contracts, repatriation, domestic workers, recruitment fees, transfer between employers, residence and family visas, passports, LMRA offences, expulsion, trafficking, nationality. Rulings on nationality revocation under the terrorism law are listed in four grouped entries with descriptive wording only. |
 
 **Kuwait.** Nothing new: the Ministry of Justice legislation pages hold only laws already on the site. The Constitutional Court (ccourt.gov.kw), the Public Authority for Manpower (pam.gov.kw) and the Fatwa and Legislation Department (fatwa.gov.kw) did not open. Bahrain legislation (lloc.gov.bh, labour category) and Qatar legislation (Al Meezan) are already current on the site. Qatar Court of Appeal (ct=2) holds two labour rulings only and was not taken.
+
+## Round 8 (4 December 2026): Lebanon
+
+`court-decisions-lb-2026-12-04.csv` (72 rows), merged by `build/merge-incoming/decisions_lb_2026_12_04.py`. Status C (unverified): the holding paraphrases the published principle, and the full judgment has not been read.
+
+Source: legiliban.ul.edu.lb, the legal database of the Lebanese University's Centre for Research and Studies in Legal Informatics. It is a public-university database, not a court's own site, and each entry says so. Thirty search terms gave 2,519 hits; 381 carried migration subject tags, 317 were kept after screening and 72 were picked.
+
+| Court | Rows | Topics |
+|---|---|---|
+| Labour Arbitration Councils | 31 | work permits and reciprocity for foreign workers, exclusion of domestic workers (Labour Code art. 7), dismissal |
+| State Shura Council | 16 | expulsion and residence decisions, passports, social security for foreign and Palestinian workers, naturalisation |
+| Court of Cassation (Civil) | 12 | nationality (mother's nationality, Alexandretta refugees, Decision 2825, unregistered persons) |
+| Criminal Court of Appeal and Criminal Courts | 12 | illegal entry and residence (arts 32 and 36 of the 1962 law), removal after sentence, forged work permits, domestic workers |
+| Civil Court of Appeal | 1 | nationality |
+
+Rulings that print no decision number are cited by date. Not reachable this round: Saudi Board of Grievances (bog.gov.sa), Dubai Courts (dc.gov.ae), Jordan Judicial Council (jc.jo), Oman Administrative Court (ac.gov.om), Kuwait Constitutional Court (ccourt.gov.kw), UAE MOHRE. Lebanese laws seen on legiliban but not yet added: Decree 17561/1964 (work of foreigners), Laws 128 and 129/2010 (Palestinian workers), Decision 15/1925 (nationality), Law 3/2025 (Labour Code arts 1, 2, 12).
