@@ -24,7 +24,7 @@ The answer keys (`OUTDIR/keys/`) stay out of this repository and away from the c
 
     python3 build/second-coding/add_coders.py SHEETS_DIR KEYS_DIR OUTDIR "Muhammad Hafiz R=Chris Cason" "Sanjana Raveendran=Felicia Nathania"
 
-It writes blank workbooks (same rows and drop-downs as the first five, no IMR codes) and `keys/assignment-v2.csv`, which `kappa_papers.py` now prefers. With these two coders, 123 of the 229 items have two human coders planned, up from 46.
+It writes blank workbooks (same rows and drop-downs as the first five, no IMR codes) and `keys/assignment-v2.csv`, which `kappa_papers.py` now prefers. With Hafiz, Sanjana and Bambang Suryowidodo (shadowing Michelle), 157 of the 229 items have two human coders planned, up from 46. Running the script again extends assignment-v2.csv and keeps earlier additions.
 
 `kappa_papers.py` changes in the same round:
 

@@ -13,7 +13,8 @@ SHEETS_DIR  the blank workbooks written by make_paper_sheets.py (second-coding-*
             the first five coders see, and no IMR code.
 KEYS_DIR    holds assignment.csv from make_paper_sheets.py.
 OUTDIR      gets one blank workbook per new coder and keys/assignment-v2.csv, which keeps every earlier
-            line unchanged and adds a column extra_coders (names separated by ';'). kappa_papers.py reads
+            line unchanged and adds a column extra_coders. If KEYS_DIR already has assignment-v2.csv, it is read
+            and extended, so earlier additions stay; (names separated by ';'). kappa_papers.py reads
             either file. Keep keys/ out of the public repository.
 """
 import csv, sys
@@ -29,7 +30,8 @@ YOU = PatternFill("solid", fgColor="FFF4D6")
 
 def main(sheets, keys, out, names):
     out = Path(out); (out / "keys").mkdir(parents=True, exist_ok=True)
-    rows = list(csv.DictReader(open(Path(keys) / "assignment.csv", encoding="utf-8")))
+    v2 = Path(keys) / "assignment-v2.csv"  # run again to add more coders: earlier additions are kept
+    rows = list(csv.DictReader(open(v2 if v2.exists() else Path(keys) / "assignment.csv", encoding="utf-8")))
     pool, template = {}, None
     for p in sorted(Path(sheets).glob("second-coding-*.xlsx")):
         wb = load_workbook(p)
@@ -39,10 +41,12 @@ def main(sheets, keys, out, names):
                 if r[0]:
                     pool[r[0]] = list(r)
     taken = defaultdict(list)
+    for r in rows:
+        taken[r["item"]] += [c.strip() for c in (r.get("extra_coders") or "").split(";") if c.strip()]
     for pair in names:
         new, first = [x.strip() for x in pair.split("=", 1)]
         for r in rows:
-            if r["primary_coder"] == first and not r["overlap_coder"] and r["item"] in pool:
+            if r["primary_coder"] == first and not r["overlap_coder"] and not taken.get(r["item"]) and r["item"] in pool:
                 taken[r["item"]].append(new)
     names = [p.split("=", 1)[0].strip() for p in names]
 
