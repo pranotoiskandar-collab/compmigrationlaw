@@ -1,7 +1,7 @@
 """Turn the Middle East round 17 (5 December 2026, Iraq Federal Supreme Court) into Court Decisions entries.
 
 Usage: python3 build/merge-incoming/decisions_me_round17_2026_12_05.py SITE OUT.json
-Reads   data/middle-east/incoming/court-decisions-2026-12-05b.csv (4, Iraq: detention of foreigners, passports, dual nationality)
+Reads   data/middle-east/incoming/court-decisions-2026-12-05b.csv (rounds 17, 20 and 22: 7 Iraq FSC, 15 Egypt SCC)
 Writes  OUT.json with {"new": [...], "links": {}, "cites": {}} for patch_site_decisions.py.
 
 Every new entry has status C ("Unverified: unchecked candidate"). Egyptian rows carry the Supreme Constitutional
