@@ -2,7 +2,7 @@ database,run_by,site,kind,decisions_linked,home
 Supreme Court E-Library,Supreme Court of the Philippines,elibrary.judiciary.gov.ph,official,945,https://elibrary.judiciary.gov.ph/
 Judicial Yuan Law and Regulations Retrieving System (judgment.judicial.gov.tw),,judgment.judicial.gov.tw,official,813,https://judgment.judicial.gov.tw/
 PacLII,Pacific Islands Legal Information Institute,paclii.org,legaldb,488,http://www.paclii.org/
-"LawLibrary (Laws.Africa, South Africa); secondary, not the court's own site",,lawlibrary.org.za,secondary,232,https://lawlibrary.org.za/
+"LawLibrary (Laws.Africa, South Africa); secondary, not the court's own site",,lawlibrary.org.za,secondary,237,https://lawlibrary.org.za/
 "Islamabad High Court, judgments search (mis.ihc.gov.pk)",,mis.ihc.gov.pk,official,226,https://mis.ihc.gov.pk/
 "Judiciary of Malaysia, e-Judgment portal (grounds of judgment)",,efs.kehakiman.gov.my,official,217,https://efs.kehakiman.gov.my/
 "official (Kenya Law, National Council for Law Reporting)",,new.kenyalaw.org,official,192,https://new.kenyalaw.org/
@@ -12,30 +12,30 @@ law.go.kr (National Law Information Center),,www.law.go.kr,official,170,https://
 "Poder Judicial de Chile, Compendio Extranjería (search Rol 195237-2023)",,juris.pjud.cl,official,162,https://juris.pjud.cl/
 eLitigation,Supreme Court of Singapore,elitigation.sg,official,159,https://www.elitigation.sg/
 "Administrative Court of Thailand, judgment (PDF, Thai)",,judgement-api.admincourt.go.th,official,130,https://judgement-api.admincourt.go.th/
+LII (judiciary partnership),,zimlii.org,official,122,https://zimlii.org/
 "Constitutional Court of Türkiye, decisions database (official, Turkish)",,kararlarbilgibankasi.anayasa.gov.tr,official,115,https://kararlarbilgibankasi.anayasa.gov.tr/
-LII (judiciary partnership),,zimlii.org,official,112,https://zimlii.org/
 Nepal Kanoon Patrika (nkp.gov.np),,nkp.gov.np,official,110,https://nkp.gov.np/
 Federal Court / Federal Court of Appeal / Tax Court decisions (decisions.fct-cf.gc.ca),,decisions.fct-cf.gc.ca,official,104,https://decisions.fct-cf.gc.ca/
 "Supreme Judicial Council of Bahrain, Court of Cassation rulings (official, Arabic)",,ahkam.sjc.bh,official,101,https://ahkam.sjc.bh/
+Kenya Law,"National Council for Law Reporting, Kenya",kenyalaw.org,legaldb,99,https://new.kenyalaw.org/
 Courts in Japan,Supreme Court of Japan,courts.go.jp,official,84,https://www.courts.go.jp/
 "Supreme Court of Israel, judgments database (official, Hebrew)",,supremedecisions.court.gov.il,official,76,https://supremedecisions.court.gov.il/
 "Lebanese University, Centre for Legal Informatics (public university database, not a court site; Arabic)",,legiliban.ul.edu.lb,official,72,https://legiliban.ul.edu.lb/
 "Employment Relations Authority of New Zealand, determinations database (official)",,determinations.era.govt.nz,official,72,https://determinations.era.govt.nz/
-Kenya Law,"National Council for Law Reporting, Kenya",kenyalaw.org,legaldb,69,https://new.kenyalaw.org/
+TanzLII (Tanzania),Laws.Africa with the judiciary,tanzlii.org,legaldb,71,https://tanzlii.org/
 "Constitutional Tribunal of Peru, jurisprudence search (jurisprudencia.sedetc.gob.pe; PDF on tc.gob.pe)",,tc.gob.pe,official,62,https://tc.gob.pe/
 lawlibrary.org.za,,lawlibrary.org.za,report,59,https://lawlibrary.org.za/
 "Supreme Judiciary Council of Qatar, encyclopedia of rulings and principles (official, Arabic)",,encyclop.sjc.gov.qa,official,52,https://encyclop.sjc.gov.qa/
 Lawphil,"Arellano Law Foundation, Philippines",lawphil.net,legaldb,50,https://lawphil.net/
-TanzLII (Tanzania),Laws.Africa with the judiciary,tanzlii.org,legaldb,50,https://tanzlii.org/
 "Supreme Court of the Union, Myanmar Law Reports (rcms.usc.gov.mm); site of the government in power since February 2021",,rcms.usc.gov.mm,official,49,https://rcms.usc.gov.mm/
 SeyLII (Seychelles Legal Information Institute),,www.seylii.org,official,47,https://www.seylii.org/
 "Nepal Kanoon Patrika, Supreme Court of Nepal (nkp.gov.np)",,nkp.gov.np,official,46,https://nkp.gov.np/
 ZambiaLII (Zambia),Laws.Africa with the judiciary,zambialii.org,legaldb,42,https://zambialii.org/
 HUDOC,European Court of Human Rights,hudoc.echr.coe.int,official,41,https://hudoc.echr.coe.int/
 "Supreme Court Reports, Supreme Court of India; search run with a captcha typed by Pranoto (scr.sci.gov.in)",,scr.sci.gov.in,official,39,https://scr.sci.gov.in/
-GhaLII (Ghana),,ghalii.org,official,38,https://ghalii.org/
+GhaLII (Ghana),,ghalii.org,official,39,https://ghalii.org/
+NamibLII (Namibia),Laws.Africa with the judiciary,namiblii.org,legaldb,39,https://namiblii.org/
 HKLII,Hong Kong Legal Information Institute,hklii.hk,legaldb,35,https://www.hklii.hk/
-NamibLII (Namibia),Laws.Africa with the judiciary,namiblii.org,legaldb,35,https://namiblii.org/
 SAFLII,Southern African Legal Information Institute,saflii.org,legaldb,34,https://www.saflii.org/
 Supreme Federal Court jurisprudence search (jurisprudencia.stf.jus.br),,jurisprudencia.stf.jus.br,official,34,https://jurisprudencia.stf.jus.br/
 OHCHR jurisprudence database,UN Human Rights Office,juris.ohchr.org,official,31,https://juris.ohchr.org/
@@ -50,12 +50,12 @@ Inter-American Court of Human Rights,Inter-American Court of Human Rights,cortei
 Constitutional Court of Korea,Constitutional Court of Korea,ccourt.go.kr,official,18,https://english.ccourt.go.kr/
 Supreme Court of Canada judgments,Supreme Court of Canada / Lexum,scc-csc.lexum.com,official,18,https://scc-csc.lexum.com/
 ULII (Uganda),,ulii.org,official,18,https://ulii.org/
+MalawiLII (Malawi),Laws.Africa with the judiciary,malawilii.org,legaldb,18,https://malawilii.org/
 Superior Labour Court case search (tst.jus.br),,consultaprocessual.tst.jus.br,official,17,https://consultaprocessual.tst.jus.br/
-MalawiLII (Malawi),Laws.Africa with the judiciary,malawilii.org,legaldb,17,https://malawilii.org/
 Supreme Court of Mauritius (official site),,supremecourt.govmu.org,official,16,https://supremecourt.govmu.org/
+"AfricanLII (Laws.Africa); secondary copy, not the body's own site",,africanlii.org,secondary,14,https://africanlii.org/
 UN Official Document System,United Nations,docs.un.org,official,13,https://docs.un.org/
 "Court of Appeal of Sri Lanka, judgments by year (courtofappeal.lk)",,courtofappeal.lk,official,13,https://courtofappeal.lk/
-"AfricanLII (Laws.Africa); secondary copy, not the body's own site",,africanlii.org,secondary,13,https://africanlii.org/
 ICJ,International Court of Justice,icj-cij.org,official,12,https://www.icj-cij.org/
 African Commission decisions,African Commission on Human and Peoples’ Rights,achpr.au.int,official,12,https://achpr.au.int/
 ZimLII (Zimbabwe),,zimlii.org,official,12,https://zimlii.org/
