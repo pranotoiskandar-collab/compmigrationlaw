@@ -89,6 +89,17 @@ def entry(**kw):
     return base
 
 
+# Keyword hits that are not about migration (customs, vehicle registration, family law): not published.
+EXCLUDE = {"Custom Reference 31-2015", "Writ Petition 4242-2025", "Petition for Special Leave to Appeal 4-2017"}
+
+
+def clean(t):
+    """The publish step 40_indonesian.py rewrites "Citation: ", "Type of case: " and "Outcome: " everywhere in a page,
+    also inside the JSON-LD block, which then no longer parses. Keep those labels out of the listing text."""
+    return re.sub(r"\b(Citation|Type of case|Outcome): ", lambda m: {"Citation": "Reported as ", "Type of case": "Case type ",
+                                                                    "Outcome": "Result "}[m.group(1)], t)
+
+
 out, skipped, held_back = [], [], 0
 FILES = ["court-decisions-south-asia-2026-12-02.csv", "court-decisions-south-asia-2026-12-02b.csv",
          "court-decisions-in-scr-2026-12-02.csv", "court-decisions-south-asia-2026-12-04.csv"]
@@ -97,7 +108,9 @@ for f in FILES:
         if "relevance to be checked" in r["category"]:
             held_back += 1; continue
         cc, cno, court, cat = r["country"], r["case_no"].strip(), r["court_local"], r["category"]
-        date, note = r["date"], r["note"]
+        if cno in EXCLUDE:
+            held_back += 1; continue
+        date, note = r["date"], clean(r["note"])
         # two Nepal rows have no date in the listing; they stay undated (the Bikram Sambat date is in the note when known)
         name = r["case_name_local"].strip()
         if cc == "NP":
@@ -129,6 +142,6 @@ for e in out:
     kept.append(e)
 
 json.dump({"new": kept, "links": {}, "cites": {}}, open(sys.argv[2], "w", encoding="utf-8"), ensure_ascii=False, indent=0)
-print("new entries:", len(kept), Counter(e["cc"] for e in kept), "held back (relevance to check):", held_back,
+print("new entries:", len(kept), Counter(e["cc"] for e in kept), "held back (relevance to check, or not about migration):", held_back,
       "skipped as already on site:", len(skipped), skipped[:10])
 print("forum", Counter((e["cc"], e["forum"]) for e in kept))
