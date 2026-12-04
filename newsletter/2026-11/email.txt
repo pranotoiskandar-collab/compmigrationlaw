@@ -5,11 +5,11 @@ Kabar terbaru basis data: November 2026
 
 IN BRIEF: NOVEMBER 2026
 This first issue covers everything added since the databases moved to GitHub on 17 November 2026.
-- 1,014 court decisions added to Court Decisions (11 full entries with a summary, 1,003 unchecked candidates).
+- 2,051 court decisions added to Court Decisions (11 full entries with a summary, 2,040 unchecked candidates).
 - 1 earlier entry moved up a step in checking.
-- 86 laws, regulations and instruments added to the lists of legal texts.
-- 15 new or updated files of material received for review (not yet in the databases).
-Court Decisions now holds 1,543 decisions in all.
+- 241 laws, regulations and instruments added to the lists of legal texts.
+- 33 new or updated files of material received for review (not yet in the databases).
+Court Decisions now holds 2,578 decisions in all.
 
 NEW DECISIONS WITH A SUMMARY
 These entries have a plain-language summary. They were coded from the courts’ own summaries, law reports and news coverage and are still to be checked line by line against the judgment.
@@ -50,25 +50,45 @@ Women aged 18 to 20 were refused departure because they were under 21, the minim
 NEW LEADS FOR RESEARCHERS
 Unchecked candidates are leads for researchers: a case name, court, date and topic taken from the court’s own portal, with no summary yet. Each one links to the official source.
 Country or system  Added  
-Philippines  364  
+Philippines  938  
 South Korea  170  
-Singapore  155  
+Chile  162  
+Singapore  154  
+NR  144  
 Nepal  110  
 Macao  80  
 Japan  48  
+Zambia  39  
+Tanzania  37  
+Namibia  29  
 Kenya  19  
 South Africa  13  
+FJ  12  
 Zimbabwe  12  
+Malawi  10  
+Morocco  9  
 Qatar  9  
 Ghana  8  
-Uganda  7  
+Uganda  8  
+Sri Lanka  6  
 Hong Kong  4  
+Australia  3  
+Bangladesh  2  
+Lesotho  2  
+New Zealand  2  
+Angola  1  
+Azerbaijan  1  
+Ecuador  1  
 Egypt  1  
+Kazakhstan  1  
+LY  1  
 Myanmar  1  
 Nigeria  1  
-Tanzania  1
+UZ  1  
+VU  1
 Most recent among them
 - JJT v. JJU (https://theimr.org/court-decisions/d/c-h-sg-2026-sgect-19/), Employment Claims Tribunal of Singapore, 22 October 2026
+- Paul Norberth Mwamkongwa v Republic (https://theimr.org/court-decisions/d/c-l-tz-paul-norberth-mwamkongwa-2026/), Court of Appeal of Tanzania, 20 October 2026
 - JJQ v. JJR (https://theimr.org/court-decisions/d/c-h-sg-2026-sgect-18/), Employment Claims Tribunal of Singapore, 15 October 2026
 - JIA v. JJJ (https://theimr.org/court-decisions/d/c-h-sg-2026-sgect-17/), Employment Claims Tribunal of Singapore, 8 October 2026
 - Santos-Tumalip Maria Monalyn Bagaporo v. Public Prosecutor (https://theimr.org/court-decisions/d/c-h-sg-2026-sghc-209/), High Court of Singapore, 7 October 2026
@@ -77,34 +97,50 @@ Most recent among them
 - JFR v. JFT (https://theimr.org/court-decisions/d/c-h-sg-2026-sgect-15/), Employment Claims Tribunal of Singapore, 28 September 2026
 - Kevin Chelvam v. Public Prosecutor (https://theimr.org/court-decisions/d/c-h-sg-2026-sghc-191/), High Court of Singapore, 20 September 2026
 - Unpaid wages and damages (Specified Skilled Worker) (https://theimr.org/court-decisions/d/c-l-jp-reiwa-7-wa-16462-2026/), Tokyo District Court, Japan, 11 September 2026
-- Public Prosecutor v. Wang Jue [2026] Sgmc 102 (https://theimr.org/court-decisions/d/c-h-sg-2026-sgmc-102/), Magistrate's Court of Singapore, 30 August 2026
 
 ENTRIES CHECKED FURTHER
 - Decision 019-020/PUU-III/2005 (education requirement for workers going abroad) (https://theimr.org/court-decisions/d/c-id-mk-019-2005/) (Indonesia): full entry, to be checked against the judgment
 
 NEW LAWS AND INSTRUMENTS
 Titles are listed as they appear in the official gazettes or portals, with the year of adoption. Entries marked as unverified on the database pages are still being checked.
-Gulf States (https://theimr.org/gcc/): 77 added
+Migration Law Atlas (https://theimr.org/migration-law/): 14 added
+- African Charter on Human and Peoples' Rights (https://au.int/en/treaties/african-charter-human-and-peoples-rights) (1981); African Charter on the Rights and Welfare of the Child (https://au.int/en/treaties/african-charter-rights-and-welfare-child) (1990); Protocol to the African Charter on Human and Peoples' Rights on the Rights of Women in Africa (Maputo Protocol) (https://au.int/en/treaties/protocol-african-charter-human-and-peoples-rights-rights-women-africa) (2003); Protocol to the African Charter on Human and Peoples' Rights Relating to the Specific Aspects of the Right to a Nationality and the Eradication of Statelessness in Africa (https://au.int/en/treaties/protocol-african-charter-human-and-peoples-rights-relating-specific-aspects-right) (2024); Protocol to the African Charter on Human and Peoples' Rights on the Rights of Citizens to Social Protection and Social Security (https://au.int/en/treaties/protocol-african-charter-human-and-peoples-rights-rights-citizens-social-protection-and) (2022); Protocol on the Establishment of the East African Community Common Market (https://www.eac.int/documents?controller=download&task=download.file&file=bfd1d04e-c090-473d-8715-ae68cfb39a3f&name=EAC%20Common%20Market%20Protocol.pdf) (2009); and 8 more
+Gulf States (https://theimr.org/gcc/): 78 added
 - Bahrain: Legislative Decree amending certain provisions of the Labour Law for the Private Sector (https://www.lloc.gov.bh/Legislation/Amendments/K3612) (2021); Legislative Decree amending certain provisions of the Labour Law for the Private Sector (https://www.lloc.gov.bh/Legislation/Amendments/K3612) (2018); Law amending Article 110 of the Labour Law for the Private Sector (https://www.lloc.gov.bh/Legislation/Amendments/K3612) (2015); Legislative Decree amending Article 40 of the Labour Market Regulation Law (https://www.lloc.gov.bh/Legislation/Amendments/K1906) (2024); Legislative Decree amending certain provisions of the Labour Market Regulation Law (https://www.lloc.gov.bh/Legislation/Amendments/K1906) (2021); Law amending Article 6 of the Labour Market Regulation Law (https://www.lloc.gov.bh/Legislation/Amendments/K1906) (2015); and 3 more
 - Kuwait: Ministerial Decision No. 22 of 2022 on Domestic Workers (https://www.moj.gov.kw/AR/Documents/MojDocs/Law22-2022.pdf) (2022)
 - Oman: Royal Decree 40/1977 issuing the Law on Compensation for Work Injuries and Occupational Diseases (https://mjla.gov.om/laws/ar/1/show/7) (1977); Royal Decree 40/2026 ratifying the 1986 Instrument for the Amendment of the ILO Constitution (https://mjla.gov.om/decrees/ar/1/show/1435) (2026); Ministerial Decision 602/2025 issuing the Regulation on Work Permits and Work Practice Licences (https://mjla.gov.om/decisions/ar/1095/show/2091) (2025); Ministerial Decision 44/2026 amending Ministerial Decision 602/2025 (work permits) (https://mjla.gov.om/decisions/ar/1095/show/2139) (2026); Ministerial Decision 299/2023 on the Wage Protection System (earlier version) (https://mjla.gov.om/decisions/ar/1095/show/1751) (2023); Ministerial Decision 730/2024 on temporary transfer of non-Omani workers between private employers (https://mjla.gov.om/decisions/ar/1095/show/1963) (2024); and 9 more
 - Qatar: Law amending certain provisions of the Labour Law (https://almeezan.qa/legislations/law/2026/9/amir-of-qatar) (2026); Cabinet Decision applying certain provisions of the Labour Law to workers in agriculture and herding (https://almeezan.qa/legislations/cabinet-decision/2012/17/general) (2012); Decree-Law amending certain provisions of the Labour Law (https://almeezan.qa/legislations/decree-law/2020/18/general) (2020); Decree-Law amending the Law on Entry, Exit and Residence of Expatriates (https://almeezan.qa/legislations/decree-law/2020/19/general) (2020); Law amending the Labour Law and the Civil and Commercial Procedure Law (labour dispute committees) (https://almeezan.qa/legislations/law/2017/13/general) (2017); Law amending the Labour Law (wage protection) (https://almeezan.qa/legislations/law/2015/1/general) (2015); and 22 more
 - Saudi Arabia: Ministerial Decision approving the rules and procedures for amicable settlement of labour disputes (https://www.hrsd.gov.sa/knowledge-centre/decisions-and-regulations/ministerial-decisions/05012024) (2024); Ministerial Decision on protection from behavioural abuse in the workplace (https://www.hrsd.gov.sa/knowledge-centre/decisions-and-regulations/ministerial-decisions/343368) (2019); Ministerial Decision on night work (https://www.hrsd.gov.sa/knowledge-centre/decisions-and-regulations/ministerial-decisions/342210) (2019)
-- United Arab Emirates: Cabinet Decision No. 106 of 2022 on the Executive Regulations of Federal Decree-Law No. 9 of 2022 (domestic workers) (https://www.mohre.gov.ae/assets/download/11cf0a88/Cabinet%20Decision%20No.%20106%20of%202022%20pertaining%20to%20the%20executive%20regulations%20of%20Federal%20Decree%20Law%20No.%209%20of%202022.pdf.aspx) (2022); Federal Decree-Law No. 47 of 2021 Regarding the Unified General Rules of Labour (https://www.mohre.gov.ae/assets/download/7fe3eeaa/Federal%20Decree-Law%20No.%2047%20of%202021.docx.aspx) (2021); Ministerial Resolution No. 674 of 2022 Regarding the Regulation of Labour Relations for Domestic Workers (https://www.mohre.gov.ae/assets/download/d7546ef2/Ministerial%20Resolution%20No%20674%20of%202022%20Regarding%20the%20Regulation%20of%20Labor%20Relations%20for%20Domestic%20Workers._638944176459581621.pdf.aspx) (2022); Ministerial Resolution No. 675 of 2022 on the Coverage of Certain Domestic Work Professions Under the Wage Protection System (https://www.mohre.gov.ae/assets/download/f597d13d/Ministerial%20Resolution%20No.%20675%20of%202022%20On%20the%20Coverage%20of%20Certain%20Domestic%20Work%20Professions%20Under%20the%20Wages%20Protection%20System_638944177547912261.pdf.aspx) (2022); Administrative Resolution No. 5 of 2024 Establishing the Operation Manual for Ministerial Resolution No. 676 of 2022 (domestic labour recruitment agencies) (https://www.mohre.gov.ae/assets/download/c89a5231/Administrative%20Resolution%20No.%205%20of%202024_638944174598488385.pdf.aspx) (2024); Ministerial Resolution No. 302 of 2022 Amending Ministerial Resolution No. 51 of 2022 on Recruitment Agencies (https://www.mohre.gov.ae/assets/download/ae59df32/Ministerial%20Resolution%20No.302%20of%202022%20Amending%20Ministerial%20Resolution%20No.51%20of%202022%20Concerning%20Licensing%20and%20Regulating%20the%20Activities%20of%20Recruitment%20Agencies_638945709766507109.pdf.aspx) (2022); and 15 more
+- United Arab Emirates: Federal Decree-Law on Combating Human Trafficking (https://uaelegislation.gov.ae/en/legislations/2127) (2023); Cabinet Decision No. 106 of 2022 on the Executive Regulations of Federal Decree-Law No. 9 of 2022 (domestic workers) (https://www.mohre.gov.ae/assets/download/11cf0a88/Cabinet%20Decision%20No.%20106%20of%202022%20pertaining%20to%20the%20executive%20regulations%20of%20Federal%20Decree%20Law%20No.%209%20of%202022.pdf.aspx) (2022); Federal Decree-Law No. 47 of 2021 Regarding the Unified General Rules of Labour (https://www.mohre.gov.ae/assets/download/7fe3eeaa/Federal%20Decree-Law%20No.%2047%20of%202021.docx.aspx) (2021); Ministerial Resolution No. 674 of 2022 Regarding the Regulation of Labour Relations for Domestic Workers (https://www.mohre.gov.ae/assets/download/d7546ef2/Ministerial%20Resolution%20No%20674%20of%202022%20Regarding%20the%20Regulation%20of%20Labor%20Relations%20for%20Domestic%20Workers._638944176459581621.pdf.aspx) (2022); Ministerial Resolution No. 675 of 2022 on the Coverage of Certain Domestic Work Professions Under the Wage Protection System (https://www.mohre.gov.ae/assets/download/f597d13d/Ministerial%20Resolution%20No.%20675%20of%202022%20On%20the%20Coverage%20of%20Certain%20Domestic%20Work%20Professions%20Under%20the%20Wages%20Protection%20System_638944177547912261.pdf.aspx) (2022); Administrative Resolution No. 5 of 2024 Establishing the Operation Manual for Ministerial Resolution No. 676 of 2022 (domestic labour recruitment agencies) (https://www.mohre.gov.ae/assets/download/c89a5231/Administrative%20Resolution%20No.%205%20of%202024_638944174598488385.pdf.aspx) (2024); and 16 more
 East Asia (https://theimr.org/east-asia/): 9 added
 - Japan: Nationality Act (https://laws.e-gov.go.jp/) (1950)
 - South Korea: Immigration Act (https://www.law.go.kr/) (1963); Refugee Act (https://www.law.go.kr/) (2012); Act on the Employment of Foreign Workers (Employment Permit System) (https://www.law.go.kr/) (2003); Nationality Act (https://www.law.go.kr/) (1948); Framework Act on Treatment of Foreigners Residing in the Republic of Korea (https://www.law.go.kr/) (2007); Multicultural Families Support Act (https://www.law.go.kr/) (2008)
 - Taiwan: Immigration Act (https://law.moj.gov.tw/) (1999); Nationality Act (https://law.moj.gov.tw/) (1929)
+Southeast Asia (https://theimr.org/southeast-asia/): 10 added
+- Thailand: Ministerial Regulation on work permits and notification of work, B.E. 2563 (https://www.doe.go.th/prd/download/download_by_pool_file/60376) (2020); Ministerial Regulation on eligibility for work permits, B.E. 2563 (https://www.doe.go.th/prd/download/download_by_pool_file/60377) (2020); Ministerial Regulation on fees, B.E. 2563 (https://www.doe.go.th/prd/download/download_by_pool_file/60378) (2020); Ministerial Regulation on licensing of businesses bringing foreign workers to employers, B.E. 2564 (https://www.doe.go.th/prd/download/download_by_pool_file/76956) (2021); Ministry of Labour Notification on occupations prohibited to foreigners, 1 April 2020 (https://www.doe.go.th/prd/download/download_by_pool_file/54722) (2020); MOL Notification on changing employers for Cambodian, Lao and Myanmar workers, 30 July 2021 (https://www.doe.go.th/prd/download/download_by_pool_file/74287) (2021); and 4 more
+Countries of Origin (https://theimr.org/countries-of-origin/): 130 added
+- Bangladesh: Overseas Employment and Migrants (Amendment) Act 2023 (https://bdlaws.minlaw.gov.bd/act-1459.html) (2023); Overseas Employment and Migrants (Amendment) Act 2026 (https://bdlaws.minlaw.gov.bd/act-1671.html) (2026); Human Trafficking and Migrant Smuggling Prevention and Suppression Act 2026 (https://bdlaws.minlaw.gov.bd/act-1684.html) (2026); Emigration Ordinance 1982 (https://bdlaws.minlaw.gov.bd/act-628.html) (1982); The Foreign Recruiting Act, 1874 (http://bdlaws.minlaw.gov.bd/act-31.html) (1874); The Passport Act, 1920 (http://bdlaws.minlaw.gov.bd/act-121.html) (1920); and 20 more
+- India: The Immigration and Foreigners Act, 2025 (https://indiacode.gov.in/handle/123456789/496587) (2025); The Passports Act, 1967 (https://indiacode.gov.in/handle/123456789/495940) (1967); The Citizenship Act, 1955 (https://indiacode.gov.in/handle/123456789/496576) (1955); The Illegal Migrants (Determination by Tribunals) Act, 1983 (https://indiacode.gov.in/handle/123456789/496535) (1983); The Immigrants (Expulsion from Assam) Act, 1950 (https://indiacode.gov.in/handle/123456789/496616) (1950); The Bonded Labour System (Abolition) Act, 1976 (https://indiacode.gov.in/handle/123456789/496704) (1976); and 5 more
+- Indonesia: Law on the Protection of Domestic Workers (https://jdih.kemnaker.go.id/peraturan/detail/3043/undang-undang-nomor-2-tahun-2026) (2026); Government Regulation No. 10 of 2020 on placement of migrant workers by BP2MI (https://jdih.kemnaker.go.id/peraturan/detail/1640/peraturan-pemerintah-nomor-10-tahun-2020) (2020); GR on migrant merchant and fishing crew (https://jdih.kemnaker.go.id/peraturan/detail/2193/peraturan-pemerintah-nomor-22-tahun-2022) (2022); Presidential Regulation on strengthening governance of placement and protection (https://jdih.kemnaker.go.id/peraturan/detail/2570/peraturan-presiden-nomor-130-tahun-2024) (2024); Regulation of the Minister for Migrant Worker Protection on social security (https://jdih.kemnaker.go.id/peraturan/detail/3087/peraturan-menteri-pelindungan-pekerja-migran-indonesia-nomor-9-tahun-2026) (2026); Peraturan Menteri Ketenagakerjaan tentang Pencabutan Permenaker 4/2023 tentang Jaminan Sosial PMI (https://jdih.kemnaker.go.id/peraturan/detail/3128/peraturan-menteri-ketenagakerjaan-nomor-17-tahun-2026) (2026); and 6 more
+- KH: Sub-Decree on the Management of Sending Cambodian Workers Abroad through Private Recruitment Agencies (https://www.mlvt.gov.kh/index.php/%E1%9E%AF%E1%9E%80%E1%9E%9F%E1%9E%B6%E1%9E%9A%E1%9E%95%E1%9F%92%E1%9E%9B%E1%9E%BC%E1%9E%9C%E1%9E%80%E1%9E%B6%E1%9E%9A/%E1%9E%A2%E1%9E%93%E1%9E%BB%E1%9E%80%E1%9F%92%E1%9E%9A%E1%9E%B9%E1%9E%8F%E1%9F%92%E1%9E%99-%E1%9E%9F%E1%9F%81%E1%9E%85%E1%9E%80%E1%9F%92%E1%9E%8A%E1%9E%B8%E1%9E%9F%E1%9E%98%E1%9F%92%E1%9E%9A%E1%9F%81%E1%9E%85/42-%E1%9E%A2%E1%9E%93%E1%9E%BB%E1%9E%80%E1%9F%92%E1%9E%9A%E1%9E%B9%E1%9E%8F%E1%9F%92%E1%9E%99-%E1%9E%9F%E1%9F%81%E1%9E%85%E1%9E%80%E1%9F%92%E1%9E%8A%E1%9E%B8%E1%9E%9F%E1%9E%98%E1%9F%92%E1%9E%9A%E1%9F%81%E1%9E%85/178.html)
+- Nepal: Foreign Employment Tribunal Rules 2068 (2011) (https://www.lawcommission.gov.np/content/12968/12968-foreign-employment-tribunal-re/) (2011); Human Trafficking and Transportation (Control) Rules 2065 (2008) (https://www.lawcommission.gov.np/content/12808/12808-human-trafficking-and-traffick/) (2008); National Policy against Trafficking in Persons 2082 (2025) (https://www.lawcommission.gov.np/content/13608/national-policy-against-trafficking-in-persons--2082/) (2025); National Labour Migration Policy, 2082 (2025) (https://lawcommission.gov.np/content/13611/national-labor-migration-policy--2082/) (2025); Immigration Act, 2049 (1992) (https://lawcommission.gov.np/content/12253/12253-immigration-act-2049/) (1992); Immigration Regulations, 2051 (1994) (https://lawcommission.gov.np/content/12428/12428-immigration-regulations-2051/) (1994); and 14 more
+- Pakistan: Prevention of Smuggling of Migrants Act 2018 (https://pakistancode.gov.pk/english/UY2FqaJw1-apaUY2Fqa-apaUY2Nob5Y%3D-sg-jjjjjjjjjjjjj) (2018); Exit from Pakistan (Control) Ordinance, 1981 (https://pakistancode.gov.pk/english/UY2FqaJw1-apaUY2Fqa-bZ%2BY-sg-jjjjjjjjjjjjj) (1981); Fee-Charging Employment Agencies (Regulation) Act, 1976 (https://pakistancode.gov.pk/english/UY2FqaJw1-apaUY2Fqa-bpuUZWRw-sg-jjjjjjjjjjjjj) (1976); Foreigners Act, 1946 (https://pakistancode.gov.pk/english/UY2FqaJw1-apaUY2Fqa-cJiW-sg-jjjjjjjjjjjjj) (1946); Registration of Foreigners Act, 1939 (https://pakistancode.gov.pk/english/UY2FqaJw1-apaUY2Fqa-cJaY-sg-jjjjjjjjjjjjj) (1939); Naturalization Act, 1926 (https://pakistancode.gov.pk/english/UY2FqaJw1-apaUY2Fqa-ap6b-sg-jjjjjjjjjjjjj) (1926); and 14 more
+- Philippines: Labor Code of the Philippines (https://natlex.ilo.org/dyn/natlex2/r/natlex/fe/details?p3_isn=15242) (1974)
+- Sri Lanka: Sri Lanka Bureau of Foreign Employment (Amendment) Act (https://www.parliament.lk/uploads/acts/gbills/english/2665.pdf) (2009); Foreign Employment Agency Act (https://www.parliament.lk/uploads/acts/gbills/english/2866.pdf) (1980); Fee-Charging Employment Agencies Act (https://www.parliament.lk/uploads/acts/gbills/english/3369.pdf) (1956); Immigrants and Emigrants (Amendment) Act (https://www.parliament.lk/uploads/acts/gbills/english/6229.pdf) (2021); Employment of Women, Young Persons and Children Act (https://www.parliament.lk/uploads/acts/gbills/english/3341.pdf) (1956); Employment of Women, Young Persons and Children (Amendment) Act (https://www.parliament.lk/uploads/acts/gbills/english/6434.pdf) (2026); and 11 more
+- Viet Nam: Law amending the Law on Vietnamese Guest Workers (https://vanban.chinhphu.vn/?pageid=27160&docid=219490) (2026); Law on Vietnamese Workers Working Abroad under Contracts, consolidated text (2026) (https://vanban.chinhphu.vn/?pageid=27160&docid=219859) (2026); Prime Minister's Decision on the implementation plan for the 2026 amending law (https://vanban.chinhphu.vn/?pageid=27160&docid=220032) (2026); Decree amending Decree 112/2021 (https://vanban.chinhphu.vn/?pageid=27160&docid=216433) (2025); Decree 112/2021/ND-CP detailing the Guest Workers Law, consolidated text (2026) (https://vanban.chinhphu.vn/?pageid=27160&docid=217911) (2026); Decree on administrative sanctions: labour, social insurance, guest workers (https://vanban.chinhphu.vn/?pageid=27160&docid=218871) (2026); and 16 more
 
 WAITING FOR REVIEW
 Material collected from official portals and sent in for review. It is published on GitHub for transparency but is not part of the databases until an editor has checked it.
-- Court Decisions: 3 files
+- Court Decisions: 8 files
+- Africa: 5 files
+- Gulf States: 4 files
+- Countries of Origin: 3 files
 - East Asia: 3 files
-- Gulf States: 3 files
-- Africa: 2 files
-- Countries of Origin: 2 files
+- middle-east: 3 files
+- pacific: 3 files
+- Migration Law Atlas: 2 files
 - Government Hate Speech: 1 file
-- Migration Law Atlas: 1 file
+- Southeast Asia: 1 file
 See the incoming folders on GitHub (https://github.com/pranotoiskandar-collab/compmigrationlaw)
 
 USING THE DATA
@@ -116,11 +152,11 @@ https://theimr.org/updates/2026-11/
 
 RINGKASAN: NOVEMBER 2026
 Edisi pertama ini mencakup semua yang ditambahkan sejak basis data pindah ke GitHub pada 17 November 2026.
-- 1.014 putusan pengadilan ditambahkan ke basis data Putusan Pengadilan (11 entri lengkap dengan ringkasan, 1.003 kandidat belum diperiksa).
+- 2.051 putusan pengadilan ditambahkan ke basis data Putusan Pengadilan (11 entri lengkap dengan ringkasan, 2.040 kandidat belum diperiksa).
 - 1 entri lama naik satu tahap pemeriksaan.
-- 86 undang-undang, peraturan dan instrumen ditambahkan ke daftar teks hukum.
-- 15 berkas bahan baru atau yang diperbarui telah kami terima untuk ditinjau (belum masuk basis data).
-Basis data Putusan Pengadilan kini memuat 1.543 putusan.
+- 241 undang-undang, peraturan dan instrumen ditambahkan ke daftar teks hukum.
+- 33 berkas bahan baru atau yang diperbarui telah kami terima untuk ditinjau (belum masuk basis data).
+Basis data Putusan Pengadilan kini memuat 2.578 putusan.
 
 PUTUSAN BARU DENGAN RINGKASAN
 Entri berikut dilengkapi ringkasan dalam bahasa sederhana. Kami mengodekannya dari ringkasan pengadilan, laporan hukum, dan pemberitaan; entri tersebut belum dicocokkan baris demi baris dengan teks putusan.
@@ -161,25 +197,45 @@ Sejumlah perempuan berusia 18 sampai 20 tahun ditolak berangkat karena belum ber
 PETUNJUK BARU BAGI PENELITI
 Kandidat belum diperiksa merupakan petunjuk bagi peneliti, yakni nama perkara, pengadilan, tanggal, dan topik yang kami ambil dari portal resmi pengadilan, tanpa ringkasan. Setiap kandidat ditautkan ke sumber resminya.
 Negara atau sistem  Ditambahkan  
-Filipina  364  
+Filipina  938  
 Korea Selatan  170  
-Singapura  155  
+Cile  162  
+Singapura  154  
+NR  144  
 Nepal  110  
 Makau  80  
 Jepang  48  
+Zambia  39  
+Tanzania  37  
+Namibia  29  
 Kenya  19  
 Afrika Selatan  13  
+FJ  12  
 Zimbabwe  12  
+Malawi  10  
+Maroko  9  
 Qatar  9  
 Ghana  8  
-Uganda  7  
+Uganda  8  
+Sri Lanka  6  
 Hong Kong  4  
+Australia  3  
+Bangladesh  2  
+Lesotho  2  
+Selandia Baru  2  
+Angola  1  
+Azerbaijan  1  
+Ekuador  1  
 Mesir  1  
+Kazakhstan  1  
+LY  1  
 Myanmar  1  
 Nigeria  1  
-Tanzania  1
+UZ  1  
+VU  1
 Yang terbaru di antaranya
 - JJT v. JJU (https://theimr.org/court-decisions/d/c-h-sg-2026-sgect-19/), Employment Claims Tribunal of Singapore, 22 Oktober 2026
+- Paul Norberth Mwamkongwa v Republic (https://theimr.org/court-decisions/d/c-l-tz-paul-norberth-mwamkongwa-2026/), Court of Appeal of Tanzania, 20 Oktober 2026
 - JJQ v. JJR (https://theimr.org/court-decisions/d/c-h-sg-2026-sgect-18/), Employment Claims Tribunal of Singapore, 15 Oktober 2026
 - JIA v. JJJ (https://theimr.org/court-decisions/d/c-h-sg-2026-sgect-17/), Employment Claims Tribunal of Singapore, 8 Oktober 2026
 - Santos-Tumalip Maria Monalyn Bagaporo v. Public Prosecutor (https://theimr.org/court-decisions/d/c-h-sg-2026-sghc-209/), High Court of Singapore, 7 Oktober 2026
@@ -188,34 +244,50 @@ Yang terbaru di antaranya
 - JFR v. JFT (https://theimr.org/court-decisions/d/c-h-sg-2026-sgect-15/), Employment Claims Tribunal of Singapore, 28 September 2026
 - Kevin Chelvam v. Public Prosecutor (https://theimr.org/court-decisions/d/c-h-sg-2026-sghc-191/), High Court of Singapore, 20 September 2026
 - Unpaid wages and damages (Specified Skilled Worker) (https://theimr.org/court-decisions/d/c-l-jp-reiwa-7-wa-16462-2026/), Tokyo District Court, Japan, 11 September 2026
-- Public Prosecutor v. Wang Jue [2026] Sgmc 102 (https://theimr.org/court-decisions/d/c-h-sg-2026-sgmc-102/), Magistrate's Court of Singapore, 30 Agustus 2026
 
 ENTRI YANG DIPERIKSA LEBIH LANJUT
 - Decision 019-020/PUU-III/2005 (education requirement for workers going abroad) (https://theimr.org/court-decisions/d/c-id-mk-019-2005/) (Indonesia): entri lengkap, belum dicocokkan dengan putusan
 
 UNDANG-UNDANG DAN INSTRUMEN BARU
 Judul kami cantumkan sebagaimana tertulis dalam lembaran negara atau portal resmi, beserta tahun pengesahannya. Entri yang ditandai belum diverifikasi di halaman basis data masih dalam pemeriksaan.
-Negara-Negara Teluk (https://theimr.org/gcc/): 77 ditambahkan
+Atlas Hukum Migrasi (https://theimr.org/migration-law/): 14 ditambahkan
+- African Charter on Human and Peoples' Rights (https://au.int/en/treaties/african-charter-human-and-peoples-rights) (1981); African Charter on the Rights and Welfare of the Child (https://au.int/en/treaties/african-charter-rights-and-welfare-child) (1990); Protocol to the African Charter on Human and Peoples' Rights on the Rights of Women in Africa (Maputo Protocol) (https://au.int/en/treaties/protocol-african-charter-human-and-peoples-rights-rights-women-africa) (2003); Protocol to the African Charter on Human and Peoples' Rights Relating to the Specific Aspects of the Right to a Nationality and the Eradication of Statelessness in Africa (https://au.int/en/treaties/protocol-african-charter-human-and-peoples-rights-relating-specific-aspects-right) (2024); Protocol to the African Charter on Human and Peoples' Rights on the Rights of Citizens to Social Protection and Social Security (https://au.int/en/treaties/protocol-african-charter-human-and-peoples-rights-rights-citizens-social-protection-and) (2022); Protocol on the Establishment of the East African Community Common Market (https://www.eac.int/documents?controller=download&task=download.file&file=bfd1d04e-c090-473d-8715-ae68cfb39a3f&name=EAC%20Common%20Market%20Protocol.pdf) (2009); dan 8 lainnya
+Negara-Negara Teluk (https://theimr.org/gcc/): 78 ditambahkan
 - Arab Saudi: Ministerial Decision approving the rules and procedures for amicable settlement of labour disputes (https://www.hrsd.gov.sa/knowledge-centre/decisions-and-regulations/ministerial-decisions/05012024) (2024); Ministerial Decision on protection from behavioural abuse in the workplace (https://www.hrsd.gov.sa/knowledge-centre/decisions-and-regulations/ministerial-decisions/343368) (2019); Ministerial Decision on night work (https://www.hrsd.gov.sa/knowledge-centre/decisions-and-regulations/ministerial-decisions/342210) (2019)
 - Bahrain: Legislative Decree amending certain provisions of the Labour Law for the Private Sector (https://www.lloc.gov.bh/Legislation/Amendments/K3612) (2021); Legislative Decree amending certain provisions of the Labour Law for the Private Sector (https://www.lloc.gov.bh/Legislation/Amendments/K3612) (2018); Law amending Article 110 of the Labour Law for the Private Sector (https://www.lloc.gov.bh/Legislation/Amendments/K3612) (2015); Legislative Decree amending Article 40 of the Labour Market Regulation Law (https://www.lloc.gov.bh/Legislation/Amendments/K1906) (2024); Legislative Decree amending certain provisions of the Labour Market Regulation Law (https://www.lloc.gov.bh/Legislation/Amendments/K1906) (2021); Law amending Article 6 of the Labour Market Regulation Law (https://www.lloc.gov.bh/Legislation/Amendments/K1906) (2015); dan 3 lainnya
 - Kuwait: Ministerial Decision No. 22 of 2022 on Domestic Workers (https://www.moj.gov.kw/AR/Documents/MojDocs/Law22-2022.pdf) (2022)
 - Oman: Royal Decree 40/1977 issuing the Law on Compensation for Work Injuries and Occupational Diseases (https://mjla.gov.om/laws/ar/1/show/7) (1977); Royal Decree 40/2026 ratifying the 1986 Instrument for the Amendment of the ILO Constitution (https://mjla.gov.om/decrees/ar/1/show/1435) (2026); Ministerial Decision 602/2025 issuing the Regulation on Work Permits and Work Practice Licences (https://mjla.gov.om/decisions/ar/1095/show/2091) (2025); Ministerial Decision 44/2026 amending Ministerial Decision 602/2025 (work permits) (https://mjla.gov.om/decisions/ar/1095/show/2139) (2026); Ministerial Decision 299/2023 on the Wage Protection System (earlier version) (https://mjla.gov.om/decisions/ar/1095/show/1751) (2023); Ministerial Decision 730/2024 on temporary transfer of non-Omani workers between private employers (https://mjla.gov.om/decisions/ar/1095/show/1963) (2024); dan 9 lainnya
 - Qatar: Law amending certain provisions of the Labour Law (https://almeezan.qa/legislations/law/2026/9/amir-of-qatar) (2026); Cabinet Decision applying certain provisions of the Labour Law to workers in agriculture and herding (https://almeezan.qa/legislations/cabinet-decision/2012/17/general) (2012); Decree-Law amending certain provisions of the Labour Law (https://almeezan.qa/legislations/decree-law/2020/18/general) (2020); Decree-Law amending the Law on Entry, Exit and Residence of Expatriates (https://almeezan.qa/legislations/decree-law/2020/19/general) (2020); Law amending the Labour Law and the Civil and Commercial Procedure Law (labour dispute committees) (https://almeezan.qa/legislations/law/2017/13/general) (2017); Law amending the Labour Law (wage protection) (https://almeezan.qa/legislations/law/2015/1/general) (2015); dan 22 lainnya
-- Uni Emirat Arab: Cabinet Decision No. 106 of 2022 on the Executive Regulations of Federal Decree-Law No. 9 of 2022 (domestic workers) (https://www.mohre.gov.ae/assets/download/11cf0a88/Cabinet%20Decision%20No.%20106%20of%202022%20pertaining%20to%20the%20executive%20regulations%20of%20Federal%20Decree%20Law%20No.%209%20of%202022.pdf.aspx) (2022); Federal Decree-Law No. 47 of 2021 Regarding the Unified General Rules of Labour (https://www.mohre.gov.ae/assets/download/7fe3eeaa/Federal%20Decree-Law%20No.%2047%20of%202021.docx.aspx) (2021); Ministerial Resolution No. 674 of 2022 Regarding the Regulation of Labour Relations for Domestic Workers (https://www.mohre.gov.ae/assets/download/d7546ef2/Ministerial%20Resolution%20No%20674%20of%202022%20Regarding%20the%20Regulation%20of%20Labor%20Relations%20for%20Domestic%20Workers._638944176459581621.pdf.aspx) (2022); Ministerial Resolution No. 675 of 2022 on the Coverage of Certain Domestic Work Professions Under the Wage Protection System (https://www.mohre.gov.ae/assets/download/f597d13d/Ministerial%20Resolution%20No.%20675%20of%202022%20On%20the%20Coverage%20of%20Certain%20Domestic%20Work%20Professions%20Under%20the%20Wages%20Protection%20System_638944177547912261.pdf.aspx) (2022); Administrative Resolution No. 5 of 2024 Establishing the Operation Manual for Ministerial Resolution No. 676 of 2022 (domestic labour recruitment agencies) (https://www.mohre.gov.ae/assets/download/c89a5231/Administrative%20Resolution%20No.%205%20of%202024_638944174598488385.pdf.aspx) (2024); Ministerial Resolution No. 302 of 2022 Amending Ministerial Resolution No. 51 of 2022 on Recruitment Agencies (https://www.mohre.gov.ae/assets/download/ae59df32/Ministerial%20Resolution%20No.302%20of%202022%20Amending%20Ministerial%20Resolution%20No.51%20of%202022%20Concerning%20Licensing%20and%20Regulating%20the%20Activities%20of%20Recruitment%20Agencies_638945709766507109.pdf.aspx) (2022); dan 15 lainnya
+- Uni Emirat Arab: Federal Decree-Law on Combating Human Trafficking (https://uaelegislation.gov.ae/en/legislations/2127) (2023); Cabinet Decision No. 106 of 2022 on the Executive Regulations of Federal Decree-Law No. 9 of 2022 (domestic workers) (https://www.mohre.gov.ae/assets/download/11cf0a88/Cabinet%20Decision%20No.%20106%20of%202022%20pertaining%20to%20the%20executive%20regulations%20of%20Federal%20Decree%20Law%20No.%209%20of%202022.pdf.aspx) (2022); Federal Decree-Law No. 47 of 2021 Regarding the Unified General Rules of Labour (https://www.mohre.gov.ae/assets/download/7fe3eeaa/Federal%20Decree-Law%20No.%2047%20of%202021.docx.aspx) (2021); Ministerial Resolution No. 674 of 2022 Regarding the Regulation of Labour Relations for Domestic Workers (https://www.mohre.gov.ae/assets/download/d7546ef2/Ministerial%20Resolution%20No%20674%20of%202022%20Regarding%20the%20Regulation%20of%20Labor%20Relations%20for%20Domestic%20Workers._638944176459581621.pdf.aspx) (2022); Ministerial Resolution No. 675 of 2022 on the Coverage of Certain Domestic Work Professions Under the Wage Protection System (https://www.mohre.gov.ae/assets/download/f597d13d/Ministerial%20Resolution%20No.%20675%20of%202022%20On%20the%20Coverage%20of%20Certain%20Domestic%20Work%20Professions%20Under%20the%20Wages%20Protection%20System_638944177547912261.pdf.aspx) (2022); Administrative Resolution No. 5 of 2024 Establishing the Operation Manual for Ministerial Resolution No. 676 of 2022 (domestic labour recruitment agencies) (https://www.mohre.gov.ae/assets/download/c89a5231/Administrative%20Resolution%20No.%205%20of%202024_638944174598488385.pdf.aspx) (2024); dan 16 lainnya
 Asia Timur (https://theimr.org/east-asia/): 9 ditambahkan
 - Jepang: Nationality Act (https://laws.e-gov.go.jp/) (1950)
 - Korea Selatan: Immigration Act (https://www.law.go.kr/) (1963); Refugee Act (https://www.law.go.kr/) (2012); Act on the Employment of Foreign Workers (Employment Permit System) (https://www.law.go.kr/) (2003); Nationality Act (https://www.law.go.kr/) (1948); Framework Act on Treatment of Foreigners Residing in the Republic of Korea (https://www.law.go.kr/) (2007); Multicultural Families Support Act (https://www.law.go.kr/) (2008)
 - Taiwan: Immigration Act (https://law.moj.gov.tw/) (1999); Nationality Act (https://law.moj.gov.tw/) (1929)
+Asia Tenggara (https://theimr.org/southeast-asia/): 10 ditambahkan
+- Thailand: Ministerial Regulation on work permits and notification of work, B.E. 2563 (https://www.doe.go.th/prd/download/download_by_pool_file/60376) (2020); Ministerial Regulation on eligibility for work permits, B.E. 2563 (https://www.doe.go.th/prd/download/download_by_pool_file/60377) (2020); Ministerial Regulation on fees, B.E. 2563 (https://www.doe.go.th/prd/download/download_by_pool_file/60378) (2020); Ministerial Regulation on licensing of businesses bringing foreign workers to employers, B.E. 2564 (https://www.doe.go.th/prd/download/download_by_pool_file/76956) (2021); Ministry of Labour Notification on occupations prohibited to foreigners, 1 April 2020 (https://www.doe.go.th/prd/download/download_by_pool_file/54722) (2020); MOL Notification on changing employers for Cambodian, Lao and Myanmar workers, 30 July 2021 (https://www.doe.go.th/prd/download/download_by_pool_file/74287) (2021); dan 4 lainnya
+Negara Asal (https://theimr.org/countries-of-origin/): 130 ditambahkan
+- Bangladesh: Overseas Employment and Migrants (Amendment) Act 2023 (https://bdlaws.minlaw.gov.bd/act-1459.html) (2023); Overseas Employment and Migrants (Amendment) Act 2026 (https://bdlaws.minlaw.gov.bd/act-1671.html) (2026); Human Trafficking and Migrant Smuggling Prevention and Suppression Act 2026 (https://bdlaws.minlaw.gov.bd/act-1684.html) (2026); Emigration Ordinance 1982 (https://bdlaws.minlaw.gov.bd/act-628.html) (1982); The Foreign Recruiting Act, 1874 (http://bdlaws.minlaw.gov.bd/act-31.html) (1874); The Passport Act, 1920 (http://bdlaws.minlaw.gov.bd/act-121.html) (1920); dan 20 lainnya
+- Filipina: Labor Code of the Philippines (https://natlex.ilo.org/dyn/natlex2/r/natlex/fe/details?p3_isn=15242) (1974)
+- India: The Immigration and Foreigners Act, 2025 (https://indiacode.gov.in/handle/123456789/496587) (2025); The Passports Act, 1967 (https://indiacode.gov.in/handle/123456789/495940) (1967); The Citizenship Act, 1955 (https://indiacode.gov.in/handle/123456789/496576) (1955); The Illegal Migrants (Determination by Tribunals) Act, 1983 (https://indiacode.gov.in/handle/123456789/496535) (1983); The Immigrants (Expulsion from Assam) Act, 1950 (https://indiacode.gov.in/handle/123456789/496616) (1950); The Bonded Labour System (Abolition) Act, 1976 (https://indiacode.gov.in/handle/123456789/496704) (1976); dan 5 lainnya
+- Indonesia: Law on the Protection of Domestic Workers (https://jdih.kemnaker.go.id/peraturan/detail/3043/undang-undang-nomor-2-tahun-2026) (2026); Government Regulation No. 10 of 2020 on placement of migrant workers by BP2MI (https://jdih.kemnaker.go.id/peraturan/detail/1640/peraturan-pemerintah-nomor-10-tahun-2020) (2020); GR on migrant merchant and fishing crew (https://jdih.kemnaker.go.id/peraturan/detail/2193/peraturan-pemerintah-nomor-22-tahun-2022) (2022); Presidential Regulation on strengthening governance of placement and protection (https://jdih.kemnaker.go.id/peraturan/detail/2570/peraturan-presiden-nomor-130-tahun-2024) (2024); Regulation of the Minister for Migrant Worker Protection on social security (https://jdih.kemnaker.go.id/peraturan/detail/3087/peraturan-menteri-pelindungan-pekerja-migran-indonesia-nomor-9-tahun-2026) (2026); Peraturan Menteri Ketenagakerjaan tentang Pencabutan Permenaker 4/2023 tentang Jaminan Sosial PMI (https://jdih.kemnaker.go.id/peraturan/detail/3128/peraturan-menteri-ketenagakerjaan-nomor-17-tahun-2026) (2026); dan 6 lainnya
+- KH: Sub-Decree on the Management of Sending Cambodian Workers Abroad through Private Recruitment Agencies (https://www.mlvt.gov.kh/index.php/%E1%9E%AF%E1%9E%80%E1%9E%9F%E1%9E%B6%E1%9E%9A%E1%9E%95%E1%9F%92%E1%9E%9B%E1%9E%BC%E1%9E%9C%E1%9E%80%E1%9E%B6%E1%9E%9A/%E1%9E%A2%E1%9E%93%E1%9E%BB%E1%9E%80%E1%9F%92%E1%9E%9A%E1%9E%B9%E1%9E%8F%E1%9F%92%E1%9E%99-%E1%9E%9F%E1%9F%81%E1%9E%85%E1%9E%80%E1%9F%92%E1%9E%8A%E1%9E%B8%E1%9E%9F%E1%9E%98%E1%9F%92%E1%9E%9A%E1%9F%81%E1%9E%85/42-%E1%9E%A2%E1%9E%93%E1%9E%BB%E1%9E%80%E1%9F%92%E1%9E%9A%E1%9E%B9%E1%9E%8F%E1%9F%92%E1%9E%99-%E1%9E%9F%E1%9F%81%E1%9E%85%E1%9E%80%E1%9F%92%E1%9E%8A%E1%9E%B8%E1%9E%9F%E1%9E%98%E1%9F%92%E1%9E%9A%E1%9F%81%E1%9E%85/178.html)
+- Nepal: Foreign Employment Tribunal Rules 2068 (2011) (https://www.lawcommission.gov.np/content/12968/12968-foreign-employment-tribunal-re/) (2011); Human Trafficking and Transportation (Control) Rules 2065 (2008) (https://www.lawcommission.gov.np/content/12808/12808-human-trafficking-and-traffick/) (2008); National Policy against Trafficking in Persons 2082 (2025) (https://www.lawcommission.gov.np/content/13608/national-policy-against-trafficking-in-persons--2082/) (2025); National Labour Migration Policy, 2082 (2025) (https://lawcommission.gov.np/content/13611/national-labor-migration-policy--2082/) (2025); Immigration Act, 2049 (1992) (https://lawcommission.gov.np/content/12253/12253-immigration-act-2049/) (1992); Immigration Regulations, 2051 (1994) (https://lawcommission.gov.np/content/12428/12428-immigration-regulations-2051/) (1994); dan 14 lainnya
+- Pakistan: Prevention of Smuggling of Migrants Act 2018 (https://pakistancode.gov.pk/english/UY2FqaJw1-apaUY2Fqa-apaUY2Nob5Y%3D-sg-jjjjjjjjjjjjj) (2018); Exit from Pakistan (Control) Ordinance, 1981 (https://pakistancode.gov.pk/english/UY2FqaJw1-apaUY2Fqa-bZ%2BY-sg-jjjjjjjjjjjjj) (1981); Fee-Charging Employment Agencies (Regulation) Act, 1976 (https://pakistancode.gov.pk/english/UY2FqaJw1-apaUY2Fqa-bpuUZWRw-sg-jjjjjjjjjjjjj) (1976); Foreigners Act, 1946 (https://pakistancode.gov.pk/english/UY2FqaJw1-apaUY2Fqa-cJiW-sg-jjjjjjjjjjjjj) (1946); Registration of Foreigners Act, 1939 (https://pakistancode.gov.pk/english/UY2FqaJw1-apaUY2Fqa-cJaY-sg-jjjjjjjjjjjjj) (1939); Naturalization Act, 1926 (https://pakistancode.gov.pk/english/UY2FqaJw1-apaUY2Fqa-ap6b-sg-jjjjjjjjjjjjj) (1926); dan 14 lainnya
+- Sri Lanka: Sri Lanka Bureau of Foreign Employment (Amendment) Act (https://www.parliament.lk/uploads/acts/gbills/english/2665.pdf) (2009); Foreign Employment Agency Act (https://www.parliament.lk/uploads/acts/gbills/english/2866.pdf) (1980); Fee-Charging Employment Agencies Act (https://www.parliament.lk/uploads/acts/gbills/english/3369.pdf) (1956); Immigrants and Emigrants (Amendment) Act (https://www.parliament.lk/uploads/acts/gbills/english/6229.pdf) (2021); Employment of Women, Young Persons and Children Act (https://www.parliament.lk/uploads/acts/gbills/english/3341.pdf) (1956); Employment of Women, Young Persons and Children (Amendment) Act (https://www.parliament.lk/uploads/acts/gbills/english/6434.pdf) (2026); dan 11 lainnya
+- Vietnam: Law amending the Law on Vietnamese Guest Workers (https://vanban.chinhphu.vn/?pageid=27160&docid=219490) (2026); Law on Vietnamese Workers Working Abroad under Contracts, consolidated text (2026) (https://vanban.chinhphu.vn/?pageid=27160&docid=219859) (2026); Prime Minister's Decision on the implementation plan for the 2026 amending law (https://vanban.chinhphu.vn/?pageid=27160&docid=220032) (2026); Decree amending Decree 112/2021 (https://vanban.chinhphu.vn/?pageid=27160&docid=216433) (2025); Decree 112/2021/ND-CP detailing the Guest Workers Law, consolidated text (2026) (https://vanban.chinhphu.vn/?pageid=27160&docid=217911) (2026); Decree on administrative sanctions: labour, social insurance, guest workers (https://vanban.chinhphu.vn/?pageid=27160&docid=218871) (2026); dan 16 lainnya
 
 MENUNGGU TINJAUAN
 Bahan yang kami himpun dari portal resmi dan diajukan untuk ditinjau. Bahan tersebut kami terbitkan di GitHub demi keterbukaan, namun belum menjadi bagian dari basis data sebelum diperiksa editor.
-- Putusan Pengadilan: 3 berkas
+- Putusan Pengadilan: 8 berkas
+- Afrika: 5 berkas
+- Negara-Negara Teluk: 4 berkas
+- Negara Asal: 3 berkas
 - Asia Timur: 3 berkas
-- Negara-Negara Teluk: 3 berkas
-- Afrika: 2 berkas
-- Negara Asal: 2 berkas
+- middle-east: 3 berkas
+- pacific: 3 berkas
+- Atlas Hukum Migrasi: 2 berkas
 - Ucapan Kebencian oleh Negara: 1 berkas
-- Atlas Hukum Migrasi: 1 berkas
+- Asia Tenggara: 1 berkas
 Lihat folder incoming di GitHub (https://github.com/pranotoiskandar-collab/compmigrationlaw)
 
 MEMAKAI DATANYA
