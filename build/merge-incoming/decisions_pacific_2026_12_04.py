@@ -3,7 +3,8 @@
 Usage: python3 build/merge-incoming/decisions_pacific_2026_12_04.py SITE OUT.json
        then MERGE_DATE=2026-12-04 python3 build/merge-incoming/patch_site_decisions.py SITE OUT.json
 Reads   data/pacific/incoming/court-decisions-2026-12-04.csv (built by build/pacific-crawl/build_2026_12_04.py)
-Only rows with site_status "new" are published: 61 PacLII cases (PNG, Fiji, Vanuatu, Kiribati, Cook Islands) and
+Only rows with site_status "new" are published: 61 PacLII cases found by title (PNG, Fiji, Vanuatu, Kiribati, Cook Islands),
+275 more found later the same day by PacLII full-text search (coding from the coding_tag column), and
 72 New Zealand Employment Relations Authority determinations (Labour Inspector cases, "migrant exploitation",
 the RSE scheme, horticulture). The 31 ERA rows marked "to screen" stay in incoming/ until someone reads them.
 Listing only: the summary is a one-line first read from the title, the parties or the opening of the judgment.
@@ -43,15 +44,31 @@ for d in existing:
 
 def level(court):
     c = court.lower()
-    if c.startswith("supreme court of papua") or c.startswith("supreme court of fiji"):
+    if c.startswith(("supreme court of papua", "supreme court of fiji", "privy council", "high court of australia")):
         return "apex"
     if "court of appeal" in c:
         return "appeal"
     return "first"
 
 
+TAGS = {  # coding for the full-text search rows: branch, issues
+    "WP": ("administrative", ["work permission"]), "EMP": ("private", ["contract", "work permission"]),
+    "OFF": ("criminal", ["work permission", "criminal"]), "DEP": ("administrative", ["expulsion"]),
+    "DET": ("constitutional", ["detention", "expulsion"]), "REF": ("administrative", ["asylum"]),
+    "TRAF": ("criminal", ["trafficking"]), "IMM": ("criminal", ["criminal", "expulsion"]),
+    "CIT": ("administrative", ["nationality"]), "SOC": ("private", ["welfare"]), "RES": ("administrative", ["residence"]),
+}
+
+
 def coding(r):
     t = (r["topic_first_read"] + " " + r["name"]).lower()
+    if r.get("coding_tag"):
+        branch, iss = TAGS[r["coding_tag"]]
+        iss = list(iss)
+        if r["coding_tag"] == "DET" and re.search(r"asylum|refugee|manus|processing", t):
+            iss.append("asylum")
+        sits = [s for s in r["situations"].split(";") if s]
+        return branch, sits, iss, [4] if "expulsion" in iss else [3]
     era = r["court"].startswith("Employment Relations Authority")
     if era:
         return "private", ["wages"], ["wages"], [4]

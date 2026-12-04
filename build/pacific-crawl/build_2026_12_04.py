@@ -37,7 +37,7 @@ LAW_COLS = ["country", "regional_body", "title", "title_original", "number", "ty
             "in_force", "amended", "covers_farm_or_domestic_work", "official_link", "source_tier",
             "site_status", "checked_on", "note"]
 DEC_COLS = ["country", "court", "date", "case_no", "name", "sector", "situations", "topic_first_read",
-            "official_link", "source_tier", "status", "site_status", "checked_on", "note"]
+            "official_link", "source_tier", "status", "site_status", "checked_on", "note", "coding_tag"]
 
 COURTS = {
     "PGSC": "Supreme Court of Papua New Guinea", "PGNC": "National Court of Papua New Guinea",
@@ -55,6 +55,11 @@ COURTS = {
     "NUHC": "High Court of Niue", "PWSC": "Supreme Court of Palau",
     "MHSC": "Supreme Court of the Marshall Islands", "MHHC": "High Court of the Marshall Islands",
     "FMSC": "Supreme Court of the Federated States of Micronesia",
+    # full-text search round (afternoon of 4 Dec 2026)
+    "NRSC": "Supreme Court of Nauru", "NRCA": "Court of Appeal of Nauru", "NRDC": "District Court of Nauru",
+    "NRHCA": "High Court of Australia (appeal from Nauru)", "PGDC": "District Court of Papua New Guinea",
+    "TVSMC": "Senior Magistrate's Court of Tuvalu", "CK-UKPC": "Privy Council (appeal from the Cook Islands)",
+    "ASLawRp": "High Court of American Samoa (American Samoa Reports)",
 }
 
 
@@ -126,6 +131,26 @@ for r in csv.DictReader(open(RAW / "paclii_cases_raw.tsv", encoding="utf-8"), de
                      note="Unverified (AI-gathered). Found by title in the PacLII year list (4 Dec 2026). "
                           + ("Opened briefly on 4 Dec 2026 to confirm the subject; not read in full." if r.get("checked_on")
                              else "Judgment not opened; topic inferred from the title and parties.")))
+
+# Full-text search hits (PacLII sinosrch from Pranoto's Chrome, afternoon of 4 Dec 2026). Each judgment's text was
+# fetched and scanned for migration terms; the topic is a first read from the passage around the first hit.
+TAG_SECTOR = {"REF": "asylum seekers and refugees"}
+TAG_SITS = {"WP": "residence", "EMP": "dismissed", "OFF": "arrest", "DEP": "residence;arrest", "DET": "arrest;residence",
+            "REF": "residence", "TRAF": "forced", "IMM": "arrest", "CIT": "residence", "SOC": "welfare", "RES": "residence"}
+TITLE = re.compile(r"^(?P<name>.+?) (?P<cite>\[\d{4}\] [A-Za-z\-]+ \d+.*) \((?P<date>\d{1,2} \w+ \d{4})\)$")
+for r in csv.DictReader(open(RAW / "paclii_fulltext_raw.tsv", encoding="utf-8"), delimiter="\t"):
+    m = TITLE.match(r["title"])
+    cc, rest = r["path"].lstrip("/").split("~")
+    code = rest.split("/")[0]
+    path = "/" + cc + "/cases/" + rest + ".html"
+    topic = r["topic"] or ("Appeal against the refusal of refugee status or complementary protection in Nauru "
+                           "(regional processing caseload); judgment not read.")
+    decs.append(dict(country=cc.upper(), court=COURTS[code], date=datetime.strptime(m["date"], "%d %B %Y").strftime("%Y-%m-%d"),
+                     case_no=m["cite"].replace("Appael", "Appeal"), name=m["name"], sector=TAG_SECTOR.get(r["tag"], ""),
+                     situations=TAG_SITS[r["tag"]], topic_first_read=topic, official_link=PACLII + path,
+                     source_tier=PAC_TIER, status="Unverified", site_status="new", checked_on="", coding_tag=r["tag"],
+                     note="Unverified (AI-gathered). Found by PacLII full-text search (4 Dec 2026); the judgment text was "
+                          "scanned for migration terms, not read in full."))
 
 AGRI = re.compile(r"horticult|\bhort\b|orchard|berry|vine|vineyard|silvicult|farm|agricultur", re.I)
 for r in csv.DictReader(open(RAW / "nz_era_raw.tsv", encoding="utf-8"), delimiter="\t"):
