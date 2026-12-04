@@ -58,3 +58,9 @@
   against the Immigration Bureau, 2019-2025), 47 registration and nationality-application cases, 5 naturalisation,
   6 revocation of nationality, 5 work, 2 social security, 23 recruitment agency licence cases. Party names left out.
   Listing only (status C). Script `build/merge-incoming/decisions_th_admincourt_2026_12_04d.py`.
+- `court-decisions-th-admincourt-2026-12-04e.csv`: 17 more Thai Administrative Court rulings (fifth evening round),
+  official judgment search with further terms (หลบหนีเข้าเมือง illegal entry, ทะเบียนราษฎร civil registration, เมียนมา
+  Myanmar, กัมพูชา Cambodia; วีซ่า visa found nothing). 275 results, 129 not yet on the site; most were contracts,
+  personnel, land and other non-migration disputes. All 17 kept are civil registration and status claims, mostly by
+  people without Thai nationality or registration status against district registrars. Party names left out. Listing
+  only (status C). Script `build/merge-incoming/decisions_th_admincourt_2026_12_04e.py`.
