@@ -142,6 +142,13 @@ Same method and status rules as rounds 9 to 13.
 | 28 | `../../gcc/incoming/laws-sa-2026-12-05.csv` | 13 | `laws_sa_2026_12_05.py` | Saudi Arabia, Ministry of Human Resources site (official guidance): Saudisation decisions of 2019-2020 (operation and maintenance contracts, markets, four regional restrictions), rules on domestic-worker disputes and contracts, the Ajeer outsourcing rules, recruitment advertising and penalties, the national equality policy. Kuwait Constitutional Court still returned nothing; the Saudi laws portal (laws.boe.gov.sa) did not load. |
 | 29 | none | 0 | | Türkiye Constitutional Court: the decisions database opens, but keyword searches still hang ("Yükleniyor"). |
 
+## Rounds 30 and 31 (5 December 2026)
+
+| Round | File | Rows | Merged by | What it holds |
+|---|---|---|---|---|
+| 30 | `laws-ir-2026-12-05c.csv` | 9 | `laws_ir_2026_12_05c.py` | Iran, qavanin.ir (official), leftovers of the screened title list: Council of Ministers decisions on UNHCR-related funds and grants for refugee affairs (1403-1405), the 1400 regulation identifying Iranian and foreign national households, property of non-resident foreigners (1374 regulation, 1396 legal opinion), entry, residence and visas in the free trade-industrial zones (1372, 1373), the tariff for services to foreign nationals and refugees (1383 amendment). Further title searches returned a short block page after a few requests, so the rest of the list is left for later. |
+| 31 | `laws-lb-2026-12-05d.csv` | 20 | `laws_lb_2026_12_05d.py` | Lebanon, legiliban (public-university database, not the Official Gazette): Ministry of Labour decisions on recruiting foreign domestic workers (1998), the recruitment offices' syndicate (2004) and the insurance policy for foreign domestic and other workers (2003, 2004); decisions on occupations reserved for Lebanese (1996-2008); registration of foreign guests in paid lodging (1962, 1999); mandate-era identity card, residence of foreign workers, music-hall artistes and visa texts. |
+
 ## GCC rounds G1 to G10 (5 December 2026)
 
 Same method and status rules as rounds 20 to 29. All rows go into the Gulf laws table (`data/gcc/domestic-laws.csv` and
