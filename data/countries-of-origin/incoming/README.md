@@ -125,3 +125,8 @@
   71/2026/TT-BCA on exit bans and refusal of entry, Circular 04/2015/TT-BCA on entry, exit and residence forms for
   foreigners, and Joint Circular 01/2013 on prosecuting trafficking. The other in-force national hits were already on the
   page. Published by `build/merge-incoming/laws_vn_vbpl_2026_12_05.py`.
+- `laws-ph-dmw-2026-12-05.csv`: 20 more 2026 issuances of the Philippine Department of Migrant Workers, read from the
+  issuances list behind dmw.gov.ph on 5 December 2026 (88 items screened): the SPINB circular on returning nurses and
+  health workers and 19 advisories on seafarers in war zones, illegal recruitment, Japan's pension and Specified Skilled
+  Worker rules, minimum pay abroad, destination-country rules and service on foreign employers in disciplinary cases.
+  Official guidance, not legislation. Published by `build/merge-incoming/laws_ph_dmw_2026_12_05.py`.
