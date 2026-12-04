@@ -167,3 +167,26 @@ Same method and status rules as rounds 20 to 29. All rows go into the Gulf laws 
 | G9-G10 | none | 0 | | Follow-ups: Bahrain duplicates checked against existing rows (Decision 4/2014, Aliens Act 1965 already in the table). |
 
 Gulf laws on the branch: 239 -> 284.
+
+## GCC rounds G11 to G25 (5 December 2026)
+
+Gulf laws table 284 -> 313 (all `checked = "no"`, marked unverified, linked to the official portal).
+
+- United Arab Emirates, 8 texts from uaelegislation.gov.ae (`data/gcc/incoming/laws-ae-2026-12-05b.csv`,
+  `build/merge-incoming/laws_ae_2026_12_05b.py`): MOHRE fine collection, labour intermediary office fees,
+  school admission of expatriate children, population register and ID card law and fees, insurance for
+  GCC nationals, nationals in banks.
+- Bahrain, 21 texts from lloc.gov.bh (`data/gcc/incoming/laws-bh-2026-12-05d.csv`,
+  `build/merge-incoming/laws_bh_2026_12_05d.py`): medical examination of arriving residents (2017, amended
+  2022), the Wage Protection System decisions (68/2019, 22/2021, 23/2021), equal pay (52/2020), working
+  hours for guards and cleaners (26/2013), salary transfer to banks (4/2006), the 1976 Social Insurance Law,
+  social insurance for Bahrainis working abroad (2005), Arab Labour Convention No. 15, the 1975 deduction
+  from Palestinian workers' wages, Law 31/2014 amending the Labour Law, the 1976 Labour Law (historical),
+  GCC nationals (1999), family, golden and platinum residence permits, the 1976 entry visa decision, and
+  Decision 26/2025 on sums accruing to the Ministry of Labour.
+- Oman: mjla.gov.om royal decree pages show the title only; number and date are only in scanned PDFs, which
+  could not be read. Left for later: decrees amending the Foreigners' Residence Law (mjla decree pages 654
+  and 1003), the Oman-Qatar labour MoU (705), accession to the Maritime Labour Convention 2006 (1007),
+  work permits for spouses of officials with the USA, Switzerland, the UK and France (1049, 1234, 1391,
+  1450), marriage of Omanis to foreigners (1147) and the Nationality Law (1302).
+- Still not reachable: almeezan.qa, mol.gov.qa, laws.boe.gov.sa, pam.gov.kw, legislations.gcc-sg.org.
