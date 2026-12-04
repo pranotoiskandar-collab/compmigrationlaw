@@ -49,3 +49,12 @@
   registrars in the northern border provinces, plus five Interior Ministry cases on Vietnamese-descended residents and
   the 2005 Supreme Administrative Court case of 866 plaintiffs against the Department of Provincial Administration.
   Party names left out. Listing only (status C). Script `build/merge-incoming/decisions_th_admincourt_2026_12_04c.py`.
+- `court-decisions-th-admincourt-2026-12-04d.csv`: 124 more Thai Administrative Court rulings (fourth evening round),
+  official judgment search with twelve further terms (foreign workers, revocation of nationality, alien identity
+  certificate, immigration, deportation, without Thai nationality, foreign employees, recruitment, determination of
+  status, hill peoples, application for Thai nationality, naturalisation). 382 results, 233 not yet on the site; dropped
+  public contracts and bank guarantees, police and civil service personnel cases, fisheries and land disputes, and
+  listings whose subject could not be told from the parties. Kept: 36 immigration cases (mostly foreign nationals
+  against the Immigration Bureau, 2019-2025), 47 registration and nationality-application cases, 5 naturalisation,
+  6 revocation of nationality, 5 work, 2 social security, 23 recruitment agency licence cases. Party names left out.
+  Listing only (status C). Script `build/merge-incoming/decisions_th_admincourt_2026_12_04d.py`.
