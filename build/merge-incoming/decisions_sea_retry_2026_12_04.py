@@ -198,7 +198,7 @@ for x in csv.DictReader(open(ROOT / "data/southeast-asia/incoming/court-decision
         dec = "keep"
     else:
         dec = "drop: no migration subject in summary"
-    screen.append({"case_no": x["case_no"], "date": x["date"], "court": x["court_local"], "decision": dec,
+    screen.append({"case_no": x["case_no"], "date": x["date"] if x["date"] <= "2026-12-04" else "", "court": x["court_local"], "decision": dec,
                    "topics": ";".join(hit), "official_link": x["official_link"]})
     if dec != "keep":
         continue
