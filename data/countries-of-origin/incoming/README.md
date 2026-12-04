@@ -105,3 +105,8 @@
   OFW Pass, watchlist clearance, deployment bans and restricted markets). Office notices, maintenance, awards and the
   routine IBF war-zone list updates were left out. POEA issuances on both the new and the old DMW site are "under
   maintenance". Script `build/merge-incoming/laws_ph_dmw_2026_12_04b.py`.
+- `laws-tl-2026-12-04.csv` (4 Dec 2026, evening): 4 more Timor-Leste decree-laws from the Jornal da República
+  (mj.gov.tl/jornal), after screening the full lists of laws (325) and decree-laws (977): e-passport validity extension
+  (2023), amendment of the anti-trafficking commission decree (2023), allowance for nationals abroad (2020) and visas on
+  arrival and in transit (2010). All migration laws on the laws list were already on the site. Script
+  `build/merge-incoming/laws_tl_jornal_2026_12_04.py`.
