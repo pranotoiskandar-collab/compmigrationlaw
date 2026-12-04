@@ -14,9 +14,8 @@ tools/search_prep.py. Nothing in site/ is changed in the repository. Idempotent.
    It becomes a short index of countries, and the lists move to a few part pages of at most
    about 400 KB each (/court-decisions/all/1/, /2/, ...), added to sitemap.xml. Old links such as
    /court-decisions/all/#c-indonesia still land on that country's heading, which links on.
-2b. The plain list /court-decisions/d/ (every decision, one link each) passed 1 MB on 4 December 2026.
-   The first part stays at /court-decisions/d/; the rest move to /court-decisions/d/part-2/, /part-3/, ...
-   (no decision id starts with "part-"), linked from every part and added to sitemap.xml.
+   The plain list /court-decisions/d/ (every decision as one link) is split the same way when it
+   passes about 600 KB: the page keeps its heading and links to part pages /court-decisions/d/p1/, ...
 3. Missing alt text is fixed where the images are made (tools/warm_look.py, the growth pages and the
    country sheets builders); tools/checks/seo_basics.py checks all three in CI.
 
@@ -293,22 +292,24 @@ def split_all():
     return len(parts)
 
 
-# ------------------------------------------------------------------------ /court-decisions/d/
-def split_d():
+# ------------------------------------------------------------------- /court-decisions/d/ (list)
+def split_list():
     page = SITE / "court-decisions" / "d" / "index.html"
     if not page.exists():
         return 0
     s = page.read_text(encoding="utf-8")
-    if len(s.encode("utf-8")) <= PART_BYTES * 2.4 or 'id="cd-d-parts"' in s:
+    if len(s.encode("utf-8")) <= PART_BYTES * 1.5 or 'id="cd-list-parts"' in s:
         return 0
-    m = re.search(r"(<ul>\s*)(<li>.*?</li>)(\s*</ul>)", s, re.S)
-    if not m:
+    k = s.find("All decisions: list")
+    u = s.find("<ul>", k)
+    e = s.find("</ul>", u)
+    if k < 0 or u < 0 or e < 0:
         print("seo_fixes: /court-decisions/d/ is not in the expected form; left as it is")
         return 0
-    items = re.findall(r"<li>.*?</li>", m.group(2), re.S)
+    items = re.findall(r"<li>.*?</li>\n?", s[u + 4:e], re.S)
     parts, cur, size = [], [], 0
     for x in items:
-        n = len(x.encode("utf-8")) + 1
+        n = len(x.encode("utf-8"))
         if cur and size + n > PART_BYTES:
             parts.append(cur)
             cur, size = [], 0
@@ -318,33 +319,31 @@ def split_d():
         parts.append(cur)
     if len(parts) < 2:
         return 0
-    top, end = s[:m.start(2)], s[m.end(2):]
-
-    def url(k):
-        return "/court-decisions/d/" if k == 1 else "/court-decisions/d/part-%d/" % k
-
-    def nav(k):
-        links = " · ".join(("<strong>part %d</strong>" % j) if j == k else '<a href="%s">part %d</a>' % (url(j), j)
-                           for j in range(1, len(parts) + 1))
-        return '<p id="cd-d-parts">The list is in %d parts (%d decisions on this page): %s.</p>' % (len(parts), len(parts[k - 1]), links)
-
-    sitemap_urls = []
-    for k, chunk in enumerate(parts, 1):
-        t = top.replace("<ul>", nav(k) + "<ul>", 1) if "<ul>" in top[-400:] else top + nav(k)
-        if k > 1:
-            t = re.sub(r'<link rel="canonical" href="[^"]*">', '<link rel="canonical" href="%s%s">' % (BASE, url(k)), t, count=1)
-            t = re.sub(r'(<meta property="og:url" content=")[^"]*(")', r"\g<1>%s%s\2" % (BASE, url(k)), t, count=1)
-            t = TITLE_RE.sub(lambda mm: "<title>%s</title>" % H.escape("All court decisions: list, part %d · IMR" % k), t, count=1)
-            out = SITE / "court-decisions" / "d" / ("part-%d" % k) / "index.html"
-            out.parent.mkdir(parents=True, exist_ok=True)
-            out.write_text(t + "\n".join(chunk) + end, encoding="utf-8")
-            sitemap_urls.append(BASE + url(k))
-        else:
-            page.write_text(t + "\n".join(chunk) + end, encoding="utf-8")
+    top, end = s[:u], s[e + 5:]
+    urls, links, first = [], [], 1
+    for i, part in enumerate(parts, 1):
+        url = "/court-decisions/d/p%d/" % i
+        last = first + len(part) - 1
+        t = re.sub(r'<link rel="canonical" href="[^"]*">', '<link rel="canonical" href="%s%s">' % (BASE, url), top, count=1)
+        t = re.sub(r'(<meta property="og:url" content=")[^"]*(")', r"\g<1>%s%s\2" % (BASE, url), t, count=1)
+        t = TITLE_RE.sub(lambda m: "<title>%s</title>" % H.escape("All decisions, list part %d · IMR" % i), t, count=1)
+        t = t.replace("<h1>All decisions: list</h1>", "<h1>All decisions: list, part %d of %d</h1>" % (i, len(parts)), 1)
+        nav = '<p>Decisions %d to %d. <a href="/court-decisions/d/">All parts</a>%s%s</p>' % (
+            first, last,
+            (' · <a href="/court-decisions/d/p%d/">← Part %d</a>' % (i - 1, i - 1)) if i > 1 else "",
+            (' · <a href="/court-decisions/d/p%d/">Part %d →</a>' % (i + 1, i + 1)) if i < len(parts) else "")
+        out = SITE / "court-decisions" / "d" / ("p%d" % i) / "index.html"
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(t + nav + "<ul>\n" + "".join(part) + "</ul>" + end, encoding="utf-8")
+        links.append('<li><a href="%s">Part %d: decisions %d to %d</a></li>' % (url, i, first, last))
+        urls.append(BASE + url)
+        first = last + 1
+    page.write_text(top + '<p id="cd-list-parts">The list is in %d parts.</p><ul>\n%s\n</ul>' % (len(parts), "\n".join(links)) + end,
+                    encoding="utf-8")
     sm = SITE / "sitemap.xml"
     if sm.exists():
         x = sm.read_text(encoding="utf-8")
-        add = "".join("  <url><loc>%s</loc></url>\n" % u for u in sitemap_urls if "<loc>%s</loc>" % u not in x)
+        add = "".join("  <url><loc>%s</loc></url>\n" % u2 for u2 in urls if "<loc>%s</loc>" % u2 not in x)
         if add:
             sm.write_text(x.replace("</urlset>", add + "</urlset>"), encoding="utf-8")
     return len(parts)
@@ -352,7 +351,7 @@ def split_d():
 
 def main():
     n_parts = split_all()
-    n_d = split_d()
+    n_list = split_list()
     changed = total = 0
     for p in SITE.rglob("*.html"):
         s = p.read_text(encoding="utf-8", errors="surrogateescape")
@@ -361,7 +360,7 @@ def main():
         if ch:
             p.write_text(s2, encoding="utf-8", errors="surrogateescape")
             changed += 1
-    print("seo_fixes: titles shortened on %d of %d pages; /court-decisions/all/ split into %d parts, /court-decisions/d/ into %d" % (changed, total, n_parts, n_d))
+    print("seo_fixes: titles shortened on %d of %d pages; /court-decisions/all/ split into %d parts; /court-decisions/d/ into %d" % (changed, total, n_parts, n_list))
 
 
 if __name__ == "__main__":
