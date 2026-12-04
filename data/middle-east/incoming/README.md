@@ -72,3 +72,14 @@ Descriptive only: rows record what the court or the law says, with no ranking or
   (divan-edalat.ir) refused access from outside Iran.
 - Retries the same evening: Jordan Constitutional Court (cco.gov.jo) hangs, Iraq HJC legal database blocked by
   Cloudflare, Saudi MoJ judgments portal does not load.
+
+## Round 7 (4 December 2026): Bahrain, Kuwait and Qatar
+
+Files are in `data/gcc/incoming/`; merged by `build/merge-incoming/decisions_gulf_2026_12_04.py`. All entries are status C (unverified): the holding paraphrases the court's own published principle, and the full judgment has not been read.
+
+| File | Rows | What it holds |
+|---|---|---|
+| `../../gcc/incoming/court-decisions-qa-2026-12-04.csv` | 38 | Qatar Court of Cassation rulings found through the text search of the Supreme Judiciary Council's encyclopedia (encyclop.sjc.gov.qa). 34 added; 4 skipped because the same appeal number and date are already on the site (further principles of the same ruling). |
+| `../../gcc/incoming/court-decisions-bh-cassation-2026-12-04.csv` | 101 | Bahrain Court of Cassation rulings, 1990-2025, from the Supreme Judicial Council's official collection of principles (ahkam.sjc.bh): work permits and void contracts, repatriation, domestic workers, recruitment fees, transfer between employers, residence and family visas, passports, LMRA offences, expulsion, trafficking, nationality. Rulings on nationality revocation under the terrorism law are listed in four grouped entries with descriptive wording only. |
+
+**Kuwait.** Nothing new: the Ministry of Justice legislation pages hold only laws already on the site. The Constitutional Court (ccourt.gov.kw), the Public Authority for Manpower (pam.gov.kw) and the Fatwa and Legislation Department (fatwa.gov.kw) did not open. Bahrain legislation (lloc.gov.bh, labour category) and Qatar legislation (Al Meezan) are already current on the site. Qatar Court of Appeal (ct=2) holds two labour rulings only and was not taken.
