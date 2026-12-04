@@ -130,3 +130,14 @@
   health workers and 19 advisories on seafarers in war zones, illegal recruitment, Japan's pension and Specified Skilled
   Worker rules, minimum pay abroad, destination-country rules and service on foreign employers in disciplinary cases.
   Official guidance, not legislation. Published by `build/merge-incoming/laws_ph_dmw_2026_12_05.py`.
+- `laws-id-bpk-2026-12-05b.csv`: 45 more Indonesian laws and regulations from the BPK legal database
+  (peraturan.bpk.go.id), title searches on 5 December 2026 for trafficking, migrant workers, immigration, citizenship
+  and foreigners (821 results read). Trafficking: the Palermo Protocol and ASEAN convention ratifications, the 2008
+  victim-services and task-force regulations, two women's ministry regulations and 24 provincial, district and city
+  rules from sending and border areas. Migrant workers: return coordination (2013), the protection team and the task
+  force for workers facing the death penalty (2011, 2012), the 2024 Manpower regulation on placement officers and
+  families, health-check fees (2015) and South Sulawesi's one-stop unit. Immigration and citizenship: the 2011
+  Immigration Law, its 2024 amendment and 2013 implementing regulation, the 2025 rules on supervision and
+  administrative action and on diaspora visas, the 2006 Citizenship Law, the 2022 procedure amendment and the 2023
+  rule on children with dual citizenship. Repealed rules and local levies on foreign worker permits were left out.
+  Published by `build/merge-incoming/laws_id_bpk_2026_12_05b.py`.
