@@ -2,7 +2,7 @@ database,run_by,site,kind,decisions_linked,home
 Supreme Court E-Library,Supreme Court of the Philippines,elibrary.judiciary.gov.ph,official,945,https://elibrary.judiciary.gov.ph/
 Judicial Yuan Law and Regulations Retrieving System (judgment.judicial.gov.tw),,judgment.judicial.gov.tw,official,813,https://judgment.judicial.gov.tw/
 PacLII,Pacific Islands Legal Information Institute,paclii.org,legaldb,488,http://www.paclii.org/
-"Islamabad High Court, judgments search (mis.ihc.gov.pk)",,mis.ihc.gov.pk,official,226,https://mis.ihc.gov.pk/
+"Islamabad High Court, judgments search (mis.ihc.gov.pk)",,mis.ihc.gov.pk,official,230,https://mis.ihc.gov.pk/
 "Judiciary of Malaysia, e-Judgment portal (grounds of judgment)",,efs.kehakiman.gov.my,official,217,https://efs.kehakiman.gov.my/
 "LawLibrary (Laws.Africa, South Africa); secondary, not the court's own site",,lawlibrary.org.za,secondary,183,https://lawlibrary.org.za/
 National Law Information Center (law.go.kr),,www.law.go.kr,official,179,https://www.law.go.kr/
@@ -12,6 +12,7 @@ law.go.kr (National Law Information Center),,www.law.go.kr,official,170,https://
 "Poder Judicial de Chile, Compendio Extranjería (search Rol 195237-2023)",,juris.pjud.cl,official,162,https://juris.pjud.cl/
 eLitigation,Supreme Court of Singapore,elitigation.sg,official,159,https://www.elitigation.sg/
 "Administrative Court of Thailand, judgment (PDF, Thai)",,judgement-api.admincourt.go.th,official,130,https://judgement-api.admincourt.go.th/
+"Nepal Kanoon Patrika, Supreme Court of Nepal (nkp.gov.np)",,nkp.gov.np,official,123,https://nkp.gov.np/
 "Constitutional Court of Türkiye, decisions database (official, Turkish)",,kararlarbilgibankasi.anayasa.gov.tr,official,115,https://kararlarbilgibankasi.anayasa.gov.tr/
 Nepal Kanoon Patrika (nkp.gov.np),,nkp.gov.np,official,110,https://nkp.gov.np/
 Federal Court / Federal Court of Appeal / Tax Court decisions (decisions.fct-cf.gc.ca),,decisions.fct-cf.gc.ca,official,104,https://decisions.fct-cf.gc.ca/
@@ -25,7 +26,6 @@ lawlibrary.org.za,,lawlibrary.org.za,report,59,https://lawlibrary.org.za/
 "Supreme Judiciary Council of Qatar, encyclopedia of rulings and principles (official, Arabic)",,encyclop.sjc.gov.qa,official,52,https://encyclop.sjc.gov.qa/
 Lawphil,"Arellano Law Foundation, Philippines",lawphil.net,legaldb,50,https://lawphil.net/
 "Supreme Court of the Union, Myanmar Law Reports (rcms.usc.gov.mm); site of the government in power since February 2021",,rcms.usc.gov.mm,official,49,https://rcms.usc.gov.mm/
-"Nepal Kanoon Patrika, Supreme Court of Nepal (nkp.gov.np)",,nkp.gov.np,official,49,https://nkp.gov.np/
 SeyLII (Seychelles Legal Information Institute),,www.seylii.org,official,47,https://www.seylii.org/
 ZambiaLII (Zambia),Laws.Africa with the judiciary,zambialii.org,legaldb,42,https://zambialii.org/
 HUDOC,European Court of Human Rights,hudoc.echr.coe.int,official,41,https://hudoc.echr.coe.int/
@@ -37,9 +37,9 @@ SAFLII,Southern African Legal Information Institute,saflii.org,legaldb,34,https:
 NamibLII (Namibia),Laws.Africa with the judiciary,namiblii.org,legaldb,34,https://namiblii.org/
 Supreme Federal Court jurisprudence search (jurisprudencia.stf.jus.br),,jurisprudencia.stf.jus.br,official,34,https://jurisprudencia.stf.jus.br/
 GhaLII (Ghana),,ghalii.org,official,34,https://ghalii.org/
+"Peshawar High Court, reported judgments (peshawarhighcourt.gov.pk)",,www.peshawarhighcourt.gov.pk,official,33,https://www.peshawarhighcourt.gov.pk/
 OHCHR jurisprudence database,UN Human Rights Office,juris.ohchr.org,official,31,https://juris.ohchr.org/
 Corte Constitucional,"Constitutional Court, Colombia",corteconstitucional.gov.co,official,30,https://www.corteconstitucional.gov.co/
-"Peshawar High Court, reported judgments (peshawarhighcourt.gov.pk)",,www.peshawarhighcourt.gov.pk,official,29,https://www.peshawarhighcourt.gov.pk/
 Indian Kanoon,Indian Kanoon,indiankanoon.org,legaldb,25,https://indiankanoon.org/
 "Judiciary of Brunei Darussalam, judgments (judiciary.gov.bn)",,www.judiciary.gov.bn,official,25,https://www.judiciary.gov.bn/
 africanlii.org,,africanlii.org,report,23,https://africanlii.org/
