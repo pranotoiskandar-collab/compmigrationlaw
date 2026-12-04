@@ -141,3 +141,22 @@ Same method and status rules as rounds 9 to 13.
 | 27 | none | 0 | | Qatar: almeezan.qa and the Ministry of Labour site did not load from the MacBook today. |
 | 28 | `../../gcc/incoming/laws-sa-2026-12-05.csv` | 13 | `laws_sa_2026_12_05.py` | Saudi Arabia, Ministry of Human Resources site (official guidance): Saudisation decisions of 2019-2020 (operation and maintenance contracts, markets, four regional restrictions), rules on domestic-worker disputes and contracts, the Ajeer outsourcing rules, recruitment advertising and penalties, the national equality policy. Kuwait Constitutional Court still returned nothing; the Saudi laws portal (laws.boe.gov.sa) did not load. |
 | 29 | none | 0 | | Türkiye Constitutional Court: the decisions database opens, but keyword searches still hang ("Yükleniyor"). |
+
+## GCC rounds G1 to G10 (5 December 2026)
+
+Same method and status rules as rounds 20 to 29. All rows go into the Gulf laws table (`data/gcc/domestic-laws.csv` and
+`site/gcc/gcc-data.js`) with checked = "no". Files are in `../../gcc/incoming/`.
+
+| Round | File | Rows | Merged by | What it holds |
+|---|---|---|---|---|
+| G1 | `laws-bh-2026-12-05b.csv` | 29 | `laws_bh_2026_12_05b.py` | Bahrain, lloc.gov.bh (official), keyword searches: family visas and residence of foreign workers' families (2007 and amendments), work permit and family residence fees (2008 and amendments to 2025), the 2015 grace period to regularise status, worker transfer (2001, 2002), contracts with suppliers of foreign workers (1976, 1977), the 1970 work permit decision, foreign artists (1991), the 2005 model contract for domestic workers, medical fitness of foreign workers (2007), repatriation of a deceased worker (2007), amendments to the 1965 Aliens Act (1980, 1986), the 1963 Nationality Law with 2014 and 2019 amendments and a 2016 implementing decision, trafficking committees and shelters (2008, 2010, 2025). Pre-2006 decisions are noted as possibly replaced. |
+| G2 | `laws-bh-2026-12-05c.csv` | 3 | `laws_bh_2026_12_05c.py` | Bahrain, treaties section of lloc.gov.bh: decrees and a law accepting ILO Conventions 105, 111 and 155. The keyword search in this section returned results for only a few terms; no bilateral labour agreement was found. |
+| G3 | `laws-om-2026-12-05b.csv` | 4 | `laws_om_2026_12_05b.py` | Oman, mjla.gov.om (official): ROP Decision 157/2026 on Royal Oman Police service fees; Ministry of Labour decisions on model work rules (619/2024), model penalty rules (618/2024) and remote work (523/2025). |
+| G4 | `laws-ae-2026-12-05.csv` | 9 | `laws_ae_2026_12_05.py` | UAE, uaelegislation.gov.ae (official): medical examination of arrivals (2008) and its fees (2025), ICP service fees and fines (2022), Federal Decree-Law 14/2021 establishing ICP, internal work permits (2010), the national committee on human trafficking (2025), the 2005 Supreme Council decision on stateless persons, penalties tied to Emirati Talent Competitiveness Council initiatives (2025). |
+| G5 | none | 0 | | Kuwait: the Official Gazette site (kuwaitalyawm.media.gov.kw) loads, but its lists show only numbers and dates, and the title search returned nothing; the Public Authority for Manpower site did not load. |
+| G6 | none | 0 | | Qatar: almeezan.qa still did not load. |
+| G7 | none | 0 | | Saudi Arabia: laws.boe.gov.sa still did not load; the Ministry of Human Resources lists were covered in round 28. |
+| G8 | none | 0 | | GCC Secretariat (gcc-sg.org): the unified laws and agreements pages list nothing on labour or migration; the Gulf legislation platform (legislations.gcc-sg.org) did not load. |
+| G9-G10 | none | 0 | | Follow-ups: Bahrain duplicates checked against existing rows (Decision 4/2014, Aliens Act 1965 already in the table). |
+
+Gulf laws on the branch: 239 -> 284.
