@@ -12,6 +12,10 @@ Round 2 (same day, evening): MalawiLII, LesLII, ZambiaLII, TanzLII and NamibLII 
 more African Commission decisions hosted on TanzLII (regional.txt). SierraLII and ZanzibarLII gave nothing relevant;
 the Ethiopian parliament's published-laws page and NigeriaLII legislation listing did not give usable lists.
 
+Round 3 (same evening): Botswana laws from the official e-Laws portal (Attorney General's Chambers) added to laws.tsv;
+Liberia from the LiberLII Supreme Court case lists (search is broken there; titles screened) in other.tsv. Juricaf
+(francophone supreme courts) blocked the browser after the first queries, so nothing from it.
+
 Output:
   data/africa/incoming/court-decisions-2026-12-04.csv
   data/africa/incoming/laws-2026-12-04.csv
@@ -197,6 +201,16 @@ def main():
             country="NG", region="africa", date=r["date"], citation=r["citation"], branch="private", status="C",
             sources=r["url"], source_tier="LII (secondary)", site_status="new",
             note=f"Unverified (AI-gathered from the NigeriaLII search listing on {TODAY}; judgment not yet read). Issue: {r['issue']}"), r["url"])
+
+    # Other national courts (round 3): Liberia via LiberLII case lists
+    for r in csv.DictReader(open(RAW / "other.tsv", encoding="utf-8"), delimiter="\t"):
+        party = r["name"].split(" v ")[0]
+        add(dict.fromkeys(DEC_COLS, "") | dict(
+            id=f"af-{r['country'].lower()}-{slug(party)[:40].strip('-')}-{r['date'][:4]}", name=r["name"], court=r["court"],
+            tier="national", forum="destination", level="apex" if "Supreme" in r["court"] else "first",
+            country=r["country"], region="africa", date=r["date"], citation=r["citation"],
+            branch=branch(r["name"], "", r["issue"]), status="C", sources=r["url"], source_tier=r["tier"], site_status="new",
+            note=f"Unverified (AI-gathered from the {r['portal']} on {TODAY}; judgment not yet read). Issue: {r['issue']}"), r["url"])
 
     # Regional and historic regional courts hosted on ULII / AfricanLII
     for line in open(RAW / "regional.txt", encoding="utf-8"):
