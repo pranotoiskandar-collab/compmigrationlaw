@@ -112,7 +112,7 @@
       "<p>" + esc(t(d.plain, d.plain_id)) + "</p>" +
       (c ? '<p class="cd-pills">' + aipill(t("Unchecked candidate: not yet verified", "Kandidat belum diperiksa: belum diverifikasi"), "s-C") + "</p>" :
         (d.q ? '<p><b>' + esc(t("Question", "Pertanyaan")) + ".</b> " + esc(t(d.q, d.q_id)) + "</p>" : "") +
-        (d.held ? '<p><b>' + esc(t("Decided", "Diputuskan")) + ".</b> " + esc(d.held) + "</p>" : "") +
+        (d.held ? '<p><b>' + esc(t("Decided", "Diputuskan")) + ".</b> " + esc(t(d.held, d.held_id)) + "</p>" : "") +
         '<p class="cd-pills">' + pill(t(OUT[d.outcome][0], OUT[d.outcome][1]), "o-" + d.outcome) + pill(t("After: ", "Sesudahnya: ") + t(FOL[d.follow][0], FOL[d.follow][1]), "f-" + d.follow) + aipill(t("Unverified: being checked", "Belum diverifikasi: sedang diperiksa"), "s-S") + "</p>") +
       '<p class="cd-flab">' + esc(t("Sources", "Sumber")) + '</p><ul class="cd-srcl">' + d.src.map(function (s) { return '<li><a href="' + esc(s.u) + '" rel="noopener">' + esc(s.t) + "</a></li>"; }).join("") + "</ul>" + lawsBlock(d) +
       '<p class="cd-ract"><a href="#d/' + esc(d.id) + '" data-open="' + esc(d.id) + '">' + esc(t("Open the full page", "Buka halaman lengkap")) + "</a>" +
@@ -378,7 +378,7 @@
       row(t("Date and citation", "Tanggal dan sitasi"), function (d) { return esc(fdate(d.date)) + "<br>" + esc(d.cite); }) +
       row(t("Sector", "Sektor"), function (d) { return esc(d.sector); }) +
       row(t("Question", "Pertanyaan"), function (d) { return esc(t(d.q, d.q_id)); }) +
-      row(t("What the court decided", "Apa yang diputuskan"), function (d) { return esc(d.held); }) +
+      row(t("What the court decided", "Apa yang diputuskan"), function (d) { return esc(t(d.held, d.held_id)); }) +
       row(t("Outcome", "Hasil"), function (d) { return pill(t(OUT[d.outcome][0], OUT[d.outcome][1]), "o-" + d.outcome); }) +
       row(t("What happened next", "Apa yang terjadi sesudahnya"), function (d) { return pill(t(FOL[d.follow][0], FOL[d.follow][1]), "f-" + d.follow); }) +
       row(t("Arguments", "Argumen"), function (d) { return d.args.map(function (x) { var a = argOf[x.a]; return esc(t(a.en, a.id)) + " — <b>" + esc(x.ok ? t("accepted", "diterima") : t("rejected", "ditolak")) + "</b>"; }).join("<br>") || "—"; }) +
@@ -421,8 +421,8 @@
       '<p class="cd-court">' + esc(d.court) + " · " + esc(fdate(d.date)) + " · " + esc(d.cite) + "</p>" +
       '<p class="cd-pills">' + pill(t(OUT[d.outcome][0], OUT[d.outcome][1]), "o-" + d.outcome) + pill(t("After: ", "Sesudahnya: ") + t(FOL[d.follow][0], FOL[d.follow][1]), "f-" + d.follow) + (d.status === "P" ? pill(t("Checked against the judgment", "Diperiksa dengan teks putusan"), "s-P") : aipill(t("Unverified: summary pre-written by AI from secondary sources, being checked against the judgment", "Belum diverifikasi: ringkasan ditulis lebih dahulu oleh AI dari sumber sekunder, sedang diperiksa dengan teks putusan"), "s-" + d.status)) + "</p>" +
       '<div class="cd-plain"><h3>' + esc(t("In plain language", "Dalam bahasa sederhana")) + "</h3><p>" + esc(t(d.plain, d.plain_id)) + "</p></div>" +
-      '<div class="g-grid2"><div><h3 class="g-h4">' + esc(t("Question", "Pertanyaan")) + "</h3><p>" + esc(t(d.q, d.q_id)) + '</p><h3 class="g-h4">' + esc(t("What the court decided", "Apa yang diputuskan")) + "</h3><p>" + esc(d.held) + "</p>" +
-      (ID() ? '<p class="g-note">Ringkasan putusan ini dalam bahasa Inggris.</p>' : "") +
+      '<div class="g-grid2"><div><h3 class="g-h4">' + esc(t("Question", "Pertanyaan")) + "</h3><p>" + esc(t(d.q, d.q_id)) + '</p><h3 class="g-h4">' + esc(t("What the court decided", "Apa yang diputuskan")) + "</h3><p>" + esc(t(d.held, d.held_id)) + "</p>" +
+      (ID() && d.held && !d.held_id ? '<p class="g-note">Ringkasan putusan ini dalam bahasa Inggris.</p>' : "") +
       '<h3 class="g-h4">' + esc(t("Arguments made for the worker side", "Argumen untuk pihak pekerja")) + "</h3><ul>" + argl + "</ul>" +
       ((d.tools || []).length ? '<h3 class="g-h4">' + esc(t("Reasoning tools", "Alat penalaran")) + '</h3><ul>' + d.tools.map(function (k) { var x = toolOf[k]; return x ? "<li><b>" + esc(t(x.en, x.id)) + "</b>: " + esc(t(x.def, x.def_id)) + ' <span class="g-mono">(' + esc(x.ch) + ")</span></li>" : ""; }).join("") + '</ul><p class="g-note" style="margin-top:0">' + esc(t("Coded by rule from the arguments and the wording of the holding, with AI assistance; to be confirmed against the judgment.", "Dikodekan menurut aturan dari argumen dan rumusan putusan, dengan bantuan AI; perlu dikonfirmasi dengan teks putusan.")) + "</p>" : "") +
       (function () { var C = comparators(d); return C.length ? '<h3 class="g-h4">' + esc(t("Comparators from liberal jurisdictions", "Pembanding dari yurisdiksi liberal")) + '</h3><p class="g-note" style="margin-top:0">' + esc(t("The closest decisions on the same question from the European Court of Human Rights and from national courts of liberal democracies such as Canada, the UK, the US, Australia and New Zealand, for comparison.", "Putusan terdekat untuk pertanyaan yang sama dari Mahkamah HAM Eropa dan dari pengadilan nasional negara demokrasi liberal seperti Kanada, Inggris, AS, Australia, dan Selandia Baru, sebagai pembanding.")) + "</p><ul>" + C.map(function (c) { var e = c[1]; return '<li><span class="cd-flab">' + esc(c[0]) + '</span><br><a href="#d/' + esc(e.id) + '" data-open="' + esc(e.id) + '">' + esc(e.name) + "</a> (" + esc(year(e)) + "): " + pill(t(OUT[e.outcome][0], OUT[e.outcome][1]), "o-" + e.outcome) + ' <button type="button" class="cd-link" data-addcmp2="' + esc(d.id) + "|" + esc(e.id) + '">' + esc(t("Compare side by side", "Bandingkan berdampingan")) + "</button></li>"; }).join("") + "</ul>" : ""; })() + "</div>" +
