@@ -391,8 +391,8 @@ SLIDE_CSS = (
     ".imr-slides .dots button::before{content:'';width:8px;height:8px;border-radius:50%;border:1px solid #8F4422}"
     ".imr-slides .dots button[aria-current=true]::before{background:#8F4422}"
     "@media (prefers-reduced-motion:reduce){.imr-slides .sl img{transition:none}}"
-    ".imr-ink{margin:48px 0 0;line-height:0;background:#F7F0E3}"
-    ".imr-ink img{display:block;width:100%;height:90px;height:clamp(90px,12vw,170px);object-fit:cover;object-position:center bottom}"
+    ".imr-ink{margin:48px 0 0}"
+    ".imr-ink{height:90px;height:clamp(90px,12vw,170px);background:#F7F0E3 url(/images/ink/hills-ink.svg) center bottom/cover no-repeat}"
     "</style>"
 )
 SLIDE_JS = r"""<script>(function(){var f=document.currentScript.previousElementSibling;if(!f||!f.classList.contains('imr-slides'))return;
@@ -400,8 +400,8 @@ var im=f.querySelectorAll('.sl img'),cap=f.querySelector('.cap'),cr=f.querySelec
 rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 function lang(){return (document.documentElement.lang||'en').slice(0,2)==='id'?'id':'en'}
 function load(k){var g=im[k];if(g&&!g.getAttribute('src')){g.srcset=g.dataset.srcset;g.src=g.dataset.src}}
-function show(k){im[i].classList.remove('on');ds[i].removeAttribute('aria-current');i=(k+im.length)%im.length;load(i);load(i+1);
-im[i].classList.add('on');ds[i].setAttribute('aria-current','true');cap.textContent=im[i].dataset[lang()];cr.href=im[i].dataset.href}
+function show(k){im[i].classList.remove('on');im[i].setAttribute('aria-hidden','true');ds[i].removeAttribute('aria-current');i=(k+im.length)%im.length;load(i);load(i+1);
+im[i].classList.add('on');im[i].removeAttribute('aria-hidden');ds[i].setAttribute('aria-current','true');cap.textContent=im[i].dataset[lang()];cr.href=im[i].dataset.href}
 function go(){clearInterval(t);if(!rm)t=setInterval(function(){if(!paused&&!document.hidden)show(i+1)},7000)}
 ds.forEach(function(b,k){b.onclick=function(){show(k);go()}});
 f.onmouseenter=function(){paused=true};f.onmouseleave=function(){paused=false};
@@ -413,12 +413,14 @@ def slides_html():
     for k, (n, en, idn, f) in enumerate(SLIDES):
         big, small = f"/images/cianjur-warm/{n}.jpg", f"/images/cianjur-warm/{n}-1000.jpg"
         srcset = f"{small} 1000w, {big} 2000w"
-        common = (f'alt="" width="2000" height="500" decoding="async" sizes="100vw" '
+        # Each photo is described by its caption (Bing and screen readers ask for alt text); lang.js
+        # shows the Indonesian caption from tools/publish/id-extra.json. Only the photo on show is read out.
+        common = (f'alt="{en}" width="2000" height="500" decoding="async" sizes="100vw" '
                   f'data-en="{en}" data-id="{idn}" data-href="{COMMONS}{f}"')
         if k == 0:
             imgs.append(f'<img class="on" src="{big}" srcset="{srcset}" {common}>')
         else:
-            imgs.append(f'<img data-src="{big}" data-srcset="{srcset}" loading="lazy" {common}>')
+            imgs.append(f'<img data-src="{big}" data-srcset="{srcset}" loading="lazy" aria-hidden="true" {common}>')
         dots.append(f'<button type="button" aria-label="Photo {k + 1} of {len(SLIDES)}"' + (' aria-current="true"' if k == 0 else "") + "></button>")
     n, en, idn, f = SLIDES[0]
     return ('<figure class="imr-band imr-slides" aria-label="Old photographs of Cianjur, where IMR was founded">'
@@ -428,7 +430,8 @@ def slides_html():
             '<span class="dots">' + "".join(dots) + "</span></figcaption></figure>" + SLIDE_JS)
 
 
-INK_BAND = '<figure class="imr-ink" aria-hidden="true"><img src="/images/ink/hills-ink.svg" alt="" width="2400" height="340" loading="lazy" decoding="async"></figure>\n'
+# Purely decorative, so it is a CSS background rather than an <img> (an empty alt counts as "missing" in Bing).
+INK_BAND = '<div class="imr-ink" aria-hidden="true"></div>\n'
 
 
 def warm_banner(html):

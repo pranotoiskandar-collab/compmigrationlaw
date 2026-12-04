@@ -602,11 +602,11 @@ open(lp, 'w', encoding='utf-8').write(s)
 
 # ---------------------------------------------------------------- links from existing pages
 ap = os.path.join(SITE, 'court-decisions', 'all', 'index.html'); s = open(ap, encoding='utf-8').read()
-s = re.sub(r' <a class="sp-cl" href="[^"]*">[^<]*</a>', '', s)
+# Remove the old links first (whatever attributes they carry), so a rebuild never adds a second copy.
+s = re.sub(r' <a class="sp-cl"[^>]*>[^<]*</a>', '', s)
 for c in COUNTRIES:
     a = re.sub(r'\W+', '-', cn(c).lower())
-    s = re.sub(r'(<h2 id="c-%s">.*?)(</h2>)' % re.escape(a), lambda m: m.group(1) + ' <a class="sp-cl" href="%s">Laws, treaties and corridors for %s →</a>' % (u_country(c, 'en'), E(cn(c))) + m.group(2), s, count=1)
-s = s.replace('<a class="sp-cl" ', '<a class="sp-cl" style="font-size:15px;font-weight:400;margin-left:8px" ')
+    s = re.sub(r'(<h2 id="c-%s">.*?)(</h2>)' % re.escape(a), lambda m: m.group(1) + ' <a class="sp-cl" style="font-size:15px;font-weight:400;margin-left:8px" href="%s">Laws, treaties and corridors for %s →</a>' % (u_country(c, 'en'), E(cn(c))) + m.group(2), s, count=1)
 open(ap, 'w', encoding='utf-8').write(s)
 
 dp = os.path.join(SITE, 'databases', 'index.html'); s = open(dp, encoding='utf-8').read()

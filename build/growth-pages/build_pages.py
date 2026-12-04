@@ -8,6 +8,7 @@ missing the page says it is being collected. Nothing is estimated.
 import collections
 import json
 import pathlib
+import re
 import shutil
 import sys
 
@@ -256,7 +257,7 @@ def materials():
             if jpg.exists():
                 from PIL import Image
                 w, h = Image.open(jpg).size
-                thumb = f'<a href="/materials/files/teaching/{pdf.name}"><img class="gp-thumb" src="/materials/files/teaching/{jpg.name}" alt="" width="{w}" height="{h}" loading="lazy"></a>'
+                thumb = f'<a href="/materials/files/teaching/{pdf.name}"><img class="gp-thumb" src="/materials/files/teaching/{jpg.name}" alt="{esc(title_en)}" width="{w}" height="{h}" loading="lazy"></a>'
             word = f'<a class="gp-btn ghost" href="/materials/files/teaching/{docx.name}" download data-noi18n>Word</a>' if docx.exists() else ""
             cards.append(f'<div class="gp-card">{thumb}<h3>{tr(title_en, title_id)}</h3><p>{tr(text_en, text_id)}</p>'
                          f'<p class="gp-meta" data-noi18n>Bahasa Indonesia · PDF, {pdf.stat().st_size / 1e6:.1f} MB · CC BY 4.0</p>'
@@ -273,7 +274,7 @@ def materials():
         if jpg.exists():
             from PIL import Image
             w, h = Image.open(jpg).size
-        return (f'<div class="gp-card"><a href="/materials/files/{name}"><img class="gp-thumb" src="/materials/files/{name.replace(".pdf", ".jpg")}" alt="" width="{w}" height="{h}" loading="lazy"></a>'
+        return (f'<div class="gp-card"><a href="/materials/files/{name}"><img class="gp-thumb" src="/materials/files/{name.replace(".pdf", ".jpg")}" alt="{esc(re.sub(r'<[^>]+>', '', title))}" width="{w}" height="{h}" loading="lazy"></a>'
                 f'<h3>{title}</h3><p>{text}</p><p class="gp-meta" data-noi18n>{lang_label} · {size(name)}</p>'
                 f'<a class="gp-btn" href="/materials/files/{name}" download>{tr("Download", "Unduh")}</a></div>')
 

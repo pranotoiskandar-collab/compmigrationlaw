@@ -33,7 +33,7 @@ window.SITE_I18N={"id":{"4,516 court decisions on migrant workers, from 105 coun
   function roots() { return CLINIC ? [].slice.call(document.querySelectorAll('nav, footer, .imr-lang')) : [document.body]; }
   function skip(el) { return !el || el.closest('script,style,textarea,[data-noi18n]') || (CLINIC && !el.closest('nav, footer, .imr-lang')); }
   function skipA(el) { return !el || el.closest('script,style,[data-noi18n]') || (CLINIC && !el.closest('nav, footer, .imr-lang')); }
-  var ATTRS = ['placeholder', 'aria-label', 'title'];
+  var ATTRS = ['placeholder', 'aria-label', 'title', 'alt'];
   function trNode(n) {
     if (skip(n.parentElement)) return;
     if (n._s == null) { if (LANG === 'en') return; n._s = n.nodeValue; }
@@ -52,7 +52,7 @@ window.SITE_I18N={"id":{"4,516 court decisions on migrant workers, from 105 coun
     if (root.nodeType !== 1 || skipA(root)) return;
     var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), n;
     while ((n = w.nextNode())) trNode(n);
-    trEl(root); root.querySelectorAll('[placeholder],[aria-label],[title]').forEach(function (e) { if (!skipA(e)) trEl(e); });
+    trEl(root); root.querySelectorAll('[placeholder],[aria-label],[title],[alt]').forEach(function (e) { if (!skipA(e)) trEl(e); });
   }
   var busy = false;
   var mo = new MutationObserver(function (ms) {
@@ -85,7 +85,13 @@ window.SITE_I18N={"id":{"4,516 court decisions on migrant workers, from 105 coun
     if (!clinicOther()) document.documentElement.lang = LANG;
     busy = true;
     roots().forEach(walk);
-    if (!CLINIC && TITLE != null) document.title = tr(TITLE);
+    if (!CLINIC && TITLE != null) {
+      // Titles are shortened for search engines at publish time (tools/seo_fixes.py); the full title in
+      // data-full is what the dictionary knows, so use it when the short one has no translation.
+      var tt = tr(TITLE), te = document.querySelector('title[data-full]');
+      if (tt === TITLE && te && LANG !== 'en') { var ft = tr(te.getAttribute('data-full')); if (ft !== te.getAttribute('data-full')) tt = ft; }
+      document.title = tt;
+    }
     busy = false;
     note(); paintSwitch();
   }
