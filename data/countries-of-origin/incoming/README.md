@@ -93,3 +93,9 @@
   Overseas Worker Identification Card rules and fees, pre-departure orientation. Type "guidance"; the site is run by
   the government in power since February 2021. News items, a warning naming two agencies, and lists of names were left
   out. Script `build/merge-incoming/laws_mm_mol_2026_12_04b.py`.
+- `laws-id-jdih-bp2mi-2026-12-04.csv` (4 Dec 2026, evening): 11 regulations of the former migrant worker agency
+  (BP2MI 2021-2023, BNP2TKI 2010-2015) that JDIH KP2MI still shows as in force (list "Peraturan Kepala BP2MI", 144 items
+  read): computerised protection system, volunteer communities, assistance to workers in distress, Nunukan border
+  placement, one-stop services, service standards, pre-departure briefing, seafarers and fishing crew on foreign ships,
+  overseas job exchange. Repealed items and internal administration rules were left out. Script
+  `build/merge-incoming/laws_id_jdih_bp2mi_2026_12_04.py`.
