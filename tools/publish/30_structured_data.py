@@ -157,6 +157,7 @@ SAME_AS = [
     "https://www.linkedin.com/in/theimrofficial/",
     "https://www.instagram.com/theimr.official/",
     "https://x.com/theimrofficial",
+    "https://www.facebook.com/profile.php?id=61596901794349",
 ]
 
 
