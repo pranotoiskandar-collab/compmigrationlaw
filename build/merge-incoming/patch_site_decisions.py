@@ -23,7 +23,7 @@ E = html.escape
 J = (CD / "cd.js").read_text(encoding="utf-8")
 EXTRA = {"MO": ["Macau", "Makau"], "GH": ["Ghana", "Ghana"], "UG": ["Uganda", "Uganda"], "EG": ["Egypt", "Mesir"], "MM": ["Myanmar", "Myanmar"],
          # 2026-11-20 round (Pacific, UN treaty bodies)
-         "NR": ["Nauru", "Nauru"], "FJ": ["Fiji", "Fiji"], "VU": ["Vanuatu", "Vanuatu"], "UZ": ["Uzbekistan", "Uzbekistan"],
+         "NR": ["Nauru", "Nauru"], "KI": ["Kiribati", "Kiribati"], "CK": ["Cook Islands", "Kepulauan Cook"], "FJ": ["Fiji", "Fiji"], "VU": ["Vanuatu", "Vanuatu"], "UZ": ["Uzbekistan", "Uzbekistan"],
          "LY": ["Libya", "Libya"],
          # 2026-12-02 Americas round
          "HN": ["Honduras", "Honduras"], "GT": ["Guatemala", "Guatemala"], "SV": ["El Salvador", "El Salvador"],
