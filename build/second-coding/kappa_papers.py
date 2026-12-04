@@ -4,12 +4,13 @@ Usage:
   python3 build/second-coding/kappa_papers.py KEYS_DIR RETURNED_DIR [PAGES_ANSWER_KEY.csv]
   python3 build/second-coding/kappa_papers.py --selftest     (synthetic data; checks the arithmetic only)
 
-KEYS_DIR holds answer-key-court.csv, answer-key-dw.csv and assignment.csv. RETURNED_DIR holds the
+KEYS_DIR holds answer-key-court.csv, answer-key-dw.csv and assignment.csv (or assignment-v2.csv from
+add_coders.py, which is preferred when present). RETURNED_DIR holds the
 coders' returned workbooks (any file name ending .xlsx; the coder is read from the Read me title).
 
 Two comparisons are reported, and they mean different things:
-  IMR vs second coder   the published code against an independent person who coded blind (primary
-                        coder only, so each item counts once).
+  IMR vs second coder   the published code against an independent person who coded blind (the first
+                        listed coder who returned the item, so each item counts once).
   coder vs coder        two second coders on the overlap items: agreement between two people.
 For each: n (items both coded, 'unclear', blanks and items marked 'seen' left out), raw agreement,
 Cohen's kappa, quadratic-weighted kappa for the ordered 0/1/2 codes, and a bootstrap 95% interval
@@ -62,16 +63,52 @@ def line(label, pairs, ordinal=False, cats=None):
     return f"| {label}{flag} | {n} | {agr:.0%} | {f(k)} | {cis} | {f(kw) if ordinal else ''} |"
 
 
+# Indonesian-language sheets (Bambang Suryowidodo, 4 Dec 2026): dropdown values, tab names and headers
+ID_VALUES = {"pidana": "criminal", "perdata": "private", "administrasi": "administrative", "konstitusional": "constitutional",
+             "menang": "won", "kalah": "lost", "nasihat": "advisory", "dilaksanakan": "carried", "sebagian": "partly",
+             "tidak dilaksanakan": "not", "tidak diketahui": "unknown", "tidak ada": "none", "ya": "yes", "tidak": "no",
+             "tidak jelas": "unclear"}
+ID_TABS = {"Putusan pengadilan": "Court decisions", "Pekerja rumah tangga": "Domestic workers", "Halaman perbandingan": "Comparison pages",
+           "Baca dulu": "Read me"}
+ID_HEAD = {"Butir": "Item", "Jenis perkara": "Type of case", "Hasil bagi pihak migran": "Outcome for migrant side",
+           "Yang terjadi sesudahnya": "What happened afterwards", "Tahap 1 perekrutan": "Stage 1 recruitment",
+           "Tahap 2 keberangkatan": "Stage 2 leaving", "Tahap 3 bekerja di luar negeri": "Stage 3 working abroad",
+           "Tahap 4 pindah atau kehilangan pekerjaan": "Stage 4 changing or losing job",
+           "Tahap 5 kepulangan dan sesudahnya": "Stage 5 return and after",
+           "Argumen (kode=1 diterima, kode=0 ditolak)": "Arguments (code=1 accepted, code=0 rejected)",
+           "Catatan atau keraguan": "Notes or doubts", "Menit yang dipakai": "Minutes spent", "Kode anda": "Your code"}
+
+
 def norm(v):
     v = "" if v is None else str(v).strip().lower()
-    return v[:-2] if v.endswith(".0") else v
+    v = v[:-2] if v.endswith(".0") else v
+    return ID_VALUES.get(v, v)
+
+
+ARG_CODES, ARG_MAP, UNKNOWN = set(), {}, Counter()
+
+
+def load_arg_codes(returned):
+    """Argument codes from the public codebook, plus RETURNED_DIR/argument-map.csv (columns written,code)
+    for labels a coder typed instead of a code (for example 'international law application')."""
+    f = Path(__file__).resolve().parents[2] / "data/court-decisions/argument-codes.csv"
+    if f.exists():
+        ARG_CODES.update(r["code"].strip().lower() for r in csv.DictReader(open(f, encoding="utf-8")))
+    m = Path(returned) / "argument-map.csv"
+    if m.exists():
+        for r in csv.DictReader(open(m, encoding="utf-8")):
+            ARG_MAP[r["written"].strip().lower()] = r["code"].strip().lower()
 
 
 def args_map(s):
     out = {}
     for part in str(s or "").replace(",", ";").split(";"):
         if "=" in part:
-            k, v = part.split("=", 1); out[k.strip().lower()] = v.strip()[:1]
+            k, v = part.split("=", 1); k = k.strip().lower(); k = ARG_MAP.get(k, k)
+            if ARG_CODES and k not in ARG_CODES:
+                UNKNOWN[k] += 1  # not a code: listed in the report for a person to map, never scored
+                continue
+            out[k] = v.strip()[:1]
     return out
 
 
@@ -80,12 +117,15 @@ def read_returned(folder):
     got = defaultdict(dict)  # coder -> item -> dict
     for p in sorted(Path(folder).glob("*.xlsx")):
         wb = load_workbook(p, data_only=True)
-        title = str(wb["Read me"]["A1"].value or "")
+        for t in wb.sheetnames:
+            if t in ID_TABS:
+                wb[t].title = ID_TABS[t]
+        title = str(wb["Read me"]["A1"].value or "").replace("lembar kerja untuk", "worksheet for")
         coder = title.split("worksheet for", 1)[-1].strip() or p.stem
         for name in ("Court decisions", "Domestic workers", "Comparison pages"):
             if name not in wb.sheetnames:
                 continue
-            ws = wb[name]; head = [c.value for c in ws[1]]
+            ws = wb[name]; head = [ID_HEAD.get(c.value, c.value) for c in ws[1]]
             for row in ws.iter_rows(min_row=2, values_only=True):
                 if row[0]:
                     got[coder][row[0]] = dict(zip(head, row))
@@ -102,16 +142,16 @@ def analyse(court_key, dw_key, pages_key, assign, got):
         for it in items:
             coders = assign.get(it, [])
             if mode == "imr":
-                if not coders or it not in got.get(coders[0], {}):
+                # the first listed coder who returned the item, so each item counts once
+                back = [c for c in coders if it in got.get(c, {}) and not seen(got[c][it])]
+                if not back:
                     continue
-                r = got[coders[0]][it]
-                if seen(r):
-                    continue
-                a, b = getter_ours(key[it]), getter_coder(r)
+                a, b = getter_ours(key[it]), getter_coder(got[back[0]][it])
             else:
-                if len(coders) < 2 or any(it not in got.get(c, {}) for c in coders[:2]):
+                back = [c for c in coders if it in got.get(c, {}) and not seen(got[c][it])]
+                if len(back) < 2:
                     continue
-                r1, r2 = got[coders[0]][it], got[coders[1]][it]
+                r1, r2 = got[back[0]][it], got[back[1]][it]
                 a, b = getter_coder(r1), getter_coder(r2)
             if a in ("", "unclear", "none_given") or b in ("", "unclear", "none_given"):
                 continue
@@ -140,15 +180,17 @@ def analyse(court_key, dw_key, pages_key, assign, got):
         for it in items:
             coders = assign.get(it, [])
             if mode == "imr":
-                if not coders or it not in got.get(coders[0], {}) or seen(got[coders[0]][it]):
+                back = [c for c in coders if it in got.get(c, {}) and not seen(got[c][it])]
+                if not back:
                     continue
-                A, B = args_map(court_key[it]["arguments"]), args_map(got[coders[0]][it].get(col))
+                A, B = args_map(court_key[it]["arguments"]), args_map(got[back[0]][it].get(col))
                 if not court_key[it]["arguments"] or not B:
                     continue
             else:
-                if len(coders) < 2 or any(it not in got.get(c, {}) for c in coders[:2]):
+                back = [c for c in coders if it in got.get(c, {}) and not seen(got[c][it])]
+                if len(back) < 2:
                     continue
-                A, B = args_map(got[coders[0]][it].get(col)), args_map(got[coders[1]][it].get(col))
+                A, B = args_map(got[back[0]][it].get(col)), args_map(got[back[1]][it].get(col))
                 if not A or not B:
                     continue
             for code in set(A) | set(B):
@@ -179,12 +221,31 @@ def analyse(court_key, dw_key, pages_key, assign, got):
     return "\n".join(rep), dis
 
 
+def progress(assign, got):
+    """Per coder: items on the sheet, items with a code, 'unclear', 'seen', median minutes."""
+    rows = ["\n## Progress per coder\n", "| Coder | Items | Coded | Unclear | Seen | Median minutes |", "|---|---|---|---|---|---|"]
+    cols = ("Type of case", "Your code")
+    for coder in sorted({c for cs in assign.values() for c in cs}):
+        mine = [it for it, cs in assign.items() if coder in cs]
+        rs = [got.get(coder, {}).get(it) for it in mine]
+        coded = [r for r in rs if r and any(norm(r.get(c)) for c in cols)]
+        unclear = sum(1 for r in coded if "unclear" in (norm(r.get(c)) for c in cols))
+        seenn = sum(1 for r in coded if "seen" in norm(r.get("Notes or doubts")))
+        mins = sorted(float(r["Minutes spent"]) for r in coded if str(r.get("Minutes spent") or "").replace(".", "", 1).isdigit())
+        med = f"{mins[len(mins) // 2]:.0f}" if mins else ""
+        rows.append(f"| {coder} | {len(mine)} | {len(coded)} | {unclear} | {seenn} | {med} |")
+    return "\n".join(rows) + "\n"
+
+
 def load_keys(kd, pk):
     rd = lambda p: {r["item"]: r for r in csv.DictReader(open(p, encoding="utf-8"))}
     court, dw = rd(Path(kd) / "answer-key-court.csv"), rd(Path(kd) / "answer-key-dw.csv")
     assign = {}
-    for r in csv.DictReader(open(Path(kd) / "assignment.csv", encoding="utf-8")):
-        assign[r["item"]] = [c for c in (r["primary_coder"], r["overlap_coder"]) if c]
+    af = Path(kd) / "assignment-v2.csv"
+    af = af if af.exists() else Path(kd) / "assignment.csv"
+    for r in csv.DictReader(open(af, encoding="utf-8")):
+        extra = [c.strip() for c in (r.get("extra_coders") or "").split(";") if c.strip()]
+        assign[r["item"]] = [c for c in (r["primary_coder"], r["overlap_coder"]) if c] + extra
     pages = rd(pk) if pk else {}
     return court, dw, pages, assign
 
@@ -197,6 +258,10 @@ def selftest():
     assert kappa([("1", "1"), ("2", "2"), ("0", "0")]) == 1.0
     kw = kappa([("0", "1"), ("1", "2"), ("2", "2"), ("0", "0")], True, ["0", "1", "2"])
     assert kw > kappa([("0", "1"), ("1", "2"), ("2", "2"), ("0", "0")], cats=["0", "1", "2"])
+    ARG_CODES.update({"status", "equality"}); ARG_MAP["international law application"] = "status"
+    assert args_map("status=1; Equality=0; made up=1") == {"status": "1", "equality": "0"} and UNKNOWN["made up"] == 1
+    assert args_map("international law application=1") == {"status": "1"}
+    ARG_CODES.clear(); ARG_MAP.clear(); UNKNOWN.clear()
     print("selftest passed: kappa", round(k, 2), "weighted", round(kw, 2), "(synthetic numbers, not results)")
 
 
@@ -204,8 +269,14 @@ if __name__ == "__main__":
     if sys.argv[1:] == ["--selftest"]:
         selftest(); sys.exit()
     court, dw, pages, assign = load_keys(sys.argv[1], sys.argv[3] if len(sys.argv) > 3 else None)
+    load_arg_codes(sys.argv[2])
     got = read_returned(sys.argv[2])
     report, dis = analyse(court, dw, pages, assign, got)
+    report = progress(assign, got) + report
+    if UNKNOWN:
+        report += ("\n\n## Argument labels that are not codes (left out of the scores)\n\nMap each to a code in "
+                   "RETURNED_DIR/argument-map.csv (columns written,code) and run again:\n\n"
+                   + "\n".join(f"- {k} ({n})" for k, n in sorted(UNKNOWN.items())))
     head = ("# Second coding: agreement report\n\nComputed by build/second-coding/kappa_papers.py from the returned sheets of: "
             + ", ".join(sorted(got)) + ". Kappa: 1 = perfect agreement, 0 = no better than chance; above about 0.6 is usually read as substantial.\n")
     out = Path(sys.argv[2]); (out / "report.md").write_text(head + report + "\n", encoding="utf-8")
