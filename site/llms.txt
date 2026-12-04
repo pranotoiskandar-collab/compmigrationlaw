@@ -20,6 +20,7 @@
 - [Legal Clinic](https://theimr.org/legal-clinic/): submit a rights communication
 - [Find legal help](https://theimr.org/legal-help/): map and directory of free legal help
 - [Country sheets](https://theimr.org/country-sheets/): one-page sheets (PDF and image, English and Indonesian) for workers from origin countries: what their law says, free help with checked phone numbers, court decisions
+- [Field staff handbook](https://theimr.org/field-guide/): step-by-step handbook (A5 PDF and web page, English and Indonesian at /field-guide/id/) for non-lawyer field staff who help migrant workers and their families use the IMR databases, with five worked cases
 
 ## About
 - [People](https://theimr.org/people.html)
