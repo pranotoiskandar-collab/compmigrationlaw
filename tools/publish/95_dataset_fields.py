@@ -14,6 +14,14 @@ Dataset node, at any depth, that lacks these fields:
   generated academic description when no such page exists (Google wants 50+ chars);
 - license: CC BY 4.0 (LICENSE.md: data/ and site/ text are CC BY 4.0);
 - creator: the Institute for Migrant Rights only (citations name IMR alone).
+
+It also keeps "isPartOf" and "hasPart" on a Dataset to the types Google accepts
+there: a URL or another Dataset. Search Console reported on 4 Dec 2026
+'Invalid object type for field "isPartOf"' for Datasets whose isPartOf was the
+DataCatalog "Migration Jurisprudence from the South". A catalogue belongs in
+"includedInDataCatalog", so the step moves it there; any other non-Dataset
+object is replaced by its URL (or dropped if it has none).
+
 tools/checks/dataset_markup.py checks the built site in CI.
 """
 import json
@@ -71,11 +79,45 @@ def fallback(n):
             f"coded from official legal sources.")
 
 
+def has_type(o, name):
+    t = o.get("@type") if isinstance(o, dict) else None
+    return name in (t if isinstance(t, list) else [t])
+
+
+def fix_parts(n):
+    """Dataset isPartOf / hasPart may only hold URLs or Datasets (Google Dataset docs)."""
+    changed = False
+    for field in ("isPartOf", "hasPart"):
+        if field not in n:
+            continue
+        vals = n[field] if isinstance(n[field], list) else [n[field]]
+        keep, moved = [], False
+        for v in vals:
+            if isinstance(v, str) or (isinstance(v, dict) and is_dataset(v)):
+                keep.append(v)
+                continue
+            moved = True
+            if field == "isPartOf" and has_type(v, "DataCatalog"):
+                n.setdefault("includedInDataCatalog", v)
+            elif isinstance(v, dict) and v.get("url"):
+                keep.append(v["url"])
+        if not moved:
+            continue
+        changed = True
+        if not keep:
+            del n[field]
+        else:
+            n[field] = keep if len(keep) > 1 else keep[0]
+    return changed
+
+
 def fill(obj):
     changed = False
     for n in nodes(obj):
         if not (isinstance(n, dict) and is_dataset(n)):
             continue
+        if fix_parts(n):
+            changed = True
         if not good(n.get("description")):
             n["description"] = known.get(key(n.get("url")), fallback(n))
             changed = True

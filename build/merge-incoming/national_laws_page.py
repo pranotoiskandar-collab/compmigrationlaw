@@ -84,7 +84,7 @@ h = re.sub(r'<meta name="description" content="[^"]*">', f'<meta name="descripti
 h = re.sub(r'<link rel="canonical" href="[^"]*">', f'<link rel="canonical" href="https://theimr.org{PATH}">', h, count=1)
 ld = {"@context": "https://schema.org", "@type": "Dataset", "name": "National laws: other regions", "description": desc,
       "url": "https://theimr.org" + PATH, "version": "2026.11.20", "dateModified": DATE, "inLanguage": ["en", "id"],
-      "isPartOf": {"@type": "DataCatalog", "name": "Migration Jurisprudence from the South", "url": "https://theimr.org/databases/"},
+      "includedInDataCatalog": {"@type": "DataCatalog", "name": "Migration Jurisprudence from the South", "url": "https://theimr.org/databases/"},
       "creator": {"@type": "Organization", "name": "Institute for Migrant Rights", "url": "https://theimr.org/"},
       "license": "https://creativecommons.org/licenses/by/4.0/",
       "distribution": [{"@type": "DataDownload", "encodingFormat": "text/csv",
