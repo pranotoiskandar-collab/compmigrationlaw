@@ -1,7 +1,8 @@
 """Publish foreign workers' claims before the Employment Tribunal of the Maldives as unverified entries (status C).
 
 Usage: python3 build/merge-incoming/decisions_mv_et_2026_12_04.py SITE OUT.json   (then patch_site_decisions.py)
-Reads data/countries-of-origin/incoming/court-decisions-mv-et-2026-12-04.csv (158 rows).
+Reads data/countries-of-origin/incoming/court-decisions-mv-et-2026-12-04.csv (158 rows), or the file named in MV_ET_IN
+(court-decisions-mv-et-2026-12-04b.csv: 20 more claims from a second name screen).
 
 The Tribunal's list (employmenttribunal.gov.mv/ninmun, 1,788 decisions, Dhivehi) was screened by the claimant's name:
 names were transliterated from Thaana and kept when they are clearly not Maldivian (South Asian, Filipino, European
@@ -9,7 +10,7 @@ names), or when the list states a foreign nationality. Workers' names are not re
 nationality when the list gives it and the kind of employer. Judgments not read: coding is a first guess (wage or
 employment claim, destination forum, first instance) for the checkers.
 """
-import csv, json, re, sys
+import csv, json, os, re, sys
 from collections import Counter
 from pathlib import Path
 
@@ -25,7 +26,7 @@ urls = {s["u"].rstrip("/") for d in existing for s in d.get("src", [])}
 ids = {d["id"] for d in existing}
 
 out, skipped = [], []
-for r in csv.DictReader(open(ROOT / "data/countries-of-origin/incoming/court-decisions-mv-et-2026-12-04.csv", encoding="utf-8")):
+for r in csv.DictReader(open(ROOT / "data/countries-of-origin/incoming" / os.environ.get("MV_ET_IN", "court-decisions-mv-et-2026-12-04.csv"), encoding="utf-8")):
     cno, url = r["case_no"], r["official_link"]
     m = re.search(r"nationality as ([A-Za-z ]+)\.", r["note"])
     who = f"Worker from {m.group(1)}" if m else "Foreign worker"
