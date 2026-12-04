@@ -5,7 +5,7 @@ recruitment permits and licensing, contracts, costs, complaints, return and rein
 protection) and Minister of Finance Regulation No. 141 of 2023 on migrant workers' goods. Internal administration
 regulations and items shown as no longer in force were left out.
 
-Usage: python3 build/merge-incoming/laws_id_jdih_kemnaker_2026_12_04.py SITE
+Usage: python3 build/merge-incoming/laws_id_jdih_kp2mi_2026_12_04.py SITE
 Reads data/countries-of-origin/incoming/laws-id-jdih-kp2mi-2026-12-04.csv; writes site/countries-of-origin/oc-data.js
 and data/countries-of-origin/laws-policies.csv. Idempotent (rows already on the page by title are skipped).
 """

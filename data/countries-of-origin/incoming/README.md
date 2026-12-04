@@ -74,3 +74,10 @@
 - `laws-kh-ncct-2026-12-04.csv`: Cambodia's two five-year national strategic plans against trafficking in persons (2014-2018 in Khmer, 2019-2023 in English and Khmer) from the National Committee for Counter Trafficking (ncct.gov.kh), typed "policy". The committee's law page holds only the 2008 trafficking law (already on the site) and the Palermo Protocol.
 - `laws-kh-immigration-2026-12-04.csv`: 3 Cambodian instruments from the General Department of Immigration's official-documents list (immigration.gov.kh): the 2025 Law on the Amendment of the Law on Nationality, the 2025 constitutional amendment of Article 33 (nationality) and the 2025 decision setting up the commission against online scams. The list loads from a database, so each link is the item page, not a PDF. Titles translated by IMR; texts not read.
 - Correction (later on 2026-12-04, after the texts could be read): the 2023-07-20 item was a news report of a meeting, not a notice, and was removed; the 2024-09-05 item is an order (အမိန့်ကြော်ငြာစာ) with a PDF and is now typed as such.
+
+- `laws-vn-vbpl-2026-12-04.csv` (4 Dec 2026, evening): 10 Vietnamese decrees, circulars and Supreme People's Court
+  guidance from the Ministry of Justice National Database of Legal Documents (vbpl.vn), found by title searches for
+  overseas work, nationality, trafficking and exit/entry: service standards for sending workers abroad (04/2026/TT-BNV),
+  the guest-worker database, language-training norms, Decree 38/2020, the 2025 nationality decree and forms circular,
+  the Judges' Council resolution on trafficking offences, the 2026 expulsion decree and border exit-control circulars.
+  Each link is the database's own page. Script `build/merge-incoming/laws_vn_vbpl_2026_12_04.py`.
