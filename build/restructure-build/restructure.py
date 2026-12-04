@@ -192,8 +192,8 @@ def addpart(m):
     except Exception: return m.group(0)
     ch = False
     for x in (d if isinstance(d, list) else [d]):
-        if isinstance(x, dict) and x.get('@type') == 'Dataset' and 'isPartOf' not in x:
-            x['isPartOf'] = PART; ch = True
+        if isinstance(x, dict) and x.get('@type') == 'Dataset' and 'includedInDataCatalog' not in x:
+            x['includedInDataCatalog'] = PART; ch = True  # Google: a Dataset's isPartOf must be a Dataset or URL
     return m.group(1) + json.dumps(d, ensure_ascii=False) + m.group(3) if ch else m.group(0)
 for u in ['migration-law', 'gcc', 'east-asia', 'southeast-asia', 'countries-of-origin', 'domestic-workers', 'government-hate-speech',
           'government-hate-speech/elections', 'court-decisions']:
