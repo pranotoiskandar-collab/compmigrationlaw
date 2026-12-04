@@ -81,3 +81,10 @@
   the guest-worker database, language-training norms, Decree 38/2020, the 2025 nationality decree and forms circular,
   the Judges' Council resolution on trafficking offences, the 2026 expulsion decree and border exit-control circulars.
   Each link is the database's own page. Script `build/merge-incoming/laws_vn_vbpl_2026_12_04.py`.
+- `laws-la-2026-12-04.csv` (4 Dec 2026, evening): 9 more Lao laws, decrees and instructions from the Lao Official
+  Gazette (laoofficialgazette.gov.la). The whole list (1,484 documents) was read and titles with migration-related words
+  not yet on the site were screened by hand: citizen database and ID cards (2025), social security amendment (2025),
+  Attapeu labour contracts (2023), honorary citizenship (2022), National Border Law (2021), family registration law and
+  instruction, Law on Representative Offices Abroad (2018) and labour dispute decree (2018). Foreign exchange, trade and
+  transit-of-goods items that matched only on "foreign" or "transit" were dropped. Script
+  `build/merge-incoming/laws_la_gazette_2026_12_04.py`.
