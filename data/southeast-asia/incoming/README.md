@@ -40,3 +40,12 @@
 ## 2026-12-04 (evening rounds)
 
 - `laws-bn-2026-12-04.csv`: 11 Brunei laws and subsidiary rules from BRULAW (agc.gov.bn), found through the site's own document search and checked against the page: Prevention of People Smuggling Act (Chapter 229, originally the 2019 Order), Labour Act (Chapter 93) and the Labour (Immigrant Workers' Employment Licences) Rules, Births and Deaths Registration Act (Chapter 79), Employment (Amendment) Orders 2020 and 2024, Employment (Composition of Offences) Regulations 2017 (amended 2024), Employment (Domestic Workers) (Amendment) Regulations 2014, the 2025 and 2026 amendments of the Passports (Visa) (Exemption) Order and the 2013 Sarawak border passport exemption. The Department of Labour site (labour.gov.bn) showed a certificate error and was not opened. The Immigration Department's site lists nine press notices on prosecutions; they are not court judgments and were not added.
+
+- `court-decisions-th-admincourt-2026-12-04c.csv`: 69 more Thai Administrative Court rulings (third evening round), found
+  through the court's official judgment search (admincourt.go.th) with seven further terms (stateless persons, migrant
+  workers, ID card for persons without registration status, personal status, minorities, work permit, foreigners).
+  212 results, 121 not yet on the site; dropped contracts, land, personnel and other non-migration disputes, repeated
+  listings, and 6 already on the site. Mostly claims by people without Thai registration status against district
+  registrars in the northern border provinces, plus five Interior Ministry cases on Vietnamese-descended residents and
+  the 2005 Supreme Administrative Court case of 866 plaintiffs against the Department of Provincial Administration.
+  Party names left out. Listing only (status C). Script `build/merge-incoming/decisions_th_admincourt_2026_12_04c.py`.
