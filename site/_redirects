@@ -6,6 +6,9 @@ https://theimr.org/press/*      https://press.theimr.org/:splat  301!
 https://www.theimr.org/press    https://press.theimr.org/        301!
 https://www.theimr.org/press/*  https://press.theimr.org/:splat  301!
 
+# Starting language by location: visitors in Indonesia get Indonesian (tools/geo_lang.py).
+/assets/geo.js  /assets/geo-id.js  200!  Country=id
+
 /about           /legal-clinic/how-we-work/  301
 /about.html      /legal-clinic/how-we-work/  301
 /about/          /legal-clinic/how-we-work/  301
