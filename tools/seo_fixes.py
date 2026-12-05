@@ -12,7 +12,7 @@ tools/search_prep.py. Nothing in site/ is changed in the repository. Idempotent.
    still show its Indonesian translation in the browser tab.
 2. "HTML size is too long": /court-decisions/all/ (every decision, by country) grew past 1 MB.
    It becomes a short index of countries, and the lists move to a few part pages of at most
-   about 400 KB each (/court-decisions/all/1/, /2/, ...), added to sitemap.xml. Old links such as
+   about 400 KB each (/court-decisions/all/1/, /2/, ...), marked noindex, follow (5 Dec 2026). Old links such as
    /court-decisions/all/#c-indonesia still land on that country's heading, which links on.
    The plain list /court-decisions/d/ (every decision as one link) is split the same way when it
    passes about 600 KB: the page keeps its heading and links to part pages /court-decisions/d/p1/, ...
@@ -273,10 +273,15 @@ def split_all():
                          (' · <a href="/court-decisions/all/%d/">Part %d →</a>' % (k + 1, k + 1)) if k < len(parts) else ""),
                      top, count=1, flags=re.S)
         top = top.replace(' id="cd-all"', ' id="cd-all-part"', 1)
+        # Search Console, 5 Dec 2026: the long lists drew searches for party names (2,679
+        # impressions, 0.4% clicked). Keep them out of results so each decision's own page is
+        # shown instead; "follow" still lets Google reach every decision through them.
+        if 'name="robots"' not in top:
+            top = top.replace("</title>", '</title>\n<meta name="robots" content="noindex, follow">', 1)
         out = SITE / "court-decisions" / "all" / str(k) / "index.html"
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(top + "".join(secs_k) + rest + shell_end, encoding="utf-8")
-        sitemap_urls.append(BASE + url)
+        # Not added to sitemap.xml: a sitemap lists only pages meant to be in search results.
 
     nav = '<p id="cd-all-parts">The lists are in %d parts: %s.</p>' % (len(parts), " · ".join(
         '<a href="/court-decisions/all/%d/">%s</a>' % (k, H.escape(letters(p)))

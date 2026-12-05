@@ -17,3 +17,12 @@ https://www.theimr.org/press/*  https://press.theimr.org/:splat  301!
 /atlas                    /migration-law/?lens=farm  301
 /atlas/                   /migration-law/?lens=farm  301
 /atlas/index.html         /migration-law/?lens=farm  301
+
+# Old Wix addresses that Google still lists (Search Console, 5 Dec 2026). www and http
+# already go to https://theimr.org through Netlify's domain settings.
+/members         /people.html  301
+/members/*       /people.html  301
+/blank-page      /             301
+/home            /             301
+/publications/   /publications.html  301
+/contact/        /contact.html       301
