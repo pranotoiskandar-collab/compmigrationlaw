@@ -99,3 +99,134 @@ Source: legiliban.ul.edu.lb, the legal database of the Lebanese University's Cen
 | Civil Court of Appeal | 1 | nationality |
 
 Rulings that print no decision number are cited by date. Not reachable this round: Saudi Board of Grievances (bog.gov.sa), Dubai Courts (dc.gov.ae), Jordan Judicial Council (jc.jo), Oman Administrative Court (ac.gov.om), Kuwait Constitutional Court (ccourt.gov.kw), UAE MOHRE. Lebanese laws seen on legiliban but not yet added: Decree 17561/1964 (work of foreigners), Laws 128 and 129/2010 (Palestinian workers), Decision 15/1925 (nationality), Law 3/2025 (Labour Code arts 1, 2, 12).
+
+## Rounds 9 to 13 (4-5 December 2026)
+
+Found with Chrome on Pranoto's MacBook, because the cloud container cannot reach most Middle East sites. All decisions are status C (unverified): the holding paraphrases the court's own published principle, and the full judgment has not been read. All laws are Unverified.
+
+| Round | File | Rows | Merged by | What it holds |
+|---|---|---|---|---|
+| 9 | `court-decisions-lb-2026-12-05.csv` | 84 | `decisions_lb_2026_12_05.py` | More Lebanon rulings from legiliban.ul.edu.lb (Lebanese University; public-university database, not a court site), picked from the 317 screened in round 8: Court of Cassation (civil) 37, State Shura Council 20, Labour Arbitration Councils 8, Criminal Court 7, Civil Court of Appeal 6, Criminal Court of Appeal 4, Court of Cassation (criminal) 2. Mostly nationality, residence and expulsion, work permits and foreign workers' rights. |
+| 10 | `laws-lb-2026-12-05.csv` | 33 | `laws_lb_2026_12_05.py` | Lebanese texts from the same database: Decree 17561/1964 on the work of foreigners and its amendments, work-permit documents, occupations reserved for Lebanese (Decision 38/2026), domestic-worker recruitment offices (Decisions 70/1 of 2003 and 74 of 2025), insurance and deposit certificates, regularisation decisions (2023, 2025), Palestinian refugees, trafficking (Law 682/2005, Decree 9082/2012), nationality. Titles are our English renderings; number, date and Gazette issue as the database shows them. The rows for the Law of 10 July 1962 and Order 319 of 1962 now point to their Arabic text there. |
+| 11 | `../../gcc/incoming/court-decisions-bh-cassation-2026-12-05.csv` | 30 | `decisions_gulf_2026_12_05.py` | More Bahrain Court of Cassation rulings (ahkam.sjc.bh, official), from the candidates screened in round 7 and not picked then: repatriation costs, work without a permit (civil and criminal), expulsion, proof of employment, gratuity, nationality and pensions. Qatar: twelve new search terms gave nine unseen rulings, none on migration; scripted page requests to the Qatar encyclopedia then met a bot check, so we stopped there. |
+| 12 | `court-decisions-2026-12-05.csv` | 5 | `decisions_me_round12_2026_12_05.py` | Egypt Supreme Constitutional Court (official): ban on foreigners owning agricultural land (1981, 1997, challenges rejected), tax on Egyptians working abroad (1993, held unconstitutional), two nationality cases not accepted (2010, 2021). |
+| 13 | none | 0 | | Retry of sites blocked before, now from the MacBook: Dubai Courts (dc.gov.ae), Saudi Board of Grievances (bog.gov.sa), Jordan Judicial Council (jc.jo) and UAE MOHRE did not load; Oman Administrative Court (ac.gov.om) and Kuwait Constitutional Court (ccourt.gov.kw) returned nothing. |
+
+## Rounds 14 to 19 (5 December 2026)
+
+Same method and status rules as rounds 9 to 13.
+
+| Round | File | Rows | Merged by | What it holds |
+|---|---|---|---|---|
+| 14 | `court-decisions-lb-2026-12-05b.csv` | 20 | `decisions_lb_2026_12_05b.py` | The last useful Lebanon rulings from the round-8 screen (nationality, travel bans, unlawful residence). |
+| 15 | `laws-lb-2026-12-05b.csv` | 6 | `laws_lb_2026_12_05b.py` | Laws 128 and 129 of 2010 (art. 9 of the Social Security Code and art. 59 of the Labour Code; Palestinian refugee workers), Circular 29/2011 on Palestinians' personal status documents, Ministry of Labour Decision 6/2005 on the insurance policy for foreign employees and domestic workers, and two older amendments to art. 9 of the Social Security Code (1969, 1975). Source as round 10. |
+| 16 | `../../gcc/incoming/laws-om-2026-12-05.csv` | 24 | `laws_om_2026_12_05.py` | Oman decisions of 2010 to 2020 from mjla.gov.om (official), scanned at entries 1 to 1299: the 2011 regulation on recruiting non-Omani workers and two amendments, recruitment fees (2016), camel-herder recruitment (2017), the three 2013 recruitment suspensions (later six-monthly renewals not listed), small enterprises and Omanisation (2015), the 2018 regulation on reporting workers who leave work, Duqm zone work licences (2017), recruitment rules for construction, cleaning and workshops (2020), the 2019 Nationality Law regulation and the 2018 oath decision, and eight Royal Oman Police amendments (2010 to 2019) to the Residence Law regulation. The portal lists most pre-2020 decisions without their number, so the number column gives the issue date. |
+| 17 | `court-decisions-2026-12-05b.csv` | 4 | `decisions_me_round17_2026_12_05.py` | Iraq Federal Supreme Court (official), thirteen new search terms: art. 48 of the Residence of Foreigners Law (Director General's power to detain foreigners) unconstitutional, fines upheld (27/2018); passport-law limits on replacing a lost passport unconstitutional (65/2014, 3/2023); renunciation of foreign nationality by holders of high posts (166/2018). Dates are the court website's posting dates. |
+| 18 | `laws-ir-2026-12-05.csv` | 12 | `laws_ir_2026_12_05.py` | More Iranian texts from qavanin.ir (official): health and accident insurance of foreign nationals (2020, 2024 amendment), 2014 circular on not employing foreign labour, biometric registration (2010), schools for foreign nationals (2007), service tariff for foreign nationals and refugees (2002), two Head of the Judiciary circulars (expulsion judgments 1999; sanctions on foreign nationals and employers 1998), work of foreign nationals (1959, 1974), the 1965 amendment to the Entry and Residence Law, free-zone visas (2016). |
+| 19 | none | 0 | | Türkiye Constitutional Court: keyword searches in the decisions database hung or returned nothing ("mülteci", "sığınmacı"), and the legislation filter did not offer Law 6458. Nothing added; try again later. |
+
+## Rounds 20 to 29 (5 December 2026)
+
+Same method and status rules as rounds 9 to 13.
+
+| Round | File | Rows | Merged by | What it holds |
+|---|---|---|---|---|
+| 20 | `court-decisions-2026-12-05b.csv` | 3 | `decisions_me_round17_2026_12_05.py` | Iraq Federal Supreme Court (official): Iraqi nationality by birth through an Iraqi father or mother (18/Federal/Cassation/2008), a second case on renouncing foreign nationality in high posts (195/2018), and a challenge to the failure to enact a dual-nationality law, outside the court's jurisdiction (87/2017). |
+| 21 | `laws-ir-2026-12-05b.csv`, `court-decisions-ir-2026-12-05.csv` | 18 + 3 | `laws_ir_2026_12_05b.py`, `decisions_ir_2026_12_05.py` | Iran, qavanin.ir (official): work-visa and work-permit instructions under art. 129 of the Labour Law (2003, 2018), border zones closed to foreign nationals (2015 amendment), census and identification of foreign nationals and Iraqi refugees (2001, 2002), schooling of refugees (1983) and schools for foreign nationals (1999), the 1980 Revolutionary Council bill on refugee camps, judiciary advisory opinions (overstay, transport of foreigners without passports, personal status), the 2019 order not to stamp foreigners' passports, investor residence (2025), banking services to lawfully resident foreigners (2026). Court of Administrative Justice: two 2026 rulings on municipal service charges on foreign nationals and the 1999 General Board ruling on non-resident foreigners' immovable property; holdings from the portal's titles only. |
+| 22 | `court-decisions-2026-12-05b.csv` | 15 | `decisions_me_round17_2026_12_05.py` | Egypt Supreme Constitutional Court (official): non-Egyptian tenants' leases (rent Law 136/1981 art. 17, five cases), dual nationals standing for parliament (24/37, held unconstitutional), marriage to foreigners and public posts (23/16 held unconstitutional; 151/27 rejected), Nationality Law arts. 2 and 4, Police Academy parentage rule, foreigners' land, sequestration compensation for emigrants, social insurance of Egyptians abroad. Outcome "unknown" where proceedings ended without a ruling on the merits. |
+| 23 | none | 0 | | Oman mjla.gov.om: the decisions list ends around entry 2312 (mid-November 2026); one new Royal Oman Police fee decision (157/2026) is left for the Gulf rounds. |
+| 24 | `laws-lb-2026-12-05c.csv` | 19 | `laws_lb_2026_12_05c.py` | Lebanon, legiliban (public-university database, not the Official Gazette): amendments to Decree 10188/1962 on entry and residence (1967, 2003), proof-of-presence cards for foreigners (1969), work permit decisions of 2005, nationality texts (1939, 1942 fee, 1946, 1949), foreigners' property (1941, 1948) and inheritance (1929), Palestinian refugee affairs department (1959), Anjar lands to refugees (1963), mandate-era residence and Nansen-certificate decisions. |
+| 25 | `laws-jo-2026-12-05.csv` | 12 | `laws_jo_mol_2026_12_05.py` | Jordan Ministry of Labour (official): nine bilateral labour agreements and programmes posted by the ministry (Burundi 2026, Lebanon 2026, Türkiye 2017, Kuwait 2025, Bangladesh 2024, Ethiopia 2023, Saudi Arabia 2023, Egypt 2023, Algeria 2023), type "agreement"; instructions on non-Jordanian workers in the Qualifying Industrial Zones (2007), on garment companies (2010) and on inspecting factories under the Jordan-EU rules-of-origin decision (2019). |
+| 26 | `../../gcc/incoming/laws-bh-2026-12-05.csv` | 36 | `laws_bh_2026_12_05.py` | Bahrain, lloc.gov.bh (official): decisions under the Labour Market Regulation Law 2007-2026 found by a title search for "سوق العمل": work permits (Decision 76/2008 and five amendments), worker mobility (79/2009), workers leaving work (77/2008), settlement of offences (75/2008, 3/2024), inspection, labour supply agencies, recruitment offices, foreign employers' professional permits, LMRA fees and the 2020 waivers, registration centres. |
+| 27 | none | 0 | | Qatar: almeezan.qa and the Ministry of Labour site did not load from the MacBook today. |
+| 28 | `../../gcc/incoming/laws-sa-2026-12-05.csv` | 13 | `laws_sa_2026_12_05.py` | Saudi Arabia, Ministry of Human Resources site (official guidance): Saudisation decisions of 2019-2020 (operation and maintenance contracts, markets, four regional restrictions), rules on domestic-worker disputes and contracts, the Ajeer outsourcing rules, recruitment advertising and penalties, the national equality policy. Kuwait Constitutional Court still returned nothing; the Saudi laws portal (laws.boe.gov.sa) did not load. |
+| 29 | none | 0 | | Türkiye Constitutional Court: the decisions database opens, but keyword searches still hang ("Yükleniyor"). |
+
+## Rounds 30 and 31 (5 December 2026)
+
+| Round | File | Rows | Merged by | What it holds |
+|---|---|---|---|---|
+| 30 | `laws-ir-2026-12-05c.csv` | 9 | `laws_ir_2026_12_05c.py` | Iran, qavanin.ir (official), leftovers of the screened title list: Council of Ministers decisions on UNHCR-related funds and grants for refugee affairs (1403-1405), the 1400 regulation identifying Iranian and foreign national households, property of non-resident foreigners (1374 regulation, 1396 legal opinion), entry, residence and visas in the free trade-industrial zones (1372, 1373), the tariff for services to foreign nationals and refugees (1383 amendment). Further title searches returned a short block page after a few requests, so the rest of the list is left for later. |
+| 31 | `laws-lb-2026-12-05d.csv` | 20 | `laws_lb_2026_12_05d.py` | Lebanon, legiliban (public-university database, not the Official Gazette): Ministry of Labour decisions on recruiting foreign domestic workers (1998), the recruitment offices' syndicate (2004) and the insurance policy for foreign domestic and other workers (2003, 2004); decisions on occupations reserved for Lebanese (1996-2008); registration of foreign guests in paid lodging (1962, 1999); mandate-era identity card, residence of foreign workers, music-hall artistes and visa texts. |
+
+## GCC rounds G1 to G10 (5 December 2026)
+
+Same method and status rules as rounds 20 to 29. All rows go into the Gulf laws table (`data/gcc/domestic-laws.csv` and
+`site/gcc/gcc-data.js`) with checked = "no". Files are in `../../gcc/incoming/`.
+
+| Round | File | Rows | Merged by | What it holds |
+|---|---|---|---|---|
+| G1 | `laws-bh-2026-12-05b.csv` | 29 | `laws_bh_2026_12_05b.py` | Bahrain, lloc.gov.bh (official), keyword searches: family visas and residence of foreign workers' families (2007 and amendments), work permit and family residence fees (2008 and amendments to 2025), the 2015 grace period to regularise status, worker transfer (2001, 2002), contracts with suppliers of foreign workers (1976, 1977), the 1970 work permit decision, foreign artists (1991), the 2005 model contract for domestic workers, medical fitness of foreign workers (2007), repatriation of a deceased worker (2007), amendments to the 1965 Aliens Act (1980, 1986), the 1963 Nationality Law with 2014 and 2019 amendments and a 2016 implementing decision, trafficking committees and shelters (2008, 2010, 2025). Pre-2006 decisions are noted as possibly replaced. |
+| G2 | `laws-bh-2026-12-05c.csv` | 3 | `laws_bh_2026_12_05c.py` | Bahrain, treaties section of lloc.gov.bh: decrees and a law accepting ILO Conventions 105, 111 and 155. The keyword search in this section returned results for only a few terms; no bilateral labour agreement was found. |
+| G3 | `laws-om-2026-12-05b.csv` | 4 | `laws_om_2026_12_05b.py` | Oman, mjla.gov.om (official): ROP Decision 157/2026 on Royal Oman Police service fees; Ministry of Labour decisions on model work rules (619/2024), model penalty rules (618/2024) and remote work (523/2025). |
+| G4 | `laws-ae-2026-12-05.csv` | 9 | `laws_ae_2026_12_05.py` | UAE, uaelegislation.gov.ae (official): medical examination of arrivals (2008) and its fees (2025), ICP service fees and fines (2022), Federal Decree-Law 14/2021 establishing ICP, internal work permits (2010), the national committee on human trafficking (2025), the 2005 Supreme Council decision on stateless persons, penalties tied to Emirati Talent Competitiveness Council initiatives (2025). |
+| G5 | none | 0 | | Kuwait: the Official Gazette site (kuwaitalyawm.media.gov.kw) loads, but its lists show only numbers and dates, and the title search returned nothing; the Public Authority for Manpower site did not load. |
+| G6 | none | 0 | | Qatar: almeezan.qa still did not load. |
+| G7 | none | 0 | | Saudi Arabia: laws.boe.gov.sa still did not load; the Ministry of Human Resources lists were covered in round 28. |
+| G8 | none | 0 | | GCC Secretariat (gcc-sg.org): the unified laws and agreements pages list nothing on labour or migration; the Gulf legislation platform (legislations.gcc-sg.org) did not load. |
+| G9-G10 | none | 0 | | Follow-ups: Bahrain duplicates checked against existing rows (Decision 4/2014, Aliens Act 1965 already in the table). |
+
+Gulf laws on the branch: 239 -> 284.
+
+## GCC rounds G11 to G25 (5 December 2026)
+
+Gulf laws table 284 -> 313 (all `checked = "no"`, marked unverified, linked to the official portal).
+
+- United Arab Emirates, 8 texts from uaelegislation.gov.ae (`data/gcc/incoming/laws-ae-2026-12-05b.csv`,
+  `build/merge-incoming/laws_ae_2026_12_05b.py`): MOHRE fine collection, labour intermediary office fees,
+  school admission of expatriate children, population register and ID card law and fees, insurance for
+  GCC nationals, nationals in banks.
+- Bahrain, 21 texts from lloc.gov.bh (`data/gcc/incoming/laws-bh-2026-12-05d.csv`,
+  `build/merge-incoming/laws_bh_2026_12_05d.py`): medical examination of arriving residents (2017, amended
+  2022), the Wage Protection System decisions (68/2019, 22/2021, 23/2021), equal pay (52/2020), working
+  hours for guards and cleaners (26/2013), salary transfer to banks (4/2006), the 1976 Social Insurance Law,
+  social insurance for Bahrainis working abroad (2005), Arab Labour Convention No. 15, the 1975 deduction
+  from Palestinian workers' wages, Law 31/2014 amending the Labour Law, the 1976 Labour Law (historical),
+  GCC nationals (1999), family, golden and platinum residence permits, the 1976 entry visa decision, and
+  Decision 26/2025 on sums accruing to the Ministry of Labour.
+- Oman: mjla.gov.om royal decree pages show the title only; number and date are only in scanned PDFs, which
+  could not be read. Left for later: decrees amending the Foreigners' Residence Law (mjla decree pages 654
+  and 1003), the Oman-Qatar labour MoU (705), accession to the Maritime Labour Convention 2006 (1007),
+  work permits for spouses of officials with the USA, Switzerland, the UK and France (1049, 1234, 1391,
+  1450), marriage of Omanis to foreigners (1147) and the Nationality Law (1302).
+- Still not reachable: almeezan.qa, mol.gov.qa, laws.boe.gov.sa, pam.gov.kw, legislations.gcc-sg.org.
+
+## GCC retry (5 December 2026)
+
+Gulf laws table 313 -> 335 (unverified, linked to the official portals).
+
+- Oman, 10 royal decrees (`data/gcc/incoming/laws-om-2026-12-05c.csv`, `laws_om_2026_12_05c.py`). Numbers and years
+  come from mjla.gov.om's decree list by year (`/decrees/1/year/<YYYY>/page/<N>`), which the decree pages leave out:
+  Nationality Laws (RD 38/2014, RD 17/2025), marriage of Omanis to foreigners (RD 23/2023), Residence Law amendment
+  (RD 60/2021), Maritime Labour Convention accession (RD 62/2021), Ministry of Labour (RD 89/2020), and spouse
+  work-permit agreements with the USA, Switzerland, the UK and France. Decree pages 654 and 705 were not in the list.
+- UAE, 6 federal texts (`laws-ae-2026-12-05c.csv`, `laws_ae_2026_12_05c.py`): Decree-Law 25/2024 on GCC nationals,
+  Cabinet Decisions 22/2020 (MOHRE guarantees), 5/2015 and 4/2010 (visa centres and offices), 8/2002, 11/1974.
+  uaelegislation.gov.ae now shows a Cloudflare check on quick fetches; one normal page load clears it.
+- Saudi Arabia, 6 HRSD decisions of 2017-2019 (`laws-sa-2026-12-05b.csv`, `laws_sa_2026_12_05b.py`) from pages 2-3
+  of the ministerial decisions list (paging works only by clicking "Next page"). laws.boe.gov.sa still errors.
+- Kuwait MoJ laws page: nothing new beyond rows already in the table. Qatar almeezan.qa still errors.
+
+## Rounds 32 to 34 (5 December 2026)
+
+Decisions 6,052 -> 6,058 (status C). National laws 538 -> 544.
+
+| Round | File | Rows | Script | What |
+|---|---|---|---|---|
+| 32 | `laws-ir-2026-12-05e.csv` | 6 | `laws_ir_2026_12_05e.py` | Iran (qavanin.ir, official): 1983 ban on foreign nationals in key posts, 1990 Act extending the Labour Code to foreign staff of revolutionary institutions, 1988 rules on marriage of foreign nationals with Iranian women, 1957 amendment of art. 13 of the Entry and Residence Law, 2001 plan to organise foreign nationals, 2003 regulation on education of foreign nationals. Builder `/mnt/project-files/me-crawl-2026-12-04/ir/build_ir5.py`. qavanin's fetch search now meets a JS check; one normal page load clears it, then about 10 searches before the block page. |
+| 33 | `court-decisions-2026-12-05e.csv` | 5 | `decisions_me_round33_2026_12_05.py` | Egypt Supreme Constitutional Court (official): tax on wages of Egyptians abroad, Law 208/1994 (1999, not accepted); property of non-Egyptians, Law 81/1976 (1983, rejected; 1983, not accepted); Nationality Law arts. 2 and 4 (2006, 2010, claims withdrawn). |
+| 34 | same file | 1 | same script | Iraq Federal Supreme Court (official): 140/Federal/2017, renouncing an acquired foreign nationality to stand for parliament is for the legislature (outside the court's jurisdiction). Ten other new search terms gave nothing on migration. |
+
+## Saudi rounds S1 and S2 (5 December 2026)
+
+Gulf laws 335 -> 345. Ten Saudi texts from Umm al-Qura, the official gazette (`data/gcc/incoming/laws-sa-2026-12-05c.csv`,
+`build/merge-incoming/laws_sa_2026_12_05c.py`): Nationality Law art. 8 amendment (CoM 393/1444) and deletion of art. 28 of
+its regulation (MoI 15477/1444), Premium Residency Law amendment (RD M/84) and Premium Residency Centre (CoM 555/1443),
+Labour Law amendment (RD M/44, 2024) and Executive Regulation amendment (HRSD 148302), Law on Real Estate Ownership by
+Non-Saudis (RD M/14, 2025), Anti-Begging Law (RD M/20, 2021), Royal Order A/406 on facilitating infiltrators, and the
+2014 Forced Labour Protocol text.
+
+- uqn.gov.sa works from Chrome: search `/search?query=<term>&page=N`, items `/details?p=<id>`; strip style/script and
+  read `.ummalqura-article-details`. Many hits are news items; keep only decrees, decisions and laws.
+- Still not loading 5 Dec: laws.boe.gov.sa, moj.gov.sa, sjp.moj.gov.sa, bog.gov.sa, ncct.gov.sa, gdp.gov.sa (Jawazat).
+  musaned.gov.sa loads but holds no legal texts beyond its own terms.
