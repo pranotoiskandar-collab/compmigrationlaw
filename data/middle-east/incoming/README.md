@@ -260,3 +260,10 @@ circulars, procedural guides), GCC first. Gulf laws 345 -> 365, national laws 68
   mol.gov.jo lists (instructions, regulations, decisions, principles) is already on the site. Blocked: labor.gov.lb
   (Cloudflare 403 page), manpower.gov.eg (certificate error), molsa.gov.iq (verification-code page, not attempted).
   National laws 686 -> 688.
+- Round 2, continued (in Chrome): EG +2 national laws and IQ +2 (`laws-eg-iq-2026-12-05.csv`, `laws_eg_iq_2026_12_05.py`):
+  Egyptian Ministerial Decisions 146/2019 (work permits for foreigners) and 150/2016 (permit committee) from labour.gov.eg
+  (manpower.gov.eg now redirects there; decision links sit in a hidden list, read hrefs with the accessibility tree);
+  Labour Law 14/2025 link moved from FAOLEX to labour.gov.eg. Iraqi Instructions 1/2018 on private employment offices and
+  Regulation 7/2017 on shelters for trafficking victims, listed on molsa.gov.iq/?page=54 (verification page; Pranoto
+  cleared it). SA +1 Gulf law (`laws-sa-2026-12-05e.csv`): HRSD guide to services for expatriates (2024; Indonesian
+  edition shared by Pranoto). National laws 692, Gulf laws 366.
