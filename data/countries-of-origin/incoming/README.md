@@ -167,3 +167,10 @@
   out: repealed rules, older regency rules replaced by newer ones on the site, ended action plans, local-hiring rules,
   internal administration and "TKI" hits meaning a councillors' allowance. Published by
   `build/merge-incoming/laws_id_bpk_perda_2026_12_05b.py`.
+- `laws-id-jdih-regional-2026-12-05.csv`: 19 Indonesian regional rules from official provincial and regency JDIH sites
+  (Central Java, Lampung, East Java, Cirebon Regency, East and West Nusa Tenggara), read on 5 December 2026: provincial
+  regulations on overseas workers and trafficking (NTT, NTB), anti-trafficking task forces, action plans and victim
+  services, migrant worker protection teams and forums, online registration at the Cirebon one-roof service, and the
+  2018 NTT departure moratorium. Every row links to the JDIH page that shows it as in force. Nothing new on Cianjur,
+  Indramayu or East Lombok; West Java JDIH refused access. Published by
+  `build/merge-incoming/laws_id_jdih_regional_2026_12_05.py`.
