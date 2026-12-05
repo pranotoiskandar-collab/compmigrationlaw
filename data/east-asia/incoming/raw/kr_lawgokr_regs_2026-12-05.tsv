@@ -1,0 +1,40 @@
+kind	seq	issuer_no	orig	en	date	topic
+decree	244037	대통령령 제32844호	외국인근로자의 고용 등에 관한 법률 시행령	Enforcement Decree of the Act on the Employment of Foreign Workers	2023-02-03	Implementing rules of the Employment Permit System (quotas, sectors, permits)
+decree	271599	고용노동부령 제442호	외국인근로자의 고용 등에 관한 법률 시행규칙	Enforcement Rule of the Act on the Employment of Foreign Workers	2025-06-02	Forms and procedures under the Employment Permit System, incl. change of workplace
+decree	292177	대통령령 제36878호	출입국관리법 시행령	Enforcement Decree of the Immigration Act	2026-12-03	Visa categories (E-9, E-8, H-2 etc.), stay permits, detention and deportation procedure
+decree	291289	법무부령 제1172호	출입국관리법 시행규칙	Enforcement Rule of the Immigration Act	2026-10-23	Procedures and forms for stay, employment and departure
+decree	290941	법무부령 제1129호	외국인보호규칙	Rules on the Protection (Detention) of Foreigners	2026-10-02	Treatment of persons in immigration detention
+decree	273705	대통령령 제35747호	난민법 시행령	Enforcement Decree of the Refugee Act	2025-09-19	Refugee status procedure and support
+decree	266929	법무부령 제1084호	난민법 시행규칙	Enforcement Rule of the Refugee Act	2024-12-03	Forms and procedures for refugee applications
+decree	246165	대통령령 제33082호	국적법 시행령	Enforcement Decree of the Nationality Act	2022-12-20	Naturalisation procedure
+decree	291055	법무부령 제1161호	국적법 시행규칙	Enforcement Rule of the Nationality Act	2026-10-02	Naturalisation forms and tests
+decree	280991	대통령령 제35947호	재한외국인 처우 기본법 시행령	Enforcement Decree of the Framework Act on Treatment of Foreigners Residing in the Republic of Korea	2026-01-02	Basic plans and support for foreign residents
+decree	284943	대통령령 제36221호	인신매매등방지 및 피해자보호 등에 관한 법률 시행령	Enforcement Decree of the Act on the Prevention of Human Trafficking and Protection of Victims	2026-03-24	Victim identification, support centres, reporting
+decree	288285	성평등가족부령 제13호	인신매매등방지 및 피해자보호 등에 관한 법률 시행규칙	Enforcement Rule of the Act on the Prevention of Human Trafficking and Protection of Victims	2026-07-22	Forms and procedures for victim support
+decree	284017	대통령령 제36173호	선원법 시행령	Enforcement Decree of the Seafarers Act	2026-03-17	Seafarers' employment conditions, incl. fishing vessels
+decree	288175	해양수산부령 제807호	선원법 시행규칙	Enforcement Rule of the Seafarers Act	2026-07-13	Seafarers' contracts, wages and records
+decree	270551	대통령령 제35436호	근로기준법 시행령	Enforcement Decree of the Labor Standards Act	2025-10-23	Implementing rules on wages, hours, small workplaces
+decree	206564	대통령령 제29469호	최저임금법 시행령	Enforcement Decree of the Minimum Wage Act	2019-01-01	Calculation of the minimum wage, incl. deductions
+decree	267779	대통령령 제35172호	가사근로자의 고용개선 등에 관한 법률 시행령	Enforcement Decree of the Act on the Improvement of Employment of Domestic Workers	2024-12-31	Certified domestic service providers
+decree	281691	대통령령 제35948호	원양산업발전법 시행령	Enforcement Decree of the Distant Water Fisheries Development Act	2026-01-02	Distant-water fishing operations
+adm	2100000199671	고용노동부고시 제2021-30호	외국인근로자의 책임이 아닌 사업장변경 사유	Grounds for Change of Workplace Not Attributable to the Foreign Worker	2021-04-01	When an EPS worker may change employer without it counting against them (abuse, unpaid wages, poor housing)
+adm	2100000206852	고용노동부고시 제2021-92호	외국인근로자 기숙사 정보 제공에 관한 규정	Rules on Providing Dormitory Information to Foreign Workers	2021-12-16	Housing standards and information employers must give before hiring
+adm	2100000197515	고용노동부고시 제2021-15호	외국인근로자 임금지급 보증보험의 보증금액 고시	Notice on the Amount Covered by Wage Payment Guarantee Insurance for Foreign Workers	2021-02-01	Employer insurance against unpaid wages
+adm	2000000016711	고용노동부고시 제2011-33호	외국인근로자 출국만기보험 또는 신탁의 월적립금액 고시	Notice on Monthly Contributions to Departure Guarantee Insurance or Trust for Foreign Workers	2011-08-01	Severance-type savings paid out on departure
+adm	2379	노동부고시 제2004-28호	외국인근로자귀국비용보험·신탁의 국가별납부금액	Notice on Contributions to Return Cost Insurance or Trust by Country	2004-08-17	Worker-paid insurance for the cost of return
+adm	2200000022886	노동부고시 제2004-30호	외국인근로자상해보험의 보험금액고시	Notice on the Amount of Accident Insurance for Foreign Workers	2004-08-17	Worker accident insurance (non-work injuries)
+adm	2100000229788	고용노동부예규 제216호	외국인근로자의 고용 등에 관한 법률에 따른 과태료의 가중처분에 관한 세부지침	Guidelines on Aggravated Administrative Fines under the Act on the Employment of Foreign Workers	2023-09-22	Fines on employers for repeated breaches
+adm	2100000242146	고용노동부훈령 제512호	외국인근로자 권익보호협의회 운영규정	Rules on the Operation of the Councils for the Protection of Foreign Workers' Rights	2024-06-01	Regional councils handling migrant worker grievances
+adm	2100000182609	고용노동부고시 제2019-50호	고용허가제 고용업무 대행기관 운영에 관한 규정	Rules on Agencies Handling Employment Procedures under the Employment Permit System	2019-10-01	Licensed agencies that process EPS paperwork for employers
+adm	2100000274704	농림축산식품부고시 제2026-32호	외국인 계절근로자 임금체불 보증보험의 보증금액 고시	Notice on the Amount Covered by Wage Arrears Guarantee Insurance for Foreign Seasonal Workers (agriculture)	2026-02-18	Unpaid-wage insurance for seasonal farm workers
+adm	2100000274824	해양수산부고시 제2026-20호	외국인 계절근로자 임금체불 보증보험의 보증금액 고시	Notice on the Amount Covered by Wage Arrears Guarantee Insurance for Foreign Seasonal Workers (fisheries)	2026-02-18	Unpaid-wage insurance for seasonal fishery workers
+adm	2100000274700	농림축산식품부고시 제2026-30호	외국인 계절근로자 상해보험의 사망ㆍ장해 보험금액 고시	Notice on Death and Disability Benefits of Accident Insurance for Foreign Seasonal Workers	2026-02-18	Accident insurance for seasonal farm workers
+adm	2100000276730	법무부고시 제2026-95호	계절근로 전문기관의 지정기준 및 지정절차 등에 관한 고시	Notice on Criteria and Procedure for Designating Seasonal Work Agencies	2026-04-01	Public bodies designated to recruit and manage seasonal workers
+adm	2100000271328	해양수산부고시 제2025-238호	외국인선원 관리지침	Guidelines on the Management of Foreign Seafarers	2025-12-31	Recruitment, contracts, wages and complaints for foreign crew on Korean ships, incl. fishing vessels
+adm	2100000253006	해양수산부고시 제2025-7호	국제선박 외국인 선원 승무기준 및 범위	Standards and Scope for Foreign Crew on International Vessels	2025-01-01	Share of foreign crew allowed on internationally registered ships
+adm	2100000227386	법무부훈령 제1478호	외국인보호규칙 시행세칙	Detailed Rules for the Rules on the Protection (Detention) of Foreigners	2023-08-07	Daily procedures in immigration detention
+adm	2100000200349	법무부예규 제1250호	외국인 장기보호 심의위원회 운영지침	Guidelines on the Committee Reviewing Long-Term Detention of Foreigners	2020-04-16	Review of detention beyond set periods
+adm	2100000213061	법무부훈령 제1435호	출입국사범 단속과정의 적법절차 및 인권보호 준칙	Rules on Due Process and Human Rights Protection in Immigration Enforcement	2022-08-01	Limits on raids and arrests of undocumented migrants
+adm	2100000222218	법무부예규 제1320호	난민 이의신청 접수 및 처리에 관한 지침	Guidelines on Receipt and Handling of Refugee Appeals	2023-04-18	Administrative appeal against refusal of refugee status
+adm	2100000259074	법무부훈령 제1579호	난민전문통역인 등 운영 규정	Rules on Specialised Refugee Interpreters	2025-05-20	Interpreters in refugee interviews
+adm	2100000284650	성평등가족부고시 제2026-32호	인신매매등피해자 식별 및 보호에 대한 지표 고시	Notice on Indicators for Identifying and Protecting Victims of Human Trafficking	2026-09-03	Indicators, incl. labour exploitation, used to identify victims
