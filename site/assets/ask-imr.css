@@ -43,3 +43,9 @@
 #ask-imr a{color:#1E6B4A}#ask-imr a:hover{color:#134A33}
 #ask-imr .ai-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 @media (max-width:560px){#ask-imr{padding:0 12px}#ask-imr .ai-form button{flex:1 1 100%}}
+/* Treaty list and international-standards line (added 5 Dec 2026) */
+.ai-tr{margin:4px 0 8px;padding-left:20px;font-size:15px;line-height:1.5}
+.ai-tr li{margin:2px 0}
+.ai-std{font-size:13px;color:#3D5A4D;margin-top:6px!important}
+.ai-std a{white-space:nowrap}
+.ai-urgent{background:#FBE9E7!important;border-left:4px solid #B3261E!important;color:#5A0F0B!important;font-weight:600}
