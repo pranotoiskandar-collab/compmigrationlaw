@@ -35,3 +35,10 @@ Five rounds on the official court and law sites, run from Pranoto's computer (th
 - Taiwan (`raw/tw_judicial_2026-12-04.tsv`): new searches on the Judicial Yuan system for nationality, residence, permanent residence, immigration detention and Employment Service Act causes; 307 rows not already on the site, 301 published (the rest repeat a citation).
 - Hong Kong: from `migration-cases-all-2026-11-17.csv`, the Court of Appeal and District Court rows whose title names the Director of Immigration, the Torture Claims Appeal Board or another immigration body, each with its official Judiciary link from `hk-official-links-2026-12-02.csv`: 812 published (nearly all non-refoulement appeals). The 3,627 Court of First Instance rows (mostly leave refusals in non-refoulement judicial reviews) are not published.
 - China and Mongolia laws (`data/migration-law/national-laws.csv`): 14 China rows from the National Database of Laws and Regulations (flk.npc.gov.cn) and 2 Mongolia rows from legalinfo.mn; the 7 existing rows now link to the act instead of the database front page. Mongolia's 2001 law on sending and receiving labour was replaced by the Law on Labour Force Migration (revised) of 24 December 2021; the old row says so.
+
+## Hong Kong Court of First Instance rulings published 5 December 2026
+
+On 4 December the 3,627 Court of First Instance rows in the 17 November backlog were held back. On 5 December
+oto chose to publish them. `build/merge-incoming/decisions_east_asia_2026_12_04.py SITE OUT.json --with-cfi`
+added 3,577 of them (the rest had no official legalref link) to Court Decisions as status C, listing only,
+nobody has read them. About nine in ten are non-refoulement judicial reviews, most of them leave refusals.
