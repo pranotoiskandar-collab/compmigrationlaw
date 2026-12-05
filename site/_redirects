@@ -14,3 +14,7 @@ https://www.theimr.org/press/*  https://press.theimr.org/:splat  301!
 /atlas                    /migration-law/?lens=farm  301
 /atlas/                   /migration-law/?lens=farm  301
 /atlas/index.html         /migration-law/?lens=farm  301
+
+# "Why we need you" page: short address used in outreach material.
+/why-we-need-you    /support/   301
+/why-we-need-you/   /support/   301

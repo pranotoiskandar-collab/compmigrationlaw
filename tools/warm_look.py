@@ -274,7 +274,7 @@ FOOT_NEW = """<div class="wm-foot">
 <div class="wm-foot-cols">
 <div><p class="wm-foot-h">Get help</p><ul><li><a href="/legal-clinic/">Prepare a rights communication</a></li><li><a href="/legal-help/">Find free legal help</a></li><li><a href="/rights-checklist/">Know your rights before you go</a></li></ul></div>
 <div><p class="wm-foot-h">Research and data</p><ul><li><a href="/databases/">All databases</a></li><li><a href="/court-decisions/">Court Decisions</a></li><li><a href="/migration-law/">Migration Law Atlas</a></li><li><a href="/publications.html">Publications</a></li></ul></div>
-<div><p class="wm-foot-h">About IMR</p><ul><li><a href="/people.html">People</a></li><li><a href="/volunteer/">Volunteer</a></li><li><a href="/impact/">Our impact</a></li></ul></div>
+<div><p class="wm-foot-h">About IMR</p><ul><li><a href="/people.html">People</a></li><li><a href="/volunteer/">Volunteer</a></li><li><a href="/support/">Why we need you</a></li><li><a href="/impact/">Our impact</a></li></ul></div>
 <div><p class="wm-foot-h">Contact</p><p data-noi18n>Jl. Amalia Rubini 35, Sayang<br>Cianjur, Jawa Barat 43213<br>Indonesia</p><p><a href="mailto:secretariat@theimr.org" data-noi18n>secretariat@theimr.org</a><br><span data-noi18n>+62 263 271 769<br>+62 263 271 284</span></p>@@SOCIAL@@</div>
 </div>
 </div>
@@ -490,6 +490,18 @@ def story_block():
 """
 
 
+def support_band():
+    """The "Why we need you" band (oto, 2026-12-05: "this should also show up in the first page").
+    Made from the data by build/support-page/support.py (publish step 18); the file is removed
+    from the published copy once placed."""
+    inc = SITE / "support" / "home-band.inc"
+    if not inc.exists():
+        return ""
+    band = inc.read_text(encoding="utf-8")
+    inc.unlink()
+    return band
+
+
 DATA_HEAD = '<section class="band wm-data"><div class="shead"><h2>What the databases hold</h2><span>Counted when this page was published</span></div>\n'
 
 COPY = [
@@ -513,7 +525,7 @@ def warm_home(html):
     # The world map with the case counts follows the hero; then the story and "Who we are".
     journey = '<section class="band"><div class="shead"><h2>Where are you on the journey?'
     if journey in html:
-        html = html.replace(journey, BQ + DATA_HEAD + cases + "</section>\n" + story_block() + journey, 1)
+        html = html.replace(journey, BQ + DATA_HEAD + cases + "</section>\n" + story_block() + support_band() + journey, 1)
     for old, new in COPY:
         html = html.replace(old, new, 1)
     # On the homepage Bentham moves from the top strip into the large quote above.

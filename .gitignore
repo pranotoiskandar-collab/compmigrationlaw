@@ -10,3 +10,4 @@ __pycache__/
 editor-questions.csv
 site/api/
 site/open-data/
+site/support/home-band.inc
