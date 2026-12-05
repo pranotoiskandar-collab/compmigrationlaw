@@ -318,7 +318,7 @@ def body():
 <h1>{t("Why we need you", "Mengapa kami membutuhkan anda")}</h1>
 <p>{t(f"We have gathered {en(N)} court decisions on migrant workers, from {COUNTRIES} countries and {COURTS} courts and bodies. Almost all of them still have to be read by a person. That reading turns a long list into evidence that workers, lawyers, officials and researchers can rely on.",
       f"Kami telah menghimpun {idn(N)} putusan pengadilan tentang pekerja migran, dari {COUNTRIES} negara dan {COURTS} pengadilan serta badan. Hampir semuanya masih harus dibaca oleh manusia. Pembacaan itulah yang mengubah daftar panjang menjadi bukti yang dapat diandalkan oleh pekerja, pengacara, pejabat, dan peneliti.")}</p>
-<p class="sp-cta"><a class="gp-btn" href="/volunteer/">{t("Volunteer with us", "Menjadi relawan")}</a><a class="gp-btn ghost" href="#help">{t("Fund or partner with us", "Mendanai atau bermitra dengan kami")}</a></p></section>
+<p class="sp-cta"><a class="gp-btn" href="/support/volunteer/">{t("Volunteer with us", "Menjadi relawan")}</a><a class="gp-btn ghost" href="#help">{t("Fund or partner with us", "Mendanai atau bermitra dengan kami")}</a></p></section>
 <div class="gp">"""
 
     s1 = f"""<section class="gp-sec" id="growing"><p class="gp-num">I</p><h2>{t("Migration case law is growing fast", "Putusan pengadilan tentang migrasi bertambah dengan cepat")}</h2>
@@ -383,7 +383,7 @@ def body():
 
     s5 = f"""<section class="gp-sec" id="help"><p class="gp-num">V</p><h2>{t("How you can help", "Bagaimana anda dapat membantu")}</h2>
 <div class="gp-grid">
-<div class="gp-card"><h3>{t("Volunteer", "Menjadi relawan")}</h3><p>{t("Law students, lawyers, translators and people who work with data can read and code decisions, review Indonesian summaries or check sources, from anywhere, a few hours a week.", "Mahasiswa hukum, pengacara, penerjemah, dan mereka yang bekerja dengan data dapat membaca dan mengodekan putusan, menelaah ringkasan bahasa Indonesia, atau memeriksa sumber, dari mana saja, beberapa jam setiap minggu.")}</p><p><a class="gp-btn" href="/volunteer/">{t("Sign up as a volunteer", "Daftar sebagai relawan")}</a></p></div>
+<div class="gp-card" id="volunteer"><h3>{t("Volunteer", "Relawan")}</h3><p>{t("Law students, lawyers, translators and people who work with data can read and code decisions, review Indonesian summaries or check sources, from anywhere, a few hours a week.", "Mahasiswa hukum, pengacara, penerjemah, dan mereka yang bekerja dengan data dapat membaca dan mengodekan putusan, menelaah ringkasan bahasa Indonesia, atau memeriksa sumber, dari mana saja, beberapa jam setiap minggu.")}</p><p><a class="gp-btn" href="/support/volunteer/">{t("Sign up as a volunteer", "Daftar sebagai relawan")}</a></p></div>
 <div class="gp-card"><h3>{t("Partner law schools", "Fakultas hukum mitra")}</h3><p>{t("A clinic or seminar can take on one country or one court. Students code decisions under a lecturer's supervision and are credited in the data.", "Klinik hukum atau seminar dapat mengambil satu negara atau satu pengadilan. Mahasiswa mengodekan putusan di bawah bimbingan dosen, dan nama mereka dicantumkan dalam data.")}</p><p><a class="gp-btn ghost" href="{MAIL}Partner%20law%20school">{t("Write to us about a partnership", "Hubungi kami tentang kemitraan")}</a></p></div>
 <div class="gp-card"><h3>{t("Funders and institutions", "Penyandang dana dan lembaga")}</h3><p>{t("Grants and institutional support pay for coders, second coding, translation and field staff. Reading, coding and checking one decision costs about US$5 in a reader's time. We can send a costed plan and timeline. IMR does not take payments on this website.", "Hibah dan dukungan kelembagaan membiayai pengode, pengodean kedua, penerjemahan, dan pendamping lapangan. Membaca, mengodekan, dan memeriksa satu putusan memerlukan waktu pembaca senilai sekitar US$5. Kami dapat mengirimkan rencana beserta anggaran dan jadwalnya. IMR tidak menerima pembayaran melalui situs ini.")}</p><p><a class="gp-btn ghost" href="{MAIL}Supporting%20IMR">{t("Ask for the plan", "Minta rencananya")}</a></p></div>
 <div class="gp-card"><h3>{t("Share, cite and correct", "Bagikan, kutip, dan koreksi")}</h3><p>{t("Share the site with people who need it, cite the data in your work, and tell us when something is wrong. Every correction improves the data for everyone.", "Bagikan situs ini kepada mereka yang membutuhkannya, kutip datanya dalam karya anda, dan beri tahu kami bila ada yang keliru. Setiap koreksi memperbaiki data bagi semua orang.")}</p><p><a class="gp-btn ghost" href="/partners/">{t("How to cite and reuse", "Cara mengutip dan memakai ulang")}</a></p></div>
@@ -479,7 +479,7 @@ def home_band():
 <h2 id="wm-support-h">{t(f"{en(N)} court decisions collected. {en(CODED)} read and coded so far.", f"{idn(N)} putusan pengadilan telah terhimpun. Baru {idn(CODED)} yang dibaca dan dikodekan.")}</h2>
 <p>{t("Most migrant-worker case law is recent, and more arrives every year. Help us read it, so workers, families and their lawyers can use it: volunteer, bring your law school in, or fund the work.",
       "Sebagian besar putusan tentang pekerja migran masih baru, dan jumlahnya bertambah setiap tahun. Bantu kami membacanya, agar pekerja, keluarga, dan pengacara mereka dapat menggunakannya: jadilah relawan, ajak fakultas hukum anda, atau danai pekerjaan ini.")}</p>
-<p><a class="btn" href="/support/">{t("Why we need you →", "Mengapa kami membutuhkan anda →")}</a> <a class="btn" href="/volunteer/">{t("Volunteer →", "Menjadi relawan →")}</a></p></div>
+<p><a class="btn" href="/support/">{t("Why we need you →", "Mengapa kami membutuhkan anda →")}</a> <a class="btn" href="/support/volunteer/">{t("Volunteer →", "Menjadi relawan →")}</a></p></div>
 <figure class="wm-support-fig"><figcaption>{t("Decisions in the collection, by decade", "Putusan dalam koleksi, menurut dasawarsa")}</figcaption>
 <div class="sp-mini wm-support-mini">{bars}</div>
 <p class="sp-cap">{t("Older judgments are less often online, so part of the rise reflects access.", "Putusan lama lebih jarang tersedia secara daring, sehingga sebagian kenaikan ini mencerminkan akses.")}</p></figure>
@@ -545,7 +545,6 @@ def main():
     (out / "index.html").write_text(page(), encoding="utf-8")
     (out / "home-band.inc").write_text(home_band(), encoding="utf-8")
     t("Support us", "Dukung kami")             # main menu link (tools/publish/18_support_page.py)
-    t("Why we need you", "Mengapa kami membutuhkan anda")  # footer link (tools/warm_look.py)
     (SITE / "assets" / "lang-support.js").write_text(
         LANG_JS % json.dumps(dict(sorted(ID.items())), ensure_ascii=False, indent=0), encoding="utf-8")
     print(f"support page: {N:,} decisions, {CODED} coded, {len(ID)} Indonesian strings")

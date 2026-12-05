@@ -241,7 +241,7 @@
 "The questions are changing as well as the numbers. Asylum and protection from return touched 4% of the decisions from before 2000 and 26% of those from the 2020s. Residence, permits and removal remain the largest group, while pay, injury, recruitment and forced labor run steadily through every decade. Whether these shifts hold up once each decision is read is exactly what the coding work will tell us.": "Yang berubah bukan hanya jumlahnya, melainkan juga pertanyaannya. Suaka dan perlindungan dari pemulangan paksa menyentuh 4% putusan dari sebelum tahun 2000 dan 26% putusan dari 2020-an. Izin tinggal, izin kerja, dan pengusiran tetap menjadi kelompok terbesar, sedangkan upah, cedera, perekrutan, dan kerja paksa muncul secara ajek di setiap dasawarsa. Apakah pergeseran ini tetap terlihat setelah setiap putusan dibaca, itulah yang akan ditunjukkan oleh pekerjaan pengodean.",
 "The worker side won 380 and lost 169. This is preliminary: 299 of these outcomes sit on entries not yet checked.": "Pihak pekerja menang dalam 380 putusan dan kalah dalam 169 putusan. Angka ini masih sementara: 299 di antaranya berasal dari entri yang belum diperiksa.",
 "Topic": "Topik",
-"Volunteer": "Menjadi relawan",
+"Volunteer": "Relawan",
 "Volunteer with us": "Menjadi relawan",
 "Volunteer →": "Menjadi relawan →",
 "We do not rank countries.": "Kami tidak memeringkat negara.",

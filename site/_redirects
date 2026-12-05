@@ -15,6 +15,11 @@ https://www.theimr.org/press/*  https://press.theimr.org/:splat  301!
 /atlas/                   /migration-law/?lens=farm  301
 /atlas/index.html         /migration-law/?lens=farm  301
 
-# "Why we need you" page: short address used in outreach material.
+# "Why we need you" page: short address used in outreach material. Volunteering moved under it
+# (oto, 2026-12-05); the old /volunteer/ addresses stay valid for flyers and QR codes.
+/volunteer          /support/volunteer/        301
+/volunteer/*        /support/volunteer/:splat  301
+/id/volunteer       /id/support/volunteer/     301
+/id/volunteer/*     /id/support/volunteer/:splat  301
 /why-we-need-you    /support/   301
 /why-we-need-you/   /support/   301

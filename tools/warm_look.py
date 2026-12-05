@@ -274,7 +274,7 @@ FOOT_NEW = """<div class="wm-foot">
 <div class="wm-foot-cols">
 <div><p class="wm-foot-h">Get help</p><ul><li><a href="/legal-clinic/">Prepare a rights communication</a></li><li><a href="/legal-help/">Find free legal help</a></li><li><a href="/rights-checklist/">Know your rights before you go</a></li></ul></div>
 <div><p class="wm-foot-h">Research and data</p><ul><li><a href="/databases/">All databases</a></li><li><a href="/court-decisions/">Court Decisions</a></li><li><a href="/migration-law/">Migration Law Atlas</a></li><li><a href="/publications.html">Publications</a></li></ul></div>
-<div><p class="wm-foot-h">About IMR</p><ul><li><a href="/people.html">People</a></li><li><a href="/volunteer/">Volunteer</a></li><li><a href="/support/">Why we need you</a></li><li><a href="/impact/">Our impact</a></li></ul></div>
+<div><p class="wm-foot-h">About IMR</p><ul><li><a href="/people.html">People</a></li><li><a href="/support/">Support us</a></li><li><a href="/support/volunteer/">Volunteer</a></li><li><a href="/impact/">Our impact</a></li></ul></div>
 <div><p class="wm-foot-h">Contact</p><p data-noi18n>Jl. Amalia Rubini 35, Sayang<br>Cianjur, Jawa Barat 43213<br>Indonesia</p><p><a href="mailto:secretariat@theimr.org" data-noi18n>secretariat@theimr.org</a><br><span data-noi18n>+62 263 271 769<br>+62 263 271 284</span></p>@@SOCIAL@@</div>
 </div>
 </div>
