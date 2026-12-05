@@ -32,7 +32,8 @@ DATA = ROOT / "data"
 SITE = pathlib.Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else ROOT / "site"
 TEMPLATE = SITE / "impact" / "index.html"   # same head, menu and footer as the other growth pages
 
-RUST, BLUE, OCHRE, PLUM, OLIVE = "#A4492A", "#1F6FB2", "#D9A21B", "#7A4FA0", "#8A8A2A"
+RUST, BLUE, OCHRE, PLUM, OLIVE = "#A4492A", "#1F6FB2", "#D9A21B", "#7A4FA0", "#9C9C30"
+LIGHT_FILLS = {OCHRE, OLIVE}
 
 # --------------------------------------------------------------------------- counting
 with open(DATA / "court-decisions" / "decisions.csv", encoding="utf-8-sig", newline="") as f:
@@ -250,7 +251,8 @@ def stacked_rows(counter, groups, title_e, title_i, cap_e, cap_i):
             if not v:
                 continue
             p = 100 * v / tot
-            lab = f"<em>{round(p)}%</em>" if p >= 9 else ""
+            ink = "#2E2116" if col in LIGHT_FILLS else "#FFFFFF"   # labels on ochre and olive need dark text (contrast)
+            lab = f'<em style="color:{ink}">{round(p)}%</em>' if p >= 9 else ""
             de, di = DEC_LABEL[d]
             segs.append(f'<i style="width:{p:.2f}%;background:{col}"{tip(f"{de}, {le}: {en(v)} of {en(tot)} ({round(p)}%)", f"{di}, {li}: {idn(v)} dari {idn(tot)} ({round(p)}%)")}>{lab}</i>')
         rows.append(f'<div class="sp-hrow"><b>{dlabel(d)}</b><span class="sp-hbar">{"".join(segs)}</span><small>{num(tot)}</small></div>')
@@ -290,7 +292,7 @@ def chart_reading():
     segs = "".join(f'<i style="width:{max(100 * v / N, 0.6):.2f}%;background:{c}"'
                    f'{tip(f"{le}: {en(v)} ({share(v)}%)", f"{li}: {idn(v)} ({share(v).replace(chr(46), chr(44))}%)")}></i>'
                    for v, le, li, c in parts)
-    legend = "".join(f'<li><i style="background:{c}"></i>{t(le, li)}: <b>{num(v)}</b></li>' for v, le, li, c in parts)
+    legend = "".join(f'<li><i style="background:{c}"></i>{t(le + ":", li + ":")} <b>{num(v)}</b></li>' for v, le, li, c in parts)
     return f"""<figure class="sp-fig">
 <figcaption class="sp-title">{t(f"How far the {en(N)} decisions have been read", f"Sejauh mana {idn(N)} putusan telah dibaca")}</figcaption>
 <div class="sp-read">{segs}</div>
@@ -445,7 +447,7 @@ CSS = """<style>
 .sp-hbar i,.sp-read i{display:flex;align-items:center;justify-content:center;outline:none}
 .sp-hbar i:first-child,.sp-read i:first-child{border-radius:4px 0 0 4px}
 .sp-hbar i:last-child,.sp-read i:last-child{border-radius:0 4px 4px 0}
-.sp-hbar em{font-style:normal;font-size:12px;font-weight:600;color:#FFFFFF}
+.sp-hbar em{font-style:normal;font-size:12px;font-weight:600}
 .sp-read{height:34px}
 .sp-table{margin-top:10px;font-size:14.5px}
 .sp-table summary{cursor:pointer;color:#1E6B4A;font-weight:600}
