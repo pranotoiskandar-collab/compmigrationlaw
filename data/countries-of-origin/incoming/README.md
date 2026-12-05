@@ -156,3 +156,14 @@
   administrative action and on diaspora visas, the 2006 Citizenship Law, the 2022 procedure amendment and the 2023
   rule on children with dual citizenship. Repealed rules and local levies on foreign worker permits were left out.
   Published by `build/merge-incoming/laws_id_bpk_2026_12_05b.py`.
+- `laws-id-bpk-perda-2026-12-05b.csv`: 61 more Indonesian regulations from the BPK legal database (peraturan.bpk.go.id),
+  read on 5 December 2026 with title searches for 30 phrases (migrant workers, TKI, recruitment, one-roof services,
+  trafficking, task forces, domestic workers, crew, returns, forced labour) and the full lists by issuer (BNP2TKI,
+  BP2MI, KP2MI, Foreign Affairs, Manpower): 1,660 results, 296 not repealed and not yet on the site. Kept 9 provincial
+  and district rules on migrant workers (loans, one-door and one-roof services, agency branches, older TKI rules kept
+  with a note), 43 regional anti-trafficking rules, task forces and action plans, and 9 national rules (2021 and 2023
+  amendments to the national anti-trafficking task force, immigration monitoring against trafficking, KP2MI One Data
+  2026, fishing crew 2026, STCW-F and ILO C88 ratifications, 2011 instructions on nationals in Egypt and Libya). Left
+  out: repealed rules, older regency rules replaced by newer ones on the site, ended action plans, local-hiring rules,
+  internal administration and "TKI" hits meaning a councillors' allowance. Published by
+  `build/merge-incoming/laws_id_bpk_perda_2026_12_05b.py`.
