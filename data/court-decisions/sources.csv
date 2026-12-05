@@ -13,7 +13,7 @@ law.go.kr (National Law Information Center),,www.law.go.kr,official,170,https://
 "Poder Judicial de Chile, Compendio Extranjería (search Rol 195237-2023)",,juris.pjud.cl,official,162,https://juris.pjud.cl/
 eLitigation,Supreme Court of Singapore,elitigation.sg,official,159,https://www.elitigation.sg/
 LII (judiciary partnership),,zimlii.org,official,134,https://zimlii.org/
-"Administrative Court of Thailand, judgment (PDF, Thai)",,judgement-api.admincourt.go.th,official,130,https://judgement-api.admincourt.go.th/
+"Administrative Court of Thailand, judgment (PDF, Thai)",,judgement-api.admincourt.go.th,official,385,https://judgement-api.admincourt.go.th/
 "Constitutional Court of Türkiye, decisions database (official, Turkish)",,kararlarbilgibankasi.anayasa.gov.tr,official,115,https://kararlarbilgibankasi.anayasa.gov.tr/
 Nepal Kanoon Patrika (nkp.gov.np),,nkp.gov.np,official,110,https://nkp.gov.np/
 Federal Court / Federal Court of Appeal / Tax Court decisions (decisions.fct-cf.gc.ca),,decisions.fct-cf.gc.ca,official,104,https://decisions.fct-cf.gc.ca/
@@ -42,7 +42,7 @@ OHCHR jurisprudence database,UN Human Rights Office,juris.ohchr.org,official,31,
 Corte Constitucional,"Constitutional Court, Colombia",corteconstitucional.gov.co,official,30,https://www.corteconstitucional.gov.co/
 "Peshawar High Court, reported judgments (peshawarhighcourt.gov.pk)",,www.peshawarhighcourt.gov.pk,official,29,https://www.peshawarhighcourt.gov.pk/
 Indian Kanoon,Indian Kanoon,indiankanoon.org,legaldb,25,https://indiankanoon.org/
-"Judiciary of Brunei Darussalam, judgments (judiciary.gov.bn)",,www.judiciary.gov.bn,official,25,https://www.judiciary.gov.bn/
+"Judiciary of Brunei Darussalam, judgments (judiciary.gov.bn)",,www.judiciary.gov.bn,official,28,https://www.judiciary.gov.bn/
 africanlii.org,,africanlii.org,report,23,https://africanlii.org/
 Inter-American Court of Human Rights,Inter-American Court of Human Rights,corteidh.or.cr,official,22,https://www.corteidh.or.cr/
 "Constitutional Court of Guatemala, jurisprudence search (consultajur.cc.gob.gt)",,jurisprudencia.cc.gob.gt,official,21,https://jurisprudencia.cc.gob.gt/
@@ -109,7 +109,7 @@ hrlibrary.umn.edu,,hrlibrary.umn.edu,report,2,https://hrlibrary.umn.edu/
 Employment Court of New Zealand,,employmentcourt.govt.nz,official,2,https://employmentcourt.govt.nz/
 "SierraLII (Sierra Leone, .gov.sl)",,sierralii.gov.sl,official,2,https://sierralii.gov.sl/
 "Constitutional Court of Bahrain, judgments list (official, Arabic; the PDF opens from the list entry)",,www.ccb.bh,official,2,https://www.ccb.bh/
-"Singapore Courts, judgments (elitigation.sg)",,www.elitigation.sg,official,2,https://www.elitigation.sg/
+"Singapore Courts, judgments (elitigation.sg)",,www.elitigation.sg,official,85,https://www.elitigation.sg/
 "Supreme Court of the Union, law reports (rcms.usc.gov.mm); site of the government in power since February 2021",,rcms.usc.gov.mm,official,2,https://rcms.usc.gov.mm/
 "Supreme Court of Bangladesh, High Court Division judgments (supremecourt.gov.bd)",,www.supremecourt.gov.bd,official,2,https://www.supremecourt.gov.bd/
 "Supreme Court of the Maldives, judgments (supremecourt.mv)",,old.supremecourt.mv,official,2,https://old.supremecourt.mv/
@@ -162,3 +162,4 @@ NigeriaLII,,nigerialii.org,secondary,1,https://nigerialii.org/
 courtecowas.org,,courtecowas.org,official,1,https://courtecowas.org/
 "Union Supreme Court, Myanmar Law Reports (Rulings) 2021",,www.unionsupremecourt.gov.mm,official,1,https://www.unionsupremecourt.gov.mm/
 East African Court of Justice,,www.eacj.org,official,1,https://www.eacj.org/
+Royal Thai Government Gazette (ratchakitcha.soc.go.th),,ratchakitcha.soc.go.th,official,1,https://ratchakitcha.soc.go.th/
