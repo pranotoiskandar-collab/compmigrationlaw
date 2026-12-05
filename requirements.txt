@@ -1,0 +1,5 @@
+# Python packages for the site build (Netlify installs these before running netlify.toml's command).
+# tools/imr_mark/ puts the IMR seal and watermark on downloadable files.
+pypdf>=4.0,<7
+qrcode>=7.4,<9
+Pillow>=10.0

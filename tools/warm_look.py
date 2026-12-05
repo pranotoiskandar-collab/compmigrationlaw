@@ -179,10 +179,26 @@ HERO_NEW = """<section class="hero split wm-hero">
 # headlines in Libre Caslon Display (one 25 KB file, OFL), Figtree stays for text and labels;
 # the name as a wordmark instead of the IMR square; quiet outline buttons; hairline rubrics;
 # open, box-free sections on the homepage; Bentham as a large rotating quote on the homepage.
-TEXT = "'Libre Caslon Text',Georgia,'Times New Roman',serif"
-SERIF = "'Libre Caslon Display',Georgia,'Times New Roman',serif"
+# Each web font is followed by local fonts resized to its width ("FB" faces below), so that on a
+# slow phone the page does not jump when the web font arrives (Search Console, 5 Dec 2026: mobile
+# decision pages shifted by 0.35, a "poor" layout shift; the name wrapped to three lines and the
+# Legal Clinic button row to two). Widths measured against Libre Caslon and Figtree: Times 0.90 /
+# 1.16, Georgia about 0.80 / 1.03, Noto Serif about 0.77 / 0.99, Arial 0.94, Roboto 0.97.
+TEXT = "'Libre Caslon Text','CaslonT FB Georgia','CaslonT FB Noto','CaslonT FB Times',Georgia,'Times New Roman',serif"
+SERIF = "'Libre Caslon Display','CaslonD FB Georgia','CaslonD FB Noto','CaslonD FB Times',Georgia,'Times New Roman',serif"
+SANS = "'Figtree','Figtree FB Arial','Figtree FB Roboto',system-ui,sans-serif"
+FALLBACK_FACES = "".join(
+    "@font-face{font-family:'%s';src:%s;size-adjust:%d%%}\n" % (fam, ",".join("local('%s')" % n for n in names), pct)
+    for fam, names, pct in [
+        ("CaslonD FB Georgia", ["Georgia"], 80), ("CaslonD FB Noto", ["Noto Serif", "Droid Serif"], 77),
+        ("CaslonD FB Times", ["Times New Roman", "Times", "Liberation Serif"], 90),
+        ("CaslonT FB Georgia", ["Georgia"], 103), ("CaslonT FB Noto", ["Noto Serif", "Droid Serif"], 99),
+        ("CaslonT FB Times", ["Times New Roman", "Times", "Liberation Serif"], 116),
+        ("Figtree FB Arial", ["Arial", "Helvetica", "Liberation Sans"], 94),
+        ("Figtree FB Roboto", ["Roboto"], 97),
+    ])
 MAG_CSS = """<style id="imr-mag">
-@font-face{font-family:'Libre Caslon Display';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/libre-caslon-display-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+FALLBACK_FACES@font-face{font-family:'Libre Caslon Display';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/libre-caslon-display-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:'Libre Caslon Text';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/libre-caslon-text-400-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:'Libre Caslon Text';font-style:normal;font-weight:700;font-display:swap;src:url(/assets/fonts/libre-caslon-text-700-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:'Libre Caslon Text';font-style:italic;font-weight:400;font-display:swap;src:url(/assets/fonts/libre-caslon-text-italic-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
@@ -245,6 +261,13 @@ main h1{line-height:1.08}
 .hc-tiers div{background:none!important;border-radius:0!important;border-left:1px solid #C9B898;padding:2px 16px!important}
 .hc-tiers div:first-child{border-left:0;padding-left:0!important}
 .hc-tiers b{font-family:SERIF!important;font-weight:400!important;font-size:34px!important;line-height:1.05!important;color:#2E2116;font-synthesis:none}
+header.ed-mast{font-family:SANS!important}
+@media (min-width:360px) and (max-width:760px){
+.ed-mast:not(.ed-open) .ed-navrow{min-width:0;max-width:100%}
+.ed-mast:not(.ed-open) .ed-navrow>nav{flex-wrap:nowrap!important;min-width:0}
+.ed-mast:not(.ed-open) .ed-navrow>nav>a.cta-clinic{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ed-mast:not(.ed-open) .ed-navrow>nav>.imr-lang{flex-shrink:0}
+}
 @media (max-width:760px){
 .ed-brand b{font-size:21px!important}
 .hc-tiers b{font-size:26px!important}.hc-tiers div{padding:2px 10px!important}
@@ -257,7 +280,7 @@ main h1{line-height:1.08}
 [data-home=f] .qgrid>a,[data-home=f] .qgrid>a:first-child{border-left:0!important;border-top:1px solid #C9B898!important;padding:18px 0!important}
 .mag-bq{margin:36px 0 0}
 }
-</style>""".replace("SERIF", SERIF).replace("TEXT", TEXT)
+</style>""".replace("FALLBACK_FACES", FALLBACK_FACES).replace("SERIF", SERIF).replace("TEXT", TEXT).replace("SANS", SANS)
 
 BQ = """<section class="mag-bq" aria-label="Jeremy Bentham"><q class="imr-bq">Every man his own lawyer!</q><q class="imr-bq" hidden>Whatever is not in the code of laws, ought not to be law.</q><cite><a href="/databases/#bentham">Jeremy Bentham, Legislator of the World</a></cite><button type="button" class="imr-bnext">Another maxim</button></section>
 <script>(function(){var b=document.currentScript.previousElementSibling,q=b.querySelectorAll(".imr-bq"),i=0;function sw(){q[i].hidden=true;i=(i+1)%q.length;q[i].hidden=false;}b.querySelector(".imr-bnext").addEventListener("click",sw);if(!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches))setInterval(function(){if(!b.matches(":hover"))sw();},9000);})();</script>
@@ -267,15 +290,15 @@ BENTHAM_STRIP = re.compile(r'<nav class="imr-bentham".*?</nav>\s*<script>\(funct
 
 # Footer (oto, 2026-12-02: footer font and layout to match): the name as a large wordmark,
 # then four columns (help, research, about, contact) under a hairline. Same address, email
-# and phones as before; the small links row (imr-foot-ai) is kept and restyled.
+# as before (phone numbers removed 2026-12-05, oto: email only); the small links row (imr-foot-ai) is kept and restyled.
 FOOT_GRID = re.compile(r'<div style="max-width: 1120px; margin: 0 auto; padding: 0 24px; display: grid;[^"]*">\s*<div><p[^>]*>Institute for Migrant Rights</p>.*?</div>\s*(?=<div class="imr-foot-ai")', re.S)
 FOOT_NEW = """<div class="wm-foot">
 <div class="wm-foot-top"><p class="wm-foot-name">Institute for Migrant Rights</p><p class="wm-foot-sub"><span>and IMR Press</span> · <span>Founded in Cianjur in 2007</span></p></div>
 <div class="wm-foot-cols">
 <div><p class="wm-foot-h">Get help</p><ul><li><a href="/legal-clinic/">Prepare a rights communication</a></li><li><a href="/legal-help/">Find free legal help</a></li><li><a href="/rights-checklist/">Know your rights before you go</a></li></ul></div>
 <div><p class="wm-foot-h">Research and data</p><ul><li><a href="/databases/">All databases</a></li><li><a href="/court-decisions/">Court Decisions</a></li><li><a href="/migration-law/">Migration Law Atlas</a></li><li><a href="/publications.html">Publications</a></li></ul></div>
-<div><p class="wm-foot-h">About IMR</p><ul><li><a href="/people.html">People</a></li><li><a href="/volunteer/">Volunteer</a></li><li><a href="/impact/">Our impact</a></li></ul></div>
-<div><p class="wm-foot-h">Contact</p><p data-noi18n>Jl. Amalia Rubini 35, Sayang<br>Cianjur, Jawa Barat 43213<br>Indonesia</p><p><a href="mailto:secretariat@theimr.org" data-noi18n>secretariat@theimr.org</a><br><span data-noi18n>+62 263 271 769<br>+62 263 271 284</span></p>@@SOCIAL@@</div>
+<div><p class="wm-foot-h">About IMR</p><ul><li><a href="/people.html">People</a></li><li><a href="/support/">Support us</a></li><li><a href="/support/volunteer/">Volunteer</a></li><li><a href="/impact/">Our impact</a></li></ul></div>
+<div><p class="wm-foot-h">Contact</p><p data-noi18n>Jl. Amalia Rubini 35, Sayang<br>Cianjur, Jawa Barat 43213<br>Indonesia</p><p><a href="mailto:secretariat@theimr.org" data-noi18n>secretariat@theimr.org</a></p>@@SOCIAL@@</div>
 </div>
 </div>
 """
@@ -323,7 +346,7 @@ footer .imr-foot-ai a{color:#E9DECB!important;text-underline-offset:3px}
 @media (max-width:900px){.wm-foot-cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:420px){.wm-foot-cols{grid-template-columns:minmax(0,1fr);grid-gap:22px;gap:22px}}
 .wm-social{display:flex;gap:14px;margin-top:14px!important}.wm-social a{color:#EADFCB!important;display:inline-flex;text-decoration:none!important;border-bottom:0!important;background-image:none!important;padding:3px}.wm-social a:hover,.wm-social a:focus-visible{color:#F4C46B!important}
-</style>""".replace("SERIF", SERIF).replace("TEXT", TEXT)
+</style>""".replace("FALLBACK_FACES", FALLBACK_FACES).replace("SERIF", SERIF).replace("TEXT", TEXT).replace("SANS", SANS)
 
 
 # A few pages (the Atlas, the thank-you pages) had only a one-line footer; they get the full one.
@@ -490,6 +513,18 @@ def story_block():
 """
 
 
+def support_band():
+    """The "Why we need you" band (oto, 2026-12-05: "this should also show up in the first page").
+    Made from the data by build/support-page/support.py (publish step 18); the file is removed
+    from the published copy once placed."""
+    inc = SITE / "support" / "home-band.inc"
+    if not inc.exists():
+        return ""
+    band = inc.read_text(encoding="utf-8")
+    inc.unlink()
+    return band
+
+
 DATA_HEAD = '<section class="band wm-data"><div class="shead"><h2>What the databases hold</h2><span>Counted when this page was published</span></div>\n'
 
 COPY = [
@@ -513,7 +548,7 @@ def warm_home(html):
     # The world map with the case counts follows the hero; then the story and "Who we are".
     journey = '<section class="band"><div class="shead"><h2>Where are you on the journey?'
     if journey in html:
-        html = html.replace(journey, BQ + DATA_HEAD + cases + "</section>\n" + story_block() + journey, 1)
+        html = html.replace(journey, BQ + DATA_HEAD + cases + "</section>\n" + story_block() + support_band() + journey, 1)
     for old, new in COPY:
         html = html.replace(old, new, 1)
     # On the homepage Bentham moves from the top strip into the large quote above.

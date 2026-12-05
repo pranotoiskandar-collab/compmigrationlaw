@@ -12,7 +12,7 @@ tools/search_prep.py. Nothing in site/ is changed in the repository. Idempotent.
    still show its Indonesian translation in the browser tab.
 2. "HTML size is too long": /court-decisions/all/ (every decision, by country) grew past 1 MB.
    It becomes a short index of countries, and the lists move to a few part pages of at most
-   about 400 KB each (/court-decisions/all/1/, /2/, ...), added to sitemap.xml. Old links such as
+   about 400 KB each (/court-decisions/all/1/, /2/, ...), marked noindex, follow (5 Dec 2026). Old links such as
    /court-decisions/all/#c-indonesia still land on that country's heading, which links on.
    The plain list /court-decisions/d/ (every decision as one link) is split the same way when it
    passes about 600 KB: the page keeps its heading and links to part pages /court-decisions/d/p1/, ...
@@ -305,10 +305,15 @@ def split_all():
                          (' · <a href="/court-decisions/all/%d/">Part %d →</a>' % (k + 1, k + 1)) if k < len(parts) else ""),
                      top, count=1, flags=re.S)
         top = top.replace(' id="cd-all"', ' id="cd-all-part"', 1)
+        # Search Console, 5 Dec 2026: the long lists drew searches for party names (2,679
+        # impressions, 0.4% clicked). Keep them out of results so each decision's own page is
+        # shown instead; "follow" still lets Google reach every decision through them.
+        if 'name="robots"' not in top:
+            top = top.replace("</title>", '</title>\n<meta name="robots" content="noindex, follow">', 1)
         out = SITE / "court-decisions" / "all" / str(k) / "index.html"
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(top + "".join(secs_k) + rest + shell_end, encoding="utf-8")
-        sitemap_urls.append(BASE + url)
+        # Not added to sitemap.xml: a sitemap lists only pages meant to be in search results.
 
     nav = '<p id="cd-all-parts">The lists are in %d parts: %s.</p>' % (len(parts), " · ".join(
         '<a href="/court-decisions/all/%d/">%s</a>' % (k, H.escape(letters(p)))
@@ -352,7 +357,7 @@ def split_list():
     if len(parts) < 2:
         return 0
     top, end = s[:u], s[e + 5:]
-    urls, links, first = [], [], 1
+    links, first = [], 1
     for i, part in enumerate(parts, 1):
         url = "/court-decisions/d/p%d/" % i
         last = first + len(part) - 1
@@ -364,20 +369,19 @@ def split_list():
             first, last,
             (' · <a href="/court-decisions/d/p%d/">← Part %d</a>' % (i - 1, i - 1)) if i > 1 else "",
             (' · <a href="/court-decisions/d/p%d/">Part %d →</a>' % (i + 1, i + 1)) if i < len(parts) else "")
+        # Same as the /court-decisions/all/N/ parts: out of search results, links still followed.
+        if 'name="robots"' not in t:
+            t = t.replace("</title>", '</title>\n<meta name="robots" content="noindex, follow">', 1)
         out = SITE / "court-decisions" / "d" / ("p%d" % i) / "index.html"
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(t + nav + "<ul>\n" + "".join(part) + "</ul>" + end, encoding="utf-8")
         links.append('<li><a href="%s">Part %d: decisions %d to %d</a></li>' % (url, i, first, last))
-        urls.append(BASE + url)
         first = last + 1
+    # The intro count is written by the data scripts and can lag behind; use the real number.
+    top = re.sub(r"as plain links\. [\d,]+ decisions\.", "as plain links. %d decisions." % len(items), top, count=1)
     page.write_text(top + '<p id="cd-list-parts">The list is in %d parts.</p><ul>\n%s\n</ul>' % (len(parts), "\n".join(links)) + end,
                     encoding="utf-8")
-    sm = SITE / "sitemap.xml"
-    if sm.exists():
-        x = sm.read_text(encoding="utf-8")
-        add = "".join("  <url><loc>%s</loc></url>\n" % u2 for u2 in urls if "<loc>%s</loc>" % u2 not in x)
-        if add:
-            sm.write_text(x.replace("</urlset>", add + "</urlset>"), encoding="utf-8")
+    # The parts are noindex, so they stay out of sitemap.xml.
     return len(parts)
 
 

@@ -35,7 +35,7 @@ BASE = "https://theimr.org"
 KEY_PAGES = ["/", "/legal-help/", "/laws/", "/legal-clinic/", "/legal-clinic/how-we-work/",
              "/legal-clinic/trafficking-check/", "/legal-clinic/what-works/", "/rights-checklist/",
              "/databases/", "/court-decisions/", "/countries-of-origin/", "/southeast-asia/", "/gcc/",
-             "/east-asia/", "/domestic-workers/", "/government-hate-speech/", "/volunteer/", "/open-data/",
+             "/east-asia/", "/domestic-workers/", "/government-hate-speech/", "/support/volunteer/", "/open-data/",
              "/search/", "/people.html", "/contact.html", "/countries/", "/topics/"]
 
 MON = {"en": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],

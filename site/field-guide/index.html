@@ -1,0 +1,507 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>IMR Field Staff Handbook</title><meta name="description" content="A step-by-step handbook for IMR field staff who are not lawyers: how to use the theimr.org databases to help migrant workers and their families, with five worked cases."><link rel="canonical" href="https://theimr.org/field-guide/"><link rel="alternate" hreflang="en" href="https://theimr.org/field-guide/"><link rel="alternate" hreflang="id" href="https://theimr.org/field-guide/id/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><meta property="og:title" content="IMR Field Staff Handbook"><meta property="og:description" content="A step-by-step handbook for IMR field staff who are not lawyers: how to use the theimr.org databases to help migrant workers and their families, with five worked cases."><style>
+@font-face{font-family:'Libre Caslon Display';src:url(/assets/fonts/libre-caslon-display-latin.woff2) format('woff2')}
+@font-face{font-family:'Libre Caslon Text';src:url(/assets/fonts/libre-caslon-text-400-latin.woff2) format('woff2')}
+@font-face{font-family:'Libre Caslon Text';font-style:italic;src:url(/assets/fonts/libre-caslon-text-italic-latin.woff2) format('woff2')}
+@font-face{font-family:'Figtree';font-weight:300 900;src:url(/assets/fonts/figtree-latin.woff2) format('woff2')}
+@font-face{font-family:'Figtree';font-weight:300 900;src:url(/assets/fonts/figtree-latin-ext.woff2) format('woff2');unicode-range:U+0100-024F,U+1E00-1EFF}
+@font-face{font-family:'Figtree';font-style:italic;font-weight:300 900;src:url(/assets/fonts/figtree-italic-latin.woff2) format('woff2')}
+
+:root{--paper:#FBF6EC;--panel:#F2EADB;--panel2:#F7F0E3;--rule:#DCCDB4;--rule2:#C9B898;--ink:#2E2116;--mute:#5B5446;--rust:#8F4422;--green:#1E6B4A}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 10pt/1.45 'Figtree',system-ui,sans-serif}
+h1,h2,.cv-title{font-family:'Libre Caslon Display',Georgia,serif;font-weight:400;letter-spacing:-.01em;line-height:1.08}
+h2{font-size:20pt;margin:0 0 3mm}
+h3{font:700 10.5pt/1.3 'Figtree',sans-serif;margin:4mm 0 1.5mm}
+p{margin:0 0 2.2mm}
+.lead{font:400 11.5pt/1.45 'Libre Caslon Text',Georgia,serif}
+a{color:var(--rust);text-decoration:none}
+.num{font:400 30pt/1 'Libre Caslon Display',serif;color:var(--rust);margin:0 0 1mm}
+.small{font-size:8.6pt;color:var(--mute)}
+.url{font:600 .86em/1 'Figtree',sans-serif;color:var(--rust);white-space:nowrap}
+.url-line .url{white-space:normal}
+.ui{display:inline-block;font:600 .84em/1.25 'Figtree',sans-serif;border:1px solid var(--ink);border-radius:3px;padding:0 1.3mm;background:#fff}
+ul,ol{margin:0 0 2.5mm;padding-left:5mm} li{margin:0 0 1.2mm}
+ol.steps{counter-reset:s;list-style:none;padding-left:0}
+ol.steps>li{counter-increment:s;position:relative;padding-left:7mm}
+ol.steps>li::before{content:counter(s);position:absolute;left:0;top:.1mm;width:4.6mm;height:4.6mm;border:1px solid var(--rust);color:var(--rust);border-radius:50%;font:700 7.5pt/4.4mm 'Figtree';text-align:center}
+ol.rules{padding-left:0;list-style:none;counter-reset:r}
+ol.rules>li{counter-increment:r;position:relative;padding:0 0 2mm 11mm;border-bottom:1px solid var(--rule);margin-bottom:2.5mm}
+ol.rules>li::before{content:counter(r);position:absolute;left:0;top:-1.5mm;font:400 20pt/1 'Libre Caslon Display';color:var(--rust)}
+ol.qs li{margin-bottom:1.6mm}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:4mm;margin:2mm 0}
+.col{border-top:2px solid var(--ink);padding-top:1mm} .col.no{border-top-color:var(--rust)}
+.col h3{margin-top:1mm} .col ul{padding-left:4mm;font-size:9.2pt}
+.box{background:var(--panel);border-left:3px solid var(--green);padding:2.5mm 3.5mm;margin:3mm 0}
+.box.warn{border-left-color:#C49A2C} .box.red{border-left-color:var(--rust);background:#F6E3D6}
+.box h3{margin-top:0} .box p:last-child{margin-bottom:0}
+table{border-collapse:collapse;width:100%}
+table.map td,table.map th{border-bottom:1px solid var(--rule);padding:1.6mm 1.5mm;vertical-align:top;text-align:left;font-size:9pt}
+table.map th{font:700 8pt 'Figtree';text-transform:uppercase;letter-spacing:.06em;color:var(--mute);border-bottom:1.5px solid var(--ink)}
+table.map td:first-child{font-family:'Libre Caslon Text',serif;font-style:italic;width:44%}
+table.stages td{border-bottom:1px solid var(--rule);padding:1.4mm;font-size:9.4pt}
+table.stages td.n{width:8mm;font:400 15pt/1 'Libre Caslon Display';color:var(--rust);text-align:center}
+.withshot{display:grid;grid-template-columns:1fr 36mm;gap:4mm;align-items:start}
+figure{margin:0}
+.shot img{width:100%;display:block;border:1px solid var(--rule2);border-radius:3.5mm}
+.shot figcaption,.cv-fig figcaption{font-size:7.4pt;line-height:1.3;color:var(--mute);margin-top:1.2mm}
+h3.tool{font:400 14pt/1.15 'Libre Caslon Display',serif;margin:2mm 0 2mm;border-top:1px solid var(--ink);padding-top:2mm}
+h3.tool .url{display:block;font-size:8.6pt;margin-top:1mm}
+.case{margin-bottom:4mm}
+.case h3{font:400 14pt/1.15 'Libre Caslon Display',serif;margin:0 0 2mm;display:flex;gap:2.5mm;align-items:baseline}
+.cn{flex:none;display:inline-block;width:7mm;height:7mm;border:1px solid var(--rust);color:var(--rust);border-radius:50%;text-align:center;font:700 9pt/6.6mm 'Figtree'}
+.who{font:italic 400 10pt/1.45 'Libre Caslon Text',serif;background:var(--panel2);padding:2mm 3mm;border-radius:2mm}
+ul.ticks{list-style:none;padding-left:0} ul.ticks li{padding-left:5mm;position:relative} ul.ticks li::before{content:'→';position:absolute;left:0;color:var(--rust)}
+table.form{table-layout:fixed} table.form td{border:1px solid var(--rule2);padding:1.6mm 2mm;font-size:8.6pt;height:9mm;vertical-align:top;background:#fff}
+table.form td:nth-child(odd){background:var(--panel2);font-weight:600} table.form tr:first-child td:nth-child(1){width:27%} table.form tr:first-child td:nth-child(3){width:20%}
+table.form tr.tall td{height:34mm} table.form tr.mid td{height:14mm}
+dl.gloss{margin:0} dl.gloss dt{font-weight:700;margin-top:2mm} dl.gloss dd{margin:0 0 0 0;color:var(--ink)}
+.toc{font:400 10.5pt/1.5 'Libre Caslon Text',serif;padding-left:6mm} .toc a{color:var(--ink)}
+.cv-top{display:flex;align-items:center;gap:3mm} .cv-top svg{width:11mm;height:11mm}
+.cv-org{font:400 13pt 'Libre Caslon Display',serif}
+.cv-eb{font:700 8pt 'Figtree';letter-spacing:.14em;text-transform:uppercase;color:var(--rust);margin-top:10mm}
+.cv-title{font-size:27pt;margin:2mm 0 3mm}
+.cv-sub{font:italic 400 11.5pt/1.4 'Libre Caslon Text',serif;color:var(--mute)}
+.cv-fig img{width:100%;display:block}
+.cv-foot{font:600 8.5pt 'Figtree';color:var(--mute);border-top:1px solid var(--ink);padding-top:2mm}
+.back h2{margin-top:8mm} .eng{margin-top:6mm;font:600 9pt 'Figtree';color:var(--rust)}
+
+a{text-decoration:underline;text-underline-offset:.15em}
+body{font-size:17px;line-height:1.55;max-width:44rem;margin:0 auto;padding:1.2rem 1.1rem 4rem}
+h2{font-size:2rem;margin-top:2.4rem} .num{font-size:2.6rem;margin-top:2.6rem}
+.withshot{grid-template-columns:1fr 12rem}
+@media (max-width:560px){.withshot,.two{grid-template-columns:1fr}.shot{max-width:15rem}}
+.cover{padding-bottom:1rem}
+.cv-title{font-size:2.4rem}
+.dl{display:flex;flex-wrap:wrap;gap:.6rem;margin:1.2rem 0}
+.btn{display:inline-block;border:1.5px solid var(--ink);color:var(--ink);border-radius:999px;padding:.45rem 1rem;font:600 .95rem 'Figtree'}
+.btn.ghost{border-color:var(--rule2)}
+.topbar{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--rule);padding-bottom:.6rem;margin-bottom:1rem;font:600 .95rem 'Figtree'}
+.topbar a{color:var(--ink)}
+table.form td{height:2.2rem} table.form tr.tall td{height:7rem}
+.ui{font-size:.82em}
+</style></head><body data-noi18n data-imr-lang-fixed="en"><main data-pagefind-body lang="en"><div class="topbar" data-noi18n><a href="/">IMR home</a><a href="/field-guide/id/" hreflang="id" lang="id">Bahasa Indonesia</a></div><section class="cover">
+  <div class="cv-top"><svg class="boat" width="42" height="42" viewBox="0 0 64 64" aria-hidden="true"><clipPath id="boatr"><rect width="64" height="64" rx="14"/></clipPath><g clip-path="url(#boatr)"><rect width="64" height="64" fill="#F2EADB"/><path d="M10 41 Q32 50 54 41 L51 46 Q32 54 13 46 Z" fill="#2E2116"/><path d="M30 40 L24 12 L39 37 Z" fill="#2E2116"/><path d="M34 40 L42 18 L47 38 Z" fill="#2E2116"/><path d="M7 49 H57" stroke="#2E2116" stroke-width="1.6"/><path d="M4 56 Q12 52 20 56 T36 56 T52 56 T68 56" stroke="#1E6B4A" stroke-width="2.2" fill="none"/></g></svg><span class="cv-org">Institute for Migrant Rights</span></div>
+  <p class="cv-eb">Field staff handbook</p>
+  <h1 class="cv-title" aria-label="Helping migrant workers and their families with the IMR databases">Helping migrant workers and their families with the IMR databases</h1>
+  <p class="cv-sub">Step by step, with worked cases, for helpers who are not lawyers</p>
+  <figure class="cv-fig"><img loading="lazy" src="/field-guide/assets/ship-relief-1899.jpg" alt="Ship relief at Borobudur"><figcaption>Ship relief at Borobudur, 9th century. Print, 1899 · Rijksmuseum, CC0</figcaption></figure>
+  <div class="dl"><a class="btn" href="/materials/files/imr-field-staff-handbook.pdf" download>Download PDF (A5, printable)</a><a class="btn ghost" href="/field-guide/id/" hreflang="id" lang="id">Bahasa Indonesia</a><a class="btn ghost" href="/materials/">All materials</a></div><p class="small">To print as a booklet, choose "Booklet" in your printer settings.</p><p class="cv-foot">theimr.org · Version 1.0 · December 2026</p>
+</section>
+
+<section class="pg" id="about">
+  <h2 aria-label="About this handbook">About this handbook</h2>
+  <p class="lead">We wrote this handbook for IMR's field staff: the people who meet migrant workers and their families face to face every day, in villages, at home, at the village office or on WhatsApp.</p>
+  <p>Most of our field staff are not lawyers. Many of you have worked abroad yourselves, or have family who work abroad. That experience is worth a great deal: you know what it is like to wait for wages that never come, or for news from a relative who cannot be reached.</p>
+  <p>This handbook does not teach law. It shows how to use <b>theimr.org</b> to find the right information, explain it in plain words, and connect people with the help they need.</p>
+  <h3>Contents</h3>
+  <ol class="toc">
+    <li><a href="#role">Your role, and its limits</a></li>
+    <li><a href="#rules">Five rules before you start</a></li>
+    <li><a href="#phone">Setting up your phone</a></li>
+    <li><a href="#map">Which question, which page</a></li>
+    <li><a href="#first">The first conversation</a></li>
+    <li><a href="#tools">The tools on the site, one by one</a></li>
+    <li><a href="#cases">Five worked cases</a></li>
+    <li><a href="#refer">When to refer, and emergencies</a></li>
+    <li><a href="#notes">Case note sheet</a></li>
+    <li><a href="#terms">Glossary</a></li>
+  </ol>
+  <p class="small">Page addresses in this handbook are written without the start. For example, <span class="url">/legal-help/</span> means <span class="url">theimr.org/legal-help/</span>.</p>
+  <p class="small">The site shows English or Indonesian. The labels of buttons in this handbook are the English ones; the Indonesian edition of this handbook gives the Indonesian labels.</p>
+</section>
+
+<section class="pg" id="role">
+  <p class="num">1</p>
+  <h2>Your role, and its limits</h2>
+  <p>You are the bridge between a person who needs help and the information we have gathered. Your job is not to win a case. It is to make sure the person knows their rights and knows where to go.</p>
+  <div class="two">
+    <div class="col yes">
+      <h3>What you do</h3>
+      <ul>
+        <li>Listen patiently and write down what happened.</li>
+        <li>Look up information on theimr.org together with the person.</li>
+        <li>Explain what you find in simple words.</li>
+        <li>Help gather documents and evidence.</li>
+        <li>Connect people with free legal help, the Indonesian embassy or consulate, and government offices.</li>
+        <li>Help fill in the Legal Clinic form, if the person agrees.</li>
+      </ul>
+    </div>
+    <div class="col no">
+      <h3>What you do not do</h3>
+      <ul>
+        <li>Give legal advice or promise the outcome of a case.</li>
+        <li>Represent anyone in court or before officials.</li>
+        <li>Contact an employer, agent or the police on someone's behalf without their permission.</li>
+        <li>Ask for or accept money, gifts or favours of any kind.</li>
+        <li>Share the person's story, photos or documents.</li>
+      </ul>
+    </div>
+  </div>
+  <h3>What you should know about IMR</h3>
+  <p>IMR is a small institute in Cianjur. All our services are free. But we have <b>no 24-hour phone line, no emergency service, and no staff waiting to answer messages at any hour</b>. A Legal Clinic officer reads each Clinic form and then contacts the sender. That takes time. So in an emergency, always call the local police or the Indonesian embassy or consulate first (see <a href="#refer">section 8</a>).</p>
+  <p>Our site gives <b>legal information, not legal advice</b>. It helps people understand their situation, but decisions about a person's case still need a lawyer or a legal aid office.</p>
+</section>
+
+<section class="pg" id="rules">
+  <p class="num">2</p>
+  <h2>Five rules before you start</h2>
+  <ol class="rules">
+    <li><b>Safety first.</b> Ask first whether anyone is in danger right now: hurt, locked in, or threatened. If so, stop looking things up and help the person call the police, the embassy or the consulate now.</li>
+    <li><b>Ask permission, keep it private.</b> Ask before you take notes, photograph documents or contact anyone else. Do not post stories or photos on social media or in WhatsApp groups, even without names. In a village, people are easy to recognise.</li>
+    <li><b>Do not promise results.</b> Say what can be done, not what will happen. "Your wages will certainly be paid" can hurt if it does not come true.</li>
+    <li><b>Check the official source.</b> Every law and decision on our site links to its source. Our summaries can be wrong or out of date; the official text is what counts.</li>
+    <li><b>Write it down and refer.</b> Note what you heard and what you suggested (use the <a href="#notes">case note sheet</a> at the back). When a matter involves a court, a deadline, large sums of money or violence, refer it to a lawyer or legal aid office.</li>
+  </ol>
+  <div class="box"><p><b>Remember.</b> Many people come frightened or ashamed. Let them tell the story in their own order. You can ask the questions in this handbook afterwards.</p></div>
+</section>
+
+<section class="pg" id="phone">
+  <p class="num">3</p>
+  <h2>Setting up your phone</h2>
+  <p>Do these steps once, ideally on Wi-Fi.</p>
+  <div class="withshot">
+    <ol class="steps">
+      <li><b>Choose the language.</b> At the top of every page there is an <span class="ui">EN | ID</span> switch. Your choice carries over to other pages.</li>
+      <li><b>Install IMR like an app.</b> Open <span class="url">/app/</span>. On Android (Chrome), open the three-dot menu and choose <span class="ui">Install app</span> or <span class="ui">Add to Home screen</span>. On iPhone (Safari), press <span class="ui">Share</span>, then <span class="ui">Add to Home Screen</span>.</li>
+      <li><b>Save for use without signal.</b> On the same page, press <span class="ui">Save now</span>. The Legal Clinic, the rights checklists, the free legal help directory and the trafficking self-check are stored on the phone (about 1 MB).</li>
+      <li><b>Turn on plain language.</b> Data pages have an <span class="ui">In plain language</span> box that explains the tables in everyday words, and a <span class="ui">Plain language: on</span> switch at the bottom left.</li>
+    </ol>
+    <figure class="shot"><img loading="lazy" src="/field-guide/assets/en-lang.jpg" alt="The EN | ID switch at the top of the page"><figcaption>The language switch at the top of every page.</figcaption></figure>
+  </div>
+  <p class="small">Tip: court decisions are listed under their original names, often in English. Open an entry to read its plain-language summary, where there is one.</p>
+  <p class="small">To search the whole site, use <span class="url">/search/</span> and type one or two words, such as <i>wages Malaysia</i> or <i>passport kept</i>.</p>
+</section>
+
+<section class="pg" id="map">
+  <p class="num">4</p>
+  <h2>Which question, which page</h2>
+  <p>This table sums up the whole handbook. Keep this page, or take a photo of it.</p>
+  <table class="map">
+    <thead><tr><th>If someone asks...</th><th>Open</th></tr></thead>
+    <tbody>
+      <tr><td>"Where can I get help for free?"</td><td><b>Find free legal help</b><br><span class="url">/legal-help/</span></td></tr>
+      <tr><td>"I am about to leave. What are my rights there?"</td><td><b>Know your rights before you go</b><br><span class="url">/rights-checklist/</span></td></tr>
+      <tr><td>"What does the law say about this?"</td><td><b>Laws in plain words</b><br><span class="url">/laws/</span></td></tr>
+      <tr><td>"What are the rules in Malaysia, Taiwan, Saudi Arabia...?"</td><td><b>Gulf States, East Asia, Southeast Asia, Migrant Domestic Workers</b><br><span class="url">/gcc/ · /east-asia/ · /southeast-asia/ · /domestic-workers/</span></td></tr>
+      <tr><td>"What does the Indonesian government promise workers?"</td><td><b>Countries of Origin</b> and <b>Country sheets</b><br><span class="url">/countries-of-origin/ · /country-sheets/</span></td></tr>
+      <tr><td>"Has anyone ever won a case like this?"</td><td><b>Court Decisions</b><br><span class="url">/court-decisions/</span></td></tr>
+      <tr><td>"Could this be trafficking?"</td><td><b>Trafficking self-check</b><br><span class="url">/legal-clinic/trafficking-check/</span></td></tr>
+      <tr><td>"Where can we complain when every road is closed?"</td><td><b>Legal Clinic</b><br><span class="url">/legal-clinic/</span></td></tr>
+      <tr><td>"I am back home, but my wages were never paid."</td><td><b>Getting your rights after you return</b><br><span class="url">/legal-clinic/after-return.html</span></td></tr>
+      <tr><td>"Which international rules apply?"</td><td><b>International standards</b><br><span class="url">/international-standards/</span></td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="pg" id="first">
+  <p class="num">5</p>
+  <h2>The first conversation</h2>
+  <p>Before you open the site, listen. Then, calmly, make sure you know the answers to these questions. They decide which pages you need.</p>
+  <ol class="qs">
+    <li><b>Is anyone in danger right now?</b> If so, see <a href="#refer">section 8</a>.</li>
+    <li><b>Who is the worker, and where are they now?</b> Still abroad, back home, or not yet gone?</li>
+    <li><b>In which country, and what work?</b> For example domestic work, a palm oil plantation, fishing, or a factory. The law often differs by type of work.</li>
+    <li><b>How did they go?</b> Through a licensed placement company (P3MI), through a broker, or on their own? Is there a contract?</li>
+    <li><b>What happened, and since when?</b> Note dates, the names of the employer or agent, and sums of money.</li>
+    <li><b>Which documents exist?</b> Passport, contract, payslips, transfer records, WhatsApp messages, photos.</li>
+    <li><b>What does the person want?</b> Wages paid, to come home, to change employer, or simply news? Do not guess.</li>
+  </ol>
+  <h3>Five stages of migration</h3>
+  <p>The IMR Legal Clinic divides a migrant worker's journey into five stages. Knowing the stage helps you pick the right tool.</p>
+  <table class="stages">
+    <tr><td class="n">1</td><td><b>Before you leave</b>: an agent, fees or a promise of a job</td></tr>
+    <tr><td class="n">2</td><td><b>Leaving the country</b>: papers, visa, exit rules</td></tr>
+    <tr><td class="n">3</td><td><b>Working abroad</b>: pay, hours, passport, abuse</td></tr>
+    <tr><td class="n">4</td><td><b>Losing or changing the job</b>: sent away, arrested, cannot change employer</td></tr>
+    <tr><td class="n">5</td><td><b>Back home</b>: claims after you return</td></tr>
+  </table>
+</section>
+
+<section class="pg" id="tools">
+  <p class="num">6</p>
+  <h2>The tools on the site, one by one</h2>
+  <h3 class="tool">6.1 Find free legal help <span class="url">/legal-help/</span></h3>
+  <div class="withshot">
+    <div>
+      <p>A directory of more than 90 organisations in 37 countries that give free legal advice or support migrant workers: legal aid offices (LBH), unions, support organisations, official government services, and Indonesian embassies and consulates.</p>
+      <ol class="steps">
+        <li>Choose the <span class="ui">Country</span> where the person is now.</li>
+        <li>Choose the kind of help: <span class="ui">Free legal aid</span>, <span class="ui">Support organization</span>, <span class="ui">Workers' union</span> or <span class="ui">Official hotline or office</span>.</li>
+        <li>In Indonesia, press <span class="ui">Show the nearest first</span> to see the closest offices. From Cianjur, the nearest legal aid office is LBH Bandung.</li>
+        <li>Note the <span class="ui">checked</span> date on each entry. Phone before you go.</li>
+      </ol>
+    </div>
+    <figure class="shot"><img loading="lazy" src="/field-guide/assets/en-lh.jpg" alt="Kinds of help and the map on the Find free legal help page"><figcaption>Choose the kind of help, then look at the map.</figcaption></figure>
+  </div>
+  <p class="small">We list only phone numbers we have checked. Where an entry has no number, use the organisation's website.</p>
+</section>
+
+<section class="pg">
+  <h3 class="tool">6.2 Know your rights before you go <span class="url">/rights-checklist/</span></h3>
+  <div class="withshot">
+    <div>
+      <p>For people about to leave. Choose the destination country and the job, and the site makes a one-page checklist: what to do before leaving Indonesia, what the destination's law says about that job, and whom to contact.</p>
+      <ol class="steps">
+        <li>Tap the destination, for example <span class="ui">Taiwan</span>.</li>
+        <li>Choose the job.</li>
+        <li>Press <span class="ui">Print</span>, <span class="ui">Download PDF</span> or <span class="ui">Share on WhatsApp</span>.</li>
+      </ol>
+      <p>Thirteen destination countries are available now, mainly for domestic work and a few other groups of workers we have coded.</p>
+    </div>
+    <figure class="shot"><img loading="lazy" src="/field-guide/assets/en-rc.jpg" alt="Country choice in the rights checklist"><figcaption>Choose a country, then print or send it on WhatsApp.</figcaption></figure>
+  </div>
+  <h3 class="tool">6.3 Country sheets <span class="url">/country-sheets/</span></h3>
+  <p>One page for each country of origin (Indonesia, the Philippines, Nepal, Bangladesh, Viet Nam, India, Sri Lanka, Pakistan), in English and Indonesian. Each sheet explains what the origin country's law promises its workers, lists free help, and gives an example court decision. Available as a PDF to print and as an <b>image for WhatsApp</b>. The Indonesia sheet works well at village meetings.</p>
+</section>
+
+<section class="pg">
+  <h3 class="tool">6.4 Laws in plain words <span class="url">/laws/</span></h3>
+  <div class="withshot">
+    <div>
+      <p>A list of more than 1,300 laws and instruments, each with a two-line summary in plain Indonesian.</p>
+      <ol class="steps">
+        <li>Choose a <span class="ui">Country or group</span>, for example <span class="ui">Indonesia</span> or <span class="ui">Malaysia</span>.</li>
+        <li>Read the summary, then open the link to the official text.</li>
+      </ol>
+      <p>Summaries marked <span class="ui">to be checked</span> have not yet been compared with the official text. We wrote these summaries with the help of AI, so <b>never quote them as the words of the law</b>.</p>
+    </div>
+    <figure class="shot"><img loading="lazy" src="/field-guide/assets/en-laws.jpg" alt="The Laws in plain words page"><figcaption>Every law comes with a two-line summary.</figcaption></figure>
+  </div>
+  <h3 class="tool">6.5 Countries of Origin <span class="url">/countries-of-origin/</span></h3>
+  <p>Compares how Indonesia and seven other origin countries regulate recruitment and sending: agency licensing, the fees workers may be charged, contracts before departure, welfare funds or insurance, labour attachés abroad, and ways to claim at home. The <span class="ui">At a glance</span> table uses three levels: <span class="ui">Full</span>, <span class="ui">Partial</span> and <span class="ui">None</span>.</p>
+  <p>Use this page to explain what the Indonesian government and placement companies (P3MI) owe workers.</p>
+</section>
+
+<section class="pg">
+  <h3 class="tool">6.6 Destination countries: Gulf, East Asia, Southeast Asia, domestic workers</h3>
+  <p class="url-line"><span class="url">/gcc/ · /east-asia/ · /southeast-asia/ · /domestic-workers/</span></p>
+  <div class="withshot">
+    <div>
+      <p>Four pages comparing the law in the main destinations for Indonesian workers. Each has an <span class="ui">At a glance</span> table showing, for each group of workers, whether the labour law applies, whether there is a minimum wage, whether workers may change employer, who pays recruitment fees, and where to complain.</p>
+      <ol class="steps">
+        <li>Open the regional page and find the row that matches the country <b>and</b> the type of work. In Malaysia, for example, plantation workers and domestic workers fall under different rules.</li>
+        <li>Open the <span class="ui">In plain language</span> box for an explanation.</li>
+        <li>Open the <span class="ui">From research to practice</span> part for practical steps.</li>
+      </ol>
+    </div>
+    <figure class="shot"><img loading="lazy" src="/field-guide/assets/en-pl.jpg" alt="The In plain language box"><figcaption>The "In plain language" box explains the table.</figcaption></figure>
+  </div>
+  <p><b>Legal mechanisms.</b> For the Gulf and East Asia there are pages on where to complain: <span class="url">/gcc/mechanisms/</span> and <span class="url">/east-asia/mechanisms/</span>. They give the first step in each country, such as a complaint to the labour ministry, and what comes next if that fails.</p>
+</section>
+
+<section class="pg">
+  <h3 class="tool">6.7 Court Decisions <span class="url">/court-decisions/</span></h3>
+  <div class="withshot">
+    <div>
+      <p>A collection of more than 5,800 court decisions about migrant workers from more than 110 countries. It keeps growing; the current count is on the home page.</p>
+      <ol class="steps">
+        <li>Use the <span class="ui">By situation</span> view and choose the closest situation, such as <span class="ui">Wages not paid</span>, <span class="ui">Passport kept by employer</span> or <span class="ui">Could not change employer</span>.</li>
+        <li>Choose a <span class="ui">Destination country</span> to filter by country.</li>
+        <li>Tap a decision to open its summary, then open its source.</li>
+      </ol>
+    </div>
+    <figure class="shot"><img loading="lazy" src="/field-guide/assets/en-cd.jpg" alt="The list of situations on the Court Decisions page"><figcaption>Start from the closest situation.</figcaption></figure>
+  </div>
+  <div class="box warn">
+    <p><b>Read it honestly.</b> More than 9 in 10 decisions here are still marked <span class="ui">Unchecked candidate</span>. That means we have found them but not yet read them. Details in [square brackets] still need confirming.</p>
+    <p>A decision from another country <b>does not bind</b> the courts where the person works, and cannot predict how a case will end. Decisions are useful to show that people in a similar position have claimed and won, which gives hope, and material for their lawyer.</p>
+  </div>
+  <p class="small">The page <span class="url">/legal-clinic/what-works/</span> (<span class="ui">What works where</span>) sums up which arguments courts accepted or rejected. It is best suited to the lawyer you refer people to.</p>
+</section>
+
+<section class="pg">
+  <h3 class="tool">6.8 Could this be trafficking? <span class="url">/legal-clinic/trafficking-check/</span></h3>
+  <div class="withshot">
+    <div>
+      <p>A private check with at most 13 short questions (about 5 minutes). At the end the person gets a result sheet that explains whether the situation <i>might</i> be human trafficking or forced labour, which laws apply in Indonesia and in the destination country, and similar court decisions.</p>
+      <ol class="steps">
+        <li>Do it <b>together</b> with the person, on their phone or yours.</li>
+        <li>If a family member is asking about someone else, answer for the person it happened to.</li>
+        <li>Print or save the result sheet to take to a legal aid office or the police.</li>
+      </ol>
+    </div>
+    <figure class="shot"><img loading="lazy" src="/field-guide/assets/en-tc.jpg" alt="The start page of the trafficking self-check"><figcaption>Answers stay on the phone and vanish when the page closes.</figcaption></figure>
+  </div>
+  <p>Answers are not stored or sent anywhere. The <span class="ui">Leave this page quickly</span> button closes the page quickly if someone comes in. The result is <b>not</b> a legal ruling: it shows what the law looks for, so the person can talk to a lawyer or legal helper.</p>
+</section>
+
+<section class="pg">
+  <h3 class="tool">6.9 Legal Clinic <span class="url">/legal-clinic/</span></h3>
+  <div class="withshot">
+    <div>
+      <p>The Clinic helps people prepare a <b>rights communication</b> to an international human rights body, such as a UN committee, when remedies at home have failed. The form is made for people who do not read easily: one question per screen, big pictures, questions read aloud (<span class="ui">Easy mode</span>), and answers can be recorded as voice notes.</p>
+      <ol class="steps">
+        <li>Tap the matching stage (1 to 5).</li>
+        <li>Answer the questions together with the person, in their own words.</li>
+        <li>Send it only if the person agrees. An IMR Clinic officer will read it and then contact them. Nothing is filed without their consent.</li>
+      </ol>
+    </div>
+    <figure class="shot"><img loading="lazy" src="/field-guide/assets/en-cl.jpg" alt="The five stages on the Legal Clinic page"><figcaption>Start from the person's stage of migration.</figcaption></figure>
+  </div>
+  <p><b>Fair expectations.</b> UN committees often take three to five years to decide a case. The Clinic is not a shortcut to collect wages; it is a road for when other roads are closed. To collect wages, start with legal aid, the embassy or consulate, and the local labour ministry.</p>
+  <p><b>Ask IMR.</b> The Clinic page has an <span class="ui">Ask a question about your rights</span> box. Its answers are produced automatically from our databases, with links to sources; no staff member writes them. Use it to find a direction, then check the source.</p>
+</section>
+
+<section class="pg">
+  <h3 class="tool">6.10 International standards <span class="url">/international-standards/</span></h3>
+  <p>Every decision and law in our databases is tagged with the international standards that relate to it, for example the ILO Domestic Workers Convention (C189), the UN Migrant Workers Convention (1990), or the Global Compact for Migration (2018). This page helps when you assist with a letter to a government office, or when a lawyer asks for international standards.</p>
+  <p class="small">A tag only means the standard relates to the subject. It does not mean the country is bound by it, or that the court cited it.</p>
+  <h3 class="tool">6.11 Getting your rights after you return <span class="url">/legal-clinic/after-return.html</span></h3>
+  <p>A guide for returned migrant workers who came home with unpaid wages, injuries or debts to an agent. It covers the documents to gather, how to report to the Ministry for the Protection of Indonesian Migrant Workers (KP2MI, formerly BP2MI) and the local labour office, the placement company's responsibility under Law 18/2017, BPJS Ketenagakerjaan claims, and organisations such as SBMI and Migrant CARE.</p>
+  <h3 class="tool">6.12 Materials to share <span class="url">/materials/</span></h3>
+  <p>The IMR flyer, the country sheets and this handbook can be downloaded and printed free of charge.</p>
+</section>
+
+<section class="pg" id="cases">
+  <p class="num">7</p>
+  <h2>Five worked cases</h2>
+  <p>These cases are invented, but based on situations we meet often. Follow the steps as a guide, not as rules.</p>
+  <div class="case">
+    <h3><span class="cn">A</span> Working in Malaysia, unpaid for months</h3>
+    <p class="who">Ani comes to your house. Her younger sister is a domestic worker in Selangor. She has not been paid for eight months, and the employer says there is a problem with her work permit.</p>
+    <ol class="steps">
+      <li><b>Safety.</b> Ask whether the sister is safe, can leave the house, and holds her own passport. If not, open the trafficking self-check (6.8) with Ani.</li>
+      <li><b>Help in Malaysia.</b> Open <span class="url">/legal-help/</span> and choose <span class="ui">Malaysia</span>. It lists Tenaganita, an organisation that helps domestic workers with complaints and legal referrals. Also choose <span class="ui">Across borders</span> for the embassy and consulate entry; each mission's emergency number is in the Foreign Ministry's Safe Travel app. Help Ani send these numbers to her sister.</li>
+      <li><b>The law.</b> Open <span class="url">/southeast-asia/</span> and find the row <i>Malaysia · migrant domestic workers</i>. Read out the <span class="ui">In plain language</span> box.</li>
+      <li><b>Similar decisions.</b> Open <span class="url">/court-decisions/</span>, choose <span class="ui">Wages not paid</span> and the country Malaysia. In <i>Fice Fransina Nenobais v. Lee Hee Chooi</i> (Court of Appeal, Malaysia, 2022) the court held that the work permit is the employer's duty, so an employer cannot use the permit rule to refuse to pay. Explain that this decision gives hope but does not guarantee the same result.</li>
+      <li><b>Evidence.</b> Ask the sister to keep photos of her contract, passport, wage records and messages with the employer somewhere safe.</li>
+      <li><b>Refer.</b> A wage claim in Malaysia needs a helper there. Fill in the case note sheet, then connect Ani's sister with the embassy or an organisation in Malaysia.</li>
+    </ol>
+  </div>
+</section>
+
+<section class="pg">
+  <div class="case">
+    <h3><span class="cn">B</span> A family cannot reach a relative in Saudi Arabia</h3>
+    <p class="who">Dedi tells you his wife works as a domestic worker in Saudi Arabia. Her phone has been off for three weeks. The last time they spoke, she said her employer was keeping her passport.</p>
+    <ol class="steps">
+      <li><b>Embassy first.</b> Help Dedi contact the Indonesian embassy in Riyadh or the consulate general in Jeddah. Their numbers are in the Foreign Ministry's Safe Travel app (on <span class="url">/legal-help/</span>, choose <span class="ui">Across borders</span>). Have ready her full name, passport number, the employer's address and the agent's name, if known.</li>
+      <li><b>The placement company.</b> If she went through a P3MI, that company shares responsibility. Note its name. Report to KP2MI or its provincial office too.</li>
+      <li><b>Channels in Saudi Arabia.</b> Open <span class="url">/gcc/mechanisms/</span>. It explains that complaints start at the Ministry of Human Resources and Social Development, and that domestic workers also use Musaned (the Saudi government's official online service for domestic worker recruitment and contracts). On <span class="url">/legal-help/</span>, <span class="ui">Saudi Arabia</span> lists the ministry's complaint line (19911). These steps are usually taken by the worker, the embassy or a helper there, not by the family.</li>
+      <li><b>Trafficking self-check.</b> A kept passport and lost contact can be warning signs. Do the self-check with Dedi, answering for his wife.</li>
+      <li><b>What not to do.</b> Do not contact the employer yourself, and do not post the story on social media. Either could put his wife at risk.</li>
+    </ol>
+  </div>
+</section>
+
+<section class="pg">
+  <div class="case">
+    <h3><span class="cn">C</span> About to leave for Taiwan, the agent wants a large fee</h3>
+    <p class="who">Rina, 22, is going to Taiwan to care for an elderly person in a private home. A village sponsor has asked her to pay Rp 35 million and hand over her school certificate as a guarantee.</p>
+    <ol class="steps">
+      <li><b>Rights checklist.</b> Open <span class="url">/rights-checklist/</span>, choose <span class="ui">Taiwan</span>, and send the sheet to Rina on WhatsApp.</li>
+      <li><b>Indonesian law.</b> Open <span class="url">/laws/</span> and choose <span class="ui">Indonesia</span>. Find <i>Law No. 18 of 2017 on the Protection of Indonesian Migrant Workers</i> and read out its summary. The law deals with placement costs and the responsibilities of placement companies. Check the wording of the articles in the official text through the source link.</li>
+      <li><b>Rules in Taiwan.</b> Home carers count as domestic workers. Open <span class="url">/domestic-workers/</span> and look at the Taiwan row, for example whether the labour law applies and whether workers may change employer. In Taiwan, foreign workers can also call the Ministry of Labor's 1955 line, which is free and answers in Indonesian (listed on <span class="url">/legal-help/</span>).</li>
+      <li><b>Is the agent licensed?</b> Suggest Rina ask the district labour office or KP2MI whether the company is registered. A private village sponsor is not a licensed placement company.</li>
+      <li><b>Decisions.</b> On <span class="url">/court-decisions/</span>, the situation <span class="ui">Recruitment and the agency</span> holds decisions about illegal fees and agents.</li>
+      <li><b>Refer</b> to LBH or SBMI if Rina has already paid or her documents are being held.</li>
+    </ol>
+  </div>
+</section>
+
+<section class="pg">
+  <div class="case">
+    <h3><span class="cn">D</span> Back from Hong Kong, wages still unpaid</h3>
+    <p class="who">Sari came home to Cianjur after her contract was ended. Her employer still owes two months' wages and her ticket home.</p>
+    <ol class="steps">
+      <li><b>After-return guide.</b> Open <span class="url">/legal-clinic/after-return.html</span> and read the steps with Sari.</li>
+      <li><b>Gather documents</b>: contract, payslips or transfer records, the termination letter, passport, and messages with the employer or agent.</li>
+      <li><b>Report</b> to KP2MI or its provincial office, and to the placement company that sent her.</li>
+      <li><b>Hong Kong.</b> Open <span class="url">/east-asia/mechanisms/</span> to see the complaint channels in Hong Kong. Many claims are easier while the worker is still there; once home, the Hong Kong organisations listed on <span class="url">/legal-help/</span> may still be able to help.</li>
+      <li><b>Time matters.</b> Wage claims usually have time limits. Refer quickly to LBH or a legal aid organisation; do not wait.</li>
+    </ol>
+  </div>
+  <div class="case">
+    <h3><span class="cn">E</span> A fisher on a Taiwanese boat, not allowed ashore</h3>
+    <p class="who">Yati receives a voice message from her son, a crew member on a Taiwan-flagged distant-water fishing boat. He says he is not allowed off the boat, is often beaten, and his wages are cut for a "debt".</p>
+    <ol class="steps">
+      <li><b>Danger.</b> This may be an emergency. Help Yati report to the relevant embassy or consulate and to the police (see section 8). Keep the voice message.</li>
+      <li><b>Trafficking self-check</b> with Yati, answering for her son. Print the result sheet.</li>
+      <li><b>The law.</b> On <span class="url">/east-asia/</span>, the row <i>Taiwan · distant-water fishing crew</i> shows that Taiwan's labour law does not cover this group; separate rules apply to them.</li>
+      <li><b>Refer</b> to LBH, SBMI, or an organisation that supports fishers. Note the boat's name, the agent's name and the last port. If her son can call while the boat is in a Taiwanese port, the 1955 line answers in Indonesian.</li>
+    </ol>
+  </div>
+</section>
+
+<section class="pg" id="refer">
+  <p class="num">8</p>
+  <h2>When to refer, and emergencies</h2>
+  <div class="box red">
+    <h3>Emergency: call now</h3>
+    <p>Someone is hurt, locked in, threatened, missing, or being taken away.</p>
+    <ul>
+      <li>In Indonesia: <b>police, 110</b>.</li>
+      <li>Abroad: <b>the nearest Indonesian embassy or consulate</b> (numbers via <span class="url">/legal-help/</span> and the Foreign Ministry's Safe Travel app), and the local police.</li>
+    </ul>
+    <p>IMR has no emergency service. Do not wait for a reply from us.</p>
+  </div>
+  <h3>Refer to a lawyer or LBH when:</h3>
+  <ul class="ticks">
+    <li>there are signs of trafficking, forced labour or sexual violence;</li>
+    <li>the person has been arrested, detained, or faces deportation;</li>
+    <li>there is a letter from a court, the police or immigration;</li>
+    <li>there is a deadline, such as a time limit for a wage claim;</li>
+    <li>large sums are involved, or there is a debt to an agent;</li>
+    <li>a child under 18 is involved;</li>
+    <li>you are not sure. Referring is never wrong.</li>
+  </ul>
+  <h3>How to refer well</h3>
+  <p>Ask the person's permission, send your case note sheet, and make sure someone has actually received it. Check in with the person a few days later.</p>
+</section>
+
+<section class="pg" id="notes">
+  <p class="num">9</p>
+  <h2>Case note sheet</h2>
+  <p class="small">Photocopy this page. Keep it locked away, and do not send it to groups.</p>
+  <table class="form">
+    <tr><td>Date</td><td></td><td>Helper</td><td></td></tr>
+    <tr><td>Name of the person telling</td><td colspan="3"></td></tr>
+    <tr><td>Relation to the worker</td><td colspan="3"></td></tr>
+    <tr><td>Safe contact</td><td colspan="3"></td></tr>
+    <tr><td>Worker's name</td><td colspan="3"></td></tr>
+    <tr><td>Country and city</td><td></td><td>Job</td><td></td></tr>
+    <tr><td>Stage (1 to 5)</td><td></td><td>Went through</td><td></td></tr>
+    <tr><td>Danger now?</td><td colspan="3">☐ No &nbsp; ☐ Yes, contacted: ____________</td></tr>
+    <tr class="tall"><td>What happened (dates, names, amounts)</td><td colspan="3"></td></tr>
+    <tr><td>Documents</td><td colspan="3">☐ Passport ☐ Contract ☐ Payslips ☐ Transfers ☐ Messages ☐ Photos</td></tr>
+    <tr><td>What they want</td><td colspan="3"></td></tr>
+    <tr class="mid"><td>Pages opened</td><td colspan="3"></td></tr>
+    <tr class="mid"><td>Referred to</td><td colspan="3"></td></tr>
+    <tr><td>Permission to share notes</td><td colspan="3">☐ Yes &nbsp; ☐ No</td></tr>
+    <tr><td>Check in again on</td><td colspan="3"></td></tr>
+  </table>
+</section>
+
+<section class="pg" id="terms">
+  <p class="num">10</p>
+  <h2>Glossary</h2>
+  <dl class="gloss">
+    <dt>Database</dt><dd>An organised collection of information that can be searched and filtered.</dd>
+    <dt>Rights communication</dt><dd>A written complaint to an international human rights body that a state has violated someone's rights.</dd>
+    <dt>Decision</dt><dd>A court's written ruling on a case.</dd>
+    <dt>Unchecked candidate</dt><dd>A decision we have found but not yet read and checked. A first lead only.</dd>
+    <dt>P3MI</dt><dd>Perusahaan Penempatan Pekerja Migran Indonesia: a licensed company that places Indonesian workers abroad.</dd>
+    <dt>KP2MI</dt><dd>Ministry for the Protection of Indonesian Migrant Workers, formerly BP2MI.</dd>
+    <dt>KBRI / KJRI</dt><dd>Indonesian embassy / consulate general abroad.</dd>
+    <dt>Human trafficking</dt><dd>Recruiting, moving or holding people by means such as threats, deception or debt bondage, in order to exploit them.</dd>
+    <dt>Forced labour</dt><dd>Work that is not done voluntarily and is forced under threat of a penalty.</dd>
+    <dt>Origin / destination country</dt><dd>The country a worker comes from / the country where they work.</dd>
+    <dt>ILO convention</dt><dd>An international treaty on work, such as C189 on domestic workers.</dd>
+    <dt>Ratification</dt><dd>A state's formal agreement to be bound by a treaty.</dd>
+  </dl>
+</section>
+
+<section class="back">
+  <div class="cv-top"><svg class="boat" width="42" height="42" viewBox="0 0 64 64" aria-hidden="true"><clipPath id="boatr"><rect width="64" height="64" rx="14"/></clipPath><g clip-path="url(#boatr)"><rect width="64" height="64" fill="#F2EADB"/><path d="M10 41 Q32 50 54 41 L51 46 Q32 54 13 46 Z" fill="#2E2116"/><path d="M30 40 L24 12 L39 37 Z" fill="#2E2116"/><path d="M34 40 L42 18 L47 38 Z" fill="#2E2116"/><path d="M7 49 H57" stroke="#2E2116" stroke-width="1.6"/><path d="M4 56 Q12 52 20 56 T36 56 T52 56 T68 56" stroke="#1E6B4A" stroke-width="2.2" fill="none"/></g></svg><span class="cv-org">Institute for Migrant Rights</span></div>
+  <h2>Contact us</h2>
+  <p>Email: <b>secretariat@theimr.org</b><br>Jl. Amalia Rubini 35, Sayang, Kec. Cianjur, Kabupaten Cianjur, West Java 43213, Indonesia</p>
+  <p class="small">The office phone is not an emergency service and is not answered around the clock.</p>
+  <h3>Why this handbook exists</h3>
+  <p>Since 2007 we have gathered court decisions and laws on migrant workers and shared them openly, so that everyone can use the law for themselves. This handbook takes those databases to the village, into the hands of the people who need them most.</p>
+  <h3>Copyright and citation</h3>
+  <p class="small">Free to copy, print and share under CC BY 4.0. Cite as: Institute for Migrant Rights (2026). <i>Field Staff Handbook: Helping migrant workers and their families with the IMR databases</i>, version 1.0. theimr.org/materials/</p>
+  <p class="small">Figures in this handbook were counted in December 2026. The site keeps growing; current figures are on theimr.org. To suggest a correction, write to secretariat@theimr.org.</p>
+  <p class="small">Cover image: ship relief at Borobudur, 9th century. Print, 1899 · Rijksmuseum, CC0.</p>
+  <p class="eng">Read on your phone: theimr.org/field-guide/ · Edisi bahasa Indonesia: theimr.org/field-guide/id/</p>
+</section>
+</main></body></html>

@@ -2,6 +2,13 @@
    Built by build/growth-pages/build_pages.py. Loaded just before /assets/lang.js. */
 (function () {
   var A = {
+"Handbook for field staff": "Buku saku untuk pendamping lapangan",
+"A step-by-step handbook for people who meet migrant workers and their families face to face and are not lawyers: how to use the IMR databases to find help, explain the law in plain words and refer people on, with five worked cases. A5, to print as a booklet or read on a phone.": "Panduan langkah demi langkah bagi orang yang bertemu langsung dengan pekerja migran dan keluarganya dan bukan ahli hukum: cara memakai basis data IMR untuk mencari bantuan, menjelaskan hukum dengan bahasa sederhana, dan merujuk orang, dengan lima contoh kasus. Ukuran A5, untuk dicetak sebagai buklet atau dibaca di ponsel.",
+"Field staff handbook (Indonesian)": "Buku saku pendamping lapangan (bahasa Indonesia)",
+"Field staff handbook (English)": "Buku saku pendamping lapangan (bahasa Inggris)",
+"Buku saku pendamping lapangan: 24 pages, A5.": "24 halaman, A5.",
+"The same handbook in English: 23 pages, A5.": "Buku saku yang sama dalam bahasa Inggris: 23 halaman, A5.",
+"Read on the web": "Baca di web",
 "(open data files, one per country, ISO two-letter code)": "(berkas data terbuka, satu per negara, kode ISO dua huruf)",
 "About IMR: two-page flyer": "Tentang IMR: selebaran dua halaman",
 "Across borders": "Lintas negara",
