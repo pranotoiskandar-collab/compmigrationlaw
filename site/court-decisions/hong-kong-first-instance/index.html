@@ -238,7 +238,7 @@ tr.cd-sub td{background:#F6FAF7}tr.cd-sub ul{margin:4px 0 10px;padding-left:20px
 <main style="padding: 48px 0 72px"><div style="max-width:880px;margin:0 auto;padding:0 24px">
 <p style="margin:0 0 6px"><a href="/court-decisions/">Court Decisions</a> › Hong Kong</p>
 <h1>Hong Kong Court of First Instance rulings</h1>
-<p>3,577 rulings of the Court of First Instance of Hong Kong, listed here as a collection of their own. Nearly all are decisions on leave to apply for judicial review of refusals of non-refoulement (torture, persecution and other risk) claims. Most refuse leave, often in short written decisions.</p>
+<p><span data-noi18n>3,577</span> rulings of the Court of First Instance of Hong Kong, listed here as a collection of their own. Nearly all are decisions on leave to apply for judicial review of refusals of non-refoulement (torture, persecution and other risk) claims. Most refuse leave, often in short written decisions.</p>
 <p><strong>Counted separately.</strong> These rulings are not part of the main Court Decisions figures, charts or search, so that one court's large set of similar leave decisions does not distort the picture of migrant-worker case law. Hong Kong's Court of Appeal, District Court and Court of Final Appeal decisions are in <a href="/court-decisions/">Court Decisions</a>.</p>
 <p class="g-note">Listing only: found by keyword search in the Hong Kong Judiciary's Legal Reference System; nobody has read these rulings yet. The topic is a first guess from the case title. Each link opens the judgment on the Judiciary's site. <a href="/court-decisions/data/hk-cfi-nonrefoulement.csv">Download the table (CSV)</a>.</p>
 <div style="display:grid;grid-template-columns:2fr 1fr 1fr;gap:12px;margin:20px 0 8px">
@@ -247,7 +247,7 @@ tr.cd-sub td{background:#F6FAF7}tr.cd-sub ul{margin:4px 0 10px;padding-left:20px
 <div><label for="hk-t">Topic</label><br><select id="hk-t" style="width:100%;min-height:40px"><option value="">All topics</option><option value="Non-refoulement">Non-refoulement (3,224)</option><option value="Deportation or removal">Deportation or removal (215)</option><option value="Domestic helper / work permission">Domestic helper / work permission (110)</option><option value="Residence">Residence (26)</option><option value="Trafficking">Trafficking (2)</option></select></div>
 </div>
 <p id="hk-count" aria-live="polite"></p>
-<ol id="hk-list" style="padding-left:22px;line-height:1.5"></ol>
+<ol id="hk-list" data-noi18n style="padding-left:22px;line-height:1.5"></ol>
 <p><button type="button" id="hk-more" class="g-btn" hidden>Show more</button></p>
 <noscript><p>The list needs JavaScript. <a href="/court-decisions/data/hk-cfi-nonrefoulement.csv">Download the table (CSV)</a> instead.</p></noscript>
 </div></main>
@@ -259,7 +259,7 @@ tr.cd-sub td{background:#F6FAF7}tr.cd-sub ul{margin:4px 0 10px;padding-left:20px
     var s = q.value.toLowerCase(), R = D.filter(function (r) {
       return (!y.value || r.d.slice(0, 4) === y.value) && (!t.value || r.t === t.value) && (!s || (r.n + " " + r.c).toLowerCase().indexOf(s) >= 0);
     });
-    document.getElementById("hk-count").textContent = R.length.toLocaleString("en") + " of " + D.length.toLocaleString("en") + " rulings";
+    document.getElementById("hk-count").innerHTML = '<span data-noi18n>' + R.length.toLocaleString("en") + '</span> of <span data-noi18n>' + D.length.toLocaleString("en") + "</span> rulings";
     document.getElementById("hk-list").innerHTML = R.slice(0, shown).map(function (r) {
       return '<li><a href="' + esc(r.u) + '" rel="noopener">' + esc(r.n) + '</a> <span class="g-note">' + esc(r.c) + " · " + esc(r.d) + " · " + esc(r.t) + "</span></li>";
     }).join("");
@@ -270,6 +270,7 @@ tr.cd-sub td{background:#F6FAF7}tr.cd-sub ul{margin:4px 0 10px;padding-left:20px
   fetch("hk-cfi.json").then(function (r) { return r.json(); }).then(function (d) { D = d; draw(); });
 })();
 </script>
+<script src="hk-i18n.js" defer></script>
 <div class="imr-ridge" aria-hidden="true" style="line-height:0;margin:48px 0 -2px;position:relative;z-index:1"><svg viewBox="0 0 1440 170" preserveAspectRatio="xMidYMax slice" style="display:block;width:100%;height:clamp(84px,11vw,170px)" focusable="false"><path fill="#C7D8CE" d="M0 128 L180 112 L330 96 L470 70 L560 44 L610 26 L640 18 L668 26 L720 46 L760 52 L800 44 L840 34 L866 30 L896 36 L940 52 L1010 72 L1120 90 L1260 104 L1440 116 L1440 170 L0 170Z"/><path fill="#7F9A8C" d="M0 140 C120 124 220 120 320 128 C420 136 470 112 560 108 C650 104 700 126 790 128 C880 130 930 108 1030 106 C1130 104 1190 126 1290 128 C1360 129 1400 124 1440 120 L1440 170 L0 170Z"/><path fill="none" stroke="#B2C7BC" stroke-width="1" opacity=".55" d="M330 140 C420 146 470 126 560 122 C650 118 700 138 790 140 M960 130 C1030 120 1130 118 1220 136"/><path fill="#172D24" d="M0 156 C160 144 300 142 440 150 C580 158 700 140 840 142 C980 144 1100 158 1240 154 C1330 151 1390 146 1440 144 L1440 170 L0 170Z"/></svg></div>
 <section id="imr-research" style="max-width:1120px;margin:0 auto;padding:28px 24px 36px;font-family:'Figtree',system-ui,sans-serif;color:#172D24;border-top:1px solid #B2C7BC"><h2 style="font-size:18px;margin:0 0 8px">For researchers</h2><p style="margin:0 0 8px;max-width:760px">This comparison is built for empirical legal scholarship and socio-legal research on migration and the rights of migrant workers, as well as for advocacy.</p><p style="margin:0 0 8px;max-width:760px">The coded variables support statistical analysis in law: cross-national comparison, regression and event-history designs, and law and economics questions such as how recruitment fees, wage protection and limits on changing employer affect migrant workers. The data can be downloaded for replication.</p><p style="margin:0;max-width:760px;font-size:13px;color:#3D5A4D">Keywords: emigration policy; countries of origin; recruitment regulation; remittances; diaspora policy; bilateral labor agreements; empirical legal studies; empirical legal scholarship; quantitative legal research; statistical analysis in law; law and economics; law and economics of migration; comparative law; socio-legal studies; legal pluralism; migration law; labor migration; migrant workers’ rights; human rights law; access to justice; Global South; Asia; Africa; Middle East; Latin America; Indonesia; open data; replication data.</p></section>
 <footer style="background: #172D24; color: #D8E5DE; padding: 56px 0 44px">
