@@ -17,6 +17,7 @@ pages free of generated additions, so page rebuilds never clash with them.
 | `50_analytics.py` | Makes sure every page, including new ones, carries the GoatCounter counter |
 | `60_home_cases.py` | Redraws the homepage map of court decisions by country (and the split by court level and outcome) from `data/court-decisions/decisions.csv`, so the homepage numbers always match the data |
 | `95_dataset_fields.py` | Gives every schema.org Dataset, including the short ones nested in decision pages (`isPartOf`) and the catalogue on /databases/, the `description`, `license` (CC BY 4.0) and `creator` (IMR) that Google Search Console asks for; `tools/checks/dataset_markup.py` checks this in CI |
+| `96_dataset_search.py` | Completes the top-level Dataset of each database page with Google's recommended fields: temporal and spatial coverage computed from the data, variableMeasured from the codebook, measurementTechnique, version, dateModified from the latest `last_checked`, every data file as a DataDownload, a distinct identifier per database (the shared Zenodo DOI moves to `isPartOf` and `citation`); adds Dataset markup to /international-standards/ and /ratifications/ and lists all databases in the /databases/ catalogue |
 | `90_sitemap.py` | Adds the new pages to `sitemap.xml` and drops redirected ones |
 
 Run locally to preview:  `python3 tools/copy_data.py && python3 -m http.server -d site`
