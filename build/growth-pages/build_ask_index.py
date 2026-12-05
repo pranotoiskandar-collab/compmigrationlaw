@@ -41,6 +41,38 @@ def iso2(name):
     return ""
 
 
+# Short names people use for international rules.
+NORM_ALIASES = [("Rights of All Migrant Workers", "icrmw un migrant workers convention konvensi pekerja migran"),
+                ("Global Compact for Safe", "gcm global compact migration"), ("Status of Refugees", "refugee convention konvensi pengungsi"),
+                ("Trafficking in Persons (Paler", "palermo protocol trafficking"), ("Domestic Workers Convention", "konvensi pekerja rumah tangga"),
+                ("Universal Declaration of Human Rights", "udhr duham")]
+
+
+# Regions, for regional treaties and declarations ("ASEAN Consensus" is shown for ASEAN countries only).
+REGIONS = {
+    "asean": "BN KH ID LA MY MM PH SG TH VN",
+    "europe": "AL AD AM AT AZ BE BA BG HR CY CZ DK EE FI FR GE DE GR HU IS IE IT LV LI LT LU MT MD MC ME NL MK NO PL PT RO SM RS SK SI ES SE CH TR UA GB",
+    "africa": "DZ AO BJ BW BF BI CV CM CF TD KM CG CD CI DJ EG GQ ER SZ ET GA GM GH GN GW KE LS LR LY MG MW ML MR MU MA MZ NA NE NG RW ST SN SC SL SO ZA SS SD TZ TG TN UG ZM ZW",
+    "americas": "AR BO BR CL CO CR CU DO EC SV GT HT HN JM MX NI PA PY PE TT UY VE US CA BS BB BZ DM GD GY KN LC VC SR AG",
+    "eurasia": "RU KZ KG AM BY",
+}
+REGION_WORDS = [
+    ("asean", r"\basean\b|bangkok principles"),
+    ("eurasia", r"eurasian"),
+    ("europe", r"\beu\b|europe|echr|hirsi|chowdury|european"),
+    ("africa", r"africa|\bau\b|\boau\b|ecowas|comesa|eccas|sadc|kampala|abuja|maputo|east african"),
+    ("americas", r"americ|mercosur|andean|cartagena|caracas|naalc|caricom|chaguaramas|oc-\d|iachr|resolution \d+/\d+|human mobility|decision \d{3}"),
+]
+
+
+def region_of(text):
+    low = (text or "").lower()
+    for rg, pat in REGION_WORDS:
+        if re.search(pat, low):
+            return rg
+    return ""
+
+
 def short(text, n=320):
     text = re.sub(r"\s+", " ", (text or "")).strip()
     return text if len(text) <= n else text[: n - 1].rsplit(" ", 1)[0] + "…"
@@ -49,9 +81,9 @@ def short(text, n=320):
 # Country names in English and Indonesian, and the words people type for them.
 # Only countries that appear somewhere in the databases are kept in the output.
 COUNTRIES = {
-    "MY": ("Malaysia", "Malaysia", "malaysia malaysian kuala lumpur sabah sarawak johor penang"),
+    "MY": ("Malaysia", "Malaysia", "malaysia kuala lumpur sabah sarawak johor penang selangor"),
     "SG": ("Singapore", "Singapura", "singapore singapura"),
-    "TH": ("Thailand", "Thailand", "thailand thai bangkok"),
+    "TH": ("Thailand", "Thailand", "thailand bangkok"),
     "BN": ("Brunei", "Brunei", "brunei"),
     "HK": ("Hong Kong", "Hong Kong", "hong kong hongkong hk"),
     "MO": ("Macao", "Makau", "macao macau makau"),
@@ -67,8 +99,8 @@ COUNTRIES = {
     "JO": ("Jordan", "Yordania", "jordan yordania amman"),
     "LB": ("Lebanon", "Lebanon", "lebanon libanon beirut"),
     "IL": ("Israel", "Israel", "israel"),
-    "ID": ("Indonesia", "Indonesia", "indonesia indonesian"),
-    "PH": ("Philippines", "Filipina", "philippines filipina filipino pinoy"),
+    "ID": ("Indonesia", "Indonesia", "indonesia uu perpres permenaker kemnaker bp2mi kp2mi bnp2tki bpjs disnaker"),
+    "PH": ("Philippines", "Filipina", "philippines filipina dmw poea owwa"),
     "VN": ("Vietnam", "Vietnam", "vietnam viet nam"),
     "NP": ("Nepal", "Nepal", "nepal"),
     "BD": ("Bangladesh", "Bangladesh", "bangladesh"),
@@ -96,6 +128,14 @@ COUNTRIES = {
     "ES": ("Spain", "Spanyol", "spain spanyol"),
     "NL": ("Netherlands", "Belanda", "netherlands belanda"),
     "CY": ("Cyprus", "Siprus", "cyprus siprus"),
+}
+
+DEMONYMS = {
+    "ID": "indonesian tki tkw pmi wni", "PH": "filipino filipina filipinos pinoy pinay ofw", "NP": "nepali nepalese",
+    "BD": "bangladeshi", "IN": "indian", "LK": "sri lankan lankan", "PK": "pakistani", "VN": "vietnamese",
+    "MM": "burmese rohingya", "KH": "cambodian khmer", "LA": "lao laotian", "TH": "thai", "MY": "malaysian",
+    "KE": "kenyan", "UG": "ugandan", "GH": "ghanaian", "NG": "nigerian", "ET": "ethiopian", "ZW": "zimbabwean",
+    "CN": "chinese", "MX": "mexican", "GT": "guatemalan", "VE": "venezuelan", "TL": "timorese",
 }
 
 # Topic tags. Each record gets the tags whose codes or words it matches; the page
@@ -273,7 +313,16 @@ def main():
     norms = []
     for path, page in (("migration-law/migration-norms.csv", "/migration-law/"), ("atlas/farmworker-norms.csv", "")):
         for r in optional(path):
-            norms.append(dict(nm=r["name"], ci=r["citation"], fa=r["family"], y=r["adopted"][:4], pv=short(r["provisions"], 300),
+            # National statutes and publications are not international rules; regional ones are shown
+            # only for countries of that region.
+            if r["tier"] in ("N", "P", "national"):
+                continue
+            rg = region_of(r["name"] + " " + r["citation"] + " " + r["family"]) if r["tier"] in ("R", "international or regional") else ""
+            if r["tier"] == "R" and not rg:
+                print("ask index: regional norm with no region, left out:", r["name"])
+                continue
+            al = " ".join(a for k, a in NORM_ALIASES if k in r["name"])
+            norms.append(dict(rg=rg, al=al, nm=r["name"], ci=r["citation"], fa=r["family"], y=r["adopted"][:4], pv=short(r["provisions"], 300),
                               u=r.get("link", ""), p=page, w=int(r.get("relevance_R") or 0) + int(r.get("authority_B") or 0),
                               t=sorted(set(tags_for([], r["name"] + " " + r["provisions"] + " " + r.get("topics", "")))
                                        | ({"farm"} if "atlas" in path else set()))))
@@ -308,6 +357,16 @@ def main():
             names = [v["en"], v["id"]] + [a for a in v.get("aliases", []) if a != v.get("iso3")]
             one = list(dict.fromkeys(n.lower() for n in names if " " not in n.strip()))
             countries[k] = dict(en=v["en"], id=v["id"], a=" ".join(one))
+
+    # Words for people of a country. The page counts them less than a place name, so that
+    # "Filipino helper in Hong Kong" is about Hong Kong.
+    for rg, codes in REGIONS.items():
+        for code in codes.split():
+            if code in countries:
+                countries[code]["rg"] = rg
+    for code, dm in DEMONYMS.items():
+        if code in countries:
+            countries[code]["dm"] = dm
 
     # One small file per country, loaded only when a visitor asks about that country,
     # so the page stays light on weak phone connections.

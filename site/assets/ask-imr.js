@@ -72,30 +72,38 @@
     }
   };
 
-  // Words people use for each topic, in Indonesian and English (lower case, matched as word starts).
+  // Words people use for each topic, in Indonesian and English (lower case). A word of five letters or
+  // more also matches longer words that start with it ("salar" -> "salary"); a shorter word must match
+  // whole, so "jam" does not catch "jaminan" and "pay" does not catch "payung". Words almost every
+  // question has ("kerja", "pekerja", "majikan", "employer", "rumah", "hari") are left out; phrases
+  // that need them are in PHRASES below.
   var TOPIC_WORDS = {
-    wage: 'gaji upah dibayar bayaran digaji gajian lembur potong potongan salary wage wages pay paid unpaid overtime',
-    hours: 'jam libur istirahat cuti hari minggu hours rest day off leave holiday',
-    passport: 'paspor dokumen ktp identitas passport document documents',
-    fees: 'biaya agen agensi calo sponsor pt p3mi utang hutang perekrut perekrutan penempatan kontrak fee fees agent agency recruiter recruitment debt contract broker',
-    employer: 'pindah ganti kabur dipecat phk berhenti putus change employer abscond runaway fired dismissed terminated quit',
-    violence: 'kekerasan dipukul pukul disiksa siksa pelecehan diperkosa perkosaan dianiaya aniaya ancam diancam violence abuse abused beaten harassment rape assault threat',
-    trafficking: 'perdagangan tppo trafficking trafficked dijual kerja paksa paksa forced',
-    status: 'visa izin ditangkap tangkap razia deportasi dideportasi dipenjara penjara ilegal overstay imigrasi tahanan detention detained arrest arrested deport deported deportation immigration permit undocumented illegal jail prison',
-    union: 'serikat organisasi union unions organize',
-    health: 'sakit kecelakaan cedera luka asuransi bpjs jaminan meninggal wafat kematian hamil sick injury injured accident insurance died death pregnant medical',
-    complain: 'mengadu adu pengaduan lapor melapor laporan pengadilan hakim pengacara advokat gugat gugatan complain complaint report court lawyer judge sue claim',
+    wage: 'gaji gajinya upah dibayar bayar bayaran digaji gajian lembur potongan dipotong pesangon thr salar wage wages pay paid unpaid underpaid overtime minimum payslip',
+    hours: 'jam libur istirahat cuti lembur hours overtime holiday holidays leave',
+    passport: 'paspor dokumen ktp identitas passport passports document documents',
+    fees: 'biaya agen agensi calo sponsor p3mi utang hutang perekrut perekrutan penempatan kontrak fee fees agent agency agencies recruiter recruitment debt contract broker placement',
+    employer: 'pindah kabur dipecat phk diberhentikan resign abscond runaway fired dismissed dismissal terminated termination quit transfer',
+    violence: 'kekerasan dipukul pukul disiksa siksa pelecehan dilecehkan diperkosa perkosaan dianiaya aniaya ancam diancam violence violent abuse abused beaten beat beats hit harassment harassed rape raped assault threat threatened',
+    trafficking: 'perdagangan tppo trafficking trafficked traffick dijual paksa dipaksa forced slavery bonded',
+    status: 'visa ditangkap tangkap razia deportasi dideportasi dipenjara penjara ilegal overstay imigrasi tahanan ditahan detention detained arrest arrested deport deported deportation immigration permit undocumented illegal jail prison asylum refugee pengungsi suaka',
+    union: 'serikat union unions organize strike mogok',
+    health: 'sakit kecelakaan cedera luka asuransi bpjs meninggal wafat kematian hamil sick injury injured accident insurance died death pregnant pregnancy maternity melahirkan medical hospital',
+    complain: 'mengadu adu pengaduan lapor melapor laporan pengacara advokat gugat gugatan complain complaint report lawyer sue claim',
     family: 'keluarga anak istri suami family child children spouse wife husband',
-    housing: 'tempat tinggal asrama mes kamar housing dormitory accommodation room',
-    domestic: 'prt pembantu domestic maid helper housemaid',
-    farm: 'kebun perkebunan sawit pertanian ladang tani petani farm plantation agriculture palm',
-    fishing: 'nelayan kapal abk ikan laut pelaut fishing fisher fishermen vessel ship crew seafarer',
-    'return': 'pulang kepulangan purna kembali return returned home',
-    equality: 'diskriminasi setara sama rata discrimination equal equality'
+    housing: 'asrama mes kamar housing dormitory accommodation',
+    domestic: 'prt pembantu domestic maid maids helper helpers housemaid nanny caregiver',
+    farm: 'kebun perkebunan sawit pertanian ladang tani petani farm farms farmer farmworker plantation agricultur palm harvest',
+    fishing: 'nelayan kapal abk ikan pelaut fishing fisher fishermen fishers vessel ship crew seafarer seafarers',
+    'return': 'pulang kepulangan purna return returned returning home repatriation',
+    equality: 'diskriminasi setara discrimination discriminated equal equality racism',
+    coverage: 'cakupan dilindungi melindungi coverage covered excluded exclusion'
   };
-  // Some topics only make sense together, for example "pindah majikan" should not also mean domestic work.
-  // "Majikan", "pekerja" and "rumah" alone are left out of the word lists: almost every question has them.
-  var PHRASES = [[/pindah majikan|ganti majikan|change (my )?employer/, 'employer'], [/rumah tangga|domestic work/, 'domestic'], [/kerja paksa|forced labou?r/, 'trafficking'], [/tempat tinggal/, 'housing']];
+  // Phrases checked before single words.
+  var PHRASES = [[/pindah majikan|ganti majikan|change (my )?employers?|new employer|switch employer/, 'employer'],
+    [/rumah tangga|domestic work|household work|live in/, 'domestic'], [/kerja paksa|forced labou?r/, 'trafficking'],
+    [/tempat tinggal/, 'housing'], [/hari libur|hari minggu|day off|rest day|days off|jam kerja|working hours/, 'hours'],
+    [/rumah sakit/, 'health'], [/hukum (ketenaga)?kerja(an)? (melindungi|berlaku)|labou?r laws? (covers?|protects?|appl)|covered by/, 'coverage'],
+    [/serikat pekerja|trade union/, 'union'], [/bantuan hukum|legal (help|aid)/, 'complain'], [/(beats?|hit|hits|hurt|hurts) me/, 'violence']];
 
   function lang() {
     var l = (document.documentElement.lang || 'en').slice(0, 2);
@@ -136,12 +144,55 @@
         if (i >= 0) hits.push({c: c, i: i, len: w.length});
       });
     });
+    // Words for people ("Filipino", "Nepali") count less than the name of a place: in "Filipino helper
+    // in Hong Kong" the question is about Hong Kong.
+    Object.keys(INDEX.countries).forEach(function (c) {
+      (INDEX.countries[c].dm || '').split(' ').forEach(function (w) {
+        var i = w.length > 2 ? n.indexOf(' ' + w + ' ') : -1;
+        if (i >= 0) hits.push({c: c, i: i, len: w.length, dm: 1});
+      });
+    });
+    if (!hits.length) hits = fuzzy(n);
     if (!hits.length) return null;
+    var places = hits.filter(function (h) { return !h.dm; });
+    var pool = places.length ? places : hits;
     // Prefer a destination over Indonesia when both are named ("orang Indonesia di Malaysia").
-    var other = hits.filter(function (h) { return h.c !== 'ID'; });
-    var pool = other.length ? other : hits;
+    var other = pool.filter(function (h) { return h.c !== 'ID'; });
+    pool = other.length ? other : pool;
     pool.sort(function (a, b) { return a.i - b.i || b.len - a.len; });
     return pool[0].c;
+  }
+  // Misspelt names ("malasia", "hongkon", "singapur"): one letter off for names of five letters or
+  // more, two for names of eight or more.
+  function dist(a, b) {
+    if (Math.abs(a.length - b.length) > 2) return 9;
+    var prev = [], cur, i, j;
+    for (j = 0; j <= b.length; j++) prev[j] = j;
+    for (i = 1; i <= a.length; i++) {
+      cur = [i];
+      for (j = 1; j <= b.length; j++) cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+      prev = cur;
+    }
+    return prev[b.length];
+  }
+  function fuzzy(n) {
+    var toks = n.trim().split(' '), best = [];
+    Object.keys(INDEX.countries).forEach(function (c) {
+      var co = INDEX.countries[c];
+      [co.en, co.id].concat(co.a.split(' ')).forEach(function (w) {
+        w = norm(w).trim().replace(/ /g, ''); if (w.length < 5) return;
+        toks.forEach(function (tk, k) {
+          var two = tk + (toks[k + 1] || '');
+          [tk, two].forEach(function (x) {
+            if (x.length < 4) return;
+            var d = dist(x, w);
+            if (d <= (w.length >= 8 ? 2 : 1)) best.push({c: c, i: n.indexOf(' ' + tk + ' '), len: w.length, d: d});
+          });
+        });
+      });
+    });
+    best.sort(function (a, b) { return a.d - b.d; });
+    return best.length ? best.filter(function (h) { return h.d === best[0].d; }) : [];
   }
   // Indonesian verbs carry prefixes ("memukul", "dipukul", "menahan"), so each word is also tried
   // without them: "memukul" also counts as "pukul", "menyiksa" as "siksa", "mengadu" as "adu".
@@ -158,21 +209,44 @@
     var extra = n.trim().split(' ').map(stem).filter(function (w) { return w; });
     return extra.length ? n + extra.join(' ') + ' ' : n;
   }
+  // Country names are taken out before looking for the topic: "Amerika Serikat" is not about unions.
+  function dropCountry(q, c) {
+    var co = INDEX.countries[c], n = norm(q);
+    [co.en, co.id].concat(co.a.split(' ')).forEach(function (w) {
+      w = norm(w).trim(); if (w.length >= 2) n = n.split(' ' + w + ' ').join(' ');
+    });
+    return n;
+  }
   function findTopics(q) {
     var n = withStems(norm(q)), found = {};
-    PHRASES.forEach(function (p) { if (p[0].test(n)) found[p[1]] = 3; });
+    PHRASES.forEach(function (p) { if (p[0].test(n)) found[p[1]] = (found[p[1]] || 0) + 3; });
     Object.keys(TOPIC_WORDS).forEach(function (k) {
-      TOPIC_WORDS[k].split(' ').forEach(function (w) { if (w && n.indexOf(' ' + w) >= 0) found[k] = (found[k] || 0) + 1; });
+      TOPIC_WORDS[k].split(' ').forEach(function (w) {
+        if (w && n.indexOf(' ' + w + (w.length >= 5 ? '' : ' ')) >= 0) found[k] = (found[k] || 0) + 1;
+      });
     });
     if (found.employer && /majikan/.test(n) && !/rumah tangga|prt|pembantu/.test(n)) delete found.domestic;
     return Object.keys(found).sort(function (a, b) { return found[b] - found[a]; });
   }
-  function words(q) { return norm(q).trim().split(' ').filter(function (w) { return w.length > 3; }); }
+  // Words too common to say what a question is about.
+  var STOP = ' what does have with from that this they there about would could should their when where which your will been were into than them what then also only same some such very just like want need help please '
+    + 'saya yang untuk tidak bisa dengan dari pada sudah belum apakah bagaimana adalah apa tolong mohon kami kita mereka atau juga akan masih harus boleh bolehkah bisakah ' +
+    'orang people country negara ';
+  // Words that are in almost every record. They are left out when ranking records, but kept when
+  // matching the names of international rules ("Migrant Workers Convention").
+  var COMMON = ' kerja bekerja pekerja worker workers work working migrant migrants migran majikan employer law laws hukum ';
+  function words(q, keepCommon) {
+    return norm(q).trim().split(' ').filter(function (w) { return w.length > 3 && STOP.indexOf(' ' + w + ' ') < 0 && (keepCommon || COMMON.indexOf(' ' + w + ' ') < 0); });
+  }
   function score(rec, topics, ws, text) {
     var s = 0, tg = rec.t || [];
     topics.forEach(function (tp, i) { if (tg.indexOf(tp) >= 0) s += i === 0 ? 10 : 5; });
     var low = norm(text);
-    ws.forEach(function (w) { if (low.indexOf(' ' + w) >= 0) s += 1; });
+    var hits = 0;
+    ws.forEach(function (w) { if (low.indexOf(' ' + w) >= 0) { s += 1; hits++; } });
+    // A record that matches two or more of the question's own words ("Employment Act 1955") is shown
+    // even when its topic tags do not match.
+    if (hits >= 2) s += 5;
     return s;
   }
 
@@ -279,21 +353,40 @@
     out.innerHTML = '<p class="ai-wait">' + esc(t('loading')) + '</p>';
     loadIndex().then(function () {
       var c = forceCountry || findCountry(q);
-      var topics = forceTopic === '' ? [] : forceTopic ? [forceTopic] : findTopics(q);
+      var topics = forceTopic === '' ? [] : forceTopic ? [forceTopic] : findTopics(c ? dropCountry(q, c) : q);
       LAST = {q: q, c: c, topic: forceTopic};
-      if (!c) { return showCountryPicker(out, topics); }
+      if (!c) { return loadIntl().then(function (intl) { showCountryPicker(out, topics, q, intl); }); }
       count('event/ask/' + c + '/' + (topics[0] || 'general'));
       return Promise.all([loadCountry(c), loadIntl()]).then(function (x) { render(out, q, c, topics, x[0], x[1]); });
     }).catch(function () { out.innerHTML = '<p class="ai-wait">' + esc(t('failed')) + '</p>'; });
   }
 
-  function showCountryPicker(out, topics) {
+  function showCountryPicker(out, topics, q, intl) {
     var main = ['MY', 'SG', 'HK', 'TW', 'KR', 'JP', 'SA', 'AE', 'QA', 'KW', 'BN', 'TH', 'ID'];
     var L = lang(), cs = INDEX.countries;
     var btn = function (c) { return cs[c] ? chip(cs[c][L], 'data-c="' + c + '"') : ''; };
     var others = Object.keys(cs).filter(function (c) { return main.indexOf(c) < 0; }).sort(function (a, b) { return cs[a][L].localeCompare(cs[b][L]); });
     out.innerHTML = '<p class="ai-q">' + esc(t('which')) + '</p><div class="ai-chips">' + main.map(btn).join('') + '</div>' +
       '<details class="ai-more"><summary>' + esc(t('more')) + '</summary><div class="ai-chips">' + others.map(btn).join('') + '</div></details>';
+    // Without a country we can still show the international rules that match the question
+    // ("what is C189", "konvensi pekerja migran").
+    var ws = words(q || '');
+    if (intl && (topics.length || ws.length)) {
+      var norms = rank(intl.norms || [], topics, ws, function (r) { return r.nm + ' ' + r.ci + ' ' + r.pv; }, function (r) { return r.w / 100 + 3 * score({}, [], words(q, true), r.nm + ' ' + (r.al || '')); })
+        .filter(function (r) { return topics.length || score(r, [], ws, r.nm + ' ' + r.ci + ' ' + r.pv) > 0; });
+      // ILO, ICRMW and GCM provisions whose names match the question ("ICRMW article 25", "GCM objective 6")
+      var S = intl.standards || {}, L = lang();
+      var qn = norm(q || ''), nums = qn.match(/ \d{1,3}(?= )/g) || [];
+      var fams = {ilo: / ilo | c\d{2,3} /, icrmw: / icrmw |migrant workers convention|konvensi pekerja migran/, gcm: / gcm |global compact/};
+      var stds = Object.keys(S).map(function (k) { return {k: k, x: S[k]}; }).filter(function (o) {
+        var fam = o.k.split('-')[0].toLowerCase(), num = (o.k.match(/\d+/) || [''])[0].replace(/^0+/, '');
+        if (fams[fam] && fams[fam].test(qn) && num && nums.some(function (x) { return x.trim() === num; })) return true;
+        return ws.length > 1 && score({}, [], ws, o.k.replace(/-/g, ' ') + ' ' + o.x.en + ' ' + o.x.id) >= 2;
+      }).slice(0, 8);
+      var stdHtml = stds.length ? '<h4 class="ai-h">' + esc(t('stds').replace(/:$/, '')) + ' <span>' + stds.length + '</span></h4><ul class="ai-tr">' +
+        stds.map(function (o) { return '<li><a href="/international-standards/">' + esc(o.k.replace(/^ILO-/, 'ILO ').replace(/-/, ' ')) + '</a>: ' + esc(L === 'id' ? o.x.id || o.x.en : o.x.en) + '</li>'; }).join('') + '</ul>' : '';
+      out.innerHTML += list('intl', norms, rNorm, 3) + stdHtml + nextSteps(q);
+    }
     out.dataset.topics = topics.join(',');
   }
 
@@ -307,11 +400,13 @@
       function (r) { return (r.oc === 'won' || r.oc === 'lost' ? 1 : 0) + (r.pe ? 0.5 : 0) + (parseInt(r.d, 10) || 0) / 10000; });
     var impl = rank(data.impl || [], topics, ws, function (r) { return r.ins + ' ' + r.n + ' ' + r.dm; });
     var dev = topics.length ? rank(data.dev || [], topics, ws, function (r) { return r.x + ' ' + r.xi; }) : (data.dev || []);
-    var norms = rank((intl && intl.norms) || [], topics, ws, function (r) { return r.nm + ' ' + r.pv; }, function (r) { return r.w / 100; });
+    var crg = co.rg || '';
+    var norms = rank(((intl && intl.norms) || []).filter(function (r) { return !r.rg || r.rg === crg; }), topics, ws,
+      function (r) { return r.nm + ' ' + r.ci + ' ' + r.pv; }, function (r) { return r.w / 100 + 3 * score({}, [], words(q, true), r.nm + ' ' + (r.al || '')); });
     if (!topics.length) norms = norms.slice(0, 10);  // without a topic, only the weightiest few
     var help = data.help.concat(INDEX.cross || []);
     var narrowed = topics.length > 0;
-    var empty = narrowed && !rules.length && !laws.length && !decs.length;
+    var empty = narrowed && !rules.length && !laws.length && !decs.length && !impl.length && !dev.length;
     if (empty) {
       rules = rank(data.rules, [], ws, function (r) { return r.f; });
       laws = data.laws.slice(); decs = rank(data.decisions, [], [], function () { return ''; }, function (r) { return (r.pe ? 1 : 0) + (r.oc === 'won' ? 1 : 0); });
@@ -324,9 +419,16 @@
     var head = '<p class="ai-q">' + esc(t('understood')) + ' <b>' + esc(co[L]) + '</b> · <b>' + esc(narrowed ? T[L].topics[topics[0]] || topics[0] : t('anyTopic')) + '</b></p>' +
       '<details class="ai-more"' + (narrowed ? '' : ' open') + '><summary>' + esc(t('changeTopic')) + '</summary><div class="ai-chips" data-for="' + c + '">' + tchips + '</div></details>';
     var body = '';
-    if (!data.rules.length && !data.laws.length && !data.decisions.length) body = '<p class="ai-none">' + esc(t('noneAtAll')) + '</p>';
+    if (!data.rules.length && !data.laws.length && !data.decisions.length && !(data.impl || []).length && !(data.dev || []).length) body = '<p class="ai-none">' + esc(t('noneAtAll')) + '</p>';
     else if (empty) body = '<p class="ai-none">' + esc(t('none')) + '</p>';
-    body += list('rules', rules, rRule, 3) + list('laws', laws, rLaw, 3) + list('decisions', decs, rDec, 3) + treatyBlock(c, data) +
+    // Questions about treaties, or about courts and cases, get that part first.
+    var nq = norm(q);
+    var aboutTreaty = /ratif|treaty|treaties|convention|konvensi|perjanjian|icrmw| c\d{2,3} /.test(nq);
+    var aboutCourt = /court|judge|decision|ruling|judgment|case|putusan|pengadilan|hakim|kasus|perkara|mahkamah/.test(nq);
+    var parts = [list('rules', rules, rRule, 3), list('laws', laws, rLaw, 3), list('decisions', decs, rDec, 3), treatyBlock(c, data)];
+    if (aboutTreaty) parts.unshift(parts.pop());
+    else if (aboutCourt) parts.unshift(parts.splice(2, 1)[0]);
+    body += parts.join('') +
       list('impl', impl, rImpl, 2) + list('dev', dev, rDev, 3) + list('intl', norms, rNorm, 3) + list('help', help, rHelp, 3) + nextSteps(q);
     out.innerHTML = head + body;
     out.dataset.c = c;
