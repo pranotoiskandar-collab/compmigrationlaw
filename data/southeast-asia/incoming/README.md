@@ -36,3 +36,37 @@
 
 - `court-decisions-bn-2026-12-04.csv`: 8 more Brunei decisions from the Judiciary of Brunei Darussalam judgments page (judiciary.gov.bn), found with 40 search terms through the site's own search. 52 judgments not yet on the site were screened from their published headnotes: drug trafficking, road traffic, ordinary employment and name-only matches (for example "maid" inside a party's name) were dropped, and two smuggling appeals decided in one judgment with appeals already on the site were skipped. Kept: two Intermediate Court immigration sentences, a 2025 High Court trafficking sentence (six Bangladeshi workers recruited by deception), three Court of Appeal smuggling appeals, a domestic helper's unpaid salary and the rape of a maid. All unverified; headnotes are the Judiciary's.
 - `court-decisions-th-admincourt-2026-12-04b.csv`: 4 more Thai Administrative Court rulings from a later round of the official judgment search with new terms (ผู้ลี้ภัย and ผู้หนีภัย for refugees, ค้ามนุษย์ trafficking, กักตัว detention, ส่งกลับ return or deportation, ประมง fishing). 147 results, 137 not yet on the site; most were fishing licences, animal quarantine or personnel cases. Kept: four claims by foreign nationals against immigration officials (2019-2021). A fifth (Phuket, Red Case No. 149/2566) was already on the site. The refugee and trafficking searches found nothing new.
+
+## 2026-12-04 (evening rounds)
+
+- `laws-bn-2026-12-04.csv`: 11 Brunei laws and subsidiary rules from BRULAW (agc.gov.bn), found through the site's own document search and checked against the page: Prevention of People Smuggling Act (Chapter 229, originally the 2019 Order), Labour Act (Chapter 93) and the Labour (Immigrant Workers' Employment Licences) Rules, Births and Deaths Registration Act (Chapter 79), Employment (Amendment) Orders 2020 and 2024, Employment (Composition of Offences) Regulations 2017 (amended 2024), Employment (Domestic Workers) (Amendment) Regulations 2014, the 2025 and 2026 amendments of the Passports (Visa) (Exemption) Order and the 2013 Sarawak border passport exemption. The Department of Labour site (labour.gov.bn) showed a certificate error and was not opened. The Immigration Department's site lists nine press notices on prosecutions; they are not court judgments and were not added.
+
+- `court-decisions-th-admincourt-2026-12-04c.csv`: 69 more Thai Administrative Court rulings (third evening round), found
+  through the court's official judgment search (admincourt.go.th) with seven further terms (stateless persons, migrant
+  workers, ID card for persons without registration status, personal status, minorities, work permit, foreigners).
+  212 results, 121 not yet on the site; dropped contracts, land, personnel and other non-migration disputes, repeated
+  listings, and 6 already on the site. Mostly claims by people without Thai registration status against district
+  registrars in the northern border provinces, plus five Interior Ministry cases on Vietnamese-descended residents and
+  the 2005 Supreme Administrative Court case of 866 plaintiffs against the Department of Provincial Administration.
+  Party names left out. Listing only (status C). Script `build/merge-incoming/decisions_th_admincourt_2026_12_04c.py`.
+- `court-decisions-th-admincourt-2026-12-04d.csv`: 124 more Thai Administrative Court rulings (fourth evening round),
+  official judgment search with twelve further terms (foreign workers, revocation of nationality, alien identity
+  certificate, immigration, deportation, without Thai nationality, foreign employees, recruitment, determination of
+  status, hill peoples, application for Thai nationality, naturalisation). 382 results, 233 not yet on the site; dropped
+  public contracts and bank guarantees, police and civil service personnel cases, fisheries and land disputes, and
+  listings whose subject could not be told from the parties. Kept: 36 immigration cases (mostly foreign nationals
+  against the Immigration Bureau, 2019-2025), 47 registration and nationality-application cases, 5 naturalisation,
+  6 revocation of nationality, 5 work, 2 social security, 23 recruitment agency licence cases. Party names left out.
+  Listing only (status C). Script `build/merge-incoming/decisions_th_admincourt_2026_12_04d.py`.
+- `court-decisions-th-admincourt-2026-12-04e.csv`: 17 more Thai Administrative Court rulings (fifth evening round),
+  official judgment search with further terms (หลบหนีเข้าเมือง illegal entry, ทะเบียนราษฎร civil registration, เมียนมา
+  Myanmar, กัมพูชา Cambodia; วีซ่า visa found nothing). 275 results, 129 not yet on the site; most were contracts,
+  personnel, land and other non-migration disputes. All 17 kept are civil registration and status claims, mostly by
+  people without Thai nationality or registration status against district registrars. Party names left out. Listing
+  only (status C). Script `build/merge-incoming/decisions_th_admincourt_2026_12_04e.py`.
+- `court-decisions-th-admincourt-2026-12-04f.csv`: 6 more Thai Administrative Court rulings (sixth round, night of 4-5
+  December), found through the court's official judgment search with six further terms (Lao, Vietnamese, displaced
+  persons, birth certificate, unlawful entry, pink card). 139 distinct results; 36 concerned civil registration, status
+  or immigration and 30 of those were already on the site. Kept: four registration claims (two for children) and two
+  claims by foreign nationals against the Commissioner-General of the Royal Thai Police. Published as unverified
+  (status C) by `build/merge-incoming/decisions_th_admincourt_2026_12_04f.py`; judgments not read.
