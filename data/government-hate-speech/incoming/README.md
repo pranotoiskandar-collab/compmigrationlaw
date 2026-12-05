@@ -24,7 +24,7 @@ This time the cited provision was also read. `section_check` says what was found
 
 ### Applied on 2026-12-03 (Pranoto approved)
 
-- BEL `hsl`: now cites the new Criminal Code (Law of 29 February 2024, Book II, arts. 250-257, still to confirm on Justel), and the note records that art. 20 of the 1981 law was repealed from 1 September 2026. Value unchanged (2).
+- BEL `hsl`: now cites the new Criminal Code (Law of 29 February 2024, Book II, art. 250; confirmed by Pranoto on 3 Dec 2026), and the note records that art. 20 of the 1981 law was repealed from 1 September 2026. Value unchanged (2).
 - IDN `hca`: 0 -> 1 (general), citing UU 40/2008 art. 17 (race and ethnicity only). Not part of the index, so no scores change.
 - AUT `adl`: now cites the Landarbeitsgesetz 2021 for farmworkers and AuslBG s. 5 (seasonal and harvest quotas), and notes that the GlBG excludes agriculture. Value unchanged (1).
 - IDN `mig`: official link added for UU 6/2011 (BPK).
