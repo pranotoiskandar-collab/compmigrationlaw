@@ -179,7 +179,7 @@
 
 
   /* ---------- V b. domestic laws ---------- */
-  var LTYPE = {constitution:["Constitution","Konstitusi"], statute:["Statute","Undang-undang"], regulation:["Regulation","Peraturan"], contract:["Standard contract","Kontrak standar"], policy:["Policy","Kebijakan"]};
+  var LTYPE = {constitution:["Constitution","Konstitusi"], statute:["Statute","Undang-undang"], regulation:["Regulation","Peraturan"], contract:["Standard contract","Kontrak standar"], policy:["Policy","Kebijakan"], guidance:["Administrative rule or guideline","Peraturan administratif atau pedoman"]};
   var LF = {s:"", type:"", q:""};
   function laws() {
     var L = G.laws || [];
