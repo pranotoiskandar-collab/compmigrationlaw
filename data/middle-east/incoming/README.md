@@ -206,3 +206,13 @@ Gulf laws table 313 -> 335 (unverified, linked to the official portals).
 - Saudi Arabia, 6 HRSD decisions of 2017-2019 (`laws-sa-2026-12-05b.csv`, `laws_sa_2026_12_05b.py`) from pages 2-3
   of the ministerial decisions list (paging works only by clicking "Next page"). laws.boe.gov.sa still errors.
 - Kuwait MoJ laws page: nothing new beyond rows already in the table. Qatar almeezan.qa still errors.
+
+## Rounds 32 to 34 (5 December 2026)
+
+Decisions 6,052 -> 6,058 (status C). National laws 538 -> 544.
+
+| Round | File | Rows | Script | What |
+|---|---|---|---|---|
+| 32 | `laws-ir-2026-12-05e.csv` | 6 | `laws_ir_2026_12_05e.py` | Iran (qavanin.ir, official): 1983 ban on foreign nationals in key posts, 1990 Act extending the Labour Code to foreign staff of revolutionary institutions, 1988 rules on marriage of foreign nationals with Iranian women, 1957 amendment of art. 13 of the Entry and Residence Law, 2001 plan to organise foreign nationals, 2003 regulation on education of foreign nationals. Builder `/mnt/project-files/me-crawl-2026-12-04/ir/build_ir5.py`. qavanin's fetch search now meets a JS check; one normal page load clears it, then about 10 searches before the block page. |
+| 33 | `court-decisions-2026-12-05e.csv` | 5 | `decisions_me_round33_2026_12_05.py` | Egypt Supreme Constitutional Court (official): tax on wages of Egyptians abroad, Law 208/1994 (1999, not accepted); property of non-Egyptians, Law 81/1976 (1983, rejected; 1983, not accepted); Nationality Law arts. 2 and 4 (2006, 2010, claims withdrawn). |
+| 34 | same file | 1 | same script | Iraq Federal Supreme Court (official): 140/Federal/2017, renouncing an acquired foreign nationality to stand for parliament is for the legislature (outside the court's jurisdiction). Ten other new search terms gave nothing on migration. |
