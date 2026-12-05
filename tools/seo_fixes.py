@@ -325,7 +325,7 @@ def split_list():
     if len(parts) < 2:
         return 0
     top, end = s[:u], s[e + 5:]
-    urls, links, first = [], [], 1
+    links, first = [], 1
     for i, part in enumerate(parts, 1):
         url = "/court-decisions/d/p%d/" % i
         last = first + len(part) - 1
@@ -337,20 +337,19 @@ def split_list():
             first, last,
             (' · <a href="/court-decisions/d/p%d/">← Part %d</a>' % (i - 1, i - 1)) if i > 1 else "",
             (' · <a href="/court-decisions/d/p%d/">Part %d →</a>' % (i + 1, i + 1)) if i < len(parts) else "")
+        # Same as the /court-decisions/all/N/ parts: out of search results, links still followed.
+        if 'name="robots"' not in t:
+            t = t.replace("</title>", '</title>\n<meta name="robots" content="noindex, follow">', 1)
         out = SITE / "court-decisions" / "d" / ("p%d" % i) / "index.html"
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(t + nav + "<ul>\n" + "".join(part) + "</ul>" + end, encoding="utf-8")
         links.append('<li><a href="%s">Part %d: decisions %d to %d</a></li>' % (url, i, first, last))
-        urls.append(BASE + url)
         first = last + 1
+    # The intro count is written by the data scripts and can lag behind; use the real number.
+    top = re.sub(r"as plain links\. [\d,]+ decisions\.", "as plain links. %d decisions." % len(items), top, count=1)
     page.write_text(top + '<p id="cd-list-parts">The list is in %d parts.</p><ul>\n%s\n</ul>' % (len(parts), "\n".join(links)) + end,
                     encoding="utf-8")
-    sm = SITE / "sitemap.xml"
-    if sm.exists():
-        x = sm.read_text(encoding="utf-8")
-        add = "".join("  <url><loc>%s</loc></url>\n" % u2 for u2 in urls if "<loc>%s</loc>" % u2 not in x)
-        if add:
-            sm.write_text(x.replace("</urlset>", add + "</urlset>"), encoding="utf-8")
+    # The parts are noindex, so they stay out of sitemap.xml.
     return len(parts)
 
 
