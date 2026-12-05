@@ -99,6 +99,7 @@ SRC=f'''<section class="g-sec" id="sources">
 <div><h3 class="g-h4">Reports and news (used where the judgment is not published)</h3><ul class="cd-src">{_grp('report')}</ul></div>
 </div></details>
 <p class="g-note">Some links open a search on the database rather than the judgment itself; they are labelled “(search)”. Links built from a case citation are being checked one by one.</p>
+<p class="g-note" id="hk-cfi-note">Counted separately: 3,577 Hong Kong Court of First Instance rulings (mostly non-refoulement leave refusals, 2021 to 2026) are listed on their own page, <a href="/court-decisions/hong-kong-first-instance/">Hong Kong first-instance rulings</a>. They are not in the numbers, charts or search on this page.</p>
 </section>
 '''
 body=f'''<main style="padding: 64px 0 88px" id="court-decisions">
