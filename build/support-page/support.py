@@ -372,6 +372,9 @@ def body():
 {card("Field staff", "Pendamping lapangan",
       "IMR's field staff work directly with migrant workers and families. Most are not lawyers. Support pays for their time, training and printed guides.",
       "Pendamping lapangan IMR bekerja langsung dengan pekerja migran dan keluarganya. Sebagian besar dari mereka bukan pengacara. Dukungan anda membiayai waktu, pelatihan, dan buku panduan cetak mereka.")}
+{card("Guides in the languages workers speak", "Panduan dalam bahasa para pekerja",
+      "Plain flyers and the field staff booklet in the languages migrants and their families use, starting with Indonesian, Chinese, Sundanese and Javanese, each checked by a native speaker before it goes out. More languages need translators, reviewers and funding.",
+      "Selebaran sederhana dan buku saku pendamping lapangan dalam bahasa yang digunakan pekerja migran dan keluarganya, dimulai dengan bahasa Indonesia, Mandarin, Sunda, dan Jawa, yang masing-masing diperiksa oleh penutur asli sebelum diterbitkan. Bahasa lain memerlukan penerjemah, penelaah, dan pendanaan.")}
 {card("Ask IMR", "Tanya IMR",
       "The free question box on the Legal Clinic answers from our data. Each decision that is read and coded makes its answers more precise.",
       "Kotak pertanyaan gratis di Klinik Hukum menjawab berdasarkan data kami. Setiap putusan yang dibaca dan dikodekan membuat jawabannya lebih tepat.")}
