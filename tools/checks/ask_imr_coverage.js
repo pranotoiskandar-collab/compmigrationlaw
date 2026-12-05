@@ -24,7 +24,7 @@ for(const [c,co] of Object.entries(idx.countries)){
         document.getElementById('ai-q').value=q;b.querySelector('form').requestSubmit();
         for(let i=0;i<100;i++){await new Promise(r=>setTimeout(r,20));if(out.querySelector('.ai-q,.ai-wait:not(:empty)')&&!/Looking|Sedang/.test(out.innerText))break;}
         const head=out.querySelector('.ai-q');const hs=[...out.querySelectorAll('h4')].map(h=>h.innerText);
-        return {head:head?head.innerText:'',hs,none:!!out.querySelector('.ai-none')};},{q});
+        return {head:head?head.innerText:'',hs,none:!!out.querySelector('.ai-none:not(.ai-urgent)')};},{q});
       const want=L==='en'?co.en:co.id;
       const okC=r.head.includes(co.en)||r.head.includes(co.id);const TN={wage:'Wages',hours:'Hours',passport:'Passport',fees:'Recruitment',employer:'Changing',violence:'Violence',trafficking:'Trafficking',status:'Visa',union:'Unions',health:'Injury',complain:'Complaints',family:'Family',housing:'Housing',domestic:'Domestic',farm:'Farm',fishing:'Fishing',return:'Going home',equality:'Equal',coverage:'Coverage'};const okT=t===null||r.head.includes(TN[t]);
       const recs=r.hs.filter(h=>/What the law|Laws|Court|How treaties|Recent|Apa kata|Undang|Putusan|Bagaimana|Perubahan/.test(h));

@@ -32,6 +32,26 @@
       impl: 'How treaties are put into practice', dev: 'Recent changes in the law', intl: 'International rules on this',
       stds: 'International standards:', searchAll: 'Search the whole IMR site for your question', guide: 'Field guide for people helping migrant workers',
       stdPage: 'International standards and our records', ratPage: 'Who has joined which treaty', checklist: 'Rights checklist before you go',
+      noRank: 'IMR does not rank countries as best or worst: a country can protect workers well on one point and badly on another, and our data does not cover everything. Below you can see, point by point, what the law in each country says, so you can compare what matters to you.',
+      chances: 'Nobody can tell your chances from these numbers. Every case depends on its own facts and evidence. The counts below only show what happened in the decisions we have collected. For your own case, talk to free legal help.',
+      notFound: 'We could not find this in our databases. Ask IMR answers questions about laws, court decisions, treaties and free legal help for migrant workers. Try naming a country and what happened, or contact free legal help.',
+      about: 'Ask IMR is a free tool of the Institute for Migrant Rights. It looks up your question in our databases of laws, court decisions and treaties, and shows the records with their sources. It does not use artificial intelligence and does not keep your question. It gives legal information, not legal advice.',
+      personal: 'Tell us which country you work in (or want to go to), so we can show what the law there says. If you need help now, these organisations work across borders:',
+      urgent: 'If you are in danger now, call the local emergency number (police or ambulance) or one of the hotlines below. Your safety comes first; the law can wait.',
+      method: 'How we worked this out:', aggTitle: 'Counts from our collection', aggCountries: 'countries',
+      decIn: 'court decisions in our collection', fromN: 'from', byPeriod: 'By period', topTopics: 'Topics that come up most (a decision can have more than one)',
+      perCountry: 'By country (in alphabetical order, not a ranking)', treatiesIn: 'Treaty ratifications in this group', ratBy: 'ratified by', ofThe: 'of the', states: 'states',
+      rulesIn: 'What the coded rules say, country by country', coded: 'countries coded', amongRat: 'Among those that ratified',
+      mDec: 'We counted the {n} court decisions in our collection from {where}{topic}, and for each one looked at who won, as recorded in the database. Decisions whose outcome is not yet coded are counted separately.',
+      mTopic: ' on the topic "{t}"', mRat: 'We counted the countries in this group that the official ILO (NORMLEX) and UN Treaty Collection records list as having ratified each treaty.',
+      mRule: 'For each rule, we took the countries our database has coded and counted how many fall at each level, using the database\'s own wording for the levels.',
+      aggNote: 'Be careful with these numbers. They count only what IMR has collected and coded so far, not every case or law. Which cases reach a court, are published and reach our collection differs from country to country, so the share a worker won is not a chance of winning, and differences between countries or periods do not show why they differ. Topics are tagged from the database fields by a program and can be wrong.',
+      world: 'all countries in our collection', these: 'the countries named',
+      regions: {gulf: 'the Gulf states', middleeast: 'the Middle East', eastasia: 'East Asia', asean: 'Southeast Asia', southasia: 'South Asia', pacific: 'the Pacific', africa: 'Africa', americas: 'the Americas', europe: 'Europe'},
+      figs: 'Figures', figsNote: 'Each figure comes from the source named, for the year shown. A figure describes the country; on its own it does not show the cause of anything, and figures from different sources or years may not be comparable.',
+      ours: 'Counts from IMR\'s own records', oursNote: 'These counts cover only what IMR has collected and coded so far, not every case or law in the country. The share of decisions a worker won is not a chance of winning: which cases reach a court, get published and reach our collection varies.',
+      nDec: 'court decisions', nDecTopic: 'court decisions on this topic', nLaw: 'laws and regulations', nRule: 'coded rules', nRuleChecked: 'of them checked against the official text',
+      outcomes: 'Outcomes', other: 'other or not yet coded', years: 'Years covered', noFigs: 'We have no statistics for this country in our databases.',
       tr: {C097: 'ILO C97 Migration for Employment', C143: 'ILO C143 Migrant Workers (Supplementary Provisions)', C189: 'ILO C189 Domestic Workers',
         C190: 'ILO C190 Violence and Harassment', ICRMW: 'UN Migrant Workers Convention (ICRMW)', C181: 'ILO C181 Private Employment Agencies',
         P029: 'ILO Forced Labour Protocol (P29)', ICESCR: 'UN Covenant on Economic, Social and Cultural Rights'},
@@ -61,6 +81,26 @@
       impl: 'Bagaimana perjanjian itu dijalankan', dev: 'Perubahan hukum terbaru', intl: 'Aturan internasional tentang hal ini',
       stds: 'Standar internasional:', searchAll: 'Cari pertanyaan anda di seluruh situs IMR', guide: 'Buku saku untuk pendamping pekerja migran',
       stdPage: 'Standar internasional dan catatan kami', ratPage: 'Negara mana meratifikasi perjanjian apa', checklist: 'Daftar periksa hak sebelum berangkat',
+      noRank: 'IMR tidak memeringkat negara sebagai yang terbaik atau terburuk: sebuah negara bisa melindungi pekerja dengan baik pada satu hal dan buruk pada hal lain, dan data kami tidak mencakup segalanya. Di bawah ini anda bisa melihat, satu per satu, apa kata hukum di setiap negara, sehingga anda bisa membandingkan hal yang penting bagi anda.',
+      chances: 'Tidak ada yang bisa menebak peluang anda dari angka-angka ini. Setiap perkara bergantung pada fakta dan buktinya sendiri. Hitungan di bawah hanya menunjukkan apa yang terjadi dalam putusan yang kami kumpulkan. Untuk kasus anda sendiri, hubungi bantuan hukum gratis.',
+      notFound: 'Kami tidak menemukan hal ini dalam basis data kami. Tanya IMR menjawab pertanyaan tentang hukum, putusan pengadilan, perjanjian internasional, dan bantuan hukum gratis bagi pekerja migran. Coba sebutkan negara dan apa yang terjadi, atau hubungi bantuan hukum gratis.',
+      about: 'Tanya IMR adalah alat gratis dari Institute for Migrant Rights. Alat ini mencari pertanyaan anda dalam basis data kami tentang hukum, putusan pengadilan, dan perjanjian internasional, lalu menampilkan catatannya beserta sumbernya. Alat ini tidak memakai kecerdasan buatan dan tidak menyimpan pertanyaan anda. Isinya informasi hukum, bukan nasihat hukum.',
+      personal: 'Sebutkan negara tempat anda bekerja (atau yang ingin anda tuju), agar kami bisa menunjukkan apa kata hukum di sana. Jika anda butuh bantuan sekarang, lembaga berikut bekerja lintas negara:',
+      urgent: 'Jika anda dalam bahaya sekarang, hubungi nomor darurat setempat (polisi atau ambulans) atau salah satu nomor bantuan di bawah. Keselamatan anda yang utama; urusan hukum bisa menyusul.',
+      method: 'Cara kami menghitungnya:', aggTitle: 'Hitungan dari kumpulan data kami', aggCountries: 'negara',
+      decIn: 'putusan pengadilan dalam kumpulan kami', fromN: 'dari', byPeriod: 'Menurut periode', topTopics: 'Topik yang paling sering muncul (satu putusan bisa memiliki lebih dari satu topik)',
+      perCountry: 'Menurut negara (urut abjad, bukan peringkat)', treatiesIn: 'Ratifikasi perjanjian dalam kelompok ini', ratBy: 'diratifikasi oleh', ofThe: 'dari', states: 'negara',
+      rulesIn: 'Apa kata aturan yang dikodekan, negara demi negara', coded: 'negara yang dikodekan', amongRat: 'Di antara yang meratifikasi',
+      mDec: 'Kami menghitung {n} putusan pengadilan dalam kumpulan kami dari {where}{topic}, lalu melihat siapa yang menang pada setiap putusan, sebagaimana tercatat dalam basis data. Putusan yang hasilnya belum dikodekan dihitung terpisah.',
+      mTopic: ' tentang topik "{t}"', mRat: 'Kami menghitung negara dalam kelompok ini yang tercatat telah meratifikasi setiap perjanjian menurut catatan resmi ILO (NORMLEX) dan Koleksi Perjanjian PBB (UN Treaty Collection).',
+      mRule: 'Untuk setiap aturan, kami mengambil negara yang sudah dikodekan dalam basis data kami lalu menghitung berapa negara pada setiap tingkat, memakai rumusan tingkat dari basis data itu sendiri.',
+      aggNote: 'Berhati-hatilah dengan angka ini. Angka ini hanya menghitung apa yang sudah dikumpulkan dan dikodekan IMR, bukan seluruh perkara atau peraturan. Perkara yang sampai ke pengadilan, diterbitkan, dan masuk ke kumpulan kami berbeda-beda antarnegara, sehingga persentase kemenangan pekerja bukan peluang menang, dan perbedaan antarnegara atau antarperiode tidak menunjukkan penyebabnya. Topik ditandai dari kolom basis data oleh program komputer dan bisa keliru.',
+      world: 'semua negara dalam kumpulan kami', these: 'negara-negara yang disebutkan',
+      regions: {gulf: 'negara-negara Teluk', middleeast: 'Timur Tengah', eastasia: 'Asia Timur', asean: 'Asia Tenggara', southasia: 'Asia Selatan', pacific: 'Pasifik', africa: 'Afrika', americas: 'Benua Amerika', europe: 'Eropa'},
+      figs: 'Angka', figsNote: 'Setiap angka berasal dari sumber yang disebutkan, untuk tahun yang tertera. Angka menggambarkan keadaan negara; angka itu sendiri tidak menunjukkan penyebab apa pun, dan angka dari sumber atau tahun yang berbeda belum tentu bisa dibandingkan.',
+      ours: 'Hitungan dari catatan IMR sendiri', oursNote: 'Hitungan ini hanya mencakup apa yang sudah dikumpulkan dan dikodekan IMR, bukan seluruh perkara atau peraturan di negara itu. Persentase putusan yang dimenangkan pekerja bukan peluang menang, sebab perkara yang sampai ke pengadilan, yang diterbitkan, dan yang masuk ke kumpulan kami berbeda-beda.',
+      nDec: 'putusan pengadilan', nDecTopic: 'putusan pengadilan tentang topik ini', nLaw: 'undang-undang dan peraturan', nRule: 'aturan yang dikodekan', nRuleChecked: 'di antaranya sudah diperiksa pada teks resmi',
+      outcomes: 'Hasil putusan', other: 'lainnya atau belum dikodekan', years: 'Tahun yang tercakup', noFigs: 'Kami belum memiliki statistik untuk negara ini dalam basis data kami.',
       tr: {C097: 'Konvensi ILO No. 97 tentang Migrasi untuk Bekerja (Migration for Employment)', C143: 'Konvensi ILO No. 143 tentang Pekerja Migran (Ketentuan Tambahan)',
         C189: 'Konvensi ILO No. 189 tentang Pekerja Rumah Tangga (Domestic Workers)', C190: 'Konvensi ILO No. 190 tentang Kekerasan dan Pelecehan (Violence and Harassment)',
         ICRMW: 'Konvensi PBB tentang Pekerja Migran (ICRMW)', C181: 'Konvensi ILO No. 181 tentang Agen Penempatan Swasta (Private Employment Agencies)',
@@ -78,19 +118,19 @@
   // question has ("kerja", "pekerja", "majikan", "employer", "rumah", "hari") are left out; phrases
   // that need them are in PHRASES below.
   var TOPIC_WORDS = {
-    wage: 'gaji gajinya upah dibayar bayar bayaran digaji gajian lembur potongan dipotong pesangon thr salar wage wages pay paid unpaid underpaid overtime minimum payslip',
+    wage: 'gaji gajinya upah dibayar digaji gajian lembur potongan dipotong pesangon thr umr ump umk salar wage wages pay paid unpaid underpaid overtime minimum payslip',
     hours: 'jam libur istirahat cuti lembur hours overtime holiday holidays leave',
     passport: 'paspor dokumen ktp identitas passport passports document documents',
-    fees: 'biaya agen agensi calo sponsor p3mi utang hutang perekrut perekrutan penempatan kontrak fee fees agent agency agencies recruiter recruitment debt contract broker placement',
-    employer: 'pindah kabur dipecat phk diberhentikan resign abscond runaway fired dismissed dismissal terminated termination quit transfer',
+    fees: 'biaya agen agensi calo sponsor p3mi ditipu tipu penipuan palsu scam scammed fake fraud cheated utang hutang perekrut perekrutan penempatan kontrak fee fees agent agency agencies recruiter recruitment debt contract broker placement',
+    employer: 'pindah kabur kafala sponsorship dipecat phk diberhentikan resign abscond runaway fired dismissed dismissal terminated termination quit transfer',
     violence: 'kekerasan dipukul pukul disiksa siksa pelecehan dilecehkan diperkosa perkosaan dianiaya aniaya ancam diancam violence violent abuse abused beaten beat beats hit harassment harassed rape raped assault threat threatened',
     trafficking: 'perdagangan tppo trafficking trafficked traffick dijual paksa dipaksa forced slavery bonded',
-    status: 'visa ditangkap tangkap razia deportasi dideportasi dipenjara penjara ilegal overstay imigrasi tahanan ditahan detention detained arrest arrested deport deported deportation immigration permit undocumented illegal jail prison asylum refugee pengungsi suaka',
+    status: 'visa perpanjang perpanjangan renew renewal ditangkap tangkap razia deportasi dideportasi dipenjara penjara ilegal overstay imigrasi tahanan ditahan detention detained arrest arrested deport deported deportation immigration permit undocumented illegal jail prison asylum refugee pengungsi suaka',
     union: 'serikat union unions organize strike mogok',
     health: 'sakit kecelakaan cedera luka asuransi bpjs meninggal wafat kematian hamil sick injury injured accident insurance died death pregnant pregnancy maternity melahirkan medical hospital',
-    complain: 'mengadu adu pengaduan lapor melapor laporan pengacara advokat gugat gugatan complain complaint report lawyer sue claim',
+    complain: 'mengadu adu pengaduan lapor melapor laporan pengacara advokat gugat gugatan kbri kjri kedutaan konsulat complain complaint report lawyer sue claim embassy consulate hotline',
     family: 'keluarga anak istri suami family child children spouse wife husband',
-    housing: 'asrama mes kamar housing dormitory accommodation',
+    housing: 'asrama mes kamar privasi ponsel handphone housing dormitory accommodation privacy phone',
     domestic: 'prt pembantu domestic maid maids helper helpers housemaid nanny caregiver',
     farm: 'kebun perkebunan sawit pertanian ladang tani petani farm farms farmer farmworker plantation agricultur palm harvest',
     fishing: 'nelayan kapal abk ikan pelaut fishing fisher fishermen fishers vessel ship crew seafarer seafarers',
@@ -103,7 +143,9 @@
     [/rumah tangga|domestic work|household work|live in/, 'domestic'], [/kerja paksa|forced labou?r/, 'trafficking'],
     [/tempat tinggal/, 'housing'], [/hari libur|hari minggu|day off|rest day|days off|jam kerja|working hours/, 'hours'],
     [/rumah sakit/, 'health'], [/hukum (ketenaga)?kerja(an)? (melindungi|berlaku)|labou?r laws? (covers?|protects?|appl)|covered by/, 'coverage'],
-    [/serikat pekerja|trade union/, 'union'], [/bantuan hukum|legal (help|aid)/, 'complain'], [/(beats?|hit|hits|hurt|hurts) me/, 'violence']];
+    [/serikat pekerja|trade union/, 'union'], [/kontrak (saya )?(habis|selesai|berakhir)|contract (ends|ended|expired|finished|is over)/, 'employer'],
+    [/rumah lain|another house|other house|tempat lain|illegal deployment/, 'domestic'], [/tinggal di luar|live out|live in rule|live-in rule/, 'housing'],
+    [/kecelakaan kerja|work accident|accident at work|injured at work/, 'health'], [/bantuan hukum|legal (help|aid)/, 'complain'], [/(beats?|hit|hits|hurt|hurts) me/, 'violence']];
 
   function lang() {
     var l = (document.documentElement.lang || 'en').slice(0, 2);
@@ -131,17 +173,60 @@
       .then(function (j) { INTL = j; return j; }, function () { return {norms: [], standards: {}}; });
   }
 
-  function findCountry(q) {
+  var AGG = null;
+  function loadAgg() {
+    if (AGG) return Promise.resolve(AGG);
+    return fetch(BASE + 'agg.json').then(function (r) { if (!r.ok) throw r; return r.json(); }).then(function (j) { AGG = j; return j; });
+  }
+  var REGION_SETS = {gulf: 'AE BH KW OM QA SA', middleeast: 'AE BH KW OM QA SA JO LB IL IQ IR EG TR SY YE PS',
+    eastasia: 'CN HK MO TW JP KR MN', asean: 'BN KH ID LA MY MM PH SG TH VN TL', southasia: 'IN BD PK NP LK BT MV AF',
+    pacific: 'AU NZ FJ PG SB VU NR KI TO WS CK MH FM PW TV NU',
+    africa: 'DZ AO BJ BW BF BI CV CM CF TD KM CG CD CI DJ EG GQ ER SZ ET GA GM GH GN GW KE LS LR LY MG MW ML MR MU MA MZ NA NE NG RW ST SN SC SL SO ZA SS SD TZ TG TN UG ZM ZW',
+    americas: 'AR BO BR CL CO CR CU DO EC SV GT HT HN JM MX NI PA PY PE TT UY VE US CA BS BB BZ DM GD GY KN LC VC SR AG',
+    europe: 'AL AD AT BE BA BG HR CY CZ DK EE FI FR DE GR HU IS IE IT LV LI LT LU MT MD MC ME NL MK NO PL PT RO SM RS SK SI ES SE CH UA GB'};
+  // "Southeast Asia" is checked before "East Asia", which it contains.
+  var REGION_WORDS = [[/ (gulf|gcc|teluk|khaleej) /, 'gulf'], [/ (middle east|timur tengah|arab states|negara arab) /, 'middleeast'],
+    [/ (southeast asia|south east asia|asia tenggara|asean) /, 'asean'], [/ (east asia|asia timur) /, 'eastasia'], [/ (south asia|asia selatan) /, 'southasia'],
+    [/ (pacific|pasifik) /, 'pacific'], [/ (africa|afrika|african) /, 'africa'], [/ (latin america|amerika latin|americas|benua amerika) /, 'americas'],
+    [/ (europe|eropa|european) /, 'europe'], [/ (world|worldwide|global|all countries|every country|semua negara|seluruh dunia|dunia) /, 'world']];
+  function findRegion(n) {
+    for (var i = 0; i < REGION_WORDS.length; i++) if (REGION_WORDS[i][0].test(n)) return REGION_WORDS[i][1];
+    return '';
+  }
+  // Every country a question names, for comparisons ("Malaysia and Singapore").
+  function findCountries(q) {
+    var n = norm(q), found = [];
+    Object.keys(INDEX.countries).forEach(function (c) {
+      var co = INDEX.countries[c];
+      if (c === 'XB') return;
+      [co.en, co.id].concat(co.a.split(' ').filter(function (w) { return GENERIC.indexOf(' ' + w + ' ') < 0; })).forEach(function (w) {
+        w = norm(w).trim(); if (w.length >= 2 && n.indexOf(' ' + w + ' ') >= 0 && found.indexOf(c) < 0) found.push(c);
+      });
+    });
+    return found;
+  }
+  // Questions that sound urgent: help comes first, before any law.
+  var URGENT = /\b(?:tolong|darurat|urgent|emergency|help me|sos|dipukul|disiksa|dianiaya|diperkosa|dikurung|dikunci|disekap|locked|trapped|terjebak|beaten|raped|kabur|lari|melarikan|escape|run away|ran away|danger|bahaya|takut|afraid|scared|polisi|police|ambulance|ambulans|bunuh diri|suicide|sakit parah|tidak dikasih makan|not given food|no food|lapar|hungry|detained|arrested|ditangkap)\b/;
+  var RANKQ = /\b(?:best|worst|safest|safer|most dangerous|dangerous|better|worse|rank|ranking|ranked|terbaik|terburuk|paling aman|lebih aman|paling bahaya|berbahaya|lebih baik|peringkat|ranking)\b/;
+  var CHANCEQ = /\b(?:chance|chances|likely|will i win|can i win|odds|peluang|kemungkinan|bisa menang|akan menang)\b/;
+  var NUMBERS = /\b(?:how many|how often|number of|numbers|statistic|statistics|figures|percent|percentage|proportion|share of|success rate|win rate|rate of|trend|trends|most|most often|which topics|which countries|how many countries|terbanyak|paling banyak|negara mana saja|compare|comparison|compared|versus|vs|average|total|most common|berapa banyak|berapa jumlah|berapa orang|berapa putusan|berapa kasus|berapa perkara|berapa negara|berapa pekerja|berapa persen|seberapa sering|jumlah|statistik|angka|persen|persentase|tren|banding|bandingkan|dibandingkan|rata rata|paling sering|data on|population|penduduk|remittances?|remitansi|deaths|kematian)\b/;
+
+  // Parts of longer names that are not names on their own ("south" in South Africa, "states" in United States).
+  var GENERIC = ' south north east west new united states republic arab africa afrika america amerika selatan utara timur barat baru serikat guinea islands kepulauan democratic demokratik across lintas negara ';
+  var HINTS = [[/ mahkamah (konstitusi|agung) | tki | tkw | kemenaker | disnaker /, 'ID'], [/ h 2a | h 2b /, 'US']];
+  function findCountry(q, strict) {
     var n = norm(q), hits = [];
     Object.keys(INDEX.countries).forEach(function (c) {
       var co = INDEX.countries[c];
       var names = (co.a + ' ' + co.en + ' ' + co.id).toLowerCase().split(/\s{2,}|,/).join(' ');
       // aliases are space-separated; multi-word names are tried whole first
-      var cand = [co.en.toLowerCase(), co.id.toLowerCase()].concat(co.a.split(' '));
+      if (c === 'XB') return;
+      var cand = [co.en.toLowerCase(), co.id.toLowerCase()].concat(co.a.split(' ').filter(function (w) { return GENERIC.indexOf(' ' + w + ' ') < 0; }));
       cand.forEach(function (w) {
         w = norm(w).trim(); if (w.length < 2) return;
         var i = n.indexOf(' ' + w + ' ');
-        if (i >= 0) hits.push({c: c, i: i, len: w.length});
+        // "Kenya workers in Saudi Arabia": the place after "in", "di", "ke" is where the question is about.
+        if (i >= 0) hits.push({c: c, i: i, len: w.length, pre: / (in|di|ke|at|to|from|dari) $/.test(n.slice(0, i + 1)) ? 1 : 0});
       });
     });
     // Words for people ("Filipino", "Nepali") count less than the name of a place: in "Filipino helper
@@ -152,6 +237,7 @@
         if (i >= 0) hits.push({c: c, i: i, len: w.length, dm: 1});
       });
     });
+    if (!hits.length && !strict) HINTS.forEach(function (h) { if (h[0].test(n) && INDEX.countries[h[1]]) hits.push({c: h[1], i: 0, len: 1}); });
     if (!hits.length) hits = fuzzy(n);
     if (!hits.length) return null;
     var places = hits.filter(function (h) { return !h.dm; });
@@ -159,7 +245,7 @@
     // Prefer a destination over Indonesia when both are named ("orang Indonesia di Malaysia").
     var other = pool.filter(function (h) { return h.c !== 'ID'; });
     pool = other.length ? other : pool;
-    pool.sort(function (a, b) { return a.i - b.i || b.len - a.len; });
+    pool.sort(function (a, b) { return (b.pre || 0) - (a.pre || 0) || a.i - b.i || b.len - a.len; });
     return pool[0].c;
   }
   // Misspelt names ("malasia", "hongkon", "singapur"): one letter off for names of five letters or
@@ -301,6 +387,114 @@
     return '<article class="ai-card"><p class="ai-t"><b>' + esc(r.nm) + '</b></p>' + (r.city ? '<p class="ai-k">' + esc(r.city) + '</p>' : '') +
       (d ? '<p class="ai-d">' + esc(d) + '</p>' : '') + '<p class="ai-m">' + tel + (r.web ? ' <a href="' + esc(r.web) + '" target="_blank" rel="noopener">' + esc(t('site')) + ' ↗</a>' : '') + '</p></article>';
   }
+  function fmt(v, u) {
+    var L = lang(), loc = L === 'id' ? 'id-ID' : 'en-US';
+    if (u === 'pct') return v.toLocaleString(loc, {maximumFractionDigits: 1}) + '%';
+    var n = v >= 1e9 ? (v / 1e9).toLocaleString(loc, {maximumFractionDigits: 1}) + (L === 'id' ? ' miliar' : ' billion')
+      : v >= 1e6 ? (v / 1e6).toLocaleString(loc, {maximumFractionDigits: 1}) + (L === 'id' ? ' juta' : ' million')
+      : Math.round(v).toLocaleString(loc);
+    return (u === 'usd' ? '$' : '') + n;
+  }
+  // Statistics, only for questions that ask for numbers. Every figure shows its source and year.
+  function statsBlock(data, topics, decs, c) {
+    var L = lang(), st = (data.stats || []).slice(), qn = norm(LAST && LAST.q || '');
+    // Put first the figures the question asks about.
+    var want = /died|death|meninggal|kematian|wafat/.test(qn) ? /Death/ : /remit/.test(qn) ? /Remit/ : /population|penduduk/.test(qn) ? /Population/
+      : /unemploy|pengangguran/.test(qn) ? /nemploy/ : /how many|berapa|jumlah/.test(qn) && /worker|pekerja|tki|tkw|pmi|people|orang|migrant|migran/.test(qn) ? /Workers|Migrants|leaving/ : null;
+    if (want) st.sort(function (a, b) { return (want.test(b.en) ? 1 : 0) - (want.test(a.en) ? 1 : 0); });
+    var figs = st.length ? '<ul class="ai-tr">' + st.slice(0, 12).map(function (r) {
+      var src = r.url ? '<a href="' + esc(r.url) + '"' + (/^http/.test(r.url) ? ' target="_blank" rel="noopener"' : '') + '>' + esc(r.src) + '</a>' : esc(r.src);
+      return '<li><b>' + esc(L === 'id' && r.id ? r.id : r.en) + ':</b> ' + esc(fmt(r.v, r.u)) + ' (' + esc(r.y) + '). <span class="ai-k">' + esc(t('source')) + ': ' + src + (r.n ? '. ' + esc(r.n) : '') + '</span></li>';
+    }).join('') + '</ul><p class="ai-k">' + esc(t('figsNote')) + '</p>' : '<p class="ai-k">' + esc(t('noFigs')) + '</p>';
+    // Counts from our own data, for the topic when there is one.
+    var d = topics.length ? decs : data.decisions, oc = {won: 0, lost: 0}, yrs = [];
+    d.forEach(function (r) { if (r.oc === 'won' || r.oc === 'lost') oc[r.oc]++; var y = parseInt(r.d, 10); if (y) yrs.push(y); });
+    var other = d.length - oc.won - oc.lost, pct = function (x) { return d.length ? ' (' + Math.round(100 * x / d.length) + '%)' : ''; };
+    var checked = data.rules.filter(function (r) { return r.e === 'P'; }).length;
+    var ours = '<ul class="ai-tr"><li><b>' + d.length.toLocaleString() + '</b> ' + esc(t(topics.length ? 'nDecTopic' : 'nDec')) +
+      (d.length ? '. ' + esc(t('outcomes')) + ': ' + esc(t('won')) + ' ' + oc.won + pct(oc.won) + ', ' + esc(t('lost')) + ' ' + oc.lost + pct(oc.lost) + ', ' + esc(t('other')) + ' ' + other + pct(other) : '') + '</li>' +
+      (yrs.length ? '<li>' + esc(t('years')) + ': ' + Math.min.apply(null, yrs) + '–' + Math.max.apply(null, yrs) + '</li>' : '') +
+      '<li><b>' + data.laws.length + '</b> ' + esc(t('nLaw')) + '</li>' +
+      (data.rules.length ? '<li><b>' + data.rules.length + '</b> ' + esc(t('nRule')) + ', ' + checked + ' ' + esc(t('nRuleChecked')) + '</li>' : '') +
+      '</ul>' + methodP(sub(t('mDec'), {n: d.length.toLocaleString(), where: nm(c), topic: topics[0] ? sub(t('mTopic'), {t: T[lang()].topics[topics[0]] || topics[0]}) : ''})) + '<p class="ai-k">' + esc(t('oursNote')) + '</p>';
+    return '<h4 class="ai-h">' + esc(t('figs')) + '</h4>' + figs + '<h4 class="ai-h">' + esc(t('ours')) + '</h4>' + ours;
+  }
+  function nm(c) { var x = AGG && AGG.names[c]; return x ? x[lang() === 'id' ? 1 : 0] : (INDEX.countries[c] ? INDEX.countries[c][lang()] : c); }
+  function sub(str, o) { return str.replace(/\{(\w+)\}/g, function (m, k) { return o[k] == null ? '' : o[k]; }); }
+  function pctOf(x, n) { return n ? ' (' + Math.round(100 * x / n) + '%)' : ''; }
+  function methodP(txt) { return '<p class="ai-k"><b>' + esc(t('method')) + '</b> ' + esc(txt) + '</p>'; }
+  // Answers counted across many countries: a region, the countries a question names, or everything.
+  function renderAgg(out, q, codes, where, topics, agg) {
+    var L = lang(), tp = topics[0], tname = tp ? (T[L].topics[tp] || tp) : '';
+    var n = 0, won = 0, lost = 0, per = {}, tags = {}, dec = {};
+    codes.forEach(function (c) {
+      var a = agg.dec[c]; if (!a) return;
+      var x = tp ? (a.t[tp] || [0, 0, 0]) : [a.n, a.won, a.lost];
+      if (!x[0]) return;
+      n += x[0]; won += x[1]; lost += x[2]; per[c] = x[0];
+      if (!tp) Object.keys(a.t).forEach(function (k) { tags[k] = (tags[k] || 0) + a.t[k][0]; });
+      if (!tp) Object.keys(a.y).forEach(function (y) { var d = Math.floor(+y / 10) * 10; dec[d] = (dec[d] || 0) + a.y[y]; });
+    });
+    var other = n - won - lost, cs = Object.keys(per).sort(function (a, b) { return nm(a).localeCompare(nm(b)); });
+    var h = '<p class="ai-q">' + esc(t('aggTitle')) + ': <b>' + esc(where) + '</b>' + (tp ? ' · <b>' + esc(tname) + '</b>' : '') + '</p>';
+    h += '<h4 class="ai-h">' + esc(t('decisions')) + ' <span>' + n.toLocaleString() + '</span></h4><ul class="ai-tr"><li><b>' + n.toLocaleString() + '</b> ' + esc(t('decIn')) + ' ' + esc(t('fromN')) + ' ' + cs.length + ' ' + esc(t('aggCountries')) + '.</li>' +
+      (n ? '<li>' + esc(t('outcomes')) + ': ' + esc(t('won')) + ' ' + won + pctOf(won, n) + ', ' + esc(t('lost')) + ' ' + lost + pctOf(lost, n) + ', ' + esc(t('other')) + ' ' + other + pctOf(other, n) + '.</li>' : '');
+    var ds = Object.keys(dec).sort();
+    if (ds.length) h += '<li>' + esc(t('byPeriod')) + ': ' + ds.map(function (d) { return d + '–' + (+d + 9) + ': ' + dec[d]; }).join(' · ') + '</li>';
+    h += '</ul>';
+    var tk = Object.keys(tags).sort(function (a, b) { return tags[b] - tags[a]; }).slice(0, 8);
+    if (tk.length) h += '<p class="ai-k"><b>' + esc(t('topTopics')) + ':</b> ' + tk.map(function (k) { return esc(T[L].topics[k] || k) + ' ' + tags[k] + pctOf(tags[k], n); }).join(' · ') + '</p>';
+    if (cs.length > 1) h += '<details class="ai-more"><summary>' + esc(t('perCountry')) + '</summary><p class="ai-k">' + cs.map(function (c) { return esc(nm(c)) + ' ' + per[c]; }).join(' · ') + '</p></details>';
+    h += methodP(sub(t('mDec'), {n: n.toLocaleString(), where: where, topic: tp ? sub(t('mTopic'), {t: tname}) : ''}));
+    // Between two or three named countries: the corridor figures that link them, first.
+    if (codes.length <= 3) {
+      var cf = (agg.st || []).filter(function (r) {
+        return codes.indexOf(r.c) >= 0 && codes.some(function (o) { return o !== r.c && agg.names[o] && r.en.indexOf(agg.names[o][0]) >= 0; });
+      });
+      if (cf.length) h = h.replace('<h4', '<h4 class="ai-h">' + esc(t('figs')) + '</h4><ul class="ai-tr">' + cf.map(function (r) {
+        return '<li><b>' + esc(nm(r.c)) + ' · ' + esc(L === 'id' && r.id ? r.id : r.en) + ':</b> ' + esc(fmt(r.v, 'persons')) + ' (' + esc(r.y) + '). <span class="ai-k">' + esc(t('source')) + ': ' + esc(r.src) + (r.n ? '. ' + esc(r.n) : '') + '</span></li>';
+      }).join('') + '</ul>' + '<p class="ai-k">' + esc(t('figsNote')) + '</p><h4');
+    }
+    // Treaties
+    var inGroup = codes.filter(function (c) { return agg.names[c]; }), isWorld = where === t('world');
+    var treat = CORE_TREATIES.map(function (k) {
+      var r = inGroup.filter(function (c) { return (agg.rat[c] || []).indexOf(k) >= 0; });
+      // For the whole world there is no fixed list of states to divide by, so only the count is given.
+      return '<li>' + esc(T[L].tr[k]) + ': ' + esc(t('ratBy')) + ' <b>' + r.length + '</b> ' + (isWorld ? '' : esc(t('ofThe')) + ' ' + inGroup.length + ' ') + esc(t('states')) +
+        (r.length && r.length <= 15 ? ' <span class="ai-k">(' + r.map(nm).sort().map(esc).join(', ') + ')</span>' : '') + '</li>';
+    }).join('');
+    h += '<h4 class="ai-h">' + esc(t('treatiesIn')) + '</h4><ul class="ai-tr">' + treat + '</ul>' + methodP(t('mRat'));
+    // Coded rules for the topic (or matching the question's words), with a treaty cross-check when one is named
+    var nq = norm(q), ws = words(q);
+    var inst = (nq.match(/ (c\d{2,3}|icrmw) /) || [])[1];
+    var instKey = inst ? (inst === 'icrmw' ? 'ICRMW' : 'C' + ('000' + inst.slice(1)).slice(-3)) : '';
+    var rules = (agg.rules || []).filter(function (f) {
+      if (tp && f.t.indexOf(tp) < 0) return false;
+      if (!tp && !score({}, [], ws, f.f + ' ' + f.fi + ' ' + f.g)) return false;
+      return Object.keys(f.lv).some(function (v) { return f.lv[v].c.some(function (c) { return codes.indexOf(c) >= 0; }); });
+    });
+    // Rules whose names match the question first, then those coded for the most countries.
+    var wq = words(q.replace(/labour/gi, 'labor')).filter(function (w) { return !tp || (TOPIC_WORDS[tp] || '').split(' ').indexOf(w) < 0; }), ncoded = function (f) { var k = 0; Object.keys(f.lv).forEach(function (v) { k += f.lv[v].c.filter(function (c) { return codes.indexOf(c) >= 0; }).length; }); return k; };
+    rules = rules.map(function (f) { return {f: f, s: score({}, [], wq, f.f + ' ' + f.fi) * 100 + ncoded(f)}; })
+      .sort(function (a, b) { return b.s - a.s; }).map(function (x) { return x.f; }).slice(0, 6);
+    if (rules.length) {
+      h += '<h4 class="ai-h">' + esc(t('rulesIn')) + '</h4>' + rules.map(function (f) {
+        var lv = ['2', '1', '0'].filter(function (v) { return f.lv[v]; }), tot = 0;
+        var line = function (filter) {
+          return lv.map(function (v) {
+            var cc = f.lv[v].c.filter(function (c) { return codes.indexOf(c) >= 0 && filter(c); });
+            return cc.length ? '<li>' + esc(f.lv[v].l) + ': <b>' + cc.length + '</b> <span class="ai-k">(' + cc.map(nm).sort().map(esc).join(', ') + ')</span></li>' : '';
+          }).join('');
+        };
+        lv.forEach(function (v) { tot += f.lv[v].c.filter(function (c) { return codes.indexOf(c) >= 0; }).length; });
+        var cross = instKey ? '<p class="ai-k">' + esc(t('amongRat')) + ' ' + esc(instKey) + ':</p><ul class="ai-tr">' + (line(function (c) { return (agg.rat[c] || []).indexOf(instKey) >= 0; }) || '<li>0</li>') + '</ul>' : '';
+        return '<article class="ai-card"><p class="ai-t"><b>' + esc(L === 'id' && f.fi ? f.fi : f.f) + '</b></p><p class="ai-k">' + esc(f.g) + ' · ' + tot + ' ' + esc(t('coded')) + '</p><ul class="ai-tr">' + line(function () { return true; }) + '</ul>' + cross +
+          '<p class="ai-m"><a href="' + esc(f.db) + '">' + esc(t('page')) + ' →</a></p></article>';
+      }).join('') + methodP(t('mRule'));
+    }
+    h += '<p class="ai-none">' + esc(t('aggNote')) + '</p>' + nextSteps(q);
+    out.innerHTML = h;
+  }
   function rImpl(r) {
     return '<article class="ai-card"><p class="ai-t"><b>' + esc(r.ins) + ':</b> ' + esc(r.st) + '</p>' + (r.dm ? '<p class="ai-k">' + esc(r.dm) + '</p>' : '') +
       (r.n ? '<details><summary>' + esc(t('details')) + '</summary><p>' + esc(r.n) + '</p></details>' : '') + '</article>';
@@ -352,6 +546,27 @@
     var out = box.querySelector('.ai-out');
     out.innerHTML = '<p class="ai-wait">' + esc(t('loading')) + '</p>';
     loadIndex().then(function () {
+      var nq0 = norm(q);
+      var isRank = RANKQ.test(nq0), isChance = CHANCEQ.test(nq0);
+      var regionTreaty = findRegion(nq0) && /ratif|treaty|treaties|convention|konvensi|perjanjian/.test(nq0);
+      var kafala = / (kafala|kafeel|sponsorship system) /.test(nq0) && !findCountry(q);
+      if (!forceCountry && (NUMBERS.test(nq0) || isRank || isChance || regionTreaty || kafala)) {
+        var rg = findRegion(nq0), named = findCountries(q).filter(function (c) { return c !== 'ID' || / indonesia /.test(nq0); });
+        if (rg || named.length > 1 || !findCountry(q, true)) {
+          var codes, where;
+          if (named.length > 1 && !rg) { codes = named; where = named.map(function (c) { return INDEX.countries[c][lang()]; }).join(', '); }
+          else if (rg && rg !== 'world') { codes = REGION_SETS[rg].split(' '); where = T[lang()].regions[rg]; }
+          else if (kafala) { codes = REGION_SETS.gulf.split(' '); where = T[lang()].regions.gulf; rg = 'gulf'; }
+          return loadAgg().then(function (agg) {
+            if (!codes) { codes = Object.keys(agg.names); where = t('world'); }
+            var tps = kafala ? ['employer'] : findTopics(nq0.replace(/ (gulf|teluk|africa|afrika|pacific|pasifik|europe|eropa) /g, ' '));
+            LAST = {q: q, c: null, topic: undefined};
+            count('event/ask/stats/' + (rg || 'set') + '/' + (tps[0] || 'general'));
+            renderAgg(out, q, codes, where, tps, agg);
+            if (isRank || isChance) out.insertAdjacentHTML('afterbegin', '<p class="ai-none">' + esc(t(isRank ? 'noRank' : 'chances')) + '</p>');
+          });
+        }
+      }
       var c = forceCountry || findCountry(q);
       var topics = forceTopic === '' ? [] : forceTopic ? [forceTopic] : findTopics(c ? dropCountry(q, c) : q);
       LAST = {q: q, c: c, topic: forceTopic};
@@ -370,8 +585,24 @@
       '<details class="ai-more"><summary>' + esc(t('more')) + '</summary><div class="ai-chips">' + others.map(btn).join('') + '</div></details>';
     // Without a country we can still show the international rules that match the question
     // ("what is C189", "konvensi pekerja migran").
-    var ws = words(q || '');
-    if (intl && (topics.length || ws.length)) {
+    var ws = words(q || ''), qn0 = norm(q || '');
+    var foundIntl = false;
+    // About the tool itself
+    if (/ (imr|who are you|siapa kamu|siapa anda|what is this|apa ini|tanya imr|ask imr) /.test(qn0)) {
+      out.insertAdjacentHTML('afterbegin', '<p class="ai-none">' + esc(t('about')) + '</p>');
+      out.dataset.topics = ''; return;
+    }
+    // A worker's own situation ("saya dipukul majikan", "I was not paid"): ask for the country and show
+    // help that works across borders, not international treaties.
+    var aboutIntl = /convention|konvensi|treaty|treaties|perjanjian|protocol|protokol|declaration|deklarasi|compact|charter|piagam| ilo | icrmw | gcm |international|internasional| un | pbb |standard|standar|asean| c\d{2,3} |kafala/.test(qn0);
+    var personal = !aboutIntl && (topics.length > 0 || / (saya|aku|sy|ku|gue|gw|i|my|me|mine|kami|we|our|friend|teman|suami|istri|anak|keluarga|family) /.test(qn0) || / (hak|rights|help|tolong|bantuan) /.test(qn0) || (topics.length && ws.length <= 2));
+    if (personal) {
+      var cross = INDEX.cross || [];
+      out.insertAdjacentHTML('afterbegin', (URGENT.test(qn0) ? '<p class="ai-none ai-urgent">' + esc(t('urgent')) + '</p>' : '') + '<p class="ai-none">' + esc(t('personal')) + '</p>' + (cross.length ? '<div class="ai-list">' + cross.map(rHelp).join('') + '</div>' : ''));
+      out.insertAdjacentHTML('beforeend', nextSteps(q));
+      out.dataset.topics = topics.join(','); return;
+    }
+    if (intl && aboutIntl && (topics.length || ws.length)) {
       var norms = rank(intl.norms || [], topics, ws, function (r) { return r.nm + ' ' + r.ci + ' ' + r.pv; }, function (r) { return r.w / 100 + 3 * score({}, [], words(q, true), r.nm + ' ' + (r.al || '')); })
         .filter(function (r) { return topics.length || score(r, [], ws, r.nm + ' ' + r.ci + ' ' + r.pv) > 0; });
       // ILO, ICRMW and GCM provisions whose names match the question ("ICRMW article 25", "GCM objective 6")
@@ -385,8 +616,10 @@
       }).slice(0, 8);
       var stdHtml = stds.length ? '<h4 class="ai-h">' + esc(t('stds').replace(/:$/, '')) + ' <span>' + stds.length + '</span></h4><ul class="ai-tr">' +
         stds.map(function (o) { return '<li><a href="/international-standards/">' + esc(o.k.replace(/^ILO-/, 'ILO ').replace(/-/, ' ')) + '</a>: ' + esc(L === 'id' ? o.x.id || o.x.en : o.x.en) + '</li>'; }).join('') + '</ul>' : '';
+      foundIntl = norms.length > 0 || stds.length > 0;
       out.innerHTML += list('intl', norms, rNorm, 3) + stdHtml + nextSteps(q);
     }
+    if (!topics.length && !foundIntl && q) out.insertAdjacentHTML('afterbegin', '<p class="ai-none">' + esc(t('notFound')) + '</p>' + nextSteps(q));
     out.dataset.topics = topics.join(',');
   }
 
@@ -426,8 +659,23 @@
     var aboutTreaty = /ratif|treaty|treaties|convention|konvensi|perjanjian|icrmw| c\d{2,3} /.test(nq);
     var aboutCourt = /court|judge|decision|ruling|judgment|case|putusan|pengadilan|hakim|kasus|perkara|mahkamah/.test(nq);
     var parts = [list('rules', rules, rRule, 3), list('laws', laws, rLaw, 3), list('decisions', decs, rDec, 3), treatyBlock(c, data)];
+    // "How many", "berapa", "statistik", "percentage", "compare": numbers first, with their sources.
+    var isChance = CHANCEQ.test(nq), isRank = RANKQ.test(nq);
+    var aboutNumbers = isChance || NUMBERS.test(nq);
     if (aboutTreaty) parts.unshift(parts.pop());
     else if (aboutCourt) parts.unshift(parts.splice(2, 1)[0]);
+    var urgent = URGENT.test(nq);
+    var wantsHelp = /\b(?:nomor|number|hotline|phone|telepon|telpon|contact|kontak|alamat|address|where can i|di mana|dimana|kemana|ke mana|kbri|kjri|embassy|kedutaan|konsulat|lawyer|pengacara|bantuan hukum|legal aid|free legal)\b/.test(nq);
+    if (urgent) {
+      // Hotlines with a phone number first.
+      var hl = help.slice().sort(function (a, b) { return ((b.tel || []).length ? 1 : 0) - ((a.tel || []).length ? 1 : 0); });
+      parts.unshift('<p class="ai-none ai-urgent">' + esc(t('urgent')) + '</p>' + list('help', hl, rHelp, 4));
+      help = [];
+    }
+    else if (wantsHelp && help.length) { parts.unshift(list('help', help, rHelp, 4)); help = []; }
+    if (aboutNumbers && !urgent) parts.unshift(statsBlock(data, topics, decs, c));
+    if (isChance) parts.unshift('<p class="ai-none">' + esc(t('chances')) + '</p>');
+    else if (isRank) parts.unshift('<p class="ai-none">' + esc(t('noRank')) + '</p>');
     body += parts.join('') +
       list('impl', impl, rImpl, 2) + list('dev', dev, rDev, 3) + list('intl', norms, rNorm, 3) + list('help', help, rHelp, 3) + nextSteps(q);
     out.innerHTML = head + body;

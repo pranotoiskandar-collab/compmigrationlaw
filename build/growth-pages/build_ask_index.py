@@ -99,7 +99,7 @@ COUNTRIES = {
     "JO": ("Jordan", "Yordania", "jordan yordania amman"),
     "LB": ("Lebanon", "Lebanon", "lebanon libanon beirut"),
     "IL": ("Israel", "Israel", "israel"),
-    "ID": ("Indonesia", "Indonesia", "indonesia uu perpres permenaker kemnaker bp2mi kp2mi bnp2tki bpjs disnaker"),
+    "ID": ("Indonesia", "Indonesia", "indonesia uu perpres permenaker kemnaker bp2mi kp2mi bnp2tki bpjs disnaker p3mi"),
     "PH": ("Philippines", "Filipina", "philippines filipina dmw poea owwa"),
     "VN": ("Vietnam", "Vietnam", "vietnam viet nam"),
     "NP": ("Nepal", "Nepal", "nepal"),
@@ -308,6 +308,69 @@ def main():
             devs.append(dict(c=r[col], d=r["date"], x=r["change"], xi=r.get("change_id", ""), p=page,
                              t=tags_for([], r["change"])))
 
+    # 3b2. Statistics, shown only when a question asks for numbers. Every figure keeps its source,
+    # year and link; nothing is estimated or combined here.
+    stats = []
+    iso3 = {c["iso3"]: k for k, c in WORLD.items()}
+    WDI = {"SP.POP.TOTL": ("Population", "Jumlah penduduk", "persons"),
+           "NY.GDP.PCAP.PP.KD": ("GDP per person (PPP, constant international $)", "PDB per kapita (PPP, dolar internasional konstan)", "usd"),
+           "SL.UEM.TOTL.ZS": ("Unemployment (% of labour force, ILO estimate)", "Pengangguran (% angkatan kerja, perkiraan ILO)", "pct"),
+           "SL.UEM.1524.ZS": ("Youth unemployment, ages 15-24 (%)", "Pengangguran usia muda, 15-24 tahun (%)", "pct"),
+           "BX.TRF.PWKR.DT.GD.ZS": ("Remittances received (% of GDP)", "Remitansi yang diterima (% PDB)", "pct"),
+           "SP.POP.1564.TO.ZS": ("Working-age population, 15-64 (% of total)", "Penduduk usia kerja, 15-64 tahun (% total)", "pct")}
+    latest = {}
+    for r in optional("gcc/economic-indicators.csv"):
+        code = iso3.get(r["iso3"])
+        if code and r["indicator"] in WDI and r["value"]:
+            key = (code, r["indicator"])
+            if key not in latest or r["year"] > latest[key]["year"]:
+                latest[key] = r
+    for (code, ind), r in latest.items():
+        en, idn, unit = WDI[ind]
+        stats.append(dict(c=code, en=en, id=idn, v=float(r["value"]), u=unit, y=r["year"], src=r["source"],
+                          url="https://data.worldbank.org/indicator/" + ind, g="country"))
+    paid = {}
+    for r in optional("gcc/remittances-paid.csv"):
+        code = iso3.get(r["iso3"])
+        if code and r["remittances_paid_usd"] and (code not in paid or r["year"] > paid[code]["year"]):
+            paid[code] = r
+    for code, r in paid.items():
+        stats.append(dict(c=code, en="Remittances sent out of the country (US$)", id="Remitansi yang dikirim ke luar negeri (US$)",
+                          v=float(r["remittances_paid_usd"]), u="usd", y=r["year"], src=r["source"], url="", g="migration"))
+    dsrc = {r["key"]: r for r in optional("gcc/demography-sources.csv")}
+    pop = {}
+    for r in optional("gcc/demography.csv"):
+        code = iso2(r["gcc_state"])
+        if code and r["indicator"] == "population_by_nationality" and r["category"] in ("nationals", "non-nationals") and r["value"]:
+            key = (code, r["category"])
+            if key not in pop or r["year"] > pop[key]["year"]:
+                pop[key] = r
+    for (code, cat), r in pop.items():
+        src = dsrc.get(r["src"], {})
+        stats.append(dict(c=code, en="Population: " + cat, id="Penduduk: " + ("warga negara" if cat == "nationals" else "bukan warga negara"),
+                          v=float(r["value"]), u="persons", y=r["year"], src=src.get("source", ""), url=src.get("url", ""), g="migration"))
+    for path, en, idn in (("countries-of-origin/outflows.csv", "Workers leaving to work abroad", "Pekerja yang berangkat bekerja ke luar negeri"),
+                          ("countries-of-origin/deaths-recorded.csv", "Deaths of migrant workers abroad, as recorded", "Kematian pekerja migran di luar negeri yang tercatat")):
+        for r in optional(path):
+            if r["value"]:
+                stats.append(dict(c=r["country"], en=en + " (" + r["counts"] + ")", id=idn, v=float(r["value"]), u="persons", y=r["period"],
+                                  src=r["source"], url=r.get("url", ""), n=short(r.get("note", ""), 300), g="migration"))
+    # Corridors: how many workers from one country are in another, from the database's own tables.
+    for r in optional("countries-of-origin/corridors.csv"):
+        if r["workers"]:
+            stats.append(dict(c=r["origin"], en="Workers going to " + r["destination"], id="Pekerja yang berangkat ke " + r["destination"],
+                              v=float(r["workers"]), u="persons", y=r["period"], src="IMR countries-of-origin database (corridors)", url="/countries-of-origin/", g="corridor",
+                              n=(r["share"] + "% of the country's recorded departures" if r.get("share") else "")))
+    for r in optional("east-asia/corridors.csv"):
+        code = iso2(r["destination"])
+        if code and r["workers"]:
+            stats.append(dict(c=code, en="Workers from " + r["origin"] + " (" + r["population"] + ")", id="Pekerja dari " + r["origin"],
+                              v=float(r["workers"]), u="persons", y=r["year"], src="IMR East Asia database (corridors)", url="/east-asia/", g="corridor"))
+    for r in optional("gcc/migrant-stock-2024.csv"):
+        if r["v"]:
+            stats.append(dict(c=r["s"], en="Migrants born in " + r["o"], id="Migran kelahiran " + r["o"], v=float(r["v"]), u="persons", y="2024",
+                              src="UN DESA International Migrant Stock 2024, via IMR Gulf database", url="/gcc/", g="corridor"))
+
     # 3c. International rules, not tied to one country: migration and farmworker norms, and the
     # ILO / ICRMW / GCM standards the records are tagged to. One shared file, loaded with the first answer.
     norms = []
@@ -381,11 +444,65 @@ def main():
         part = dict(rules=[r for r in rules if r["c"] == code], laws=[r for r in laws if r["c"] == code],
                     decisions=[r for r in decisions if r["c"] == code], help=[r for r in help_places if r["c"] == code],
                     treaties=[r for r in treaties if r["c"] == code], impl=[r for r in impl if r["c"] == code],
-                    dev=sorted([r for r in devs if r["c"] == code], key=lambda r: r["d"], reverse=True))
+                    dev=sorted([r for r in devs if r["c"] == code], key=lambda r: r["d"], reverse=True),
+                    stats=sorted([r for r in stats if r["c"] == code], key=lambda r: (r["g"] != "country", r["g"] == "corridor", -r["v"] if r["g"] == "corridor" else 0)))
         countries[code]["n"] = [len(part["rules"]), len(part["laws"]), len(part["decisions"]), len(part["help"])]
         (OUT.parent / "c" / f"{code}.json").write_text(dumps(part), encoding="utf-8")
     # Help that works across borders is shown with every country.
     cross = [r for r in help_places if r["c"] == "XB"]
+    # Counts across the whole collection, for questions such as "how often do courts in the Gulf rule
+    # for workers?" or "how many countries that ratified C189 cover domestic workers by labour law?".
+    # Only counts of what is in data/; the page says what they cover and what they do not.
+    agg = dict(dec={}, rat={}, rules=[], names={})
+    for r in decisions:
+        a = agg["dec"].setdefault(r["c"], dict(n=0, won=0, lost=0, t={}, y={}))
+        a["n"] += 1
+        if r["oc"] in ("won", "lost"):
+            a[r["oc"]] += 1
+        for tg in r["t"]:
+            x = a["t"].setdefault(tg, [0, 0, 0])
+            x[0] += 1
+            if r["oc"] == "won":
+                x[1] += 1
+            elif r["oc"] == "lost":
+                x[2] += 1
+        if r["d"][:4].isdigit():
+            a["y"][r["d"][:4]] = a["y"].get(r["d"][:4], 0) + 1
+    for r in optional("ratifications/ratifications.csv"):
+        if r["status"] == "ratified":
+            agg["rat"].setdefault(r["iso2"], []).append(r["instrument"])
+    feats = {}
+    def add_rule(db, page, group, feature, fname, fname_id, code, value, label, tags):
+        if value not in ("0", "1", "2"):
+            return
+        key = db + "|" + group + "|" + feature
+        f = feats.setdefault(key, dict(k=key, db=page, g=group, f=fname, fi=fname_id, t=tags, lv={}))
+        lv = f["lv"].setdefault(value, dict(l=label, c=[]))
+        if code not in lv["c"]:
+            lv["c"].append(code)
+    for r in rows("southeast-asia/codings.csv"):
+        add_rule("sea", "/southeast-asia/", r["group_name"].split(" · ")[-1], r["feature"], r["feature_name"], sea.get(r["feature"], ("", "", {}))[1],
+                 r["state"], r["value"], r["value_label"], tags_for([r["feature"]], r["group_name"]))
+    for r in rows("east-asia/codings.csv"):
+        add_rule("ea", "/east-asia/", r["group_name"].split(" · ")[-1], r["feature"], r["feature_name"], sea.get(r["feature"], ("", "", {}))[1],
+                 r["state"], r["value"], r["value_label"], tags_for([r["feature"]], r["group_name"]))
+    for path in ("countries-of-origin/codings.csv", "countries-of-origin/protection.csv"):
+        for r in rows(path):
+            add_rule("coo", "/countries-of-origin/", "countries of origin", r["feature"], r["feature_name"], "",
+                     r["country"], r["value"], r["value_label"], tags_for([r["feature"]]))
+    for r in rows("domestic-workers/codings.csv"):
+        g = "domestic workers" if r["role"] == "destination" else "domestic workers going abroad"
+        add_rule("dw", "/domestic-workers/", g, r["feature"], r["feature_name"], dw.get((r["role"], r["feature"]), ("",))[0],
+                 r["country"], r["value"], r["value_label"], sorted(set(tags_for([r["feature"]])) | {"domestic"}))
+    agg["rules"] = list(feats.values())
+    # Corridor figures (workers from one country in another), for "how many Bangladeshis work in Saudi Arabia?"
+    agg["st"] = [dict(c=r["c"], en=r["en"], id=r["id"], v=r["v"], y=r["y"], src=r["src"], url=r["url"], n=r.get("n", ""))
+                 for r in stats if r["g"] == "corridor"]
+    for code, c in WORLD.items():
+        if code in agg["rat"] or code in agg["dec"] or code in countries:
+            agg["names"][code] = [c["en"], c["id"]]
+    (OUT.parent / "agg.json").write_text(dumps(agg), encoding="utf-8")
+
     (OUT.parent / "intl.json").write_text(dumps(dict(norms=norms, standards=standards)), encoding="utf-8")
     # Pages the answer can point to, if this build has them (some arrive in later pull requests).
     pages = [p for p in ("field-guide", "international-standards", "ratifications", "rights-checklist", "search", "legal-clinic/what-works")
