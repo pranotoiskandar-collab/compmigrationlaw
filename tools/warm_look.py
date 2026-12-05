@@ -262,10 +262,14 @@ main h1{line-height:1.08}
 .hc-tiers div:first-child{border-left:0;padding-left:0!important}
 .hc-tiers b{font-family:SERIF!important;font-weight:400!important;font-size:34px!important;line-height:1.05!important;color:#2E2116;font-synthesis:none}
 header.ed-mast{font-family:SANS!important}
+@media (min-width:360px) and (max-width:760px){
+.ed-mast:not(.ed-open) .ed-navrow{min-width:0;max-width:100%}
+.ed-mast:not(.ed-open) .ed-navrow>nav{flex-wrap:nowrap!important;min-width:0}
+.ed-mast:not(.ed-open) .ed-navrow>nav>a.cta-clinic{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ed-mast:not(.ed-open) .ed-navrow>nav>.imr-lang{flex-shrink:0}
+}
 @media (max-width:760px){
 .ed-brand b{font-size:21px!important}
-.ed-mast:not(.ed-open) .ed-navrow>nav{flex-wrap:nowrap!important}
-.ed-mast:not(.ed-open) .ed-navrow>nav>a.cta-clinic{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .hc-tiers b{font-size:26px!important}.hc-tiers div{padding:2px 10px!important}
 .wm-hero{grid-template-columns:minmax(0,1fr)!important;padding-top:24px!important}
 .wm-hero figure,.wm-hero p{grid-column:1!important;grid-row:auto!important}
