@@ -42,13 +42,3 @@ On 4 December the 3,627 Court of First Instance rows in the 17 November backlog 
 oto chose to publish them. `build/merge-incoming/decisions_east_asia_2026_12_04.py SITE OUT.json --with-cfi`
 added 3,577 of them (the rest had no official legalref link) to Court Decisions as status C, listing only,
 nobody has read them. About nine in ten are non-refoulement judicial reviews, most of them leave refusals.
-## Lower-level rules crawled and published 5 December 2026
-
-Pranoto asked for the technical and procedural rules under the main laws. `build/merge-incoming/laws_east_asia_regs_2026_12_05.py`
-added 101 rows to /east-asia/ (data/east-asia/domestic-laws.csv): Taiwan 51 (36 subsidiary rules from the
-law.moj.gov.tw lists of delegated rules, 15 Ministry of Labor administrative rules from laws.mol.gov.tw), Korea 39
-(18 enforcement decrees and rules, 21 notices and directives from law.go.kr), Japan 8 (7 ordinances from e-Gov, the
-MHLW guideline on employing foreign workers) and Hong Kong 3 (elegislation.gov.hk). Five Macau administrative
-regulations from laws-mo-2026-12-02.csv went to data/migration-law/national-laws.csv. Repealed rules were left out.
-Notices, directives and guidelines have type "guidance": they are not legislation. All rows are unverified.
-China and Mongolia were not covered in this round.
