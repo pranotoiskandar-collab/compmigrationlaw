@@ -190,3 +190,19 @@ Gulf laws table 284 -> 313 (all `checked = "no"`, marked unverified, linked to t
   work permits for spouses of officials with the USA, Switzerland, the UK and France (1049, 1234, 1391,
   1450), marriage of Omanis to foreigners (1147) and the Nationality Law (1302).
 - Still not reachable: almeezan.qa, mol.gov.qa, laws.boe.gov.sa, pam.gov.kw, legislations.gcc-sg.org.
+
+## GCC retry (5 December 2026)
+
+Gulf laws table 313 -> 335 (unverified, linked to the official portals).
+
+- Oman, 10 royal decrees (`data/gcc/incoming/laws-om-2026-12-05c.csv`, `laws_om_2026_12_05c.py`). Numbers and years
+  come from mjla.gov.om's decree list by year (`/decrees/1/year/<YYYY>/page/<N>`), which the decree pages leave out:
+  Nationality Laws (RD 38/2014, RD 17/2025), marriage of Omanis to foreigners (RD 23/2023), Residence Law amendment
+  (RD 60/2021), Maritime Labour Convention accession (RD 62/2021), Ministry of Labour (RD 89/2020), and spouse
+  work-permit agreements with the USA, Switzerland, the UK and France. Decree pages 654 and 705 were not in the list.
+- UAE, 6 federal texts (`laws-ae-2026-12-05c.csv`, `laws_ae_2026_12_05c.py`): Decree-Law 25/2024 on GCC nationals,
+  Cabinet Decisions 22/2020 (MOHRE guarantees), 5/2015 and 4/2010 (visa centres and offices), 8/2002, 11/1974.
+  uaelegislation.gov.ae now shows a Cloudflare check on quick fetches; one normal page load clears it.
+- Saudi Arabia, 6 HRSD decisions of 2017-2019 (`laws-sa-2026-12-05b.csv`, `laws_sa_2026_12_05b.py`) from pages 2-3
+  of the ministerial decisions list (paging works only by clicking "Next page"). laws.boe.gov.sa still errors.
+- Kuwait MoJ laws page: nothing new beyond rows already in the table. Qatar almeezan.qa still errors.
