@@ -1,4 +1,4 @@
-"""Build site/volunteer/index.html and site/volunteer/thanks.html.
+"""Build site/support/volunteer/index.html and thanks.html (volunteering is part of Support us since 2026-12-05).
 
 Reuses the header, menu and footer of site/contact.html so the page matches
 the rest of the site. The sign-up form is a Netlify form named
@@ -32,7 +32,7 @@ def page(title, desc, url, body, noindex=False):
         t = t.replace('<meta name="viewport"', '<meta name="robots" content="noindex">\n<meta name="viewport"', 1)
     # Contact is the current page in the copied menu; make Volunteer current instead.
     t = re.sub(r'(<a href="/contact.html") aria-current="page" style="color: #[0-9A-F]+; text-decoration: underline; text-underline-offset: 6px;', r'\1 style="color: #2E2116; text-decoration: none;', t)
-    t = re.sub(r'<a href="/volunteer/" style="color: (#[0-9A-F]+); text-decoration: none;', r'<a href="/volunteer/" aria-current="page" style="color: #8F5E12; text-decoration: underline; text-underline-offset: 6px;', t)
+    t = re.sub(r'<a href="/support/volunteer/" style="color: (#[0-9A-F]+); text-decoration: none;', r'<a href="/support/volunteer/" aria-current="page" style="color: #8F5E12; text-decoration: underline; text-underline-offset: 6px;', t)
     return t + "\n" + body + "\n" + bottom
 
 CSS = """<style>
@@ -60,7 +60,7 @@ CSS = """<style>
 BODY = CSS + """
 <section style="padding: 88px 0 80px">
 <div class="vol">
-<p class="kick">Volunteer</p>
+<p class="kick"><a href="/support/" style="color:inherit">Support us</a> · Volunteer</p>
 <h1 style="margin: 16px 0 0; font-weight: 400; font-size: 54px; line-height: 1.1">Work with us</h1>
 <p class="lede" style="margin: 18px 0 0">IMR is a small team. Volunteers help us collect, check and translate migration law so that migrant workers and the people who help them can use it. Tell us what you can do, and we will reply with a first task that fits.</p>
 
@@ -74,7 +74,7 @@ BODY = CSS + """
 
 <h2>Sign up</h2>
 <p class="lede" style="margin:0">It takes about three minutes. We reply by email within two weeks.</p>
-<form class="vform" name="volunteer-signup" method="POST" action="/volunteer/thanks.html" data-netlify="true" netlify-honeypot="bot-field">
+<form class="vform" name="volunteer-signup" method="POST" action="/support/volunteer/thanks.html" data-netlify="true" netlify-honeypot="bot-field">
 <input type="hidden" name="form-name" value="volunteer-signup">
 <p class="vhide"><label>Leave this empty <input name="bot-field"></label></p>
 <label>Your name<input type="text" name="name" required autocomplete="name"></label>
@@ -112,8 +112,8 @@ THANKS = """
 </section>
 """
 
-out = site / "volunteer"
+out = site / "support" / "volunteer"
 out.mkdir(exist_ok=True)
-(out / "index.html").write_text(page("Volunteer", DESC, "https://theimr.org/volunteer/", BODY), encoding="utf-8")
-(out / "thanks.html").write_text(page("Thank you", DESC, "https://theimr.org/volunteer/thanks.html", THANKS, noindex=True), encoding="utf-8")
+(out / "index.html").write_text(page("Volunteer", DESC, "https://theimr.org/support/volunteer/", BODY), encoding="utf-8")
+(out / "thanks.html").write_text(page("Thank you", DESC, "https://theimr.org/support/volunteer/thanks.html", THANKS, noindex=True), encoding="utf-8")
 print("wrote", out / "index.html", out / "thanks.html")

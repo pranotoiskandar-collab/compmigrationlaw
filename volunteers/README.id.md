@@ -6,7 +6,7 @@ Selamat datang, dan terima kasih. IMR (Institute for Migrant Rights) merupakan t
 
 ## Cara kerjanya
 
-1. **Daftar** melalui [theimr.org/volunteer](https://theimr.org/volunteer/), atau tulis ke secretariat@theimr.org dengan subjek `Relawan: [bahasa atau keahlian]`.
+1. **Daftar** melalui [theimr.org/support/volunteer/](https://theimr.org/support/volunteer/), atau tulis ke secretariat@theimr.org dengan subjek `Relawan: [bahasa atau keahlian]`.
 2. **Kami membalas dengan tugas pertama** dari salah satu dari empat paket di bawah ini. Tugas pertama tersebut sengaja dibuat kecil, agar kami bisa melihat cara kerja anda dan anda bisa menilai apakah pekerjaan ini cocok.
 3. **Anda mengirimkan hasilnya** sesuai petunjuk paket: lembar kerja melalui email, berkas di folder Drive bersama, atau *pull request* di GitHub.
 4. **Penyunting memeriksanya**, lalu menerbitkannya atau menulis kembali kepada anda dengan pertanyaan. Setelah itu anda bisa mengambil tugas yang lebih besar.
