@@ -254,3 +254,9 @@ circulars, procedural guides), GCC first. Gulf laws 345 -> 365, national laws 68
   work permits, residence and border zones already on the site). Not loading: almeezan.qa, mol.gov.qa, pam.gov.kw.
 - HRSD regulation-and-procedures has five client-rendered lists (procedure, regulation, violations, evidence, system);
   read titles and dates from the rendered page, links are `/regulation-and-procedures/<slug>`.
+- Round 2, same day (Jordan, Lebanon, Egypt, Iraq), done in the Claude app's built-in browser because Chrome was not
+  connected: JO +2 national laws (`laws-jo-2026-12-05b.csv`, `laws_jo_2026_12_05b.py`): Ministry of Labour guides on
+  specialised-skills work permits (29 March 2026) and on licensing domestic worker recruitment offices. Everything else on
+  mol.gov.jo lists (instructions, regulations, decisions, principles) is already on the site. Blocked: labor.gov.lb
+  (Cloudflare 403 page), manpower.gov.eg (certificate error), molsa.gov.iq (verification-code page, not attempted).
+  National laws 686 -> 688.
