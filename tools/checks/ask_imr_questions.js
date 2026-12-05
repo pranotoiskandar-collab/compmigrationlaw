@@ -2,7 +2,7 @@
 // question, the country/topic understood and the sections shown. Serve site/ at :8765 first.
 // Usage: node tools/checks/ask_imr_questions.js tools/checks/ask_imr_questions.txt
 const {chromium}=require('playwright');const fs=require('fs');
-const qs=fs.readFileSync(process.argv[2],'utf8').split('\n').map(s=>s.trim()).filter(s=>s&&s!=='EOF');
+const qs=fs.readFileSync(process.argv[2],'utf8').split('\n').map(s=>s.trim()).filter(s=>s&&s!=='EOF'&&!s.startsWith('#'));
 (async()=>{const b=await chromium.launch();const p=await b.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));
 await p.goto('http://localhost:8765/legal-clinic/');await p.waitForSelector('#ai-q');
 for(const q of qs){const r=await p.evaluate(async ({q})=>{const b=document.getElementById('ask-imr');const out=b.querySelector('.ai-out');out.innerHTML='';

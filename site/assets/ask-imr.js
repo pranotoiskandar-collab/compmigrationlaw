@@ -118,9 +118,9 @@
   // question has ("kerja", "pekerja", "majikan", "employer", "rumah", "hari") are left out; phrases
   // that need them are in PHRASES below.
   var TOPIC_WORDS = {
-    wage: 'gaji gajinya upah dibayar digaji gajian lembur potongan dipotong pesangon thr umr ump umk salar wage wages pay paid unpaid underpaid overtime minimum payslip',
-    hours: 'jam libur istirahat cuti lembur hours overtime holiday holidays leave',
-    passport: 'paspor dokumen ktp identitas passport passports document documents',
+    wage: 'gaji gajinya upah dibayar digaji gajian lembur potongan dipotong pesangon thr umr ump umk salar wage wages pay paid unpaid underpaid overtime minimum payslip paying payment',
+    hours: 'jam libur istirahat cuti lembur hour hours overtime holiday holidays leave',
+    passport: 'paspor dokumen ktp identitas sita disita passport passports document documents confiscat',
     fees: 'biaya agen agensi calo sponsor p3mi ditipu tipu penipuan palsu scam scammed fake fraud cheated utang hutang perekrut perekrutan penempatan kontrak fee fees agent agency agencies recruiter recruitment debt contract broker placement',
     employer: 'pindah kabur kafala sponsorship dipecat phk diberhentikan resign abscond runaway fired dismissed dismissal terminated termination quit transfer',
     violence: 'kekerasan dipukul pukul disiksa siksa pelecehan dilecehkan diperkosa perkosaan dianiaya aniaya ancam diancam violence violent abuse abused beaten beat beats hit harassment harassed rape raped assault threat threatened',
@@ -143,7 +143,7 @@
     [/rumah tangga|domestic work|household work|live in/, 'domestic'], [/kerja paksa|forced labou?r/, 'trafficking'],
     [/tempat tinggal/, 'housing'], [/hari libur|hari minggu|day off|rest day|days off|jam kerja|working hours/, 'hours'],
     [/rumah sakit/, 'health'], [/hukum (ketenaga)?kerja(an)? (melindungi|berlaku)|labou?r laws? (covers?|protects?|appl)|covered by/, 'coverage'],
-    [/serikat pekerja|trade union/, 'union'], [/kontrak (saya )?(habis|selesai|berakhir)|contract (ends|ended|expired|finished|is over)/, 'employer'],
+    [/serikat pekerja|trade union/, 'union'], [/off days?|no day off|no rest/, 'hours'], [/ponsel (disita|diambil|ditahan)|(phone|ponsel) (was )?(taken|confiscated)|(disita|ambil|took|take|takes|keep|keeps) (my )?(ponsel|phone)/, 'housing'], [/(change|transfer|ganti|pindah) (my )?(majikan|sponsor)|putus kontrak|break (my )?contract/, 'employer'], [/tiket pulang|ticket home|(fly|go|send me) home/, 'return'], [/kontrak (saya )?(habis|selesai|berakhir)|contract (ends|ended|expired|finished|is over)/, 'employer'],
     [/rumah lain|another house|other house|tempat lain|illegal deployment/, 'domestic'], [/tinggal di luar|live out|live in rule|live-in rule/, 'housing'],
     [/kecelakaan kerja|work accident|accident at work|injured at work/, 'health'], [/bantuan hukum|legal (help|aid)/, 'complain'], [/(beats?|hit|hits|hurt|hurts) me/, 'violence']];
 
@@ -154,6 +154,44 @@
   function t(k) { return T[lang()][k]; }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return {'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]; }); }
   function norm(s) { return ' ' + String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, ' ').trim() + ' '; }
+  // People write the way they talk: chat spellings ("sy blm dibyr"), regional words (Javanese
+  // "durung", Sundanese "teu"), Tagalog ("sahod", "amo"), Gulf words ("huroob", "iqama"), broken
+  // English ("boss no pay me") and city names instead of countries. casual() turns these into the
+  // words the rest of Ask IMR knows, before anything else is matched.
+  var CASUAL = {
+    sy: 'saya', sya: 'saya', aq: 'saya', aku: 'saya', gw: 'saya', gue: 'saya', gua: 'saya', ane: 'saya', ak: 'saya',
+    blm: 'belum', blum: 'belum', blom: 'belum', belom: 'belum', durung: 'belum', acan: 'belum', encan: 'belum',
+    gk: 'tidak', ga: 'tidak', gak: 'tidak', nggak: 'tidak', ngga: 'tidak', enggak: 'tidak', engga: 'tidak', tdk: 'tidak', ndak: 'tidak', ora: 'tidak', ra: 'tidak', teu: 'tidak', hindi: 'tidak',
+    udh: 'sudah', udah: 'sudah', sdh: 'sudah', dah: 'sudah', yg: 'yang', dgn: 'dengan', dg: 'dengan', karo: 'dengan', krn: 'karena', karna: 'karena',
+    utk: 'untuk', tuk: 'untuk', tp: 'tapi', dr: 'dari', klo: 'kalau', kalo: 'kalau', neng: 'di', nang: 'di', sa: 'di',
+    gmn: 'bagaimana', gimana: 'bagaimana', gmana: 'bagaimana', pripun: 'bagaimana', kumaha: 'bagaimana', knp: 'mengapa', napa: 'mengapa', kenapa: 'mengapa',
+    brp: 'berapa', brapa: 'berapa', bln: 'bulan', thn: 'tahun', thun: 'tahun', hr: 'hari', jt: 'juta', ksh: 'beri', kasih: 'beri', dikasih: 'diberi', dibere: 'diberi', ngasih: 'beri',
+    tlg: 'tolong', tolongin: 'tolong', tulong: 'tolong', saklolo: 'tolong', nmr: 'nomor', nomer: 'nomor',
+    bos: 'majikan', boss: 'majikan', madam: 'majikan', maam: 'majikan', mam: 'majikan', mjkn: 'majikan', majkn: 'majikan', dunungan: 'majikan', juragan: 'majikan', amo: 'majikan', sir: 'majikan',
+    gaj: 'gaji', gajih: 'gaji', gajine: 'gaji', gji: 'gaji', bayaran: 'gaji', sahod: 'gaji', sweldo: 'gaji', suweldo: 'gaji', sueldo: 'gaji', salry: 'salary', salery: 'salary', sallary: 'salary',
+    dibyr: 'dibayar', dibyar: 'dibayar', dbayar: 'dibayar', byr: 'bayar', binabayaran: 'dibayar', pinapasahod: 'dibayar', pasahod: 'dibayar',
+    pasbor: 'paspor', paspot: 'paspor', pasprt: 'paspor', pspr: 'paspor', pasporte: 'paspor', pasport: 'passport', passpot: 'passport', pasaporte: 'paspor',
+    hp: 'ponsel', hape: 'ponsel', mulih: 'pulang', muleh: 'pulang', mudik: 'pulang', ngadu: 'mengadu', ngelapor: 'melapor',
+    mukul: 'dipukul', mukulin: 'dipukul', dipukulin: 'dipukul', gebukin: 'dipukul', digebukin: 'dipukul', ditampar: 'dipukul', nampar: 'dipukul', ditendang: 'dipukul', nendang: 'dipukul',
+    sinasaktan: 'dipukul', sinaktan: 'dipukul', binubugbog: 'dipukul', nyiksa: 'disiksa', nipu: 'ditipu', ketipu: 'ditipu', nahan: 'ditahan', motong: 'dipotong', mecat: 'dipecat',
+    ketangkep: 'ditangkap', ketangkap: 'ditangkap', kecyduk: 'ditangkap', diciduk: 'ditangkap', nyekap: 'disekap', ngurung: 'dikurung',
+    huroob: 'abscond', huroub: 'abscond', hurub: 'abscond', iqama: 'permit', iqamah: 'permit', akama: 'permit', kafeel: 'kafala', kafil: 'kafala',
+    u: 'you', ur: 'your', pls: 'please', plz: 'please', wat: 'what', wht: 'what',
+    riyad: 'saudi', riyadh: 'saudi', jeddah: 'saudi', jedah: 'saudi', jiddah: 'saudi', mekah: 'saudi', mekkah: 'saudi', makkah: 'saudi', mecca: 'saudi', madinah: 'saudi', medina: 'saudi', dammam: 'saudi', taif: 'saudi', abha: 'saudi', tabuk: 'saudi', ksa: 'saudi',
+    sharjah: 'uae', ajman: 'uae', abudhabi: 'uae', alain: 'uae', salalah: 'oman', manama: 'bahrain',
+    taichung: 'taiwan', kaohsiung: 'taiwan', taoyuan: 'taiwan', tainan: 'taiwan', hsinchu: 'taiwan', changhua: 'taiwan', kowloon: 'hongkong', malay: 'malaysia', msia: 'malaysia',
+    tawau: 'malaysia', kinabalu: 'malaysia', kuching: 'malaysia', klang: 'malaysia', spore: 'singapore', singpore: 'singapore', nagoya: 'jepang', busan: 'korea', ansan: 'korea'
+  };
+  var DI_VERB = / di (bayar|byr|tahan|pukul|pukulin|potong|pecat|tipu|kunci|sita|siksa|perkosa|tangkap|deportasi|gaji|aniaya|ancam|lecehkan|jual|paksa|kurung|sekap|phk|kasih|usir) /g;
+  function casual(q) {
+    var n = norm(q).replace(/([a-z])\1{2,}/g, '$1').replace(/(\d)(bln|bulan|thn|tahun|hr|hari|jam|jt|juta|mo|months?|yrs?|years?|days?|hrs?|hours?|minggu|weeks?)\b/g, '$1 $2');
+    n = n.replace(DI_VERB, ' di$1 ').replace(DI_VERB, ' di$1 ');
+    var tk = n.trim().split(' ');
+    n = ' ' + tk.map(function (w, i) { return Object.prototype.hasOwnProperty.call(CASUAL, w) && !(w === 'dr' && /^(congo|kongo)$/.test(tk[i + 1] || '')) ? CASUAL[w] : w; }).join(' ') + ' ';
+    // On its own, "Arab" means Saudi Arabia to most Indonesian workers ("kerja di Arab").
+    n = n.replace(/ arab /g, function (m, i) { return / (emirat|emirates|uni|united) $/.test(n.slice(0, i + 1)) || / saudi /.test(n.slice(i + 5, i + 12)) ? m : ' saudi '; });
+    return n;
+  }
   function count(path) { try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({path: path, title: path, event: true}); } catch (e) {} }
 
   function loadIndex() {
@@ -206,7 +244,7 @@
     return found;
   }
   // Questions that sound urgent: help comes first, before any law.
-  var URGENT = /\b(?:tolong|darurat|urgent|emergency|help me|sos|dipukul|disiksa|dianiaya|diperkosa|dikurung|dikunci|disekap|locked|trapped|terjebak|beaten|raped|kabur|lari|melarikan|escape|run away|ran away|danger|bahaya|takut|afraid|scared|polisi|police|ambulance|ambulans|bunuh diri|suicide|sakit parah|tidak dikasih makan|not given food|no food|lapar|hungry|detained|arrested|ditangkap)\b/;
+  var URGENT = /\b(?:tolong|darurat|urgent|emergency|help me|sos|dipukul|disiksa|dianiaya|diperkosa|dikurung|dikunci|disekap|locked|trapped|terjebak|beaten|raped|kabur|lari|melarikan|escape|run away|ran away|danger|bahaya|takut|afraid|scared|polisi|police|ambulance|ambulans|bunuh diri|suicide|sakit parah|tidak dikasih makan|tidak diberi makan|not given food|no food|lapar|hungry|detained|arrested|ditangkap)\b/;
   var RANKQ = /\b(?:best|worst|safest|safer|most dangerous|dangerous|better|worse|rank|ranking|ranked|terbaik|terburuk|paling aman|lebih aman|paling bahaya|berbahaya|lebih baik|peringkat|ranking)\b/;
   var CHANCEQ = /\b(?:chance|chances|likely|will i win|can i win|odds|peluang|kemungkinan|bisa menang|akan menang)\b/;
   var NUMBERS = /\b(?:how many|how often|number of|numbers|statistic|statistics|figures|percent|percentage|proportion|share of|success rate|win rate|rate of|trend|trends|most|most often|which topics|which countries|how many countries|terbanyak|paling banyak|negara mana saja|compare|comparison|compared|versus|vs|average|total|most common|berapa banyak|berapa jumlah|berapa orang|berapa putusan|berapa kasus|berapa perkara|berapa negara|berapa pekerja|berapa persen|seberapa sering|jumlah|statistik|angka|persen|persentase|tren|banding|bandingkan|dibandingkan|rata rata|paling sering|data on|population|penduduk|remittances?|remitansi|deaths|kematian)\b/;
@@ -271,6 +309,7 @@
           var two = tk + (toks[k + 1] || '');
           [tk, two].forEach(function (x) {
             if (x.length < 4) return;
+            if (x[0] !== w[0]) return;
             var d = dist(x, w);
             if (d <= (w.length >= 8 ? 2 : 1)) best.push({c: c, i: n.indexOf(' ' + tk + ' '), len: w.length, d: d});
           });
@@ -288,6 +327,8 @@
     if ((m = /^mem([aiueo].{2,})$/.exec(w))) return 'p' + m[1];
     if ((m = /^meng(.{3,})$/.exec(w))) return m[1];
     if ((m = /^men([aiueo].{2,})$/.exec(w))) return 't' + m[1];
+    if ((m = /^nge(.{3,})$/.exec(w))) return m[1];
+    if ((m = /^ng([aiueo].{2,})$/.exec(w))) return m[1];
     if ((m = /^(?:mem|men|me|di|ber|ter|per|ke)(.{3,})$/.exec(w))) return m[1];
     return '';
   }
@@ -545,6 +586,7 @@
   function answer(q, forceCountry, forceTopic) {
     var out = box.querySelector('.ai-out');
     out.innerHTML = '<p class="ai-wait">' + esc(t('loading')) + '</p>';
+    q = casual(q);
     loadIndex().then(function () {
       var nq0 = norm(q);
       var isRank = RANKQ.test(nq0), isChance = CHANCEQ.test(nq0);
