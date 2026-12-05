@@ -230,3 +230,40 @@ Non-Saudis (RD M/14, 2025), Anti-Begging Law (RD M/20, 2021), Royal Order A/406 
   read `.ummalqura-article-details`. Many hits are news items; keep only decrees, decisions and laws.
 - Still not loading 5 Dec: laws.boe.gov.sa, moj.gov.sa, sjp.moj.gov.sa, bog.gov.sa, ncct.gov.sa, gdp.gov.sa (Jawazat).
   musaned.gov.sa loads but holds no legal texts beyond its own terms.
+
+## Lower-level regulations round (5 December 2026)
+
+Pranoto asked for the technical and procedural rules under the main laws (executive regulations, ministerial decisions,
+circulars, procedural guides), GCC first. Gulf laws 345 -> 365, national laws 682 -> 686. All rows Unverified.
+
+- SA +15 (`data/gcc/incoming/laws-sa-2026-12-05d.csv`, `laws_sa_2026_12_05d.py`): Umm al-Qura (CoM 591/1442 insurance of
+  domestic worker contracts, HRSD 153307/1445 Executive Regulation amendment, temporary and Hajj/Umrah work visa
+  regulation (CoM 271/1446), abolition of the levy for industrial establishments (Dec 2025), quarterly residence and work
+  permit fees (2021)); HRSD pages (2026 table of Labour Law violations and settlement conditions, recruitment sector
+  minimum requirements circular 2023, expat accountants registration 2019, maritime contract regulation, Anti-Begging
+  executive regulation, Nitaqat procedural guide, rights awareness guide, documented contract as enforceable instrument,
+  2025 Labour Law amendments guide). The 2021 Annex 4 violations amendment (uqn 17107) was left out as superseded by the
+  2026 table; the yearly extensions of state payment of the industrial levy were left out as superseded by its abolition.
+- OM +5 (`laws-om-2026-12-05d.csv`): MD 235/2022 and 501/2024 (occupations reserved for Omanis), MD 12/2021 and 129/2021
+  (recruitment licence fees; status after MD 602/2025 to check), ROP 157/2020 (Residence Law regulation).
+- TR +4 national laws (`data/middle-east/incoming/laws-tr-2026-12-05.csv`, `laws_tr_2026_12_05.py`): trafficking victims
+  regulation 2016, reception and removal centres regulation 2014, Turquoise Card regulation 2017, foreign health
+  professionals regulation 2012 (mevzuat.gov.tr title search: form `aramasonuc`, field `AranacakMetin`, exact phrase).
+- No new rows: AE (mohre.gov.ae error page; uaelegislation sector list renders empty, keyword search gave only items
+  already on the site), BH (lloc search gave appointments and items already on the site), IR (qavanin leftovers on
+  work permits, residence and border zones already on the site). Not loading: almeezan.qa, mol.gov.qa, pam.gov.kw.
+- HRSD regulation-and-procedures has five client-rendered lists (procedure, regulation, violations, evidence, system);
+  read titles and dates from the rendered page, links are `/regulation-and-procedures/<slug>`.
+- Round 2, same day (Jordan, Lebanon, Egypt, Iraq), done in the Claude app's built-in browser because Chrome was not
+  connected: JO +2 national laws (`laws-jo-2026-12-05b.csv`, `laws_jo_2026_12_05b.py`): Ministry of Labour guides on
+  specialised-skills work permits (29 March 2026) and on licensing domestic worker recruitment offices. Everything else on
+  mol.gov.jo lists (instructions, regulations, decisions, principles) is already on the site. Blocked: labor.gov.lb
+  (Cloudflare 403 page), manpower.gov.eg (certificate error), molsa.gov.iq (verification-code page, not attempted).
+  National laws 686 -> 688.
+- Round 2, continued (in Chrome): EG +2 national laws and IQ +2 (`laws-eg-iq-2026-12-05.csv`, `laws_eg_iq_2026_12_05.py`):
+  Egyptian Ministerial Decisions 146/2019 (work permits for foreigners) and 150/2016 (permit committee) from labour.gov.eg
+  (manpower.gov.eg now redirects there; decision links sit in a hidden list, read hrefs with the accessibility tree);
+  Labour Law 14/2025 link moved from FAOLEX to labour.gov.eg. Iraqi Instructions 1/2018 on private employment offices and
+  Regulation 7/2017 on shelters for trafficking victims, listed on molsa.gov.iq/?page=54 (verification page; Pranoto
+  cleared it). SA +1 Gulf law (`laws-sa-2026-12-05e.csv`): HRSD guide to services for expatriates (2024; Indonesian
+  edition shared by Pranoto). National laws 692, Gulf laws 366.

@@ -1,0 +1,62 @@
+# Chat-style, spoken and misspelt questions (Indonesian slang, Javanese, Sundanese, Tagalog, broken English).
+# Run: node tools/checks/ask_imr_questions.js tools/checks/ask_imr_casual.txt
+gaji sy blm dibyr 3 bln di malaysia
+majikan gk ksh libur di taiwan
+paspor ditahan bos gmn nih di saudi
+gw mau pulang tp agen ga ngasih hongkong
+aku kabur dr majikan di arab
+udah kerja 2thn gak dpt gaji di dubai
+sy dipukulin majikan tlg malaysia
+knp gaji dipotong trs di taiwan
+boleh gak pindah majikan di taiwan
+kalo sakit siapa yg bayar di hongkong
+visa abis gimana di saudi
+ditipu calo uang ilang
+ane tkw di riyad gaji ga dibayar
+hp disita majikan di singapur
+kerja dr subuh sampe mlm gak ada istirahat di malaysia
+bpjs ga cair pas kecelakaan
+gajine durung dibayar majikan neng malaysia
+aku ra oleh mulih karo majikan
+teu dibere libur ku dunungan di arab
+acan dibayar gajih di saudi
+gaj blum di bayar hongkon
+pasbor di tahan majikan malaisya
+saudi arabiya majikan galak suka mukul
+singapur maid no off day
+tolonggg sy dikunci di rumah majikan
+gajiii ga dibayarrr
+boss no pay me 2 month dubai
+madam take my passport
+agent cut my salary every month hongkong
+me no holiday 1 year qatar
+my sir beat me kuwait
+visa finish what i do saudi
+can change boss or not singapore
+wat to do employer dont give salary
+pls help no food 2 days
+i run away from sponsor saudi now what
+employer keep my pasport hong kong
+work 18 hour no off day malaysia
+they say i absconding uae
+huroob what to do saudi
+my iqama expired kafeel not renew
+hindi binabayaran ang sahod ko sa saudi
+kinuha ng amo ko ang pasaporte ko
+tulong sinasaktan ako ng amo ko sa kuwait
+saya kerja di taiwan majikan tidak bayar gaji sudah tiga bulan apa yang harus saya lakukan
+my employer not paying me since three months what can i do in qatar
+istri sy meninggal di malaysia gmn pulangin jenazah
+anak sy jd tki ilegal di malaysia ketangkep
+suami sy ditahan polisi di malaysia gk punya paspor
+sy hamil majikan nyuruh pulang di taiwan
+mo tanya kalau mau ke jepang lewat lpk biayanya berapa
+biaya ke taiwan dipotong dari gaji brp bulan boleh
+abk kapal taiwan gaji ga dibayar
+kerja di kebun sawit gak dikasih alat
+pengen lapor kemana kalau majikan jahat
+nmr kbri kuala lumpur
+nomer kbri riyadh
+dimana bisa ngadu klo di hongkong
+kontrak abis majikan gak mau bayar tiket pulang
+ga betah mau putus kontrak di taiwan

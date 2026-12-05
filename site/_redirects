@@ -6,6 +6,9 @@ https://theimr.org/press/*      https://press.theimr.org/:splat  301!
 https://www.theimr.org/press    https://press.theimr.org/        301!
 https://www.theimr.org/press/*  https://press.theimr.org/:splat  301!
 
+# Starting language by location: visitors in Indonesia get Indonesian (tools/geo_lang.py).
+/assets/geo.js  /assets/geo-id.js  200!  Country=id
+
 /about           /legal-clinic/how-we-work/  301
 /about.html      /legal-clinic/how-we-work/  301
 /about/          /legal-clinic/how-we-work/  301
@@ -14,3 +17,21 @@ https://www.theimr.org/press/*  https://press.theimr.org/:splat  301!
 /atlas                    /migration-law/?lens=farm  301
 /atlas/                   /migration-law/?lens=farm  301
 /atlas/index.html         /migration-law/?lens=farm  301
+
+# Old Wix addresses that Google still lists (Search Console, 5 Dec 2026). www and http
+# already go to https://theimr.org through Netlify's domain settings.
+/members         /people.html  301
+/members/*       /people.html  301
+/blank-page      /             301
+/home            /             301
+/publications/   /publications.html  301
+/contact/        /contact.html       301
+
+# "Why we need you" page: short address used in outreach material. Volunteering moved under it
+# (oto, 2026-12-05); the old /volunteer/ addresses stay valid for flyers and QR codes.
+/volunteer          /support/volunteer/        301
+/volunteer/*        /support/volunteer/:splat  301
+/id/volunteer       /id/support/volunteer/     301
+/id/volunteer/*     /id/support/volunteer/:splat  301
+/why-we-need-you    /support/   301
+/why-we-need-you/   /support/   301

@@ -1,6 +1,6 @@
 # Contributing
 
-**New volunteer?** Start with the [volunteer starter kit](volunteers/README.md) ([Bahasa Indonesia](volunteers/README.id.md)) and sign up at [theimr.org/volunteer](https://theimr.org/volunteer/). It explains the four task packs, the ground rules and where to send your work. This page covers the technical rules for pull requests.
+**New volunteer?** Start with the [volunteer starter kit](volunteers/README.md) ([Bahasa Indonesia](volunteers/README.id.md)) and sign up at [theimr.org/support/volunteer/](https://theimr.org/support/volunteer/). It explains the four task packs, the ground rules and where to send your work. This page covers the technical rules for pull requests.
 
 # Adding data
 

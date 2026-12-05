@@ -1,27 +1,31 @@
 database,run_by,site,kind,decisions_linked,home
-Supreme Court E-Library,Supreme Court of the Philippines,elibrary.judiciary.gov.ph,official,945,https://elibrary.judiciary.gov.ph/
 Judicial Yuan Law and Regulations Retrieving System (judgment.judicial.gov.tw),,judgment.judicial.gov.tw,official,1114,https://judgment.judicial.gov.tw/
+Supreme Court E-Library,Supreme Court of the Philippines,elibrary.judiciary.gov.ph,official,945,https://elibrary.judiciary.gov.ph/
+"Hong Kong Judiciary, Legal Reference System (legalref.judiciary.hk)",,legalref.judiciary.hk,official,812,https://legalref.judiciary.hk/
 PacLII,Pacific Islands Legal Information Institute,paclii.org,legaldb,488,http://www.paclii.org/
+"Administrative Court of Thailand, judgment (PDF, Thai)",,judgement-api.admincourt.go.th,official,385,https://judgement-api.admincourt.go.th/
+Courts in Japan,Supreme Court of Japan,courts.go.jp,official,333,https://www.courts.go.jp/
 Kenya Law,"National Council for Law Reporting, Kenya",kenyalaw.org,legaldb,260,https://new.kenyalaw.org/
+National Law Information Center (law.go.kr),,www.law.go.kr,official,257,https://www.law.go.kr/
 "LawLibrary (Laws.Africa, South Africa); secondary, not the court's own site",,lawlibrary.org.za,secondary,256,https://lawlibrary.org.za/
 "Islamabad High Court, judgments search (mis.ihc.gov.pk)",,mis.ihc.gov.pk,official,230,https://mis.ihc.gov.pk/
 "Judiciary of Malaysia, e-Judgment portal (grounds of judgment)",,efs.kehakiman.gov.my,official,217,https://efs.kehakiman.gov.my/
 "official (Kenya Law, National Council for Law Reporting)",,new.kenyalaw.org,official,192,https://new.kenyalaw.org/
-National Law Information Center (law.go.kr),,www.law.go.kr,official,257,https://www.law.go.kr/
+"Employment Tribunal of the Maldives, decisions list (employmenttribunal.gov.mv)",,employmenttribunal.gov.mv,official,178,https://employmenttribunal.gov.mv/
+"Lebanese University, Centre for Legal Informatics (public university database, not a court site; Arabic)",,legiliban.ul.edu.lb,official,176,https://legiliban.ul.edu.lb/
 Courts of Macau (court.gov.mo),,www.court.gov.mo,official,172,https://www.court.gov.mo/
 law.go.kr (National Law Information Center),,www.law.go.kr,official,170,https://www.law.go.kr/
 "Poder Judicial de Chile, Compendio Extranjería (search Rol 195237-2023)",,juris.pjud.cl,official,162,https://juris.pjud.cl/
 eLitigation,Supreme Court of Singapore,elitigation.sg,official,159,https://www.elitigation.sg/
+"Nepal Kanoon Patrika, Supreme Court of Nepal (nkp.gov.np)",,nkp.gov.np,official,139,https://nkp.gov.np/
 LII (judiciary partnership),,zimlii.org,official,134,https://zimlii.org/
-"Administrative Court of Thailand, judgment (PDF, Thai)",,judgement-api.admincourt.go.th,official,385,https://judgement-api.admincourt.go.th/
+"Supreme Judicial Council of Bahrain, Court of Cassation rulings (official, Arabic)",,ahkam.sjc.bh,official,131,https://ahkam.sjc.bh/
 "Constitutional Court of Türkiye, decisions database (official, Turkish)",,kararlarbilgibankasi.anayasa.gov.tr,official,115,https://kararlarbilgibankasi.anayasa.gov.tr/
 Nepal Kanoon Patrika (nkp.gov.np),,nkp.gov.np,official,110,https://nkp.gov.np/
 Federal Court / Federal Court of Appeal / Tax Court decisions (decisions.fct-cf.gc.ca),,decisions.fct-cf.gc.ca,official,104,https://decisions.fct-cf.gc.ca/
-"Supreme Judicial Council of Bahrain, Court of Cassation rulings (official, Arabic)",,ahkam.sjc.bh,official,131,https://ahkam.sjc.bh/
 TanzLII (Tanzania),Laws.Africa with the judiciary,tanzlii.org,legaldb,98,https://tanzlii.org/
-Courts in Japan,Supreme Court of Japan,courts.go.jp,official,333,https://www.courts.go.jp/
+"Singapore Courts, judgments (elitigation.sg)",,www.elitigation.sg,official,85,https://www.elitigation.sg/
 "Supreme Court of Israel, judgments database (official, Hebrew)",,supremedecisions.court.gov.il,official,76,https://supremedecisions.court.gov.il/
-"Lebanese University, Centre for Legal Informatics (public university database, not a court site; Arabic)",,legiliban.ul.edu.lb,official,176,https://legiliban.ul.edu.lb/
 "Employment Relations Authority of New Zealand, determinations database (official)",,determinations.era.govt.nz,official,72,https://determinations.era.govt.nz/
 "Constitutional Tribunal of Peru, jurisprudence search (jurisprudencia.sedetc.gob.pe; PDF on tc.gob.pe)",,tc.gob.pe,official,62,https://tc.gob.pe/
 lawlibrary.org.za,,lawlibrary.org.za,report,59,https://lawlibrary.org.za/
@@ -29,7 +33,6 @@ lawlibrary.org.za,,lawlibrary.org.za,report,59,https://lawlibrary.org.za/
 Lawphil,"Arellano Law Foundation, Philippines",lawphil.net,legaldb,50,https://lawphil.net/
 "Supreme Court of the Union, Myanmar Law Reports (rcms.usc.gov.mm); site of the government in power since February 2021",,rcms.usc.gov.mm,official,49,https://rcms.usc.gov.mm/
 SeyLII (Seychelles Legal Information Institute),,www.seylii.org,official,47,https://www.seylii.org/
-"Nepal Kanoon Patrika, Supreme Court of Nepal (nkp.gov.np)",,nkp.gov.np,official,131,https://nkp.gov.np/
 NamibLII (Namibia),Laws.Africa with the judiciary,namiblii.org,legaldb,46,https://namiblii.org/
 ZambiaLII (Zambia),Laws.Africa with the judiciary,zambialii.org,legaldb,42,https://zambialii.org/
 HUDOC,European Court of Human Rights,hudoc.echr.coe.int,official,41,https://hudoc.echr.coe.int/
@@ -38,11 +41,12 @@ GhaLII (Ghana),,ghalii.org,official,39,https://ghalii.org/
 HKLII,Hong Kong Legal Information Institute,hklii.hk,legaldb,35,https://www.hklii.hk/
 SAFLII,Southern African Legal Information Institute,saflii.org,legaldb,34,https://www.saflii.org/
 Supreme Federal Court jurisprudence search (jurisprudencia.stf.jus.br),,jurisprudencia.stf.jus.br,official,34,https://jurisprudencia.stf.jus.br/
+"Peshawar High Court, reported judgments (peshawarhighcourt.gov.pk)",,www.peshawarhighcourt.gov.pk,official,34,https://www.peshawarhighcourt.gov.pk/
 OHCHR jurisprudence database,UN Human Rights Office,juris.ohchr.org,official,31,https://juris.ohchr.org/
 Corte Constitucional,"Constitutional Court, Colombia",corteconstitucional.gov.co,official,30,https://www.corteconstitucional.gov.co/
-"Peshawar High Court, reported judgments (peshawarhighcourt.gov.pk)",,www.peshawarhighcourt.gov.pk,official,34,https://www.peshawarhighcourt.gov.pk/
-Indian Kanoon,Indian Kanoon,indiankanoon.org,legaldb,25,https://indiankanoon.org/
+"Supreme Constitutional Court of Egypt, rulings database (official, Arabic)",,www.sccourt.gov.eg,official,30,https://www.sccourt.gov.eg/
 "Judiciary of Brunei Darussalam, judgments (judiciary.gov.bn)",,www.judiciary.gov.bn,official,28,https://www.judiciary.gov.bn/
+Indian Kanoon,Indian Kanoon,indiankanoon.org,legaldb,25,https://indiankanoon.org/
 africanlii.org,,africanlii.org,report,23,https://africanlii.org/
 Inter-American Court of Human Rights,Inter-American Court of Human Rights,corteidh.or.cr,official,22,https://www.corteidh.or.cr/
 "Constitutional Court of Guatemala, jurisprudence search (consultajur.cc.gob.gt)",,jurisprudencia.cc.gob.gt,official,21,https://jurisprudencia.cc.gob.gt/
@@ -54,6 +58,7 @@ MalawiLII (Malawi),Laws.Africa with the judiciary,malawilii.org,legaldb,18,https
 Superior Labour Court case search (tst.jus.br),,consultaprocessual.tst.jus.br,official,17,https://consultaprocessual.tst.jus.br/
 Supreme Court of Mauritius (official site),,supremecourt.govmu.org,official,16,https://supremecourt.govmu.org/
 "AfricanLII (Laws.Africa); secondary copy, not the body's own site",,africanlii.org,secondary,16,https://africanlii.org/
+"Federal Supreme Court of Iraq (official, Arabic)",,www.iraqfsc.iq,official,16,https://www.iraqfsc.iq/
 UN Official Document System,United Nations,docs.un.org,official,13,https://docs.un.org/
 "Court of Appeal of Sri Lanka, judgments by year (courtofappeal.lk)",,courtofappeal.lk,official,13,https://courtofappeal.lk/
 ICJ,International Court of Justice,icj-cij.org,official,12,https://www.icj-cij.org/
@@ -63,23 +68,23 @@ Judgment (MKRI),,s.mkri.id,official,11,https://s.mkri.id/
 Constitutional Court of Ecuador decision search (corteconstitucional.gob.ec),,buscador.corteconstitucional.gob.ec,official,11,https://buscador.corteconstitucional.gob.ec/
 Constitutional Court,"Constitutional Court, Taiwan",cons.judicial.gov.tw,official,10,https://cons.judicial.gov.tw/
 tbinternet.ohchr.org,,tbinternet.ohchr.org,report,10,https://tbinternet.ohchr.org/
+"High Court of the Maldives, decisions list (highcourt.gov.mv)",,highcourt.gov.mv,official,10,https://highcourt.gov.mv/
 "Al Meezan, Qatar legal portal (official)",,almeezan.qa,official,9,https://almeezan.qa/
 "Constitutional Court of South Africa, judgment archive",,hdl.handle.net,official,9,https://hdl.handle.net/
 "Supreme Court of Sri Lanka, judgments (supremecourt.lk)",,supremecourt.lk,official,9,https://supremecourt.lk/
 Supreme Court of Israel,Judicial Authority of Israel,supreme.court.gov.il,official,8,https://supreme.court.gov.il/
 CanLII,Canadian Legal Information Institute,canlii.org,legaldb,8,https://www.canlii.org/
 WorldLII,World Legal Information Institute,worldlii.org,legaldb,8,https://www.worldlii.org/
-"Federal Supreme Court of Iraq (official, Arabic)",,www.iraqfsc.iq,official,16,https://www.iraqfsc.iq/
+"Court of Administrative Justice of Iran, ruling text on the National Laws and Regulations Portal (qavanin.ir, official, Persian)",,qavanin.ir,official,8,https://qavanin.ir/
 CommonLII,Commonwealth Legal Information Institute,commonlii.org,legaldb,7,https://www.commonlii.org/
 AustLII,Australasian Legal Information Institute,austlii.edu.au,legaldb,7,https://www.austlii.edu.au/
 "Constitutional Court of Indonesia, decisions (mkri.id)",,s.mkri.id,official,7,https://s.mkri.id/
+"Supreme Court of Nepal, important judgments (supremecourt.gov.np)",,supremecourt.gov.np,official,7,https://supremecourt.gov.np/
 Inter-American Commission on Human Rights,Organization of American States,oas.org,official,6,https://www.oas.org/
 Court of Appeal of Sri Lanka (courtofappeal.lk),,courtofappeal.lk,official,6,https://courtofappeal.lk/
 "Supreme People's Court of Viet Nam, precedents portal (anle.toaan.gov.vn)",,anle.toaan.gov.vn,official,6,https://anle.toaan.gov.vn/
 Justia US Supreme Court,Justia,supreme.justia.com,legaldb,5,https://supreme.justia.com/
 NZLII,New Zealand Legal Information Institute,nzlii.org,legaldb,5,https://www.nzlii.org/
-"Supreme Constitutional Court of Egypt, rulings database (official, Arabic)",,www.sccourt.gov.eg,official,30,https://www.sccourt.gov.eg/
-"Court of Administrative Justice of Iran, ruling text on the National Laws and Regulations Portal (qavanin.ir, official, Persian)",,qavanin.ir,official,8,https://qavanin.ir/
 BAILII,British and Irish Legal Information Institute,bailii.org,legaldb,4,https://www.bailii.org/
 NORMLEX,International Labour Organization,normlex.ilo.org,official,4,https://normlex.ilo.org/
 zimlii.org,,zimlii.org,report,4,https://zimlii.org/
@@ -109,7 +114,6 @@ hrlibrary.umn.edu,,hrlibrary.umn.edu,report,2,https://hrlibrary.umn.edu/
 Employment Court of New Zealand,,employmentcourt.govt.nz,official,2,https://employmentcourt.govt.nz/
 "SierraLII (Sierra Leone, .gov.sl)",,sierralii.gov.sl,official,2,https://sierralii.gov.sl/
 "Constitutional Court of Bahrain, judgments list (official, Arabic; the PDF opens from the list entry)",,www.ccb.bh,official,2,https://www.ccb.bh/
-"Singapore Courts, judgments (elitigation.sg)",,www.elitigation.sg,official,85,https://www.elitigation.sg/
 "Supreme Court of the Union, law reports (rcms.usc.gov.mm); site of the government in power since February 2021",,rcms.usc.gov.mm,official,2,https://rcms.usc.gov.mm/
 "Supreme Court of Bangladesh, High Court Division judgments (supremecourt.gov.bd)",,www.supremecourt.gov.bd,official,2,https://www.supremecourt.gov.bd/
 "Supreme Court of the Maldives, judgments (supremecourt.mv)",,old.supremecourt.mv,official,2,https://old.supremecourt.mv/
@@ -163,7 +167,3 @@ courtecowas.org,,courtecowas.org,official,1,https://courtecowas.org/
 "Union Supreme Court, Myanmar Law Reports (Rulings) 2021",,www.unionsupremecourt.gov.mm,official,1,https://www.unionsupremecourt.gov.mm/
 East African Court of Justice,,www.eacj.org,official,1,https://www.eacj.org/
 Royal Thai Government Gazette (ratchakitcha.soc.go.th),,ratchakitcha.soc.go.th,official,1,https://ratchakitcha.soc.go.th/
-"Hong Kong Judiciary, Legal Reference System (legalref.judiciary.hk)",,legalref.judiciary.hk,official,812,https://legalref.judiciary.hk/
-"Employment Tribunal of the Maldives, decisions list (employmenttribunal.gov.mv)",,employmenttribunal.gov.mv,official,178,https://employmenttribunal.gov.mv/
-"High Court of the Maldives, decisions list (highcourt.gov.mv)",,highcourt.gov.mv,official,10,https://highcourt.gov.mv/
-"Supreme Court of Nepal, important judgments (supremecourt.gov.np)",,supremecourt.gov.np,official,7,https://supremecourt.gov.np/

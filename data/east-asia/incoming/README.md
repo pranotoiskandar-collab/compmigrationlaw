@@ -35,3 +35,14 @@ Five rounds on the official court and law sites, run from Pranoto's computer (th
 - Taiwan (`raw/tw_judicial_2026-12-04.tsv`): new searches on the Judicial Yuan system for nationality, residence, permanent residence, immigration detention and Employment Service Act causes; 307 rows not already on the site, 301 published (the rest repeat a citation).
 - Hong Kong: from `migration-cases-all-2026-11-17.csv`, the Court of Appeal and District Court rows whose title names the Director of Immigration, the Torture Claims Appeal Board or another immigration body, each with its official Judiciary link from `hk-official-links-2026-12-02.csv`: 812 published (nearly all non-refoulement appeals). The 3,627 Court of First Instance rows (mostly leave refusals in non-refoulement judicial reviews) are not published.
 - China and Mongolia laws (`data/migration-law/national-laws.csv`): 14 China rows from the National Database of Laws and Regulations (flk.npc.gov.cn) and 2 Mongolia rows from legalinfo.mn; the 7 existing rows now link to the act instead of the database front page. Mongolia's 2001 law on sending and receiving labour was replaced by the Law on Labour Force Migration (revised) of 24 December 2021; the old row says so.
+
+## Lower-level rules crawled and published 5 December 2026
+
+Pranoto asked for the technical and procedural rules under the main laws. `build/merge-incoming/laws_east_asia_regs_2026_12_05.py`
+added 101 rows to /east-asia/ (data/east-asia/domestic-laws.csv): Taiwan 51 (36 subsidiary rules from the
+law.moj.gov.tw lists of delegated rules, 15 Ministry of Labor administrative rules from laws.mol.gov.tw), Korea 39
+(18 enforcement decrees and rules, 21 notices and directives from law.go.kr), Japan 8 (7 ordinances from e-Gov, the
+MHLW guideline on employing foreign workers) and Hong Kong 3 (elegislation.gov.hk). Five Macau administrative
+regulations from laws-mo-2026-12-02.csv went to data/migration-law/national-laws.csv. Repealed rules were left out.
+Notices, directives and guidelines have type "guidance": they are not legislation. All rows are unverified.
+China and Mongolia were not covered in this round.
