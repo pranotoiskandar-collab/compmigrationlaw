@@ -123,7 +123,7 @@ for f in FILES:
             k.update(forum="destination")
         if cc == "MV" and "labour claim by a foreign worker" in cat:
             k.update(issues=["wages"], situations=["wages"], stages=[3], forum="destination", branch="private", level="appeal")
-        if cc == "MV" and cat.startswith("immigration"):
+        if cc == "MV" and re.search(r"^(immigration|foreign national)", cat):
             k.update(forum="destination", branch="administrative", level="appeal")
         if cc == "NP" and "immigration detention" in cat:
             k.update(forum="destination", issues=["detention", "residence"], situations=["residence"], stages=[4], branch="constitutional")
