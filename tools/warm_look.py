@@ -267,7 +267,7 @@ BENTHAM_STRIP = re.compile(r'<nav class="imr-bentham".*?</nav>\s*<script>\(funct
 
 # Footer (oto, 2026-12-02: footer font and layout to match): the name as a large wordmark,
 # then four columns (help, research, about, contact) under a hairline. Same address, email
-# and phones as before; the small links row (imr-foot-ai) is kept and restyled.
+# as before (phone numbers removed 2026-12-05, oto: email only); the small links row (imr-foot-ai) is kept and restyled.
 FOOT_GRID = re.compile(r'<div style="max-width: 1120px; margin: 0 auto; padding: 0 24px; display: grid;[^"]*">\s*<div><p[^>]*>Institute for Migrant Rights</p>.*?</div>\s*(?=<div class="imr-foot-ai")', re.S)
 FOOT_NEW = """<div class="wm-foot">
 <div class="wm-foot-top"><p class="wm-foot-name">Institute for Migrant Rights</p><p class="wm-foot-sub"><span>and IMR Press</span> · <span>Founded in Cianjur in 2007</span></p></div>
@@ -275,7 +275,7 @@ FOOT_NEW = """<div class="wm-foot">
 <div><p class="wm-foot-h">Get help</p><ul><li><a href="/legal-clinic/">Prepare a rights communication</a></li><li><a href="/legal-help/">Find free legal help</a></li><li><a href="/rights-checklist/">Know your rights before you go</a></li></ul></div>
 <div><p class="wm-foot-h">Research and data</p><ul><li><a href="/databases/">All databases</a></li><li><a href="/court-decisions/">Court Decisions</a></li><li><a href="/migration-law/">Migration Law Atlas</a></li><li><a href="/publications.html">Publications</a></li></ul></div>
 <div><p class="wm-foot-h">About IMR</p><ul><li><a href="/people.html">People</a></li><li><a href="/volunteer/">Volunteer</a></li><li><a href="/impact/">Our impact</a></li></ul></div>
-<div><p class="wm-foot-h">Contact</p><p data-noi18n>Jl. Amalia Rubini 35, Sayang<br>Cianjur, Jawa Barat 43213<br>Indonesia</p><p><a href="mailto:secretariat@theimr.org" data-noi18n>secretariat@theimr.org</a><br><span data-noi18n>+62 263 271 769<br>+62 263 271 284</span></p>@@SOCIAL@@</div>
+<div><p class="wm-foot-h">Contact</p><p data-noi18n>Jl. Amalia Rubini 35, Sayang<br>Cianjur, Jawa Barat 43213<br>Indonesia</p><p><a href="mailto:secretariat@theimr.org" data-noi18n>secretariat@theimr.org</a></p>@@SOCIAL@@</div>
 </div>
 </div>
 """
