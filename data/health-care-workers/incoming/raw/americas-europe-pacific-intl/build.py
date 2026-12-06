@@ -1,5 +1,5 @@
 import csv, re, collections
-import rows_intl, rows_uk, rows_eu, rows_am_pac, rows_round2
+import rows_intl, rows_uk, rows_eu, rows_am_pac, rows_round2, rows_round3
 COLS="id,region,country_iso2,subnational_unit,role,type,title_original,title_en,issuer_or_court,date,status,url_official,source_tier,topics,occupation,summary_en,notes".split(',')
 out=[]
 def add(region,iso,sub,role,typ,to,te,iss,date,status,url,tier,topics,occ,summ,notes):
@@ -18,7 +18,7 @@ with open('raw/uk_sponsor_licence_rulings_set_aside.tsv','w',encoding='utf-8') a
 for c,t,court,d,u,s,n in [d for d in rows_uk.UKDEC if d[0] in KEEP]:
     add('europe','GB','','destination','decision',f'{t} {c}',f'{t} {c}',court,d,'unknown',u,'A','sponsor licence;care workers;immigration' if 'Care' in t or 'care' in s else 'health workers;immigration',
         'care workers' if 'care' in s.lower() else 'health workers',s,n)
-for r in rows_am_pac.ROWS+rows_round2.ROWS:
+for r in rows_am_pac.ROWS+rows_round2.ROWS+rows_round3.ROWS:
     r=list(r)
     if r[1] in ('XC','XP','XM'): r[3]='international'
     add(*r)
