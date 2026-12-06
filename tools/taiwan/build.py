@@ -249,6 +249,47 @@ def topic_cases(tp):
     return picked[:3]
 
 
+def other_box(tp, lang):
+    """How other destinations' law handles this topic, from the coding data."""
+    spec = C.OTHER_FEATS.get(tp["slug"])
+    if not spec:
+        return ""
+    def item(name, d, title=""):
+        if not d:
+            return ""
+        t = f' title="{esc(title)}"' if title else ""
+        return f'<li{t}><span class="pn">{esc(name)}</span> {chip(d["v"], lang)}</li>'
+    groups = ""
+    for scheme in ("dw", "sec"):
+        feats = spec[scheme]
+        if not feats:
+            continue
+        rows = ""
+        for f in feats:
+            if scheme == "dw":
+                tw = DW.get("TW", {}).get("f", {}).get(f)
+                peers = "".join(item(C.PEER_NAME[c][lang], DW[c]["f"].get(f)) for c in C.OTHER_PEERS_DW if c in DW)
+                others = [g["f"][f]["v"] for c, g in DW.items() if c != "TW" and f in g["f"]]
+            else:
+                tw = SECTOR.get("TW-C", {}).get("f", {}).get(f)
+                peers = "".join(item(C.PEER_NAME[g.split("-")[0]][lang], SECTOR[g]["f"].get(f), SECTOR[g]["name"])
+                                for g in C.OTHER_PEERS_SEC if g in SECTOR)
+                others = [g["f"][f]["v"] for k, g in SECTOR.items() if not k.startswith("TW") and f in g["f"]]
+            if not tw:
+                continue
+            cnt = " · ".join(f'{esc(C.COMPARE[k][lang])} {others.count(v)}' for v, k in (("2", "v2"), ("1", "v1"), ("0", "v0")) if others.count(v))
+            rows += (f'<div class="ofeat"><h3>{esc(C.FEATURE_NAME[f][lang])}</h3><ul class="olist">'
+                     f'<li class="otw"><span class="pn">{esc(C.PEER_NAME["TW"][lang])}</span> {chip(tw["v"], lang)}'
+                     f'<span class="lbl" lang="en">{esc(tw["l"])}</span></li>{peers}</ul>'
+                     f'<p class="meta">{esc(C.OTHER["others"][lang].format(n=len(others)))}: {cnt}</p></div>')
+        if rows:
+            groups += f'<h3 class="ogrp">{esc(C.OTHER[scheme][lang])}</h3>{rows}'
+    if not groups:
+        return ""
+    return (f'<section class="other noprint"><h2>{esc(C.OTHER["title"][lang])}</h2><p class="meta">{esc(C.OTHER["lede"][lang])}</p>'
+            f'{groups}<p><a href="../../compare/">{esc(C.OTHER["link"][lang])} →</a></p></section>')
+
+
 def build_rights(lang):
     path = f"{lang}/rights/"
     cards = "".join(
@@ -270,7 +311,7 @@ def build_rights(lang):
 <div class="short"><h2>{esc(C.UI['in_short'][lang])}</h2><p>{esc(tp['short'][lang])}</p></div>
 <h2>{esc(C.UI['law_says'][lang])}</h2><ul class="plain">{law}</ul>
 {signs_html(tp, lang)}<h2>{esc(C.UI['do_today'][lang])}</h2><ol class="steps">{steps}</ol>
-<div class="helpbox"><h2>{esc(C.UI['get_help'][lang])}</h2><p>{C.UI['urgent'][lang]}</p><p><a href="{rel(p, lang + '/help/')}">{esc(C.HELP['title'][lang])} →</a></p></div>
+{other_box(tp, lang)}<div class="helpbox"><h2>{esc(C.UI['get_help'][lang])}</h2><p>{C.UI['urgent'][lang]}</p><p><a href="{rel(p, lang + '/help/')}">{esc(C.HELP['title'][lang])} →</a></p></div>
 {f'<h2 class="noprint">{esc(C.UI["courts_said"][lang])}</h2><ul class="cases noprint">{cases}</ul>' if cases else ''}
 {checked(lang)}<p class="meta printonly">{esc(C.UI['credit'][lang])}</p>{share_bar(lang)}{sources_block(lang)}"""
         write(p, page(lang, p, tp["title"][lang], b, tp["short"][lang][:150]))
@@ -518,8 +559,8 @@ def build_about(lang):
 ROOT_INDEX = """<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="{robots}"><title>IMR Taiwan</title><link rel="stylesheet" href="tw.css">
 <script>(function(){{var l=(navigator.languages||[navigator.language||'']).join(',').toLowerCase();var s=null;try{{s=localStorage.getItem('imr-tw-lang')}}catch(e){{}}
-var go=s||(/zh/.test(l)?'zh':/^id|,id|ms/.test(l)?'id':'en');location.replace(go+'/');}})();</script></head>
-<body><main class="wrap"><h1>IMR Taiwan</h1><ul class="chips"><li><a href="zh/">繁體中文</a></li><li><a href="id/">Bahasa Indonesia</a></li><li><a href="en/">English</a></li></ul></main></body></html>
+var go=s||(/zh/.test(l)?'zh':/^id|,id|ms/.test(l)?'id':/^vi|,vi/.test(l)?'vi':'en');location.replace(go+'/');}})();</script></head>
+<body><main class="wrap"><h1>IMR Taiwan</h1><ul class="chips"><li><a href="zh/">繁體中文</a></li><li><a href="id/">Bahasa Indonesia</a></li><li><a href="vi/">Tiếng Việt</a></li><li><a href="en/">English</a></li></ul></main></body></html>
 """
 
 CSS = """
@@ -527,6 +568,12 @@ CSS = """
 @font-face{font-family:"Figtree";src:url(https://theimr.org/assets/fonts/figtree-latin.woff2) format("woff2");font-weight:300 900;font-display:swap}
 :root{--paper:#FBF6EC;--panel:#F2EADB;--ink:#2E2116;--muted:#5B5446;--rule:#DCCDB4;--rust:#8F4422;--ok:#2F6B4F;--part:#B07A1E;--no:#9B3A2A}
 *{box-sizing:border-box}[hidden]{display:none!important}
+html:lang(vi) body,html:lang(vi) .btn,html:lang(vi) input,html:lang(vi) select{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif}
+html:lang(vi) h1,html:lang(vi) h2,html:lang(vi) h3{font-family:Georgia,"Noto Serif","Times New Roman",serif}
+.other{border-top:1px solid var(--rule);margin-top:28px;padding-top:6px}.other h3{font-size:17px;margin:14px 0 6px}
+.ogrp{font-size:15px!important;text-transform:none;color:var(--rust)}.olist{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:6px 14px}
+.olist li{display:flex;align-items:center;gap:6px;font-size:15px}.olist .otw{flex-basis:100%;flex-wrap:wrap}.olist .pn{font-weight:600}
+.olist .lbl{flex-basis:100%;font-size:13px;color:var(--muted)}.ofeat{margin-bottom:10px}
 body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 Figtree,"PingFang TC","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif}
 .l-zh{font-size:17.5px;line-height:1.75}
 a{color:var(--rust)}a:hover{color:var(--ink)}

@@ -1,4 +1,5 @@
-"""Words for the IMR Taiwan pages (taiwan.theimr.org), in 繁體中文, Bahasa Indonesia and English.
+"""Words for the IMR Taiwan pages (taiwan.theimr.org), in 繁體中文, Bahasa Indonesia, Tiếng Việt and English.
+Vietnamese lives in content_vi.py (machine-drafted, needs a native check) and is merged in at the end.
 
 Every legal statement here was checked against an official Taiwan source on 6 December 2026
 (listed in SOURCES at the end). The pages are a DRAFT: a Taiwan lawyer must check them before
@@ -8,9 +9,9 @@ Style: short sentences, plain words. Indonesian follows the theimr.org guide ("k
 "anda", English term in brackets where useful). Chinese uses Taiwan usage (移工, 雇主, 仲介).
 """
 
-LANGS = ["zh", "id", "en"]
-LANG_NAME = {"zh": "繁體中文", "id": "Bahasa Indonesia", "en": "English"}
-HTML_LANG = {"zh": "zh-Hant-TW", "id": "id", "en": "en"}
+LANGS = ["zh", "id", "vi", "en"]
+LANG_NAME = {"zh": "繁體中文", "id": "Bahasa Indonesia", "vi": "Tiếng Việt", "en": "English"}
+HTML_LANG = {"zh": "zh-Hant-TW", "id": "id", "vi": "vi", "en": "en"}
 CHECKED = "2026-12-06"
 
 # ---------------------------------------------------------------- interface words
@@ -755,3 +756,82 @@ FILTERS = {
     "laws_search": {"zh": "搜尋法規名稱", "id": "Cari nama peraturan", "en": "Search law names"},
 }
 UI["cmp_fact"] = {"zh": "可比較的國家與制度", "id": "Negara dan skema yang bisa dibandingkan", "en": "Countries and schemes to compare"}
+
+
+# ---------------------------------------------------------------- other destinations (box on each rights topic)
+# Which coded features answer each topic: dw = domestic-workers scheme, sec = sector scheme (Asia).
+OTHER_FEATS = {
+    "wages": {"dw": ["wage", "pay"], "sec": ["wage"]},
+    "hours": {"dw": ["hrs", "rest", "leave"], "sec": ["hours"]},
+    "fees": {"dw": ["fee", "doc", "agen"], "sec": ["fees"]},
+    "change-employer": {"dw": ["mob"], "sec": ["mob"]},
+    "injury": {"dw": ["soc"], "sec": ["ins"]},
+    "going-home": {"dw": [], "sec": ["res", "fam"]},
+    "leaving-arrest": {"dw": ["disp"], "sec": ["comp"]},
+    "abuse-trafficking": {"dw": ["viol", "doc"], "sec": ["comp"]},
+}
+OTHER_PEERS_DW = ["HK", "SG", "MY"]
+OTHER_PEERS_SEC = ["KR-E9", "JP-SSW", "SG-WP", "MY-PLT"]
+PEER_NAME = {
+    "TW": {"zh": "台灣", "id": "Taiwan", "vi": "Đài Loan", "en": "Taiwan"},
+    "HK": {"zh": "香港", "id": "Hong Kong", "vi": "Hồng Kông", "en": "Hong Kong"},
+    "SG": {"zh": "新加坡", "id": "Singapura", "vi": "Singapore", "en": "Singapore"},
+    "MY": {"zh": "馬來西亞", "id": "Malaysia", "vi": "Malaysia", "en": "Malaysia"},
+    "KR": {"zh": "韓國", "id": "Korea Selatan", "vi": "Hàn Quốc", "en": "South Korea"},
+    "JP": {"zh": "日本", "id": "Jepang", "vi": "Nhật Bản", "en": "Japan"},
+}
+OTHER = {
+    "title": {"zh": "其他目的地國怎麼規定", "id": "Bagaimana negara tujuan lain mengaturnya",
+              "vi": "Các nước tiếp nhận khác quy định thế nào", "en": "How other destination countries handle this"},
+    "lede": {"zh": "同一個問題，依各國法律的規定。資料來自 IMR 的編碼，以國際標準為基準；這是對法律條文的描述，不是排名。",
+             "id": "Masalah yang sama menurut hukum negara tujuan lain. Data dari pengkodean IMR, diukur dengan standar internasional; ini menggambarkan aturan tertulis, bukan peringkat.",
+             "vi": "Cùng một vấn đề, theo luật của các nước tiếp nhận khác. Dữ liệu lấy từ việc mã hóa của IMR, đối chiếu với chuẩn quốc tế; đây là mô tả quy định trên giấy, không phải bảng xếp hạng.",
+             "en": "The same issue under other destination countries' law. Data from IMR's coding, measured against international benchmarks; it describes the written rules and is not a ranking."},
+    "dw": {"zh": "家庭看護工與家庭幫傭", "id": "Perawat dan pekerja rumah tangga", "vi": "Khán hộ công và giúp việc gia đình", "en": "Home caregivers and domestic helpers"},
+    "sec": {"zh": "工廠與漁業移工（台灣：產業及沿近海漁工）", "id": "Pekerja pabrik dan perikanan (Taiwan: industri dan kapal pesisir)",
+            "vi": "Lao động nhà máy và ngư nghiệp (Đài Loan: công nghiệp và tàu cá gần bờ)", "en": "Factory and fishing workers (Taiwan: industry and coastal fishing)"},
+    "others": {"zh": "其他 {n} 個目的地國", "id": "{n} negara tujuan lain", "vi": "{n} nước tiếp nhận khác", "en": "{n} other destinations"},
+    "link": {"zh": "逐項比較台灣與其他國家", "id": "Bandingkan Taiwan dengan negara lain, butir demi butir",
+             "vi": "So sánh từng tiêu chí giữa Đài Loan và các nước khác", "en": "Compare Taiwan with other countries, feature by feature"},
+}
+
+# NGO print sheet now in four languages
+NGOS["sections"][1]["p"] = {
+    "zh": "每個「你的權利」主題頁按「列印」，就會印成一張 A4，不含選單，附最後查核日期和 1955 電話。可以印中文、印尼文、越南文、英文四種版本，選移工看得懂的語言。",
+    "id": "Di setiap halaman topik \"Hak anda\", tekan \"Cetak\" untuk satu lembar A4 tanpa menu, dengan tanggal pemeriksaan terakhir dan nomor 1955. Cetak dalam bahasa Mandarin, Indonesia, Vietnam atau Inggris, sesuai bahasa yang dibaca pekerja.",
+    "en": "On each \"Your rights\" topic page, press \"Print\" for a single A4 sheet without menus, with the last-checked date and the 1955 number. Print it in Chinese, Indonesian, Vietnamese or English, whichever the worker reads.",
+}
+
+
+def merge_vi():
+    """Add the Vietnamese from content_vi.py as "vi" next to every zh/id/en entry."""
+    from content_vi import VI, VI_K
+    g = globals()
+    missing = []
+
+    def walk(o, path):
+        if isinstance(o, dict):
+            if "en" in o and "id" in o and "zh" in o:
+                key = ".".join(path)
+                if "vi" in o:
+                    return
+                if key in VI:
+                    o["vi"] = VI[key]
+                else:
+                    missing.append(key)
+                    o["vi"] = o["en"]
+                return
+            for k, v in o.items():
+                walk(v, path + [str(k)])
+        elif isinstance(o, (list, tuple)):
+            for i, v in enumerate(o):
+                walk(v, path + [str(i)])
+
+    for name in [n for n in g if n.isupper() and n not in ("LANGS", "LANG_NAME", "HTML_LANG", "CHECKED")]:
+        walk(g[name], [name])
+    for q, k in zip(QA, VI_K):
+        q["k"] += " " + k
+    return missing
+
+
+VI_MISSING = merge_vi()
