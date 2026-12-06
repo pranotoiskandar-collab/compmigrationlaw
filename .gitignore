@@ -11,3 +11,6 @@ editor-questions.csv
 site/api/
 site/open-data/
 site/support/home-band.inc
+
+# IMR Taiwan pages are generated at build time by tools/taiwan/build.py
+site/tw/
