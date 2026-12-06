@@ -46,3 +46,34 @@ MHLW guideline on employing foreign workers) and Hong Kong 3 (elegislation.gov.h
 regulations from laws-mo-2026-12-02.csv went to data/migration-law/national-laws.csv. Repealed rules were left out.
 Notices, directives and guidelines have type "guidance": they are not legislation. All rows are unverified.
 China and Mongolia were not covered in this round.
+
+## Crawled and published 6 December 2026 (five rounds, Pranoto's Chrome)
+
+Run in Pranoto's own Chrome. `build/merge-incoming/decisions_east_asia_2026_12_06.py` adds the decisions (status C,
+listing only, nobody has read them) and `build/merge-incoming/laws_east_asia_2026_12_06.py` adds the laws and rules.
+Court Decisions went from 8,868 to 9,021 entries.
+
+- China lower-level rules (`raw/cn_mn_lower_rules_2026-12-06.tsv` -> national-laws.csv): 42 rows. 19 from the National
+  Database of Laws and Regulations (State Council regulations, provincial border, domestic-service and rural migrant
+  worker regulations, one judicial interpretation) and 23 from the National Rules Database on gov.cn (ministry rules on
+  foreign workers' social insurance, permanent residence, labour dispatch, agencies sending workers abroad, wage
+  payment, seafarers sent abroad, cross-border marriage; Yunnan, Guangdong, Hainan, Shenzhen and Sichuan government
+  rules). The 1996 rules on employing foreigners now link to the gov.cn text (amended 2010 and 2017).
+- Mongolia (same file): 3 government and ministerial rules under the Law on Labour Force Migration (legalinfo.mn).
+- Japan rules (`raw/ea_lower_rules_2026-12-06.tsv` -> /east-asia/): 5 ordinances (e-Gov), the Ministry of Justice
+  notices on Designated Activities and Long-Term Residents, the EPA nurse and care worker guidelines, the SSW, TITP and
+  Employment for Skill Development operating manuals and the 2026 basic policy (ISA site).
+- Hong Kong: the Labour Department Code of Practice for Employment Agencies and the FDH practical guide.
+- Taiwan rules for foreign students who work: 3 Ministry of Education regulations (law.moj.gov.tw) and 3 Ministry of
+  Education administrative rules on industry-academia international programmes (edu.law.moe.gov.tw). The 1999
+  foreign student work-permit rules (H0110006) were repealed in 2004 and are not listed.
+- Korea: 10 notices and directives from law.go.kr (seasonal workers' insurance, EPS training and agencies, domestic
+  workers' insurance support, marriage-migrant visas, F-4 work limits, fishing crew safety, detention meals).
+- Taiwan decisions on foreign students who work (`raw/tw_students_2026-12-06.tsv`): searches for 產學合作專班,
+  僑外生, 外國留學生 with work permits and similar terms gave 154 rulings; each judgment text was scored for student
+  and work terms, and 31 where students appear only in passing (traffic, drugs, theft and similar) were left out.
+  117 published.
+- Japan decisions (`raw/jp_courts_2026-12-06.tsv`): a second pass over the courts.go.jp hits found 46 immigration
+  rulings the 4 December title filter had missed; 21 were new to the site.
+- Macau decisions (`raw/mo_court_2026-12-06.txt`): the court.gov.mo latest-judgments lists for June to October 2026,
+  each summary page checked for stay, residence, entry and non-resident worker terms; 15 new.
