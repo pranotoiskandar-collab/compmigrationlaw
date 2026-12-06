@@ -1,3 +1,18 @@
+# Crawlers that bring no readers to the site but use a lot of paid Netlify
+# bandwidth (December 2026 logs). Search engines (Google, Bing, Baidu) and
+# ChatGPT search (OAI-SearchBot) stay allowed.
+User-agent: AhrefsBot
+User-agent: SemrushBot
+User-agent: MJ12bot
+User-agent: DotBot
+User-agent: DataForSeoBot
+User-agent: KeenableBot
+User-agent: meta-externalagent
+User-agent: CCBot
+User-agent: Bytespider
+User-agent: ShapBot
+Disallow: /
+
 User-agent: *
 Allow: /
 
