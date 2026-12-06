@@ -77,3 +77,25 @@ Court Decisions went from 8,868 to 9,021 entries.
   rulings the 4 December title filter had missed; 21 were new to the site.
 - Macau decisions (`raw/mo_court_2026-12-06.txt`): the court.gov.mo latest-judgments lists for June to October 2026,
   each summary page checked for stay, residence, entry and non-resident worker terms; 15 new.
+
+## Crawled and published 7 December 2026 (three more rounds, Pranoto's Chrome)
+
+`build/merge-incoming/decisions_east_asia_2026_12_07.py` and `build/merge-incoming/laws_east_asia_2026_12_07.py`
+(both rerunnable). Court Decisions went from 9,021 to 10,537 entries (status C, listing only).
+
+- Korea (`raw/kr_lawgokr_2026-12-07.tsv`): 15 searches on law.go.kr precedents (foreign workers, employment permits,
+  workplace change, seasonal work, stay status, deportation, protection orders, marriage migrants and others) gave
+  2,185 hits; 26 kept from the case name and headnote, 21 new.
+- Japan (`raw/jp_courts_2026-12-07.tsv`): 20 more searches on courts.go.jp (trainees, illegal work, supervising
+  organisations, specified skilled workers, nationality, naturalisation, provisional release and others); 25 kept,
+  19 new.
+- Taiwan (`raw/tw_judicial_2026-12-07.tsv`): 13 full-text searches on the Judicial Yuan system (broker fees, change
+  of employer, foreign fishers and seafarers, trafficking, foreign caregivers, absconding workers, revocation of
+  employment permission, private employment agencies, sexual offences against migrant workers, occupational injuries).
+  4,652 hits; 1,484 kept by the court's cause line and not already on the site; 1,476 published. Sexual-offence and
+  workplace-accident rows were kept because the judgment text mentions a migrant worker; nobody has read them yet.
+- Rules (`raw/ea_lower_rules_2026-12-07.tsv` -> /east-asia/): Korea 10 (law.go.kr administrative rules: justice,
+  labour, health and industry ministry notices and directives), Japan 1 (Immigration Services Agency guide on
+  determining refugee status, revised December 2023).
+- Hong Kong: nothing new found; the Labour Department's Supplementary Labour Scheme pages have moved and the new
+  address was not found.
