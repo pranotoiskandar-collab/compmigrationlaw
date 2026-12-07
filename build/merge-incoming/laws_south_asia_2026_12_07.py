@@ -5,14 +5,14 @@ Idempotent: rows already in a table (same link, or same country and title) are n
 Reads data/countries-of-origin/incoming/laws-south-asia-2026-12-07.csv.
 
 Countries of origin (laws-policies.csv + oc-data.js): Pakistan (9: Sindh provincial labour, farm and home-based
-workers laws from the Sindh Law Department; Islamabad Capital Territory Domestic Workers Act 2022), India (9 state
-rules from India Code: Kerala, Tripura, Uttar Pradesh agricultural workers; West Bengal unorganised workers; Tamil
+workers laws from the Sindh Law Department; Islamabad Capital Territory Domestic Workers Act 2022), India (11 state
+rules from India Code: Kerala, Tripura, Uttar Pradesh agricultural workers; West Bengal unorganised workers; Tamil Nadu and Andaman plantation labour rules; Tamil
 Nadu bonded labour action plan and SOP; Tamil Nadu Non-Resident Tamils Welfare Board notification), Bangladesh (5:
 Wage Earners' Welfare Board rules 2023 and membership, insurance and family-benefit orders).
 Maldives (2: Government Gazette procedures on identifying trafficked persons and on Employment Tribunal information)
 and Bhutan (4: overseas employment regulation 2021, agents addendum, SOP, TITP guideline) -> national-laws.csv.
-State rules made under central Acts repealed by India's labour codes on 21 Nov 2025 (Plantations Labour Act,
-Inter-State Migrant Workmen Act) were left out.
+Two Tamil Nadu and Andaman plantation labour rules are included: their parent Act was repealed by the OSH Code from
+21 Nov 2025, but s. 143(3) keeps such rules in force to the extent not contrary to the Code.
 Every new law row says "(added 2026-12-07, unverified)" in its topic. Descriptive only: no scores or rankings.
 """
 import csv, json, re, sys
