@@ -499,6 +499,7 @@ def build_compare(lang):
     en_note = f'<p class="meta">{esc(C.COMPARE["en_note"][lang])}</p>' if C.COMPARE["en_note"][lang] else ""
     body = f"""<h1>{esc(C.COMPARE['title'][lang])}</h1><p class="lede">{esc(C.COMPARE['lede'][lang])}</p>
 <div class="tabs" role="tablist"><button type="button" role="tab" aria-selected="true" data-mode="dw">{esc(C.COMPARE['mode_dw'][lang])}</button><button type="button" role="tab" aria-selected="false" data-mode="sec">{esc(C.COMPARE['mode_sec'][lang])}</button></div>
+<p class="meta" data-for="dw">{esc(C.COMPARE['care_note'][lang])}</p>
 <div class="pickers">
 <label data-for="sec" hidden>{esc(C.COMPARE['pick_tw'][lang])}<select id="c-tw">{sec_tw}</select></label>
 <label data-for="sec" hidden>{esc(C.COMPARE['pick_other'][lang])}<select id="c-sec">{sec_other}</select></label>
@@ -586,8 +587,10 @@ h1{font-size:clamp(30px,6vw,46px);margin:28px 0 10px}h2{font-size:clamp(22px,4vw
 .brand{display:flex;gap:10px;align-items:center;color:var(--ink);text-decoration:none}.brand span{display:flex;flex-direction:column;line-height:1.2}.brand small{color:var(--muted);font-size:13px}
 .langs{display:flex;gap:4px;flex-wrap:wrap}.langs a{font-size:14px;padding:4px 10px;border:1px solid var(--rule);border-radius:99px;text-decoration:none;color:var(--ink)}
 .langs a[aria-current]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
-.nav a{display:inline-block;padding:8px 10px;color:var(--ink);text-decoration:none;font-size:15px}.nav a[aria-current]{color:var(--rust);box-shadow:inset 0 -2px var(--rust)}
-.menu{display:none}.menu summary{cursor:pointer;padding:8px 0;font-weight:600}.menu .nav a{display:block;border-top:1px solid var(--rule)}
+.nav a{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;margin:3px 2px;color:var(--ink);text-decoration:none;font-size:15px;font-weight:600;border:1.5px solid var(--ink);border-radius:999px;background:#fff}
+.nav a::after{content:"›";font-size:18px;line-height:1;color:var(--rust)}.nav a:hover{background:var(--panel)}
+.nav a[aria-current]{background:var(--ink);color:#fff;border-color:var(--ink)}.nav a[aria-current]::after{color:#fff}
+.menu{display:none}.menu summary{cursor:pointer;padding:8px 0;font-weight:600}.menu .nav a{display:flex;justify-content:space-between}
 @media(max-width:760px){.menu{display:block}.nav.wide{display:none}}
 .urgent{margin:0;background:var(--panel);border-bottom:1px solid var(--rule);font-size:15px;padding:8px 0}.urgent a{font-weight:700}
 .lede{font-size:1.1em;color:var(--muted);max-width:720px}
