@@ -1,13 +1,13 @@
-# Source watch, 2026-11-30
+# Source watch, 2026-12-07
 
-11 of 23 sources read. 2 new item(s) in `source-watch/found/new-2026-11-30.csv`.
+11 of 23 sources read. 3 new item(s) in `source-watch/found/new-2026-12-07.csv`.
 
 ## New items to read and confirm
 
-- **SG · eLitigation published judgments: Employment of Foreign Manpower Act** (Singapore Courts): 1 new
-  - Public Prosecutor Against Lim Chit Foo  <https://www.elitigation.sg/gd/s/2026_SGDC_372>
-- **NP · Nepal Law Commission: foreign employment** (Nepal Law Commission): 1 new
-  - https://lawcommission.gov.np/content/13635/order-for-formation-of-committee-regarding-registration/  <https://lawcommission.gov.np/content/13635/order-for-formation-of-committee-regarding-registration/>
+- **NP · Nepal Law Commission: foreign employment** (Nepal Law Commission): 3 new
+  - https://lawcommission.gov.np/content/13638/science--technology-and-innovation-ordinance--2083/  <https://lawcommission.gov.np/content/13638/science--technology-and-innovation-ordinance--2083/>
+  - https://lawcommission.gov.np/content/13637/nepal-science--technology-and-innovation-wisdom-establishment-ordinance-/  <https://lawcommission.gov.np/content/13637/nepal-science--technology-and-innovation-wisdom-establishment-ordinance-/>
+  - https://lawcommission.gov.np/content/13636/national-forensic-science-laboratory--establishment-and-operation-/  <https://lawcommission.gov.np/content/13636/national-forensic-science-laboratory--establishment-and-operation-/>
 
 ## Work for a person
 
