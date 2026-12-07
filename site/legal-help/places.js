@@ -116,7 +116,7 @@ window.LEGAL_HELP = {
 
     // Gulf
     { c: "SA", t: "gov", n: "Ministry of Human Resources (MHRSD) hotline", city: "All of Saudi Arabia", city_id: "Seluruh Arab Saudi", lat: 24.7136, lng: 46.6753, tel: ["19911"], web: "https://hrsd.gov.sa/",
-      d: "Labor complaints in six languages. Domestic workers can also complain through the Musaned platform.", d_id: "Pengaduan ketenagakerjaan dalam enam bahasa. Pekerja rumah tangga juga bisa mengadu melalui platform Musaned.", src: "commoner-law.com (5 Jul 2026)", checked: "2026-10-30" },
+      d: "Labor complaints in six languages. Domestic workers can also complain through the Musaned platform.", d_id: "Pengaduan ketenagakerjaan dalam enam bahasa. Pekerja rumah tangga juga bisa mengadu melalui platform Musaned (layanan daring resmi pemerintah Arab Saudi untuk perekrutan dan kontrak pekerja rumah tangga).", src: "commoner-law.com (5 Jul 2026)", checked: "2026-10-30" },
     { c: "SA", t: "gov", n: "Human Rights Commission", city: "Riyadh", lat: 24.69, lng: 46.7, web: "https://hrc.gov.sa/",
       d: "Receives complaints about human rights violations, including against employers.", d_id: "Menerima pengaduan pelanggaran hak asasi manusia, termasuk terhadap majikan.", src: "hrc.gov.sa", checked: "2026-10-30" },
     { c: "AE", t: "gov", n: "MOHRE (Ministry of Human Resources and Emiratisation)", city: "All of the UAE", city_id: "Seluruh UEA", lat: 24.4539, lng: 54.3773, tel: ["800 84"], web: "https://www.mohre.gov.ae/",

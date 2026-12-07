@@ -8,6 +8,7 @@ missing the page says it is being collected. Nothing is estimated.
 import collections
 import json
 import pathlib
+import re
 import shutil
 import sys
 
@@ -256,7 +257,7 @@ def materials():
             if jpg.exists():
                 from PIL import Image
                 w, h = Image.open(jpg).size
-                thumb = f'<a href="/materials/files/teaching/{pdf.name}"><img class="gp-thumb" src="/materials/files/teaching/{jpg.name}" alt="" width="{w}" height="{h}" loading="lazy"></a>'
+                thumb = f'<a href="/materials/files/teaching/{pdf.name}"><img class="gp-thumb" src="/materials/files/teaching/{jpg.name}" alt="{esc(title_en)}" width="{w}" height="{h}" loading="lazy"></a>'
             word = f'<a class="gp-btn ghost" href="/materials/files/teaching/{docx.name}" download data-noi18n>Word</a>' if docx.exists() else ""
             cards.append(f'<div class="gp-card">{thumb}<h3>{tr(title_en, title_id)}</h3><p>{tr(text_en, text_id)}</p>'
                          f'<p class="gp-meta" data-noi18n>Bahasa Indonesia · PDF, {pdf.stat().st_size / 1e6:.1f} MB · CC BY 4.0</p>'
@@ -273,7 +274,7 @@ def materials():
         if jpg.exists():
             from PIL import Image
             w, h = Image.open(jpg).size
-        return (f'<div class="gp-card"><a href="/materials/files/{name}"><img class="gp-thumb" src="/materials/files/{name.replace(".pdf", ".jpg")}" alt="" width="{w}" height="{h}" loading="lazy"></a>'
+        return (f'<div class="gp-card"><a href="/materials/files/{name}"><img class="gp-thumb" src="/materials/files/{name.replace(".pdf", ".jpg")}" alt="{esc(re.sub(r'<[^>]+>', '', title))}" width="{w}" height="{h}" loading="lazy"></a>'
                 f'<h3>{title}</h3><p>{text}</p><p class="gp-meta" data-noi18n>{lang_label} · {size(name)}</p>'
                 f'<a class="gp-btn" href="/materials/files/{name}" download>{tr("Download", "Unduh")}</a></div>')
 
@@ -291,12 +292,16 @@ def materials():
 <section class="gp-sec" id="volunteers"><p class="gp-num">III</p><h2>{tr("Volunteer briefs", "Panduan relawan")}</h2>
 <div class="gp-grid">{card("imr-volunteer-brief-en.pdf", tr("Volunteer with IMR (English)", "Menjadi relawan IMR (bahasa Inggris)"), tr("Tasks from sharing and translating to research, data and code.", "Tugas mulai dari menyebarkan dan menerjemahkan hingga penelitian, data dan pemrograman."), "English")}
 {card("imr-relawan-mahasiswa-hukum-id.pdf", tr("Volunteer brief for law students (Indonesian)", "Panduan relawan untuk mahasiswa hukum (bahasa Indonesia)"), tr("Tasks for Indonesian law students and campus legal clinics.", "Tugas bagi mahasiswa hukum Indonesia dan klinik hukum kampus."), "Bahasa Indonesia")}</div></section>
-<section class="gp-sec" id="teaching"><p class="gp-num">IV</p><h2>{tr("Teaching packs", "Bahan ajar")}</h2>{packs_html}</section>
-<section class="gp-sec" id="badge"><p class="gp-num">V</p><h2>{tr("Partner badge", "Lencana mitra")}</h2>
+<section class="gp-sec" id="field-staff"><p class="gp-num">IV</p><h2>{tr("Handbook for field staff", "Buku saku untuk pendamping lapangan")}</h2>
+<p>{tr("A step-by-step handbook for people who meet migrant workers and their families face to face and are not lawyers: how to use the IMR databases to find help, explain the law in plain words and refer people on, with five worked cases. A5, to print as a booklet or read on a phone.", "Panduan langkah demi langkah bagi orang yang bertemu langsung dengan pekerja migran dan keluarganya dan bukan ahli hukum: cara memakai basis data IMR untuk mencari bantuan, menjelaskan hukum dengan bahasa sederhana, dan merujuk orang, dengan lima contoh kasus. Ukuran A5, untuk dicetak sebagai buklet atau dibaca di ponsel.")}</p>
+<div class="gp-grid">{card("imr-buku-saku-pendamping-lapangan.pdf", tr("Field staff handbook (Indonesian)", "Buku saku pendamping lapangan (bahasa Indonesia)"), tr("Buku saku pendamping lapangan: 24 pages, A5.", "24 halaman, A5."), "Bahasa Indonesia").replace("</div>", "<a class=\"gp-btn ghost\" href=\"/field-guide/id/\">" + tr("Read on the web", "Baca di web") + "</a></div>")}
+{card("imr-field-staff-handbook.pdf", tr("Field staff handbook (English)", "Buku saku pendamping lapangan (bahasa Inggris)"), tr("The same handbook in English: 23 pages, A5.", "Buku saku yang sama dalam bahasa Inggris: 23 halaman, A5."), "English").replace("</div>", "<a class=\"gp-btn ghost\" href=\"/field-guide/\">" + tr("Read on the web", "Baca di web") + "</a></div>")}</div></section>
+<section class="gp-sec" id="teaching"><p class="gp-num">V</p><h2>{tr("Teaching packs", "Bahan ajar")}</h2>{packs_html}</section>
+<section class="gp-sec" id="badge"><p class="gp-num">VI</p><h2>{tr("Partner badge", "Lencana mitra")}</h2>
 <p>{tr("If you use IMR data on your site, show the badge with a link to theimr.org.", "Jika anda memakai data IMR di situs anda, pasanglah lencananya dengan tautan ke theimr.org.")}</p>
 <div class="gp-badges"><img src="/partners/badge/data-from-imr.svg" width="264" height="56" alt="Data from IMR badge"><img src="/partners/badge/data-dari-imr.svg" width="264" height="56" alt="Data dari IMR badge"></div>
 <p><a class="gp-btn" href="/partners/#badge">{tr("Get the badge code", "Ambil kode lencananya")}</a></p></section>
-<section class="gp-sec" id="connect"><p class="gp-num">VI</p><h2>{tr("Connect and embed", "Sambungkan dan sematkan")}</h2>
+<section class="gp-sec" id="connect"><p class="gp-num">VII</p><h2>{tr("Connect and embed", "Sambungkan dan sematkan")}</h2>
 <p>{tr("Put an IMR country box on your own site, or take the data directly as CSV or JSON. The badge comes with it.", "Pasang kotak negara IMR di situs anda sendiri, atau ambil datanya langsung dalam format CSV atau JSON. Lencananya sudah termasuk.")}</p>
 <p><a class="gp-btn" href="/partners/#widget">{tr("Embed a country box", "Sematkan kotak negara")}</a><a class="gp-btn ghost" href="/partners/#connect">{tr("Open data files", "Berkas data terbuka")}</a><a class="gp-btn ghost" href="/partners/#terms">{tr("Terms of reuse", "Ketentuan penggunaan ulang")}</a></p></section>
 </div>"""

@@ -83,13 +83,15 @@ VENDOR = {
 SCRIPT_SRC = re.compile(r'(<script\b[^>]*?\bsrc=")([^"?#]+\.js)(")')
 CSS_HREF = re.compile(r'(<link\b[^>]*?\bhref=")([^"?#]+\.css)(")')
 
-# Site icon (tea hills, 2026-11-20): scalable tab icon, install manifest and phone bar colour.
-# Pages already link favicon.ico, favicon-32.png and apple-touch-icon.png themselves.
-ICON_HEAD = (
-    '<link rel="icon" type="image/svg+xml" href="/favicon.svg">'
-    '<link rel="manifest" href="/site.webmanifest">'
-)
-THEME_COLOR = '<meta name="theme-color" content="#1E6B4A">'
+# Site icon (Borobudur boat, 2026-12-02): scalable tab icon and phone bar colour (cream, as the page).
+# Pages already link favicon.ico, favicon-32.png and apple-touch-icon.png themselves; ICON_LINK points
+# every icon link at the site root and adds ?v=ICON_V, so browsers that saved the old tea-hills icon
+# fetch the new one. Change ICON_V whenever the icon files change.
+ICON_V = "boat2"
+ICON_LINK = re.compile(r'(<link\b[^>]*?\bhref=")(?:\./|/)?(favicon\.ico|favicon-32\.png|favicon\.svg|apple-touch-icon\.png)(?:\?v=[^"]*)?(")')
+ICON_HEAD = '<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=%s">' % ICON_V
+PHONE_BAR = "#F2EADB"
+THEME_COLOR = '<meta name="theme-color" content="%s">' % PHONE_BAR
 
 HEAD_EXTRA = (
     '<style id="imr-a11y">'
@@ -105,7 +107,7 @@ HEAD_EXTRA = (
 
 # Installable app (see site/manifest.webmanifest and /app/), and the research tools (saved searches, reading list).
 APP_HEAD = ('<link rel="manifest" href="/manifest.webmanifest">'
-            '<meta name="theme-color" content="#172D24">'
+            + THEME_COLOR +
             '<meta name="apple-mobile-web-app-capable" content="yes">'
             '<meta name="apple-mobile-web-app-title" content="IMR">')
 RESEARCH = '<script src="/assets/research.js" defer></script>'
@@ -313,11 +315,13 @@ def optimize(page, report):
     html = html.replace('<section id="imr-research" style=', '<section id="imr-research" role="complementary" aria-label="For researchers" style=', 1)
     html = html.replace('<svg id="map" role="img"', '<svg id="map" role="group"', 1)
 
+    html = ICON_LINK.sub(lambda m: m.group(1) + "/" + m.group(2) + "?v=" + ICON_V + m.group(3), html)
+    html = re.sub(r'<meta name="theme-color" content="#[0-9A-Fa-f]{6}">', THEME_COLOR, html)
     html, main_id = fix_main(html, report, name)
     head_end = html.find("</head>")
     if head_end > 0:
         extra = HEAD_EXTRA
-        if "site.webmanifest" not in html:
+        if "favicon.svg" not in html:
             extra = ICON_HEAD + extra
         if 'name="theme-color"' not in html:
             extra = THEME_COLOR + extra

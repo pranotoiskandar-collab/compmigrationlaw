@@ -383,7 +383,7 @@ TC.DEST = {
     fl: { en: 'Forced labor is a crime under Labor Standards Act Art. 7, even without trafficking.', id: 'Kerja paksa adalah tindak pidana menurut Labor Standards Act Pasal 7, meskipun tanpa perdagangan orang.' } },
   SA: { n: { en: 'Saudi Arabia', id: 'Arab Saudi' }, gulf: 1, page: '/gcc/',
     pec: { en: 'The Anti-Trafficking in Persons Law (Royal Decree M/40, 2009) follows the three-element model. Residence is linked to the employer; the 2021 Labour Reform Initiative lets covered workers change jobs and leave without employer consent. Domestic workers are under a separate regulation.',
-           id: 'Anti-Trafficking in Persons Law (Dekret Kerajaan M/40, 2009) mengikuti model tiga unsur. Izin tinggal terkait dengan majikan; Labour Reform Initiative 2021 memungkinkan pekerja yang tercakup berpindah kerja dan keluar negeri tanpa persetujuan majikan. Pekerja rumah tangga diatur dalam peraturan tersendiri.' },
+           id: 'Anti-Trafficking in Persons Law (Dekrit Kerajaan M/40, 2009) mengikuti model tiga unsur. Izin tinggal terkait dengan majikan; Labour Reform Initiative 2021 memungkinkan pekerja yang tercakup berpindah kerja dan keluar negeri tanpa persetujuan majikan. Pekerja rumah tangga diatur dalam peraturan tersendiri.' },
     fl: { en: 'Forced labor falls under the trafficking law when its elements are proved.', id: 'Kerja paksa masuk undang-undang perdagangan orang bila unsurnya terbukti.' } },
   AE: { n: { en: 'United Arab Emirates', id: 'Uni Emirat Arab' }, gulf: 1, page: '/gcc/',
     pec: { en: 'Federal Law 51/2006 (amended 2015 and 2023) follows the three-element model and lists forced labor among the purposes. Residence is linked to the employer. Domestic workers are under Federal Decree-Law 9/2022.',
@@ -403,7 +403,7 @@ TC.DEST = {
     fl: { en: 'Forced labor falls under the trafficking law when its elements are proved.', id: 'Kerja paksa masuk undang-undang perdagangan orang bila unsurnya terbukti.' } },
   OM: { n: { en: 'Oman', id: 'Oman' }, gulf: 1, page: '/gcc/',
     pec: { en: 'A new Law on Combating Trafficking in Persons (Royal Decree 78/2025) replaced the 2008 law. Domestic workers are under Ministerial Decision 574/2025.',
-           id: 'UU baru tentang Pemberantasan Perdagangan Orang (Dekret Kerajaan 78/2025) menggantikan UU 2008. Pekerja rumah tangga diatur Keputusan Menteri 574/2025.' },
+           id: 'UU baru tentang Pemberantasan Perdagangan Orang (Dekrit Kerajaan 78/2025) menggantikan UU 2008. Pekerja rumah tangga diatur Keputusan Menteri 574/2025.' },
     fl: { en: 'Forced labor falls under the trafficking law when its elements are proved.', id: 'Kerja paksa masuk undang-undang perdagangan orang bila unsurnya terbukti.' } }
 };
 /* Palermo status for the Gulf and Brunei is not in the site data; from the UN Treaty Collection, being checked. */

@@ -20,13 +20,24 @@ R = list(csv.DictReader(open(os.path.join(ROOT, "data/migration-law/national-law
 NAMES = {"ZA": "South Africa", "KE": "Kenya", "UG": "Uganda", "GH": "Ghana", "NG": "Nigeria", "ZW": "Zimbabwe",
          "EG": "Egypt", "LB": "Lebanon", "IQ": "Iraq", "IL": "Israel", "JO": "Jordan", "MO": "Macau", "MN": "Mongolia",
          "CN": "China", "FJ": "Fiji", "PG": "Papua New Guinea", "WS": "Samoa", "TO": "Tonga", "VU": "Vanuatu",
-         "SB": "Solomon Islands", "KI": "Kiribati", "TV": "Tuvalu", "NR": "Nauru", "AU": "Australia", "NZ": "New Zealand",
+         "SB": "Solomon Islands", "KI": "Kiribati", "TV": "Tuvalu", "NR": "Nauru", "CK": "Cook Islands", "AU": "Australia", "NZ": "New Zealand",
          # round of 2026-11-21
          "TZ": "Tanzania", "ZM": "Zambia", "MW": "Malawi", "NA": "Namibia", "LS": "Lesotho", "SZ": "Eswatini",
-         "TR": "Türkiye", "MA": "Morocco", "TN": "Tunisia", "DZ": "Algeria", "LY": "Libya"}
+         "TR": "Türkiye", "IR": "Iran", "MA": "Morocco", "TN": "Tunisia", "DZ": "Algeria", "LY": "Libya",
+         # Americas, 2026-12-02
+         "CA": "Canada", "MX": "Mexico", "CL": "Chile", "AR": "Argentina", "BR": "Brazil", "UY": "Uruguay", "CO": "Colombia",
+         "PE": "Peru", "EC": "Ecuador", "BO": "Bolivia", "PY": "Paraguay", "VE": "Venezuela", "GT": "Guatemala", "HN": "Honduras",
+         "SV": "El Salvador", "NI": "Nicaragua", "CR": "Costa Rica", "PA": "Panama", "DO": "Dominican Republic", "HT": "Haiti",
+         "JM": "Jamaica", "TT": "Trinidad and Tobago", "BZ": "Belize", "GY": "Guyana", "CU": "Cuba",
+         # South Asia, 2026-12-04
+         "BT": "Bhutan", "MV": "Maldives"}
 REG = OrderedDict([("africa", ("Africa", "Afrika")), ("mideast", ("Middle East and North Africa (outside the Gulf States)", "Timur Tengah dan Afrika Utara (di luar Negara-Negara Teluk)")),
-                   ("asia", ("East Asia (outside the East Asia page)", "Asia Timur (di luar halaman Asia Timur)")),
-                   ("pacific", ("Pacific, with Australia and New Zealand", "Pasifik, dengan Australia dan Selandia Baru"))])
+                   ("asia", ("Asia (outside the East Asia and Southeast Asia pages)", "Asia (di luar halaman Asia Timur dan Asia Tenggara)")),
+                   ("pacific", ("Pacific, with Australia and New Zealand", "Pasifik, dengan Australia dan Selandia Baru")),
+                   ("americas", ("Americas (outside the United States)", "Amerika (di luar Amerika Serikat)"))])
+# The regions this page covers, as they appear in its description, the Atlas link and the databases card.
+REGIONS = "Africa, the Middle East, other parts of Asia, the Pacific and the Americas"
+REGIONS_ID = "Afrika, Timur Tengah, bagian lain Asia, Pasifik, dan Amerika"
 TYPE = {"statute": "Statute", "regulation": "Regulation", "decision": "Ministerial decision", "policy": "Policy",
         "guidance": "Official guidance", "agreement": "Agreement", "draft": "Bill"}
 LINK = {"text": "Official text", "guidance": "Official guidance", "db": "Official database", "secondary": "PacLII (secondary source)",
@@ -69,13 +80,13 @@ if 'href="/court-decisions/highlights/"' not in HEAD:
 title = "National laws: other regions"
 n_c = len({r["s"] for r in R})
 desc = (f"{len(R)} national migration, labour and trafficking laws from {n_c} states in Africa, the Middle East outside the Gulf, "
-        "East Asia and the Pacific, each with a link to its source. Gathered with AI help from official portals; not yet read by a person.")
+        "other parts of Asia, the Pacific and the Americas (outside the United States), each with a link to its source. Gathered with AI help from official portals; not yet read by a person.")
 h = re.sub(r"<title>.*?</title>", f"<title>{E(title)} · Institute for Migrant Rights</title>", HEAD, count=1, flags=re.S)
 h = re.sub(r'<meta name="description" content="[^"]*">', f'<meta name="description" content="{E(desc)}">', h, count=1)
 h = re.sub(r'<link rel="canonical" href="[^"]*">', f'<link rel="canonical" href="https://theimr.org{PATH}">', h, count=1)
 ld = {"@context": "https://schema.org", "@type": "Dataset", "name": "National laws: other regions", "description": desc,
       "url": "https://theimr.org" + PATH, "version": "2026.11.20", "dateModified": DATE, "inLanguage": ["en", "id"],
-      "isPartOf": {"@type": "DataCatalog", "name": "Migration Jurisprudence from the South", "url": "https://theimr.org/databases/"},
+      "includedInDataCatalog": {"@type": "DataCatalog", "name": "Migration Jurisprudence from the South", "url": "https://theimr.org/databases/"},
       "creator": {"@type": "Organization", "name": "Institute for Migrant Rights", "url": "https://theimr.org/"},
       "license": "https://creativecommons.org/licenses/by/4.0/",
       "distribution": [{"@type": "DataDownload", "encodingFormat": "text/csv",
@@ -162,7 +173,7 @@ if f"https://theimr.org{PATH}<" not in s:
     open(sp, "w", encoding="utf-8").write(s)
 lp = os.path.join(SITE, "llms.txt"); s = open(lp, encoding="utf-8").read()
 if PATH not in s:
-    line = f"- [National laws: other regions](https://theimr.org{PATH}): {len(R)} national laws from Africa, the Middle East, East Asia and the Pacific (unverified, with source links)\n"
+    line = f"- [National laws: other regions](https://theimr.org{PATH}): {len(R)} national laws from {REGIONS} (unverified, with source links)\n"
     k = s.find("https://theimr.org/migration-law/")
     if k > 0:
         k = s.index("\n", k) + 1; s = s[:k] + line + s[k:]
@@ -170,20 +181,20 @@ if PATH not in s:
         s += "\n" + line
     open(lp, "w", encoding="utf-8").write(s)
 else:
-    s = re.sub(r"\): \d+ national laws from Africa", f"): {len(R)} national laws from Africa", s)
+    s = re.sub(r"\): \d+ national laws from Africa[^(]*\(", f"): {len(R)} national laws from {REGIONS} (", s)
     open(lp, "w", encoding="utf-8").write(s)
 
 # links from the Atlas (register of norms) and the databases page
-SNIP = (f'<p class="muted" id="nl-link"><a href="{PATH}">National laws: other regions</a>: {len(R)} national laws from Africa, '
-        'the Middle East, East Asia and the Pacific, with source links.</p>')
+SNIP = (f'<p class="muted" id="nl-link"><a href="{PATH}">National laws: other regions</a>: {len(R)} national laws from '
+        f'{REGIONS}, with source links.</p>')
 p = os.path.join(SITE, "migration-law/index.html"); t = open(p, encoding="utf-8").read()
 if 'id="nl-link"' in t:
     t = re.sub(r'<p class="muted" id="nl-link">.*?</p>', SNIP, t, count=1, flags=re.S)
 else:
     t = t.replace('<p class="muted" id="normsintro"></p>', '<p class="muted" id="normsintro"></p>' + SNIP, 1)
 open(p, "w", encoding="utf-8").write(t)
-CARD = (f'<li id="nl-card"><a href="{PATH}"><b>National laws: other regions</b><span>{len(R)} national laws from Africa, the Middle East, '
-        'East Asia and the Pacific that have no regional page yet, each with its source. Unverified.</span><i>Open →</i></a></li>')
+CARD = (f'<li id="nl-card"><a href="{PATH}"><b>National laws: other regions</b><span>{len(R)} national laws from '
+        f'{REGIONS} that have no regional page yet, each with its source. Unverified.</span><i>Open →</i></a></li>')
 p = os.path.join(SITE, "databases/index.html"); t = open(p, encoding="utf-8").read()
 if 'id="nl-card"' in t:
     t = re.sub(r'<li id="nl-card">.*?</li>', CARD, t, count=1, flags=re.S)
@@ -191,8 +202,8 @@ else:
     k = t.index('<a href="/migration-law/"><b>Migration Law Atlas</b>'); k = t.index("</li>", k) + 5
     t = t[:k] + CARD + t[k:]
 open(p, "w", encoding="utf-8").write(t)
-ID[f"{len(R)} national laws from Africa, the Middle East, East Asia and the Pacific that have no regional page yet, each with its source. Unverified."] = (
-    f"{len(R)} undang-undang nasional dari Afrika, Timur Tengah, Asia Timur, dan Pasifik yang belum memiliki halaman kawasan sendiri, masing-masing dengan sumbernya. Belum diverifikasi.")
+ID[f"{len(R)} national laws from {REGIONS} that have no regional page yet, each with its source. Unverified."] = (
+    f"{len(R)} undang-undang nasional dari {REGIONS_ID} yang belum memiliki halaman kawasan sendiri, masing-masing dengan sumbernya. Belum diverifikasi.")
 ID["Open →"] = "Buka →"
 Ls = open(LP, encoding="utf-8").read()
 add = "".join(f"{json.dumps(k, ensure_ascii=False)}:{json.dumps(v, ensure_ascii=False)}," for k, v in ID.items()

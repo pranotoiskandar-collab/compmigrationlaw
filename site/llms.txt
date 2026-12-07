@@ -3,10 +3,10 @@
 > IMR (West Java, Indonesia) runs a free Legal Clinic for migrant workers and publishes open research datasets on migration law and migrant workers' rights, built for empirical legal scholarship, statistical analysis in law, law and economics, comparative law and socio-legal research, and for advocacy. Most pages are in English and Indonesian.
 
 ## Datasets and comparisons
-- [Court Decisions](https://theimr.org/court-decisions/): more than 1,500 court decisions on migrants from national, regional and international courts, led by Asia, Africa, the Middle East and Latin America; coded variables (type of case, outcome, arguments, follow-up), plain-language summaries in English and Indonesian. Data: https://theimr.org/court-decisions/data/decisions.csv
+- [Court Decisions](https://theimr.org/court-decisions/): 4,516 court decisions on migrants from national, regional and international courts, led by Asia, Africa, the Middle East and Latin America; coded variables (type of case, outcome, arguments, follow-up), plain-language summaries in English and Indonesian. Data: https://theimr.org/court-decisions/data/decisions.csv
 - [All decisions, one page each](https://theimr.org/court-decisions/d/)
 - [Migration Law Atlas](https://theimr.org/migration-law/): global, regional and national migration law, ratifications, country profiles
-- [National laws: other regions](https://theimr.org/migration-law/national-laws/): 254 national laws from Africa, the Middle East, East Asia and the Pacific (unverified, with source links)
+- [National laws: other regions](https://theimr.org/migration-law/national-laws/): 733 national laws from Africa, the Middle East, other parts of Asia, the Pacific and the Americas (unverified, with source links)
 - [Farmworker Norms Atlas](https://theimr.org/migration-law/?lens=farm): ranked international, regional and national norms on farm work
 - [Gulf States](https://theimr.org/gcc/): migration and labor laws in comparison, six Gulf states
 - [East Asia](https://theimr.org/east-asia/): Taiwan, South Korea, Hong Kong and Japan
@@ -20,6 +20,7 @@
 - [Legal Clinic](https://theimr.org/legal-clinic/): submit a rights communication
 - [Find legal help](https://theimr.org/legal-help/): map and directory of free legal help
 - [Country sheets](https://theimr.org/country-sheets/): one-page sheets (PDF and image, English and Indonesian) for workers from origin countries: what their law says, free help with checked phone numbers, court decisions
+- [Field staff handbook](https://theimr.org/field-guide/): step-by-step handbook (A5 PDF and web page, English and Indonesian at /field-guide/id/) for non-lawyer field staff who help migrant workers and their families use the IMR databases, with five worked cases
 
 ## About
 - [People](https://theimr.org/people.html)

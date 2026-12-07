@@ -6,7 +6,7 @@ Welcome, and thank you. IMR (the Institute for Migrant Rights) is a small team, 
 
 ## How it works
 
-1. **Sign up** at [theimr.org/volunteer](https://theimr.org/volunteer/), or write to secretariat@theimr.org with the subject `Volunteer: [language or skill]`.
+1. **Sign up** at [theimr.org/support/volunteer/](https://theimr.org/support/volunteer/), or write to secretariat@theimr.org with the subject `Volunteer: [language or skill]`.
 2. **We reply with a first task** from one of the four packs below. Each first task is small, so we can see how you work and you can see whether you like it.
 3. **You send the result** the way the pack says: a spreadsheet by email, a file in the shared Drive folder, or a pull request on GitHub.
 4. **An editor checks it** and either publishes it or writes back with questions. Then you can take a bigger task.

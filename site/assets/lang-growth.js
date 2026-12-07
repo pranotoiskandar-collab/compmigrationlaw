@@ -2,6 +2,13 @@
    Built by build/growth-pages/build_pages.py. Loaded just before /assets/lang.js. */
 (function () {
   var A = {
+"Handbook for field staff": "Buku saku untuk pendamping lapangan",
+"A step-by-step handbook for people who meet migrant workers and their families face to face and are not lawyers: how to use the IMR databases to find help, explain the law in plain words and refer people on, with five worked cases. A5, to print as a booklet or read on a phone.": "Panduan langkah demi langkah bagi orang yang bertemu langsung dengan pekerja migran dan keluarganya dan bukan ahli hukum: cara memakai basis data IMR untuk mencari bantuan, menjelaskan hukum dengan bahasa sederhana, dan merujuk orang, dengan lima contoh kasus. Ukuran A5, untuk dicetak sebagai buklet atau dibaca di ponsel.",
+"Field staff handbook (Indonesian)": "Buku saku pendamping lapangan (bahasa Indonesia)",
+"Field staff handbook (English)": "Buku saku pendamping lapangan (bahasa Inggris)",
+"Buku saku pendamping lapangan: 24 pages, A5.": "24 halaman, A5.",
+"The same handbook in English: 23 pages, A5.": "Buku saku yang sama dalam bahasa Inggris: 23 halaman, A5.",
+"Read on the web": "Baca di web",
 "(open data files, one per country, ISO two-letter code)": "(berkas data terbuka, satu per negara, kode ISO dua huruf)",
 "About IMR: two-page flyer": "Tentang IMR: selebaran dua halaman",
 "Across borders": "Lintas negara",
@@ -42,7 +49,7 @@
 "Five modules on decisions of the Indonesian Constitutional Court and foreign courts about Indonesian migrant workers. 13 pages, A4.": "Lima modul tentang putusan Mahkamah Konstitusi dan pengadilan negara lain mengenai pekerja migran Indonesia. 13 halaman, A4.",
 "Flyers, country sheets, volunteer briefs and teaching packs. Print them, send them on WhatsApp or put them on your notice board. Everything here is free to share under CC BY 4.0.": "Selebaran, lembar negara, panduan relawan dan bahan ajar. Cetaklah, kirimkan lewat WhatsApp, atau tempelkan di papan pengumuman anda. Semua bahan di sini bebas dibagikan di bawah lisensi CC BY 4.0.",
 "France": "Prancis",
-"From courts in 93 countries, and from regional and international bodies.": "Dari pengadilan di 93 negara, serta dari badan kawasan dan internasional.",
+"From courts in 101 countries, and from regional and international bodies.": "Dari pengadilan di 101 negara, serta dari badan kawasan dan internasional.",
 "Germany": "Jerman",
 "Get the badge code": "Ambil kode lencananya",
 "Ghana": "Ghana",
@@ -172,6 +179,11 @@
 };
   function merge(D) { D.id = D.id || {}; for (var k in A) if (!Object.prototype.hasOwnProperty.call(D.id, k)) D.id[k] = A[k]; return D; }
   if (window.SITE_I18N) { merge(window.SITE_I18N); return; }
+  // A page dictionary (for example ea-i18n.js) may already be waiting for lang.js: chain onto its setter.
+  var d = Object.getOwnPropertyDescriptor(window, "SITE_I18N");
+  if (d && d.set && d.get) {
+    try { Object.defineProperty(window, "SITE_I18N", {configurable: true, enumerable: true, get: d.get, set: function (v) { d.set.call(window, v); merge(d.get.call(window)); }}); return; } catch (e) {}
+  }
   var cur;
   try { Object.defineProperty(window, "SITE_I18N", {configurable: true, enumerable: true, get: function () { return cur; }, set: function (v) { cur = merge(v || {}); }}); }
   catch (e) { window.SITE_I18N = merge({}); }

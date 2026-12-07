@@ -6,6 +6,8 @@
   var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); };
   var ID = function () { return document.documentElement.lang === "id"; };
   var t = function (en, id) { return ID() && id ? id : en; };
+  var tt = function (s) { return ID() && window.IMR_tt ? window.IMR_tt(s) : s; };
+  var lawT = function (s) { var v = tt(s); return "<b>" + esc(v) + "</b>" + (v !== s ? " (" + esc(s) + ")" : ""); };
   var fmt = function (n) { return n == null ? "" : Number(n).toLocaleString(ID() ? "id-ID" : "en-GB"); };
   var S = G.states || [], CB = G.codebook || [], C = G.codes || {};
   var stateOf = function (k) { return S.filter(function (x) { return x.k === k; })[0]; };
@@ -100,7 +102,7 @@
     var F = (G.frameworks || []).filter(function (a) { return covers(a, s.k); });
     var L = (G.laws || []).filter(function (x) { return x.s === s.k; });
     var rows = [
-      [t("Main legislation", "Peraturan utama"), esc(s.law)],
+      [t("Main legislation", "Peraturan utama"), esc(tt(s.law))],
       [t("Policy", "Kebijakan"), esc(t(s.policy, s.policy_id))],
       [t("Institutions", "Lembaga"), esc(t(s.inst, s.inst_id))],
       [t("International status", "Status internasional"), esc(t(s.status, s.status_id))],
@@ -150,7 +152,7 @@
   }
   var DEST = ["Saudi Arabia", "United Arab Emirates", "Qatar", "Kuwait", "Malaysia", "Thailand", "Singapore", "Japan", "South Korea", "Taiwan", "Hong Kong"];
   var DEST_ID = {"Saudi Arabia":"Arab Saudi", "United Arab Emirates":"Uni Emirat Arab", "Japan":"Jepang", "South Korea":"Korea Selatan", "Singapore":"Singapura"};
-  var dname = function (d) { return t(d, DEST_ID[d]); };
+  var dname = function (d) { return t(d, DEST_ID[d] || tt(d)); };
   function bmatrix() {
     var F = (G.frameworks || []).filter(function (a) { return a.level === "bilateral"; });
     $("g-bmat").innerHTML = "<thead><tr><th>" + t("Origin ↓ / destination →", "Asal ↓ / tujuan →") + "</th>" + DEST.map(function (d) { return "<th>" + esc(dname(d)) + "</th>"; }).join("") + "</tr></thead><tbody>" +
@@ -176,12 +178,12 @@
     var R = all.filter(function (a) { return (!AF.s || (REG[AF.s] ? REG[AF.s][1].some(function (k) { return covers(a, k); }) : covers(a, AF.s))) && (!AF.level || a.level === AF.level) && (!AF.nature || a.nature === AF.nature) && (!q || (a.partner + " " + a.title + " " + (a.scope || "")).toLowerCase().indexOf(q) >= 0); });
     $("g-acount").textContent = fmt(R.length) + t(" of ", " dari ") + fmt(all.length) + t(" instruments", " instrumen");
     $("g-atable").innerHTML = "<thead><tr><th>" + t("Country of origin", "Negara asal") + "</th><th>" + t("Partner", "Mitra") + "</th><th>" + t("Instrument", "Instrumen") + "</th><th>" + t("Level", "Tingkat") + "</th><th>" + t("Nature", "Sifat") + "</th><th>" + t("Adopted", "Diadopsi") + "</th><th>" + t("In force", "Berlaku") + "</th></tr></thead><tbody>" +
-      R.map(function (a) { return "<tr><td>" + esc(snames(a)) + "</td><td>" + esc(a.level === "bilateral" ? dname(a.partner) : a.partner) + "</td><td>" + esc(a.title) + (a.scope ? '<br><span class="g-mono">' + esc(a.scope) + "</span>" : "") + '</td><td class="c">' + esc(lname(LEVELS, a.level)) + "</td><td>" + esc(lname(NATURES, a.nature)) + '</td><td class="c g-mono">' + esc(a.signed || "") + '</td><td class="c g-mono">' + esc(a.in_force || "") + "</td></tr>"; }).join("") + "</tbody>";
+      R.map(function (a) { return "<tr><td>" + esc(snames(a)) + "</td><td>" + esc(a.level === "bilateral" ? dname(a.partner) : tt(a.partner)) + "</td><td>" + esc(tt(a.title)) + (a.scope ? '<br><span class="g-mono">' + esc(tt(a.scope)) + "</span>" : "") + '</td><td class="c">' + esc(lname(LEVELS, a.level)) + "</td><td>" + esc(lname(NATURES, a.nature)) + '</td><td class="c g-mono">' + esc(a.signed || "") + '</td><td class="c g-mono">' + esc(a.in_force || "") + "</td></tr>"; }).join("") + "</tbody>";
   }
   function agreements() { amap(); atools(); alist(); }
 
   /* ---------- VII. domestic laws and policies ---------- */
-  var LTYPE = {constitution:["Constitution","Konstitusi"], statute:["Statute","Undang-undang"], regulation:["Regulation","Peraturan"], policy:["Policy","Kebijakan"], draft:["Draft law","Rancangan undang-undang"]};
+  var LTYPE = {constitution:["Constitution","Konstitusi"], statute:["Statute","Undang-undang"], regulation:["Regulation","Peraturan"], policy:["Policy","Kebijakan"], draft:["Draft law","Rancangan undang-undang"], guidance:["Official guidance","Panduan resmi"]};
   var LANG = {ID:"id", VN:"vi", NP:"ne", BD:"bn"};
   var LF = {s:"", type:"", q:""};
   function laws() {
@@ -198,7 +200,7 @@
     var R = L.filter(function (x) { return inSel(LF.s, x.s) && (!LF.type || x.type === LF.type) && (!q || (x.title + " " + x.orig + " " + x.topic).toLowerCase().indexOf(q) >= 0); });
     $("g-lcount").textContent = fmt(R.length) + t(" of ", " dari ") + fmt(L.length) + t(" laws and policies", " hukum dan kebijakan");
     $("g-ltable").innerHTML = "<thead><tr><th>" + t("Country", "Negara") + "</th><th>" + t("Title", "Judul") + "</th><th>" + t("Type", "Jenis") + "</th><th>" + t("Adopted", "Diadopsi") + "</th><th>" + t("Last amended", "Perubahan terakhir") + "</th><th>" + t("Relevance", "Relevansi") + "</th><th>" + t("Official source", "Sumber resmi") + "</th></tr></thead><tbody>" +
-      R.map(function (x) { return '<tr><td class="c">' + esc(sname(x.s)) + "</td><td><b>" + esc(x.title) + "</b>" + (x.orig ? '<br><span class="g-mono"' + (LANG[x.s] ? ' lang="' + LANG[x.s] + '"' : "") + ">" + esc(x.orig) + "</span>" : "") + "</td><td>" + esc(t(LTYPE[x.type][0], LTYPE[x.type][1])) + '</td><td class="c g-mono">' + esc(x.year) + '</td><td class="c g-mono">' + esc(x.amended || "") + "</td><td>" + esc(x.topic) + '</td><td class="c"><a href="' + esc(x.url) + '" rel="noopener">' + (x.link === "text" ? t("Read the text", "Baca teks") : x.link === "secondary" ? t("Secondary copy", "Salinan sekunder") : x.link === "un" ? t("UN-hosted copy", "Salinan di situs PBB") : x.link === "guidance" ? t("Official guidance", "Panduan resmi") : t("Official database", "Basis data resmi")) + "</a></td></tr>"; }).join("") + "</tbody>";
+      R.map(function (x) { return '<tr><td class="c">' + esc(sname(x.s)) + "</td><td>" + lawT(x.title) + (x.orig && !(ID() && tt(x.title) === x.orig) ? '<br><span class="g-mono"' + (LANG[x.s] ? ' lang="' + LANG[x.s] + '"' : "") + ">" + esc(x.orig) + "</span>" : "") + "</td><td>" + esc(LTYPE[x.type] ? t(LTYPE[x.type][0], LTYPE[x.type][1]) : x.type) + '</td><td class="c g-mono">' + esc(x.year) + '</td><td class="c g-mono">' + esc(x.amended || "") + "</td><td>" + esc(tt(x.topic)) + '</td><td class="c"><a href="' + esc(x.url) + '" rel="noopener">' + (x.link === "text" ? t("Read the text", "Baca teks") : x.link === "secondary" ? t("Secondary copy", "Salinan sekunder") : x.link === "un" ? t("UN-hosted copy", "Salinan di situs PBB") : x.link === "guidance" ? t("Official guidance", "Panduan resmi") : t("Official database", "Basis data resmi")) + "</a></td></tr>"; }).join("") + "</tbody>";
   }
 
   /* ---------- VIII. protection from violence ---------- */
@@ -242,7 +244,7 @@
     $("g-corr").innerHTML = '<p class="g-mono" style="margin:0 0 6px">' + esc(t(o.pop, o.pop_id)) + " · " + esc(R[0].y) + " · " + t("bars scaled to the national total of ", "batang diskalakan ke total nasional ") + fmt(o.v) + "</p>" + R.map(function (r) {
       var b = hasBil(curC, r.d);
       return '<div class="g-bar"><span>' + esc(dname(r.d)) + (b ? ' <span class="g-mono">· ' + t("instrument", "instrumen") + "</span>" : "") + (r.derived ? ' <span class="g-mono">≈</span>' : "") + '</span><span class="tr"><span class="fl' + (b ? " hi" : "") + '" style="width:' + (100 * r.v / mx).toFixed(1) + '%"></span></span><span class="v">' + (r.v >= 1e4 ? Math.round(r.v / 1e3) + "k" : fmt(r.v)) + "</span></div>";
-    }).join("") + '<p class="g-note">' + t("Source: ", "Sumber: ") + ((G.stock_src || {})[curC] || []).map(function (x) { return '<a href="' + esc(x[1]) + '">' + esc(x[0]) + "</a>"; }).join("; ") + ". " + t("A red bar marks a corridor with a bilateral instrument on record. Each country counts outflows differently, so compare within a country, not across.", "Batang merah menandai koridor dengan instrumen bilateral yang tercatat. Setiap negara menghitung arus keluar secara berbeda, jadi bandingkan di dalam satu negara, bukan antarnegara.") + "</p>";
+    }).join("") + '<p class="g-note">' + t("Source: ", "Sumber: ") + ((G.stock_src || {})[curC] || []).map(function (x) { return '<a href="' + esc(x[1]) + '">' + esc(x[0]) + "</a>"; }).join("; ") + ". " + t("A green bar marks a corridor with a bilateral instrument on record. Each country counts outflows differently, so compare within a country, not across.", "Batang hijau menandai koridor dengan instrumen bilateral yang tercatat. Setiap negara menghitung arus keluar secara berbeda, jadi bandingkan di dalam satu negara, bukan antarnegara.") + "</p>";
   }
 
   /* ---------- IX. explore ---------- */
@@ -251,7 +253,7 @@
     var O = G.outflow || {};
     return (G.stock || []).map(function (r) {
       var o = O[r.s] || {}, x = (G.intl[r.s] || {});
-      return {id: sname(r.s) + " → " + r.d, origin: sname(r.s), destination: r.d, region: GULF.indexOf(r.d) >= 0 ? "Gulf" : "Other", workers: r.v, share: o.v ? +(100 * r.v / o.v).toFixed(2) : null, bilateral: hasBil(r.s, r.d) ? 1 : 0, origin_icrmw: x.icrmw ? 1 : 0, year: r.y, derived: r.derived ? 1 : 0};
+      return {id: sname(r.s) + " → " + tt(r.d), origin: sname(r.s), destination: r.d, region: GULF.indexOf(r.d) >= 0 ? "Gulf" : "Other", workers: r.v, share: o.v ? +(100 * r.v / o.v).toFixed(2) : null, bilateral: hasBil(r.s, r.d) ? 1 : 0, origin_icrmw: x.icrmw ? 1 : 0, year: r.y, derived: r.derived ? 1 : 0};
     });
   }
   function stats() {

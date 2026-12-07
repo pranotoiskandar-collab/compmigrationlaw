@@ -35,9 +35,9 @@ var CLINIC_MORE = ['/legal-clinic/how-we-work/', '/legal-clinic/after-return.htm
 // "Save for use without signal" on /app/: the pages a worker abroad needs most, saved in one go.
 var ESSENTIALS = ['/', '/app/', '/legal-help/', '/legal-help/places.js', '/rights-checklist/', '/rights-checklist/rc.js',
   '/rights-checklist/checklist-data.json', '/assets/features.js', '/assets/features.css', '/assets/research.js',
-  '/contact.html', '/legal-clinic/trafficking-check/', '/manifest.webmanifest', '/assets/app/icon-192.png'];
+  '/contact.html', '/legal-clinic/trafficking-check/', '/manifest.webmanifest', '/assets/app/icon-192.png?v=boat2'];
 // Never kept: staff pages, form posts, downloads.
-var NEVER = /^\/(legal-clinic\/review\.html|admin|\.netlify)|\/data\/|\.(csv|zip|pdf|bib|docx?|xlsx?)$/i;
+var NEVER = /^\/(legal-clinic\/review\.html|admin|\.netlify|assets\/geo)|\/data\/|\.(csv|zip|pdf|bib|docx?|xlsx?)$/i;
 
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(FILES).then(function (c) { return c.addAll(CORE); }).catch(function () {}).then(function () { return self.skipWaiting(); }));

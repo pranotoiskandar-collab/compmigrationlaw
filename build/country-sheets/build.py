@@ -280,7 +280,7 @@ def index_page(done, today):
             f'<a class="cs-btn alt" href="{cc.lower()}-{lg}.jpg" data-goatcounter-click="country-sheet-{cc.lower()}-{lg}-png">'
             f'{"Image for WhatsApp" if lg == "en" else "Gambar untuk WhatsApp"}</a>'
             for lg in LANGS)
-        cards.append(f'<li class="cs-card"><a href="{cc.lower()}-en.jpg"><img src="{cc.lower()}-en-thumb.jpg" alt="" loading="lazy" width="300" height="424"></a>'
+        cards.append(f'<li class="cs-card"><a href="{cc.lower()}-en.jpg"><img src="{cc.lower()}-en-thumb.jpg" alt="{esc(en)}" loading="lazy" width="300" height="424"></a>'
                      f'<h3>{esc(en)}</h3><div class="cs-links">{links}</div></li>')
     body = f'''
 <main class="wrap" style="max-width:1120px;margin:0 auto;padding:40px 20px 24px">

@@ -113,7 +113,7 @@ ID_PACIFIC = {
     "Sentence for trafficking in persons and seven counts of obtaining property by deception; the court notes this is Fiji's first trafficking conviction.":
         "Hukuman atas perdagangan orang dan tujuh dakwaan memperoleh harta dengan tipu daya; pengadilan mencatat ini vonis perdagangan orang pertama di Fiji.",
     "Aggravated trafficking charges (Crimes Decree 2009 ss 112(5), 113) over three young Thai women brought to Fiji to work.":
-        "Dakwaan perdagangan orang dengan pemberatan (Dekret Pidana 2009 Pasal 112(5) dan 113) atas tiga perempuan muda Thailand yang dibawa ke Fiji untuk bekerja.",
+        "Dakwaan perdagangan orang dengan pemberatan (Dekrit Pidana 2009 Pasal 112(5) dan 113) atas tiga perempuan muda Thailand yang dibawa ke Fiji untuk bekerja.",
     "Sentence for trafficking in persons: three Thai women arrived at Nadi in September 2012 to work in massage parlours.":
         "Hukuman atas perdagangan orang: tiga perempuan Thailand tiba di Nadi pada September 2012 untuk bekerja di panti pijat.",
     "Appeal against trafficking conviction: two young women from Thailand recruited to work as masseuses in Fiji.":

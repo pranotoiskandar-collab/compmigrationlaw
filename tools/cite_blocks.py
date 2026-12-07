@@ -172,8 +172,18 @@ def update_ld(text):
                                  "familyName": a["family"], "affiliation": [{"@type": "Organization", "name": x.strip()} for x in a["affiliation"].split(";")]})
         d["creator"] = creators
         d.setdefault("license", "https://creativecommons.org/licenses/by/4.0/")
-        if CFG["doi"]:
+        if CFG["doi"] and d.get("@type") == "DataCatalog":
             d["identifier"] = doi_url()
+        elif CFG["doi"]:
+            # The concept DOI archives the whole collection, so it is not this database's
+            # identifier: Google merges Datasets that share one. The database is identified
+            # by its own address and is part of the archived collection.
+            d["identifier"] = d.get("url") or d.get("identifier")
+            parts = d.get("isPartOf")
+            parts = [parts] if parts and not isinstance(parts, list) else list(parts or [])
+            if doi_url() not in parts:
+                parts.append(doi_url())
+            d["isPartOf"] = parts[0] if len(parts) == 1 else parts
         else:
             d.pop("identifier", None)
         return m.group(1) + json.dumps(d, ensure_ascii=False) + m.group(3)
