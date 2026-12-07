@@ -101,7 +101,7 @@ window.LEGAL_HELP = {
       d: "Support for pregnant migrant women, domestic workers and their children.", d_id: "Dukungan bagi perempuan migran yang hamil, pekerja rumah tangga dan anak-anak mereka.", src: "mdwrechargehub.swk.cuhk.edu.hk", checked: "2026-10-30" },
 
     // Taiwan
-    { c: "TW", t: "gov", n: "Foreign Worker Consultation Service Centers (city and county labor bureaus)", city: "All of Taiwan", city_id: "Seluruh Taiwan", lat: 25.04, lng: 121.52, tel: [], hours: "Office hours", hours_id: "Jam kerja kantor", web: "https://fw.wda.gov.tw/",
+    { c: "TW", t: "gov", n: "Foreign Worker Consultation Service Centers (city and county labor bureaus)", city: "All of Taiwan", city_id: "Seluruh Taiwan", lat: 25.04, lng: 121.52, tel: [], hours: "Office hours", hours_id: "Jam kerja kantor", web: "https://fw.wda.gov.tw/wda-employer/home/consultation",
       d: "Free advice and mediation for migrant workers at the labor bureau of the city or county where you work. Ask your local labor bureau for its center.", d_id: "Konsultasi dan mediasi gratis bagi pekerja migran di dinas tenaga kerja kota atau kabupaten tempat anda bekerja. Tanyakan pusat layanan di dinas tenaga kerja setempat.", src: "mol.gov.tw", checked: "2026-10-30" },
 
     // Japan
