@@ -1,0 +1,14 @@
+STF jurisprudencia API, base=acordaos, queries on foreign doctors/revalidation/Mais Medicos/Cuban doctors, 2026-12-07 (via browser)
+New relevant: sjur425512 ADI 6073 (2020-03-27, RR Lei estadual 895/2013); sjur416745 ADI 5341 (2019-11-05, AC Lei estadual 2.873/2014, MERCOSUR diplomas); sjur343446 ADI 5341 MC-Ref (2016-03-10)
+Already in file: ADI 5035, ADI 5037, ADI 7771, ARE 1345746 AgR, RE 1341679
+Generic diploma revalidation (not added): RE 580215 AgR, ARE 851225 AgR, ARE 1050649 AgR, RE 676925; ADC 81 (medical school openings, not migration)
+Jamaica laws.moj.gov.jm statute pages (200): the-medical-act (op. 1976-11-01, last amend 2004), the-nurses-and-midwives-act (1966-09-08), the-professions-supplementary-to-medicine-act (1969-12-08), the-caribbean-community-free-movement-of-skilled-persons-act (1997-07-15, last amend 2004). 
+Uruguay impo Decreto 282/007 (2007-08-06) incorporates MERCOSUR GMC Res 27/04 Matriz minima de registro de profesionales de salud.
+Cuba gacetaoficial.gob.cu 403; argentina.gob.ar/normativa 500; e-legis-ar.msal.gov.ar PDFs 200 (db search down).
+--- Round 3 (2026-12-07, "10 more rounds") ---
+Mexico: diputados.gob.mx hangs; legislacion.scjn.gob.mx Imperva block; imss.gob.mx 403 (bulletins); legisver.gob.mx (Veracruz congress) error page. Rows added unverified/secondary and flagged.
+Cuba: gacetaoficial.gob.cu 403 (search and GOC 2020 O85 page). NORMLEX Cuba country page not located. Res 368/2020 via NGO copy (S).
+Italy Calabria: regione.calabria.it PDFs 200 (accordo Cuba v5 14 Nov 2022, 371 KB; DCA 154/2023, 967 KB).
+Canada: quebec.ca 2022-02-16 release, saskatchewan.ca 2022-12-07 release, news.gov.mb.ca item 59963 (2023-06-27), ontario.ca O.Reg 275/94 and FARPACTA 06f31 all read live. bclaws.gov.bc.ca 502 (BC Health Professions and Occupations Act not checked). Nova Scotia college policy (7 countries incl. PH/IN/NG, May 2023) press only.
+Australia: legislation.nsw.gov.au act-2009-086, legislation.qld.gov.au act-2009-045 read live.
+TST: '"Mais Médicos"' 25 hits, '"médicos cubanos"' 3; relevant AIRR 382-62.2014.5.10.0013 (2015-10-14, 8a Turma). Others are routine labour cases mentioning the programme.
