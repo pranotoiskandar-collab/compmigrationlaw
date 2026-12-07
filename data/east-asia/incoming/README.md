@@ -52,3 +52,83 @@ MHLW guideline on employing foreign workers) and Hong Kong 3 (elegislation.gov.h
 regulations from laws-mo-2026-12-02.csv went to data/migration-law/national-laws.csv. Repealed rules were left out.
 Notices, directives and guidelines have type "guidance": they are not legislation. All rows are unverified.
 China and Mongolia were not covered in this round.
+
+## Crawled and published 6 December 2026 (five rounds, Pranoto's Chrome)
+
+Run in Pranoto's own Chrome. `build/merge-incoming/decisions_east_asia_2026_12_06.py` adds the decisions (status C,
+listing only, nobody has read them) and `build/merge-incoming/laws_east_asia_2026_12_06.py` adds the laws and rules.
+Court Decisions went from 8,868 to 9,021 entries.
+
+- China lower-level rules (`raw/cn_mn_lower_rules_2026-12-06.tsv` -> national-laws.csv): 42 rows. 19 from the National
+  Database of Laws and Regulations (State Council regulations, provincial border, domestic-service and rural migrant
+  worker regulations, one judicial interpretation) and 23 from the National Rules Database on gov.cn (ministry rules on
+  foreign workers' social insurance, permanent residence, labour dispatch, agencies sending workers abroad, wage
+  payment, seafarers sent abroad, cross-border marriage; Yunnan, Guangdong, Hainan, Shenzhen and Sichuan government
+  rules). The 1996 rules on employing foreigners now link to the gov.cn text (amended 2010 and 2017).
+- Mongolia (same file): 3 government and ministerial rules under the Law on Labour Force Migration (legalinfo.mn).
+- Japan rules (`raw/ea_lower_rules_2026-12-06.tsv` -> /east-asia/): 5 ordinances (e-Gov), the Ministry of Justice
+  notices on Designated Activities and Long-Term Residents, the EPA nurse and care worker guidelines, the SSW, TITP and
+  Employment for Skill Development operating manuals and the 2026 basic policy (ISA site).
+- Hong Kong: the Labour Department Code of Practice for Employment Agencies and the FDH practical guide.
+- Taiwan rules for foreign students who work: 3 Ministry of Education regulations (law.moj.gov.tw) and 3 Ministry of
+  Education administrative rules on industry-academia international programmes (edu.law.moe.gov.tw). The 1999
+  foreign student work-permit rules (H0110006) were repealed in 2004 and are not listed.
+- Korea: 10 notices and directives from law.go.kr (seasonal workers' insurance, EPS training and agencies, domestic
+  workers' insurance support, marriage-migrant visas, F-4 work limits, fishing crew safety, detention meals).
+- Taiwan decisions on foreign students who work (`raw/tw_students_2026-12-06.tsv`): searches for 產學合作專班,
+  僑外生, 外國留學生 with work permits and similar terms gave 154 rulings; each judgment text was scored for student
+  and work terms, and 31 where students appear only in passing (traffic, drugs, theft and similar) were left out.
+  117 published.
+- Japan decisions (`raw/jp_courts_2026-12-06.tsv`): a second pass over the courts.go.jp hits found 46 immigration
+  rulings the 4 December title filter had missed; 21 were new to the site.
+- Macau decisions (`raw/mo_court_2026-12-06.txt`): the court.gov.mo latest-judgments lists for June to October 2026,
+  each summary page checked for stay, residence, entry and non-resident worker terms; 15 new.
+
+## Crawled and published 7 December 2026 (three more rounds, Pranoto's Chrome)
+
+`build/merge-incoming/decisions_east_asia_2026_12_07.py` and `build/merge-incoming/laws_east_asia_2026_12_07.py`
+(both rerunnable). Court Decisions went from 9,021 to 10,537 entries (status C, listing only).
+
+- Korea (`raw/kr_lawgokr_2026-12-07.tsv`): 15 searches on law.go.kr precedents (foreign workers, employment permits,
+  workplace change, seasonal work, stay status, deportation, protection orders, marriage migrants and others) gave
+  2,185 hits; 26 kept from the case name and headnote, 21 new.
+- Japan (`raw/jp_courts_2026-12-07.tsv`): 20 more searches on courts.go.jp (trainees, illegal work, supervising
+  organisations, specified skilled workers, nationality, naturalisation, provisional release and others); 25 kept,
+  19 new.
+- Taiwan (`raw/tw_judicial_2026-12-07.tsv`): 13 full-text searches on the Judicial Yuan system (broker fees, change
+  of employer, foreign fishers and seafarers, trafficking, foreign caregivers, absconding workers, revocation of
+  employment permission, private employment agencies, sexual offences against migrant workers, occupational injuries).
+  4,652 hits; 1,484 kept by the court's cause line and not already on the site; 1,476 published. Sexual-offence and
+  workplace-accident rows were kept because the judgment text mentions a migrant worker; nobody has read them yet.
+- Rules (`raw/ea_lower_rules_2026-12-07.tsv` -> /east-asia/): Korea 10 (law.go.kr administrative rules: justice,
+  labour, health and industry ministry notices and directives), Japan 1 (Immigration Services Agency guide on
+  determining refugee status, revised December 2023).
+- Hong Kong: nothing new found; the Labour Department's Supplementary Labour Scheme pages have moved and the new
+  address was not found.
+
+## Crawled and published 7 December 2026 (ten more rounds, Pranoto's Chrome)
+
+`build/merge-incoming/decisions_east_asia_2026_12_07b.py` and `build/merge-incoming/laws_east_asia_2026_12_07b.py`
+(both rerunnable). Court Decisions went from 10,537 to 11,570 entries (status C, listing only).
+
+- Taiwan (`raw/tw_judicial_2026-12-07b.tsv`): more full-text searches on the Judicial Yuan system (Cross-Strait Act,
+  residence, nationality, detention objections and release, visas, Immigration Act and Employment Service Act).
+  842 rows kept by cause line; routine detention extensions (續予收容, 延長收容) left out; 813 published.
+- Macau (`raw/mo_court_2026-12-07.txt`): subject searches on court.gov.mo (residence, entry bans, non-resident
+  workers, stay, illegal entry, expulsion, illegal work, immigration). The search mixes the two courts, so each
+  ruling's court was read from its own page (heading, judges' sign-off and page footer). General labour-relations
+  cases without a migration angle were left out. 127 published (Second Instance 118, Final Appeal 9).
+- Japan (`raw/jp_courts_2026-12-07b.tsv`): older Supreme Court and High Court cases on immigration, alien registration,
+  nationality and passports; 118 kept, 90 new.
+- Korea (`raw/kr_lawgokr_2026-12-07b.tsv`): law.go.kr precedents are nearly exhausted; 5 kept, 3 new.
+- Rules (`raw/ea_lower_rules_2026-12-07b.tsv` -> /east-asia/): Taiwan 23 (law.moj.gov.tw delegated rules under the
+  Employment Service Act, Immigration Act and Cross-Strait Act; laws.mol.gov.tw administrative rules), Korea 9
+  (justice ministry notices and directives on visas, refugee interpreters, D-3 trainees, F-2 residence), Japan 6
+  (e-Gov: special permanent residents act and rules, technical intern transition ordinance, detention centre
+  organisation, specified residence cards, fishing crew hours), Hong Kong 2 (FDH guidebook ID(E) 969, Security
+  Bureau action plan on trafficking and FDH protection).
+- Mongolia (`raw/cn_mn_lower_rules_2026-12-07.tsv` -> national-laws.csv): 4 government resolutions and orders on
+  residence, deportation, residence cards and naturalisation; legalinfo.mn does not show whether they are in force,
+  so each row says the status is still to be checked.
+- China: flk.npc.gov.cn gave nothing beyond the rows already listed. Hong Kong decisions: HKLII search now runs
+  behind reCAPTCHA, so no new HK rulings were collected.
