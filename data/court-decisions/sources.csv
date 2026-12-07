@@ -1,30 +1,30 @@
 database,run_by,site,kind,decisions_linked,home
-Judicial Yuan Law and Regulations Retrieving System (judgment.judicial.gov.tw),,judgment.judicial.gov.tw,official,1114,https://judgment.judicial.gov.tw/
+Judicial Yuan Law and Regulations Retrieving System (judgment.judicial.gov.tw),,judgment.judicial.gov.tw,official,3520,https://judgment.judicial.gov.tw/
 Supreme Court E-Library,Supreme Court of the Philippines,elibrary.judiciary.gov.ph,official,945,https://elibrary.judiciary.gov.ph/
 "Hong Kong Judiciary, Legal Reference System (legalref.judiciary.hk)",,legalref.judiciary.hk,official,812,https://legalref.judiciary.hk/
 PacLII,Pacific Islands Legal Information Institute,paclii.org,legaldb,488,http://www.paclii.org/
+Courts in Japan,Supreme Court of Japan,courts.go.jp,official,463,https://www.courts.go.jp/
 "Administrative Court of Thailand, judgment (PDF, Thai)",,judgement-api.admincourt.go.th,official,385,https://judgement-api.admincourt.go.th/
-Courts in Japan,Supreme Court of Japan,courts.go.jp,official,333,https://www.courts.go.jp/
+Courts of Macau (court.gov.mo),,www.court.gov.mo,official,314,https://www.court.gov.mo/
+National Law Information Center (law.go.kr),,www.law.go.kr,official,281,https://www.law.go.kr/
 Kenya Law,"National Council for Law Reporting, Kenya",kenyalaw.org,legaldb,260,https://new.kenyalaw.org/
-National Law Information Center (law.go.kr),,www.law.go.kr,official,257,https://www.law.go.kr/
 "LawLibrary (Laws.Africa, South Africa); secondary, not the court's own site",,lawlibrary.org.za,secondary,256,https://lawlibrary.org.za/
-"Islamabad High Court, judgments search (mis.ihc.gov.pk)",,mis.ihc.gov.pk,official,230,https://mis.ihc.gov.pk/
+"Islamabad High Court, judgments search (mis.ihc.gov.pk)",,mis.ihc.gov.pk,official,232,https://mis.ihc.gov.pk/
 "Judiciary of Malaysia, e-Judgment portal (grounds of judgment)",,efs.kehakiman.gov.my,official,217,https://efs.kehakiman.gov.my/
 "official (Kenya Law, National Council for Law Reporting)",,new.kenyalaw.org,official,192,https://new.kenyalaw.org/
 "Employment Tribunal of the Maldives, decisions list (employmenttribunal.gov.mv)",,employmenttribunal.gov.mv,official,178,https://employmenttribunal.gov.mv/
 "Lebanese University, Centre for Legal Informatics (public university database, not a court site; Arabic)",,legiliban.ul.edu.lb,official,176,https://legiliban.ul.edu.lb/
-Courts of Macau (court.gov.mo),,www.court.gov.mo,official,172,https://www.court.gov.mo/
 law.go.kr (National Law Information Center),,www.law.go.kr,official,170,https://www.law.go.kr/
 "Poder Judicial de Chile, Compendio Extranjería (search Rol 195237-2023)",,juris.pjud.cl,official,162,https://juris.pjud.cl/
 eLitigation,Supreme Court of Singapore,elitigation.sg,official,159,https://www.elitigation.sg/
-"Nepal Kanoon Patrika, Supreme Court of Nepal (nkp.gov.np)",,nkp.gov.np,official,139,https://nkp.gov.np/
+"Nepal Kanoon Patrika, Supreme Court of Nepal (nkp.gov.np)",,nkp.gov.np,official,145,https://nkp.gov.np/
 LII (judiciary partnership),,zimlii.org,official,134,https://zimlii.org/
 "Supreme Judicial Council of Bahrain, Court of Cassation rulings (official, Arabic)",,ahkam.sjc.bh,official,131,https://ahkam.sjc.bh/
 "Constitutional Court of Türkiye, decisions database (official, Turkish)",,kararlarbilgibankasi.anayasa.gov.tr,official,115,https://kararlarbilgibankasi.anayasa.gov.tr/
 Nepal Kanoon Patrika (nkp.gov.np),,nkp.gov.np,official,110,https://nkp.gov.np/
 Federal Court / Federal Court of Appeal / Tax Court decisions (decisions.fct-cf.gc.ca),,decisions.fct-cf.gc.ca,official,104,https://decisions.fct-cf.gc.ca/
 TanzLII (Tanzania),Laws.Africa with the judiciary,tanzlii.org,legaldb,98,https://tanzlii.org/
-"Singapore Courts, judgments (elitigation.sg)",,www.elitigation.sg,official,85,https://www.elitigation.sg/
+"Singapore Courts, judgments (elitigation.sg)",,www.elitigation.sg,official,87,https://www.elitigation.sg/
 "Supreme Court of Israel, judgments database (official, Hebrew)",,supremedecisions.court.gov.il,official,76,https://supremedecisions.court.gov.il/
 "Employment Relations Authority of New Zealand, determinations database (official)",,determinations.era.govt.nz,official,72,https://determinations.era.govt.nz/
 "Constitutional Tribunal of Peru, jurisprudence search (jurisprudencia.sedetc.gob.pe; PDF on tc.gob.pe)",,tc.gob.pe,official,62,https://tc.gob.pe/
