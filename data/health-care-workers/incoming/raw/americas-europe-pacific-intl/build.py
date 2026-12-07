@@ -4,7 +4,14 @@ COLS="id,region,country_iso2,subnational_unit,role,type,title_original,title_en,
 out=[]
 def add(region,iso,sub,role,typ,to,te,iss,date,status,url,tier,topics,occ,summ,notes):
     if te=='same': te=to
-    notes=re.sub(r"(in|via|from) Pranoto's Chrome","in a browser",notes); notes=re.sub(r"\boto's\b","Pranoto's",notes); notes=re.sub(r"\boto\b","Pranoto",notes)
+    m=re.match(r'^(\d{4}(?:-\d{2}(?:-\d{2})?)?)(.*)$',date.strip())
+    if not m:
+        if date.strip() and date.strip()!='unknown': notes=(notes+' ' if notes else '')+'Date: '+date.strip()+'.'
+        date=''
+    elif m.group(2).strip():
+        notes=(notes+' ' if notes else '')+'Date note: '+m.group(2).strip().strip('()')+'.'
+        date=m.group(1)
+    notes=re.sub(r"(in|via|from) oto's Chrome","in a browser",notes); notes=re.sub(r"\boto's\b","Pranoto's",notes); notes=re.sub(r"\boto\b","Pranoto",notes)
     out.append(dict(zip(COLS[1:],[region,iso,sub,role,typ,to,te,iss,date,status,url,tier,topics,occ,summ,notes])))
 for r in rows_intl.ROWS: add(r[0],r[1],'','international',*r[2:])
 NORTH={'GB','DE','IE','ES','FR','IT','EU','US','CA','AU','NZ'}
