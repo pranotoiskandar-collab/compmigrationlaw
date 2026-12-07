@@ -33,3 +33,11 @@ Every link goes to the body's own site. Some dates and article numbers come from
 - Brazil (8): São Paulo state law 14,946/2013 and decree 59,171/2013 (slave-like labour, ICMS registration), São Paulo city law 16,478/2016 and decree 57,533/2016 (municipal immigrant policy), Minas Gerais law 24,619/2023, Pará law 9,662/2022 and decree 5,045/2025, Paraná law 18,465/2015 (CERMA council).
 - Links found with each portal's own search (flk) or by web search; the Mexican and Brazilian pages were not opened from here, so each row's note says so.
 - Nothing official found: Argentine provinces, Nigerian states (Edo State trafficking law 2018 known only from news), Kenyan counties, South African provinces (Gauteng Township Economic Development Act 2022 known only from news).
+
+### Round 2 (2026-12-07)
+
+`laws-subnational-2026-12-07b.csv`: 12 more subnational rules, merged into `national-laws.csv` by `build/merge-incoming/laws_subnational_2026_12_07b.py`. All Unverified; texts not read.
+
+- Mexico (8): Michoacán law (2017) and regulation (2018), Zacatecas law (2018, Legislature site), Oaxaca law (2015, Legislature site) and regulation (2022), Hidalgo law (2020), Veracruz Law 680 (2018), Guanajuato law (2017). Five link to the CNDH normative database (an official federal compilation, copies current to about 2021); the note says where a later reform exists.
+- Canada (2): Saskatchewan Immigration Services Act (2024) and Quebec regulation on placement and TFW recruitment agencies (CQLR c. N-1.1, r. 0.1). Australia (2): Queensland and Victoria Labour Hire Licensing Acts. Destination context only.
+- Not added: Sonora's new Law 157 on migrants (May 2026); the Boletín Oficial sits behind a bot check. Puebla, Chiapas and other states: no official text found.
