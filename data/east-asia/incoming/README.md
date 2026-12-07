@@ -99,3 +99,30 @@ Court Decisions went from 8,868 to 9,021 entries.
   determining refugee status, revised December 2023).
 - Hong Kong: nothing new found; the Labour Department's Supplementary Labour Scheme pages have moved and the new
   address was not found.
+
+## Crawled and published 7 December 2026 (ten more rounds, Pranoto's Chrome)
+
+`build/merge-incoming/decisions_east_asia_2026_12_07b.py` and `build/merge-incoming/laws_east_asia_2026_12_07b.py`
+(both rerunnable). Court Decisions went from 10,537 to 11,570 entries (status C, listing only).
+
+- Taiwan (`raw/tw_judicial_2026-12-07b.tsv`): more full-text searches on the Judicial Yuan system (Cross-Strait Act,
+  residence, nationality, detention objections and release, visas, Immigration Act and Employment Service Act).
+  842 rows kept by cause line; routine detention extensions (續予收容, 延長收容) left out; 813 published.
+- Macau (`raw/mo_court_2026-12-07.txt`): subject searches on court.gov.mo (residence, entry bans, non-resident
+  workers, stay, illegal entry, expulsion, illegal work, immigration). The search mixes the two courts, so each
+  ruling's court was read from its own page (heading, judges' sign-off and page footer). General labour-relations
+  cases without a migration angle were left out. 127 published (Second Instance 118, Final Appeal 9).
+- Japan (`raw/jp_courts_2026-12-07b.tsv`): older Supreme Court and High Court cases on immigration, alien registration,
+  nationality and passports; 118 kept, 90 new.
+- Korea (`raw/kr_lawgokr_2026-12-07b.tsv`): law.go.kr precedents are nearly exhausted; 5 kept, 3 new.
+- Rules (`raw/ea_lower_rules_2026-12-07b.tsv` -> /east-asia/): Taiwan 23 (law.moj.gov.tw delegated rules under the
+  Employment Service Act, Immigration Act and Cross-Strait Act; laws.mol.gov.tw administrative rules), Korea 9
+  (justice ministry notices and directives on visas, refugee interpreters, D-3 trainees, F-2 residence), Japan 6
+  (e-Gov: special permanent residents act and rules, technical intern transition ordinance, detention centre
+  organisation, specified residence cards, fishing crew hours), Hong Kong 2 (FDH guidebook ID(E) 969, Security
+  Bureau action plan on trafficking and FDH protection).
+- Mongolia (`raw/cn_mn_lower_rules_2026-12-07.tsv` -> national-laws.csv): 4 government resolutions and orders on
+  residence, deportation, residence cards and naturalisation; legalinfo.mn does not show whether they are in force,
+  so each row says the status is still to be checked.
+- China: flk.npc.gov.cn gave nothing beyond the rows already listed. Hong Kong decisions: HKLII search now runs
+  behind reCAPTCHA, so no new HK rulings were collected.
