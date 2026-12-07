@@ -11,3 +11,7 @@ editor-questions.csv
 site/api/
 site/open-data/
 site/support/home-band.inc
+
+# Built at publish by tools/publish/39_clinic_drafter.py
+site/legal-clinic/drafter-data.json
+site/legal-clinic/drafter-laws.json
