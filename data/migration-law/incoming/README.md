@@ -51,3 +51,7 @@ Every link goes to the body's own site. Some dates and article numbers come from
 - Colombia (1): Bogotá Decree 600 of 2023, city migration policy 2023-2035 (SISJUR, official).
 - South Africa (1): Gauteng Township Economic Development Act 2022, secondary copy (LawLibrary); commencement to check.
 - Not found officially: Argentine provinces, Nigerian states, Kenyan counties.
+
+### Round 4 (2026-12-07)
+
+`laws-subnational-2026-12-07d.csv`: 3 rows, merged by `build/merge-incoming/laws_subnational_2026_12_07d.py`. Medellín Acuerdo 012 de 2024 (migration management policy, Gaceta Oficial 5478) and two Ecuadorian cantonal human mobility ordinances (Gualaquiza 2025, Santa Rosa 2022). Texts not opened from here. Not found with official text: Peruvian regional ordinances, Nigerian state laws, Kenyan counties. China skipped: flk.npc.gov.cn did not respond all session.
