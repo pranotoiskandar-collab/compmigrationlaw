@@ -230,6 +230,7 @@ def build_home(lang):
     popular = "".join(f'<li><button type="button" class="qbtn" data-q="{i}">{esc(q["q"])}</button></li>' for i, q in enumerate(qa[:6]))
     body = f"""<section class="hero"><h1>{esc(C.HOME['title'][lang])}</h1><p class="lede">{esc(C.HOME['lede'][lang])}</p></section>
 <div class="doors">{doors}</div>
+<figure class="sign"><img src="{rel(path, 'img/tw-sign-800.jpg')}" srcset="{rel(path, 'img/tw-sign-800.jpg')} 800w, {rel(path, 'img/tw-sign.jpg')} 1620w" sizes="(min-width:960px) 920px, 100vw" width="1620" height="210" loading="lazy" alt="{esc(C.HOME['sign_alt'][lang])}"><figcaption>{esc(C.HOME['sign_cap'][lang])} <span class="credit">Photo: IMR</span></figcaption></figure>
 <section class="ask"><h2>{esc(C.ASK['title'][lang])}</h2>
 <input id="ask" type="search" autocomplete="off" placeholder="{esc(C.ASK['placeholder'][lang])}" aria-label="{esc(C.ASK['title'][lang])}">
 <div id="ask-out" aria-live="polite"></div>
@@ -632,6 +633,7 @@ h1{font-size:clamp(30px,6vw,46px);margin:28px 0 10px}h2{font-size:clamp(22px,4vw
 .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;padding:0;list-style:none}.facts li{background:var(--panel);border-radius:12px;padding:12px}.facts b{display:block;font-size:28px;font-family:"Libre Caslon Display",Georgia,serif;font-weight:400}
 .lines{list-style:none;padding:0}.line{display:flex;gap:14px;align-items:flex-start;border-bottom:1px solid var(--rule);padding:12px 0}.line p{margin:4px 0 0;color:var(--muted)}
 .num{flex:0 0 auto;min-width:96px;text-align:center;font-weight:800;font-size:22px;padding:8px 10px;border:2px solid var(--rust);border-radius:12px;text-decoration:none}
+.sign{margin:26px 0}.sign img{width:100%;height:auto;border-radius:10px;display:block}.sign figcaption{font-size:14px;color:var(--muted,#6b5d50);margin-top:8px;line-height:1.5}.sign .credit{font-size:12px;opacity:.8}
 .plain li{margin:6px 0}.steps li{margin:8px 0}
 .short{background:#fff;border-left:4px solid var(--rust);padding:4px 16px 8px;border-radius:0 12px 12px 0}.short h2{font-size:18px;margin:10px 0 0;font-family:Figtree,sans-serif;font-weight:700}
 .helpbox{background:var(--panel);border-radius:12px;padding:4px 16px 8px;margin:20px 0}.helpbox h2{font-size:20px}

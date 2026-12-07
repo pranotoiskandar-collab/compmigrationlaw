@@ -558,6 +558,14 @@ ABOUT["office"] = {
     "en": "8F., No. 105, Sec. 2, Roosevelt Rd., Da'an Dist., Taipei 106, Taiwan<br>Contact: Wallace Yu-Jhong Huang (黃昱中), attorney, IMR Development Director, Taiwan<br>Email: <a href=\"mailto:secretariat@theimr.org\">secretariat@theimr.org</a> (please email before visiting)",
 }
 
+HOME["sign_alt"] = {"zh": "台北龍山寺捷運站地下街的指示牌，只有中文、英文和日文", "id": "Papan petunjuk di pusat belanja bawah tanah stasiun MRT Longshan Temple, Taipei, hanya dalam bahasa Mandarin, Inggris dan Jepang",
+                    "vi": "Biển chỉ dẫn ở khu mua sắm ngầm ga MRT Longshan Temple, Đài Bắc, chỉ có tiếng Trung, tiếng Anh và tiếng Nhật",
+                    "en": "Signs in the underground mall at Longshan Temple MRT station, Taipei, in Chinese, English and Japanese only"}
+HOME["sign_cap"] = {"zh": "台北龍山寺捷運站的指示牌有中文、英文和日文，卻很少有大多數移工使用的語言。本站提供中文、印尼文、越南文和英文。",
+                    "id": "Papan petunjuk di stasiun MRT Longshan Temple, Taipei, ada dalam bahasa Mandarin, Inggris dan Jepang, tetapi jarang dalam bahasa yang dipakai sebagian besar pekerja migran. Situs ini tersedia dalam bahasa Mandarin, Indonesia, Vietnam dan Inggris.",
+                    "vi": "Biển chỉ dẫn ở ga MRT Longshan Temple, Đài Bắc, có tiếng Trung, tiếng Anh và tiếng Nhật, nhưng hiếm khi có ngôn ngữ mà phần lớn lao động di trú sử dụng. Trang này có tiếng Trung, tiếng Indonesia, tiếng Việt và tiếng Anh.",
+                    "en": "Signs at Longshan Temple MRT station in Taipei come in Chinese, English and Japanese, but rarely in the languages most migrant workers speak. This site is in Chinese, Indonesian, Vietnamese and English."}
+
 # ---------------------------------------------------------------- sources (shown on every rights page footer)
 SOURCES = [
     ("Ministry of Labor: minimum wage from 1 Jan 2027 (press release, 29 Sep 2026)", "https://www.mol.gov.tw/1607/1632/1633/99195/"),
