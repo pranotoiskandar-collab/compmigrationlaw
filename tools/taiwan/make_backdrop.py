@@ -13,6 +13,8 @@ from skimage import filters, morphology, measure
 
 src, out = sys.argv[1], sys.argv[2]
 rng = np.random.default_rng(7)
+# v2 (Pranoto 2026-12-07: bolder, more detailed, more empty space)
+BOLD, NSEG, PAD = 1.5, 320, 0.16
 W = 1600
 im = ImageOps.exif_transpose(Image.open(src)).convert("RGB")
 im = im.resize((W, int(W * im.height / im.width)), Image.LANCZOS)
@@ -55,9 +57,9 @@ yb, xb = np.ogrid[:hh, :ww]
 yb = yb / hh; xb = xb / ww
 house = ((((xb - 0.48) / 0.33) ** 2 + ((yb - 0.42) / 0.42) ** 2) <= 1) & (yb > 0.04) & ~((xb < 0.29) & (yb > 0.40))          # the kiosk, not the bike rack
 gs = filters.gaussian(gm, 2.0)
-edges = feature.canny(gs, sigma=1.8, low_threshold=0.07, high_threshold=0.17) & house
+edges = feature.canny(gs, sigma=1.8, low_threshold=0.05, high_threshold=0.13) & house
 from skimage.transform import probabilistic_hough_line
-segs = probabilistic_hough_line(edges, threshold=14, line_length=30, line_gap=6, rng=3)
+segs = probabilistic_hough_line(edges, threshold=12, line_length=26, line_gap=6, rng=3)
 lines = np.zeros_like(gm)
 def stroke(p0, p1, wmax):
     (x0, y0), (x1, y1) = p0, p1
@@ -78,9 +80,9 @@ def stroke(p0, p1, wmax):
         dd = np.sqrt((sy - y) ** 2 + (sx - x) ** 2)
         lines[ya:yb_, xa:xb_] = np.maximum(lines[ya:yb_, xa:xb_], np.clip(r - dd + 0.5, 0, 1) * tone)
 segs.sort(key=lambda sg: -np.hypot(sg[1][0] - sg[0][0], sg[1][1] - sg[0][1]))
-for sg in segs[:230]:
+for sg in segs[:NSEG]:
     ln = np.hypot(sg[1][0] - sg[0][0], sg[1][1] - sg[0][1])
-    stroke(sg[0], sg[1], np.clip(ln / 32, 0.9, 4.6) * rng.uniform(0.75, 1.2))
+    stroke(sg[0], sg[1], np.clip(ln / 32, 0.9, 4.6) * BOLD * rng.uniform(0.75, 1.2))
 # 4. foliage as dabbed ink dots (點葉): blots scattered over the dark tree masses outside the house
 tree = (dark > np.quantile(dark, 0.6)) & ~house & (yb < 0.75)
 dabs = np.zeros_like(gm)
@@ -102,7 +104,9 @@ house_big = np.asarray(Image.fromarray((house * 255).astype(np.uint8)).resize((W
 lines = np.asarray(Image.fromarray((np.clip(lines, 0, 1) * 255).astype(np.uint8)).resize((W, H), Image.BICUBIC)).astype(np.float32) / 255
 streak = filters.gaussian(rng.random((H, W)), (0.7, 6.0))
 streak = (streak - streak.min()) / (np.ptp(streak) + 1e-6)
-strokes = lines * np.clip(0.3 + streak * 1.05, 0, 1)
+dabs_big = np.asarray(Image.fromarray((np.clip(dabs, 0, 1) * 255).astype(np.uint8)).resize((W, H), Image.BICUBIC)).astype(np.float32) / 255
+lines = np.maximum(lines, dabs_big * 0.9)
+strokes = lines * np.clip(0.45 + streak * 1.05, 0, 1)
 strokes = filters.gaussian(strokes, 0.7)
 wash *= 1 - 0.45 * filters.gaussian(house_big, 20)
 edge_dark = filters.sobel(wash); wash = np.clip(wash + edge_dark * 2.2, 0, 1)
@@ -117,7 +121,18 @@ amt = 1 - (1 - amt) ** 1.0
 xs = np.linspace(0, 1, W)[None, :]
 ys = np.linspace(0, 1, H)[:, None]
 fade = np.clip((1 - ys) / 0.3, 0, 1) * np.clip(ys / 0.06 + 0.4, 0, 1)
-amt *= fade * 0.62
+amt *= fade * 0.82
+# more empty paper all round: set the drawing smaller on a wider sheet, edges dissolving
+ex0 = np.linspace(0, 1, W)[None, :]; ey0 = np.linspace(0, 1, H)[:, None]
+sm = lambda v: v * v * (3 - 2 * v)
+amt *= sm(np.clip(ex0 / 0.22, 0, 1)) * sm(np.clip((1 - ex0) / 0.22, 0, 1)) * sm(np.clip(ey0 / 0.18, 0, 1))
+ph, pw = int(H * PAD), int(W * PAD)
+amt = np.pad(amt, ((ph, ph), (pw, pw)))
+H2, W2 = amt.shape
+ey = np.linspace(-1, 1, H2)[:, None]; ex = np.linspace(-1, 1, W2)[None, :]
+fibre2 = filters.gaussian(rng.random((H2, W2)), (0.4, 3.0)) - 0.5
+amt = np.clip(amt + fibre2 * 0.015, 0, 1)
+H, W = H2, W2
 rgb = paper * (1 - amt[..., None]) + ink * amt[..., None]
 out_img = Image.fromarray(np.clip(rgb, 0, 255).astype(np.uint8))
 out_img.save(f"{out}/tw-backdrop.jpg", quality=74, optimize=True, progressive=True)
