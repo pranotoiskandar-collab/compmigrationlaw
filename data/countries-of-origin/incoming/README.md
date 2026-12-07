@@ -174,3 +174,12 @@
   2018 NTT departure moratorium. Every row links to the JDIH page that shows it as in force. Nothing new on Cianjur,
   Indramayu or East Lombok; West Java JDIH refused access. Published by
   `build/merge-incoming/laws_id_jdih_regional_2026_12_05.py`.
+
+## Subnational rules (2026-12-07)
+
+`laws-subnational-2026-12-07.csv`: 9 rules made below the national level, merged into `laws-policies.csv` and `oc-data.js` by `build/merge-incoming/laws_subnational_2026_12_07.py`. All Unverified.
+
+- Philippines (4): Pangasinan Provincial Ordinance 149-2011 (OFW desk), La Union Provincial Ordinance 140-2018 (Migrants Protection Act), Quezon City Ordinance SP-2500 s. 2016 (Migrants Resource Center), Mandaluyong Ordinance 975 s. 2024 (OFW help desk; page opened). La Union and Quezon City link to official news items because the ordinance texts are not online.
+- Indonesia (2): Gresik Regency Regulation 11/2025 (migrant worker protection; JDIH Gresik blocks visitors from outside Indonesia) and Sukabumi Regency Regulation 8/2023 (manpower; migrant provisions not yet read). The other sending regencies named for this crawl (Sukabumi 2009 and 2025, Central Lombok, Kendal, Malang, Brebes, Demak, Wonosobo, Banyuwangi) are already on the site. Ponorogo Regulation 7/2021 and East Lombok Regulation 5/2021 were found only on secondary sites.
+- Pakistan (2): Sindh Women Agricultural Workers' Act 2019 (Sindh Act V of 2020) and Punjab Overseas Pakistanis Commission Act 2014. The Punjab, Sindh and Khyber Pakhtunkhwa code sites did not load from oto's Chrome, so neither page was opened.
+- India (1): Kerala Non-Resident Indians' (Keralites) Commission Act 2015 (Act 3 of 2016), India Code. Most other state Acts and rules on migrants are already on the site.
