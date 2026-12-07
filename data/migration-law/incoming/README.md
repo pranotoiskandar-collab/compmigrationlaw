@@ -41,3 +41,13 @@ Every link goes to the body's own site. Some dates and article numbers come from
 - Mexico (8): Michoacán law (2017) and regulation (2018), Zacatecas law (2018, Legislature site), Oaxaca law (2015, Legislature site) and regulation (2022), Hidalgo law (2020), Veracruz Law 680 (2018), Guanajuato law (2017). Five link to the CNDH normative database (an official federal compilation, copies current to about 2021); the note says where a later reform exists.
 - Canada (2): Saskatchewan Immigration Services Act (2024) and Quebec regulation on placement and TFW recruitment agencies (CQLR c. N-1.1, r. 0.1). Australia (2): Queensland and Victoria Labour Hire Licensing Acts. Destination context only.
 - Not added: Sonora's new Law 157 on migrants (May 2026); the Boletín Oficial sits behind a bot check. Puebla, Chiapas and other states: no official text found.
+
+### Round 3 (2026-12-07)
+
+`laws-subnational-2026-12-07c.csv`: 54 rules (53 new; one Kizilsu row was already in), merged into `national-laws.csv` by `build/merge-incoming/laws_subnational_2026_12_07c.py`. All Unverified; texts not read. Global South first.
+
+- China (48): local regulations in force from flk.npc.gov.cn on labour security inspection (21), the human resources market, that is job placement and recruitment agencies (20), labour dispute mediation and arbitration (4), Qianxinan relief for injured rural migrant workers, Kizilsu wage arrears and Anhui platform workers. Titles translated by IMR; dates are those of the version in force.
+- Brazil (4): Paraíba Law 13,257/2024 and Rio Grande do Norte LC 729/2023 (state migrant policies), Ceará Decree 36,824/2025 and Florianópolis Law 10,735/2020. The last two link to secondary compilations (Legisweb, Leis Municipais) and say so.
+- Colombia (1): Bogotá Decree 600 of 2023, city migration policy 2023-2035 (SISJUR, official).
+- South Africa (1): Gauteng Township Economic Development Act 2022, secondary copy (LawLibrary); commencement to check.
+- Not found officially: Argentine provinces, Nigerian states, Kenyan counties.

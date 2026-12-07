@@ -183,3 +183,13 @@
 - Indonesia (2): Gresik Regency Regulation 11/2025 (migrant worker protection; JDIH Gresik blocks visitors from outside Indonesia) and Sukabumi Regency Regulation 8/2023 (manpower; migrant provisions not yet read). The other sending regencies named for this crawl (Sukabumi 2009 and 2025, Central Lombok, Kendal, Malang, Brebes, Demak, Wonosobo, Banyuwangi) are already on the site. Ponorogo Regulation 7/2021 and East Lombok Regulation 5/2021 were found only on secondary sites.
 - Pakistan (2): Sindh Women Agricultural Workers' Act 2019 (Sindh Act V of 2020) and Punjab Overseas Pakistanis Commission Act 2014. The Punjab, Sindh and Khyber Pakhtunkhwa code sites did not load from oto's Chrome, so neither page was opened.
 - India (1): Kerala Non-Resident Indians' (Keralites) Commission Act 2015 (Act 3 of 2016), India Code. Most other state Acts and rules on migrants are already on the site.
+
+### Subnational round 3 (2026-12-07)
+
+`laws-subnational-2026-12-07c.csv`: 56 rows, merged by `build/merge-incoming/laws_subnational_2026_12_07c.py` into `laws-policies.csv` and `oc-data.js`. Topics carry "(added 2026-12-07, unverified)".
+
+- Vietnam (23): provincial People's Council resolutions and People's Committee decisions on support for workers going abroad under contract (loans, training, fees), from the national legal database vbpl.vn (local documents, title search). Only rules still in force and running into 2026 or later. After the 2025 province mergers some issuing provinces now sit inside larger ones (Bến Tre in Vĩnh Long, Hòa Bình in Phú Thọ, Yên Bái in Lào Cai); the note says so.
+- Indonesia (21): provincial and regency regulations from peraturan.bpk.go.id whose BPK summary mentions migrant workers and that are not marked repealed, e.g. Sampang 3/2026, Cianjur 14/2025, Pamekasan 7/2025, East Java Perda 4/2016, Pergub 17/2017 and 24/2018, Tuban Perbup 39/2021. Older rules likely replaced (Cianjur 1/2012, Sukabumi 13/2005, Jembrana 4/2013) were left out.
+- Pakistan (7): Sindh Domestic Workers Welfare Act 2026, Home Based Workers Act 2018, Bonded Labour System (Abolition) Act 2015, Minimum Wages Act 2015, Payment of Wages Act 2015 (sindhlaws.gov.pk PDFs); Khyber Pakhtunkhwa Bonded Labour Act 2015; Punjab Domestic Workers Act 2019 (Assembly bill page; the Punjab code site did not load).
+- Philippines (5): Pangasinan municipal anti-trafficking ordinances (San Nicolas, Rosales, Sison, Pozorrubio, Urbiztondo), linked to the Provincial Board issuance pages that review them.
+- Not found online: Thai provincial border-worker announcements, Telangana Gulf ex-gratia orders, Nepali provincial rules on foreign employment.
