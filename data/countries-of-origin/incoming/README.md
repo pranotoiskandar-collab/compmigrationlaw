@@ -193,3 +193,11 @@
 - Pakistan (7): Sindh Domestic Workers Welfare Act 2026, Home Based Workers Act 2018, Bonded Labour System (Abolition) Act 2015, Minimum Wages Act 2015, Payment of Wages Act 2015 (sindhlaws.gov.pk PDFs); Khyber Pakhtunkhwa Bonded Labour Act 2015; Punjab Domestic Workers Act 2019 (Assembly bill page; the Punjab code site did not load).
 - Philippines (5): Pangasinan municipal anti-trafficking ordinances (San Nicolas, Rosales, Sison, Pozorrubio, Urbiztondo), linked to the Provincial Board issuance pages that review them.
 - Not found online: Thai provincial border-worker announcements, Telangana Gulf ex-gratia orders, Nepali provincial rules on foreign employment.
+
+### Subnational and implementing rules, round 4 (2026-12-07)
+
+`laws-subnational-2026-12-07d.csv`: 54 rows, merged by `build/merge-incoming/laws_subnational_2026_12_07d.py`. Topics carry "(added 2026-12-07, unverified)".
+
+- Vietnam (39), vbpl.vn local documents, shown as in force: 25 provincial and city decisions delegating work permit procedures for foreign workers after Decree 219/2025/ND-CP, 4 coordination regulations on managing foreign workers (Hanoi, Hai Phong, Da Nang, Bac Ninh), 7 People's Council resolutions on work permit fees (2025-2026), Hai Phong's free trade zone skilled-worker criteria, and 3 rules on support for trafficking victims (two made under the old Decree 09/2013; the note says to check).
+- Indonesia (14), peraturan.bpk.go.id: recent provincial and regency manpower regulations whose abstract covers migrant or foreign workers (East Kalimantan, Lampung, West Nusa Tenggara, North Kalimantan, Central Lombok, Palangka Raya, Hulu Sungai Selatan, Banyumas, Bekasi), Konawe's foreign worker health screening rule, and four local-hiring regulations (Nunukan, Malinau, Kutai Kartanegara, Bengkalis). Separate perda on foreign worker permit fees (2016-2023) were left out: Law 1/2022 moved all local levies into one consolidated perda per region.
+- India (1): Occupational Safety, Health and Working Conditions (Central) Rules, 2026 (national implementing rules; labour.gov.in PDF, not opened). The Labour Codes took effect on 21 Nov 2025; state rules under them replace the state Inter-State Migrant Workmen Rules already on the site, which should be checked. Most state OSH rules found were drafts or on sites that did not load.
