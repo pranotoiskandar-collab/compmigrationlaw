@@ -1,6 +1,6 @@
 """Publish the East Asia crawl of 4 December 2026 as unverified Court Decisions entries (status C).
 
-Usage: python3 build/merge-incoming/decisions_east_asia_2026_12_04.py SITE OUT.json
+Usage: python3 build/merge-incoming/decisions_east_asia_2026_12_04.py SITE OUT.json [--with-cfi]
 Reads   data/east-asia/incoming/raw/jp_courts_2026-12-04.tsv     (Japan, courts.go.jp, 20 search terms; 253 rows)
         data/east-asia/incoming/raw/kr_lawgokr_2026-12-04.tsv     (Korea, law.go.kr precedents, 11 terms; 79 rows)
         data/east-asia/incoming/raw/tw_judicial_2026-12-04.tsv    (Taiwan, Judicial Yuan, nationality/residence/
@@ -16,7 +16,8 @@ Listing only: nobody has read these judgments. The topic line comes from the cou
 (案由). The coding (issues, situations, branch) is a first guess from that line for the checkers. Rows already on the
 site (same link, same citation, or the same era/year/number for Japan and Korea) are skipped, so the script is safe
 to rerun. Hong Kong Court of First Instance rows (3,627, nearly all leave refusals in non-refoulement judicial
-reviews) are not published here.
+reviews) were held back on 4 December; on 5 December oto chose to publish them in a later PR, which runs this
+script again with --with-cfi on the merged data (everything already on the site is skipped).
 """
 import csv, json, re, sys, urllib.parse
 from collections import Counter
@@ -203,6 +204,8 @@ for r in csv.DictReader(open(INC / "raw/tw_judicial_2026-12-04.tsv", encoding="u
 HK_TITLE = re.compile(r"TORTURE CLAIMS|NON-REFOULEMENT|DIRECTOR OF IMMIGRATION|IMMIGRATION|REGISTRATION OF PERSONS|"
                       r"COMMISSIONER FOR LABOUR|入境|酷刑", re.I)
 HK_LEVEL = {"Court of Appeal": "appeal", "Court of Final Appeal": "apex", "District Court": "first"}
+if "--with-cfi" in sys.argv:  # 5 Dec 2026: oto chose to publish the Court of First Instance rows too
+    HK_LEVEL["Court of First Instance"] = "first"
 links = {(r["case_no"], r["date"]): r["official_link"] for r in csv.DictReader(open(INC / "hk-official-links-2026-12-02.csv", encoding="utf-8"))
          if r["official_link"]}
 links_by_hklii = {r["hklii_url"].rstrip("/"): r["official_link"] for r in csv.DictReader(open(INC / "hk-official-links-2026-12-02.csv", encoding="utf-8"))
