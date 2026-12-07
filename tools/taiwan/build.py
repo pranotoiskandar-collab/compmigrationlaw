@@ -153,7 +153,32 @@ document.querySelectorAll('[data-print]').forEach(function(b){{b.addEventListene
 """
 
 
+CENTER_URL = "https://fw.wda.gov.tw/wda-employer/home/consultation"
+_CENTER_RE = re.compile("(" + "|".join(map(re.escape, [
+    "外籍勞工諮詢服務中心", "縣市勞工局", "pusat konsultasi pekerja asing", "dinas tenaga kerja setempat",
+    "Foreign Workers Consultation Service Center", "local labor bureau",
+    "Trung tâm Dịch vụ Tư vấn Lao động Nước ngoài", "Cục Lao động địa phương"])) + ")")
+
+
+def link_centers(html_text):
+    """Link every mention of the local labor bureau / consultation centre to the official list (no hotline numbers)."""
+    head, sep, rest = html_text.partition("<body")
+    out, skip = [], 0
+    for part in re.split(r"(<[^>]+>)", rest):
+        if part.startswith("<"):
+            t = re.match(r"</?\s*([a-zA-Z0-9]+)", part)
+            if t and t.group(1).lower() in ("a", "script", "style", "title", "button", "textarea", "option"):
+                skip += -1 if part.startswith("</") else (0 if part.endswith("/>") else 1)
+            out.append(part)
+        elif skip <= 0 and part.strip():
+            out.append(_CENTER_RE.sub(lambda m: f'<a href="{CENTER_URL}" rel="noopener">{m.group(1)}</a>', part))
+        else:
+            out.append(part)
+    return head + sep + "".join(out)
+
+
 def write(path, text):
+    text = link_centers(text)
     f = OUT / path / "index.html"
     f.parent.mkdir(parents=True, exist_ok=True)
     f.write_text(text, encoding="utf-8")
@@ -226,7 +251,7 @@ document.querySelectorAll('.qbtn').forEach(function(b){{b.addEventListener('clic
 def build_help(lang):
     path = f"{lang}/help/"
     lines = "".join(
-        f'<li class="line"><a class="num" href="tel:{x["tel"]}">{esc(x["num"])}</a><div><b>{esc(x["name"][lang])}</b><p>{esc(x["d"][lang])}</p></div></li>'
+        f'<li class="line"><a class="num" href="{("tel:" + x["tel"]) if "tel" in x else x["url"]}">{esc(x["num"])}</a><div><b>{esc(x["name"][lang])}</b><p>{esc(x["d"][lang])}</p></div></li>'
         for x in C.HELP["lines"])
     more = "".join(f"<li>{m[lang]}</li>" for m in C.HELP["more"])
     body = f"""<h1>{esc(C.HELP['title'][lang])}</h1><p class="lede">{esc(C.HELP['lede'][lang])}</p>
