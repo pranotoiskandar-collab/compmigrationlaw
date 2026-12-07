@@ -140,6 +140,7 @@ def page(lang, path, title, body, desc=""):
 </main>
 <footer class="ft"><div class="wrap">
 <p>{C.UI['footer'][lang]}</p>
+<p>{esc(C.UI['office'][lang])}</p>
 <p>{esc(C.UI['credit'][lang])} · <a href="{MAIN}/">{esc(C.UI['back_main'][lang])}</a></p>
 </div></footer>
 <script>
@@ -203,7 +204,6 @@ def build_home(lang):
     qa_json = json.dumps(qa, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     popular = "".join(f'<li><button type="button" class="qbtn" data-q="{i}">{esc(q["q"])}</button></li>' for i, q in enumerate(qa[:6]))
     body = f"""<section class="hero"><h1>{esc(C.HOME['title'][lang])}</h1><p class="lede">{esc(C.HOME['lede'][lang])}</p></section>
-<a class="call1955" href="tel:1955"><b>1955</b><span>{esc(C.HELP['lines'][0]['name'][lang])}</span></a>
 <div class="doors">{doors}</div>
 <section class="ask"><h2>{esc(C.ASK['title'][lang])}</h2>
 <input id="ask" type="search" autocomplete="off" placeholder="{esc(C.ASK['placeholder'][lang])}" aria-label="{esc(C.ASK['title'][lang])}">
@@ -553,7 +553,7 @@ def build_about(lang):
     path = f"{lang}/about/"
     paras = "".join(f"<p>{x}</p>" for x in C.ABOUT["body"][lang])
     more = "".join(f'<a class="card" href="{rel(path, lang + "/" + p)}"><b>{esc(n[lang])}</b></a>' for p, n in (("ngos/", C.NGOS["title"]), ("officials/", C.OFFICIALS["title"])))
-    body = f'<h1>{esc(C.ABOUT["title"][lang])}</h1><div class="prose">{paras}</div><h2>{esc(C.UI["more_for"][lang])}</h2><div class="cards">{more}</div>'
+    body = f'<h1>{esc(C.ABOUT["title"][lang])}</h1><div class="prose">{paras}</div><h2>{esc(C.ABOUT["office_h"][lang])}</h2><address class="prose" style="font-style:normal"><p>{C.ABOUT["office"][lang]}</p></address><h2>{esc(C.UI["more_for"][lang])}</h2><div class="cards">{more}</div>'
     write(path, page(lang, path, C.ABOUT["title"][lang], body))
 
 
@@ -600,8 +600,6 @@ h1{font-size:clamp(30px,6vw,46px);margin:28px 0 10px}h2{font-size:clamp(22px,4vw
 @media (min-width:760px){.hero{min-height:420px}.hero::before{opacity:.9;background-image:url(img/tw-backdrop.jpg);background-position:calc(100% + 70px) 56%;background-size:auto 128%;-webkit-mask-image:radial-gradient(ellipse 62% 85% at 74% 52%,#000 55%,transparent 100%);mask-image:radial-gradient(ellipse 62% 85% at 74% 52%,#000 55%,transparent 100%)}.hero h1,.hero .lede{max-width:54%}}
 @media print{.hero::before{display:none}}
 .meta{color:var(--muted);font-size:14px}
-.call1955{display:flex;gap:14px;align-items:center;border:2px solid var(--rust);border-radius:14px;padding:12px 16px;text-decoration:none;color:var(--ink);background:#fff;margin:18px 0}
-.call1955 b{font-size:34px;color:var(--rust);font-family:Figtree,sans-serif}
 .doors,.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:16px 0}
 .door,.card{display:flex;flex-direction:column;gap:6px;padding:16px;border:1px solid var(--ink);border-radius:14px;text-decoration:none;color:var(--ink);background:#fff}
 .door b,.card b{font-size:19px}.door span,.card span{color:var(--muted);font-size:15px}.door:hover,.card:hover{background:var(--panel)}
