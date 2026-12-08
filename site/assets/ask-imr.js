@@ -530,6 +530,9 @@
       });
     });
     if (found.employer && /majikan/.test(n) && !/rumah tangga|prt|pembantu/.test(n)) delete found.domestic;
+    // On a tie, what happened ("not paid", "discrimination") comes before the kind of work ("maid",
+    // "fishing boat"): "maid not paid" is about wages.
+    ['domestic', 'farm', 'fishing'].forEach(function (k) { if (found[k]) found[k] -= 0.5; });
     return Object.keys(found).sort(function (a, b) { return found[b] - found[a]; });
   }
   // Words too common to say what a question is about.
