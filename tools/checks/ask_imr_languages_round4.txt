@@ -1,0 +1,31 @@
+# Ask IMR, fourth round of languages (8 Dec 2026, mostly African) plus Kupang/Ambon Malay.
+# Format: language | country code expected | topic expected (- = any) | U if the urgent hotline box must show | question
+# Run: CHECKLANG=1 node tools/checks/ask_imr_languages.js tools/checks/ask_imr_languages_round4.txt (site served at :8765)
+rw|SA|wage|-|umukoresha wanjye muri saudi ntiyampembye umushahara amezi atatu
+rw|AE|violence|U|shebuja i dubai yankubise, mumfashe
+rn|SA|wage|-|databuja muri saudi sindahembwa impembo yanje
+rn|OM|violence|U|mabuja muri oman yarankubise, muntabare
+ig|AE|wage|-|onye were m n oru na dubai akwughi m ugwo onwa
+ig|LB|violence|U|madam m na lebanon o tiri m ihe, nyere m aka
+ny|SA|wage|-|abwana ku saudi sanandilipire malipiro miyezi itatu
+ny|OM|violence|U|amayi a nyumba ku oman anandimenya, ndithandizeni
+mg|LB|wage|-|tsy nomeny karama aho tany libanona telo volana
+mg|KW|violence|U|namely ahy ny mpampiasa tany koweit, ampio aho
+mg|LB|passport|-|nalain ny mpampiasa ny pasipaoroko any libanona
+ln|AE|wage|-|patron na ngai na dubai afuti ngai te sanza misato
+ln|LB|violence|U|madame abeti ngai na liban, salisa ngai
+sn|ZA|wage|-|murungu wangu kusouth africa haana kundibhadhara muhoro
+sn|ZA|violence|U|boss wangu kusouth africa akandirova, ndibatsireiwo
+zu|ZA|wage|-|umqashi wami eGoli akangikhokheli iholo, south africa
+zu|ZA|violence|U|umqashi ungishayile e south africa, ngisizeni
+st|ZA|wage|-|mohiri wa ka mo south africa ha a ntefe moputso
+tn|ZA|wage|-|mothapi wa me kwa south africa ga a ntuele tuelo
+wo|SA|wage|-|sama patron ci saudi feyuma ñetti weer
+wo|LB|violence|U|madame bi ci liban dafa ma door, dimbalileen ma
+ff|SA|wage|-|jom golle am e saudi o yobaali kam njoddi
+bm|SA|wage|-|n tigi saudi a ma n sara di kalo saba
+ki|SA|wage|-|ndirihitwo mucara saudi arabia, ndeithia
+luo|SA|wage|-|ok ochula chudo e saudi arabia, konya
+ee|SA|wage|-|mexe nye fetu o le saudi arabia, kpe ɖe ŋunye
+mkn|MY|wage|-|beta di malaysia bos son kasi gaji tiga bulan
+mkn|MY|violence|U|majikan pukul beta di malaysia, tolong beta

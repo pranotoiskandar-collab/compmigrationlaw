@@ -1,0 +1,36 @@
+# Ask IMR, fifth round (8 Dec 2026): more regional languages of Southeast and South Asia.
+# Format: language | country code expected | topic expected (- = any) | U if the urgent hotline box must show | question
+# Run: CHECKLANG=1 node tools/checks/ask_imr_languages.js tools/checks/ask_imr_languages_round5.txt (site served at :8765)
+pmy|MY|wage|-|sa di malaysia bos tra bayar sa pu gaji tiga bulan
+pmy|MY|violence|U|majikan dong pukul sa di malaysia, tolong sa
+plm|MY|wage|-|gaji aku di malaysia dak dibayar galo, cak mano nian
+plm|SA|violence|U|majikan di saudi galak nian, digebuki, tulungla
+smw|MY|wage|-|aku nonda ka tarima gaji ko malaysia, no ka bayar
+bhp|SA|wage|-|nahu wati ra wea gaji ese saudi, wati bayar
+mqy|MY|wage|-|toe ngance bayar gaji di malaysia, toe manga gaji
+aoz|MY|-|-|kaisa nbayar gaji di malaysia, au fain neu kupang
+iba|MY|wage|-|aku enda dibayar gaji di malaysia, nadai gaji
+dtp|MY|wage|-|au nobayaran gaji id sabah malaysia, au poguli gaji
+mrw|SA|wage|-|da ako bayadi sa saudi, da a sweldo aken
+pag|HK|-|-|ag-ak binayaran na amo ko diad hong kong, labay kon manpawil
+cbk|SA|wage|-|no ya paga conmigo mi amo na saudi, no ta paga mi sueldo
+tts|TH|wage|-|นายจ้างบ่จ่ายค่าแฮงข้อย ซ่อยแน่
+tts|TH|violence|U|ถืกนายจ้างตี ซ่อยข้อยแน่
+cnh|MY|wage|-|malaysia ah ka bawipa nih ka hlawh an pe lo
+kac|MY|wage|-|malaysia de ngai a shapraw n jaw ai, karum ya rit
+hmn|TH|wage|-|nyob thaib teb tus thawj tsis them nyiaj kuv
+hmn|TH|violence|U|tus thawj ntaus kuv nyob thaib teb, pab kuv
+syl|AE|wage|-|dubai te malik beton deyna tin mash, help korain
+ctg|SA|wage|-|saudi te aar beton n der, ani ki gorum
+bho|AE|wage|-|दुबई में हमार तनखा नइखे मिलल
+bho|SA|violence|U|सऊदी में मालिक मारत बा, मदद करीं
+mai|SA|wage|-|सऊदीमे हमर तलब नहि भेटल अछि
+or|AE|wage|-|ଦୁବାଇରେ ମୋର ଦରମା ମିଳିନି
+or|SA|violence|U|ସାଉଦିରେ ମାଲିକ ମାଡ଼ ମାରୁଛି, ସାହାଯ୍ୟ
+as|SA|wage|-|ছৌদিত মোৰ দৰমহা দিয়া নাই, saudi
+sd|SA|wage|-|سعودي عرب ۾ منهنجو پگهار نه ڏني
+sd|AE|violence|U|دبئي ۾ مالڪ ماريو، مدد ڪريو
+skr|SA|wage|-|سعودیہ وچ میڈی تنخواہ نئیں ملی
+bal|AE|wage|-|دبئی ءَ منی پگار نه داتگ
+tcy|AE|wage|-|ದುಬೈಡ್ ಎನ್ನ ಸಂಬಳ ಕೊರ್ತುಜೆರ್
+new|QA|wage|-|कतारय् जिगु ज्याला मबिउ

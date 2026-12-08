@@ -1,0 +1,37 @@
+# Ask IMR full answer frames (8 Dec 2026): these languages get headings and topics in their own language.
+# Run: CHECKFRAME=1 node tools/checks/ask_imr_languages.js tools/checks/ask_imr_frames.txt (site served at :8765)
+sw|SA|passport|-|bosi amechukua pasipoti yangu hapa Saudi
+sw|QA|wage|-|sijalipwa mshahara miezi miwili Qatar
+am|LB|wage|-|በሊባኖስ አሰሪዬ ደሞዜን አልከፈለችኝም
+am|SA|violence|U|በሳውዲ አሰሪዬ ትደበድበኛለች እርዱኝ
+so|SA|wage|-|Sacuudiga mushaharka lama i siin
+so|AE|violence|U|Imaaraadka shaqo bixiyaha ayaa i garaacay, i caawiya
+om|SA|wage|-|Saawudii keessatti mindaan naaf hin kaffalamne
+om|LB|violence|U|Libaanos keessatti maadaam na rukutti, na gargaaraa
+ti|SA|wage|-|ኣብ ሳዑዲ ደሞዝ ኣይከፈለንን
+ti|LB|violence|U|ኣብ ሊባኖስ ማዳም ትወቕዓኒ ሓግዙኒ
+ha|SA|wage|-|a saudiyya ba a biya ni albashi wata uku
+ha|SA|passport|-|maigida ya karbe fasfona a saudiyya
+yo|AE|wage|-|oga mi ni dubai ko san owo osu mi fun osu meta
+yo|SA|violence|U|madam mi ni saudi n lu mi, e ran mi lowo
+lg|SA|wage|-|mukama wange e saudia tansasula musaala emyezi esatu
+lg|SA|passport|-|mukozesa yatwala paasipooti yange e saudi arabia
+fr|LB|wage|-|au Liban mon employeur ne me paie pas mon salaire
+fr|SA|passport|-|en Arabie saoudite mon employeur a pris mon passeport
+pt|BR|wage|-|meu patrão não pagou meu salário no Brasil
+hi|SA|wage|-|सऊदी में मालिक ने मेरी तनख्वाह नहीं दी
+hi|AE|passport|-|दुबई में मेरा पासपोर्ट मालिक ने रख लिया है
+my|TH|wage|-|ထိုင်းမှာ အလုပ်ရှင်က လစာမပေးဘူး
+my|MY|passport|-|မလေးရှားမှာ ပတ်စပို့ကို အလုပ်ရှင်က သိမ်းထားတယ်
+th|IL|wage|-|ทำงานที่อิสราเอล นายจ้างค้างค่าจ้าง
+th|TW|employer|-|อยากเปลี่ยนนายจ้างที่ไต้หวันทำได้ไหม
+km|TH|wage|-|ថៅកែមិនបើកប្រាក់ខែឱ្យខ្ញុំនៅថៃ
+km|MY|passport|-|ថៅកែយកលិខិតឆ្លងដែនខ្ញុំនៅម៉ាឡេស៊ី
+si|KW|return|-|කුවේට් වල ඉඳන් ලංකාවට එන්න ඕනේ, මැඩම් යවන්නේ නැහැ
+si|SA|wage|-|සෞදියේ මාස හතරක පඩි නැහැ
+ta|SG|wage|-|சிங்கப்பூரில் என் சம்பளம் கொடுக்கவில்லை
+ta|MY|passport|-|மலேசியாவில் முதலாளி என் கடவுச்சீட்டை வைத்திருக்கிறார்
+ceb|SA|wage|-|wala gibayran akong sweldo sa akong amo sa Saudi
+ceb|KW|violence|U|gibunalan ko sa akong amo diri sa Kuwait, tabang
+es|ES|wage|-|mi patron no me paga el salario en España
+es|MX|-|-|me deportaron de mexico, mi patron no me pago
