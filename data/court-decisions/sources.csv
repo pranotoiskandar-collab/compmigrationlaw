@@ -1,6 +1,6 @@
 database,run_by,site,kind,decisions_linked,home
 Judicial Yuan Law and Regulations Retrieving System (judgment.judicial.gov.tw),,judgment.judicial.gov.tw,official,3662,https://judgment.judicial.gov.tw/
-Supreme Court E-Library,Supreme Court of the Philippines,elibrary.judiciary.gov.ph,official,945,https://elibrary.judiciary.gov.ph/
+Supreme Court E-Library,Supreme Court of the Philippines,elibrary.judiciary.gov.ph,official,1008,https://elibrary.judiciary.gov.ph/
 "Hong Kong Judiciary, Legal Reference System (legalref.judiciary.hk)",,legalref.judiciary.hk,official,812,https://legalref.judiciary.hk/
 Courts in Japan,Supreme Court of Japan,courts.go.jp,official,560,https://www.courts.go.jp/
 PacLII,Pacific Islands Legal Information Institute,paclii.org,legaldb,488,http://www.paclii.org/
@@ -20,12 +20,12 @@ eLitigation,Supreme Court of Singapore,elitigation.sg,official,159,https://www.e
 "Nepal Kanoon Patrika, Supreme Court of Nepal (nkp.gov.np)",,nkp.gov.np,official,145,https://nkp.gov.np/
 LII (judiciary partnership),,zimlii.org,official,134,https://zimlii.org/
 "Supreme Judicial Council of Bahrain, Court of Cassation rulings (official, Arabic)",,ahkam.sjc.bh,official,131,https://ahkam.sjc.bh/
+"Supreme Court of Israel, judgments database (official, Hebrew)",,supremedecisions.court.gov.il,official,118,https://supremedecisions.court.gov.il/
 "Constitutional Court of Türkiye, decisions database (official, Turkish)",,kararlarbilgibankasi.anayasa.gov.tr,official,115,https://kararlarbilgibankasi.anayasa.gov.tr/
 Nepal Kanoon Patrika (nkp.gov.np),,nkp.gov.np,official,110,https://nkp.gov.np/
 Federal Court / Federal Court of Appeal / Tax Court decisions (decisions.fct-cf.gc.ca),,decisions.fct-cf.gc.ca,official,104,https://decisions.fct-cf.gc.ca/
 TanzLII (Tanzania),Laws.Africa with the judiciary,tanzlii.org,legaldb,98,https://tanzlii.org/
 "Singapore Courts, judgments (elitigation.sg)",,www.elitigation.sg,official,92,https://www.elitigation.sg/
-"Supreme Court of Israel, judgments database (official, Hebrew)",,supremedecisions.court.gov.il,official,76,https://supremedecisions.court.gov.il/
 Bahrain Court of Cassation rulings (ahkam.sjc.bh),,ahkam.sjc.bh,official,73,https://ahkam.sjc.bh/
 "Employment Relations Authority of New Zealand, determinations database (official)",,determinations.era.govt.nz,official,72,https://determinations.era.govt.nz/
 "Constitutional Tribunal of Peru, jurisprudence search (jurisprudencia.sedetc.gob.pe; PDF on tc.gob.pe)",,tc.gob.pe,official,62,https://tc.gob.pe/

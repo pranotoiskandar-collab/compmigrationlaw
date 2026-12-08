@@ -4,7 +4,7 @@ labour trafficking, broker fees, harbouring of workers without permits, domestic
 legal services, domestic work, passports and absconding reports (Bahrain). Unverified Court Decisions entries (status C).
 
 Usage: python3 build/merge-incoming/decisions_themes_2026_12_08.py SITE OUT.json
-Reads  data/court-decisions/incoming/themes-2026-12-08/{tw_judicial,kr_lawgokr,jp_courts,sg_elitigation,bh_cassation}.tsv
+Reads  data/court-decisions/incoming/themes-2026-12-08/{tw_judicial,kr_lawgokr,jp_courts,sg_elitigation,bh_cassation,ph_elibrary,il_supreme}.tsv
        (each row has a "kind" column, mapped below to issue and situation codes, and a short English topic).
 Writes OUT.json for patch_site_decisions.py.
 
@@ -81,8 +81,14 @@ K = {"pregnancy": (["pregnancy", "criminal"], ["health"], [3]),
      "fishing": (["wages", "forced", "recruitment"], ["wages"], [3]),
      "irregular": (["work permission", "punish"], ["employer"], [3]),
      "passport": (["abuse", "contract"], ["passport"], [3]),
-     "absconding": (["mobility", "work permission"], ["employer"], [3])}
-SECTOR = {"agriculture": "agriculture (foreign trainee scheme)", "trainee-crime": "technical intern training (sector not specified)",
+     "absconding": (["mobility", "work permission"], ["employer"], [3]),
+     "illegal-recruitment": (["recruitment", "criminal", "fees"], ["fees"], [1]),
+     "ofw-dismissal": (["dismissal", "contract", "wages"], ["dismissed"], [3]),
+     "seafarer-death": (["injury", "death", "welfare"], ["injury"], [3]),
+     "vote": (["vote", "nationality"], [], [5]),
+     "caregiver": (["wages", "contract", "work permission"], ["employer"], [3]),
+     "employer-crime": (["work permission", "punish", "criminal"], ["employer"], [3])}
+SECTOR = {"caregiver": "care work (live-in caregivers)", "employer-crime": "work, sector not specified", "agriculture": "agriculture (foreign trainee scheme)", "trainee-crime": "technical intern training (sector not specified)",
           "sexual": "domestic and care work", "fishing": "fishing", "domestic": "domestic work"}
 
 
@@ -190,6 +196,27 @@ for r in (rows("bh_cassation.tsv") if (INC / "bh_cassation.tsv").exists() else [
                      branch="criminal" if typ == "criminal" else "private",
                      plain=f"Listing only; the Court's legal principle was read, not the full ruling. Subject: {r['topic']}.",
                      src=[{"t": "Bahrain Court of Cassation rulings (ahkam.sjc.bh)", "u": "https://ahkam.sjc.bh/"}]))
+
+# ---------- Philippines (Supreme Court E-Library) ----------
+from urllib.parse import quote
+for r in (rows("ph_elibrary.tsv") if (INC / "ph_elibrary.tsv").exists() else []):
+    kind = r["kind"]
+    pdf = r["pdf"]
+    url = ("https://elibrary.judiciary.gov.ph" + quote(pdf, safe="/%,")) if "&" not in pdf else "https://elibrary.judiciary.gov.ph/"
+    out.append(entry(kind, id="c-ph-" + slug(r["cite"]), name=r["name"], court="Supreme Court of the Philippines", cc="PH",
+                     level="apex", forum="origin" if kind not in ("permit",) else "destination",
+                     date=r["date"], cite=r["cite"], branch=r["branch"],
+                     sector="seafaring" if kind == "seafarer-death" or "seafarer" in r["topic"] else SECTOR.get(kind, ""),
+                     plain=f"Listing only; decision not read in full. Subject: {r['topic']}.",
+                     src=[{"t": "Supreme Court E-Library (elibrary.judiciary.gov.ph), Philippine Reports PDF", "u": url}]))
+
+# ---------- Israel (Supreme Court judgments database) ----------
+for r in (rows("il_supreme.tsv") if (INC / "il_supreme.tsv").exists() else []):
+    kind = r["kind"]
+    out.append(entry(kind, id="c-l-il-" + slug(r["cite"]), name=r["name"], court=r["court"], cc="IL", region="mideast",
+                     level="apex", date=r["date"], cite=r["cite"], branch=r["branch"], sector=SECTOR.get(kind, ""),
+                     plain=f"Listing only; judgment not read in full. Subject: {r['topic']}.",
+                     src=[{"t": "Supreme Court of Israel, judgments database (official, Hebrew)", "u": r["url"]}]))
 
 # ---------- de-duplicate ----------
 kept, skipped = [], Counter()
