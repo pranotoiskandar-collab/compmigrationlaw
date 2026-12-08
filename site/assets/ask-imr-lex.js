@@ -90,7 +90,7 @@ window.ASK_IMR_LEX = {
   ],
   langs: {
     // ---------- Indonesian regional languages ----------
-    jv: {name: 'Basa Jawa', words: [
+    jv: {name: 'Basa Jawa', words: [['died', 'seda, tilar donya'], 
       ['salary', 'gajiku, bayaranku, bayarane, opah, blanjan'], ['unpaid', 'durung dibayar, ora dibayar, dereng dipun bayar, mboten dipun bayar, during dibayar'],
       ['ditahan', 'dipun tahan, dicekel'], ['employer', 'juraganku, bendara, ndara'],
       ['afraid', 'wedi, ajrih'], ['beaten', 'nabok, nggebuki, ngantemi, napuk, digebuki, digebugi, diantemi, dijotos, ditabok, ditapuk, dikaplok, disabet, dipenthung, dipateni'], ['help me', 'tulung, tulungi, tulungana, tulungen, nyuwun tulung'],
@@ -99,7 +99,7 @@ window.ASK_IMR_LEX = {
       ['sick', 'lara, gerah, mriang, ora diobati'], ['fired', 'dilereni, dileren, diusir, dikon lungo'], ['ran away', 'minggat, mlayu'],
       ['locked', 'dikunci neng omah, dikurung, disekap'], ['no food', 'ora diwenehi mangan, ora dipangani, ora oleh mangan, kaliren'],
       ['debt', 'utangan'], ['my', 'aku, kula, kulo, aku iki'], ['work', 'nyambut gawe, kerjo, makarya']]},
-    su: {name: 'Basa Sunda', words: [
+    su: {name: 'Basa Sunda', words: [['died', 'pupus, maot, tilar dunya'], ['disabled', 'cacad'], ['refugee', 'pangungsi'], 
       ['unpaid', 'teu acan dibayar, can dibayar, teu dibayar, acan dibayar, teu dibere gajih'], ['salary', 'gajih, buruhan, upahna'],
       ['ditahan', 'dicekel, dicekel ku'], ['employer', 'dunungan, juragan, bos abdi'],
       ['beaten', 'digebugan, digebug, ditampiling, dipeupeuh, ditajong, disiksa ku, dicabok'], ['help me', 'tulungan, tulung, nyuhunkeun tulung'],
@@ -119,11 +119,11 @@ window.ASK_IMR_LEX = {
     bjn: {name: 'Bahasa Banjar', words: [
       ['unpaid', 'balum dibayar, kada dibayar, kada dibayari, balum dibayari'], ['salary', 'gajih ulun'], ['help me', 'tulungi, tulungi ulun'], ['beaten', 'dipukuli, ditampar, dihantam'],
       ['go home', 'bulik, handak bulik'], ['sick', 'garing, kada nyaman awak'], ['my', 'ulun, unda, aku']]},
-    ms: {name: 'Bahasa Melayu', words: [
+    ms: {name: 'Bahasa Melayu', words: [['refugee', 'pelarian'], ['disabled', 'orang kurang upaya, oku'], 
       ['unpaid', 'tak dibayar, tak bayar, belum bayar, tidak dibayar, tak dapat gaji'], ['passport', 'pasport'], ['employer', 'majikan saya, bos saya, tauke, towkay'],
       ['day off', 'cuti, hari rehat'], ['go home', 'balik kampung, balik negara, pulang negara'], ['beaten', 'kena pukul, dipukul, didera'], ['help me', 'tolong saya']]},
     // ---------- Philippine languages ----------
-    tl: {name: 'Tagalog', words: [
+    tl: {name: 'Tagalog', words: [['refugee', 'refugiyado, takas'], ['accused', 'inakusahan, kinasuhan'], ['died', 'namatay'], ['disabled', 'may kapansanan, pilay'], ['birth certificate', 'birth cert, sertipiko ng kapanganakan'], 
       ['union', 'unyon, sumali sa unyon'], ['family', 'pamilya, asawa at anak'], ['discrimination', 'diskriminasyon, dinidiskrimina'], ['housing', 'bodega, tinutulugan, tirahan, kwarto, pinapatulog, matutulugan'], ['fishing', 'seaman, barkong pangisda, mangingisda, pangisda'], ['hospital', 'naospital, ospital'], ['forced labour', 'pinilit magtrabaho, sapilitang trabaho'],
       ['unpaid', 'hindi binabayaran, hindi pa binabayaran, di binabayaran, hindi nagbabayad, walang sahod, hindi pinapasahod, hindi pinasahod, hindi ako binabayaran, delayed ang sahod, hindi ibinigay ang sahod'],
       ['salary', 'sahod ko, suweldo ko, sweldo ko'], ['passport', 'pasaporte ko, kinuha ang pasaporte, hawak ang pasaporte, hawak ng amo'],
@@ -143,7 +143,7 @@ window.ASK_IMR_LEX = {
       ['unpaid', 'saan nga mabayadan, saan a nabayadan, saan nga nabayadan, awan ti sueldo'], ['beaten', 'kinabil, binaut, sinaplit'], ['help me', 'tulongan, tulongandak'],
       ['go home', 'agawid, kayat ko ti agawid'], ['sick', 'agsakit, masakit'], ['my', 'siak, ko']]},
     // ---------- Mainland Southeast Asia ----------
-    vi: {name: 'Tiếng Việt', words: [
+    vi: {name: 'Tiếng Việt', words: [['refugee', 'tị nạn, người tị nạn'], ['accused', 'bị buộc tội, bị cáo buộc'], ['died', 'qua đời, đã chết, bị chết'], ['disabled', 'khuyết tật, tàn tật'], ['birth certificate', 'giấy khai sinh'], 
       ['housing', 'cho o, nha o, ky tuc xa, container'], ['family', 'vo con, dua gia dinh, bao lanh gia dinh'], ['insurance', 'bao hiem'], ['overstay', 'het han visa, qua han visa, het han'], ['covered by labour law', 'luat lao dong bao ve, luat lao dong co bao ve'],
       ['salary', 'luong, tien luong, tien cong'], ['unpaid', 'khong tra luong, chua tra luong, no luong, khong duoc tra, chua duoc tra, khong tra tien, quyt luong'],
       ['passport', 'ho chieu, giu ho chieu'], ['employer', 'chu, ong chu, ba chu, chu nha, chu thue, cong ty'], ['change employer', 'doi chu, chuyen chu, chuyen cong ty, doi cong ty, chuyen viec, doi viec'],
@@ -158,7 +158,7 @@ window.ASK_IMR_LEX = {
       ['embassy', 'dai su quan, lanh su quan, van phong kinh te van hoa'], ['union', 'cong doan'], ['family', 'gia dinh, vo chong'], ['maid', 'giup viec, giup viec nha, ho ly, cham soc nguoi gia'],
       ['farm', 'nong nghiep, nong trai, trang trai'], ['fishing', 'tau ca, danh ca, thuyen vien'], ['discrimination', 'phan biet doi xu'], ['harassment', 'quay roi'], ['raped', 'hiep dam'],
       ['rights', 'quyen, quyen loi'], ['contract', 'hop dong'], ['my', 'toi, em, cua toi']]},
-    my: {name: 'မြန်မာ', words: [
+    my: {name: 'မြန်မာ', words: [['refugee', 'ဒုက္ခသည်'], ['died', 'သေဆုံး'], ['accused', 'စွပ်စွဲ'], 
       ['union', 'သမဂ္ဂ'], ['housing', 'နေစရာ, အဆောင်'], ['family', 'မိသားစု'], ['discrimination', 'ခွဲခြား'],
       ['salary', 'လစာ, လုပ်ခ, ရက်မှန်, ငွေမပေး'], ['unpaid', 'လစာမပေး, လုပ်ခမပေး, မရသေး'], ['passport', 'ပတ်စပို့, နိုင်ငံကူးလက်မှတ်'], ['employer', 'အလုပ်ရှင်, သူဌေး'],
       ['beaten', 'ရိုက်, နှိပ်စက်'], ['help me', 'ကူညီ, ကယ်ပါ'], ['police', 'ရဲက, ရဲစခန်း, ရဲတွေ'], ['arrested', 'ဖမ်းသွား, ဖမ်းခံရ, ဖမ်းဆီး'], ['deported', 'ပြန်ပို့'], ['go home', 'အိမ်ပြန်, ပြန်ချင်'],
@@ -184,7 +184,7 @@ window.ASK_IMR_LEX = {
       ['salary', 'ເງິນເດືອນ, ຄ່າແຮງ, ຄ່າຈ້າງ'], ['unpaid', 'ບໍ່ຈ່າຍ'], ['employer', 'ນາຍຈ້າງ, ເຖົ້າແກ່'], ['passport', 'ໜັງສືຜ່ານແດນ, ພາສປອດ, ພາສະປອດ'], ['beaten', 'ທຸບຕີ, ຖືກຕີ, ທຳຮ້າຍ'],
       ['help me', 'ຊ່ວຍແດ່, ຊ່ວຍດ້ວຍ'], ['police', 'ຕຳຫຼວດ'], ['arrested', 'ຖືກຈັບ'], ['go home', 'ກັບບ້ານ'], ['day off', 'ວັນພັກ'], ['sick', 'ເຈັບປ່ວຍ, ບໍ່ສະບາຍ'], ['my', 'ຂ້ອຍ']]},
     // ---------- South Asia ----------
-    ne: {name: 'नेपाली', words: [
+    ne: {name: 'नेपाली', words: [['refugee', 'शरणार्थी'], ['died', 'मृत्यु, मरे'], ['disabled', 'अपाङ्ग'], ['death penalty', 'मृत्युदण्ड'], 
       ['farm', 'बगान, पाम तेल, खेती, कृषि'], ['trafficking', 'बेचबिखन, मानव तस्करी'], ['union', 'युनियन'], ['housing', 'बस्ने ठाउँ, कोठामा, क्याम्प, आवास'], ['family', 'परिवार'], ['discrimination', 'भेदभाव'], ['insurance', 'बीमा'], ['fishing', 'माछा मार्ने'], ['maid', 'घरेलु'],
       ['salary', 'तलब, तलव, पारिश्रमिक, ज्याला, talab, jyala'], ['unpaid', 'तिरिएको छैन, तिरेन, दिएन, पाएको छैन, आएको छैन, aayeko chaina, paeko chaina, diyena'],
       ['passport', 'राहदानी, पासपोर्ट, rahadani'], ['employer', 'मालिक, साहु, कम्पनीले, malik, sahu, sahuji'], ['beaten', 'कुट्यो, कुटपिट, पिट्यो, कुट्छ, कुटे, kutyo, kutpit, pityo, kutchha'],
@@ -193,7 +193,7 @@ window.ASK_IMR_LEX = {
       ['agency', 'एजेन्ट, म्यानपावर, दलाल'], ['debt', 'ऋण, rin'], ['fees', 'शुल्क, पैसा तिरें'], ['contract', 'करार, सम्झौता'], ['fired', 'निकाल्यो, निकालियो, काम छुट्यो'],
       ['change employer', 'कम्पनी फेर्न, मालिक फेर्न, कम्पनी बदल्न'], ['complaint', 'उजुरी, ujuri'], ['lawyer', 'वकिल'], ['embassy', 'दूतावास'], ['raped', 'बलात्कार'],
       ['locked', 'थुनेर, थुनिएको, थुन्यो'], ['no food', 'खाना दिँदैन, खाना दिदैन, खाना दिएन'], ['died', 'मृत्यु, मरे'], ['maid', 'घरेलु कामदार'], ['my', 'मेरो, मलाई, mero, malai']]},
-    hi: {name: 'हिन्दी', words: [
+    hi: {name: 'हिन्दी', words: [['refugee', 'शरणार्थी'], ['died', 'मौत, मृत्यु, मर गया'], ['disabled', 'विकलांग'], ['death penalty', 'फांसी, मौत की सजा'], 
       ['housing', 'कैंप, रहने की जगह, आवास, कमरा'], ['union', 'यूनियन'], ['family', 'परिवार, बीवी बच्चे'], ['discrimination', 'भेदभाव'], ['injured', 'चोट, घायल'], ['insurance', 'बीमा'], ['farm', 'खेती, फार्म'], ['trafficking', 'तस्करी'],
       ['salary', 'तनख्वाह, तनख़्वाह, तनखा, वेतन, सैलरी, पगार, मजदूरी, tankhwah, tankha, tankhah, pagar, majduri, mazdoori'], ['unpaid', 'नहीं दी, नहीं मिली, नहीं मिला, nahi mili, nahi di, nahi mila, paisa nahi'],
       ['passport', 'पासपोर्ट'], ['employer', 'मालिक, सेठ, कफील, कंपनी, seth, malik'], ['beaten', 'मारता, मुझे मारा, मार दिया, पीटा, पिटाई, मारपीट, marta, maarta, pitai, marpeet, maarpeet'],
@@ -202,7 +202,7 @@ window.ASK_IMR_LEX = {
       ['visa', 'वीज़ा, वीजा'], ['permit', 'इकामा, iqama'], ['agency', 'एजेंट, दलाल, dalal'], ['debt', 'कर्ज, क़र्ज़, karz, karza'], ['fees', 'फीस'], ['contract', 'अनुबंध, कॉन्ट्रैक्ट'],
       ['fired', 'निकाल दिया, नौकरी से निकाला, nikal diya'], ['complaint', 'शिकायत, shikayat'], ['lawyer', 'वकील, vakil, wakeel'], ['embassy', 'दूतावास, एम्बेसी'],
       ['raped', 'बलात्कार'], ['locked', 'बंद कर, कमरे में बंद, band kar diya'], ['no food', 'खाना नहीं, khana nahi'], ['died', 'मौत, मृत्यु, मर गया'], ['my', 'मेरा, मेरी, मुझे, mera, meri, mujhe']]},
-    ur: {name: 'اردو', words: [
+    ur: {name: 'اردو', words: [['refugee', 'پناہ گزین'], ['accused', 'الزام'], ['died', 'وفات, فوت ہو'], ['disabled', 'معذور'], ['death penalty', 'سزائے موت, پھانسی'], 
       ['housing', 'رہائش, کیمپ, کمرہ'], ['union', 'یونین'], ['family', 'خاندان, بیوی بچے, فیملی'], ['discrimination', 'امتیازی, امتیاز'], ['injured', 'چوٹ, زخمی'], ['insurance', 'انشورنس'], ['farm', 'کھیت, زراعت, فارم'], ['trafficking', 'انسانی اسمگلنگ, اسمگلنگ'], ['go home', 'وطن جانا, گھر جانا'],
       ['salary', 'تنخواہ, تنخواه, سیلری, مزدوری, tankhwah, tankhwa, tankha'], ['unpaid', 'نہیں ملی, نہیں دی, نہیں ملا, nahi mili, nahin mili, nahi di'], ['passport', 'پاسپورٹ'],
       ['employer', 'مالک, کفیل, سیٹھ, کمپنی, kafeel, malik'], ['beaten', 'مارتا, مجھے مارا, مار پیٹ, پیٹا, تشدد, marta, maar peet'], ['help me', 'مدد, بچاؤ, madad, bachao'],
@@ -211,7 +211,7 @@ window.ASK_IMR_LEX = {
       ['agency', 'ایجنٹ, ایجنسی'], ['debt', 'قرض, قرضہ'], ['fees', 'فیس'], ['contract', 'معاہدہ, کنٹریکٹ'], ['fired', 'نکال دیا, نوکری سے نکالا'], ['change employer', 'کفیل بدل, کفالت بدل'],
       ['complaint', 'شکایت'], ['lawyer', 'وکیل'], ['embassy', 'سفارتخانہ, سفارت خانہ, ایمبیسی, قونصل خانہ'], ['locked', 'بند کر دیا, قید'], ['no food', 'کھانا نہیں'], ['raped', 'زیادتی'],
       ['my', 'میری, میرا, مجھے, meri, mera, mujhe']]},
-    bn: {name: 'বাংলা', words: [
+    bn: {name: 'বাংলা', words: [['refugee', 'শরণার্থী'], ['died', 'মারা গেছে, মৃত্যু'], ['disabled', 'প্রতিবন্ধী'], ['death penalty', 'মৃত্যুদণ্ড, ফাঁসি'], 
       ['farm', 'পাম বাগান, বাগানে, কৃষি, খামার'], ['trafficking', 'পাচার'], ['discrimination', 'বৈষম্য'], ['union', 'ইউনিয়ন'], ['housing', 'থাকার জায়গা, বাসস্থান, ক্যাম্প'], ['family', 'পরিবার'], ['insurance', 'বীমা'], ['fishing', 'মাছ ধরা'],
       ['salary', 'বেতন, মাইনে, সেলারি, বেতনের, beton, betan'], ['unpaid', 'দেয়নি, দেয়নি, দেয় না, দেয়না, পাইনি, dey nai, deyni, payni'], ['passport', 'পাসপোর্ট'],
       ['employer', 'মালিক, কফিল, কোম্পানি'], ['beaten', 'মারধর, মারছে, মেরেছে, পিটায়, পিটিয়েছে, নির্যাতন, mare, mardhor'], ['help me', 'সাহায্য, বাঁচান, বাচান, sahajjo'],
@@ -260,7 +260,7 @@ window.ASK_IMR_LEX = {
       ['fired', '해고'], ['change employer', '사업장 변경, 사업장변경'], ['complaint', '신고, 진정'], ['lawyer', '변호사'], ['embassy', '대사관'], ['farm', '농장, 농업'],
       ['fishing', '어선, 어업'], ['housing', '숙소, 기숙사'], ['my', '저, 제']]},
     // ---------- Middle East and Africa ----------
-    ar: {name: 'العربية', words: [
+    ar: {name: 'العربية', words: [['refugee', 'لاجئ, لجوء'], ['accused', 'متهم, اتهام'], ['died', 'توفي, وفاة, مات'], ['disabled', 'إعاقة, معاق'], ['birth certificate', 'شهادة ميلاد'], ['death penalty', 'إعدام'], 
       ['union', 'نقابة, نقابات'], ['housing', 'سكن, السكن, غرفة النوم'], ['family', 'عائلتي, عائلة, أسرتي, زوجتي وأولادي'], ['discrimination', 'تمييز, عنصرية'], ['insurance', 'تأمين, التأمين'], ['injured', 'إصابة, اصابة'], ['farm', 'مزرعة, زراعة'], ['fishing', 'قارب صيد, صيد السمك, بحار'], ['covered by labour law', 'يشمل نظام العمل, نظام العمل يشمل, قانون العمل يشمل, يشمل قانون العمل, مستثنى من نظام العمل, مستثناة من قانون العمل'],
       ['salary', 'راتب, الراتب, رواتب, معاش, أجري, أجور, الأجرة, فلوسي'], ['unpaid', 'لم يدفع, ما دفع, ما عطاني, ما يعطيني, ما استلمت, متأخرات'], ['passport', 'جواز, جوازي, الجواز'],
       ['employer', 'كفيل, الكفيل, كفيلي, صاحب العمل, المعزب, المعزبة, مدام, المدام'], ['change employer', 'أغير الكفيل, اغير الكفيل, تغيير الكفيل, غير الكفيل, نقل كفالة, نقل الكفالة, نقل كفالتي, أنقل كفالتي, انقل كفالتي, تنازل'],
@@ -271,13 +271,13 @@ window.ASK_IMR_LEX = {
       ['complaint', 'شكوى, أشتكي, اشتكي, مكتب العمل, وزارة العمل'], ['lawyer', 'محامي, محامٍ'], ['embassy', 'سفارة, السفارة, قنصلية'], ['maid', 'عاملة منزلية, خادمة, شغالة, عمالة منزلية'],
       ['raped', 'اغتصاب'], ['harassment', 'تحرش'], ['locked', 'محبوسة, حبسوني, يقفل علي'], ['no food', 'لا يعطيني أكل, بدون أكل, ما في أكل'], ['trafficking', 'اتجار بالبشر'],
       ['forced labour', 'عمل قسري, سخرة'], ['rights', 'حقوقي'], ['my', 'أنا, انا']]},
-    fa: {name: 'دری / فارسی', words: [
+    fa: {name: 'دری / فارسی', words: [['refugee', 'پناهنده, پناهجو, مهاجر افغان'], ['accused', 'متهم'], ['died', 'فوت, مرد'], ['disabled', 'معلول'], ['birth certificate', 'شناسنامه'], 
       ['family', 'خانواده'], ['discrimination', 'تبعیض'], ['union', 'اتحادیه'], ['housing', 'محل زندگی, خوابگاه'],
       ['salary', 'حقوقم, حقوق مرا, حقوقم را, مزدم, مزد من, دستمزد, معاش'], ['unpaid', 'نداده, نپرداخته, نمی‌دهد'], ['employer', 'کارفرما, صاحبکار, صاحب کار'], ['passport', 'پاسپورت, گذرنامه'],
       ['beaten', 'کتک, لت و کوب, لت وکوب, مرا زد'], ['help me', 'کمک, کمکم کنید'], ['police', 'پلیس'], ['arrested', 'دستگیر, بازداشت, زندان'], ['deported', 'دیپورت, رد مرز, اخراج از کشور'],
       ['go home', 'برگشتن, برگردم, وطن برگردم'], ['sick', 'مریض, بیمار'], ['accident', 'حادثه'], ['trafficking', 'قاچاق انسان'], ['permit', 'کارت اقامت, آمایش, اقامت'],
       ['undocumented', 'بدون مدرک, غیرقانونی'], ['lawyer', 'وکیل'], ['complaint', 'شکایت'], ['embassy', 'سفارت'], ['my', 'من, مرا']]},
-    am: {name: 'አማርኛ', words: [
+    am: {name: 'አማርኛ', words: [['refugee', 'ስደተኛ, ጥገኝነት'], ['died', 'ሞተ, ሞተች, ሞት'], 
       ['family', 'ቤተሰብ'], ['discrimination', 'መድልዎ'], ['union', 'ማህበር'], ['rights', 'መብቴ, መብት'],
       ['salary', 'ደሞዝ, ደመወዝ, ደሞዜ, ደመወዜ'], ['unpaid', 'አልከፈለ, አልከፈለችኝም, አልከፈለኝም'], ['passport', 'ፓስፖር'], ['employer', 'አሰሪ, አሠሪ, ማዳም'], ['beaten', 'ደበደበ, ትደበድበ, ይደበድበ, ትመታኛለች, ይመታኛል, ድብደባ'],
       ['help me', 'እርዱኝ, እርዳታ, አድኑኝ'], ['police', 'ፖሊስ'], ['arrested', 'ታሰርኩ, ታሰረች, እስር ቤት'], ['go home', 'ወደ ሀገሬ, ሀገሬ መመለስ, መመለስ እፈልጋለሁ'], ['day off', 'እረፍት'],
@@ -291,7 +291,7 @@ window.ASK_IMR_LEX = {
       ['debt', 'deni'], ['contract', 'mkataba'], ['visa', 'viza'], ['fired', 'kufukuzwa, amenifukuza'], ['complaint', 'malalamiko, kulalamika'], ['lawyer', 'wakili'], ['embassy', 'ubalozi'],
       ['maid', 'mfanyakazi wa ndani, mfanyakazi wa nyumbani'], ['locked', 'nimefungiwa, amenifungia'], ['no food', 'hanipi chakula, sipewi chakula, bila chakula'], ['my', 'mimi, yangu, wangu']]},
     // ---------- The Americas ----------
-    es: {name: 'Español', words: [
+    es: {name: 'Español', words: [['refugee', 'refugiado, refugiada, asilo'], ['died', 'murió, falleció'], ['accused', 'acusado, acusada'], ['disabled', 'discapacidad, discapacitado'], 
       ['union', 'sindicato'], ['family', 'familia'], ['discrimination', 'discriminacion'], ['housing', 'vivienda, alojamiento'], ['farm', 'en el campo, trabajo agricola'], ['fishing', 'pesca, pescador'],
       ['salary', 'salario, me pago, no me paga, no me pagan, no me pagaron, pago'], ['employer', 'patron, jefe, empleador'], ['beaten', 'me pega, me golpea, golpearon, maltrato'],
       ['help me', 'ayuda, ayudenme, auxilio'], ['police', 'policia, migra'], ['arrested', 'detuvo, detenido, detenida, arrestado'], ['deported', 'deportado, deportacion'],
@@ -320,11 +320,11 @@ window.ASK_IMR_LEX = {
       ['salary', 'ਤਨਖਾਹ, ਤਨਖ਼ਾਹ, ਤਨਖਾਹ, ਪਗਾਰ'], ['unpaid', 'ਨਹੀਂ ਮਿਲੀ, ਨਹੀਂ ਦਿੱਤੀ, ਨਹੀਂ ਦਿੰਦਾ'], ['passport', 'ਪਾਸਪੋਰਟ'], ['employer', 'ਮਾਲਕ, ਕਫੀਲ, ਕੰਪਨੀ'], ['beaten', 'ਕੁੱਟਿਆ, ਕੁੱਟਦਾ, ਮਾਰਦਾ, ਮਾਰਕੁੱਟ'],
       ['help me', 'ਮਦਦ, ਬਚਾਓ'], ['go home', 'ਘਰ ਵਾਪਸ, ਪਿੰਡ ਵਾਪਸ, ਘਰ ਜਾਣਾ'], ['day off', 'ਛੁੱਟੀ'], ['sick', 'ਬਿਮਾਰ'], ['accident', 'ਹਾਦਸਾ'], ['police', 'ਪੁਲਿਸ, ਪੁਲੀਸ'], ['arrested', 'ਗ੍ਰਿਫਤਾਰ, ਫੜ ਲਿਆ'],
       ['visa', 'ਵੀਜ਼ਾ, ਵੀਜਾ'], ['agency', 'ਏਜੰਟ'], ['debt', 'ਕਰਜ਼ਾ, ਕਰਜਾ'], ['complaint', 'ਸ਼ਿਕਾਇਤ'], ['lawyer', 'ਵਕੀਲ'], ['embassy', 'ਅੰਬੈਸੀ, ਦੂਤਾਵਾਸ'], ['my', 'ਮੇਰੀ, ਮੇਰਾ, ਮੈਨੂੰ']]},
-    ps: {name: 'پښتو', words: [
+    ps: {name: 'پښتو', words: [['refugee', 'کډوال'], ['died', 'مړ شو'], ['accused', 'تورن'], 
       ['salary', 'معاش, تنخوا, مزدوري'], ['unpaid', 'نه دی ورکړی, نه دي راکړي, نه راکوي'], ['passport', 'پاسپورټ'], ['employer', 'کارفرما, مالک, کفیل'],
       ['beaten', 'وهي, ووهلم, وهلی, وهل ټکول'], ['help me', 'مرسته وکړئ, مرسته, راسره مرسته'], ['go home', 'کور ته, وطن ته ستنیدل'], ['day off', 'رخصتي'], ['sick', 'ناروغ'],
       ['police', 'پولیس'], ['arrested', 'ونیول, بندي کړم'], ['visa', 'ویزه'], ['deported', 'اخراج, دیپورټ'], ['complaint', 'شکایت'], ['my', 'زما, ما']]},
-    ti: {name: 'ትግርኛ', words: [
+    ti: {name: 'ትግርኛ', words: [['refugee', 'ስደተኛ, ዑቑባ'], ['died', 'ሞይቱ, ሞይታ'], 
       ['salary', 'ደሞዝ, ደሞዘይ, ደሞዛ'], ['unpaid', 'ኣይከፈለንን, ኣይከፈለትንን, ኣይተኸፍለንን'], ['passport', 'ፓስፖር'], ['employer', 'ወሃቢ ስራሕ, ጎይታይ, ማዳም'], ['beaten', 'ይወቕዓኒ, ትወቕዓኒ, ወቕዒ, ተወቒዐ'],
       ['help me', 'ሓግዙኒ, ሓገዝ'], ['police', 'ፖሊስ'], ['arrested', 'ተኣሲረ, ማእሰርቲ'], ['go home', 'ናብ ዓደይ, ምምላስ'], ['day off', 'ዕረፍቲ'], ['sick', 'ሕማም, ሓሚመ'],
       ['trafficking', 'ዘዋዋሪ, ደለልቲ'], ['my', 'ኣነ']]},
@@ -332,7 +332,7 @@ window.ASK_IMR_LEX = {
       ['salary', 'mindaa, mindaan, kaffaltii'], ['unpaid', 'hin kaffalamne, hin kaffalle, naaf hin kaffalle'], ['passport', 'paaspoortii, paspoortii'], ['employer', 'hojjechiisaa, abbaa hojii, maadaam'],
       ['beaten', 'na rukuta, na rukute, na rukutti, na rukuti, rukutame, na reebe, na reebti, reebicha'], ['help me', 'na gargaaraa, gargaarsa'], ['police', 'poolisii'], ['arrested', 'qabame, hidhame'],
       ['go home', 'biyya kootti deebi, mana deebi'], ['day off', 'boqonnaa, guyyaa boqonnaa'], ['sick', 'dhukkubsadhe, dhukkubsataa'], ['agency', 'ejentii, ejansii'], ['complaint', 'komii'], ['my', 'koo, ana']]},
-    so: {name: 'Soomaali', words: [
+    so: {name: 'Soomaali', words: [['refugee', 'qaxooti, magangalyo'], ['died', 'dhintay, geeriyooday'], ['accused', 'lagu eedeeyay'], 
       ['salary', 'mushahar, mushaharka'], ['unpaid', 'lama i siin, lama siin, ima siinin, lama bixin'], ['passport', 'baasaboor, baasaboorka'], ['employer', 'shaqo bixiye, loo shaqeeye, madaam'],
       ['beaten', 'i garaacay, i garaaca, garaacid, la i garaacay'], ['help me', 'i caawiya, caawimaad'], ['police', 'booliis, booliska'], ['arrested', 'la xiray, xabsi'], ['go home', 'ku noqo dalkayga, dalkayga ku laabto'],
       ['day off', 'fasax'], ['sick', 'jiran, xanuunsan'], ['agency', 'wakiil, wakaalad'], ['debt', 'deyn'], ['complaint', 'cabasho'], ['embassy', 'safaarad'], ['my', 'aniga, kayga']]},
@@ -340,7 +340,7 @@ window.ASK_IMR_LEX = {
       ['salary', 'цалин'], ['unpaid', 'өгөхгүй, олгоогүй, өгөөгүй'], ['passport', 'гадаад паспорт'], ['employer', 'ажил олгогч, дарга, эзэн'], ['beaten', 'зодсон, зодож, зодуулсан'],
       ['help me', 'туслаарай, тусламж'], ['police', 'цагдаа'], ['arrested', 'баривчилсан, баривчлагдсан'], ['go home', 'гэртээ харих, нутагтаа буцах'], ['day off', 'амралтын өдөр'], ['sick', 'өвчтэй, өвдсөн'],
       ['accident', 'осол'], ['visa', 'виз'], ['contract', 'гэрээ'], ['complaint', 'гомдол'], ['embassy', 'элчин сайдын яам'], ['my', 'миний, надад']]},
-    ru: {name: 'Русский', words: [
+    ru: {name: 'Русский', words: [['refugee', 'беженец, беженц, убежищ'], ['died', 'умер, умерла, погиб'], ['accused', 'обвиняют, обвинили'], ['disabled', 'инвалид'], 
       ['salary', 'зарплат, заработн'], ['unpaid', 'не платят, не заплатил, не выплатил, не платит, задерживают'], ['passport', 'паспорт'], ['employer', 'работодател, хозяин, начальник, бригадир'],
       ['beaten', 'избил, бьёт, бьет, побои, избивают, бил меня, бьют'], ['help me', 'помогите, помощь'], ['police', 'полици, менты'], ['arrested', 'задержали, арестовали, арест'], ['deported', 'депортац, выдворени'],
       ['permit', 'патент, разрешение на работу'], ['visa', 'виза, визу'], ['go home', 'домой, на родину'], ['day off', 'выходн'], ['sick', 'болен, заболел, больна'], ['accident', 'несчастный случай, травм'],
@@ -353,7 +353,7 @@ window.ASK_IMR_LEX = {
       ['salary', 'salariu, osan saláriu'], ['unpaid', 'seidauk selu, la selu, la simu osan'], ['employer', 'patraun, xefe'], ['beaten', 'baku hau, baku'], ['help me', 'ajuda, ajuda hau'], ['police', 'polisia'],
       ['arrested', 'kaptura'], ['go home', 'fila uma, fila ba timor'], ['day off', 'deskansa'], ['sick', 'moras'], ['accident', 'aksidente'], ['agency', 'ajensia'], ['debt', 'tusan'], ['contract', 'kontratu'],
       ['complaint', 'keixa'], ['embassy', 'embaixada'], ['fired', 'hasai ha u husi servisu, hasai hau husi servisu, hasai husi servisu'], ['my', 'hau, ha u nia']]},
-    fr: {name: 'Français', words: [
+    fr: {name: 'Français', words: [['refugee', 'réfugié, réfugiée, demande d asile'], ['died', 'décédé, décédée, mort'], ['accused', 'accusé, accusée'], ['disabled', 'handicapé, handicapée'], 
       ['salary', 'salaire, pas paye, impaye, impayes'], ['passport', 'passeport'], ['employer', 'employeur, patron, patronne, madame'], ['beaten', 'me frappe, me bat, battu, battue, frappe'],
       ['help me', 'aidez moi, au secours, aide moi'], ['arrested', 'arrete, arretee, detenu, detenue'], ['deported', 'expulse, expulsee'], ['go home', 'rentrer chez moi, rentrer au pays'],
       ['day off', 'jour de repos, conge'], ['sick', 'malade'], ['agency', 'agence'], ['debt', 'dette'], ['contract', 'contrat'], ['complaint', 'plainte'], ['lawyer', 'avocat'], ['embassy', 'ambassade, consulat'],
