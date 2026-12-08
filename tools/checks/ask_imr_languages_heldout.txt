@@ -1,0 +1,49 @@
+# Second list, written after the word lists, to see how Ask IMR does on phrasings it was not built on.
+# Same format as ask_imr_languages.txt.
+jv|HK|wage|-|wis patang sasi bayaranku ora diwenehke karo majikan neng Hongkong
+jv|TW|employer|-|aku arep ganti majikan neng Taiwan iso ora
+jv|SA|violence|U|majikanku seneng nabok aku neng Saudi, aku wedi
+su|MY|passport|-|paspor dicandak ku dunungan di Malaysia, kumaha abdi
+su|SA|return|-|abdi hoyong mulih ka Indonesia ti Saudi
+tl|HK|passport|-|ayaw ibalik ng employer ko ang passport ko dito sa HK
+tl|SA|wage|-|tatlong buwan na akong walang sweldo dito sa Riyadh
+tl|KW|domestic|-|kasambahay ako sa Kuwait, ano ang karapatan ko
+ceb|HK|hours|-|walay pahulay ug walay day off diri sa Hong Kong
+vi|TW|wage|-|công ty nợ lương 2 tháng ở Đài Loan phải làm sao
+vi|JP|employer|-|thực tập sinh ở Nhật muốn chuyển công ty được không
+vi|KR|health|-|tôi bị tai nạn lao động ở Hàn Quốc
+vi|TW|status|-|lao động bỏ trốn ở Đài Loan bị bắt thì sao
+ne|MY|wage|-|मलेसियामा कम्पनीले ३ महिनादेखि तलब दिएको छैन
+ne|QA|health|-|कतारमा काम गर्दा दुर्घटना भयो, के गर्ने
+ne|SA|violence|U|साउदीमा साहुले कुटपिट गर्छ, बचाउनुहोस्
+hi|AE|wage|-|यूएई में कंपनी 4 महीने से सैलरी नहीं दे रही
+hi|SA|return|-|मुझे सऊदी से भारत वापस जाना है पर कफील नहीं जाने देता
+ur|SA|passport|-|کفیل پاسپورٹ واپس نہیں کر رہا سعودیہ میں
+ur|QA|wage|-|qatar mein company ne 3 mahine se tankhwa nahi di
+ur|AE|status|-|دبئی میں پولیس نے گرفتار کر لیا ویزا ختم ہے
+bn|SA|wage|-|সৌদিতে কফিল চার মাসের বেতন দিচ্ছে না
+bn|MY|status|-|মালয়েশিয়ায় পুলিশ আমাকে ধরে নিয়ে গেছে, পারমিট নেই
+bn|SG|wage|-|singapore e company salary dicche na
+si|KW|return|-|කුවේට් වල ඉඳන් ලංකාවට එන්න ඕනේ, මැඩම් යවන්නේ නැහැ
+si|SA|wage|-|සෞදියේ මාස හතරක පඩි නැහැ
+ta|SG|health|-|சிங்கப்பூரில் வேலையில் காயம் ஏற்பட்டது
+ta|MY|wage|-|மலேசியாவில் மூன்று மாதமாக சம்பளம் இல்லை
+my|TH|passport|-|ထိုင်းမှာ ပတ်စပို့ ပြန်မပေးဘူး
+my|MY|wage|-|မလေးရှား အလုပ်ရှင် လစာ သုံးလ မပေးသေး
+km|TH|wage|-|ធ្វើការនៅថៃ ថៅកែជំពាក់ប្រាក់ខែបីខែ
+th|IL|wage|-|ทำงานที่อิสราเอล นายจ้างค้างค่าจ้าง
+th|TW|employer|-|อยากเปลี่ยนนายจ้างที่ไต้หวันทำได้ไหม
+zh|TW|wage|-|老闆欠我三個月薪水 台灣
+zh|HK|employer|-|香港外傭被僱主解僱怎麼辦
+zh|TW|fees|-|台灣仲介費太貴了
+ar|SA|wage|-|ما استلمت راتبي من ثلاث شهور في الرياض
+ar|AE|employer|-|أبغى أغير الكفيل في دبي
+ar|LB|hours|-|أنا عاملة منزلية في لبنان والمدام ما بتعطيني إجازة
+fa|IR|status|-|افغانی هستم در ایران اقامت ندارم پلیس گرفت
+am|LB|return|-|ከሊባኖስ ወደ ሀገሬ መመለስ እፈልጋለሁ ማዳም አትፈቅድም
+am|SA|wage|-|በሳውዲ ለ3 ወር ደሞዝ አልተከፈለኝም
+sw|SA|passport|-|bosi amechukua pasipoti yangu hapa Saudi
+sw|QA|wage|-|sijalipwa mshahara miezi miwili Qatar
+ko|KR|employer|-|사업장 변경하고 싶어요
+ja|JP|wage|-|残業代が払われていません
+es|MX|status|-|me deportaron de mexico

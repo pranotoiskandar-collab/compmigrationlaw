@@ -1,0 +1,46 @@
+# Ask IMR, second round of languages (8 Dec 2026): South/Central Asian, African, Russian, French, Tetum, Pacific.
+# Format: language | country code expected | topic expected (- = any) | U if the urgent hotline box must show | question
+# Run: node tools/checks/ask_imr_languages.js tools/checks/ask_imr_languages_round2.txt (site served at :8765)
+ml|SA|wage|-|സൗദിയിൽ മൂന്ന് മാസമായി ശമ്പളം കിട്ടിയില്ല
+ml|AE|passport|-|ദുബായിൽ അർബാബ് എന്റെ പാസ്പോർട്ട് പിടിച്ചുവെച്ചു
+ml|KW|violence|U|കുവൈത്തിൽ സ്പോൺസർ എന്നെ അടിച്ചു, സഹായിക്കൂ
+ml|QA|return|-|ഖത്തറിൽ നിന്ന് നാട്ടിലേക്ക് പോകാൻ കഴിയുന്നില്ല
+ml|OM|health|-|ഒമാനിൽ അസുഖം വന്നു, ആശുപത്രി
+te|SA|wage|-|సౌదీలో మూడు నెలలుగా జీతం ఇవ్వలేదు
+te|AE|passport|-|దుబాయ్ లో యజమాని నా పాస్పోర్ట్ తీసుకున్నాడు
+te|KW|violence|U|కువైట్ లో యజమాని నన్ను కొట్టాడు, సహాయం చేయండి
+te|OM|return|-|ఒమాన్ నుండి ఇంటికి వెళ్ళాలి
+pa|AE|wage|-|ਦੁਬਈ ਵਿੱਚ ਤਨਖਾਹ ਨਹੀਂ ਮਿਲੀ
+pa|CA|status|-|ਕੈਨੇਡਾ ਵਿੱਚ ਵੀਜ਼ਾ ਖਤਮ ਹੋ ਗਿਆ
+pa|QA|passport|-|ਕਤਰ ਵਿੱਚ ਮਾਲਕ ਨੇ ਪਾਸਪੋਰਟ ਰੱਖ ਲਿਆ
+pa|SA|violence|U|ਸਾਊਦੀ ਵਿੱਚ ਕਫੀਲ ਕੁੱਟਦਾ ਹੈ, ਮਦਦ
+ps|AE|wage|-|په دوبۍ کې ما ته معاش نه دی ورکړی
+ps|SA|violence|U|په سعودي عربستان کې کفیل ما وهي، مرسته وکړئ
+ps|IR|status|-|په ایران کې ویزه نه لرم
+ti|SA|wage|-|ኣብ ሳዑዲ ደሞዝ ኣይከፈለንን
+ti|LB|violence|U|ኣብ ሊባኖስ ማዳም ትወቕዓኒ ሓግዙኒ
+ti|IL|status|-|ኣብ እስራኤል ቪዛ የብለይን
+om|SA|wage|-|Saawudii keessatti mindaan naaf hin kaffalamne
+om|LB|violence|U|Libaanos keessatti maadaam na rukutti, na gargaaraa
+om|KW|passport|-|Kuwayt keessatti abbaan hojii paaspoortii koo qabate
+so|SA|wage|-|Sacuudiga mushaharka lama i siin
+so|AE|violence|U|Imaaraadka shaqo bixiyaha ayaa i garaacay, i caawiya
+so|QA|passport|-|Qadar loo shaqeeyaha ayaa baasaboorka i qaatay
+mn|KR|wage|-|Солонгост цалин өгөхгүй байна
+mn|JP|violence|U|Японд ажил олгогч зодсон, туслаарай
+mn|KR|health|-|Солонгост ажил дээр осол гарсан
+ru|KR|wage|-|в Корее работодатель не платит зарплату
+ru|AE|passport|-|в Дубае хозяин забрал паспорт
+ru|TR|violence|U|в Турции начальник бил меня, помогите
+uz|KR|wage|-|Koreyada ish beruvchi maosh bermayapti
+uz|TR|passport|-|Turkiyada ish beruvchi pasportimni oldi
+tet|KR|wage|-|iha Korea patraun la selu ha'u-nia saláriu
+tet|AU|employer|-|iha Austrália patraun hasai ha'u husi servisu
+fr|LB|wage|-|au Liban mon employeur ne me paie pas mon salaire
+fr|SA|passport|-|en Arabie saoudite mon employeur a pris mon passeport
+fr|AE|violence|U|à Dubaï ma patronne me frappe, aidez-moi
+fj|AU|wage|-|sega ni saumi au e Ositelelia
+to|NZ|wage|-|ikai totongi au 'i Nu'u Sila
+sm|NZ|wage|-|e le totogi a'u i Niu Sila
+bi|AU|wage|-|bos blong mi i no pem mi long Ostrelia
+tpi|AU|violence|U|bos bilong mi paitim mi long Australia, helpim mi
