@@ -1,0 +1,61 @@
+# Ask IMR, third round of languages (8 Dec 2026): more Indonesian regional, Philippine, Myanmar, South Asian, African, Central Asian languages, Turkish, Cantonese.
+# Format: language | country code expected | topic expected (- = any) | U if the urgent hotline box must show | question
+# Run: CHECKLANG=1 node tools/checks/ask_imr_languages.js tools/checks/ask_imr_languages_round3.txt (site served at :8765)
+ace|MY|wage|-|lon di malaysia goh geubayeue gaji lon peu lhee buleuen
+ace|SA|violence|U|majikan lon di saudi geupoh lon, tuloeng lon
+ace|TW|return|-|lon keuneuk woe u gampong dari taiwan
+ban|HK|wage|-|tiang di hongkong durung kabayah gajin tiange
+ban|JP|violence|U|bos tiange ring jepang kapalu tiang, tulungin tiang
+ban|TW|return|-|tiang mulih ka bali saking taiwan, napi syaratne
+sas|MY|wage|-|aku leq malaysia ndeq man bayah gaji telu bulan
+sas|SA|violence|U|majikan aku leq saudi tepantok aku, tulungin aku
+sas|MY|return|-|aku mele ulek jok lombok dari malaysia lamun paspor tebait isiq bos
+bbc|HK|wage|-|ahu di hongkong ndang dibayar gaji hu tolu bulan
+bbc|TW|violence|U|majikan hu di taiwan dipalu ahu, urupi ahu
+bbc|MY|return|-|naeng mulak tu huta ahu sian malaysia
+hil|HK|wage|-|wala ginbayaran ang sweldo ko diri sa hong kong
+hil|SA|violence|U|ginbunalan ako sang amo ko sa saudi, buligi ako
+war|KW|wage|-|diri ginbayaran an akon sweldo ha kuwait
+war|AE|violence|U|ginbunal ako han akon amo ha dubai, buligi ako
+bcl|SG|wage|-|dai pa binayadan an sweldo ko sa singapore
+bcl|QA|violence|U|binubunal ako kan amo ko sa qatar, tabangi ako
+pam|HK|wage|-|ali ku binayaran ning amu ku king hong kong
+pam|SA|violence|U|pepaltuk ku ning amu ku king saudi, saupan yu ku
+tsg|MY|-|-|piyagdakup aku pulis ha sabah malaysia way pasaporte ku
+tsg|MY|wage|-|wayruun bayad suhul ku ha malaysia
+shn|TH|wage|-|ၵဝ်ႇ ဢမ်ႇလႆႈငိုၼ်း ငိုၼ်းလိူၼ် မိူင်းထႆး
+shn|TH|violence|U|ၶုၼ်ႉၼၢႆး တီႈၵဝ် ၸွႆႈထႅမ်
+ksw|TH|wage|-|ယၤ တဟ့ၣ်ဘၣ် လဲၢ်ဘူး ကီၢ်ထဲ
+rhg|MY|wage|-|malaysia ot boss beton nodey tin mohina
+rhg|MY|violence|U|malik amare mairre, madot gori
+gu|AE|wage|-|દુબઈમાં ત્રણ મહિનાથી પગાર મળ્યો નથી
+gu|SA|passport|-|સાઉદીમાં માલિકે મારો પાસપોર્ટ લઈ લીધો
+gu|KW|violence|U|કુવૈતમાં શેઠ મને માર મારે છે, મદદ કરો
+kn|SA|wage|-|ಸೌದಿಯಲ್ಲಿ ಮೂರು ತಿಂಗಳಿಂದ ಸಂಬಳ ಕೊಟ್ಟಿಲ್ಲ
+kn|AE|passport|-|ದುಬೈನಲ್ಲಿ ಮಾಲೀಕ ನನ್ನ ಪಾಸ್ಪೋರ್ಟ್ ತೆಗೆದುಕೊಂಡ
+kn|QA|violence|U|ಕತಾರ್ ನಲ್ಲಿ ಕಫೀಲ್ ನನಗೆ ಹೊಡೆದ, ಸಹಾಯ ಮಾಡಿ
+mr|AE|wage|-|दुबईत तीन महिने पगार मिळाला नाही
+mr|SA|violence|U|सौदीत मालक मला मारहाण करतो, मदत करा
+ha|SA|wage|-|a saudiyya ba a biya ni albashi wata uku
+ha|SA|passport|-|maigida ya karbe fasfona a saudiyya
+ha|SA|violence|U|uwar gida ta buge ni a saudiyya, ku taimake ni
+yo|AE|wage|-|oga mi ni dubai ko san owo osu mi fun osu meta
+yo|SA|violence|U|madam mi ni saudi n lu mi, e ran mi lowo
+lg|SA|wage|-|mukama wange e saudia tansasula musaala emyezi esatu
+lg|SA|passport|-|mukozesa yatwala paasipooti yange e saudi arabia
+lg|AE|violence|U|nnyabo wange e dubai ankuba buli lunaku, mumbeere
+ak|SA|wage|-|me wura wɔ saudi ntua me akatua abosome mmiɛnsa
+ak|AE|violence|U|me pɛnfoɔ wɔ dubai bɔ me, boa me
+ky|KR|wage|-|Кореяда кожоюн үч ай айлык төлөгөн жок
+ky|KR|violence|U|Кореяда кожоюн урду, жардам бериңиз
+kk|KR|wage|-|Кореяда жұмыс беруші жалақы төлемеді
+kk|KR|violence|U|Кореяда қожайын ұрды, көмектесіңіз
+tg|KR|wage|-|дар Корея корфармо музди меҳнат надод
+tg|KR|violence|U|дар Корея хӯҷаин мезанад, ёрӣ диҳед
+tr|SA|wage|-|suudi arabistan da işveren üç aydır maaşımı ödemedi
+tr|QA|passport|-|katar da patronum pasaportumu aldı
+tr|AE|violence|U|dubai de işveren beni dövdü, yardım edin
+tr|JP|health|-|japonya da iş kazası geçirdim
+yue|HK|wage|-|老細三個月冇出糧
+yue|HK|violence|U|事頭婆打我，救命
+yue|HK|employer|-|我俾老細炒咗，點算

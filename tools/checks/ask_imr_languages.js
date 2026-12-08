@@ -13,13 +13,15 @@ for(const r of rows){
   const res=await p.evaluate(async ({q})=>{const b=document.getElementById('ask-imr');const out=b.querySelector('.ai-out');out.innerHTML='';delete out.dataset.c;delete out.dataset.topic;
     document.getElementById('ai-q').value=q;b.querySelector('form').requestSubmit();
     for(let i=0;i<150;i++){await new Promise(r=>setTimeout(r,20));if(out.innerText&&!/Looking|Sedang/.test(out.innerText)&&out.querySelector('.ai-q,.ai-none'))break;}
-    return {c:out.dataset.c||'',topic:out.dataset.topic||'',head:((out.querySelector('.ai-q')||{}).innerText||'').replace(/\n/g,' '),urgent:!!out.querySelector('.ai-urgent'),said:((out.querySelector('.ai-said')||{}).innerText||'')};},{q:r.q});
+    return {c:out.dataset.c||'',topic:out.dataset.topic||'',head:((out.querySelector('.ai-q')||{}).innerText||'').replace(/\n/g,' '),urgent:!!out.querySelector('.ai-urgent'),said:((out.querySelector('.ai-said')||{}).innerText||''),sl:((out.querySelector('.ai-said')||{getAttribute:()=>''}).getAttribute('lang')||'')};},{q:r.q});
   const co=idx.countries[r.c]||{en:r.c,id:r.c};
   const okC=res.c===r.c&&!!res.head;
   const okT=r.t==='-'||res.topic===r.t;
   const okU=!r.u||res.urgent;
-  const ok=okC&&okT&&okU;byL[r.L]=byL[r.L]||[0,0];byL[r.L][ok?0:1]++;
-  if(!ok){bad++;console.log('FAIL ['+r.L+'] '+r.q+'\n     want '+r.c+'/'+r.t+(r.u?'/urgent':'')+' got: '+res.c+'/'+res.topic+' '+res.head.slice(0,90)+(res.urgent?' [urgent]':''));}
+  // CHECKLANG=1 also requires the note to be in the question's language.
+  const okL=!process.env.CHECKLANG||res.sl===r.L;
+  const ok=okC&&okT&&okU&&okL;byL[r.L]=byL[r.L]||[0,0];byL[r.L][ok?0:1]++;
+  if(!ok){bad++;console.log('FAIL ['+r.L+'] '+r.q+'\n     want '+r.c+'/'+r.t+(r.u?'/urgent':'')+' got: '+res.c+'/'+res.topic+' '+res.head.slice(0,90)+(res.urgent?' [urgent]':'')+(okL?'':' [lang '+res.sl+']'));}
 }
 console.log('\n'+rows.length+' questions, '+bad+' misread');console.log(Object.entries(byL).map(([k,v])=>k+' '+v[0]+'/'+(v[0]+v[1])).join('  '));
 if(errs.length)console.log('ERR',errs);await b.close();process.exit(bad?1:0);})();

@@ -291,7 +291,28 @@
         violence: 'Keganasan dan penderaan', trafficking: 'Pemerdagangan orang dan buruh paksa', status: 'Visa, tangkapan dan pengusiran', union: 'Kesatuan sekerja', health: 'Kemalangan, sakit dan insurans',
         complain: 'Aduan dan bantuan guaman', family: 'Keluarga', housing: 'Tempat tinggal', domestic: 'Pembantu rumah', farm: 'Pertanian dan ladang', fishing: 'Perikanan dan kerja di kapal',
         'return': 'Pulang ke tanah air', equality: 'Layanan sama rata', coverage: 'Liputan undang-undang buruh', asylum: 'Pelarian dan suaka', citizen: 'Kewarganegaraan dan sijil kelahiran',
-        criminal: 'Tuduhan jenayah dan mahkamah', disability: 'Kecacatan', death: 'Meninggal di luar negara'}}
+        criminal: 'Tuduhan jenayah dan mahkamah', disability: 'Kecacatan', death: 'Meninggal di luar negara'}},
+    // Third round (8 Dec 2026): short frames, rough and unchecked (oto: rough is fine). Labels not given here stay Indonesian.
+    ace: {which: 'Nanggroe pat nyang neumaksud? Pileh saboh:', more: 'Nanggroe laen', understood: 'Pertanyaan droeneuh keu', anyTopic: 'bandum topik', help: 'Bantuan hukom gratis',
+      urgent: 'Meunyoe droeneuh teungoh lam bahaya jinoe, telpon nomor darurat setempat (polisi atawa ambulans) atawa salah saboh nomor bantuan di yup nyoe. Keselamatan droeneuh nyang paleng utama.',
+      notFound: 'Kamoe hana meurumpok nyoe lam basis data. Cuba tuleh nan nanggroe ngon peu nyang ka teujadi, atawa hubungi bantuan hukom gratis.',
+      recNote: 'Tanya IMR ka ngerti pertanyaan droeneuh. Cataten hukom di yup nyoe mantong lam bahasa Indonesia.',
+      topics: {wage: 'Gaji ngon upah', passport: 'Paspor ngon dokumen', violence: 'Kekerasan ngon geupoh', 'return': 'Woe u nanggroe', health: 'Kecelakaan ngon saket'}},
+    ban: {which: 'Negara napi sane kayunin ragane? Pilih asiki:', more: 'Negara lianan', understood: 'Pitaken ragane indik', anyTopic: 'sami topik', help: 'Bantuan hukum gratis',
+      urgent: 'Yening ragane mangkin wenten ring bahaya, telpon nomor darurat ring genah punika (polisi utawi ambulans) utawi silih tunggil nomor bantuan ring sor. Karahayuan ragane sane utama.',
+      notFound: 'Tiang nenten manggihin indike puniki ring basis data. Cobja tulis wastan negara miwah napi sane kawentenan, utawi hubungi bantuan hukum gratis.',
+      recNote: 'Tanya IMR sampun ngerti pitaken ragane. Cathetan hukum ring sor puniki kantun mabasa Indonesia.',
+      topics: {wage: 'Gaji miwah upah', passport: 'Paspor miwah dokumen', violence: 'Kekerasan', 'return': 'Mulih ka tanah air', health: 'Kacelakaan miwah sakit'}},
+    sas: {which: 'Negare mbe saq side maksut? Pilih sopoq:', more: 'Negare lain', understood: 'Pitakenan side tentang', anyTopic: 'selapuq topik', help: 'Bantuan hukum gratis',
+      urgent: 'Lamun side mangkin araq leq bahaya, telpon nomer darurat leq to (polisi atau ambulans) atau salaq sopoq nomer bantuan leq bawaq. Keselamatan side saq paling penting.',
+      notFound: 'Ndeq kami bedait masalah ni leq basis data. Cobaq tulis aran negare dait ape saq jari, atau hubungi bantuan hukum gratis.',
+      recNote: 'Tanya IMR wah ngerti pitakenan side. Cateten hukum leq bawaq ni masih bebase Indonesia.',
+      topics: {wage: 'Gaji dait upah', passport: 'Paspor dait dokumen', violence: 'Kekerasan', 'return': 'Ulek jok kampung', health: 'Kecelakaan dait sakit'}},
+    bbc: {which: 'Negara aha do na nilomo ni rohami? Pillit sada:', more: 'Negara na asing', understood: 'Sungkun-sungkunmu taringot tu', anyTopic: 'sude topik', help: 'Pangurupion hukum gratis',
+      urgent: 'Molo di bahaya ho sannari, telepon ma nomor darurat di si (polisi manang ambulans) manang sada sian nomor pangurupion di toru on. Hasonangan ni dirim do na parjolo.',
+      notFound: 'Ndang dapotan hami on di basis data. Suhati ma manurat goar ni negara dohot aha na masa, manang hubungi pangurupion hukum gratis.',
+      recNote: 'Tanya IMR nunga mangantusi sungkun-sungkunmu. Catatan hukum di toru on dope marhata Indonesia.',
+      topics: {wage: 'Gaji dohot upa', passport: 'Paspor dohot dokumen', violence: 'Kekerasan', 'return': 'Mulak tu bona pasogit', health: 'Kecelakaan dohot marsahit'}}
   };
   Object.keys(REG).forEach(function (k) {
     var x = REG[k], base = T.id, o = {};
@@ -406,7 +427,7 @@
   // words Ask IMR knows ("तलब" -> "salary", "قطر" -> "qatar"), and says which language it was.
   var LEX = null, LEXP = null, EXP = {};
   // Indonesian regional languages and Malay are answered in Indonesian.
-  var AS_ID = ' jv su mad min bug bjn ms ';
+  var AS_ID = ' jv su mad min bug bjn ms ace ban sas bbc ';
   function loadLex() {
     if (LEXP) return LEXP;
     LEXP = new Promise(function (ok) {
@@ -427,7 +448,7 @@
           if (pre) w = w.slice(0, -1);
           if (latin) w = norm(w).trim();
           // A final virama drops when an ending is added (Tamil "துபாய்" + "இல்" = "துபாயில்"), so it is not required.
-          else w = w.replace(/[\u094d\u09cd\u0bcd\u0dca\u0d4d\u0c4d\u0a4d]$/, '');
+          else w = w.replace(/[\u094d\u09cd\u0bcd\u0dca\u0d4d\u0c4d\u0a4d\u0acd\u0ccd]$/, '');
           if (w) list.push({w: w, to: g[0], l: lng, latin: latin, pre: pre, place: !lng});
         });
       });
@@ -458,6 +479,8 @@
       }
     });
     var best = Object.keys(votes).sort(function (a, b) { return votes[b] - votes[a]; })[0] || '';
+    // Cantonese shares most characters with Chinese: any Cantonese-only word decides it.
+    if (votes.yue && best === 'zh') best = 'yue';
     if (!best) (LEX.src.scripts || []).some(function (s) { if (s[0].test(q)) { best = s[1]; return true; } return false; });
     // A language picked from only one short Latin word is not trusted ("ko", "mi", "chu").
     if (best && votes[best] === 1 && !/[^\u0000-ɏ]/.test(q)) best = '';
