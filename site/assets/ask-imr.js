@@ -58,7 +58,7 @@
       topics: {wage: 'Wages', hours: 'Hours and rest', passport: 'Passport and documents', fees: 'Recruitment and fees', employer: 'Changing or losing a job',
         violence: 'Violence and abuse', trafficking: 'Trafficking and forced labor', status: 'Visa, arrest and deportation', union: 'Unions', health: 'Injury, sickness and insurance',
         complain: 'Complaints and legal help', family: 'Family', housing: 'Housing', domestic: 'Domestic work', farm: 'Farm and plantation work', fishing: 'Fishing and sea work',
-        'return': 'Going home', equality: 'Equal treatment', coverage: 'Coverage by labor law'}
+        'return': 'Going home', equality: 'Equal treatment', coverage: 'Coverage by labor law', asylum: 'Refugees and asylum', citizen: 'Citizenship and birth registration', criminal: 'Criminal charges and courts', disability: 'Disability', death: 'Death abroad'}
     },
     id: {
       eyebrow: 'Tanya IMR', title: 'Tanyakan hak anda',
@@ -108,9 +108,200 @@
       topics: {wage: 'Gaji dan upah', hours: 'Jam kerja dan libur', passport: 'Paspor dan dokumen', fees: 'Perekrutan dan biaya', employer: 'Pindah atau kehilangan pekerjaan',
         violence: 'Kekerasan dan penganiayaan', trafficking: 'Perdagangan orang dan kerja paksa', status: 'Visa, penangkapan dan deportasi', union: 'Serikat pekerja', health: 'Kecelakaan, sakit dan asuransi',
         complain: 'Pengaduan dan bantuan hukum', family: 'Keluarga', housing: 'Tempat tinggal', domestic: 'Pekerja rumah tangga', farm: 'Pertanian dan perkebunan', fishing: 'Perikanan dan kerja di kapal',
-        'return': 'Pulang ke tanah air', equality: 'Perlakuan yang setara', coverage: 'Cakupan hukum ketenagakerjaan'}
+        'return': 'Pulang ke tanah air', equality: 'Perlakuan yang setara', coverage: 'Cakupan hukum ketenagakerjaan', asylum: 'Pengungsi dan suaka', citizen: 'Kewarganegaraan dan akta kelahiran', criminal: 'Tuduhan pidana dan pengadilan', disability: 'Disabilitas', death: 'Meninggal di luar negeri'}
     }
   };
+
+  // Other Clinic languages (8 Dec 2026): the Clinic page can be shown in these, and a question
+  // written in one of them is answered with these labels. Anything missing falls back to English;
+  // the records themselves stay in English. Not yet checked by native speakers.
+  var MORE = {
+    vi: {eyebrow: 'Hỏi IMR', title: 'Hỏi về quyền của bạn', sub: 'Viết bằng lời của bạn, ví dụ nước bạn làm việc và chuyện gì đã xảy ra. Câu trả lời lấy từ cơ sở dữ liệu của IMR, kèm đường dẫn đến nguồn.',
+      ph: 'Ví dụ: chủ không trả lương cho tôi ở Đài Loan', ask: 'Hỏi', tryq: 'Thử hỏi:', examples: ['Quyền của tôi ở Đài Loan là gì?', 'Chủ giữ hộ chiếu của tôi ở Nhật Bản', 'Tôi có được đổi chủ ở Hàn Quốc không?', 'Phí môi giới đi làm ở Đài Loan'],
+      note: 'Đây là thông tin pháp luật chung từ cơ sở dữ liệu của chúng tôi, không phải tư vấn pháp lý. Luật có thể thay đổi: hãy kiểm tra nguồn chính thức. Với trường hợp của riêng bạn, hãy liên hệ trợ giúp pháp lý miễn phí bên dưới.',
+      which: 'Bạn muốn hỏi về nước nào? Chọn một nước:', more: 'Các nước khác', understood: 'Câu hỏi của bạn về', anyTopic: 'mọi chủ đề', changeTopic: 'Thu hẹp chủ đề:',
+      loading: 'Đang tìm trong cơ sở dữ liệu…', failed: 'Không tải được cơ sở dữ liệu. Hãy kiểm tra kết nối mạng rồi thử lại.', rules: 'Luật nói gì', laws: 'Luật và quy định', decisions: 'Phán quyết của tòa án',
+      help: 'Trợ giúp pháp lý miễn phí', next: 'Việc bạn có thể làm tiếp', showAll: 'Xem tất cả', details: 'Chi tiết (tiếng Anh)', source: 'Nguồn', official: 'Văn bản chính thức', page: 'Xem trang cơ sở dữ liệu',
+      readDecision: 'Đọc tóm tắt phán quyết', none: 'Chúng tôi chưa có hồ sơ về chủ đề này cho nước đó. Đây là những gì chúng tôi có về nước đó nói chung.', noneAtAll: 'Chúng tôi chưa có hồ sơ về nước này. Trợ giúp pháp lý miễn phí hoạt động xuyên biên giới:',
+      wiz: 'Chuẩn bị đơn khiếu nại về quyền cùng Phòng tư vấn', finder: 'Mọi trợ giúp pháp lý miễn phí trên bản đồ', call: 'Gọi', site: 'Trang web', treaties: 'Điều ước quốc tế', joined: 'đã phê chuẩn', notJoined: 'chưa tham gia',
+      urgent: 'Nếu bạn đang gặp nguy hiểm, hãy gọi ngay số khẩn cấp tại nơi bạn ở (cảnh sát hoặc cấp cứu) hoặc một đường dây nóng bên dưới. An toàn của bạn là trên hết; chuyện pháp lý có thể tính sau.',
+      personal: 'Hãy cho chúng tôi biết bạn làm việc ở nước nào (hoặc muốn đến nước nào) để chúng tôi cho bạn xem luật ở đó nói gì. Nếu cần giúp ngay, các tổ chức sau hoạt động xuyên biên giới:',
+      notFound: 'Chúng tôi không tìm thấy điều này trong cơ sở dữ liệu. Hãy thử ghi tên nước và chuyện gì đã xảy ra, hoặc liên hệ trợ giúp pháp lý miễn phí.',
+      topics: {wage: 'Tiền lương', hours: 'Giờ làm và ngày nghỉ', passport: 'Hộ chiếu và giấy tờ', fees: 'Tuyển dụng và phí', employer: 'Đổi hoặc mất việc', violence: 'Bạo lực và ngược đãi', trafficking: 'Buôn người và lao động cưỡng bức',
+        status: 'Thị thực, bắt giữ và trục xuất', union: 'Công đoàn', health: 'Tai nạn, ốm đau và bảo hiểm', complain: 'Khiếu nại và trợ giúp pháp lý', family: 'Gia đình', housing: 'Chỗ ở', domestic: 'Giúp việc gia đình',
+        farm: 'Nông nghiệp và đồn điền', fishing: 'Đánh cá và làm việc trên tàu', 'return': 'Về nước', equality: 'Đối xử bình đẳng', coverage: 'Phạm vi của luật lao động', asylum: 'Người tị nạn và tị nạn chính trị', citizen: 'Quốc tịch và khai sinh', criminal: 'Cáo buộc hình sự và tòa án', disability: 'Khuyết tật', death: 'Qua đời ở nước ngoài'}},
+    tl: {eyebrow: 'Tanong sa IMR', title: 'Magtanong tungkol sa karapatan mo', sub: 'Isulat sa sarili mong salita, halimbawa ang bansang pinagtatrabahuhan mo at ang nangyari. Ang sagot ay mula sa mga database ng IMR, may link sa pinagmulan.',
+      ph: 'Halimbawa: hindi binabayaran ang sahod ko sa Hong Kong', ask: 'Itanong', tryq: 'Subukan:', examples: ['Ano ang karapatan ko sa Hong Kong?', 'Kinuha ng amo ang pasaporte ko sa Saudi', 'Walang day off sa Kuwait', 'Puwede ba akong lumipat ng amo sa Singapore?'],
+      note: 'Ito ay pangkalahatang impormasyong legal mula sa aming mga database, hindi legal na payo. Nagbabago ang batas: tingnan ang opisyal na pinagmulan. Para sa sarili mong kaso, lumapit sa libreng tulong legal sa ibaba.',
+      which: 'Aling bansa ang tinutukoy mo? Pumili ng isa:', more: 'Iba pang bansa', understood: 'Ang tanong mo ay tungkol sa', anyTopic: 'lahat ng paksa', changeTopic: 'Paliitin ang paksa:',
+      loading: 'Naghahanap sa mga database…', failed: 'Hindi ma-load ang mga database. Tingnan ang koneksyon mo at subukan ulit.', rules: 'Ano ang sinasabi ng batas', laws: 'Mga batas at regulasyon', decisions: 'Mga desisyon ng korte',
+      help: 'Libreng tulong legal', next: 'Ano ang puwede mong gawin', showAll: 'Ipakita lahat', details: 'Detalye (sa Ingles)', source: 'Pinagmulan', official: 'Opisyal na teksto', page: 'Tingnan ang pahina ng database',
+      readDecision: 'Basahin ang buod ng desisyon', none: 'Wala pa kaming tala sa paksang ito para sa bansang iyon. Narito ang mayroon kami para sa bansa sa pangkalahatan.', noneAtAll: 'Wala pa kaming tala para sa bansang ito. Libreng tulong legal na tumutulong kahit saang bansa:',
+      wiz: 'Maghanda ng reklamo sa karapatan kasama ang Clinic', finder: 'Lahat ng libreng tulong legal sa mapa', call: 'Tumawag', site: 'Website', treaties: 'Mga internasyonal na kasunduan', joined: 'niratipika', notJoined: 'hindi pa sumali',
+      urgent: 'Kung nasa panganib ka ngayon, tumawag sa lokal na emergency number (pulis o ambulansya) o sa isa sa mga hotline sa ibaba. Ang kaligtasan mo ang una; makapaghihintay ang usaping legal.',
+      personal: 'Sabihin sa amin kung saang bansa ka nagtatrabaho (o gustong pumunta), para maipakita namin ang sinasabi ng batas doon. Kung kailangan mo ng tulong ngayon, ang mga organisasyong ito ay tumutulong kahit saang bansa:',
+      notFound: 'Hindi namin ito nakita sa aming mga database. Subukang banggitin ang bansa at ang nangyari, o lumapit sa libreng tulong legal.',
+      topics: {wage: 'Sahod', hours: 'Oras ng trabaho at pahinga', passport: 'Pasaporte at dokumento', fees: 'Recruitment at bayarin', employer: 'Paglipat o pagkawala ng trabaho', violence: 'Karahasan at pang-aabuso', trafficking: 'Human trafficking at sapilitang trabaho',
+        status: 'Visa, pag-aresto at deportasyon', union: 'Unyon', health: 'Aksidente, sakit at insurance', complain: 'Reklamo at tulong legal', family: 'Pamilya', housing: 'Tirahan', domestic: 'Trabaho sa bahay',
+        farm: 'Bukid at plantasyon', fishing: 'Pangingisda at trabaho sa barko', 'return': 'Pag-uwi', equality: 'Pantay na pagtrato', coverage: 'Saklaw ng batas paggawa', asylum: 'Mga refugee at asylum', citizen: 'Pagkamamamayan at birth certificate', criminal: 'Kasong kriminal at korte', disability: 'Kapansanan', death: 'Pagkamatay sa ibang bansa'}},
+    ne: {eyebrow: 'IMR लाई सोध्नुहोस्', title: 'आफ्नो अधिकारबारे सोध्नुहोस्', sub: 'आफ्नै शब्दमा लेख्नुहोस्, जस्तै तपाईं काम गर्ने देश र के भयो। उत्तर IMR को डाटाबेसबाट आउँछ, स्रोतको लिंकसहित।',
+      ph: 'उदाहरण: कतारमा मेरो तलब तिरिएको छैन', ask: 'सोध्नुहोस्', tryq: 'यस्तो सोध्नुहोस्:', examples: ['कतारमा मेरो अधिकार के छ?', 'मलेसियामा कम्पनीले राहदानी राख्यो', 'साउदीमा बिदा दिँदैन', 'दुबईमा कम्पनी फेर्न पाइन्छ?'],
+      note: 'यो हाम्रो डाटाबेसको सामान्य कानुनी जानकारी हो, कानुनी सल्लाह होइन। कानुन बदलिन सक्छ: आधिकारिक स्रोत हेर्नुहोस्। आफ्नो मुद्दाका लागि तलको निःशुल्क कानुनी सहायतामा सम्पर्क गर्नुहोस्।',
+      which: 'कुन देशबारे सोध्दै हुनुहुन्छ? एउटा छान्नुहोस्:', more: 'अन्य देश', understood: 'तपाईंको प्रश्न यसबारे हो:', anyTopic: 'सबै विषय', changeTopic: 'विषय छान्नुहोस्:',
+      loading: 'डाटाबेसमा खोज्दै…', failed: 'डाटाबेस खुलेन। इन्टरनेट जाँचेर फेरि प्रयास गर्नुहोस्।', rules: 'कानुन के भन्छ', laws: 'कानुन र नियमावली', decisions: 'अदालतका फैसला',
+      help: 'निःशुल्क कानुनी सहायता', next: 'अब तपाईं के गर्न सक्नुहुन्छ', showAll: 'सबै देखाउनुहोस्', details: 'विवरण (अंग्रेजीमा)', source: 'स्रोत', official: 'आधिकारिक पाठ', page: 'डाटाबेस पृष्ठ हेर्नुहोस्',
+      readDecision: 'फैसलाको सारांश पढ्नुहोस्', none: 'यो देशका लागि यस विषयमा हामीसँग अभिलेख छैन। देशबारे सामान्य अभिलेख यहाँ छन्।', noneAtAll: 'यो देशका लागि हामीसँग अभिलेख छैन। देशभन्दा बाहिर पनि काम गर्ने निःशुल्क कानुनी सहायता:',
+      wiz: 'क्लिनिकसँग अधिकार उजुरी तयार गर्नुहोस्', finder: 'नक्सामा सबै निःशुल्क कानुनी सहायता', call: 'फोन गर्नुहोस्', site: 'वेबसाइट', treaties: 'अन्तर्राष्ट्रिय सन्धि', joined: 'अनुमोदन गरेको', notJoined: 'सहभागी नभएको',
+      urgent: 'तपाईं अहिले खतरामा हुनुहुन्छ भने स्थानीय आपतकालीन नम्बर (प्रहरी वा एम्बुलेन्स) वा तलको कुनै हटलाइनमा तुरुन्त फोन गर्नुहोस्। तपाईंको सुरक्षा पहिलो हो; कानुनी कुरा पछि हुन सक्छ।',
+      personal: 'तपाईं कुन देशमा काम गर्नुहुन्छ (वा जान चाहनुहुन्छ) भन्नुहोस्, ताकि त्यहाँको कानुन के भन्छ देखाउन सकौं। अहिले नै सहायता चाहिए यी संस्थाहरूले देशभन्दा बाहिर पनि काम गर्छन्:',
+      notFound: 'हामीले यो डाटाबेसमा भेटेनौं। देशको नाम र के भयो लेखेर फेरि प्रयास गर्नुहोस्, वा निःशुल्क कानुनी सहायतामा सम्पर्क गर्नुहोस्।',
+      topics: {wage: 'तलब', hours: 'काम गर्ने समय र बिदा', passport: 'राहदानी र कागजात', fees: 'भर्ती र शुल्क', employer: 'काम फेर्ने वा गुमाउने', violence: 'हिंसा र दुर्व्यवहार', trafficking: 'मानव बेचबिखन र जबरजस्ती श्रम',
+        status: 'भिसा, पक्राउ र देश निकाला', union: 'ट्रेड युनियन', health: 'दुर्घटना, बिरामी र बीमा', complain: 'उजुरी र कानुनी सहायता', family: 'परिवार', housing: 'बसोबास', domestic: 'घरेलु काम',
+        farm: 'खेती र बगान', fishing: 'माछा मार्ने र जहाजको काम', 'return': 'घर फर्कने', equality: 'समान व्यवहार', coverage: 'श्रम कानुनको दायरा', asylum: 'शरणार्थी र शरण', citizen: 'नागरिकता र जन्म दर्ता', criminal: 'फौजदारी मुद्दा र अदालत', disability: 'अपाङ्गता', death: 'विदेशमा मृत्यु'}},
+    bn: {eyebrow: 'IMR-কে জিজ্ঞাসা করুন', title: 'আপনার অধিকার সম্পর্কে জিজ্ঞাসা করুন', sub: 'নিজের ভাষায় লিখুন, যেমন আপনি কোন দেশে কাজ করেন এবং কী হয়েছে। উত্তর আসে IMR-এর ডেটাবেস থেকে, উৎসের লিংকসহ।',
+      ph: 'উদাহরণ: সৌদি আরবে আমার বেতন দেয়নি', ask: 'জিজ্ঞাসা', tryq: 'এভাবে জিজ্ঞাসা করুন:', examples: ['মালয়েশিয়ায় আমার অধিকার কী?', 'সৌদিতে মালিক পাসপোর্ট রেখে দিয়েছে', 'সিঙ্গাপুরে কাজে দুর্ঘটনা', 'কুয়েতে ছুটি দেয় না'],
+      note: 'এটি আমাদের ডেটাবেসের সাধারণ আইনি তথ্য, আইনি পরামর্শ নয়। আইন বদলাতে পারে: সরকারি উৎস দেখুন। নিজের মামলার জন্য নিচের বিনামূল্যে আইনি সহায়তার সঙ্গে যোগাযোগ করুন।',
+      which: 'কোন দেশের কথা বলছেন? একটি বেছে নিন:', more: 'অন্যান্য দেশ', understood: 'আপনার প্রশ্ন এ বিষয়ে:', anyTopic: 'সব বিষয়', changeTopic: 'বিষয় বেছে নিন:',
+      loading: 'ডেটাবেসে খোঁজা হচ্ছে…', failed: 'ডেটাবেস খোলা গেল না। ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন।', rules: 'আইন কী বলে', laws: 'আইন ও বিধিমালা', decisions: 'আদালতের রায়',
+      help: 'বিনামূল্যে আইনি সহায়তা', next: 'এরপর আপনি কী করতে পারেন', showAll: 'সব দেখুন', details: 'বিস্তারিত (ইংরেজিতে)', source: 'উৎস', official: 'সরকারি পাঠ', page: 'ডেটাবেস পাতা দেখুন',
+      readDecision: 'রায়ের সারাংশ পড়ুন', none: 'এই দেশের জন্য এই বিষয়ে আমাদের কাছে এখনো তথ্য নেই। দেশটি সম্পর্কে সাধারণ তথ্য নিচে।', noneAtAll: 'এই দেশের জন্য আমাদের কাছে এখনো তথ্য নেই। দেশের বাইরেও কাজ করে এমন বিনামূল্যে আইনি সহায়তা:',
+      wiz: 'ক্লিনিকের সঙ্গে অধিকার বিষয়ক অভিযোগ তৈরি করুন', finder: 'মানচিত্রে সব বিনামূল্যে আইনি সহায়তা', call: 'ফোন করুন', site: 'ওয়েবসাইট', treaties: 'আন্তর্জাতিক চুক্তি', joined: 'অনুসমর্থন করেছে', notJoined: 'যোগ দেয়নি',
+      urgent: 'আপনি এখন বিপদে থাকলে স্থানীয় জরুরি নম্বরে (পুলিশ বা অ্যাম্বুলেন্স) বা নিচের কোনো হটলাইনে এখনই ফোন করুন। আপনার নিরাপত্তাই সবার আগে; আইনি বিষয় পরে হতে পারে।',
+      personal: 'আপনি কোন দেশে কাজ করেন (বা যেতে চান) জানান, যাতে সেখানে আইন কী বলে দেখাতে পারি। এখনই সাহায্য দরকার হলে এই সংস্থাগুলো দেশের বাইরেও কাজ করে:',
+      notFound: 'আমরা এটি ডেটাবেসে পাইনি। দেশের নাম আর কী হয়েছে লিখে আবার চেষ্টা করুন, অথবা বিনামূল্যে আইনি সহায়তার সঙ্গে যোগাযোগ করুন।',
+      topics: {wage: 'বেতন', hours: 'কাজের সময় ও ছুটি', passport: 'পাসপোর্ট ও কাগজপত্র', fees: 'নিয়োগ ও খরচ', employer: 'চাকরি বদল বা হারানো', violence: 'সহিংসতা ও নির্যাতন', trafficking: 'মানবপাচার ও জোরপূর্বক শ্রম',
+        status: 'ভিসা, গ্রেপ্তার ও দেশে ফেরত পাঠানো', union: 'ট্রেড ইউনিয়ন', health: 'দুর্ঘটনা, অসুস্থতা ও বিমা', complain: 'অভিযোগ ও আইনি সহায়তা', family: 'পরিবার', housing: 'থাকার জায়গা', domestic: 'গৃহকর্ম',
+        farm: 'কৃষি ও বাগান', fishing: 'মাছ ধরা ও জাহাজের কাজ', 'return': 'দেশে ফেরা', equality: 'সমান আচরণ', coverage: 'শ্রম আইনের আওতা', asylum: 'শরণার্থী ও আশ্রয়', citizen: 'নাগরিকত্ব ও জন্ম নিবন্ধন', criminal: 'ফৌজদারি অভিযোগ ও আদালত', disability: 'প্রতিবন্ধিতা', death: 'বিদেশে মৃত্যু'}},
+    ar: {eyebrow: 'اسأل IMR', title: 'اسأل عن حقوقك', sub: 'اكتب بكلماتك، مثل البلد الذي تعمل فيه وما حدث. الإجابة من قواعد بيانات IMR، مع روابط إلى المصادر.',
+      ph: 'مثال: الكفيل لم يدفع راتبي في السعودية', ask: 'اسأل', tryq: 'جرّب:', examples: ['ما حقوقي في السعودية؟', 'صاحب العمل أخذ جوازي في الإمارات', 'كيف أنقل كفالتي في قطر؟', 'لا يوجد يوم راحة في الكويت'],
+      note: 'هذه معلومات قانونية عامة من قواعد بياناتنا، وليست استشارة قانونية. القوانين تتغير: راجع المصدر الرسمي. لحالتك الخاصة، تواصل مع المساعدة القانونية المجانية أدناه.',
+      which: 'عن أي بلد تسأل؟ اختر بلدًا:', more: 'بلدان أخرى', understood: 'سؤالك عن', anyTopic: 'كل المواضيع', changeTopic: 'حدّد الموضوع:',
+      loading: 'جارٍ البحث في قواعد البيانات…', failed: 'تعذّر تحميل قواعد البيانات. تحقّق من الاتصال وحاول مرة أخرى.', rules: 'ماذا يقول القانون', laws: 'القوانين واللوائح', decisions: 'أحكام المحاكم',
+      help: 'مساعدة قانونية مجانية', next: 'ما يمكنك فعله بعد ذلك', showAll: 'عرض الكل', details: 'التفاصيل (بالإنجليزية)', source: 'المصدر', official: 'النص الرسمي', page: 'صفحة قاعدة البيانات',
+      readDecision: 'اقرأ ملخص الحكم', none: 'ليست لدينا سجلات عن هذا الموضوع لهذا البلد بعد. هذه سجلاتنا العامة عن البلد.', noneAtAll: 'ليست لدينا سجلات عن هذا البلد بعد. مساعدة قانونية مجانية تعمل عبر الحدود:',
+      wiz: 'جهّز شكوى حقوقية مع العيادة', finder: 'كل المساعدة القانونية المجانية على الخريطة', call: 'اتصل', site: 'الموقع', treaties: 'المعاهدات الدولية', joined: 'صادقت', notJoined: 'لم تنضم',
+      urgent: 'إذا كنت في خطر الآن، اتصل فورًا برقم الطوارئ المحلي (الشرطة أو الإسعاف) أو بأحد الخطوط الساخنة أدناه. سلامتك أولًا؛ الأمور القانونية يمكن أن تنتظر.',
+      personal: 'أخبرنا في أي بلد تعمل (أو تريد الذهاب إليه)، لنعرض لك ما يقوله القانون هناك. إذا كنت تحتاج مساعدة الآن، فهذه المنظمات تعمل عبر الحدود:',
+      notFound: 'لم نجد هذا في قواعد بياناتنا. جرّب ذكر البلد وما حدث، أو تواصل مع المساعدة القانونية المجانية.',
+      topics: {wage: 'الأجور', hours: 'ساعات العمل والراحة', passport: 'جواز السفر والوثائق', fees: 'الاستقدام والرسوم', employer: 'نقل العمل أو فقدانه', violence: 'العنف وسوء المعاملة', trafficking: 'الاتجار بالبشر والعمل القسري',
+        status: 'التأشيرة والاحتجاز والترحيل', union: 'النقابات', health: 'الإصابة والمرض والتأمين', complain: 'الشكاوى والمساعدة القانونية', family: 'الأسرة', housing: 'السكن', domestic: 'العمل المنزلي',
+        farm: 'الزراعة والمزارع', fishing: 'الصيد والعمل في البحر', 'return': 'العودة إلى الوطن', equality: 'المساواة في المعاملة', coverage: 'نطاق قانون العمل', asylum: 'اللاجئون واللجوء', citizen: 'الجنسية وتسجيل المواليد', criminal: 'التهم الجنائية والمحاكم', disability: 'الإعاقة', death: 'الوفاة في الخارج'}},
+    fa: {eyebrow: 'از IMR بپرسید', title: 'دربارهٔ حقوق خود بپرسید', sub: 'با کلمات خودتان بنویسید، مثلاً کشوری که در آن کار می‌کنید و چه اتفاقی افتاد. پاسخ از پایگاه‌های دادهٔ IMR است، با پیوند به منابع.',
+      ph: 'مثال: کارفرما در ایران حقوقم را نداده است', ask: 'بپرسید', tryq: 'امتحان کنید:', examples: ['حقوق من در ایران چیست؟', 'پلیس مرا در ترکیه دستگیر کرد', 'کارفرما پاسپورتم را گرفته است'],
+      note: 'این اطلاعات حقوقی عمومی از پایگاه‌های دادهٔ ماست، نه مشاورهٔ حقوقی. قانون تغییر می‌کند: منبع رسمی را ببینید. برای پروندهٔ خودتان با کمک حقوقی رایگان در پایین تماس بگیرید.',
+      which: 'دربارهٔ کدام کشور می‌پرسید؟ یکی را انتخاب کنید:', more: 'کشورهای دیگر', understood: 'سؤال شما دربارهٔ', anyTopic: 'همهٔ موضوع‌ها', changeTopic: 'موضوع را محدود کنید:',
+      loading: 'در حال جست‌وجو در پایگاه‌های داده…', failed: 'پایگاه‌های داده بارگیری نشد. اتصال را بررسی کنید و دوباره امتحان کنید.', rules: 'قانون چه می‌گوید', laws: 'قوانین و مقررات', decisions: 'احکام دادگاه',
+      help: 'کمک حقوقی رایگان', next: 'کارهایی که می‌توانید بکنید', showAll: 'نمایش همه', details: 'جزئیات (به انگلیسی)', source: 'منبع', official: 'متن رسمی', page: 'صفحهٔ پایگاه داده',
+      readDecision: 'خلاصهٔ حکم را بخوانید', none: 'هنوز سابقه‌ای دربارهٔ این موضوع برای این کشور نداریم. سوابق کلی کشور اینجاست.', noneAtAll: 'هنوز سابقه‌ای برای این کشور نداریم. کمک حقوقی رایگان که در کشورهای مختلف کار می‌کند:',
+      wiz: 'با کلینیک یک شکایت حقوقی آماده کنید', finder: 'همهٔ کمک‌های حقوقی رایگان روی نقشه', call: 'تماس', site: 'وب‌سایت', treaties: 'معاهدات بین‌المللی', joined: 'تصویب کرده', notJoined: 'نپیوسته',
+      urgent: 'اگر همین حالا در خطر هستید، فوراً با شمارهٔ اضطراری محلی (پلیس یا آمبولانس) یا یکی از خطوط کمک زیر تماس بگیرید. امنیت شما مهم‌تر از همه است؛ کارهای حقوقی می‌تواند صبر کند.',
+      personal: 'بگویید در کدام کشور کار می‌کنید (یا می‌خواهید بروید) تا نشان دهیم قانون آنجا چه می‌گوید. اگر همین حالا کمک می‌خواهید، این سازمان‌ها در کشورهای مختلف کار می‌کنند:',
+      notFound: 'این را در پایگاه‌های داده پیدا نکردیم. نام کشور و آنچه اتفاق افتاد را بنویسید، یا با کمک حقوقی رایگان تماس بگیرید.',
+      topics: {wage: 'دستمزد', hours: 'ساعت کار و استراحت', passport: 'پاسپورت و مدارک', fees: 'استخدام و هزینه‌ها', employer: 'تغییر یا از دست دادن کار', violence: 'خشونت و آزار', trafficking: 'قاچاق انسان و کار اجباری',
+        status: 'ویزا، بازداشت و اخراج', union: 'اتحادیه', health: 'حادثه، بیماری و بیمه', complain: 'شکایت و کمک حقوقی', family: 'خانواده', housing: 'محل زندگی', domestic: 'کار خانگی',
+        farm: 'کشاورزی', fishing: 'ماهیگیری و کار در دریا', 'return': 'بازگشت به وطن', equality: 'رفتار برابر', coverage: 'شمول قانون کار', asylum: 'پناهندگان و پناهندگی', citizen: 'تابعیت و ثبت تولد', criminal: 'اتهام کیفری و دادگاه', disability: 'معلولیت', death: 'فوت در خارج'}}
+  };
+  Object.keys(MORE).forEach(function (k) {
+    var x = MORE[k], base = T.en, o = {};
+    Object.keys(base).forEach(function (key) { o[key] = base[key]; });
+    Object.keys(x).forEach(function (key) { o[key] = x[key]; });
+    o.topics = {}; Object.keys(base.topics).forEach(function (key) { o.topics[key] = (x.topics || {})[key] || base.topics[key]; });
+    T[k] = o;
+  });
+
+  // Indonesian regional languages and Malay (oto 8 Dec 2026): a question in one of these gets the page
+  // frame in that language; anything missing, and the records themselves, fall back to Indonesian.
+  // Rough translations by Claude, not yet checked by native speakers.
+  var REG = {
+    jv: {which: 'Negara pundi sing sampeyan maksud? Pilih siji:', more: 'Negara liyane', understood: 'Pitakonan sampeyan babagan', anyTopic: 'kabeh topik',
+      changeTopic: 'Ciutake topike:', loading: 'Lagi nggoleki ing basis data…', rules: 'Aturane ngendika apa', laws: 'Undang-undang lan peraturan', decisions: 'Putusan pengadilan',
+      help: 'Pitulungan hukum gratis', next: 'Langkah sing bisa sampeyan lakoni', showAll: 'Tampilake kabeh', source: 'Sumber', official: 'Teks resmi', readDecision: 'Waca ringkesan putusane',
+      none: 'Kita durung duwe cathetan babagan topik iki kanggo negara kasebut. Iki cathetan umum sing kita duweni kanggo negara iku.',
+      noneAtAll: 'Kita durung duwe cathetan kanggo negara iki. Pitulungan hukum gratis sing nyambut gawe lintas negara:',
+      wiz: 'Gawe pengaduan hak bareng Klinik', finder: 'Kabeh pitulungan hukum gratis ing peta', works: 'Apa sing kasil ing ngendi (argumen sing ditampa pengadilan)', call: 'Telpon', site: 'Situs web',
+      treaties: 'Perjanjian internasional', joined: 'wis ngratifikasi', notJoined: 'durung ngratifikasi',
+      urgent: 'Yen sampeyan lagi ana bebaya saiki, telpon nomer darurat ing papan kono (polisi utawa ambulans) utawa salah siji nomer pitulungan ing ngisor iki. Keslametan sampeyan sing utama; urusan hukum bisa mengko.',
+      personal: 'Sebutna negara papan sampeyan nyambut gawe (utawa sing arep dituju), supaya kita bisa nuduhake apa kandhane hukum ing kana. Yen butuh pitulungan saiki, lembaga iki nyambut gawe lintas negara:',
+      notFound: 'Kita ora nemokake bab iki ing basis data. Coba tulisen jeneng negara lan apa sing kedadeyan, utawa hubungi pitulungan hukum gratis.',
+      recNote: 'Tanya IMR mangerteni pitakonan sampeyan. Cathetan hukum ing ngisor iki isih nganggo basa Indonesia.',
+      topics: {wage: 'Bayaran lan opah', hours: 'Jam nyambut gawe lan prei', passport: 'Paspor lan dokumen', fees: 'Perekrutan lan biaya', employer: 'Pindhah utawa kelangan gaweyan',
+        violence: 'Kekerasan lan dianiaya', trafficking: 'Perdagangan wong lan kerja paksa', status: 'Visa, dicekel lan dideportasi', union: 'Serikat pekerja', health: 'Kacilakan, lara lan asuransi',
+        complain: 'Ngadu lan pitulungan hukum', family: 'Kulawarga', housing: 'Papan panggonan', domestic: 'Rewang omah (PRT)', farm: 'Tetanen lan perkebunan', fishing: 'Golek iwak lan nyambut gawe ing kapal',
+        'return': 'Mulih menyang tanah air', equality: 'Diperlakokake padha', coverage: 'Cakupan hukum ketenagakerjaan', asylum: 'Pengungsi lan suaka', citizen: 'Kewarganegaraan lan akta lair',
+        criminal: 'Tuduhan pidana lan pengadilan', disability: 'Disabilitas', death: 'Seda ing luar negeri'}},
+    su: {which: 'Nagara mana anu dimaksad ku anjeun? Pilih hiji:', more: 'Nagara séjén', understood: 'Patarosan anjeun ngeunaan', anyTopic: 'sadaya topik',
+      changeTopic: 'Heureutan topikna:', loading: 'Keur milarian dina basis data…', rules: 'Naon saur aturanana', laws: 'Undang-undang jeung peraturan', decisions: 'Putusan pangadilan',
+      help: 'Bantuan hukum gratis', next: 'Léngkah anu tiasa dilakukeun ku anjeun', showAll: 'Témbongkeun sadayana', source: 'Sumber', official: 'Téks resmi', readDecision: 'Baca ringkesan putusanana',
+      none: 'Urang can gaduh catetan ngeunaan topik ieu pikeun nagara éta. Ieu catetan umum anu urang gaduh pikeun nagara éta.',
+      noneAtAll: 'Urang can gaduh catetan pikeun nagara ieu. Bantuan hukum gratis anu damel lintas nagara:',
+      wiz: 'Siapkeun pangaduan hak sareng Klinik', finder: 'Sadaya bantuan hukum gratis dina peta', works: 'Naon anu hasil di mana (argumén anu ditarima pangadilan)', call: 'Telepon', site: 'Situs wéb',
+      treaties: 'Perjanjian internasional', joined: 'parantos ngaratifikasi', notJoined: 'teu acan ngaratifikasi',
+      urgent: 'Upami anjeun nuju aya dina bahaya ayeuna, telepon nomer darurat satempat (pulisi atanapi ambulan) atanapi salah sahiji nomer bantuan di handap. Kasalametan anjeun anu utama; urusan hukum tiasa engké.',
+      personal: 'Sebatkeun nagara tempat anjeun damel (atanapi anu badé dituju), supados urang tiasa nembongkeun naon saur hukum di dinya. Upami peryogi bantuan ayeuna, lembaga ieu damel lintas nagara:',
+      notFound: 'Urang teu mendakan hal ieu dina basis data. Cobi serat nami nagara sareng naon anu kajantenan, atanapi hubungi bantuan hukum gratis.',
+      recNote: 'Tanya IMR ngartos patarosan anjeun. Catetan hukum di handap ieu masih dina basa Indonésia.',
+      topics: {wage: 'Gajih jeung upah', hours: 'Jam damel jeung libur', passport: 'Paspor jeung dokumén', fees: 'Rekrutmen jeung biaya', employer: 'Pindah atanapi kaleungitan padamelan',
+        violence: 'Kekerasan jeung dianiaya', trafficking: 'Perdagangan jalma jeung kerja paksa', status: 'Visa, ditéwak jeung dideportasi', union: 'Serikat pagawé', health: 'Kacilakaan, gering jeung asuransi',
+        complain: 'Ngadu jeung bantuan hukum', family: 'Kulawarga', housing: 'Tempat cicing', domestic: 'Pagawé rumah tangga', farm: 'Tatanén jeung perkebunan', fishing: 'Ngala lauk jeung damel di kapal',
+        'return': 'Mulang ka lemah cai', equality: 'Diperlakukeun sarua', coverage: 'Cakupan hukum katanagagawéan', asylum: 'Pangungsi jeung suaka', citizen: 'Kawarganagaraan jeung akta kalahiran',
+        criminal: 'Tuduhan pidana jeung pangadilan', disability: 'Disabilitas', death: 'Pupus di luar nagri'}},
+    mad: {which: 'Nagara se ka’emma se ekasengnga’ sampéyan? Pélé settong:', more: 'Nagara laénna', understood: 'Pertanyaan sampéyan parkara', anyTopic: 'sadhaja topik',
+      changeTopic: 'Kerreng topikna:', rules: 'Apa ca’na atoranna', laws: 'Undang-undang ban peraturan', decisions: 'Putusan pengadilan', help: 'Bantuan hukum gratis', next: 'Lakoh se bisa ekalakoh sampéyan',
+      showAll: 'Tampelaghi sadhaja', readDecision: 'Maca ringkesan putusanna',
+      urgent: 'Mon sampéyan bada é dalem bahaya satéya, telpon nomer darurat é ka’dhinto (polisi otaba ambulans) otaba salah settong nomer bantuan é baba. Keslamedhan sampéyan se paleng penting; urusan hukum bisa dhibi’.',
+      recNote: 'Tanya IMR ngartéyagi pertanyaan sampéyan. Catetan hukum é baba ka’dhinto ghi’ nganggo bhasa Indonesia.',
+      topics: {wage: 'Gaji ban opa', hours: 'Jam alako ban préian', passport: 'Paspor ban dokumen', fees: 'Perekrutan ban biaya', employer: 'Ngallé otaba ilang lalakon',
+        violence: 'Kekerasan ban eseksa', trafficking: 'Perdagangan oréng ban kerja paksa', status: 'Visa, ekacekel ban edeportasi', health: 'Kacelaka’an, sake’ ban asuransi', complain: 'Ngadu ban bantuan hukum',
+        family: 'Kaluarga', housing: 'Kennengngan', 'return': 'Mulé ka tana aér', death: 'Mate é luar nagara'}},
+    min: {which: 'Nagara ma nan ang mukasuik? Piliah ciek:', more: 'Nagara lain', understood: 'Patanyoan ang tantang', anyTopic: 'sadonyo topik',
+      changeTopic: 'Kaciakan topiknyo:', loading: 'Sadang mancari di basis data…', rules: 'Aa kato aturannyo', laws: 'Undang-undang jo paraturan', decisions: 'Putusan pangadilan', help: 'Bantuan hukum gratih',
+      next: 'Langkah nan bisa ang karajoan', showAll: 'Tampilkan sadonyo', readDecision: 'Baco ringkasan putusannyo',
+      urgent: 'Kok ang sadang dalam bahayo kini, telepon nomor darurat satampek (polisi atau ambulans) atau salah ciek nomor bantuan di bawah ko. Kasalamatan ang nan utamo; urusan hukum bisa isuak.',
+      notFound: 'Kami indak manamukan hal iko di basis data. Cubo tulih namo nagara jo aa nan tajadi, atau hubungi bantuan hukum gratih.',
+      recNote: 'Tanya IMR alah mangarati patanyoan ang. Catatan hukum di bawah ko masih dalam bahaso Indonesia.',
+      topics: {wage: 'Gaji jo upah', hours: 'Jam karajo jo libur', passport: 'Paspor jo dokumen', fees: 'Parekrutan jo biayo', employer: 'Pindah atau kailangan karajo',
+        violence: 'Kakarasan jo dianiayo', trafficking: 'Pardagangan urang jo karajo paso', status: 'Visa, ditangkok jo dideportasi', health: 'Kacilakoan, sakik jo asuransi', complain: 'Mangadu jo bantuan hukum',
+        family: 'Kaluargo', housing: 'Tampek tingga', 'return': 'Pulang ka kampuang', death: 'Maningga di lua nagari'}},
+    bug: {which: 'Wanua aga muakkattai? Pile seddi:', more: 'Wanua laingnge', understood: 'Pakkutanatta passalenna', anyTopic: 'maneng topik',
+      rules: 'Aga ada-adanna aturannge', laws: 'Undang-undang sibawa peraturan', decisions: 'Putusan pengadilan', help: 'Bantuan hukum gratis', next: 'Langkah weddingngé mupogau',
+      urgent: 'Rékko engkako ri laleng bahaya makkekkuae, telpon nomor darurat ri onrongnge (polisi iyarega ambulans) iyarega seddi nomor bantuan ri awa. Asalamakengnge ri yolo; urusan hukum weddingngi matu.',
+      recNote: 'Tanya IMR naissengngi pakkutanatta. Catatan hukum ri awa makkekkuae ri bahasa Indonesia mupi.',
+      topics: {wage: 'Gaji sibawa upah', passport: 'Paspor sibawa dokumen', violence: 'Kekerasan sibawa dianiaya', status: 'Visa, ritangkap sibawa dideportasi', health: 'Kacilakang, malasa sibawa asuransi',
+        family: 'Kaluarga', 'return': 'Lisu ri kampong', death: 'Mate ri liseng wanua'}},
+    bjn: {which: 'Nagara mana nang pian maksud? Pilih asa:', more: 'Nagara lain', understood: 'Patakunan pian pasal', anyTopic: 'samuaan topik',
+      changeTopic: 'Hiutakan topiknya:', loading: 'Lagi mancari di basis data…', rules: 'Apa jar aturannya', laws: 'Undang-undang wan paraturan', decisions: 'Putusan pangadilan', help: 'Bantuan hukum gratis',
+      next: 'Langkah nang kawa pian gawi', showAll: 'Tampaiakan samuaan', readDecision: 'Baca ringkasan putusannya',
+      urgent: 'Amun pian lagi dalam bahaya wayahini, telpon nomor darurat di situ (pulisi atawa ambulans) atawa asa nomor bantuan di bawah. Kasalamatan pian nang utama; urusan hukum kawa kaina.',
+      notFound: 'Kami kada manamui hal ini di basis data. Cuba tulis ngaran nagara wan apa nang tajadi, atawa hubungi bantuan hukum gratis.',
+      recNote: 'Tanya IMR paham lawan patakunan pian. Catatan hukum di bawah ini masih bahasa Indonesia.',
+      topics: {wage: 'Gajih wan upah', hours: 'Jam bagawi wan libur', passport: 'Paspor wan dokumen', fees: 'Parekrutan wan biaya', employer: 'Pindah atawa kahilangan gawian',
+        violence: 'Kakarasan wan dianiaya', trafficking: 'Pardagangan urang wan gawi paksa', status: 'Visa, ditangkap wan dideportasi', health: 'Kacilakaan, garing wan asuransi', complain: 'Mangadu wan bantuan hukum',
+        family: 'Kaluarga', housing: 'Wadah diam', 'return': 'Bulik ka kampung', death: 'Maninggal di luar nagari'}},
+    ms: {which: 'Negara mana yang anda maksudkan? Pilih satu:', more: 'Negara lain', understood: 'Soalan anda mengenai', anyTopic: 'semua topik',
+      changeTopic: 'Kecilkan topik:', loading: 'Sedang mencari dalam pangkalan data…', rules: 'Apa kata peraturan', laws: 'Undang-undang dan peraturan', decisions: 'Keputusan mahkamah', help: 'Bantuan guaman percuma',
+      next: 'Langkah yang boleh anda ambil', showAll: 'Tunjukkan semua', source: 'Sumber', official: 'Teks rasmi', readDecision: 'Baca ringkasan keputusan',
+      none: 'Kami belum mempunyai rekod tentang topik ini bagi negara tersebut. Berikut rekod umum yang kami ada bagi negara itu.',
+      noneAtAll: 'Kami belum mempunyai rekod bagi negara ini. Bantuan guaman percuma yang bekerja merentas negara:',
+      wiz: 'Sediakan aduan hak bersama Klinik', finder: 'Semua bantuan guaman percuma di peta', call: 'Telefon', site: 'Laman web', treaties: 'Perjanjian antarabangsa', joined: 'telah meratifikasi', notJoined: 'belum meratifikasi',
+      urgent: 'Jika anda dalam bahaya sekarang, hubungi nombor kecemasan tempatan (polis atau ambulans) atau salah satu talian bantuan di bawah. Keselamatan anda yang utama; urusan undang-undang boleh kemudian.',
+      personal: 'Nyatakan negara tempat anda bekerja (atau yang ingin dituju) supaya kami boleh tunjukkan apa kata undang-undang di sana. Jika anda perlukan bantuan sekarang, badan berikut bekerja merentas negara:',
+      notFound: 'Kami tidak menemui perkara ini dalam pangkalan data. Cuba tulis nama negara dan apa yang berlaku, atau hubungi bantuan guaman percuma.',
+      recNote: 'Tanya IMR memahami soalan anda. Rekod undang-undang di bawah masih dalam bahasa Indonesia.',
+      topics: {wage: 'Gaji dan upah', hours: 'Waktu kerja dan cuti', passport: 'Pasport dan dokumen', fees: 'Pengambilan dan bayaran', employer: 'Tukar atau hilang pekerjaan',
+        violence: 'Keganasan dan penderaan', trafficking: 'Pemerdagangan orang dan buruh paksa', status: 'Visa, tangkapan dan pengusiran', union: 'Kesatuan sekerja', health: 'Kemalangan, sakit dan insurans',
+        complain: 'Aduan dan bantuan guaman', family: 'Keluarga', housing: 'Tempat tinggal', domestic: 'Pembantu rumah', farm: 'Pertanian dan ladang', fishing: 'Perikanan dan kerja di kapal',
+        'return': 'Pulang ke tanah air', equality: 'Layanan sama rata', coverage: 'Liputan undang-undang buruh', asylum: 'Pelarian dan suaka', citizen: 'Kewarganegaraan dan sijil kelahiran',
+        criminal: 'Tuduhan jenayah dan mahkamah', disability: 'Kecacatan', death: 'Meninggal di luar negara'}}
+  };
+  Object.keys(REG).forEach(function (k) {
+    var x = REG[k], base = T.id, o = {};
+    Object.keys(base).forEach(function (key) { o[key] = base[key]; });
+    Object.keys(x).forEach(function (key) { o[key] = x[key]; });
+    o.topics = {}; Object.keys(base.topics).forEach(function (key) { o.topics[key] = (x.topics || {})[key] || base.topics[key]; });
+    T[k] = o;
+  });
+  // Records come in English and Indonesian only: these languages read the Indonesian text.
+  function dl() { var L = lang(); return REG[L] ? 'id' : L; }
 
   // Words people use for each topic, in Indonesian and English (lower case). A word of five letters or
   // more also matches longer words that start with it ("salar" -> "salary"); a shorter word must match
@@ -122,21 +313,26 @@
     hours: 'jam libur istirahat cuti lembur hour hours overtime holiday holidays leave',
     passport: 'paspor dokumen ktp identitas sita disita passport passports document documents confiscat',
     fees: 'biaya agen agensi calo sponsor p3mi ditipu tipu penipuan palsu scam scammed fake fraud cheated utang hutang perekrut perekrutan penempatan kontrak fee fees agent agency agencies recruiter recruitment debt contract broker placement',
-    employer: 'pindah kabur kafala sponsorship dipecat phk diberhentikan resign abscond runaway fired dismissed dismissal terminated termination quit transfer',
+    employer: 'pindah magang intern trainee titp kenshusei workplace kabur kafala sponsorship dipecat phk diberhentikan resign abscond runaway fired dismissed dismissal terminated termination quit transfer',
     violence: 'kekerasan dipukul pukul disiksa siksa pelecehan dilecehkan diperkosa perkosaan dianiaya aniaya ancam diancam violence violent abuse abused beaten beat beats hit harassment harassed rape raped assault threat threatened',
-    trafficking: 'perdagangan tppo trafficking trafficked traffick dijual paksa dipaksa forced slavery bonded',
-    status: 'visa perpanjang perpanjangan renew renewal ditangkap tangkap razia deportasi dideportasi dipenjara penjara ilegal overstay imigrasi tahanan ditahan detention detained arrest arrested deport deported deportation immigration permit undocumented illegal jail prison asylum refugee pengungsi suaka',
+    trafficking: 'perdagangan tppo trafficking trafficked traffick dijual paksa dipaksa forced slavery bonded scam scammer scamming',
+    status: 'visa perpanjang perpanjangan renew renewal ditangkap tangkap razia deportasi dideportasi dipenjara penjara ilegal overstay imigrasi tahanan ditahan detention detained arrest arrested deport deported deportation immigration permit undocumented amnesty pemutihan student students mahasiswa illegal jail prison asylum refugee pengungsi suaka',
     union: 'serikat union unions organize strike mogok',
-    health: 'sakit kecelakaan cedera luka asuransi bpjs meninggal wafat kematian hamil sick injury injured accident insurance died death pregnant pregnancy maternity melahirkan medical hospital',
+    health: 'sakit kecelakaan cedera luka asuransi bpjs hamil sick injury injured accident insurance pregnant pregnancy maternity melahirkan medical hospital jaminan sosial social security pension pensiun jht gratuity panas heat heatstroke',
     complain: 'mengadu adu pengaduan lapor melapor laporan pengacara advokat gugat gugatan kbri kjri kedutaan konsulat complain complaint report lawyer sue claim embassy consulate hotline',
-    family: 'keluarga anak istri suami family child children spouse wife husband',
+    family: 'keluarga anak istri suami family child children spouse wife husband sekolah school education',
     housing: 'asrama mes kamar privasi ponsel handphone housing dormitory accommodation privacy phone',
-    domestic: 'prt pembantu domestic maid maids helper helpers housemaid nanny caregiver',
+    domestic: 'prt pembantu domestic maid maids helper helpers housemaid nanny caregiver grandma elderly',
     farm: 'kebun perkebunan sawit pertanian ladang tani petani farm farms farmer farmworker plantation agricultur palm harvest',
     fishing: 'nelayan kapal abk ikan pelaut fishing fisher fishermen fishers vessel ship crew seafarer seafarers',
     'return': 'pulang kepulangan purna return returned returning home repatriation',
-    equality: 'diskriminasi setara discrimination discriminated equal equality racism',
-    coverage: 'cakupan dilindungi melindungi coverage covered excluded exclusion'
+    equality: 'diskriminasi setara discrimination discriminated equal equality racism sholat salat ibadah jilbab hijab puasa ramadan pray praying prayer worship religion religious agama fast fasting',
+    coverage: 'cakupan dilindungi melindungi coverage covered excluded exclusion',
+    asylum: 'pengungsi suaka refugee refugees asylum unhcr rohingya refoulement resettlement',
+    citizen: 'kewarganegaraan warganegara akta stateless statelessness citizenship citizen nationality naturalization naturalisation',
+    criminal: 'pidana dituduh tuduhan mencuri pencurian narkoba disidang terdakwa criminal accused theft stole stealing drugs prosecuted prosecution charged jail trial',
+    disability: 'cacat disabilitas difabel lumpuh disabled disability disabilities paralysed paralyzed handicap',
+    death: 'meninggal wafat kematian jenazah mayat died death dies dead deceased funeral remains'
   };
   // Phrases checked before single words.
   var PHRASES = [[/pindah majikan|ganti majikan|change (my )?employers?|new employer|switch employer/, 'employer'],
@@ -145,15 +341,27 @@
     [/rumah sakit/, 'health'], [/hukum (ketenaga)?kerja(an)? (melindungi|berlaku)|labou?r laws? (covers?|protects?|appl)|covered by/, 'coverage'],
     [/serikat pekerja|trade union/, 'union'], [/off days?|no day off|no rest/, 'hours'], [/ponsel (disita|diambil|ditahan)|(phone|ponsel) (was )?(taken|confiscated)|(disita|ambil|took|take|takes|keep|keeps) (my )?(ponsel|phone)/, 'housing'], [/(change|transfer|ganti|pindah) (my )?(majikan|sponsor)|putus kontrak|break (my )?contract/, 'employer'], [/tiket pulang|ticket home|(fly|go|send me) home/, 'return'], [/kontrak (saya )?(habis|selesai|berakhir)|contract (ends|ended|expired|finished|is over)/, 'employer'],
     [/rumah lain|another house|other house|tempat lain|illegal deployment/, 'domestic'], [/tinggal di luar|live out|live in rule|live-in rule/, 'housing'],
-    [/kecelakaan kerja|work accident|accident at work|injured at work/, 'health'], [/bantuan hukum|legal (help|aid)/, 'complain'], [/(beats?|hit|hits|hurt|hurts) me/, 'violence']];
+    [/kecelakaan kerja|work accident|accident at work|injured at work/, 'health'], [/bantuan hukum|legal (help|aid)/, 'complain'], [/(beats?|hit|hits|hurt|hurts) me/, 'violence'],
+    [/birth (certificate|registration)|akta (kelahiran|lahir)|tanpa kewarganegaraan|no nationality|stateless/, 'citizen'], [/tanpa dokumen|undocumented|pemutihan|amnesty/, 'status'], [/death penalty|hukuman mati|capital punishment|court case|dituduh|accused of/, 'criminal'],
+    [/disab|cacat|tunjangan disabilitas/, 'disability'], [/(bring|send|return)( \w+)? (his|her|the|my)? ?body|jenazah|santunan kematian|died|meninggal|dies in/, 'death'],
+    [/work permit|permit kerja|izin kerja|work pass/, 'status'], [/online scam|scam (company|compound|centre|center)|perusahaan scam|scammer/, 'trafficking'],
+    [/(change|pindah) (company|perusahaan|workplace|tempat kerja)/, 'employer'], [/social security|jaminan sosial|old age|hari tua|jht|end of service|pension/, 'health'],
+    [/child labou?r|anak-anak bekerja|anak anak bekerja|children work/, 'family'], [/extreme heat|panas ekstrem|heat stress/, 'health'],
+    [/send money|kirim uang|remit/, 'wage'], [/owe money|utang ke agen|hutang ke agen/, 'fees'], [/absconding|abscond|melaporkan saya kabur|send me home early|pulangkan lebih awal/, 'employer'],
+    [/(keeps?|took|take|ambil) (my )?phone/, 'housing'], [/(dikurung|locks? me|locked in|no food|tidak diberi makan)/, 'violence'],
+    [/(i am|i'm|saya) (pregnant|hamil)/, 'health'], [/refugee|asylum|pengungsi|suaka|refoulement/, 'asylum']];
 
+  // ANS is set while answering a question written in another language that has its own labels
+  // (a Vietnamese question on the English page is answered with Vietnamese labels).
+  var ANS = null;
   function lang() {
+    if (ANS) return ANS;
     var l = (document.documentElement.lang || 'en').slice(0, 2);
-    return l === 'id' ? 'id' : 'en';
+    return T[l] ? l : 'en';
   }
-  function t(k) { return T[lang()][k]; }
+  function t(k) { var x = T[lang()][k]; return x == null ? T.en[k] : x; }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return {'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]; }); }
-  function norm(s) { return ' ' + String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, ' ').trim() + ' '; }
+  function norm(s) { return ' ' + String(s || '').toLowerCase().replace(/đ/g, 'd').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, ' ').trim() + ' '; }
   // People write the way they talk: chat spellings ("sy blm dibyr"), regional words (Javanese
   // "durung", Sundanese "teu"), Tagalog ("sahod", "amo"), Gulf words ("huroob", "iqama"), broken
   // English ("boss no pay me") and city names instead of countries. casual() turns these into the
@@ -191,6 +399,83 @@
     // On its own, "Arab" means Saudi Arabia to most Indonesian workers ("kerja di Arab").
     n = n.replace(/ arab /g, function (m, i) { return / (emirat|emirates|uni|united) $/.test(n.slice(0, i + 1)) || / saudi /.test(n.slice(i + 5, i + 12)) ? m : ' saudi '; });
     return n;
+  }
+  // ---------- other languages ----------
+  // Word lists for the regional and origin languages of IMR's audiences (assets/ask-imr-lex.js),
+  // loaded with the first question. expand() finds their words in a question and adds the English
+  // words Ask IMR knows ("तलब" -> "salary", "قطر" -> "qatar"), and says which language it was.
+  var LEX = null, LEXP = null, EXP = {};
+  // Indonesian regional languages and Malay are answered in Indonesian.
+  var AS_ID = ' jv su mad min bug bjn ms ';
+  function loadLex() {
+    if (LEXP) return LEXP;
+    LEXP = new Promise(function (ok) {
+      if (window.ASK_IMR_LEX) return ok();
+      var s = document.createElement('script'); s.src = '/assets/ask-imr-lex.js'; s.onload = ok; s.onerror = ok; document.head.appendChild(s);
+    }).then(function () { LEX = compileLex(window.ASK_IMR_LEX); });
+    return LEXP;
+  }
+  function lexText(s) { return String(s).normalize('NFC').toLowerCase().replace(/[‌‍​]/g, ''); }
+  function compileLex(src) {
+    var list = [];
+    if (!src) return {list: list, src: {}};
+    var add = function (group, lng) {
+      (group || []).forEach(function (g) {
+        g[1].split(',').forEach(function (w) {
+          w = lexText(w).trim(); if (!w) return;
+          var latin = !/[^\u0000-ɏ]/.test(w), pre = /\*$/.test(w);
+          if (pre) w = w.slice(0, -1);
+          if (latin) w = norm(w).trim();
+          // A final virama drops when an ending is added (Tamil "துபாய்" + "இல்" = "துபாயில்"), so it is not required.
+          else w = w.replace(/[\u094d\u09cd\u0bcd\u0dca\u0d4d\u0c4d\u0a4d]$/, '');
+          if (w) list.push({w: w, to: g[0], l: lng, latin: latin, pre: pre, place: !lng});
+        });
+      });
+    };
+    add(src.places, ''); add(src.people, ''); add(src.urgent, '');
+    Object.keys(src.langs || {}).forEach(function (k) { add(src.langs[k].words, k); });
+    list.sort(function (a, b) { return b.w.length - a.w.length; });
+    return {list: list, src: src};
+  }
+  function expand(q) {
+    if (EXP[q]) return EXP[q];
+    var res = {q: q, lang: '', place: false};
+    if (!LEX || !LEX.list.length) return res;
+    var raw = lexText(q), lat = norm(q), adds = [], votes = {};
+    LEX.list.forEach(function (e) {
+      var i;
+      if (e.latin) {
+        var key = ' ' + e.w + (e.pre ? '' : ' ');
+        while ((i = lat.indexOf(key)) >= 0) {
+          adds.push({i: i, to: e.to}); lat = lat.slice(0, i + 1) + Array(e.w.length + 1).join('#') + lat.slice(i + 1 + e.w.length);
+          if (e.l) votes[e.l] = (votes[e.l] || 0) + 1; if (e.place) res.place = true;
+        }
+      } else {
+        while ((i = raw.indexOf(e.w)) >= 0) {
+          adds.push({i: i, to: e.to}); raw = raw.slice(0, i) + ' ' + Array(e.w.length).join(' ') + raw.slice(i + e.w.length);
+          if (e.l) votes[e.l] = (votes[e.l] || 0) + 2; if (e.place) res.place = true;
+        }
+      }
+    });
+    var best = Object.keys(votes).sort(function (a, b) { return votes[b] - votes[a]; })[0] || '';
+    if (!best) (LEX.src.scripts || []).some(function (s) { if (s[0].test(q)) { best = s[1]; return true; } return false; });
+    // A language picked from only one short Latin word is not trusted ("ko", "mi", "chu").
+    if (best && votes[best] === 1 && !/[^\u0000-ɏ]/.test(q)) best = '';
+    adds.sort(function (a, b) { return a.i - b.i; });
+    res.lang = best;
+    if (adds.length) res.q = q + ' . ' + adds.map(function (a) { return a.to; }).join(' ');
+    EXP[res.q] = res;
+    return EXP[q] = res;
+  }
+  // A short note in the asker's language when the labels cannot be shown in it, and the urgent
+  // advice in that language at the top of the hotline box.
+  function decorate(out, ex) {
+    var L = ex.lang, n = LEX && LEX.src.note && LEX.src.note[L];
+    if (REG[L] && REG[L].recNote) { out.insertAdjacentHTML('afterbegin', '<p class="ai-none ai-said" lang="' + esc(L) + '">' + esc(REG[L].recNote) + '</p>'); return; }
+    if (!n || T[L] || AS_ID.indexOf(' ' + L + ' ') >= 0) return;
+    var u = out.querySelector('.ai-urgent');
+    if (u) u.insertAdjacentHTML('afterbegin', '<span class="ai-said" lang="' + esc(L) + '" dir="auto">' + esc(n.urgent) + '</span><br>');
+    out.insertAdjacentHTML('afterbegin', '<p class="ai-none ai-said" lang="' + esc(L) + '" dir="auto">' + esc(n.said) + '</p>');
   }
   function count(path) { try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({path: path, title: path, event: true}); } catch (e) {} }
 
@@ -244,7 +529,7 @@
     return found;
   }
   // Questions that sound urgent: help comes first, before any law.
-  var URGENT = /\b(?:tolong|darurat|urgent|emergency|help me|sos|dipukul|disiksa|dianiaya|diperkosa|dikurung|dikunci|disekap|locked|trapped|terjebak|beaten|raped|kabur|lari|melarikan|escape|run away|ran away|danger|bahaya|takut|afraid|scared|polisi|police|ambulance|ambulans|bunuh diri|suicide|sakit parah|tidak dikasih makan|tidak diberi makan|not given food|no food|lapar|hungry|detained|arrested|ditangkap)\b/;
+  var URGENT = /\b(?:tolong|darurat|urgent|emergency|help me|sos|dipukul|disiksa|dianiaya|diperkosa|dikurung|dikunci|disekap|locked|trapped|terjebak|beaten|raped|kabur|lari|melarikan|escape|run away|ran away|danger|bahaya|takut|afraid|scared|polisi|police|ambulance|ambulans|bunuh diri|suicide|sakit parah|tidak dikasih makan|tidak diberi makan|not given food|no food|lapar|hungry|detained|arrested|ditangkap|death penalty|hukuman mati|cannot leave|can't leave|tidak bisa keluar|scam compound|dipaksa)\b/;
   var RANKQ = /\b(?:best|worst|safest|safer|most dangerous|dangerous|better|worse|rank|ranking|ranked|terbaik|terburuk|paling aman|lebih aman|paling bahaya|berbahaya|lebih baik|peringkat|ranking)\b/;
   var CHANCEQ = /\b(?:chance|chances|likely|will i win|can i win|odds|peluang|kemungkinan|bisa menang|akan menang)\b/;
   var NUMBERS = /\b(?:how many|how often|number of|numbers|statistic|statistics|figures|percent|percentage|proportion|share of|success rate|win rate|rate of|trend|trends|most|most often|which topics|which countries|how many countries|terbanyak|paling banyak|negara mana saja|compare|comparison|compared|versus|vs|average|total|most common|berapa banyak|berapa jumlah|berapa orang|berapa putusan|berapa kasus|berapa perkara|berapa negara|berapa pekerja|berapa persen|seberapa sering|jumlah|statistik|angka|persen|persentase|tren|banding|bandingkan|dibandingkan|rata rata|paling sering|data on|population|penduduk|remittances?|remitansi|deaths|kematian)\b/;
@@ -353,6 +638,13 @@
       });
     });
     if (found.employer && /majikan/.test(n) && !/rumah tangga|prt|pembantu/.test(n)) delete found.domestic;
+    // On a tie, what happened ("not paid", "discrimination") comes before the kind of work ("maid",
+    // "fishing boat"): "maid not paid" is about wages.
+    ['domestic', 'farm', 'fishing'].forEach(function (k) { if (found[k]) found[k] -= 0.5; });
+    // A narrow situation beats the broad one it sits in: "disabled after an accident at work" is about
+    // disability, "sent home early" about losing the job, not about going home.
+    ['disability', 'death', 'criminal', 'asylum', 'citizen'].forEach(function (k) { if (found[k]) found[k] += 1; });
+    if (found.employer && found['return'] && /send me home|pulangkan/.test(n)) found['return'] -= 2;
     return Object.keys(found).sort(function (a, b) { return found[b] - found[a]; });
   }
   // Words too common to say what a question is about.
@@ -389,8 +681,8 @@
     return esc(s).replace(/https?:\/\/[^\s;,)]+/g, function (u) { return '<a href="' + u + '" target="_blank" rel="noopener">' + esc(t('official')) + ' ↗</a>'; });
   }
   function rRule(r) {
-    var L = lang(), g = L === 'id' && r.gi ? r.gi : r.g;
-    var f = L === 'id' && r.fi ? r.fi : r.f, v = L === 'id' && r.vi ? r.vi : r.v;
+    var L = lang(), g = dl() === 'id' && r.gi ? r.gi : r.g;
+    var f = dl() === 'id' && r.fi ? r.fi : r.f, v = dl() === 'id' && r.vi ? r.vi : r.v;
     var ev = r.e === 'P' ? '<span class="ai-ok">' + esc(t('checked')) + '</span>' : '<span class="ai-warn">' + esc(t('notChecked')) + '</span>';
     return '<article class="ai-card"><p class="ai-k">' + esc(g) + '</p><p class="ai-t"><b>' + esc(f) + ':</b> ' + esc(v) + '</p>' +
       '<details><summary>' + esc(t('details')) + '</summary><p>' + esc(r.n) + '</p><p class="ai-src">' + esc(t('source')) + ': ' + linkify(r.s) + '</p></details>' +
@@ -402,18 +694,18 @@
     var S = (INTL && INTL.standards) || {}, L = lang();
     return '<p class="ai-std">' + esc(t('stds')) + ' ' + codes.map(function (c) {
       var x = S[c], label = c.replace(/^ILO-/, 'ILO ').replace(/-/, ' ');
-      return '<a href="/international-standards/" title="' + esc(x ? (L === 'id' ? x.id || x.en : x.en) : c) + '">' + esc(label) + '</a>';
+      return '<a href="/international-standards/" title="' + esc(x ? (dl() === 'id' ? x.id || x.en : x.en) : c) + '">' + esc(label) + '</a>';
     }).join(' · ') + '</p>';
   }
   function rLaw(r) {
     var u = r.u ? '<a href="' + esc(r.u) + '" target="_blank" rel="noopener">' + esc(t('official')) + ' ↗</a> · ' : '';
-    var d = lang() === 'id' && r.pi ? r.pi : r.tp;
+    var d = dl() === 'id' && r.pi ? r.pi : r.tp;
     return '<article class="ai-card"><p class="ai-t"><b>' + esc(r.ti) + '</b>' + (r.y ? ' (' + esc(r.y) + ')' : '') + '</p>' +
       (r.or_ && r.or_ !== r.ti ? '<p class="ai-k">' + esc(r.or_) + '</p>' : '') + (d ? '<p class="ai-d">' + esc(d) + '</p>' : '') +
       stdLine(r.sd) + '<p class="ai-m">' + u + '<a href="' + esc(r.p) + '">' + esc(t('page')) + ' →</a></p></article>';
   }
   function rDec(r) {
-    var L = lang(), txt = L === 'id' ? (r.pi || r.pe) : (r.pe || r.pi);
+    var L = lang(), txt = dl() === 'id' ? (r.pi || r.pe) : (r.pe || r.pi);
     var head = '<article class="ai-card"><p class="ai-t"><b>' + esc(r.nm) + '</b></p><p class="ai-k">' + esc(r.ct) + (r.d ? ', ' + esc(r.d) : '') + '</p>' +
       (txt ? '<p class="ai-d">' + esc(txt) + '</p>' : '') + stdLine(r.sd);
     // International and foreign cases from the farmworker atlas have no page of their own: link to the court's.
@@ -423,16 +715,16 @@
       ' · <a href="/court-decisions/d/' + esc(r.id) + '/">' + esc(t('readDecision')) + ' →</a></p></article>';
   }
   function rHelp(r) {
-    var L = lang(), d = L === 'id' ? (r.di || r.de) : (r.de || r.di);
+    var L = lang(), d = dl() === 'id' ? (r.di || r.de) : (r.de || r.di);
     var tel = (r.tel || []).map(function (x) { return '<a class="ai-tel" href="tel:' + esc(x.replace(/[^+0-9]/g, '')) + '">' + esc(t('call')) + ' ' + esc(x) + '</a>'; }).join(' ');
     return '<article class="ai-card"><p class="ai-t"><b>' + esc(r.nm) + '</b></p>' + (r.city ? '<p class="ai-k">' + esc(r.city) + '</p>' : '') +
       (d ? '<p class="ai-d">' + esc(d) + '</p>' : '') + '<p class="ai-m">' + tel + (r.web ? ' <a href="' + esc(r.web) + '" target="_blank" rel="noopener">' + esc(t('site')) + ' ↗</a>' : '') + '</p></article>';
   }
   function fmt(v, u) {
-    var L = lang(), loc = L === 'id' ? 'id-ID' : 'en-US';
+    var L = lang(), loc = dl() === 'id' ? 'id-ID' : 'en-US';
     if (u === 'pct') return v.toLocaleString(loc, {maximumFractionDigits: 1}) + '%';
-    var n = v >= 1e9 ? (v / 1e9).toLocaleString(loc, {maximumFractionDigits: 1}) + (L === 'id' ? ' miliar' : ' billion')
-      : v >= 1e6 ? (v / 1e6).toLocaleString(loc, {maximumFractionDigits: 1}) + (L === 'id' ? ' juta' : ' million')
+    var n = v >= 1e9 ? (v / 1e9).toLocaleString(loc, {maximumFractionDigits: 1}) + (dl() === 'id' ? ' miliar' : ' billion')
+      : v >= 1e6 ? (v / 1e6).toLocaleString(loc, {maximumFractionDigits: 1}) + (dl() === 'id' ? ' juta' : ' million')
       : Math.round(v).toLocaleString(loc);
     return (u === 'usd' ? '$' : '') + n;
   }
@@ -445,7 +737,7 @@
     if (want) st.sort(function (a, b) { return (want.test(b.en) ? 1 : 0) - (want.test(a.en) ? 1 : 0); });
     var figs = st.length ? '<ul class="ai-tr">' + st.slice(0, 12).map(function (r) {
       var src = r.url ? '<a href="' + esc(r.url) + '"' + (/^http/.test(r.url) ? ' target="_blank" rel="noopener"' : '') + '>' + esc(r.src) + '</a>' : esc(r.src);
-      return '<li><b>' + esc(L === 'id' && r.id ? r.id : r.en) + ':</b> ' + esc(fmt(r.v, r.u)) + ' (' + esc(r.y) + '). <span class="ai-k">' + esc(t('source')) + ': ' + src + (r.n ? '. ' + esc(r.n) : '') + '</span></li>';
+      return '<li><b>' + esc(dl() === 'id' && r.id ? r.id : r.en) + ':</b> ' + esc(fmt(r.v, r.u)) + ' (' + esc(r.y) + '). <span class="ai-k">' + esc(t('source')) + ': ' + src + (r.n ? '. ' + esc(r.n) : '') + '</span></li>';
     }).join('') + '</ul><p class="ai-k">' + esc(t('figsNote')) + '</p>' : '<p class="ai-k">' + esc(t('noFigs')) + '</p>';
     // Counts from our own data, for the topic when there is one.
     var d = topics.length ? decs : data.decisions, oc = {won: 0, lost: 0}, yrs = [];
@@ -460,7 +752,9 @@
       '</ul>' + methodP(sub(t('mDec'), {n: d.length.toLocaleString(), where: nm(c), topic: topics[0] ? sub(t('mTopic'), {t: T[lang()].topics[topics[0]] || topics[0]}) : ''})) + '<p class="ai-k">' + esc(t('oursNote')) + '</p>';
     return '<h4 class="ai-h">' + esc(t('figs')) + '</h4>' + figs + '<h4 class="ai-h">' + esc(t('ours')) + '</h4>' + ours;
   }
-  function nm(c) { var x = AGG && AGG.names[c]; return x ? x[lang() === 'id' ? 1 : 0] : (INDEX.countries[c] ? INDEX.countries[c][lang()] : c); }
+  function nm(c) { var x = AGG && AGG.names[c]; return x ? x[dl() === 'id' ? 1 : 0] : (INDEX.countries[c] ? cn(c) : c); }
+  // Country names are in English and Indonesian; other languages show the English name.
+  function cn(c) { var co = INDEX.countries[c]; return co ? co[dl() === 'id' ? 'id' : 'en'] : c; }
   function sub(str, o) { return str.replace(/\{(\w+)\}/g, function (m, k) { return o[k] == null ? '' : o[k]; }); }
   function pctOf(x, n) { return n ? ' (' + Math.round(100 * x / n) + '%)' : ''; }
   function methodP(txt) { return '<p class="ai-k"><b>' + esc(t('method')) + '</b> ' + esc(txt) + '</p>'; }
@@ -493,7 +787,7 @@
         return codes.indexOf(r.c) >= 0 && codes.some(function (o) { return o !== r.c && agg.names[o] && r.en.indexOf(agg.names[o][0]) >= 0; });
       });
       if (cf.length) h = h.replace('<h4', '<h4 class="ai-h">' + esc(t('figs')) + '</h4><ul class="ai-tr">' + cf.map(function (r) {
-        return '<li><b>' + esc(nm(r.c)) + ' · ' + esc(L === 'id' && r.id ? r.id : r.en) + ':</b> ' + esc(fmt(r.v, 'persons')) + ' (' + esc(r.y) + '). <span class="ai-k">' + esc(t('source')) + ': ' + esc(r.src) + (r.n ? '. ' + esc(r.n) : '') + '</span></li>';
+        return '<li><b>' + esc(nm(r.c)) + ' · ' + esc(dl() === 'id' && r.id ? r.id : r.en) + ':</b> ' + esc(fmt(r.v, 'persons')) + ' (' + esc(r.y) + '). <span class="ai-k">' + esc(t('source')) + ': ' + esc(r.src) + (r.n ? '. ' + esc(r.n) : '') + '</span></li>';
       }).join('') + '</ul>' + '<p class="ai-k">' + esc(t('figsNote')) + '</p><h4');
     }
     // Treaties
@@ -529,7 +823,7 @@
         };
         lv.forEach(function (v) { tot += f.lv[v].c.filter(function (c) { return codes.indexOf(c) >= 0; }).length; });
         var cross = instKey ? '<p class="ai-k">' + esc(t('amongRat')) + ' ' + esc(instKey) + ':</p><ul class="ai-tr">' + (line(function (c) { return (agg.rat[c] || []).indexOf(instKey) >= 0; }) || '<li>0</li>') + '</ul>' : '';
-        return '<article class="ai-card"><p class="ai-t"><b>' + esc(L === 'id' && f.fi ? f.fi : f.f) + '</b></p><p class="ai-k">' + esc(f.g) + ' · ' + tot + ' ' + esc(t('coded')) + '</p><ul class="ai-tr">' + line(function () { return true; }) + '</ul>' + cross +
+        return '<article class="ai-card"><p class="ai-t"><b>' + esc(dl() === 'id' && f.fi ? f.fi : f.f) + '</b></p><p class="ai-k">' + esc(f.g) + ' · ' + tot + ' ' + esc(t('coded')) + '</p><ul class="ai-tr">' + line(function () { return true; }) + '</ul>' + cross +
           '<p class="ai-m"><a href="' + esc(f.db) + '">' + esc(t('page')) + ' →</a></p></article>';
       }).join('') + methodP(t('mRule'));
     }
@@ -541,7 +835,7 @@
       (r.n ? '<details><summary>' + esc(t('details')) + '</summary><p>' + esc(r.n) + '</p></details>' : '') + '</article>';
   }
   function rDev(r) {
-    var x = lang() === 'id' && r.xi ? r.xi : r.x;
+    var x = dl() === 'id' && r.xi ? r.xi : r.x;
     return '<article class="ai-card"><p class="ai-k">' + esc(r.d) + '</p><p class="ai-d">' + esc(x) + '</p><p class="ai-m"><a href="' + esc(r.p) + '">' + esc(t('page')) + ' →</a></p></article>';
   }
   function rNorm(r) {
@@ -586,8 +880,19 @@
   function answer(q, forceCountry, forceTopic) {
     var out = box.querySelector('.ai-out');
     out.innerHTML = '<p class="ai-wait">' + esc(t('loading')) + '</p>';
-    q = casual(q);
-    loadIndex().then(function () {
+    ANS = null;
+    var ex = {lang: ''};
+    Promise.all([loadIndex(), loadLex()]).then(function () {
+      ex = expand(q);
+      // A question in a language with its own labels is answered with them; Indonesian regional
+      // languages and Malay always get their own frame (REG) over Indonesian records, whatever the page language. The page's own language is kept otherwise.
+      var page = (document.documentElement.lang || 'en').slice(0, 2);
+      if (ex.lang && ex.lang !== page) {
+        // oto 8 Dec 2026: a question in a regional language always gets the answer in Bahasa Indonesia.
+        if (AS_ID.indexOf(' ' + ex.lang + ' ') >= 0) ANS = T[ex.lang] ? ex.lang : 'id';
+        else if (T[ex.lang] && !/^(ar|fa)$/.test(ex.lang)) ANS = ex.lang;
+      }
+      q = casual(ex.q);
       var nq0 = norm(q);
       var isRank = RANKQ.test(nq0), isChance = CHANCEQ.test(nq0);
       var regionTreaty = findRegion(nq0) && /ratif|treaty|treaties|convention|konvensi|perjanjian/.test(nq0);
@@ -596,7 +901,7 @@
         var rg = findRegion(nq0), named = findCountries(q).filter(function (c) { return c !== 'ID' || / indonesia /.test(nq0); });
         if (rg || named.length > 1 || !findCountry(q, true)) {
           var codes, where;
-          if (named.length > 1 && !rg) { codes = named; where = named.map(function (c) { return INDEX.countries[c][lang()]; }).join(', '); }
+          if (named.length > 1 && !rg) { codes = named; where = named.map(cn).join(', '); }
           else if (rg && rg !== 'world') { codes = REGION_SETS[rg].split(' '); where = T[lang()].regions[rg]; }
           else if (kafala) { codes = REGION_SETS.gulf.split(' '); where = T[lang()].regions.gulf; rg = 'gulf'; }
           return loadAgg().then(function (agg) {
@@ -610,19 +915,22 @@
         }
       }
       var c = forceCountry || findCountry(q);
+      // A Korean or Japanese question that names no country is most likely about Korea or Japan.
+      var home = LEX && LEX.src.home && LEX.src.home[ex.lang];
+      if (!c && home) c = findCountry(home);
       var topics = forceTopic === '' ? [] : forceTopic ? [forceTopic] : findTopics(c ? dropCountry(q, c) : q);
       LAST = {q: q, c: c, topic: forceTopic};
       if (!c) { return loadIntl().then(function (intl) { showCountryPicker(out, topics, q, intl); }); }
       count('event/ask/' + c + '/' + (topics[0] || 'general'));
       return Promise.all([loadCountry(c), loadIntl()]).then(function (x) { render(out, q, c, topics, x[0], x[1]); });
-    }).catch(function () { out.innerHTML = '<p class="ai-wait">' + esc(t('failed')) + '</p>'; });
+    }).then(function () { decorate(out, ex); }).catch(function () { out.innerHTML = '<p class="ai-wait">' + esc(t('failed')) + '</p>'; });
   }
 
   function showCountryPicker(out, topics, q, intl) {
     var main = ['MY', 'SG', 'HK', 'TW', 'KR', 'JP', 'SA', 'AE', 'QA', 'KW', 'BN', 'TH', 'ID'];
     var L = lang(), cs = INDEX.countries;
-    var btn = function (c) { return cs[c] ? chip(cs[c][L], 'data-c="' + c + '"') : ''; };
-    var others = Object.keys(cs).filter(function (c) { return main.indexOf(c) < 0; }).sort(function (a, b) { return cs[a][L].localeCompare(cs[b][L]); });
+    var btn = function (c) { return cs[c] ? chip(cn(c), 'data-c="' + c + '"') : ''; };
+    var others = Object.keys(cs).filter(function (c) { return main.indexOf(c) < 0; }).sort(function (a, b) { return cn(a).localeCompare(cn(b)); });
     out.innerHTML = '<p class="ai-q">' + esc(t('which')) + '</p><div class="ai-chips">' + main.map(btn).join('') + '</div>' +
       '<details class="ai-more"><summary>' + esc(t('more')) + '</summary><div class="ai-chips">' + others.map(btn).join('') + '</div></details>';
     // Without a country we can still show the international rules that match the question
@@ -657,7 +965,7 @@
         return ws.length > 1 && score({}, [], ws, o.k.replace(/-/g, ' ') + ' ' + o.x.en + ' ' + o.x.id) >= 2;
       }).slice(0, 8);
       var stdHtml = stds.length ? '<h4 class="ai-h">' + esc(t('stds').replace(/:$/, '')) + ' <span>' + stds.length + '</span></h4><ul class="ai-tr">' +
-        stds.map(function (o) { return '<li><a href="/international-standards/">' + esc(o.k.replace(/^ILO-/, 'ILO ').replace(/-/, ' ')) + '</a>: ' + esc(L === 'id' ? o.x.id || o.x.en : o.x.en) + '</li>'; }).join('') + '</ul>' : '';
+        stds.map(function (o) { return '<li><a href="/international-standards/">' + esc(o.k.replace(/^ILO-/, 'ILO ').replace(/-/, ' ')) + '</a>: ' + esc(dl() === 'id' ? o.x.id || o.x.en : o.x.en) + '</li>'; }).join('') + '</ul>' : '';
       foundIntl = norms.length > 0 || stds.length > 0;
       out.innerHTML += list('intl', norms, rNorm, 3) + stdHtml + nextSteps(q);
     }
@@ -691,7 +999,7 @@
     data.rules.concat(data.laws, data.decisions, data.impl || [], data.dev || []).forEach(function (r) { (r.t || []).forEach(function (x) { avail[x] = (avail[x] || 0) + 1; }); });
     var tchips = chip(t('anyTopic'), 'data-t=""', !narrowed) + Object.keys(T[L].topics).filter(function (k) { return avail[k]; })
       .map(function (k) { return chip(T[L].topics[k], 'data-t="' + k + '"', topics[0] === k); }).join('');
-    var head = '<p class="ai-q">' + esc(t('understood')) + ' <b>' + esc(co[L]) + '</b> · <b>' + esc(narrowed ? T[L].topics[topics[0]] || topics[0] : t('anyTopic')) + '</b></p>' +
+    var head = '<p class="ai-q">' + esc(t('understood')) + ' <b>' + esc(cn(c)) + '</b> · <b>' + esc(narrowed ? T[L].topics[topics[0]] || topics[0] : t('anyTopic')) + '</b></p>' +
       '<details class="ai-more"' + (narrowed ? '' : ' open') + '><summary>' + esc(t('changeTopic')) + '</summary><div class="ai-chips" data-for="' + c + '">' + tchips + '</div></details>';
     var body = '';
     if (!data.rules.length && !data.laws.length && !data.decisions.length && !(data.impl || []).length && !(data.dev || []).length) body = '<p class="ai-none">' + esc(t('noneAtAll')) + '</p>';
@@ -721,7 +1029,7 @@
     body += parts.join('') +
       list('impl', impl, rImpl, 2) + list('dev', dev, rDev, 3) + list('intl', norms, rNorm, 3) + list('help', help, rHelp, 3) + nextSteps(q);
     out.innerHTML = head + body;
-    out.dataset.c = c;
+    out.dataset.c = c; out.dataset.topic = narrowed ? topics[0] : '';
   }
 
   // ---------- page shell ----------
@@ -749,6 +1057,7 @@
   // Follow the page language (the Clinic's own buttons or the site switch change <html lang>).
   var cur = lang();
   new MutationObserver(function () {
+    ANS = null;
     if (lang() === cur) return; cur = lang();
     var q = box.querySelector('#ai-q').value; shell(); box.querySelector('#ai-q').value = q;
     if (LAST) answer(LAST.q, LAST.c, LAST.topic);
