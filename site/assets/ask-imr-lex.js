@@ -18,31 +18,31 @@
 window.ASK_IMR_LEX = {
   // Countries, in every language below. Ask IMR knows the English names on the left.
   places: [
-    ['malaysia', 'malaysia, ma lai, ma lai xi a, मलेसिया, मलेशिया, ملائیشیا, ملیشیا, ماليزيا, মালয়েশিয়া, মালয়েশিয়া, මැලේසියා, மலேசியா, မလေးရှား, ម៉ាឡេស៊ី, มาเลเซีย, ມາເລເຊຍ, 馬來西亞, 马来西亚, 大馬, 말레이시아, マレーシア, മലേഷ്യ, మలేషియా, ਮਲੇਸ਼ੀਆ, ማሌዢያ, Малайзи, malaysie, malaysiya'],
-    ['singapore', 'singapura, xin ga po, सिंगापुर, सिङ्गापुर, سنگاپور, سنغافورة, সিঙ্গাপুর, සිංගප්පූරුව, சிங்கப்பூர், စင်ကာပူ, សិង្ហបុរី, สิงคโปร์, ສິງກະໂປ, 新加坡, 싱가포르, シンガポール, സിംഗപ്പൂർ, సింగపూర్, ਸਿੰਗਾਪੁਰ, Сингапур, singapour, സിംഗപ്പൂര'],
+    ['malaysia', 'malaysia, ma lai, ma lai xi a, मलेसिया, मलेशिया, ملائیشیا, ملیشیا, ماليزيا, মালয়েশিয়া, মালয়েশিয়া, මැලේසියා, மலேசியா, မလေးရှား, ម៉ាឡេស៊ី, มาเลเซีย, ມາເລເຊຍ, 馬來西亞, 马来西亚, 大馬, 말레이시아, マレーシア, മലേഷ്യ, మలేషియా, ਮਲੇਸ਼ੀਆ, ማሌዢያ, Малайзи, malaysie, malaysiya, મલેશિયા, ಮಲೇಷ್ಯಾ, ಮಲೇಷಿಯಾ, malezya, malaysiya'],
+    ['singapore', 'singapura, xin ga po, सिंगापुर, सिङ्गापुर, سنگاپور, سنغافورة, সিঙ্গাপুর, සිංගප්පූරුව, சிங்கப்பூர், စင်ကာပူ, សិង្ហបុរី, สิงคโปร์, ສິງກະໂປ, 新加坡, 싱가포르, シンガポール, സിംഗപ്പൂർ, సింగపూర్, ਸਿੰਗਾਪੁਰ, Сингапур, singapour, സിംഗപ്പൂര, સિંગાપોર, ಸಿಂಗಾಪುರ, singapur'],
     ['hong kong', 'hongkong, hong cong, हङकङ, हांगकांग, ہانگ کانگ, هونغ كونغ, হংকং, හොංකොං, ஹாங்காங், ဟောင်ကောင်, ហុងកុង, ฮ่องกง, 香港, 홍콩, ഹോങ്കോങ്, హాంకాంగ్, ਹਾਂਗਕਾਂਗ, Гонконг'],
-    ['taiwan', 'dai loan, ताइवान, تائیوان, تايوان, তাইওয়ান, තායිවානය, தைவான், ထိုင်ဝမ်, តៃវ៉ាន់, ไต้หวัน, ໄຕ້ຫວັນ, 台灣, 臺灣, 台湾, 대만, 台湾で, തായ്വാൻ, తైవాన్, ਤਾਈਵਾਨ, Тайвань'],
-    ['korea', 'han quoc, kankoku, कोरिया, کوریا, كوريا, কোরিয়া, কোরিয়া, කොරියාව, கொரியா, ကိုရီးယား, កូរ៉េ, เกาหลี, ເກົາຫຼີ, 韓國, 韩国, 한국, 韓国, കൊറിയ, కొరియా, ਕੋਰੀਆ, ኮርያ, Корея, Корей, Солонгос, koreia, kuuriya, coree, корее, корею, кореи, корея, koreyada, koreya, koreyaga, koreyaga'],
-    ['japan', 'nhat ban, sang nhat, o nhat, tai nhat, ben nhat, जापान, جاپان, اليابان, জাপান, ජපානය, ஜப்பான், ဂျပန်, ជប៉ុន, ญี่ปุ่น, ຍີ່ປຸ່ນ, 日本, 일본, ജപ്പാൻ, ജപ്പാന്, జపాన్, ਜਪਾਨ, ጃፓን, Япони, япон, japon, jaapaan, yaponiya, ജപ്പാന, япони, японии, японию, yaponiyada'],
-    ['saudi', 'a rap xe ut, a rap saudi, a rap, saudia, saudiya, uarabuni, साउदी, सऊदी, سعودی, سعودیہ, السعودية, سعودية, الرياض, جدة, مكة, الدمام, عربستان, সৌদি, සෞදි, சவுதி, ဆော်ဒီ, អារ៉ាប៊ីសាអូឌីត, ซาอุ, 沙烏地, 沙特, 사우디, サウジ, ሳውዲ, ሳዑዲ, ሳውድ, സൗദി, സൌദി, సౌదీ, ਸਾਊਦੀ, ਸਊਦੀ, سعودي عربستان, ሳዑዲ, ሳውዲ, Саудовск, Сауд, Саудын, saawudii, sacuudi, sacuudiga, arabie saoudite, saudiya arabistoni, saudia arabia, arabia saudita, саудовской аравии, saudiya arabistonida'],
-    ['uae', 'tieu vuong quoc, falme za kiarabu, यूएई, युएई, امارات, الإمارات, الامارات, আমিরাত, එමිරේට්ස්, அமீரகம், ယူအေအီး, អេមីរ៉ាត, สหรัฐอาหรับ, 阿聯酋, 阿联酋, 아랍에미리트, ኢምሬት, യുഎഇ, എമിറേറ്റ്, యూఏఈ, ਯੂਏਈ, ኢማራት, ОАЭ, Эмират, imaaraadka, emirats, امارات کې'],
-    ['dubai', 'du bai, दुबई, دبئی, دبی, دبي, দুবাই, ඩුබායි, துபாய், ဒူဘိုင်း, ឌូបៃ, ดูไบ, 杜拜, 迪拜, 두바이, ドバイ, ዱባይ, ദുബായ്, ദുബൈ, దుబాయ్, ਦੁਬਈ, Дубай, Дубайд, dubay, dubaay, دوبۍ, دوبی, дубае, дубаи'],
+    ['taiwan', 'dai loan, ताइवान, تائیوان, تايوان, তাইওয়ান, තායිවානය, தைவான், ထိုင်ဝမ်, តៃវ៉ាន់, ไต้หวัน, ໄຕ້ຫວັນ, 台灣, 臺灣, 台湾, 대만, 台湾で, തായ്വാൻ, తైవాన్, ਤਾਈਵਾਨ, Тайвань, તાઇવાન, ಟೈವಾನ್, tayvan'],
+    ['korea', 'han quoc, kankoku, कोरिया, کوریا, كوريا, কোরিয়া, কোরিয়া, කොරියාව, கொரியா, ကိုရီးယား, កូរ៉េ, เกาหลี, ເກົາຫຼີ, 韓國, 韩国, 한국, 韓国, കൊറിയ, కొరియా, ਕੋਰੀਆ, ኮርያ, Корея, Корей, Солонгос, koreia, kuuriya, coree, корее, корею, кореи, корея, koreyada, koreya, koreyaga, koreyaga, કોરિયા, ಕೊರಿಯಾ, guney kore, kore, koreya'],
+    ['japan', 'nhat ban, sang nhat, o nhat, tai nhat, ben nhat, जापान, جاپان, اليابان, জাপান, ජපානය, ஜப்பான், ဂျပန်, ជប៉ុន, ญี่ปุ่น, ຍີ່ປຸ່ນ, 日本, 일본, ജപ്പാൻ, ജപ്പാന്, జపాన్, ਜਪਾਨ, ጃፓን, Япони, япон, japon, jaapaan, yaponiya, ജപ്പാന, япони, японии, японию, yaponiyada, જાપાન, ಜಪಾನ್, japonya'],
+    ['saudi', 'a rap xe ut, a rap saudi, a rap, saudia, saudiya, uarabuni, साउदी, सऊदी, سعودی, سعودیہ, السعودية, سعودية, الرياض, جدة, مكة, الدمام, عربستان, সৌদি, සෞදි, சவுதி, ဆော်ဒီ, អារ៉ាប៊ីសាអូឌីត, ซาอุ, 沙烏地, 沙特, 사우디, サウジ, ሳውዲ, ሳዑዲ, ሳውድ, സൗദി, സൌദി, సౌదీ, ਸਾਊਦੀ, ਸਊਦੀ, سعودي عربستان, ሳዑዲ, ሳውዲ, Саудовск, Сауд, Саудын, saawudii, sacuudi, sacuudiga, arabie saoudite, saudiya arabistoni, saudia arabia, arabia saudita, саудовской аравии, saudiya arabistonida, સાઉદી, ಸೌದಿ, सौदी, suudi arabistan, suudi, saudiyya, saudiya, sawudi, saudia arabia'],
+    ['uae', 'tieu vuong quoc, falme za kiarabu, यूएई, युएई, امارات, الإمارات, الامارات, আমিরাত, එමිරේට්ස්, அமீரகம், ယူအေအီး, អេមីរ៉ាត, สหรัฐอาหรับ, 阿聯酋, 阿联酋, 아랍에미리트, ኢምሬት, യുഎഇ, എമിറേറ്റ്, యూఏఈ, ਯੂਏਈ, ኢማራት, ОАЭ, Эмират, imaaraadka, emirats, امارات کې, યુએઈ, ಯುಎಇ, birlesik arap emirlikleri, hadaddiyar daular larabawa'],
+    ['dubai', 'du bai, दुबई, دبئی, دبی, دبي, দুবাই, ඩුබායි, துபாய், ဒူဘိုင်း, ឌូបៃ, ดูไบ, 杜拜, 迪拜, 두바이, ドバイ, ዱባይ, ദുബായ്, ദുബൈ, దుబాయ్, ਦੁਬਈ, Дубай, Дубайд, dubay, dubaay, دوبۍ, دوبی, дубае, дубаи, દુબઈ, ದುಬೈ, dubay'],
     ['abu dhabi', 'अबु धाबी, ابوظبی, أبوظبي, أبو ظبي, ابوظبي, আবুধাবি'],
-    ['qatar', 'ca ta, कतार, क़तर, कतर, قطر, কাতার, කටාර්, கத்தார், ကာတာ, កាតា, กาตาร์, 卡達, 卡塔尔, 카타르, ካታር, ኳታር, ഖത്തർ, ഖത്തര്, ఖతార్, ਕਤਰ, ቐጠር, ቀጠር, Катар, qadar, ഖത്തറ'],
-    ['kuwait', 'co oet, कुवेत, कुवैत, کویت, الكويت, কুয়েত, কুয়েত, කුවේට්, குவைத், ကူဝိတ်, គុយវ៉ែត, คูเวต, 科威特, 쿠웨이트, ኩዌት, കുവൈത്ത്, കുവൈറ്റ്, కువైట్, ਕੁਵੈਤ, ኩዌት, Кувейт, kuwayt, koweit'],
-    ['oman', 'ओमान, عمان, عُمان, مسقط, ওমান, ඕමාන්, ஓமன், ஓமான், อมาน, โอมาน, 阿曼, 오만, ኦማን, ഒമാൻ, ഒമാന്, ఒమన్, ఒమాన్, ਓਮਾਨ, Оман, cumaan'],
-    ['bahrain', 'बहराइन, बहरीन, بحرین, البحرين, বাহরাইন, බහරේන්, பஹ்ரைன், บาห์เรน, 巴林, 바레인, ባህሬን, ബഹ്റൈൻ, ബഹറൈന്, బహ్రెయిన్, ਬਹਿਰੀਨ, Бахрейн, baxrayn, bahrein, ബഹ്റൈന'],
+    ['qatar', 'ca ta, कतार, क़तर, कतर, قطر, কাতার, කටාර්, கத்தார், ကာတာ, កាតា, กาตาร์, 卡達, 卡塔尔, 카타르, ካታር, ኳታር, ഖത്തർ, ഖത്തര്, ఖతార్, ਕਤਰ, ቐጠር, ቀጠር, Катар, qadar, ഖത്തറ, કતાર, ಕತಾರ್, katar'],
+    ['kuwait', 'co oet, कुवेत, कुवैत, کویت, الكويت, কুয়েত, কুয়েত, කුවේට්, குவைத், ကူဝိတ်, គុយវ៉ែត, คูเวต, 科威特, 쿠웨이트, ኩዌት, കുവൈത്ത്, കുവൈറ്റ്, కువైట్, ਕੁਵੈਤ, ኩዌት, Кувейт, kuwayt, koweit, કુવૈત, ಕುವೈತ್, kuveyt, kuwaiti'],
+    ['oman', 'ओमान, عمان, عُمان, مسقط, ওমান, ඕමාන්, ஓமன், ஓமான், อมาน, โอมาน, 阿曼, 오만, ኦማን, ഒമാൻ, ഒമാന്, ఒమన్, ఒమాన్, ਓਮਾਨ, Оман, cumaan, ઓમાન, ಓಮನ್, ಒಮಾನ್, umman'],
+    ['bahrain', 'बहराइन, बहरीन, بحرین, البحرين, বাহরাইন, බහරේන්, பஹ்ரைன், บาห์เรน, 巴林, 바레인, ባህሬን, ബഹ്റൈൻ, ബഹറൈന്, బహ్రెయిన్, ਬਹਿਰੀਨ, Бахрейн, baxrayn, bahrein, ബഹ്റൈന, બહેરીન, ಬಹರೇನ್, bahreyn'],
     ['jordan', 'जोर्डन, जॉर्डन, اردن, الأردن, الاردن, জর্ডান, ජෝර්දාන, ஜோர்டான், จอร์แดน, 約旦, 요르단, ዮርዳኖስ, ജോർദാൻ, జోర్డాన్, ዮርዳኖስ, Иордани, urdun, jordanie, ജോർദാന'],
     ['lebanon', 'लेबनान, لبنان, بيروت, লেবানন, ලෙබනන්, லெபனான், เลบานอน, 黎巴嫩, 레바논, ሊባኖስ, ቤይሩት, ലെബനൻ, లెబనాన్, ሊባኖስ, Ливан, lubnaan, liban, ലെബനന, libaanos, lubnan'],
     ['israel', 'इजरायल, इज़राइल, इजराइल, اسرائیل, إسرائيل, ইসরায়েল, ඊශ්‍රායල, இஸ்ரேல், အစ္စရေး, អ៊ីស្រាអែល, อิสราเอล, 以色列, 이스라엘, イスラエル, ഇസ്രായേൽ, ఇజ్రాయెల్, ਇਜ਼ਰਾਈਲ, ਇਸਰਾਈਲ, እስራኤል, Израил, israaiil, ഇസ്രായേല'],
-    ['thailand', 'thai lan, थाइल्याण्ड, थाईलैंड, تھائی لینڈ, تايلاند, থাইল্যান্ড, තායිලන්තය, தாய்லாந்து, ထိုင်း, ថៃ, ประเทศไทย, เมืองไทย, ທີ່ໄທ, ຢູ່ໄທ, ໄປໄທ, 泰國, 泰国, 태국, タイで, തായ്‌ലൻഡ്, థాయిలాండ్, ਥਾਈਲੈਂਡ, Таиланд, thailande'],
+    ['thailand', 'thai lan, थाइल्याण्ड, थाईलैंड, تھائی لینڈ, تايلاند, থাইল্যান্ড, තායිලන්තය, தாய்லாந்து, ထိုင်း, ថៃ, ประเทศไทย, เมืองไทย, ທີ່ໄທ, ຢູ່ໄທ, ໄປໄທ, 泰國, 泰国, 태국, タイで, തായ്‌ലൻഡ്, థాయిలాండ్, ਥਾਈਲੈਂਡ, Таиланд, thailande, မိူင်းထႆး, ထႆး, ကီၢ်ထဲ, tayland, thailan'],
     ['brunei', 'bru nay, ब्रुनाई, برونائی, بروناي, ব্রুনাই, புருனே, ဘရူနိုင်း, ប្រ៊ុយណេ, บรูไน, 汶萊, 文莱, 브루나이'],
     ['indonesia', 'in do ne xi a, इन्डोनेशिया, انڈونیشیا, إندونيسيا, ইন্দোনেশিয়া, இந்தோனேசியா, အင်ဒိုနီးရှား, ឥណ្ឌូនេស៊ី, อินโดนีเซีย, 印尼, 印度尼西亚, 인도네시아, インドネシア, ഇന്തോനേഷ്യ, ఇండోనేషియా, ਇੰਡੋਨੇਸ਼ੀਆ, Индонези, indonesie'],
     ['philippines', 'phi lip pin, फिलिपिन्स, فلپائن, الفلبين, ফিলিপাইন, பிலிப்பைன்ஸ், ဖိလစ်ပိုင်, ហ្វីលីពីន, ฟิลิปปินส์, 菲律賓, 菲律宾, 필리핀, フィリピン, ഫിലിപ്പീൻസ്, ఫిలిప్పీన్స్, ਫਿਲੀਪੀਨਜ਼, Филиппин'],
     ['vietnam', 'viet nam, भियतनाम, ویتنام, فيتنام, ভিয়েতনাম, வியட்நாம், ဗီယက်နမ်, វៀតណាម, เวียดนาม, ຫວຽດນາມ, 越南, 베트남, ベトナム, വിയറ്റ്നാം, వియత్నాం, Вьетнам'],
     ['nepal', 'nepal, नेपाल, نیپال, نيبال, নেপাল, நேபாளம், 尼泊爾, 尼泊尔, 네팔, ネパール, നേപ്പാൾ, నేపాల్, ਨੇਪਾਲ, Непал, നേപ്പാള'],
     ['bangladesh', 'बंगलादेश, बांग्लादेश, بنگلہ دیش, بنغلاديش, বাংলাদেশ, பங்களாதேஷ், ဘင်္ဂလားဒေ့ရှ်, 孟加拉, 방글라데시, ബംഗ്ലാദേശ്, బంగ్లాదేశ్, ਬੰਗਲਾਦੇਸ਼, Бангладеш'],
-    ['india', 'an do, भारत, इन्डिया, بھارت, ہندوستان, الهند, ভারত, ඉන්දියාව, இந்தியா, အိန္ဒိယ, ឥណ្ឌា, อินเดีย, 印度, 인도, ഇന്ത്യ, భారత్, భారతదేశం, ਭਾਰਤ, ਇੰਡੀਆ, Индия, hindiya, inde'],
+    ['india', 'an do, भारत, इन्डिया, بھارت, ہندوستان, الهند, ভারত, ඉන්දියාව, இந்தியா, အိန္ဒိယ, ឥណ្ឌា, อินเดีย, 印度, 인도, ഇന്ത്യ, భారత్, భారతదేశం, ਭਾਰਤ, ਇੰਡੀਆ, Индия, hindiya, inde, ભારત, ಭಾರತ'],
     ['pakistan', 'पाकिस्तान, پاکستان, باكستان, পাকিস্তান, பாகிஸ்தான், 巴基斯坦, 파키스탄, പാകിസ്ഥാൻ, పాకిస్తాన్, ਪਾਕਿਸਤਾਨ, Пакистан, പാകിസ്ഥാന'],
     ['sri lanka', 'श्रीलंका, سری لنکا, سريلانكا, শ্রীলঙ্কা, ශ්‍රී ලංකා, ලංකාව, இலங்கை, ஸ்ரீலங்கா, 斯里蘭卡, 斯里兰卡, ശ്രീലങ്ക, శ్రీలంక, ਸ੍ਰੀਲੰਕਾ, Шри-Ланка, Шри Ланка'],
     ['myanmar', 'mien dien, म्यानमार, میانمار, ميانمار, মিয়ানমার, மியான்மர், မြန်မာ, មីយ៉ាន់ម៉ា, พม่า, เมียนมา, 緬甸, 缅甸, 미얀마'],
@@ -64,18 +64,18 @@ window.ASK_IMR_LEX = {
     ['sweden', 'thuy dien, สวีเดน'],
     ['finland', 'phan lan, ฟินแลนด์'],
     ['mexico', 'mexico'],
-    ['united states', 'my quoc, estados unidos, अमेरिका, امریکہ, أمريكا, আমেরিকা, 美國, 美国, 미국, アメリカ, അമേരിക്ക, అమెరికా, ਅਮਰੀਕਾ, አሜሪካ, Америк, АНУ, mareykanka, etats-unis'],
+    ['united states', 'my quoc, estados unidos, अमेरिका, امریکہ, أمريكا, আমেরিকা, 美國, 美国, 미국, アメリカ, അമേരിക്ക, అమెరికా, ਅਮਰੀਕਾ, አሜሪካ, Америк, АНУ, mareykanka, etats-unis, અમેરિકા, ಅಮೆರಿಕ, amerika'],
     ['spain', 'espana, ਸਪੇਨ, Испани, espagne'],
     ['brazil', 'brasil'],
-    ['canada', 'canada, കാനഡ, కెనడా, ਕੈਨੇਡਾ, Канад'],
-    ['russia', 'Росси, Орос, rossiya, russie, ruushka, ਰੂਸ, റഷ്യ, రష్యా, ሩስያ'],
-    ['kazakhstan', 'Казахстан, Казакстан, qozogiston'],
-    ['australia', 'ഓസ്ട്രേലിയ, ఆస్ట్రేలియా, ਆਸਟ੍ਰੇਲੀਆ, ਆਸਟਰੇਲੀਆ, Австрали, astrelia, aositelelia, ositelelia, ausitalia, ostrelia, australie'],
+    ['canada', 'canada, കാനഡ, కెనడా, ਕੈਨੇਡਾ, Канад, કેનેડા, ಕೆನಡಾ, kanada'],
+    ['russia', 'Росси, Орос, rossiya, russie, ruushka, ਰੂਸ, റഷ്യ, రష్యా, ሩስያ, Русия, Ресей, rusya'],
+    ['kazakhstan', 'Казахстан, Казакстан, qozogiston, Қазақстан, kazakistan'],
+    ['australia', 'ഓസ്ട്രേലിയ, ఆస్ట్రేలియా, ਆਸਟ੍ਰੇਲੀਆ, ਆਸਟਰੇਲੀਆ, Австрали, astrelia, aositelelia, ositelelia, ausitalia, ostrelia, australie, ઓસ્ટ્રેલિયા, ಆಸ್ಟ್ರೇಲಿಯಾ, avustralya'],
     ['new zealand', 'ന്യൂസിലാൻഡ്, ਨਿਊਜ਼ੀਲੈਂਡ, Новая Зеландия, niu siladi, nu sila, niu sila, niu zilan, nouvelle-zelande, nu u sila'],
-    ['libya', 'ሊብያ, ሊቢያ, Ливи, liibiya, libye'],
+    ['libya', 'ሊብያ, ሊቢያ, Ливи, liibiya, libye, libiya'],
     ['sudan', 'ሱዳን, Судан, suudaan, soudan'],
-    ['germany', 'ജർമ്മനി, ਜਰਮਨੀ, Германи, allemagne, jarmal'],
-    ['united kingdom', 'ബ്രിട്ടൻ, ਇੰਗਲੈਂਡ, Великобритани, Англи, royaume-uni, ingiriiska'],
+    ['germany', 'ജർമ്മനി, ਜਰਮਨੀ, Германи, allemagne, jarmal, almanya'],
+    ['united kingdom', 'ബ്രിട്ടൻ, ਇੰਗਲੈਂਡ, Великобритани, Англи, royaume-uni, ingiriiska, યુકે, ಇಂಗ್ಲೆಂಡ್, ingiltere'],
     ['france', 'ഫ്രാൻസ്, Франци, faransiis'],
     ['italy', 'italia, इटाली, इटली, اٹلی, إيطاليا, ইতালি, ഇറ്റലി, ਇਟਲੀ, Итали, italie']
   ],
@@ -86,7 +86,7 @@ window.ASK_IMR_LEX = {
   ],
   // Words about suicide or self-harm, in every language: the urgent hotline box comes first.
   urgent: [
-    ['suicide', 'bunuh diri, nglalu, magpakamatay, gusto ko nang mamatay, tu tu, muon chet, आत्महत्या, khudkushi, aatmahatya, خودکشی, খুদকুশি, আত্মহত্যা, සියදිවි, தற்கொலை, သတ်သေ, សម្លាប់ខ្លួន, ฆ่าตัวตาย, ຂ້າຕົວຕາຍ, 自殺, 自杀, 想死, 死にたい, 자살, 죽고 싶, انتحار, ራሴን ማጥፋት, kujiua, suicidio, quitarme la vida, me matar, ആത്മഹത്യ, മരിക്കണം, ఆత్మహత్య, చనిపోవాలని, ਖੁਦਕੁਸ਼ੀ, ਖ਼ੁਦਕੁਸ਼ੀ, ਆਤਮਹੱਤਿਆ, ځان وژنه, ځانوژنه, ርእሰ-ቅትለት, ክመውት ደልየ, of ajjeesuu, du’uu barbaada, is dil, is-dil, dhimasho rabaa, амиа хорлох, үхмээр, самоубийств, покончить с собой, хочу умереть, o‘z joniga qasd, ozini oldir, oho an, hakarak mate, me suicider, me mourir']
+    ['suicide', 'bunuh diri, nglalu, magpakamatay, gusto ko nang mamatay, tu tu, muon chet, आत्महत्या, khudkushi, aatmahatya, خودکشی, খুদকুশি, আত্মহত্যা, සියදිවි, தற்கொலை, သတ်သေ, សម្លាប់ខ្លួន, ฆ่าตัวตาย, ຂ້າຕົວຕາຍ, 自殺, 自杀, 想死, 死にたい, 자살, 죽고 싶, انتحار, ራሴን ማጥፋት, kujiua, suicidio, quitarme la vida, me matar, ആത്മഹത്യ, മരിക്കണം, ఆత్మహత్య, చనిపోవాలని, ਖੁਦਕੁਸ਼ੀ, ਖ਼ੁਦਕੁਸ਼ੀ, ਆਤਮਹੱਤਿਆ, ځان وژنه, ځانوژنه, ርእሰ-ቅትለት, ክመውት ደልየ, of ajjeesuu, du’uu barbaada, is dil, is-dil, dhimasho rabaa, амиа хорлох, үхмээр, самоубийств, покончить с собой, хочу умереть, o‘z joniga qasd, ozini oldir, oho an, hakarak mate, me suicider, me mourir, આત્મહત્યા, ಆತ್ಮಹತ್ಯೆ, intihar, kendimi oldur, kashe kaina, kashe kai na, pa ara mi, para eni, okwetta, neetta, kum me ho, ɔde ne ho akum, өзүн өлтүр, өзін-өзі өлтір, өз-өзіне қол жұмса, худкушӣ, худкуши, 唔想生存, 想自殺, maghikog, magpakamatay ako, gusto ko na mamatay, lon keuneuk mate, keneh mati, mele mate, naeng mate ahu, amar mori zaite mon']
   ],
   langs: {
     // ---------- Indonesian regional languages ----------
@@ -363,15 +363,110 @@ window.ASK_IMR_LEX = {
     to: {name: 'Lea Faka-Tonga', words: [['salary', 'vahenga, totongi'], ['unpaid', "'ikai totongi, ikai totongi"], ['help me', 'tokoni mai, tokoni'], ['police', 'polisi'], ['sick', 'puke'], ['go home', "foki ki 'api"], ['my', "'eku, au"]]},
     sm: {name: 'Gagana Samoa', words: [['salary', 'totogi'], ['unpaid', "le'i totogiina, e le totogi"], ['help me', 'fesoasoani mai, fesoasoani'], ['police', 'leoleo'], ['sick', "ma'i"], ['go home', 'toe foi i le aiga'], ['my', "lo'u, a'u"]]},
     bi: {name: 'Bislama', words: [['salary', 'pei, pei blong mi'], ['unpaid', 'no pem mi, i no pem'], ['employer', 'bos blong mi'], ['beaten', 'kilim mi'], ['help me', 'helpem mi'], ['police', 'polis'], ['sick', 'sik'], ['go home', 'gobak long aelan'], ['my', 'blong mi']]},
-    tpi: {name: 'Tok Pisin', words: [['salary', 'pe, pe bilong mi'], ['unpaid', 'i no givim pe, no baim mi'], ['employer', 'bos bilong mi'], ['beaten', 'paitim mi, kilim mi'], ['help me', 'helpim mi'], ['police', 'polis'], ['sick', 'sik'], ['go home', 'go bek long ples'], ['my', 'bilong mi']]}
+    tpi: {name: 'Tok Pisin', words: [['salary', 'pe, pe bilong mi'], ['unpaid', 'i no givim pe, no baim mi'], ['employer', 'bos bilong mi'], ['beaten', 'paitim mi, kilim mi'], ['help me', 'helpim mi'], ['police', 'polis'], ['sick', 'sik'], ['go home', 'go bek long ples'], ['my', 'bilong mi']]},
+    // ---------- added 8 Dec 2026 (third round): more Indonesian, Philippine, Myanmar, South Asian, African, Central Asian languages, Turkish, Cantonese ----------
+    ace: {name: 'Bahsa Acèh', words: [
+      ['unpaid', 'goh geubayeue, hana geubayeue, gohlom geubayeue, hana dibayeue, goh dibayeue, hana geubri gaji'], ['salary', 'gaji lon, peng gaji'], ['beaten', 'geupoh, geupoh lon, dipoh, geutampa'],
+      ['help me', 'tuloeng, tuloeng lon, bantu lon'], ['go home', 'woe u gampong, woe u nanggroe, lon keuneuk woe, keuneuk woe'], ['sick', 'saket, lon saket'], ['employer', 'toke lon, majikan lon, bos lon'],
+      ['passport', 'paspor lon'], ['my', 'lon, ulon, kee, keuneuk, gampong, droeneuh, nyoe']]},
+    ban: {name: 'Basa Bali', words: [
+      ['unpaid', 'tusing kabayah, durung kabayah, tonden kabayah, ten kabayah, nenten kabayah, tusing maan gaji'], ['salary', 'gajin tiange, upah tiange, gajin titiang'], ['beaten', 'kapalu, kajagur, katigtig, kapantigang'],
+      ['help me', 'tulungin, tulungin tiang, tulung tiang'], ['go home', 'mulih ka bali, budal ka bali, tiang mulih'], ['sick', 'gelem, tiang gelem'], ['employer', 'bos tiange, majikan tiange'],
+      ['passport', 'paspor tiange'], ['my', 'tiange, titiang, icang, tiang']]},
+    sas: {name: 'Base Sasak', words: [
+      ['unpaid', 'ndek man bayah, ndeq man bayah, ndek tebayah, ndeq tebayah, ndek arak bayah, ndeq araq gaji, ndek araq gaji'], ['salary', 'gajin aku, gaji ku leq'], ['beaten', 'tepantok, tepantoq, tegebuk, tetampar isiq'],
+      ['help me', 'tulungin aku, tulung aku'], ['go home', 'ulek, ulek jok kampung, mele ulek, ulek jok lombok'], ['sick', 'sakit aku, ngelor'], ['employer', 'majikan aku, bos aku leq'],
+      ['passport', 'paspor aku tebait, paspor tebait'], ['my', 'isiq, leq, jok, ndeq, ndek, mele']]},
+    bbc: {name: 'Hata Batak Toba', words: [
+      ['unpaid', 'ndang dibayar, ndang hea dibayar, dang dibayar, so dibayar, ndang dilehon gaji, dang dilehon gaji'], ['salary', 'gaji hu, gajikku, upa hu'], ['beaten', 'dipalu, dipallu, dipukul ibana, diseat'],
+      ['help me', 'urupi au, urupi ahu, tolong ma au'], ['go home', 'mulak, mulak tu huta, naeng mulak, mulak tu bona pasogit'], ['sick', 'marsahit, sahit, ahu marsahit'], ['employer', 'boss hu, majikan hu, tokke hu'],
+      ['passport', 'paspor hu'], ['my', 'ahu, ibana, ndang, nunga']]},
+    hil: {name: 'Hiligaynon', words: [
+      ['unpaid', 'ginbayaran, ginabayaran, wala gin bayaran, wala nagbayad, wala ginhatag sweldo, wala ginahatag'], ['salary', 'sweldo ko diri'], ['beaten', 'ginbunalan, ginbakol, ginsumbag'],
+      ['help me', 'buligi ako, buligi kami, bulig'], ['go home', 'pauli, mapauli, gusto ko na mapauli'], ['sick', 'may balatian, nagamasakit'], ['employer', 'amo ko, amo nga babayi, amo nga lalaki'],
+      ['fired', 'ginpahalin, ginpaguwa sa obra'], ['passport', 'ginkuha ang passport, ginkuha ang pasaporte'], ['my', 'diri sa, sang amo, subong, ginkuha']]},
+    war: {name: 'Winaray', words: [
+      ['unpaid', 'diri ginbayaran, diri binabayaran, waray bayad, waray sweldo, diri nagbabayad'], ['beaten', 'ginbunal, ginbubunal, ginsumbag, ginkastigo'], ['help me', 'bulig ka, buligi kami'],
+      ['go home', 'mauli, mauli na ako, karuyag ko umuli'], ['sick', 'masakit ako, may sakit ako'], ['employer', 'amo ko, akon amo'], ['passport', 'gin kuha an pasaporte, ginkuha an passport'], ['my', 'han akon, an akon, waray, yana']]},
+    bcl: {name: 'Bikol', words: [
+      ['unpaid', 'binayadan, dai nagbayad, binabayadan, dai pinapasweldo'], ['beaten', 'pinupukpok, binubunal, pinukpok, binunal'], ['help me', 'tabangi ako, tabangan nindo ako'],
+      ['go home', 'magpuli, mapuli, gusto ko nang mag uli'], ['sick', 'may helang, nagkahelang'], ['employer', 'amo ko, among babae'], ['passport', 'kinua an pasaporte, kinua an passport'], ['my', 'sako, dai, nindo']]},
+    pam: {name: 'Kapampangan', words: [
+      ['unpaid', 'ali ku binayaran, e ku binayaran, ali pa binayaran, ali ku pa sasaldo, e ku pa sasaldo'], ['beaten', 'pepaltuk, ipaltuk, pepalu, papalu ku'], ['help me', 'saupan yu ku, saupan me ku, saup'],
+      ['go home', 'muli, buri kung muli'], ['sick', 'masakit ku, adwa ku'], ['employer', 'amu ku, ing amu ku'], ['passport', 'kinuang pasaporte, kinua ne ing passport'], ['my', 'kaku, buri, binayaran']]},
+    tsg: {name: 'Bahasa Sūg', words: [
+      ['unpaid', 'way bayad, wayruun bayad, wala bayad kakuh, way suhul'], ['salary', 'suhul, suhul ku'], ['beaten', 'piyagpikpik, piyagsuntuk, piyagbaybay'], ['help me', 'tabanga aku, tabang'],
+      ['go home', 'muwi, mamuwi, bayaan ku mamuwi'], ['sick', 'masakit aku, sakit ku'], ['arrested', 'dakup, diyakup, piyagdakup'], ['police', 'pulis'], ['passport', 'pasaporte ku'], ['my', 'kakuh, wayruun, piyag*']]},
+    shn: {name: 'လိၵ်ႈတႆး', words: [
+      ['salary', 'ငိုၼ်းလိူၼ်, ၵႃႈႁႅင်း'], ['unpaid', 'ဢမ်ႇပၼ်ငိုၼ်း, ဢမ်ႇလႆႈငိုၼ်း'], ['employer', 'ၶုၼ်ႉၼၢႆး, ၼၢႆးၸၢင်ႉ'], ['beaten', 'တီႈၵဝ်, ထုပ်ႉၵဝ်'], ['help me', 'ၸွႆႈထႅမ်, ၸွႆႈၵဝ်'],
+      ['police', 'ပေႃႇလိတ်ႉ'], ['go home', 'ၶိုၼ်းႁိူၼ်း, ၶိုၼ်းမိူင်း'], ['sick', 'ပဵၼ်ၽေး'], ['my', 'ၵဝ်, ၶႃႈ']]},
+    ksw: {name: 'ကညီကျိာ်', words: [
+      ['salary', 'လဲၢ်ဘူး, ကျိၣ်ဘူး'], ['unpaid', 'တဟ့ၣ်ဘၣ်, တဟ့ၣ်ကျိၣ်'], ['help me', 'မၤစၢၤ, မၤစၢၤယၤ'], ['police', 'ပၠးလံး'], ['my', 'ယၤ']]},
+    rhg: {name: 'Ruáingga', words: [
+      ['salary', 'bethon, mohina, beton nodey'], ['unpaid', 'beton ni dey, beton nodey, tiya ni dey, poisa ni dey, tiya nodey, beton no dey'], ['beaten', 'amare mare, mairre, maritoyi, amare mairre'],
+      ['help me', 'madot gori, madot goron, sahajjo gori, sahajjo goro'], ['police', 'pulish, fulish'], ['arrested', 'dhoijje, dhori loiye, dorgoi'], ['go home', 'ghore zaiyum, deshot zaiyum, desot zaiyum'],
+      ['sick', 'biyaram, biaram'], ['refugee', 'shoronarthi, refugee card, unhcr card'], ['employer', 'malik, boss iba'], ['my', 'amar, amare, ari, nodey, ni dey']]},
+    gu: {name: 'ગુજરાતી', words: [
+      ['salary', 'પગાર, વેતન'], ['unpaid', 'મળ્યો નથી, મળ્યા નથી, આપ્યો નથી, આપતો નથી, ચૂકવ્યો નથી'], ['passport', 'પાસપોર્ટ'], ['employer', 'માલિક, શેઠ, કફીલ, કંપની'],
+      ['beaten', 'માર્યો, મારે છે, મારપીટ, માર મારે'], ['help me', 'મદદ, બચાવો'], ['go home', 'ઘરે પાછો, વતન પાછો, દેશ પાછો, ઘરે જવું'], ['day off', 'રજા'], ['sick', 'બીમાર'],
+      ['accident', 'અકસ્માત'], ['hospital', 'હોસ્પિટલ, દવાખાન'], ['police', 'પોલીસ'], ['arrested', 'ધરપકડ'], ['visa', 'વિઝા'], ['agency', 'એજન્ટ'], ['debt', 'દેવું'],
+      ['complaint', 'ફરિયાદ'], ['lawyer', 'વકીલ'], ['embassy', 'દૂતાવાસ, એમ્બેસી'], ['died', 'મૃત્યુ, ગુજરી ગય'], ['my', 'મારો, મારી, મારું, મને']]},
+    kn: {name: 'ಕನ್ನಡ', words: [
+      ['salary', 'ಸಂಬಳ, ವೇತನ'], ['unpaid', 'ಕೊಟ್ಟಿಲ್ಲ, ಸಿಕ್ಕಿಲ್ಲ, ನೀಡಿಲ್ಲ, ಕೊಡುತ್ತಿಲ್ಲ'], ['passport', 'ಪಾಸ್ಪೋರ್ಟ್'], ['employer', 'ಮಾಲೀಕ, ಕಫೀಲ್, ಕಂಪನಿ, ಯಜಮಾನ'],
+      ['beaten', 'ಹೊಡೆದ, ಹೊಡೆಯುತ್ತ, ಥಳಿಸ'], ['help me', 'ಸಹಾಯ, ಕಾಪಾಡಿ'], ['go home', 'ಊರಿಗೆ, ಮನೆಗೆ ಹೋಗ, ದೇಶಕ್ಕೆ ವಾಪಸ್'], ['day off', 'ರಜೆ'], ['sick', 'ಅನಾರೋಗ್ಯ, ಕಾಯಿಲೆ'],
+      ['accident', 'ಅಪಘಾತ'], ['hospital', 'ಆಸ್ಪತ್ರೆ'], ['police', 'ಪೊಲೀಸ್'], ['arrested', 'ಬಂಧಿಸ'], ['visa', 'ವೀಸಾ'], ['agency', 'ಏಜೆಂಟ್'], ['debt', 'ಸಾಲ'],
+      ['complaint', 'ದೂರು'], ['lawyer', 'ವಕೀಲ'], ['embassy', 'ರಾಯಭಾರ ಕಚೇರಿ, ಎಂಬಸಿ'], ['died', 'ಮೃತಪಟ್ಟ, ಸತ್ತ'], ['my', 'ನನ್ನ, ನನಗೆ']]},
+    mr: {name: 'मराठी', words: [
+      ['salary', 'पगार'], ['unpaid', 'दिला नाही, मिळाला नाही, दिलेला नाही, देत नाही, मिळत नाही'], ['employer', 'मालक, शेठ'], ['beaten', 'मारहाण, मारले, मारतो, मारते'], ['help me', 'मदत करा, मदत'],
+      ['go home', 'घरी परत, गावी परत, घरी जायचे'], ['day off', 'सुट्टी'], ['sick', 'आजारी'], ['police', 'पोलीस'], ['complaint', 'तक्रार'], ['debt', 'कर्ज'], ['lawyer', 'वकील'], ['my', 'माझा, माझी, माझे, मला']]},
+    ha: {name: 'Hausa', words: [['refugee', "'yan gudun hijira, yan gudun hijira"], ['died', 'ya mutu, ta mutu, ya rasu, ta rasu'],
+      ['salary', 'albashi, albashina, albashin'], ['unpaid', 'ba a biya ni, ba su biya ni ba, ba a ba ni albashi, ba ta biya ni, bai biya ni'], ['passport', 'fasfo, fasfona, fasfo na'],
+      ['employer', 'maigida, uwar gida, ubangida, uwargida'], ['beaten', 'ya buge ni, ta buge ni, ana dukana, ta daka ni, ya daka ni'], ['help me', 'ku taimake ni, a taimake ni, taimako'],
+      ['police', "'yan sanda, yan sanda"], ['arrested', 'an kama ni, sun kama ni'], ['go home', 'komawa gida, koma gida, in koma gida'], ['day off', 'hutu, ranar hutu'], ['sick', 'rashin lafiya, ina ciwo, ba ni da lafiya'],
+      ['debt', 'bashi'], ['complaint', 'korafi, kara'], ['embassy', 'ofishin jakadanci'], ['my', 'nawa, ba a, ba su']]},
+    yo: {name: 'Yorùbá', words: [
+      ['salary', 'owo osu, owo-osu, owo ise'], ['unpaid', 'ko san owo, won ko san, ko sanwo, ko san owo osu, ko sanwo mi'], ['passport', 'iwe irinna'], ['employer', 'oga mi, oga obinrin, madam mi'],
+      ['beaten', 'o lu mi, won lu mi, n lu mi, o na mi, na mi, lilu'], ['help me', 'e ran mi lowo, ran mi lowo, iranlowo'], ['police', 'olopaa, olopa, ọlọpaa'], ['arrested', 'won mu mi, mu mi lo'],
+      ['go home', 'pada sile, pada si ile, pada si naijiria'], ['day off', 'isinmi, ojo isinmi'], ['sick', 'aisan, mo n saisan, ara mi ko ya'], ['debt', 'gbese'], ['complaint', 'ejo, fi ejo sun'],
+      ['died', 'o ti ku, ti ku'], ['my', 'temi, won ko, mo n']]},
+    lg: {name: 'Luganda', words: [
+      ['salary', 'omusaala, musaala, omusala, omusaala gwange'], ['unpaid', 'tebansasula, tebampa musaala, sinsasulwa, tebansasudde, tansasula, tampa musaala'], ['passport', 'paasipooti, passipoota, paspoti'],
+      ['employer', 'mukama wange, mukozesa, nnyabo wange'], ['beaten', 'ankuba, bankuba, yankuba, ankubye, okunkuba'], ['help me', 'mumbeere, nnyamba, munnyambe, mbeera'], ['police', 'poliisi'],
+      ['arrested', 'bankwata, ankwatidde, bankutte'], ['go home', 'okudda eka, nzirayo eka, nzire eka, okuddayo e uganda'], ['sick', 'ndwadde, ndwala, ndi mulwadde'], ['agency', 'agenti, kampuni etutwala'],
+      ['debt', 'ebbanja'], ['embassy', 'ekitebe'], ['died', 'yafudde, afudde, yafa'], ['my', 'wange, nze, gwange']]},
+    ak: {name: 'Twi (Akan)', words: [
+      ['salary', 'akatua, me akatua'], ['unpaid', 'wontua me ka, wɔntua me ka, wommo me akatua, wɔmmɔ me akatua, wontua me, ontua me'], ['passport', 'paspot, paspɔt'], ['employer', 'me wura, me pɛnfoɔ, me penfo'],
+      ['beaten', 'obo me, ɔbɔ me, wobo me, wɔbɔ me, bɔ me, bo me, ohwe me, ɔhwe me'], ['help me', 'boa me, mmoa, mesrɛ boa me'], ['police', 'polisifoɔ, polisifo'], ['arrested', 'wɔakyere me, woakyere me'],
+      ['go home', 'san kɔ fie, san ko fie, mepɛ sɛ mesan, mepe se mesan'], ['sick', 'meyare, yareɛ, mayare'], ['my', 'mepɛ, mepe, wɔ, wo ntua']]},
+    ky: {name: 'Кыргызча', words: [
+      ['salary', 'айлык, эмгек акы'], ['unpaid', 'төлөгөн жок, бербей жатат, берген жок, төлөбөй жатат'], ['employer', 'кожоюн, иш берүүчү'], ['beaten', 'урду, сабады, уруп жатат, сабап'],
+      ['help me', 'жардам бериңиз, жардам'], ['police', 'милиция'], ['arrested', 'кармалдым, кармашты'], ['go home', 'үйгө кайтуу, мекенге кайтуу, үйгө кайт'], ['sick', 'ооруп, ооруйм, оорум'],
+      ['debt', 'карыз'], ['complaint', 'арыз, даттануу'], ['embassy', 'элчилик'], ['contract', 'келишим'], ['my', 'менин, мага']]},
+    kk: {name: 'Қазақша', words: [
+      ['salary', 'жалақы'], ['unpaid', 'төлемеді, бермеді, бермей жатыр, төлемей жатыр'], ['employer', 'жұмыс беруші, қожайын'], ['beaten', 'ұрды, соқты, ұрып жатыр, ұрып-соқ'],
+      ['help me', 'көмектесіңіз, көмек'], ['arrested', 'ұсталдым, ұстады'], ['go home', 'үйге қайту, елге қайту'], ['sick', 'ауырып, науқас'], ['debt', 'қарыз'], ['complaint', 'шағым'],
+      ['embassy', 'елшілік'], ['contract', 'келісімшарт'], ['my', 'менің, маған']]},
+    tg: {name: 'Тоҷикӣ', words: [
+      ['salary', 'музди меҳнат, маош'], ['unpaid', 'надод, надоданд, напардохт, намедиҳад, пул намедиҳад'], ['employer', 'корфармо, хӯҷаин'], ['beaten', 'заданд, мезанад, лату кӯб, латукӯб'],
+      ['help me', 'ёрӣ диҳед, кумак кунед, кумак'], ['police', 'милитсия'], ['arrested', 'дастгир'], ['deported', 'депорт, ихроҷ'], ['go home', 'ба хона баргаштан, ба ватан баргаштан'],
+      ['sick', 'бемор'], ['debt', 'қарз'], ['complaint', 'шикоят'], ['embassy', 'сафорат'], ['contract', 'шартнома'], ['my', 'ман, маро, ба ман']]},
+    tr: {name: 'Türkçe', words: [['refugee', 'mülteci, sığınmacı, sığınma'], ['died', 'öldü, vefat etti'], ['accused', 'suçlandım, suçlanıyor'],
+      ['salary', 'maaş, maaşım, maaşımı, ücret, ücretimi'], ['unpaid', 'ödemedi, ödemiyor, ödenmedi, alamadım, vermiyor, vermedi'], ['passport', 'pasaport*'], ['employer', 'işveren, patronum'],
+      ['beaten', 'dövdü, dövüyor, darp, dayak attı'], ['help me', 'yardım edin, imdat, yardım'], ['arrested', 'gözaltı, tutuklandı, gözaltına'], ['deported', 'sınır dışı, deport'],
+      ['permit', 'çalışma izni, oturma izni'], ['go home', 'eve dönmek, ülkeme dönmek, memleketime'], ['day off', 'izin günü, tatil günü'], ['sick', 'hastayım, hastalandım'], ['accident', 'iş kazası, kaza'],
+      ['debt', 'borç'], ['contract', 'sözleşme'], ['complaint', 'şikayet'], ['lawyer', 'avukat'], ['embassy', 'büyükelçilik, konsolosluk'], ['maid', 'ev işçisi, bakıcı, yardımcı'], ['my', 'benim, bana, beni, için, değil, aydır, geçirdim, ne yapmalıyım, ne yapabilirim']]},
+    yue: {name: '廣東話', words: [
+      ['salary', '人工, 出糧'], ['unpaid', '冇出糧, 唔出糧, 冇俾人工, 冇畀人工, 未出糧, 拖糧, 唔俾人工, 唔畀人工'], ['employer', '老細, 事頭婆, 事頭, 僱主'], ['beaten', '打到我, 俾人打, 畀人打, 捱打'],
+      ['help me', '幫吓我, 幫下我, 點算, 點算好'], ['police', '差人, 報警'], ['arrested', '拉咗, 俾差人拉, 畀差人拉'], ['go home', '返屋企, 返鄉下'], ['day off', '冇假放, 放假, 假期'],
+      ['sick', '病咗, 唔舒服'], ['maid', '工人姐姐, 外傭, 菲傭, 印傭, 姐姐'], ['agency', '中介, 中介公司'], ['fired', '炒咗, 炒我, 炒魷魚'], ['my', '我嘅, 唔, 嘅, 咗, 冇, 喺, 佢']]}
   },
   // Which language a script alone points to when no word matched (the first one listed wins).
-  scripts: [[/[\u0D00-\u0D7F]/, 'ml'], [/[\u0C00-\u0C7F]/, 'te'], [/[\u0A00-\u0A7F]/, 'pa'], [/[\u04E8\u04E9\u04AE\u04AF]/, 'mn'], [/[\u0400-\u04FF]/, 'ru'],
+  scripts: [[/[\u0A80-\u0AFF]/, 'gu'], [/[\u0C80-\u0CFF]/, 'kn'], [/[\u1075-\u108F]/, 'shn'], [/[\u1061-\u1064]/, 'ksw'], [/[\u0D00-\u0D7F]/, 'ml'], [/[\u0C00-\u0C7F]/, 'te'], [/[\u0A00-\u0A7F]/, 'pa'], [/[\u04E3\u04EF\u04B3\u04B7]/, 'tg'], [/[\u04D9\u0493\u049B\u04B1\u04BB\u0456]/, 'kk'], [/[\u04A3]/, 'ky'], [/[\u04E8\u04E9\u04AE\u04AF]/, 'mn'], [/[\u0400-\u04FF]/, 'ru'],
     [/[\u067C\u0681\u0685\u0689\u0693\u0696\u069A\u06AB\u06BC\u06CD\u06D0]/, 'ps'], [/[຀-໿]/, 'lo'], [/[฀-๿]/, 'th'], [/[ក-៿]/, 'km'], [/[က-႟]/, 'my'], [/[඀-෿]/, 'si'], [/[஀-௿]/, 'ta'],
     [/[ঀ-৿]/, 'bn'], [/[ऀ-ॿ]/, 'hi'], [/[ሀ-᎟]/, 'am'], [/[぀-ヿ]/, 'ja'], [/[가-힯]/, 'ko'], [/[一-鿿]/, 'zh'],
     [/[ٹڈڑںھہے]/, 'ur'], [/[پچژگکی]/, 'fa'], [/[؀-ۿ]/, 'ar']],
   // When a question names no country, a Korean or Japanese question is most likely about Korea or Japan.
-  home: {ko: 'korea', ja: 'japan'},
+  home: {ko: 'korea', ja: 'japan', yue: 'hong kong', shn: 'thailand', ksw: 'thailand', rhg: 'malaysia', tsg: 'malaysia'},
   // A short note in the asker's language, shown above the answer when the page is in another language.
   // {page} is the language the records are shown in.
   note: {
@@ -409,6 +504,26 @@ window.ASK_IMR_LEX = {
     ru: {said: 'Ask IMR понял ваш вопрос. Записи ниже на английском или индонезийском языке, со ссылками на официальные источники.', urgent: 'Если вы сейчас в опасности, позвоните по местному экстренному номеру (полиция или скорая помощь) или на одну из горячих линий ниже. Ваша безопасность важнее всего.'},
     uz: {said: 'Ask IMR savolingizni tushundi. Quyidagi yozuvlar ingliz yoki indonez tilida, rasmiy manbalarga havolalar bilan.', urgent: 'Agar hozir xavf ostida bo\'lsangiz, mahalliy favqulodda raqamga (politsiya yoki tez yordam) yoki quyidagi yordam liniyalaridan biriga qo\'ng\'iroq qiling. Xavfsizligingiz birinchi o\'rinda.'},
     tet: {said: 'Ask IMR komprende ona ita-nia pergunta. Rejistu sira iha okos iha lian Inglés ka Indonézia, ho ligasaun ba fonte ofisiál sira.', urgent: 'Se ita iha perigu agora, telefone ba númeru emerjénsia lokál (polísia ka ambulánsia) ka ba liña ajuda ida iha okos. Ita-nia seguransa mak uluk liu.'},
-    fr: {said: 'Ask IMR a compris votre question. Les fiches ci-dessous sont en anglais ou en indonésien, avec des liens vers les sources officielles.', urgent: 'Si vous êtes en danger maintenant, appelez le numéro d\'urgence local (police ou ambulance) ou une des lignes d\'aide ci-dessous. Votre sécurité passe avant tout.'}
+    fr: {said: 'Ask IMR a compris votre question. Les fiches ci-dessous sont en anglais ou en indonésien, avec des liens vers les sources officielles.', urgent: 'Si vous êtes en danger maintenant, appelez le numéro d\'urgence local (police ou ambulance) ou une des lignes d\'aide ci-dessous. Votre sécurité passe avant tout.'},
+    hil: {said: 'Naintindihan sang Ask IMR ang imo pamangkot. Ang mga rekord sa idalom yara sa English ukon Indonesian, may link sa opisyal nga ginhalinan.', urgent: 'Kon ara ka sa katalagman subong, tawag sa lokal nga emergency number (pulis ukon ambulansya) ukon sa isa sang mga hotline sa idalom. Ang imo kaluwasan ang una.'},
+    war: {said: 'Nasabtan han Ask IMR an imo pakiana. An mga rekord ha ubos aada ha English o Indonesian, may link ha opisyal nga tinikangan.', urgent: 'Kon aada ka ha peligro yana, tawag ha lokal nga emergency number (pulis o ambulansya) o ha usa han mga hotline ha ubos. An imo kalibwasan an siyahan.'},
+    bcl: {said: 'Nasabotan kan Ask IMR an saimong hapot. An mga rekord sa ibaba nasa English o Indonesian, may link sa opisyal na pinaggikanan.', urgent: 'Kun yaon ka sa peligro ngonyan, tawagan an lokal na emergency number (pulis o ambulansya) o saro sa mga hotline sa ibaba. An saimong kaligtasan an inot.'},
+    pam: {said: 'Abalu na ning Ask IMR ing kekang kutang. Deng rekord king lalam atiu la king English o Indonesian, makatuki la link king opisyal a pikuanan.', urgent: 'Nung atiu ka king peligru ngeni, tawagan me ing lokal a emergency number (pulis o ambulansya) o metung kareng hotline king lalam. Ing kekang kaligtasan ing mumuna.'},
+    tsg: {said: 'Kiyahātihan sin Ask IMR in pangasubu mu. In manga rekord ha baba ha English atawa Indonesian, may link pa sumbahan opisyal.', urgent: 'Bang ha bahaya kaw bihaun, tawaga in numbur emergency (pulis atawa ambulans) atawa hambuuk hotline ha baba. In kasalamatan mu in nahuna.'},
+    shn: {said: 'Ask IMR ႁူႉၸႂ်ၶေႃႈထၢမ်ၶဝ်ႈ ၸဝ်ႈၵဝ်ႇယဝ်ႉ။ ၶေႃႈမုၼ်းတႂ်ႈၼႆႉ ပဵၼ်ၽႃႇသႃႇဢိင်းၵလဵတ်ႈ ဢမ်ႇၼၼ် ဢိၼ်ႇတူဝ်ႇၼီးသျႃး။', urgent: 'သင်ဝႃႈ ယၢမ်းလဵဝ် မီးၽေးဢၼ်တရၢႆ ႁႂ်ႈၽွၼ်းၶိုင်ႈၼမ်ႊပႃႇ ၽွင်းလူၺ်ႈ (ပေႃႇလိတ်ႉ) ဢမ်ႇၼၼ် ၼမ်ႊပႃႇၸွႆႈထႅမ် တႂ်ႈၼႆႉ။'},
+    ksw: {said: 'Ask IMR နၢ်ပၢၢ်ဘၣ်နတၢ်သံကွၢ်လံ. တၢ်ကွဲးနီၣ်လၢလာ်တက့ၢ်အံၤ အိၣ်ဒီးကျိာ်အဲကလံး မ့တမ့ၢ် အ့ဒိၣ်နံၣ်ရှၣ်.', urgent: 'နမ့ၢ်အိၣ်လၢတၢ်ဘူၣ်တၢ်ဘၣ်အပူၤခဲကိၤအံၤ ကိးဘၣ် ပၠးလံး မ့တမ့ၢ် တၢ်မၤစၢၤ နီၣ်ဂံၢ်လၢလာ်တက့ၢ်အံၤ.'},
+    rhg: {said: 'Ask IMR tuar hota buzi faijje. Nisor rekord ekkán English ya Indonesian zuban ot ase, sorkari zagar link loi.', urgent: 'Tuí ehon bifod ot táile, zaga ar emergency number (pulish ya ambulans) ya nisor hotline ekkán ot ehonói fon gor. Tuar hefazot shob úre ágot.'},
+    gu: {said: 'Ask IMR એ તમારો પ્રશ્ન સમજી લીધો છે. નીચેના રેકોર્ડ અંગ્રેજી અથવા ઇન્ડોનેશિયન ભાષામાં છે, સત્તાવાર સ્ત્રોતની લિંક સાથે.', urgent: 'જો તમે અત્યારે જોખમમાં હો, તો સ્થાનિક ઇમરજન્સી નંબર (પોલીસ અથવા એમ્બ્યુલન્સ) અથવા નીચેની કોઈ હેલ્પલાઇન પર તરત ફોન કરો. તમારી સલામતી સૌથી પહેલાં છે.'},
+    kn: {said: 'Ask IMR ನಿಮ್ಮ ಪ್ರಶ್ನೆಯನ್ನು ಅರ್ಥಮಾಡಿಕೊಂಡಿದೆ. ಕೆಳಗಿನ ದಾಖಲೆಗಳು ಇಂಗ್ಲಿಷ್ ಅಥವಾ ಇಂಡೋನೇಷಿಯನ್ ಭಾಷೆಯಲ್ಲಿವೆ, ಅಧಿಕೃತ ಮೂಲದ ಲಿಂಕ್‌ಗಳೊಂದಿಗೆ.', urgent: 'ನೀವು ಈಗ ಅಪಾಯದಲ್ಲಿದ್ದರೆ, ಸ್ಥಳೀಯ ತುರ್ತು ಸಂಖ್ಯೆಗೆ (ಪೊಲೀಸ್ ಅಥವಾ ಆಂಬ್ಯುಲೆನ್ಸ್) ಅಥವಾ ಕೆಳಗಿನ ಸಹಾಯವಾಣಿಗೆ ತಕ್ಷಣ ಕರೆ ಮಾಡಿ. ನಿಮ್ಮ ಸುರಕ್ಷತೆ ಮೊದಲು.'},
+    mr: {said: 'Ask IMR ने तुमचा प्रश्न समजून घेतला आहे. खालील नोंदी इंग्रजी किंवा इंडोनेशियन भाषेत आहेत, अधिकृत स्रोतांच्या लिंकसह.', urgent: 'तुम्ही आत्ता धोक्यात असाल तर स्थानिक आपत्कालीन क्रमांकावर (पोलीस किंवा रुग्णवाहिका) किंवा खालील हेल्पलाइनवर लगेच फोन करा. तुमची सुरक्षा सर्वात आधी.'},
+    ha: {said: 'Ask IMR ta fahimci tambayarka. Bayanan da ke ƙasa da Turanci ko Indonesiyanci suke, tare da hanyoyin zuwa majiyoyin hukuma.', urgent: 'Idan kana cikin haɗari yanzu, kira lambar gaggawa ta wurin (\'yan sanda ko motar asibiti) ko ɗaya daga cikin layukan taimako da ke ƙasa nan take. Lafiyarka ita ce farko.'},
+    yo: {said: 'Ask IMR ti ye ìbéèrè rẹ. Àwọn àkọsílẹ̀ ìsàlẹ̀ wà ní èdè Gẹ̀ẹ́sì tàbí Indonesia, pẹ̀lú ìjápọ̀ sí orísun ìjọba.', urgent: 'Tí o bá wà nínú ewu báyìí, pe nọ́mbà pàjáwìrì àdúgbò (ọlọ́pàá tàbí ọkọ̀ aláìsàn) tàbí ọ̀kan lára àwọn nọ́mbà ìrànlọ́wọ́ ìsàlẹ̀ lẹ́sẹ̀kẹsẹ̀. Ààbò rẹ ló ṣe pàtàkì jù.'},
+    lg: {said: 'Ask IMR etegedde ekibuuzo kyo. Ebiwandiiko wansi biri mu Lungereza oba Luyindonesiya, nga biriko enkolagana ku nsibuko za gavumenti.', urgent: 'Bw\'oba oli mu kabi kati, kuba ku nnamba y\'obwerinde mu kitundu (poliisi oba ambulensi) oba ku emu ku nnamba ez\'obuyambi wansi amangu ddala. Obukuumi bwo bwe busooka.'},
+    ak: {said: 'Ask IMR ate wo nsɛmmisa no ase. Nsɛm a ɛwɔ aseɛ ha no yɛ Borɔfo anaa Indonesia kasa, na ɛwɔ link kɔ aban fibea.', urgent: 'Sɛ wowɔ asiane mu seesei a, frɛ ɔhaw mu nɔma (polisifoɔ anaa ambulans) anaa hotline biako a ɛwɔ aseɛ ha ntɛm ara. Wo ahobammɔ na edi kan.'},
+    ky: {said: 'Ask IMR сурооңузду түшүндү. Төмөнкү жазуулар англис же индонезия тилинде, расмий булактарга шилтемелер менен.', urgent: 'Эгер азыр коркунучта болсоңуз, жергиликтүү шашылыш номерге (милиция же тез жардам) же төмөнкү ишеним телефондорунун бирине дароо чалыңыз. Сиздин коопсуздугуңуз биринчи орунда.'},
+    kk: {said: 'Ask IMR сұрағыңызды түсінді. Төмендегі жазбалар ағылшын немесе индонезия тілінде, ресми дереккөздерге сілтемелермен.', urgent: 'Егер қазір қауіп төніп тұрса, жергілікті жедел нөмірге (полиция немесе жедел жәрдем) немесе төмендегі сенім телефондарының біріне дереу қоңырау шалыңыз. Сіздің қауіпсіздігіңіз бірінші орында.'},
+    tg: {said: 'Ask IMR саволи шуморо фаҳмид. Сабтҳои зерин ба забони англисӣ ё индонезӣ буда, бо пайвандҳо ба манбаъҳои расмӣ мебошанд.', urgent: 'Агар ҳоло дар хатар бошед, фавран ба рақами таъҷилии маҳаллӣ (милитсия ё ёрии таъҷилӣ) ё ба яке аз хатҳои кумак дар зер занг занед. Бехатарии шумо аз ҳама муҳим аст.'},
+    tr: {said: 'Ask IMR sorunuzu anladı. Aşağıdaki kayıtlar İngilizce veya Endonezce olup resmi kaynaklara bağlantılar içerir.', urgent: 'Şu anda tehlikedeyseniz hemen yerel acil durum numarasını (polis veya ambulans) ya da aşağıdaki yardım hatlarından birini arayın. Önce sizin güvenliğiniz gelir.'},
+    yue: {said: 'Ask IMR 明白你嘅問題。下面嘅資料係英文或者印尼文，附有官方來源連結。', urgent: '如果你而家有危險，即刻打當地緊急電話（警察或者救護車），或者下面嘅求助熱線。你嘅安全最緊要。'}
   }
 };
