@@ -320,7 +320,7 @@
           if (pre) w = w.slice(0, -1);
           if (latin) w = norm(w).trim();
           // A final virama drops when an ending is added (Tamil "துபாய்" + "இல்" = "துபாயில்"), so it is not required.
-          else w = w.replace(/[\u094d\u09cd\u0bcd\u0dca\u0d4d]$/, '');
+          else w = w.replace(/[\u094d\u09cd\u0bcd\u0dca\u0d4d\u0c4d\u0a4d]$/, '');
           if (w) list.push({w: w, to: g[0], l: lng, latin: latin, pre: pre, place: !lng});
         });
       });
