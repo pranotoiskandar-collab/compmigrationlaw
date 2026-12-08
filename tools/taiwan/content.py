@@ -25,9 +25,9 @@ UI = {
         "en": "Draft, not public. The legal content is waiting for a check by a Taiwan lawyer. Please do not share.",
     },
     "urgent": {
-        "zh": "緊急危險請打 <a href=\"tel:110\">110</a>（警察）或 <a href=\"tel:119\">119</a>（救護車）。勞動問題請打 <a href=\"tel:1955\">1955</a>，免費、24小時。",
-        "id": "Dalam bahaya, telepon <a href=\"tel:110\">110</a> (polisi) atau <a href=\"tel:119\">119</a> (ambulans). Masalah kerja: telepon <a href=\"tel:1955\">1955</a>, gratis, 24 jam.",
-        "en": "In danger, call <a href=\"tel:110\">110</a> (police) or <a href=\"tel:119\">119</a> (ambulance). Work problems: call <a href=\"tel:1955\">1955</a>, free, 24 hours.",
+        "zh": "緊急危險請打 <a href=\"tel:110\">110</a>（警察）或 <a href=\"tel:119\">119</a>（救護車）。勞動問題請找縣市勞工局或民間團體（見「緊急求助」）。",
+        "id": "Dalam bahaya, telepon <a href=\"tel:110\">110</a> (polisi) atau <a href=\"tel:119\">119</a> (ambulans). Masalah kerja: datangi dinas tenaga kerja setempat atau LSM (lihat \"Bantuan segera\").",
+        "en": "In danger, call <a href=\"tel:110\">110</a> (police) or <a href=\"tel:119\">119</a> (ambulance). Work problems: go to the local labor bureau or an NGO (see \"Get help now\").",
     },
     "menu": {"zh": "選單", "id": "Menu", "en": "Menu"},
     "home": {"zh": "首頁", "id": "Beranda", "en": "Home"},
@@ -62,6 +62,8 @@ UI = {
         "id": "Institute for Migrant Rights (IMR), didirikan tahun 2007. Situs ini memberi informasi hukum umum, bukan nasihat hukum. Kontak: <a href=\"mailto:secretariat@theimr.org\">secretariat@theimr.org</a>",
         "en": "Institute for Migrant Rights (IMR), founded 2007. This site gives general legal information, not legal advice. Contact: <a href=\"mailto:secretariat@theimr.org\">secretariat@theimr.org</a>",
     },
+    "office": {"zh": "IMR 台灣聯絡地址：106 臺北市大安區羅斯福路二段105號8樓", "id": "Alamat IMR di Taiwan: 8F., No. 105, Sec. 2, Roosevelt Rd., Da'an Dist., Taipei 106, Taiwan", "vi": "Địa chỉ IMR tại Đài Loan: 8F., No. 105, Sec. 2, Roosevelt Rd., Da'an Dist., Taipei 106, Taiwan", "en": "IMR in Taiwan: 8F., No. 105, Sec. 2, Roosevelt Rd., Da'an Dist., Taipei 106, Taiwan"},
+    "office": {"zh": "IMR 台灣聯絡地址：106 臺北市大安區羅斯福路二段105號8樓", "id": "Alamat IMR di Taiwan: 8F., No. 105, Sec. 2, Roosevelt Rd., Da'an Dist., Taipei 106, Taiwan", "vi": "Địa chỉ IMR tại Đài Loan: 8F., No. 105, Sec. 2, Roosevelt Rd., Da'an Dist., Taipei 106, Taiwan", "en": "IMR in Taiwan: 8F., No. 105, Sec. 2, Roosevelt Rd., Da'an Dist., Taipei 106, Taiwan"},
     "lang_label": {"zh": "語言", "id": "Bahasa", "en": "Language"},
 }
 
@@ -96,11 +98,6 @@ HELP = {
              "id": "Semua nomor ini dari pemerintah atau lembaga nirlaba. IMR tidak punya petugas yang menerima telepon. Ketuk nomor untuk menelepon.",
              "en": "These lines are run by the government or non-profit bodies. IMR has no staff answering calls. Tap a number to call."},
     "lines": [
-        {"num": "1955", "tel": "1955",
-         "name": {"zh": "1955 勞工諮詢申訴專線", "id": "1955 Hotline konsultasi dan pengaduan pekerja", "en": "1955 labor consultation and complaint hotline"},
-         "d": {"zh": "勞動部。免付費、24小時全年無休。有印尼語、越南語、泰語、菲律賓語與英語人員，也可以三方通譯，幫你和雇主溝通。",
-               "id": "Kementerian Tenaga Kerja (Ministry of Labor). Gratis, 24 jam setiap hari. Ada petugas berbahasa Indonesia, Vietnam, Thai, Filipina, dan Inggris. Bisa juga menerjemahkan percakapan tiga arah antara anda dan majikan.",
-               "en": "Ministry of Labor. Free, 24 hours, every day. Staff speak Indonesian, Vietnamese, Thai, Filipino and English, and can interpret a three-way call between you and your employer."}},
         {"num": "110", "tel": "110",
          "name": {"zh": "110 警察", "id": "110 Polisi", "en": "110 Police"},
          "d": {"zh": "人身危險、被關起來、被打。", "id": "Bahaya fisik, dikurung, dipukul.", "en": "Physical danger, being locked in, being hit."}},
@@ -115,6 +112,14 @@ HELP = {
          "name": {"zh": "法律扶助基金會（法扶）全國專線", "id": "Legal Aid Foundation (法扶), nomor nasional", "en": "Legal Aid Foundation (法扶), national line"},
          "d": {"zh": "免費或低價律師協助。用手機撥打請加 02。", "id": "Bantuan pengacara gratis atau murah. Dari ponsel, tambahkan kode 02.",
                "en": "Free or low-cost help from a lawyer. From a mobile phone, add 02 in front."}},
+        {"num": "→", "url": "https://fw.wda.gov.tw/wda-employer/home/consultation",
+         "name": {"zh": "各縣市移工諮詢服務中心（勞動部勞動力發展署名單）", "id": "Pusat konsultasi pekerja migran di setiap kota dan kabupaten (daftar resmi Workforce Development Agency)",
+                  "vi": "Trung tâm tư vấn lao động di trú ở từng thành phố, huyện (danh sách chính thức của Cục Phát triển Lực lượng Lao động)",
+                  "en": "Migrant worker consultation centers in each city and county (official list, Workforce Development Agency)"},
+         "d": {"zh": "工資、休假、轉換雇主、仲介費等勞動問題，找你工作所在縣市的中心，可以諮詢和協調。點進去查地址和電話。",
+               "id": "Untuk masalah gaji, hari libur, pindah majikan, atau biaya agensi, datangi pusat di kota atau kabupaten tempat anda bekerja untuk konsultasi dan mediasi. Ketuk untuk melihat alamat dan teleponnya.",
+               "vi": "Với vấn đề lương, ngày nghỉ, chuyển chủ hay phí môi giới, hãy đến trung tâm ở thành phố hoặc huyện nơi bạn làm việc để được tư vấn và hòa giải. Bấm vào để xem địa chỉ và số điện thoại.",
+               "en": "For problems with pay, days off, changing employer or broker fees, go to the center in the city or county where you work for advice and mediation. Tap to see addresses and phone numbers."}},
     ],
     "more_title": {"zh": "其他官方管道", "id": "Saluran resmi lainnya", "en": "Other official channels"},
     "more": [
@@ -159,9 +164,9 @@ TOPICS = [
                    "Deductions, for example for food and housing, must be written in the contract you signed."],
         },
         "steps": {
-            "zh": ["每個月拍下薪資單或記下領到的金額。", "記下每天上班與休息的時間。", "金額不對就打 1955，請他們幫你和雇主溝通。", "還是不行，可到縣市勞工局申請免費調解。"],
-            "id": ["Setiap bulan, foto slip gaji atau catat jumlah yang anda terima.", "Catat jam kerja dan jam istirahat setiap hari.", "Jika jumlahnya salah, telepon 1955 dan minta bantuan berbicara dengan majikan.", "Jika belum selesai, ajukan mediasi gratis di dinas tenaga kerja kota/kabupaten."],
-            "en": ["Each month, photograph your payslip or write down what you received.", "Write down your working and rest hours each day.", "If the amount is wrong, call 1955 and ask them to help you talk to your employer.", "If that fails, ask the local labor bureau for free mediation."],
+            "zh": ["每個月拍下薪資單或記下領到的金額。", "記下每天上班與休息的時間。", "金額不對就找縣市勞工局或民間團體，請他們幫你和雇主溝通。", "還是不行，可到縣市勞工局申請免費調解。"],
+            "id": ["Setiap bulan, foto slip gaji atau catat jumlah yang anda terima.", "Catat jam kerja dan jam istirahat setiap hari.", "Jika jumlahnya salah, datangi dinas tenaga kerja setempat atau LSM dan minta bantuan berbicara dengan majikan.", "Jika belum selesai, ajukan mediasi gratis di dinas tenaga kerja kota/kabupaten."],
+            "en": ["Each month, photograph your payslip or write down what you received.", "Write down your working and rest hours each day.", "If the amount is wrong, go to the local labor bureau or an NGO and ask them to help you talk to your employer.", "If that fails, ask the local labor bureau for free mediation."],
         },
     },
     {
@@ -178,9 +183,9 @@ TOPICS = [
             "en": ["The Labor Standards Act sets hours, overtime pay, regular days off and rest days.", "Household migrant workers follow the Ministry of Labor's standard contract: weekly day off and annual leave as agreed; work on a day off is paid extra.", "Distant-water crew: at least 10 hours of rest in any 24 and 77 hours in any 7 days (modelled on ILO Convention No. 188)."],
         },
         "steps": {
-            "zh": ["把契約拍照留存，看清楚休假怎麼約定。", "每天記下工作時間，休假日上班也記下來。", "有問題打 1955。"],
-            "id": ["Foto kontrak anda dan baca bagaimana hari libur diatur.", "Catat jam kerja setiap hari, termasuk saat bekerja pada hari libur.", "Jika ada masalah, telepon 1955."],
-            "en": ["Photograph your contract and check how days off are agreed.", "Write down your hours every day, including work on days off.", "If there is a problem, call 1955."],
+            "zh": ["把契約拍照留存，看清楚休假怎麼約定。", "每天記下工作時間，休假日上班也記下來。", "有問題找縣市勞工局或外籍勞工諮詢服務中心。"],
+            "id": ["Foto kontrak anda dan baca bagaimana hari libur diatur.", "Catat jam kerja setiap hari, termasuk saat bekerja pada hari libur.", "Jika ada masalah, datangi dinas tenaga kerja setempat atau pusat konsultasi pekerja asing."],
+            "en": ["Photograph your contract and check how days off are agreed.", "Write down your hours every day, including work on days off.", "If there is a problem, go to the local labor bureau or a Foreign Workers Consultation Service Center."],
         },
     },
     {
@@ -197,9 +202,9 @@ TOPICS = [
             "en": ["Fee Standards for Private Employment Service Institutions, Art. 6: service fee at most NT$1,800 / 1,700 / 1,500 a month, never in advance.", "Employment Service Act Art. 5: employers may not keep a worker's work or identity documents against the worker's will.", "Distant-water crew: agencies may not charge crew service or recruitment fees, or withhold wages as a penalty.", "Fees paid at home follow your country's rules: see \"From your country\"."],
         },
         "steps": {
-            "zh": ["每次付錢都要收據。", "看不懂的借款或債務文件不要簽。", "被多收費用，打 1955 或找縣市外籍勞工諮詢服務中心追討。"],
-            "id": ["Minta kuitansi setiap kali membayar.", "Jangan tanda tangani dokumen pinjaman atau utang yang tidak anda pahami.", "Jika ditarik biaya berlebihan, telepon 1955 atau datangi pusat konsultasi pekerja asing untuk menagih kembali."],
-            "en": ["Get a receipt every time you pay.", "Do not sign loan or debt papers you do not understand.", "If you were overcharged, call 1955 or go to a Foreign Workers Consultation Service Center to get it back."],
+            "zh": ["每次付錢都要收據。", "看不懂的借款或債務文件不要簽。", "被多收費用，找縣市外籍勞工諮詢服務中心追討。"],
+            "id": ["Minta kuitansi setiap kali membayar.", "Jangan tanda tangani dokumen pinjaman atau utang yang tidak anda pahami.", "Jika ditarik biaya berlebihan, datangi pusat konsultasi pekerja asing untuk menagih kembali."],
+            "en": ["Get a receipt every time you pay.", "Do not sign loan or debt papers you do not understand.", "If you were overcharged, go to a Foreign Workers Consultation Service Center to get it back."],
         },
     },
     {
@@ -216,9 +221,9 @@ TOPICS = [
             "en": ["Employment Service Act Art. 59: the four grounds for changing employer or job.", "Employment Service Act Art. 52: each permit lasts at most 3 years; total work in Taiwan may not exceed 12 years, or 14 years for qualifying home caregivers.", "Since 30 April 2022, workers with 6 years' continuous service may be kept on by their employer as \"intermediate skilled workers\".", "Distant-water crew: a change needs the former operator's signed release."],
         },
         "steps": {
-            "zh": ["不要自己離開雇主，先打 1955 問清楚。", "保留雇主沒付薪資或虐待的證據（照片、訊息、薪資單）。", "向縣市勞工局或外籍勞工諮詢服務中心申請協助轉換。"],
-            "id": ["Jangan pergi sendiri dari majikan. Telepon 1955 dulu.", "Simpan bukti gaji tidak dibayar atau perlakuan buruk (foto, pesan, slip gaji).", "Minta bantuan pindah majikan ke dinas tenaga kerja atau pusat konsultasi pekerja asing."],
-            "en": ["Do not walk away from your employer on your own. Call 1955 first.", "Keep evidence of unpaid wages or abuse (photos, messages, payslips).", "Ask the local labor bureau or a Foreign Workers Consultation Service Center to help with the transfer."],
+            "zh": ["不要自己離開雇主，先找縣市勞工局或民間團體問清楚。", "保留雇主沒付薪資或虐待的證據（照片、訊息、薪資單）。", "向縣市勞工局或外籍勞工諮詢服務中心申請協助轉換。"],
+            "id": ["Jangan pergi sendiri dari majikan. Tanyakan dulu ke dinas tenaga kerja setempat atau LSM.", "Simpan bukti gaji tidak dibayar atau perlakuan buruk (foto, pesan, slip gaji).", "Minta bantuan pindah majikan ke dinas tenaga kerja atau pusat konsultasi pekerja asing."],
+            "en": ["Do not walk away from your employer on your own. Ask the local labor bureau or an NGO first.", "Keep evidence of unpaid wages or abuse (photos, messages, payslips).", "Ask the local labor bureau or a Foreign Workers Consultation Service Center to help with the transfer."],
         },
     },
     {
@@ -235,9 +240,9 @@ TOPICS = [
             "en": ["National Health Insurance Act: workers with a permit are enrolled at once.", "Labor Insurance Act, and work-injury compensation under the Labor Standards Act.", "Distant-water crew: medical cover of at least NT$300,000 and death cover of at least NT$1.5 million, payable to the crew member."],
         },
         "steps": {
-            "zh": ["先就醫，留下診斷書和收據。", "拍下受傷地點，記下時間和在場的人。", "打 1955 問補償；需要律師可打法扶 412-8518。"],
-            "id": ["Berobat dulu, simpan surat diagnosis dan kuitansi.", "Foto tempat kejadian, catat waktu dan siapa yang ada di sana.", "Telepon 1955 tentang kompensasi. Jika butuh pengacara, telepon Legal Aid Foundation 412-8518."],
-            "en": ["Get treatment first and keep the medical certificate and receipts.", "Photograph the place, note the time and who was there.", "Call 1955 about compensation; for a lawyer, call Legal Aid on 412-8518."],
+            "zh": ["先就醫，留下診斷書和收據。", "拍下受傷地點，記下時間和在場的人。", "向縣市勞工局問補償；需要律師可打法扶 412-8518。"],
+            "id": ["Berobat dulu, simpan surat diagnosis dan kuitansi.", "Foto tempat kejadian, catat waktu dan siapa yang ada di sana.", "Tanyakan kompensasi ke dinas tenaga kerja setempat. Jika butuh pengacara, telepon Legal Aid Foundation 412-8518."],
+            "en": ["Get treatment first and keep the medical certificate and receipts.", "Photograph the place, note the time and who was there.", "Ask the local labor bureau about compensation; for a lawyer, call Legal Aid on 412-8518."],
         },
     },
     {
@@ -254,9 +259,9 @@ TOPICS = [
             "en": ["Employment Service Act Art. 52: permits last at most 3 years; workers may re-enter after leaving; workers may take home leave during the contract and the employer must agree.", "Local labor bureaus help recover wages, fees, savings and tax refunds an employer kept unlawfully."],
         },
         "steps": {
-            "zh": ["契約到期前一個月，確認雇主是否續聘。", "列出雇主欠你的錢，離台前要回來。", "有爭議時打 1955，不要在問題解決前就搭機。"],
-            "id": ["Sebulan sebelum kontrak habis, tanyakan apakah majikan akan memperpanjang.", "Buat daftar uang yang masih harus dibayar majikan dan tagih sebelum pulang.", "Jika ada sengketa, telepon 1955. Jangan terbang pulang sebelum masalahnya selesai."],
-            "en": ["A month before the contract ends, ask whether the employer will renew.", "List any money the employer still owes you and collect it before you leave.", "If there is a dispute, call 1955 and do not fly home before it is settled."],
+            "zh": ["契約到期前一個月，確認雇主是否續聘。", "列出雇主欠你的錢，離台前要回來。", "有爭議時找縣市勞工局，不要在問題解決前就搭機。"],
+            "id": ["Sebulan sebelum kontrak habis, tanyakan apakah majikan akan memperpanjang.", "Buat daftar uang yang masih harus dibayar majikan dan tagih sebelum pulang.", "Jika ada sengketa, datangi dinas tenaga kerja setempat. Jangan terbang pulang sebelum masalahnya selesai."],
+            "en": ["A month before the contract ends, ask whether the employer will renew.", "List any money the employer still owes you and collect it before you leave.", "If there is a dispute, go to the local labor bureau and do not fly home before it is settled."],
         },
     },
     {
@@ -273,9 +278,9 @@ TOPICS = [
             "en": ["Employment Service Act: 3 days' absence without contact can lead to revocation of the permit.", "The Immigration Act governs detention and deportation.", "Judicial Yuan Interpretation No. 708 (2013): detention needs a prompt and effective court remedy."],
         },
         "steps": {
-            "zh": ["想離開雇主時，先打 1955 或找外籍勞工諮詢服務中心；被虐待可能是轉換雇主的理由。", "被抓時，你可以要求通譯，並聯絡你國家的辦事處。", "需要律師打法扶 412-8518。"],
-            "id": ["Jika ingin meninggalkan majikan, telepon 1955 atau datangi pusat konsultasi pekerja asing dulu. Perlakuan buruk bisa menjadi alasan untuk pindah majikan.", "Jika ditangkap, anda boleh meminta penerjemah dan menghubungi kantor perwakilan negara anda.", "Jika butuh pengacara, telepon Legal Aid Foundation 412-8518."],
-            "en": ["If you want to leave your employer, call 1955 or a Foreign Workers Consultation Service Center first; abuse can be a ground for changing employer.", "If you are arrested, you may ask for an interpreter and contact your country's office.", "For a lawyer, call Legal Aid on 412-8518."],
+            "zh": ["想離開雇主時，先找外籍勞工諮詢服務中心或民間團體；被虐待可能是轉換雇主的理由。", "被抓時，你可以要求通譯，並聯絡你國家的辦事處。", "需要律師打法扶 412-8518。"],
+            "id": ["Jika ingin meninggalkan majikan, datangi pusat konsultasi pekerja asing atau LSM dulu. Perlakuan buruk bisa menjadi alasan untuk pindah majikan.", "Jika ditangkap, anda boleh meminta penerjemah dan menghubungi kantor perwakilan negara anda.", "Jika butuh pengacara, telepon Legal Aid Foundation 412-8518."],
+            "en": ["If you want to leave your employer, go to a Foreign Workers Consultation Service Center or an NGO first; abuse can be a ground for changing employer.", "If you are arrested, you may ask for an interpreter and contact your country's office.", "For a lawyer, call Legal Aid on 412-8518."],
         },
     },
     {
@@ -311,9 +316,9 @@ TOPICS = [
         },
         "selfcheck": {"zh": "用 IMR 的人口販運自我檢查（英文、印尼文）", "id": "Coba cek mandiri perdagangan orang dari IMR", "en": "Try IMR's trafficking self-check"},
         "steps": {
-            "zh": ["有立即危險打 110。", "性侵害、性騷擾或家暴打 113。", "其他情況打 1955，或找你國家的駐台辦事處；也可以請民間團體陪你。", "保存證據：照片、訊息、債務文件、薪資紀錄。"],
-            "id": ["Jika dalam bahaya, telepon 110.", "Untuk kekerasan seksual, pelecehan, atau kekerasan dalam rumah tangga, telepon 113.", "Untuk hal lain, telepon 1955 atau hubungi kantor perwakilan negara anda. Anda juga bisa meminta organisasi masyarakat untuk mendampingi.", "Simpan bukti: foto, pesan, dokumen utang, catatan gaji."],
-            "en": ["In immediate danger, call 110.", "For sexual assault, harassment or domestic violence, call 113.", "Otherwise call 1955 or go to your country's office; an NGO can go with you.", "Keep evidence: photos, messages, debt papers, pay records."],
+            "zh": ["有立即危險打 110。", "性侵害、性騷擾或家暴打 113。", "其他情況找縣市勞工局或你國家的駐台辦事處；也可以請民間團體陪你。", "保存證據：照片、訊息、債務文件、薪資紀錄。"],
+            "id": ["Jika dalam bahaya, telepon 110.", "Untuk kekerasan seksual, pelecehan, atau kekerasan dalam rumah tangga, telepon 113.", "Untuk hal lain, datangi dinas tenaga kerja setempat atau hubungi kantor perwakilan negara anda. Anda juga bisa meminta organisasi masyarakat untuk mendampingi.", "Simpan bukti: foto, pesan, dokumen utang, catatan gaji."],
+            "en": ["In immediate danger, call 110.", "For sexual assault, harassment or domestic violence, call 113.", "Otherwise go to the local labor bureau or your country's office; an NGO can go with you.", "Keep evidence: photos, messages, debt papers, pay records."],
         },
     },
 ]
@@ -351,15 +356,15 @@ WORK = [
         "title": {"zh": "工廠、營造與農業移工", "id": "Pabrik, konstruksi, dan pertanian", "en": "Factory, construction and farm workers"},
         "body": {
             "zh": ["工廠和營造工地的移工適用《勞動基準法》：最低工資、工時、加班費、例假與休息日都受保障，也有勞工保險和全民健保。",
-                   "農業工作是否適用《勞基法》，要看雇主和聘僱方案，請打 1955 確認你的情況。",
+                   "農業工作是否適用《勞基法》，要看雇主和聘僱方案，請向縣市勞工局確認你的情況。",
                    "可以加入或組織工會。",
                    "仲介服務費有上限，不得預先收取；轉換雇主須符合法定情形或三方同意。"],
             "id": ["Pekerja migran di pabrik dan proyek konstruksi dilindungi Labor Standards Act: upah minimum, jam kerja, upah lembur, hari libur wajib, dan hari istirahat. Mereka juga ikut asuransi tenaga kerja dan Asuransi Kesehatan Nasional.",
-                   "Untuk pekerjaan pertanian, berlaku atau tidaknya Labor Standards Act tergantung majikan dan skema perekrutannya. Telepon 1955 untuk memastikan.",
+                   "Untuk pekerjaan pertanian, berlaku atau tidaknya Labor Standards Act tergantung majikan dan skema perekrutannya. Tanyakan ke dinas tenaga kerja setempat untuk memastikan.",
                    "Anda boleh bergabung atau membentuk serikat pekerja.",
                    "Biaya layanan agensi dibatasi dan tidak boleh ditarik di muka. Pindah majikan harus memenuhi alasan dalam undang-undang atau disetujui tiga pihak."],
             "en": ["Workers in factories and on construction sites are covered by the Labor Standards Act: minimum wage, hours, overtime pay, regular days off and rest days. They also have labor insurance and National Health Insurance.",
-                   "For farm work, whether the Labor Standards Act applies depends on the employer and the hiring scheme. Call 1955 to check your case.",
+                   "For farm work, whether the Labor Standards Act applies depends on the employer and the hiring scheme. Ask the local labor bureau to check your case.",
                    "You may join or form a union.",
                    "Broker service fees are capped and never paid in advance. Changing employer needs a ground the law lists, or agreement of all three parties."],
         },
@@ -371,13 +376,13 @@ WORK = [
         "body": {
             "zh": ["<b>沿近海漁船</b>：由勞動部管理，適用《勞動基準法》與最低工資，有勞工保險與全民健保，可以加入工會（宜蘭縣移工漁民工會2013年成立）。",
                    "<b>遠洋漁船</b>：由漁業署管理，依《遠洋漁業條例》與境外僱用船員辦法，不適用《勞基法》。每月最低550美元；每24小時至少休息10小時；仲介不得向船員收費；船主須投保。2025年11月18日修正後，船主須參加薪資墊付機制或提供銀行保證。",
-                   "遠洋漁工在海上也可以打 1955，船舶應讓船員能對外聯絡，但實際上常有困難。上岸時可以找你國家的辦事處。"],
+                   "船舶應讓遠洋漁工在海上能對外聯絡，但實際上常有困難。上岸時可以找你國家的辦事處。"],
             "id": ["<b>Kapal ikan pesisir dan lepas pantai</b>: diawasi Kementerian Tenaga Kerja, berlaku Labor Standards Act dan upah minimum, ikut asuransi tenaga kerja dan Asuransi Kesehatan Nasional, dan boleh bergabung dengan serikat (serikat nelayan migran Yilan berdiri tahun 2013).",
                    "<b>Kapal ikan jarak jauh</b>: diawasi Badan Perikanan (Fisheries Agency) berdasarkan Undang-Undang Perikanan Jarak Jauh (Act for Distant Water Fisheries) dan peraturan ABK asing, bukan Labor Standards Act. Gaji paling sedikit US$550 sebulan; paling sedikit 10 jam istirahat setiap 24 jam; agensi tidak boleh menarik biaya dari ABK; pemilik kapal wajib membeli asuransi. Sejak perubahan 18 November 2025, pemilik kapal harus ikut mekanisme talangan gaji atau memberi jaminan bank.",
-                   "ABK kapal jarak jauh juga bisa menelepon 1955 dari laut, dan kapal wajib mengizinkan ABK berkomunikasi, tetapi dalam praktik sering sulit. Saat di darat, hubungi kantor perwakilan negara anda."],
+                   "Kapal wajib mengizinkan ABK kapal jarak jauh berkomunikasi dari laut, tetapi dalam praktik sering sulit. Saat di darat, hubungi kantor perwakilan negara anda."],
             "en": ["<b>Coastal and offshore boats</b>: overseen by the Ministry of Labor; the Labor Standards Act and minimum wage apply; labor insurance and National Health Insurance; fishers may join unions (the Yilan Migrant Fishermen Union was registered in 2013).",
                    "<b>Distant-water vessels</b>: overseen by the Fisheries Agency under the Act for Distant Water Fisheries and the overseas crew regulations, not the Labor Standards Act. Pay at least US$550 a month; at least 10 hours' rest in any 24; agencies may not charge crew fees; operators must insure crew. Since the 18 November 2025 amendment, operators must join a wage-advance scheme or give a bank guarantee.",
-                   "Distant-water crew can call 1955 from sea and vessels must let crew communicate, though in practice this is often hard. In port, contact your country's office."],
+                   "Vessels must let distant-water crew communicate from sea, though in practice this is often hard. In port, contact your country's office."],
         },
         "topics": ["wages", "fees", "abuse-trafficking", "injury"],
     },
@@ -537,6 +542,30 @@ ABOUT = {
     },
 }
 
+ABOUT["office_h"] = {"zh": "台灣聯絡處", "id": "Kantor kontak di Taiwan", "vi": "Văn phòng liên lạc tại Đài Loan", "en": "Taiwan contact office"}
+ABOUT["office"] = {
+    "zh": "106 臺北市大安區羅斯福路二段105號8樓<br>聯絡人：黃昱中律師（Wallace Yu-Jhong Huang），IMR 台灣發展主任<br>Email：<a href=\"mailto:secretariat@theimr.org\">secretariat@theimr.org</a>（請先來信，勿直接到訪）",
+    "id": "8F., No. 105, Sec. 2, Roosevelt Rd., Da'an Dist., Taipei 106, Taiwan<br>Kontak: Wallace Yu-Jhong Huang (黃昱中), pengacara, Direktur Pengembangan IMR untuk Taiwan<br>Email: <a href=\"mailto:secretariat@theimr.org\">secretariat@theimr.org</a> (kirim email dulu sebelum datang)",
+    "vi": "8F., No. 105, Sec. 2, Roosevelt Rd., Da'an Dist., Taipei 106, Taiwan<br>Người liên hệ: luật sư Wallace Yu-Jhong Huang (黃昱中), Giám đốc Phát triển của IMR tại Đài Loan<br>Email: <a href=\"mailto:secretariat@theimr.org\">secretariat@theimr.org</a> (vui lòng gửi email trước khi đến)",
+    "en": "8F., No. 105, Sec. 2, Roosevelt Rd., Da'an Dist., Taipei 106, Taiwan<br>Contact: Wallace Yu-Jhong Huang (黃昱中), attorney, IMR Development Director, Taiwan<br>Email: <a href=\"mailto:secretariat@theimr.org\">secretariat@theimr.org</a> (please email before visiting)",
+}
+
+ABOUT["office_h"] = {"zh": "台灣聯絡處", "id": "Kantor kontak di Taiwan", "vi": "Văn phòng liên lạc tại Đài Loan", "en": "Taiwan contact office"}
+ABOUT["office"] = {
+    "zh": "106 臺北市大安區羅斯福路二段105號8樓<br>聯絡人：黃昱中律師（Wallace Yu-Jhong Huang），IMR 台灣發展主任<br>Email：<a href=\"mailto:secretariat@theimr.org\">secretariat@theimr.org</a>（請先來信，勿直接到訪）",
+    "id": "8F., No. 105, Sec. 2, Roosevelt Rd., Da'an Dist., Taipei 106, Taiwan<br>Kontak: Wallace Yu-Jhong Huang (黃昱中), pengacara, Direktur Pengembangan IMR untuk Taiwan<br>Email: <a href=\"mailto:secretariat@theimr.org\">secretariat@theimr.org</a> (kirim email dulu sebelum datang)",
+    "vi": "8F., No. 105, Sec. 2, Roosevelt Rd., Da'an Dist., Taipei 106, Taiwan<br>Người liên hệ: luật sư Wallace Yu-Jhong Huang (黃昱中), Giám đốc Phát triển của IMR tại Đài Loan<br>Email: <a href=\"mailto:secretariat@theimr.org\">secretariat@theimr.org</a> (vui lòng gửi email trước khi đến)",
+    "en": "8F., No. 105, Sec. 2, Roosevelt Rd., Da'an Dist., Taipei 106, Taiwan<br>Contact: Wallace Yu-Jhong Huang (黃昱中), attorney, IMR Development Director, Taiwan<br>Email: <a href=\"mailto:secretariat@theimr.org\">secretariat@theimr.org</a> (please email before visiting)",
+}
+
+HOME["sign_alt"] = {"zh": "台北龍山寺捷運站地下街的指示牌，只有中文、英文和日文", "id": "Papan petunjuk di pusat belanja bawah tanah stasiun MRT Longshan Temple, Taipei, hanya dalam bahasa Mandarin, Inggris dan Jepang",
+                    "vi": "Biển chỉ dẫn ở khu mua sắm ngầm ga MRT Longshan Temple, Đài Bắc, chỉ có tiếng Trung, tiếng Anh và tiếng Nhật",
+                    "en": "Signs in the underground mall at Longshan Temple MRT station, Taipei, in Chinese, English and Japanese only"}
+HOME["sign_cap"] = {"zh": "台北龍山寺捷運站的指示牌有中文、英文和日文，卻很少有大多數移工使用的語言。本站提供中文、印尼文、越南文和英文。",
+                    "id": "Papan petunjuk di stasiun MRT Longshan Temple, Taipei, ada dalam bahasa Mandarin, Inggris dan Jepang, tetapi jarang dalam bahasa yang dipakai sebagian besar pekerja migran. Situs ini tersedia dalam bahasa Mandarin, Indonesia, Vietnam dan Inggris.",
+                    "vi": "Biển chỉ dẫn ở ga MRT Longshan Temple, Đài Bắc, có tiếng Trung, tiếng Anh và tiếng Nhật, nhưng hiếm khi có ngôn ngữ mà phần lớn lao động di trú sử dụng. Trang này có tiếng Trung, tiếng Indonesia, tiếng Việt và tiếng Anh.",
+                    "en": "Signs at Longshan Temple MRT station in Taipei come in Chinese, English and Japanese, but rarely in the languages most migrant workers speak. This site is in Chinese, Indonesian, Vietnamese and English."}
+
 # ---------------------------------------------------------------- sources (shown on every rights page footer)
 SOURCES = [
     ("Ministry of Labor: minimum wage from 1 Jan 2027 (press release, 29 Sep 2026)", "https://www.mol.gov.tw/1607/1632/1633/99195/"),
@@ -544,8 +573,7 @@ SOURCES = [
     ("Fee Standards for Private Employment Service Institutions, Art. 6", "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0090028"),
     ("Employment Service Act (amended 20 Jan 2025), Arts 5, 50, 52, 59, 73", "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0090001"),
     ("Human Trafficking Prevention Act (amended 14 Jun 2023), Arts 2, 14, 15, 27", "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=D0080177"),
-    ("Ministry of Labor: notices on work rights of foreign workers (1955, consultation centers)", "https://english.mol.gov.tw/21139/21162/21166/21638/"),
-    ("Workforce Development Agency: 1955 hotline interpreting (7 Oct 2019)", "https://www.mol.gov.tw/1607/1632/1640/44643/"),
+    ("Ministry of Labor: notices on work rights of foreign workers (consultation centers)", "https://english.mol.gov.tw/21139/21162/21166/21638/"),
     ("Legal Aid Foundation", "https://www.laf.org.tw/"),
     ("IMR East Asia coding (Taiwan groups)", "https://theimr.org/east-asia/"),
 ]
@@ -629,17 +657,17 @@ NGOS = {
                "id": "Teks dan data situs ini berlisensi <a href=\"https://creativecommons.org/licenses/by/4.0/deed.id\">Creative Commons Atribusi 4.0</a>. Anda boleh menyalin, menerjemahkan, mencetaknya sebagai selebaran, atau memasukkannya ke situs dan materi pelatihan anda, asalkan mencantumkan: \"Sumber: Institute for Migrant Rights (theimr.org), CC BY 4.0\" dan menyebutkan perubahan yang anda buat. Nama dan logo IMR tidak termasuk dalam lisensi ini.",
                "en": "The text and data on this site are licensed under <a href=\"https://creativecommons.org/licenses/by/4.0/\">Creative Commons Attribution 4.0</a>. You may copy, translate, print as flyers, or put into your own website and training materials, as long as you credit \"Source: Institute for Migrant Rights (theimr.org), CC BY 4.0\" and say what you changed. IMR's name and logo are not covered."}},
         {"h": {"zh": "可列印的主題單張", "id": "Lembar topik siap cetak", "en": "Print-ready topic sheets"},
-         "p": {"zh": "每個「你的權利」主題頁按「列印」，就會印成一張 A4，不含選單，附最後查核日期和 1955 電話。可以印中文、印尼文、英文三種版本，讓移工看得懂的那一面朝上。",
-               "id": "Di setiap halaman topik \"Hak anda\", tekan \"Cetak\" untuk mendapat satu lembar A4 tanpa menu, lengkap dengan tanggal pemeriksaan terakhir dan nomor 1955. Cetak dalam bahasa Mandarin, Indonesia, atau Inggris, sesuai bahasa yang dipahami pekerja.",
-               "en": "On each \"Your rights\" topic page, press \"Print\" for a single A4 sheet without menus, with the last-checked date and the 1955 number. Print it in Chinese, Indonesian or English, whichever the worker reads."}},
+         "p": {"zh": "每個「你的權利」主題頁按「列印」，就會印成一張 A4，不含選單，附最後查核日期和求助電話。可以印中文、印尼文、英文三種版本，讓移工看得懂的那一面朝上。",
+               "id": "Di setiap halaman topik \"Hak anda\", tekan \"Cetak\" untuk mendapat satu lembar A4 tanpa menu, lengkap dengan tanggal pemeriksaan terakhir dan nomor bantuan. Cetak dalam bahasa Mandarin, Indonesia, atau Inggris, sesuai bahasa yang dipahami pekerja.",
+               "en": "On each \"Your rights\" topic page, press \"Print\" for a single A4 sheet without menus, with the last-checked date and the help numbers. Print it in Chinese, Indonesian or English, whichever the worker reads."}},
         {"h": {"zh": "分享給移工", "id": "Membagikan ke pekerja", "en": "Sharing with workers"},
          "p": {"zh": "每頁都有 WhatsApp 和 LINE 分享按鈕。網頁很輕，便宜的手機和不穩的網路也能開。每頁的網址固定，可以放進你的群組公告或 QR code。",
                "id": "Setiap halaman punya tombol bagikan lewat WhatsApp dan LINE. Halamannya ringan, jadi bisa dibuka di ponsel murah dan jaringan lemah. Alamat setiap halaman tetap, sehingga bisa dimasukkan ke pengumuman grup atau kode QR anda.",
                "en": "Every page has WhatsApp and LINE share buttons. Pages are light enough for cheap phones and weak connections. Each page keeps a fixed address you can put in group notices or a QR code."}},
         {"h": {"zh": "個案工作怎麼用", "id": "Cara memakainya dalam pendampingan kasus", "en": "Using it in casework"},
-         "list": {"zh": ["有危險先看「緊急求助」。", "用「你的權利」或「依工作類別」，和移工一起確認他的情況適用哪些規則。", "需要援引判決時，用「台灣判決」找類似案件，並點到司法院判決全文。", "注意每頁的最後查核日期；規則可能改變，重要決定前請打 1955 或問律師。"],
-                  "id": ["Jika ada bahaya, buka \"Bantuan segera\" lebih dulu.", "Gunakan \"Hak anda\" atau \"Menurut jenis pekerjaan\" bersama pekerja untuk memastikan aturan mana yang berlaku baginya.", "Jika perlu mengutip putusan, cari perkara serupa di \"Putusan pengadilan Taiwan\" dan buka teks lengkapnya di Judicial Yuan.", "Perhatikan tanggal pemeriksaan terakhir di setiap halaman. Aturan bisa berubah; sebelum keputusan penting, telepon 1955 atau tanyakan pengacara."],
-                  "en": ["If someone is in danger, start with \"Get help now\".", "Use \"Your rights\" or \"By type of work\" with the worker to see which rules apply to them.", "To cite a ruling, find similar cases under \"Taiwan court decisions\" and open the full judgment at the Judicial Yuan.", "Check each page's last-checked date. Rules change; before an important decision, call 1955 or ask a lawyer."]}},
+         "list": {"zh": ["有危險先看「緊急求助」。", "用「你的權利」或「依工作類別」，和移工一起確認他的情況適用哪些規則。", "需要援引判決時，用「台灣判決」找類似案件，並點到司法院判決全文。", "注意每頁的最後查核日期；規則可能改變，重要決定前請問縣市勞工局或律師。"],
+                  "id": ["Jika ada bahaya, buka \"Bantuan segera\" lebih dulu.", "Gunakan \"Hak anda\" atau \"Menurut jenis pekerjaan\" bersama pekerja untuk memastikan aturan mana yang berlaku baginya.", "Jika perlu mengutip putusan, cari perkara serupa di \"Putusan pengadilan Taiwan\" dan buka teks lengkapnya di Judicial Yuan.", "Perhatikan tanggal pemeriksaan terakhir di setiap halaman. Aturan bisa berubah; sebelum keputusan penting, tanyakan dinas tenaga kerja setempat atau pengacara."],
+                  "en": ["If someone is in danger, start with \"Get help now\".", "Use \"Your rights\" or \"By type of work\" with the worker to see which rules apply to them.", "To cite a ruling, find similar cases under \"Taiwan court decisions\" and open the full judgment at the Judicial Yuan.", "Check each page's last-checked date. Rules change; before an important decision, ask the local labor bureau or a lawyer."]}},
         {"h": {"zh": "一起改進", "id": "Bantu memperbaiki", "en": "Help improve it"},
          "p": {"zh": "發現錯誤、想被列在「緊急求助」頁，或能協助越南語、菲律賓語、泰語翻譯，請來信 <a href=\"mailto:secretariat@theimr.org\">secretariat@theimr.org</a>。我們會在你書面同意後才列出你的團體。",
                "id": "Jika menemukan kesalahan, ingin dicantumkan di halaman \"Bantuan segera\", atau bisa membantu terjemahan bahasa Vietnam, Tagalog, atau Thai, kirim email ke <a href=\"mailto:secretariat@theimr.org\">secretariat@theimr.org</a>. Kami hanya mencantumkan organisasi anda setelah ada persetujuan tertulis.",
@@ -655,7 +683,7 @@ UI["credit"] = {"zh": "可自由使用：Institute for Migrant Rights（theimr.o
 ASK = {
     "title": {"zh": "問一個問題", "id": "Ajukan pertanyaan", "en": "Ask a question"},
     "placeholder": {"zh": "例如：學生可以打工嗎？", "id": "Misalnya: bolehkah mahasiswa bekerja?", "en": "For example: can students work?"},
-    "none": {"zh": "找不到答案。請打 1955，或看「你的權利」。", "id": "Jawaban tidak ditemukan. Telepon 1955 atau lihat \"Hak anda\".", "en": "No answer found. Call 1955 or see \"Your rights\"."},
+    "none": {"zh": "找不到答案。請看「緊急求助」或「你的權利」。", "id": "Jawaban tidak ditemukan. Lihat \"Bantuan segera\" atau \"Hak anda\".", "en": "No answer found. See \"Get help now\" or \"Your rights\"."},
     "popular": {"zh": "常見問題", "id": "Pertanyaan umum", "en": "Common questions"},
 }
 # Each: keywords (any language, lower case), q and a per language, link = page under the language root.
@@ -669,9 +697,9 @@ QA = [
     {"k": "產學 產學合作 專班 新南向 industry academia work-study program magang kuliah sambil kerja program kerja-belajar",
      "q": {"zh": "我在「產學合作專班」，學校安排的工作有保障嗎？", "id": "Saya ikut program kuliah-kerja (產學合作專班). Apakah pekerjaan yang diatur kampus dilindungi?",
            "en": "I am in a study-and-work program (產學合作專班). Is the work my school arranges protected?"},
-     "a": {"zh": "這類專班由教育部管理。在工廠的有薪工作，通常仍需要工作許可，並受每週20小時上限（寒暑假除外）；實習的規則依教育部規定，細節仍在查核中。保留課表、契約和薪資單；學校或工廠要你超時工作、扣證件或收錢，可以向學校、教育部或 1955 反映，情節嚴重時可能是人口販運。",
-           "id": "Program seperti ini diawasi Kementerian Pendidikan. Kerja berbayar di pabrik biasanya tetap memerlukan izin kerja dan batas 20 jam seminggu (kecuali saat libur). Aturan magang mengikuti ketentuan Kementerian Pendidikan dan rinciannya masih kami periksa. Simpan jadwal kuliah, kontrak, dan slip gaji. Jika kampus atau pabrik menyuruh anda bekerja melebihi batas, menahan dokumen, atau menarik uang, laporkan ke kampus, Kementerian Pendidikan, atau 1955. Kasus berat bisa merupakan perdagangan orang.",
-           "en": "These programs are overseen by the Ministry of Education. Paid work in a factory usually still needs a work permit and is subject to the 20-hour weekly limit outside the breaks; internship rules follow the Ministry of Education's regulations, which we are still checking. Keep your timetable, contract and payslips. If the school or factory makes you work over the limit, holds your documents or takes money from you, report it to the school, the Ministry of Education or 1955; serious cases can be trafficking."},
+     "a": {"zh": "這類專班由教育部管理。在工廠的有薪工作，通常仍需要工作許可，並受每週20小時上限（寒暑假除外）；實習的規則依教育部規定，細節仍在查核中。保留課表、契約和薪資單；學校或工廠要你超時工作、扣證件或收錢，可以向學校、教育部或縣市勞工局反映，情節嚴重時可能是人口販運。",
+           "id": "Program seperti ini diawasi Kementerian Pendidikan. Kerja berbayar di pabrik biasanya tetap memerlukan izin kerja dan batas 20 jam seminggu (kecuali saat libur). Aturan magang mengikuti ketentuan Kementerian Pendidikan dan rinciannya masih kami periksa. Simpan jadwal kuliah, kontrak, dan slip gaji. Jika kampus atau pabrik menyuruh anda bekerja melebihi batas, menahan dokumen, atau menarik uang, laporkan ke kampus, Kementerian Pendidikan, atau dinas tenaga kerja setempat. Kasus berat bisa merupakan perdagangan orang.",
+           "en": "These programs are overseen by the Ministry of Education. Paid work in a factory usually still needs a work permit and is subject to the 20-hour weekly limit outside the breaks; internship rules follow the Ministry of Education's regulations, which we are still checking. Keep your timetable, contract and payslips. If the school or factory makes you work over the limit, holds your documents or takes money from you, report it to the school, the Ministry of Education or the local labor bureau; serious cases can be trafficking."},
      "link": "rights/abuse-trafficking/"},
     {"k": "minimum wage 最低工資 薪水 薪資 gaji upah minimum 30900 29500 205",
      "q": {"zh": "最低工資是多少？", "id": "Berapa upah minimum?", "en": "What is the minimum wage?"},
@@ -687,9 +715,9 @@ QA = [
      "link": "work/caregivers/"},
     {"k": "change employer 轉換 換雇主 pindah majikan ganti majikan transfer",
      "q": {"zh": "我可以換雇主嗎？", "id": "Bisakah saya pindah majikan?", "en": "Can I change employer?"},
-     "a": {"zh": "只有在法律列出的情況（雇主或被看護者死亡或移民、關廠、不付薪資而終止契約等）經勞動部核准，或你、原雇主、新雇主三方同意時才可以。先打 1955，不要自己離開。",
-           "id": "Hanya dalam keadaan yang disebut undang-undang (majikan atau orang yang dirawat meninggal atau pindah ke luar negeri, usaha tutup, gaji tidak dibayar sehingga kontrak diakhiri, dan lainnya) dengan persetujuan Kementerian Tenaga Kerja, atau jika anda, majikan lama, dan majikan baru setuju. Telepon 1955 dulu, jangan pergi sendiri.",
-           "en": "Only on the grounds the law lists (the employer or person cared for dies or emigrates, closure, unpaid wages ending the contract and others) with Ministry of Labor approval, or when you, your employer and a new employer all agree. Call 1955 first; do not just leave."},
+     "a": {"zh": "只有在法律列出的情況（雇主或被看護者死亡或移民、關廠、不付薪資而終止契約等）經勞動部核准，或你、原雇主、新雇主三方同意時才可以。先找縣市勞工局或民間團體，不要自己離開。",
+           "id": "Hanya dalam keadaan yang disebut undang-undang (majikan atau orang yang dirawat meninggal atau pindah ke luar negeri, usaha tutup, gaji tidak dibayar sehingga kontrak diakhiri, dan lainnya) dengan persetujuan Kementerian Tenaga Kerja, atau jika anda, majikan lama, dan majikan baru setuju. Tanyakan dulu ke dinas tenaga kerja setempat atau LSM, jangan pergi sendiri.",
+           "en": "Only on the grounds the law lists (the employer or person cared for dies or emigrates, closure, unpaid wages ending the contract and others) with Ministry of Labor approval, or when you, your employer and a new employer all agree. Ask the local labor bureau or an NGO first; do not just leave."},
      "link": "rights/change-employer/"},
     {"k": "broker fee 仲介 服務費 agency biaya agensi pt calo 1800",
      "q": {"zh": "仲介每個月可以收多少？", "id": "Berapa biaya agensi per bulan?", "en": "How much may a broker charge each month?"},
@@ -699,15 +727,15 @@ QA = [
      "link": "rights/fees/"},
     {"k": "passport 護照 居留證 arc paspor dokumen ditahan documents kept",
      "q": {"zh": "雇主拿走我的護照怎麼辦？", "id": "Majikan memegang paspor saya. Apa yang harus saya lakukan?", "en": "My employer took my passport. What can I do?"},
-     "a": {"zh": "雇主不得違反你的意思留置證件（《就業服務法》第5條），扣留重要文件也是人口販運的手段。打 1955，或找縣市勞工局。",
-           "id": "Majikan tidak boleh menahan dokumen anda tanpa persetujuan anda (Employment Service Act Pasal 5), dan menahan dokumen penting juga merupakan cara perdagangan orang. Telepon 1955 atau datangi dinas tenaga kerja.",
-           "en": "Your employer may not keep your documents against your will (Employment Service Act Art. 5), and holding important documents is a means of trafficking. Call 1955 or go to the local labor bureau."},
+     "a": {"zh": "雇主不得違反你的意思留置證件（《就業服務法》第5條），扣留重要文件也是人口販運的手段。找縣市勞工局或民間團體。",
+           "id": "Majikan tidak boleh menahan dokumen anda tanpa persetujuan anda (Employment Service Act Pasal 5), dan menahan dokumen penting juga merupakan cara perdagangan orang. Datangi dinas tenaga kerja setempat atau LSM.",
+           "en": "Your employer may not keep your documents against your will (Employment Service Act Art. 5), and holding important documents is a means of trafficking. Go to the local labor bureau or an NGO."},
      "link": "rights/abuse-trafficking/"},
     {"k": "run away 逃跑 失聯 曠職 kabur lari meninggalkan majikan absconded 3 days",
      "q": {"zh": "我離開雇主會怎樣？", "id": "Apa yang terjadi jika saya meninggalkan majikan?", "en": "What happens if I leave my employer?"},
-     "a": {"zh": "連續曠職3日失去聯繫，聘僱許可會被廢止（《就業服務法》第73條），可能被收容和遣返。先打 1955；被虐待可能是合法轉換雇主的理由。",
-           "id": "Jika tidak masuk kerja 3 hari berturut-turut dan hilang kontak, izin kerja dicabut (Employment Service Act Pasal 73), dan anda bisa ditahan serta dideportasi. Telepon 1955 dulu; perlakuan buruk bisa menjadi alasan sah untuk pindah majikan.",
-           "en": "If you miss work for 3 days in a row and lose contact, your permit is revoked (Employment Service Act Art. 73) and you may be detained and deported. Call 1955 first; abuse can be a lawful ground for changing employer."},
+     "a": {"zh": "連續曠職3日失去聯繫，聘僱許可會被廢止（《就業服務法》第73條），可能被收容和遣返。先找縣市勞工局或民間團體；被虐待可能是合法轉換雇主的理由。",
+           "id": "Jika tidak masuk kerja 3 hari berturut-turut dan hilang kontak, izin kerja dicabut (Employment Service Act Pasal 73), dan anda bisa ditahan serta dideportasi. Tanyakan dulu ke dinas tenaga kerja setempat atau LSM; perlakuan buruk bisa menjadi alasan sah untuk pindah majikan.",
+           "en": "If you miss work for 3 days in a row and lose contact, your permit is revoked (Employment Service Act Art. 73) and you may be detained and deported. Ask the local labor bureau or an NGO first; abuse can be a lawful ground for changing employer."},
      "link": "rights/leaving-arrest/"},
     {"k": "trafficking 人口販運 強迫勞動 forced labor perdagangan orang kerja paksa debt 債務 utang",
      "q": {"zh": "這是人口販運嗎？", "id": "Apakah ini perdagangan orang?", "en": "Is this trafficking?"},
@@ -717,9 +745,9 @@ QA = [
      "link": "rights/abuse-trafficking/"},
     {"k": "injury 受傷 職災 生病 sakit cedera kecelakaan kerja insurance 保險 健保 asuransi",
      "q": {"zh": "工作受傷怎麼辦？", "id": "Saya cedera saat bekerja. Apa yang harus saya lakukan?", "en": "I was hurt at work. What now?"},
-     "a": {"zh": "先就醫並保留診斷書和收據。持工作許可的移工有全民健保；雇主對職業災害有補償責任。打 1955 或法扶 412-8518。",
-           "id": "Berobat dulu dan simpan surat diagnosis serta kuitansi. Pekerja dengan izin kerja ikut Asuransi Kesehatan Nasional; majikan wajib memberi kompensasi kecelakaan kerja. Telepon 1955 atau Legal Aid Foundation 412-8518.",
-           "en": "Get treatment and keep the medical certificate and receipts. Workers with a permit have National Health Insurance; employers must compensate work injuries. Call 1955 or Legal Aid on 412-8518."},
+     "a": {"zh": "先就醫並保留診斷書和收據。持工作許可的移工有全民健保；雇主對職業災害有補償責任。找縣市勞工局或法扶 412-8518。",
+           "id": "Berobat dulu dan simpan surat diagnosis serta kuitansi. Pekerja dengan izin kerja ikut Asuransi Kesehatan Nasional; majikan wajib memberi kompensasi kecelakaan kerja. Datangi dinas tenaga kerja setempat atau telepon Legal Aid Foundation 412-8518.",
+           "en": "Get treatment and keep the medical certificate and receipts. Workers with a permit have National Health Insurance; employers must compensate work injuries. Go to the local labor bureau or call Legal Aid on 412-8518."},
      "link": "rights/injury/"},
     {"k": "how long 多久 12 年 14 年 berapa lama tahun maksimal years stay 中階 intermediate",
      "q": {"zh": "我最多可以在台灣工作幾年？", "id": "Berapa lama paling lama saya boleh bekerja di Taiwan?", "en": "How many years can I work in Taiwan?"},
@@ -802,9 +830,9 @@ OTHER = {
 
 # NGO print sheet now in four languages
 NGOS["sections"][1]["p"] = {
-    "zh": "每個「你的權利」主題頁按「列印」，就會印成一張 A4，不含選單，附最後查核日期和 1955 電話。可以印中文、印尼文、越南文、英文四種版本，選移工看得懂的語言。",
-    "id": "Di setiap halaman topik \"Hak anda\", tekan \"Cetak\" untuk satu lembar A4 tanpa menu, dengan tanggal pemeriksaan terakhir dan nomor 1955. Cetak dalam bahasa Mandarin, Indonesia, Vietnam atau Inggris, sesuai bahasa yang dibaca pekerja.",
-    "en": "On each \"Your rights\" topic page, press \"Print\" for a single A4 sheet without menus, with the last-checked date and the 1955 number. Print it in Chinese, Indonesian, Vietnamese or English, whichever the worker reads.",
+    "zh": "每個「你的權利」主題頁按「列印」，就會印成一張 A4，不含選單，附最後查核日期和求助電話。可以印中文、印尼文、越南文、英文四種版本，選移工看得懂的語言。",
+    "id": "Di setiap halaman topik \"Hak anda\", tekan \"Cetak\" untuk satu lembar A4 tanpa menu, dengan tanggal pemeriksaan terakhir dan nomor bantuan. Cetak dalam bahasa Mandarin, Indonesia, Vietnam atau Inggris, sesuai bahasa yang dibaca pekerja.",
+    "en": "On each \"Your rights\" topic page, press \"Print\" for a single A4 sheet without menus, with the last-checked date and the help numbers. Print it in Chinese, Indonesian, Vietnamese or English, whichever the worker reads.",
 }
 
 

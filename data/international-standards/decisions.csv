@@ -265,7 +265,7 @@ c-nz-zaoui-2005,,ICRMW-16,,CSR51,D21; D44,"rule, candidate",2026-12-07
 c-nz-tavita-1994,,ICRMW-49,GCM-5,,D23,"rule, candidate",2026-12-07
 c-nz-helu-2015,,ICRMW-49,GCM-5,,D23,"rule, candidate",2026-12-07
 c-hrc-a-australia-1997,,ICRMW-16; ICRMW-17,GCM-13,CSR51,D21; D49; D44,"rule, candidate",2026-12-07
-c-hrc-c-australia-2002,,ICRMW-16; ICRMW-17; ICRMW-22; ICRMW-28,GCM-13; GCM-15,,D21; D38; D49,"rule, candidate",2026-12-07
+c-hrc-c-australia-2002,,ICRMW-28,GCM-15,,D38,"rule, candidate",2026-12-07
 c-hrc-winata-2001,,ICRMW-49,GCM-5,,D23,"rule, candidate",2026-12-07
 c-hrc-bakhtiyari-2003,,ICRMW-16; ICRMW-17; ICRMW-22,GCM-13,,D21; D49,"rule, candidate",2026-12-07
 c-hrc-madafferi-2004,,ICRMW-49,GCM-5,,D23,"rule, candidate",2026-12-07
@@ -11579,3 +11579,224 @@ c-np-supreme-court-of-nep-nkp-decision-no-10436,,,GCM-4,,D42,"rule, candidate",2
 c-np-supreme-court-of-nep-nkp-decision-no-10494,,ICRMW-16; ICRMW-17; ICRMW-49,GCM-5; GCM-13,,D19; D23,"rule, candidate",2026-12-07
 c-sg-2026-sgdc-180,ILO-C019,ICRMW-18; ICRMW-25; ICRMW-27,GCM-6,,D04; D05; D35,"rule, candidate",2026-12-07
 c-sg-2026-sgdc-258,,ICRMW-18; ICRMW-49,GCM-5,,D23; D35,"rule, candidate",2026-12-07
+c-l-tw-tpdv-112-113-20230620-1,ILO-C019,ICRMW-25; ICRMW-27,GCM-6,,D04; D05,"rule, candidate",2026-12-07
+c-l-tw-tcdv-110-58-20220422-2,ILO-C019,ICRMW-25; ICRMW-27,GCM-6,,D04; D05,"rule, candidate",2026-12-07
+c-l-tw-pcdv-113-22-20240912-1,ILO-C019,ICRMW-25; ICRMW-27,GCM-6,,D04; D05,"rule, candidate",2026-12-07
+c-l-tw-tcdv-114-229-20260320-1,ILO-C019,ICRMW-25; ICRMW-27,GCM-6,,D04; D05,"rule, candidate",2026-12-07
+c-l-tw-tcdv-115-114-20260423-1,ILO-C019,ICRMW-25; ICRMW-27,GCM-6,,D04; D05,"rule, candidate",2026-12-07
+c-l-tw-tcdv-115-117-20260703-1,ILO-C019,ICRMW-25; ICRMW-27,GCM-6,,D04; D05,"rule, candidate",2026-12-07
+c-l-tw-scdv-111-132-20230421-1,ILO-C019,ICRMW-25; ICRMW-27,GCM-6,,D04; D05,"rule, candidate",2026-12-07
+c-l-tw-chdv-111-975-20230111-1,ILO-C019,ICRMW-25; ICRMW-27,GCM-6,,D04; D05,"rule, candidate",2026-12-07
+c-l-kr-373680,ILO-C019,ICRMW-25; ICRMW-27,GCM-6,,D04; D05,"rule, candidate",2026-12-07
+c-l-kr-374310,ILO-C019,ICRMW-25; ICRMW-27,GCM-6,,D04; D05,"rule, candidate",2026-12-07
+c-l-kr-363528,ILO-C019,ICRMW-25; ICRMW-27,GCM-6,,D04; D05,"rule, candidate",2026-12-07
+c-l-kr-404772,ILO-C019,ICRMW-25; ICRMW-27,GCM-6,,D04; D05,"rule, candidate",2026-12-07
+c-l-jp-35219,ILO-C097,ICRMW-7; ICRMW-27,GCM-15; GCM-17; GCM-22,,D30; D39; D39a,"rule, candidate",2026-12-07
+c-l-jp-32979,ILO-C097,ICRMW-7; ICRMW-27,GCM-15; GCM-17; GCM-22,,D30; D39; D39a,"rule, candidate",2026-12-07
+c-l-jp-15142,ILO-C097,ICRMW-7; ICRMW-27,GCM-15; GCM-17; GCM-22,,D30; D39; D39a,"rule, candidate",2026-12-07
+c-l-jp-7505,ILO-C097,ICRMW-7; ICRMW-27,GCM-15; GCM-17; GCM-22,,D30; D39; D39a,"rule, candidate",2026-12-07
+c-l-jp-62351,ILO-C097,ICRMW-7; ICRMW-27,GCM-15; GCM-17; GCM-22,,D30; D39; D39a,"rule, candidate",2026-12-07
+c-l-jp-16802,ILO-C097,ICRMW-7; ICRMW-27,GCM-15; GCM-17; GCM-22,,D30; D39; D39a,"rule, candidate",2026-12-07
+c-l-jp-17368,ILO-C097,ICRMW-7; ICRMW-27,GCM-15; GCM-17; GCM-22,,D30; D39; D39a,"rule, candidate",2026-12-07
+c-l-jp-15995,ILO-C097,ICRMW-7; ICRMW-27,GCM-15; GCM-17; GCM-22,,D30; D39; D39a,"rule, candidate",2026-12-07
+c-l-jp-16021,ILO-C097,ICRMW-7; ICRMW-27,GCM-15; GCM-17; GCM-22,,D30; D39; D39a,"rule, candidate",2026-12-07
+c-l-jp-16164,ILO-C097,ICRMW-7; ICRMW-27,GCM-15; GCM-17; GCM-22,,D30; D39; D39a,"rule, candidate",2026-12-07
+c-l-jp-52509,ILO-C019,ICRMW-25; ICRMW-27,GCM-6,,D04; D05,"rule, candidate",2026-12-07
+c-l-jp-97035,,ICRMW-27,GCM-15; GCM-22,,D39,"rule, candidate",2026-12-07
+c-l-jp-15425,,ICRMW-16; ICRMW-17; ICRMW-22,GCM-13; GCM-21,,D19; D20,"rule, candidate",2026-12-07
+c-l-jp-15357,,ICRMW-16; ICRMW-17; ICRMW-22,GCM-13; GCM-21,,D19; D20,"rule, candidate",2026-12-07
+c-l-jp-15485,,ICRMW-16; ICRMW-17; ICRMW-22,GCM-13; GCM-21,,D19; D20,"rule, candidate",2026-12-07
+c-l-jp-5749,,ICRMW-16; ICRMW-17; ICRMW-22,GCM-13; GCM-21,,D19; D20,"rule, candidate",2026-12-07
+c-sg-1993-sghc-277,ILO-C019,ICRMW-25; ICRMW-27,GCM-6,,D04; D05,"rule, candidate",2026-12-07
+c-sg-2009-sghc-138,ILO-C019,ICRMW-25; ICRMW-27,GCM-6,,D04; D05,"rule, candidate",2026-12-07
+c-sg-2016-sghc-41,ILO-C019,ICRMW-25; ICRMW-27,GCM-6,,D04; D05,"rule, candidate",2026-12-07
+c-sg-1992-sghc-181,ILO-C019,ICRMW-25; ICRMW-27,GCM-6,,D04; D05,"rule, candidate",2026-12-07
+c-l-bh-cassation-145-2005,ILO-C019,ICRMW-25; ICRMW-27,GCM-6,,D04; D05,"rule, candidate",2026-12-07
+c-l-tw-ksdv-104-1-20161123-1,ILO-C095; ILO-C097,ICRMW-25,GCM-6,,D01; D02,"rule, candidate",2026-12-07
+c-l-tw-tydv-106-51-20180629-1,ILO-C095; ILO-C097,ICRMW-25,GCM-6,,D01; D02,"rule, candidate",2026-12-07
+c-l-tw-ptdv-102-2-20140703-1,ILO-C095; ILO-C097,ICRMW-25,GCM-6,,D01; D02,"rule, candidate",2026-12-07
+c-l-tw-scdv-107-23-20181031-1,ILO-C097; ILO-C181,ICRMW-66,GCM-6,,D12,"rule, candidate",2026-12-07
+c-l-tw-pcdv-104-2240-20160223-1,ILO-C097; ILO-C181,ICRMW-66,GCM-6,,D12,"rule, candidate",2026-12-07
+c-l-tw-tchv-102-33-20140107-1,ILO-C097; ILO-C181,ICRMW-66,GCM-6,,D12,"rule, candidate",2026-12-07
+c-l-tw-tchv-102-34-20131203-1,ILO-C097; ILO-C181,ICRMW-66,GCM-6,,D12,"rule, candidate",2026-12-07
+c-l-tw-tchv-102-38-20131029-1,ILO-C097; ILO-C181,ICRMW-66,GCM-6,,D12,"rule, candidate",2026-12-07
+c-l-tw-tchv-102-35-20131105-2,ILO-C097; ILO-C181,ICRMW-66,GCM-6,,D12,"rule, candidate",2026-12-07
+c-l-tw-mldv-98-594-20111215-1,ILO-C097; ILO-C181,ICRMW-66,GCM-6,,D12,"rule, candidate",2026-12-07
+c-l-tw-mldv-98-360-20110930-1,ILO-C097; ILO-C181,ICRMW-66,GCM-6,,D12,"rule, candidate",2026-12-07
+c-l-tw-ildv-99-8-20110812-1,ILO-C097; ILO-C181,ICRMW-66,GCM-6,,D12,"rule, candidate",2026-12-07
+c-l-tw-tpdv-96-72-20090513-1,ILO-C097; ILO-C181,ICRMW-66,GCM-6,,D12,"rule, candidate",2026-12-07
+c-l-tw-pcdv-95-24-20070110-1,ILO-C097; ILO-C181,ICRMW-66,GCM-6,,D12,"rule, candidate",2026-12-07
+c-l-tw-tydv-113-57-20250123-1,,ICRMW-25; ICRMW-27,GCM-6; GCM-15; GCM-22,,D32; D39,"rule, candidate",2026-12-07
+c-l-tw-tydv-112-78-20231229-1,,ICRMW-25; ICRMW-27,GCM-6; GCM-15; GCM-22,,D32; D39,"rule, candidate",2026-12-07
+c-l-tw-pcdv-110-87-20230615-1,,ICRMW-25; ICRMW-27,GCM-6; GCM-15; GCM-22,,D32; D39,"rule, candidate",2026-12-07
+c-l-tw-hldv-108-1-20210527-2,,ICRMW-25; ICRMW-27,GCM-6; GCM-15; GCM-22,,D32; D39,"rule, candidate",2026-12-07
+c-l-tw-chdv-108-560-20200529-1,,ICRMW-25; ICRMW-27,GCM-6; GCM-15; GCM-22,,D32; D39,"rule, candidate",2026-12-07
+c-l-tw-tcdv-107-175-20190725-1,,ICRMW-25; ICRMW-27,GCM-6; GCM-15; GCM-22,,D32; D39,"rule, candidate",2026-12-07
+c-l-tw-scdv-107-6-20190628-1,,ICRMW-25; ICRMW-27,GCM-6; GCM-15; GCM-22,,D32; D39,"rule, candidate",2026-12-07
+c-l-tw-tcdv-106-211-20190605-1,,ICRMW-25; ICRMW-27,GCM-6; GCM-15; GCM-22,,D32; D39,"rule, candidate",2026-12-07
+c-l-tw-ksdv-106-57-20171130-1,,ICRMW-25; ICRMW-27,GCM-6; GCM-15; GCM-22,,D32; D39,"rule, candidate",2026-12-07
+c-l-tw-pcdv-105-33-20170531-1,,ICRMW-25; ICRMW-27,GCM-6; GCM-15; GCM-22,,D32; D39,"rule, candidate",2026-12-07
+c-l-tw-tydv-104-66-20160629-3,,ICRMW-25; ICRMW-27,GCM-6; GCM-15; GCM-22,,D32; D39,"rule, candidate",2026-12-07
+c-l-tw-tcdv-104-112-20160505-2,,ICRMW-25; ICRMW-27,GCM-6; GCM-15; GCM-22,,D32; D39,"rule, candidate",2026-12-07
+c-l-tw-uldv-102-7-20140731-1,,ICRMW-25; ICRMW-27,GCM-6; GCM-15; GCM-22,,D32; D39,"rule, candidate",2026-12-07
+c-l-tw-tnhv-101-12-20140715-1,,ICRMW-25; ICRMW-27,GCM-6; GCM-15; GCM-22,,D32; D39,"rule, candidate",2026-12-07
+c-l-tw-tydv-102-42-20140227-1,,ICRMW-25; ICRMW-27,GCM-6; GCM-15; GCM-22,,D32; D39,"rule, candidate",2026-12-07
+c-l-tw-pcdv-98-103-20101227-1,,ICRMW-25; ICRMW-27,GCM-6; GCM-15; GCM-22,,D32; D39,"rule, candidate",2026-12-07
+c-l-tw-tydv-99-1517-20101209-1,,ICRMW-25; ICRMW-27,GCM-6; GCM-15; GCM-22,,D32; D39,"rule, candidate",2026-12-07
+c-l-tw-tpdv-105-38-20170731-1,,ICRMW-25; ICRMW-27,GCM-6; GCM-15; GCM-22,,D32; D39,"rule, candidate",2026-12-07
+c-l-tw-tydv-101-70-20140110-1,,ICRMW-25; ICRMW-27,GCM-6; GCM-15; GCM-22,,D32; D39,"rule, candidate",2026-12-07
+c-l-tw-sldm-98-380-20111130-1,ILO-P029,ICRMW-18; ICRMW-68,GCM-10,TIP,D14; D35,"rule, candidate",2026-12-07
+c-l-tw-ctdv-115-9-20260616-1,ILO-C095; ILO-C097; ILO-C189,ICRMW-25,GCM-6,,D01; D02; D09; D11,"rule, candidate",2026-12-07
+c-l-tw-sldv-111-50-20230417-1,ILO-C095; ILO-C097; ILO-C189,ICRMW-25,GCM-6,,D01; D02; D09; D11,"rule, candidate",2026-12-07
+c-l-tw-pcdv-109-88-20201208-1,ILO-C095; ILO-C097; ILO-C189,ICRMW-25,GCM-6,,D01; D02; D09; D11,"rule, candidate",2026-12-07
+c-l-tw-tpba-101-1780-20130514-1,,ICRMW-44; ICRMW-49,GCM-5,,D23; D41,"rule, candidate",2026-12-07
+c-l-tw-tphv-113-19-20240813-1,ILO-C097; ILO-C181,ICRMW-66,GCM-6,,D12,"rule, candidate",2026-12-07
+c-l-tw-tpdv-108-34-20200709-1,,ICRMW-7,GCM-17,,D30,"rule, candidate",2026-12-07
+c-l-tw-tphm-97-4651-20081231-1,ILO-P029,ICRMW-18; ICRMW-68,GCM-10,TIP,D14; D35,"rule, candidate",2026-12-07
+c-l-tw-tydm-96-1420-20081014-8,ILO-P029,ICRMW-18; ICRMW-68,GCM-10,TIP,D14; D35,"rule, candidate",2026-12-07
+c-l-tw-pcdm-97-897-20080813-1,ILO-P029,ICRMW-18; ICRMW-68,GCM-10,TIP,D14; D35,"rule, candidate",2026-12-07
+c-l-tw-tndv-114-67-20250814-1,ILO-C143,ICRMW-25; ICRMW-49; ICRMW-52,GCM-5; GCM-6,,D11; D24; D25,"rule, candidate",2026-12-07
+c-l-tw-tydv-109-8-20200529-1,ILO-C143,ICRMW-25; ICRMW-49; ICRMW-52,GCM-5; GCM-6,,D11; D24; D25,"rule, candidate",2026-12-07
+c-l-tw-tpdm-107-62-20181017-1,ILO-P029,ICRMW-18; ICRMW-68,GCM-10,TIP,D14; D35,"rule, candidate",2026-12-07
+c-l-tw-tpdv-103-4385-20151230-2,ILO-C029; ILO-P029,ICRMW-11,GCM-6,,D13,"rule, candidate",2026-12-07
+c-l-kr-218703,,ICRMW-44; ICRMW-49,GCM-5,,D23; D41,"rule, candidate",2026-12-07
+c-l-kr-411588,,ICRMW-25; ICRMW-27,GCM-6; GCM-15; GCM-22,,D32; D39,"rule, candidate",2026-12-07
+c-l-kr-226383,,ICRMW-44,GCM-5,,D41,"rule, candidate",2026-12-07
+c-l-kr-178577,ILO-C087,ICRMW-26,GCM-6,,D33,"rule, candidate",2026-12-07
+c-l-kr-70297,ILO-C087,ICRMW-26,GCM-6,,D33,"rule, candidate",2026-12-07
+c-l-kr-233819,,ICRMW-30; ICRMW-44,GCM-5; GCM-15,,D50; D41,"rule, candidate",2026-12-07
+c-l-kr-170378,,ICRMW-44; ICRMW-49,GCM-5,,D23; D41,"rule, candidate",2026-12-07
+c-l-kr-611259,ILO-C019,ICRMW-25; ICRMW-27,GCM-6; GCM-15; GCM-22,,D04; D05; D39,"rule, candidate",2026-12-07
+c-l-kr-108854,ILO-C019,ICRMW-25; ICRMW-27,GCM-6; GCM-15; GCM-22,,D04; D05; D39,"rule, candidate",2026-12-07
+c-l-kr-226169,,ICRMW-44,GCM-5,,D41,"rule, candidate",2026-12-07
+c-l-kr-207117,,ICRMW-43; ICRMW-49,GCM-5; GCM-15,,D23; D40,"rule, candidate",2026-12-07
+c-l-kr-209231,,ICRMW-43; ICRMW-49,GCM-5; GCM-15,,D23; D40,"rule, candidate",2026-12-07
+c-l-kr-183990,,ICRMW-43; ICRMW-49,GCM-5; GCM-15,,D23; D40,"rule, candidate",2026-12-07
+c-l-kr-414716,,ICRMW-25; ICRMW-27,GCM-6; GCM-15; GCM-22,,D32; D39,"rule, candidate",2026-12-07
+c-l-jp-93985,,ICRMW-18; ICRMW-28,GCM-15,,D35; D38,"rule, candidate",2026-12-07
+c-l-jp-90904,,ICRMW-18; ICRMW-28,GCM-15,,D35; D38,"rule, candidate",2026-12-07
+c-l-jp-90591,,ICRMW-18; ICRMW-28,GCM-15,,D35; D38,"rule, candidate",2026-12-07
+c-l-jp-32981,ILO-C097; ILO-C181,ICRMW-66,GCM-6,,D12,"rule, candidate",2026-12-07
+c-l-jp-15194,ILO-C097; ILO-C181,ICRMW-66,GCM-6,,D12,"rule, candidate",2026-12-07
+c-l-jp-62831,ILO-C097,ICRMW-7; ICRMW-27,GCM-15; GCM-17; GCM-22,,D30; D39; D39a,"rule, candidate",2026-12-07
+c-l-jp-80950,ILO-C097,ICRMW-7; ICRMW-27,GCM-15; GCM-17; GCM-22,,D30; D39; D39a,"rule, candidate",2026-12-07
+c-l-jp-80947,ILO-C097,ICRMW-7; ICRMW-27,GCM-15; GCM-17; GCM-22,,D30; D39; D39a,"rule, candidate",2026-12-07
+c-l-jp-16930,ILO-C097,ICRMW-7; ICRMW-27,GCM-15; GCM-17; GCM-22,,D30; D39; D39a,"rule, candidate",2026-12-07
+c-l-jp-17071,ILO-C097,ICRMW-7; ICRMW-27,GCM-15; GCM-17; GCM-22,,D30; D39; D39a,"rule, candidate",2026-12-07
+c-l-jp-17070,ILO-C097,ICRMW-7; ICRMW-27,GCM-15; GCM-17; GCM-22,,D30; D39; D39a,"rule, candidate",2026-12-07
+c-l-jp-17952,,ICRMW-27; ICRMW-28,GCM-15; GCM-22,,D38; D39,"rule, candidate",2026-12-07
+c-l-jp-18069,,ICRMW-27; ICRMW-28,GCM-15; GCM-22,,D38; D39,"rule, candidate",2026-12-07
+c-l-jp-86552,,ICRMW-27; ICRMW-28,GCM-15; GCM-22,,D38; D39,"rule, candidate",2026-12-07
+c-l-jp-16178,,ICRMW-27; ICRMW-28,GCM-15; GCM-22,,D38; D39,"rule, candidate",2026-12-07
+c-l-jp-16348,,ICRMW-27; ICRMW-28,GCM-15; GCM-22,,D38; D39,"rule, candidate",2026-12-07
+c-l-jp-52363,,ICRMW-27; ICRMW-28,GCM-15; GCM-22,,D38; D39,"rule, candidate",2026-12-07
+c-l-jp-35349,ILO-C029; ILO-P029,ICRMW-11; ICRMW-27; ICRMW-28,GCM-6; GCM-15; GCM-22,,D13; D38; D39,"rule, candidate",2026-12-07
+c-l-jp-15582,,ICRMW-27; ICRMW-28,GCM-15; GCM-22,,D38; D39,"rule, candidate",2026-12-07
+c-l-jp-34828,,ICRMW-27; ICRMW-28,GCM-15; GCM-22,,D38; D39,"rule, candidate",2026-12-07
+c-l-jp-96067,,ICRMW-16; ICRMW-17,GCM-13,,D19,"rule, candidate",2026-12-07
+c-l-jp-89121,,ICRMW-16; ICRMW-17,GCM-13,,D19,"rule, candidate",2026-12-07
+c-l-jp-89991,,ICRMW-16; ICRMW-17,GCM-13,,D19,"rule, candidate",2026-12-07
+c-l-jp-35117,,ICRMW-44; ICRMW-49,GCM-5,,D23; D41,"rule, candidate",2026-12-07
+c-l-jp-33165,,ICRMW-44; ICRMW-49,GCM-5,,D23; D41,"rule, candidate",2026-12-07
+c-l-jp-15077,,ICRMW-44; ICRMW-49,GCM-5,,D23; D41,"rule, candidate",2026-12-07
+c-l-jp-15186,,ICRMW-44; ICRMW-49,GCM-5,,D23; D41,"rule, candidate",2026-12-07
+c-l-jp-7637,,ICRMW-44; ICRMW-49,GCM-5,,D23; D41,"rule, candidate",2026-12-07
+c-l-jp-37091,,ICRMW-44; ICRMW-49,GCM-5,,D23; D41,"rule, candidate",2026-12-07
+c-l-jp-95746,,ICRMW-49; ICRMW-69,GCM-4; GCM-5; GCM-7,,D23; D27; D42,"rule, candidate",2026-12-07
+c-l-jp-17613,,ICRMW-49; ICRMW-69,GCM-4; GCM-5; GCM-7,,D23; D27; D42,"rule, candidate",2026-12-07
+c-l-jp-18277,,ICRMW-49; ICRMW-69,GCM-4; GCM-5; GCM-7,,D23; D27; D42,"rule, candidate",2026-12-07
+c-l-jp-19798,,ICRMW-7,GCM-17,,D30,"rule, candidate",2026-12-07
+c-l-jp-89893,,ICRMW-7; ICRMW-30,GCM-15; GCM-17,,D30; D50,"rule, candidate",2026-12-07
+c-l-jp-88070,,ICRMW-7; ICRMW-30,GCM-15; GCM-17,,D30; D50,"rule, candidate",2026-12-07
+c-l-jp-87038,,ICRMW-7; ICRMW-30,GCM-15; GCM-17,,D30; D50,"rule, candidate",2026-12-07
+c-l-jp-88583,,ICRMW-7; ICRMW-30,GCM-15; GCM-17,,D30; D50,"rule, candidate",2026-12-07
+c-l-jp-89031,,ICRMW-7; ICRMW-30,GCM-15; GCM-17,,D30; D50,"rule, candidate",2026-12-07
+c-l-jp-87845,,ICRMW-7; ICRMW-30,GCM-15; GCM-17,,D30; D50,"rule, candidate",2026-12-07
+c-l-jp-88149,,ICRMW-7; ICRMW-30,GCM-15; GCM-17,,D30; D50,"rule, candidate",2026-12-07
+c-l-jp-87687,,ICRMW-7; ICRMW-30,GCM-15; GCM-17,,D30; D50,"rule, candidate",2026-12-07
+c-l-jp-86663,,ICRMW-7; ICRMW-30,GCM-15; GCM-17,,D30; D50,"rule, candidate",2026-12-07
+c-l-jp-83675,,ICRMW-7; ICRMW-30,GCM-15; GCM-17,,D30; D50,"rule, candidate",2026-12-07
+c-l-jp-89730,,ICRMW-7; ICRMW-30,GCM-15; GCM-17,,D30; D50,"rule, candidate",2026-12-07
+c-l-jp-91305,,,,,,"rule, candidate",2026-12-07
+c-l-jp-96711,,,,,,"rule, candidate",2026-12-07
+c-l-jp-96054,,ICRMW-32,GCM-20,,D47,"rule, candidate",2026-12-07
+c-l-jp-94102,,ICRMW-16; ICRMW-17,GCM-13,,D19,"rule, candidate",2026-12-07
+c-l-jp-92463,,ICRMW-16; ICRMW-17,GCM-13,,D19,"rule, candidate",2026-12-07
+c-l-jp-91337,,ICRMW-16; ICRMW-17,GCM-13,,D19,"rule, candidate",2026-12-07
+c-l-jp-32990,,ICRMW-22,GCM-21,,D20,"rule, candidate",2026-12-07
+c-l-jp-15492,,ICRMW-22,GCM-21,,D20,"rule, candidate",2026-12-07
+c-l-jp-34530,ILO-C029; ILO-P029,ICRMW-11,GCM-6,,D13,"rule, candidate",2026-12-07
+c-l-jp-7499,ILO-C029; ILO-P029,ICRMW-11,GCM-6,,D13,"rule, candidate",2026-12-07
+c-l-jp-3734,ILO-C029; ILO-P029,ICRMW-11,GCM-6,,D13,"rule, candidate",2026-12-07
+c-l-jp-4135,ILO-C029; ILO-P029,ICRMW-11,GCM-6,,D13,"rule, candidate",2026-12-07
+c-l-jp-6489,ILO-C029; ILO-P029,ICRMW-11,GCM-6,,D13,"rule, candidate",2026-12-07
+c-l-jp-18615,ILO-C029; ILO-P029,ICRMW-11,GCM-6,,D13,"rule, candidate",2026-12-07
+c-l-jp-8197,ILO-C029; ILO-P029,ICRMW-11,GCM-6,,D13,"rule, candidate",2026-12-07
+c-l-jp-18767,ILO-C029; ILO-P029,ICRMW-11,GCM-6,,D13,"rule, candidate",2026-12-07
+c-l-jp-34495,ILO-C029; ILO-P029,ICRMW-11,GCM-6,,D13,"rule, candidate",2026-12-07
+c-l-jp-20284,,ICRMW-18,,,D35,"rule, candidate",2026-12-07
+c-l-jp-95308,ILO-C097; ILO-C111,ICRMW-7; ICRMW-25; ICRMW-49,GCM-5; GCM-6; GCM-17,,D24; D30; D31,"rule, candidate",2026-12-07
+c-l-jp-93234,,ICRMW-30; ICRMW-49,GCM-5; GCM-15,,D23; D50,"rule, candidate",2026-12-07
+c-l-jp-93160,,ICRMW-16; ICRMW-17,GCM-13,,D19,"rule, candidate",2026-12-07
+c-l-jp-88593,,ICRMW-7,GCM-17,,D30,"rule, candidate",2026-12-07
+c-l-jp-89417,,ICRMW-7,GCM-17,,D30,"rule, candidate",2026-12-07
+c-l-jp-7456,,ICRMW-7,GCM-17,,D30,"rule, candidate",2026-12-07
+c-l-jp-82326,ILO-C097,ICRMW-7; ICRMW-27,GCM-15; GCM-17; GCM-22,CSR51,D30; D39; D39a; D44,"rule, candidate",2026-12-07
+c-l-jp-15421,,ICRMW-44; ICRMW-49,GCM-5,,D23; D41,"rule, candidate",2026-12-07
+c-sg-2009-sghc-46,ILO-C095; ILO-C097; ILO-C189,ICRMW-25,GCM-6,,D01; D02; D09; D11,"rule, candidate",2026-12-07
+c-l-bh-cassation-273-2024,ILO-C095; ILO-C097,ICRMW-25,GCM-6,,D01; D02,"rule, candidate",2026-12-07
+c-l-bh-cassation-143-2023,ILO-C143,ICRMW-25; ICRMW-49; ICRMW-52,GCM-5; GCM-6,,D11; D24; D25,"rule, candidate",2026-12-07
+c-l-bh-cassation-142-2023,ILO-C143,ICRMW-25; ICRMW-49; ICRMW-52,GCM-5; GCM-6,,D11; D24; D25,"rule, candidate",2026-12-07
+c-l-bh-cassation-133-2022,ILO-C143,ICRMW-25; ICRMW-49; ICRMW-52,GCM-5; GCM-6,,D11; D24; D25,"rule, candidate",2026-12-07
+c-l-bh-cassation-385-2005,ILO-C143,ICRMW-25; ICRMW-49; ICRMW-52,GCM-5; GCM-6,,D11; D24; D25,"rule, candidate",2026-12-07
+c-l-bh-cassation-247-2015,ILO-C143,ICRMW-25; ICRMW-49; ICRMW-52,GCM-5; GCM-6,,D11; D24; D25,"rule, candidate",2026-12-07
+c-l-bh-cassation-311-2014,ILO-C143,ICRMW-25; ICRMW-49; ICRMW-52,GCM-5; GCM-6,,D11; D24; D25,"rule, candidate",2026-12-07
+c-l-bh-cassation-150-2009,,,,,,"rule, candidate",2026-12-07
+c-l-bh-cassation-506-2008,,,,,,"rule, candidate",2026-12-07
+c-l-bh-cassation-63-2007,,,,,,"rule, candidate",2026-12-07
+c-l-bh-cassation-171-2006,,,,,,"rule, candidate",2026-12-07
+c-l-bh-cassation-66-2005,,,,,,"rule, candidate",2026-12-07
+c-l-bh-cassation-601-2013,,,,,,"rule, candidate",2026-12-07
+c-l-bh-cassation-427-2009,,,,,,"rule, candidate",2026-12-07
+c-l-bh-cassation-259-2007,,,,,,"rule, candidate",2026-12-07
+c-l-bh-cassation-199-2007,,,,,,"rule, candidate",2026-12-07
+c-l-bh-cassation-270-2006,,,,,,"rule, candidate",2026-12-07
+c-l-bh-cassation-234-2006,,,,,,"rule, candidate",2026-12-07
+c-l-bh-cassation-189-2015,,,,,,"rule, candidate",2026-12-07
+c-l-bh-cassation-201-2015,,,,,,"rule, candidate",2026-12-07
+c-l-bh-cassation-188-2014,,,,,,"rule, candidate",2026-12-07
+c-l-bh-cassation-898-2014,ILO-C095; ILO-C097,ICRMW-25,GCM-6,,D01; D02,"rule, candidate",2026-12-07
+c-l-bh-cassation-597-2010,ILO-C097; ILO-C181,ICRMW-66,GCM-6,,D12,"rule, candidate",2026-12-07
+c-l-bh-cassation-278-2010,ILO-C097; ILO-C181,ICRMW-66,GCM-6,,D12,"rule, candidate",2026-12-07
+c-l-bh-cassation-464-2009,ILO-C097; ILO-C181,ICRMW-66,GCM-6,,D12,"rule, candidate",2026-12-07
+c-l-bh-cassation-318-2006,ILO-C097; ILO-C181,ICRMW-66,GCM-6,,D12,"rule, candidate",2026-12-07
+c-l-bh-cassation-170-2002,,ICRMW-25; ICRMW-27,GCM-6; GCM-15; GCM-22,,D32; D39,"rule, candidate",2026-12-07
+c-l-bh-cassation-97-2002,,ICRMW-25; ICRMW-27,GCM-6; GCM-15; GCM-22,,D32; D39,"rule, candidate",2026-12-07
+c-l-bh-cassation-562-2020,,ICRMW-49; ICRMW-69,GCM-4; GCM-5; GCM-7,,D23; D27; D42,"rule, candidate",2026-12-07
+c-l-bh-cassation-516-2020,,ICRMW-49; ICRMW-69,GCM-4; GCM-5; GCM-7,,D23; D27; D42,"rule, candidate",2026-12-07
+c-l-bh-cassation-119-2023,,ICRMW-22,GCM-21,,D20,"rule, candidate",2026-12-07
+c-l-bh-cassation-95-2023,,ICRMW-22,GCM-21,,D20,"rule, candidate",2026-12-07
+c-l-bh-cassation-293-2024,,ICRMW-22,GCM-21,,D20,"rule, candidate",2026-12-07
+c-l-bh-cassation-164-2022,,ICRMW-22,GCM-21,,D20,"rule, candidate",2026-12-07
+c-l-bh-cassation-436-2017,,ICRMW-22,GCM-21,,D20,"rule, candidate",2026-12-07
+c-l-bh-cassation-231-2011,,ICRMW-22,GCM-21,,D20,"rule, candidate",2026-12-07
+c-l-bh-cassation-381-2018,,ICRMW-22,GCM-21,,D20,"rule, candidate",2026-12-07
+c-l-bh-cassation-157-2023,,ICRMW-22,GCM-21,,D20,"rule, candidate",2026-12-07
+c-l-bh-cassation-376-2017,,ICRMW-22,GCM-21,,D20,"rule, candidate",2026-12-07
+c-l-bh-cassation-366-2017,,ICRMW-22,GCM-21,,D20,"rule, candidate",2026-12-07
+c-l-bh-cassation-352-2012,,ICRMW-18,,,D35,"rule, candidate",2026-12-07
+c-l-bh-cassation-216-2023,,ICRMW-18,,,D35,"rule, candidate",2026-12-07
+c-l-bh-cassation-340-2024,ILO-C143,ICRMW-25; ICRMW-49; ICRMW-52,GCM-5; GCM-6,,D11; D24; D25,"rule, candidate",2026-12-07
+c-l-bh-cassation-342-2023,ILO-C143,ICRMW-25; ICRMW-49; ICRMW-52,GCM-5; GCM-6,,D11; D24; D25,"rule, candidate",2026-12-07
+c-l-bh-cassation-178-2023,ILO-C143,ICRMW-25; ICRMW-49; ICRMW-52,GCM-5; GCM-6,,D11; D24; D25,"rule, candidate",2026-12-07
+c-l-bh-cassation-114-2023,ILO-C143,ICRMW-25; ICRMW-49; ICRMW-52,GCM-5; GCM-6,,D11; D24; D25,"rule, candidate",2026-12-07
+c-l-bh-cassation-79-2023,ILO-C143,ICRMW-25; ICRMW-49; ICRMW-52,GCM-5; GCM-6,,D11; D24; D25,"rule, candidate",2026-12-07
+c-l-bh-cassation-77-2023,ILO-C143,ICRMW-25; ICRMW-49; ICRMW-52,GCM-5; GCM-6,,D11; D24; D25,"rule, candidate",2026-12-07
+c-l-bh-cassation-337-2022,ILO-C143,ICRMW-25; ICRMW-49; ICRMW-52,GCM-5; GCM-6,,D11; D24; D25,"rule, candidate",2026-12-07
+c-l-bh-cassation-161-2023,ILO-P029,ICRMW-18; ICRMW-68,GCM-10,TIP,D14; D35,"rule, candidate",2026-12-07
+c-l-bh-cassation-88-2023,ILO-P029,ICRMW-18; ICRMW-68,GCM-10,TIP,D14; D35,"rule, candidate",2026-12-07
+c-l-bh-cassation-84-2023,ILO-P029,ICRMW-18; ICRMW-68,GCM-10,TIP,D14; D35,"rule, candidate",2026-12-07
+c-l-bh-cassation-82-2023,ILO-P029,ICRMW-18; ICRMW-68,GCM-10,TIP,D14; D35,"rule, candidate",2026-12-07
+c-l-bh-cassation-170-2022,ILO-P029,ICRMW-18; ICRMW-68,GCM-10,TIP,D14; D35,"rule, candidate",2026-12-07
+c-l-bh-cassation-103-2022,ILO-P029,ICRMW-18; ICRMW-68,GCM-10,TIP,D14; D35,"rule, candidate",2026-12-07
+c-l-bh-cassation-131-2021,ILO-P029,ICRMW-18; ICRMW-68,GCM-10,TIP,D14; D35,"rule, candidate",2026-12-07

@@ -101,8 +101,8 @@ window.LEGAL_HELP = {
       d: "Support for pregnant migrant women, domestic workers and their children.", d_id: "Dukungan bagi perempuan migran yang hamil, pekerja rumah tangga dan anak-anak mereka.", src: "mdwrechargehub.swk.cuhk.edu.hk", checked: "2026-10-30" },
 
     // Taiwan
-    { c: "TW", t: "gov", n: "1955 Foreign Worker Hotline (Ministry of Labor)", city: "All of Taiwan", city_id: "Seluruh Taiwan", lat: 25.04, lng: 121.52, tel: ["1955"], hours: "24 hours, free", hours_id: "24 jam, gratis", web: "https://www.mol.gov.tw/",
-      d: "Free 24-hour line for complaints and advice, in Chinese, English, Thai, Indonesian and Vietnamese. Can refer you to one of 22 Foreign Worker Consultation Service Centers.", d_id: "Saluran gratis 24 jam untuk pengaduan dan konsultasi, dalam bahasa Mandarin, Inggris, Thai, Indonesia dan Vietnam. Bisa merujuk ke salah satu dari 22 pusat layanan konsultasi pekerja asing.", src: "mol.gov.tw", checked: "2026-10-30" },
+    { c: "TW", t: "gov", n: "Foreign Worker Consultation Service Centers (city and county labor bureaus)", city: "All of Taiwan", city_id: "Seluruh Taiwan", lat: 25.04, lng: 121.52, tel: [], hours: "Office hours", hours_id: "Jam kerja kantor", web: "https://fw.wda.gov.tw/wda-employer/home/consultation",
+      d: "Free advice and mediation for migrant workers at the labor bureau of the city or county where you work. Ask your local labor bureau for its center.", d_id: "Konsultasi dan mediasi gratis bagi pekerja migran di dinas tenaga kerja kota atau kabupaten tempat anda bekerja. Tanyakan pusat layanan di dinas tenaga kerja setempat.", src: "mol.gov.tw", checked: "2026-10-30" },
 
     // Japan
     { c: "JP", t: "legal", n: "Houterasu (Japan Legal Support Center): multilingual line", city: "All of Japan", city_id: "Seluruh Jepang", lat: 35.68, lng: 139.76, tel: ["0570-078377"], web: "https://www.houterasu.or.jp/",

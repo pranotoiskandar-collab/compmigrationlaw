@@ -1,0 +1,51 @@
+judicial_id	cause	kind	topic
+KSDV,104,勞簡,1,20161123,1	給付薪資等	wages	migrant worker's wage claim; the judgment mentions pregnancy
+TYDV,106,勞訴,51,20180629,1	確認僱傭關係存在等	wages	migrant worker's labour claim; the judgment discusses a trade union
+PTDV,102,勞訴,2,20140703,1	給付薪資	wages	migrant worker's labour claim; the judgment discusses a trade union
+SCDV,107,勞訴,23,20181031,1	給付薪資等	fees	migrant worker's claim over broker or recruitment fees
+PCDV,104,訴,2240,20160223,1	侵權行為損害賠償等	fees	migrant worker's claim over broker or recruitment fees (the judgment mentions absconding)
+TCHV,102,訴易,33,20140107,1	損害賠償	fees	civil claim joined to a criminal case: migrant workers' loss over broker or recruitment fees
+TCHV,102,訴易,34,20131203,1	損害賠償	fees	civil claim joined to a criminal case: migrant workers' loss over broker or recruitment fees
+TCHV,102,訴易,38,20131029,1	損害賠償	fees	civil claim joined to a criminal case: migrant workers' loss over broker or recruitment fees
+TCHV,102,訴易,35,20131105,2	損害賠償	fees	civil claim joined to a criminal case: migrant workers' loss over broker or recruitment fees
+PCDV,100,重訴更一,5,20121128,2	侵權行為損害賠償	fees	migrant worker's claim over broker or recruitment fees (the judgment mentions absconding)
+MLDV,98,苗簡,594,20111215,1	侵權行為損害賠償	fees	civil claim joined to a criminal case: migrant workers' loss over broker or recruitment fees
+MLDV,98,訴,360,20110930,1	侵權行為損害賠償	fees	civil claim joined to a criminal case: migrant workers' loss over broker or recruitment fees
+ILDV,99,勞訴,8,20110812,1	給付資遣費等	fees	migrant worker's claim over broker or recruitment fees
+TPDV,96,勞訴,72,20090513,1	給付薪資等	fees	migrant worker's claim over broker or recruitment fees (the judgment mentions absconding)
+PCDV,95,勞簡上,24,20070110,1	給付工資	fees	migrant worker's claim over broker or recruitment fees
+TYDV,113,勞簡,57,20250123,1	給付資遣費等	social	migrant worker's claim involving labour insurance
+TYDV,112,勞訴,78,20231229,1	給付工資等	social	migrant worker's claim involving labour insurance
+PCDV,110,勞訴,87,20230615,1	請求給付資遣費等	social	migrant worker's claim involving labour insurance
+HLDV,108,勞訴更一,1,20210527,2	給付工資	social	migrant worker's claim involving labour insurance
+CHDV,108,訴,560,20200529,1	損害賠償	social	migrant worker's claim involving labour insurance
+TCDV,107,勞訴,175,20190725,1	給付工資等	social	migrant worker's claim involving labour insurance
+SCDV,107,勞簡上,6,20190628,1	給付資遣費等	social	migrant worker's claim involving labour insurance
+TCDV,106,勞訴,211,20190605,1	損害賠償	social	migrant worker's claim involving labour insurance
+KSDV,106,勞訴,57,20171130,1	給付資遣費等	social	migrant worker's claim involving labour insurance
+PCDV,105,勞訴,33,20170531,1	侵權行為損害賠償	social	migrant worker's claim involving labour insurance
+TYDV,104,勞訴,66,20160629,3	侵權行為損害賠償	social	migrant worker's claim involving labour insurance
+TCDV,104,勞訴,112,20160505,2	損害賠償	social	migrant worker's claim involving labour insurance
+ULDV,102,勞訴,7,20140731,1	損害賠償	social	migrant worker's claim involving labour insurance
+TNHV,101,勞上,12,20140715,1	損害賠償	social	migrant worker's claim involving labour insurance
+TYDV,102,勞訴,42,20140227,1	損害賠償	social	migrant worker's claim involving labour insurance
+PCDV,98,勞訴,103,20101227,1	損害賠償	social	migrant worker's claim involving labour insurance
+TYDV,99,訴,1517,20101209,1	損害賠償	social	migrant worker's claim involving labour insurance
+TPDV,105,勞簡上,38,20170731,1	給付工資等	social	migrant worker's wage claim involving health insurance deductions (the judgment mentions absconding)
+TYDV,101,勞訴,70,20140110,1	給付工資等	social	migrant worker's wage claim involving health insurance deductions
+SLDM,98,訴,380,20111130,1	違反人口販運防制法等	trafficking	human trafficking of migrant workers, found in a search on dormitories
+CTDV,115,勞簡,9,20260616,1	請求給付工資等	domestic	domestic care worker's claim for wages or overtime pay
+SLDV,111,勞簡,50,20230417,1	請求給付工資等	domestic	domestic care worker's claim for wages or overtime pay
+PCDV,109,勞小,88,20201208,1	請求履行勞資協調	domestic	domestic care worker's claim for wages or overtime pay
+TPBA,101,訴,1780,20130514,1	有關領事事務	family	visa refused to a foreign spouse (family reunification)
+TPHV,113,訴易,19,20240813,1	侵權行為損害賠償	fees	claim over a migrant worker's debt or broker loan
+KSHM,109,上訴,194,20200805,2	違反人口販運防制法等	trafficking	foreign fishing crew
+KSDM,106,訴,789,20191129,3	違反人口販運防制法等	trafficking	foreign fishing crew
+TPDV,108,國,34,20200709,1	國家賠償	discrimination	migrant worker; sexual harassment
+TPHM,97,上訴,4651,20081231,1	妨害自由等	trafficking	migrant worker; sexual harassment
+TYDM,96,訴,1420,20081014,8	妨害自由等	trafficking	migrant worker; sexual harassment
+PCDM,97,訴,897,20080813,1	妨害自由等	trafficking	migrant worker; sexual harassment
+TNDV,114,勞訴,67,20250814,1	請求損害賠償	permit	migrant worker changing employer
+TYDV,109,勞簡,8,20200529,1	給付工資等	permit	migrant worker changing employer
+TPDM,107,審訴緝,62,20181017,1	妨害自由等	trafficking	migrant worker's passport retained
+TPDV,103,訴,4385,20151230,2	侵權行為損害賠償	forced	migrant worker's passport retained

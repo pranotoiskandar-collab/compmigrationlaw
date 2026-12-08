@@ -140,6 +140,7 @@ def page(lang, path, title, body, desc=""):
 </main>
 <footer class="ft"><div class="wrap">
 <p>{C.UI['footer'][lang]}</p>
+<p>{esc(C.UI['office'][lang])}</p>
 <p>{esc(C.UI['credit'][lang])} · <a href="{MAIN}/">{esc(C.UI['back_main'][lang])}</a></p>
 </div></footer>
 <script>
@@ -152,7 +153,32 @@ document.querySelectorAll('[data-print]').forEach(function(b){{b.addEventListene
 """
 
 
+CENTER_URL = "https://fw.wda.gov.tw/wda-employer/home/consultation"
+_CENTER_RE = re.compile("(" + "|".join(map(re.escape, [
+    "外籍勞工諮詢服務中心", "縣市勞工局", "pusat konsultasi pekerja asing", "dinas tenaga kerja setempat",
+    "Foreign Workers Consultation Service Center", "local labor bureau",
+    "Trung tâm Dịch vụ Tư vấn Lao động Nước ngoài", "Cục Lao động địa phương"])) + ")")
+
+
+def link_centers(html_text):
+    """Link every mention of the local labor bureau / consultation centre to the official list (no hotline numbers)."""
+    head, sep, rest = html_text.partition("<body")
+    out, skip = [], 0
+    for part in re.split(r"(<[^>]+>)", rest):
+        if part.startswith("<"):
+            t = re.match(r"</?\s*([a-zA-Z0-9]+)", part)
+            if t and t.group(1).lower() in ("a", "script", "style", "title", "button", "textarea", "option"):
+                skip += -1 if part.startswith("</") else (0 if part.endswith("/>") else 1)
+            out.append(part)
+        elif skip <= 0 and part.strip():
+            out.append(_CENTER_RE.sub(lambda m: f'<a href="{CENTER_URL}" rel="noopener">{m.group(1)}</a>', part))
+        else:
+            out.append(part)
+    return head + sep + "".join(out)
+
+
 def write(path, text):
+    text = link_centers(text)
     f = OUT / path / "index.html"
     f.parent.mkdir(parents=True, exist_ok=True)
     f.write_text(text, encoding="utf-8")
@@ -203,8 +229,8 @@ def build_home(lang):
     qa_json = json.dumps(qa, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     popular = "".join(f'<li><button type="button" class="qbtn" data-q="{i}">{esc(q["q"])}</button></li>' for i, q in enumerate(qa[:6]))
     body = f"""<section class="hero"><h1>{esc(C.HOME['title'][lang])}</h1><p class="lede">{esc(C.HOME['lede'][lang])}</p></section>
-<a class="call1955" href="tel:1955"><b>1955</b><span>{esc(C.HELP['lines'][0]['name'][lang])}</span></a>
 <div class="doors">{doors}</div>
+<figure class="sign"><img src="{rel(path, 'img/tw-sign-800.jpg')}" srcset="{rel(path, 'img/tw-sign-800.jpg')} 800w, {rel(path, 'img/tw-sign.jpg')} 1620w" sizes="(min-width:960px) 920px, 100vw" width="1620" height="210" loading="lazy" alt="{esc(C.HOME['sign_alt'][lang])}"><figcaption>{esc(C.HOME['sign_cap'][lang])} <span class="credit">Photo: IMR</span></figcaption></figure>
 <section class="ask"><h2>{esc(C.ASK['title'][lang])}</h2>
 <input id="ask" type="search" autocomplete="off" placeholder="{esc(C.ASK['placeholder'][lang])}" aria-label="{esc(C.ASK['title'][lang])}">
 <div id="ask-out" aria-live="polite"></div>
@@ -226,7 +252,7 @@ document.querySelectorAll('.qbtn').forEach(function(b){{b.addEventListener('clic
 def build_help(lang):
     path = f"{lang}/help/"
     lines = "".join(
-        f'<li class="line"><a class="num" href="tel:{x["tel"]}">{esc(x["num"])}</a><div><b>{esc(x["name"][lang])}</b><p>{esc(x["d"][lang])}</p></div></li>'
+        f'<li class="line"><a class="num" href="{("tel:" + x["tel"]) if "tel" in x else x["url"]}">{esc(x["num"])}</a><div><b>{esc(x["name"][lang])}</b><p>{esc(x["d"][lang])}</p></div></li>'
         for x in C.HELP["lines"])
     more = "".join(f"<li>{m[lang]}</li>" for m in C.HELP["more"])
     body = f"""<h1>{esc(C.HELP['title'][lang])}</h1><p class="lede">{esc(C.HELP['lede'][lang])}</p>
@@ -553,7 +579,7 @@ def build_about(lang):
     path = f"{lang}/about/"
     paras = "".join(f"<p>{x}</p>" for x in C.ABOUT["body"][lang])
     more = "".join(f'<a class="card" href="{rel(path, lang + "/" + p)}"><b>{esc(n[lang])}</b></a>' for p, n in (("ngos/", C.NGOS["title"]), ("officials/", C.OFFICIALS["title"])))
-    body = f'<h1>{esc(C.ABOUT["title"][lang])}</h1><div class="prose">{paras}</div><h2>{esc(C.UI["more_for"][lang])}</h2><div class="cards">{more}</div>'
+    body = f'<h1>{esc(C.ABOUT["title"][lang])}</h1><div class="prose">{paras}</div><h2>{esc(C.ABOUT["office_h"][lang])}</h2><address class="prose" style="font-style:normal"><p>{C.ABOUT["office"][lang]}</p></address><h2>{esc(C.UI["more_for"][lang])}</h2><div class="cards">{more}</div>'
     write(path, page(lang, path, C.ABOUT["title"][lang], body))
 
 
@@ -600,8 +626,6 @@ h1{font-size:clamp(30px,6vw,46px);margin:28px 0 10px}h2{font-size:clamp(22px,4vw
 @media (min-width:760px){.hero{min-height:420px}.hero::before{opacity:.9;background-image:url(img/tw-backdrop.jpg);background-position:calc(100% + 70px) 56%;background-size:auto 128%;-webkit-mask-image:radial-gradient(ellipse 62% 85% at 74% 52%,#000 55%,transparent 100%);mask-image:radial-gradient(ellipse 62% 85% at 74% 52%,#000 55%,transparent 100%)}.hero h1,.hero .lede{max-width:54%}}
 @media print{.hero::before{display:none}}
 .meta{color:var(--muted);font-size:14px}
-.call1955{display:flex;gap:14px;align-items:center;border:2px solid var(--rust);border-radius:14px;padding:12px 16px;text-decoration:none;color:var(--ink);background:#fff;margin:18px 0}
-.call1955 b{font-size:34px;color:var(--rust);font-family:Figtree,sans-serif}
 .doors,.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:16px 0}
 .door,.card{display:flex;flex-direction:column;gap:6px;padding:16px;border:1px solid var(--ink);border-radius:14px;text-decoration:none;color:var(--ink);background:#fff}
 .door b,.card b{font-size:19px}.door span,.card span{color:var(--muted);font-size:15px}.door:hover,.card:hover{background:var(--panel)}
@@ -609,6 +633,7 @@ h1{font-size:clamp(30px,6vw,46px);margin:28px 0 10px}h2{font-size:clamp(22px,4vw
 .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;padding:0;list-style:none}.facts li{background:var(--panel);border-radius:12px;padding:12px}.facts b{display:block;font-size:28px;font-family:"Libre Caslon Display",Georgia,serif;font-weight:400}
 .lines{list-style:none;padding:0}.line{display:flex;gap:14px;align-items:flex-start;border-bottom:1px solid var(--rule);padding:12px 0}.line p{margin:4px 0 0;color:var(--muted)}
 .num{flex:0 0 auto;min-width:96px;text-align:center;font-weight:800;font-size:22px;padding:8px 10px;border:2px solid var(--rust);border-radius:12px;text-decoration:none}
+.sign{margin:26px 0}.sign img{width:100%;height:auto;border-radius:10px;display:block}.sign figcaption{font-size:14px;color:var(--muted,#6b5d50);margin-top:8px;line-height:1.5}.sign .credit{font-size:12px;opacity:.8}
 .plain li{margin:6px 0}.steps li{margin:8px 0}
 .short{background:#fff;border-left:4px solid var(--rust);padding:4px 16px 8px;border-radius:0 12px 12px 0}.short h2{font-size:18px;margin:10px 0 0;font-family:Figtree,sans-serif;font-weight:700}
 .helpbox{background:var(--panel);border-radius:12px;padding:4px 16px 8px;margin:20px 0}.helpbox h2{font-size:20px}
