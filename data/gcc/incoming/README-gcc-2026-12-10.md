@@ -58,3 +58,13 @@ All rows Unverified, text not read; official sources only.
 - **Kuwait:** pam.gov.kw still does not load in Chrome.
 
 Totals after merge: Gulf laws 571 (BH 161, AE 140, QA 93, OM 85, SA 82, KW 10).
+
+## Court decisions, rounds 1-10, 10 Dec 2026
+
+Script: `build/merge-incoming/decisions_gulf_2026_12_10.py`, then `patch_site_decisions.py` with `MERGE_DATE=2026-12-10`. All rows Unverified; holdings paraphrase the court's own published principle; the full judgments were not read. Abu Dhabi Judicial Department rulings are excluded (their terms bar republishing).
+
+- **Rounds 1-3, Qatar Court of Cassation, 6 rulings** (`court-decisions-qa-2026-12-10.csv`, encyclop.sjc.gov.qa text search, 58 terms, 146 candidate principles screened): sponsor liability for a malicious absconding report (151/2011), end-of-service pay for pre-2004 service of foreign workers (105/2008, 211/2019), jurisdiction and applicable law in employment contracts with a foreign element (226/2012, 161/2015), and an unapproved marriage between a Qatari man and a foreign woman (291/2020).
+- **Rounds 4-6, Bahrain Court of Cassation, 10 rulings** (`court-decisions-bh-cassation-2026-12-10.csv`, ahkam.sjc.bh, 40 terms, 58 shortlisted): work permit and void employment (133/2022, Shari'a chamber), employing foreign workers without a permit (39/2007, criminal), end-of-service pay for non-Bahrainis (272/2007, 73/2002 seafarers, 83/2007 defence and security staff), passport hand-over order (436/2002), wage claims of recruited workers (318/2006), redundancy order by nationality (156/2004), real estate ownership by non-Bahrainis (513/2006), and contract-based foreign government employees (765/2009).
+- **Rounds 7-10, other courts:** DIFC Courts judgments list gives titles only (low yield); Bahrain Constitutional Court (ccb.bh) lists case numbers with PDFs only; Kuwait court and gazette search still down; Saudi judicial portals still blocked.
+
+Totals after merge: 16 new decisions; site total 12,037.
