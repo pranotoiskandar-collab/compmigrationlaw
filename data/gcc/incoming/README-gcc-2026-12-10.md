@@ -51,4 +51,10 @@ All rows Unverified, text not read; official sources only.
 - **Bahrain, 6 rows** (`laws-bh-2026-12-10b.csv`, lloc.gov.bh, 15 new terms, 482 new hits screened): labour-case procedure (MoJ 45/2020), visa rules for GCC residents (amendments to MoI 4/2010; MoI 55/2015 and 34/2022 for residents of Saudi Arabia), and electronic residence transactions (MoI 35/2022). Skipped: 1970s-1990s work permit and OSH decisions (likely superseded), the 2007 midday ban (replaced by Order 3/2013, on the site), and fee-table amendments to MoI 196/2014.
 - **Oman, 3 rows** (`laws-om-2026-12-10b.csv`): the 2025 Maritime Labour Regulation and two 2020 Omanisation quota decisions (fisheries, mining). mjla.gov.om has a site search that covers every agency: POST `module.php?m=search&Category=decisions` with `keyword`, `Category=decisions`, `Gov` (agency id, 0 = all), `mode` (0 = any word, 1 = all words); results are `a` links to `decisions/<agency>/show/<id>`.
 
-Totals after merge: Gulf laws 570 (BH 161, AE 139, QA 93, OM 85, SA 82, KW 10).
+## Rounds 17-21, 10 Dec 2026
+
+- **UAE federal** (uaelegislation.gov.ae English search, 30 terms, 308 hits not yet linked by id): nothing new. The labour, domestic worker, unemployment insurance, work injury and collective dispute texts are already in the data with MOHRE links.
+- **Dubai, 1 row** (`laws-ae-2026-12-10c.csv`, 13 Arabic title searches on dlp.dubai.gov.ae): birth registration for children of two foreign resident parents (Resolution 22/2021). The rest were appointments, judicial police grants to employment-service companies, or government-staff rules. AR 44/2019 on services in labour accommodation looks replaced by AR 110/2020 (on the site).
+- **Kuwait:** pam.gov.kw still does not load in Chrome.
+
+Totals after merge: Gulf laws 571 (BH 161, AE 140, QA 93, OM 85, SA 82, KW 10).
