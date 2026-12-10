@@ -19,6 +19,7 @@ Each folder is one database or region. Inside it:
 | `domestic-workers/` | Migrant domestic workers | list of cited documents (not copied) |
 | `government-hate-speech/` | Government hate speech; `elections/` for votes and non-citizens | ODIHR, V-Dem and V-Party extracts |
 | `international-standards/` | Tags linking every court decision and national law to ILO conventions, UN Migrant Workers Convention articles and Global Compact objectives | (none; rules in `tools/standards/`) |
+| `social-safeguards/` | Development-bank labour safeguards (ADB, World Bank, IFC, AIIB, JICA), accountability-mechanism cases on project workers, and national rules on labour in public works (incoming only, 2026-12-10) | (none yet) |
 
 ## Columns every record file shares
 
