@@ -26,6 +26,8 @@
 "Get help": "Bantuan",
 "Research and data": "Riset dan data",
 "About IMR": "Tentang IMR",
+"Follow IMR on LinkedIn": "Ikuti IMR di LinkedIn",
+"News, new data and events from IMR.": "Kabar, data baru, dan acara dari IMR.",
 "All databases": "Semua basis data",
 "Our impact": "Dampak kami",
 "Founded in Cianjur in 2007": "Didirikan di Cianjur pada 2007",
