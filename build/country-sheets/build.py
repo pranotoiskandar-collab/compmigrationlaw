@@ -133,8 +133,22 @@ def pick_help(cc, places):
     return rows
 
 
+# Main laws to show, where the first three statutes in the file are not the right ones
+# (BD: the 2012 trafficking Act was replaced in 2026; VN: the law on workers abroad comes first).
+MAIN_LAWS = {
+    'BD': ['bd-2013-overseas-employment-and-migrants-act-201', 'bd-2018-wage-earners-welfare-board-act-2018',
+           'bd-2026-human-trafficking-and-migrant-smuggling'],
+    'VN': ['vn-2020-law-on-vietnamese-workers-working-abroad', 'vn-2026-law-amending-the-law-on-vietnamese-guest',
+           'vn-2019-labour-code-no-45-2019-qh14'],
+}
+
+
 def pick_laws(cc, laws):
-    rows = [r for r in laws if r['s'] == cc and r['type'] == 'statute']
+    by_id = {r['id']: r for r in laws}
+    picks = [by_id[i] for i in MAIN_LAWS.get(cc, []) if i in by_id]
+    if len(picks) == 3:
+        return picks
+    rows = [r for r in laws if r['s'] == cc and r['type'] == 'statute' and 'repealed' not in r['title'].lower()]
     return rows[:3]
 
 
@@ -145,10 +159,42 @@ def law_title(r, lang):
     return r['title']
 
 
-def sheet(cc, lang, data, today):
+def approx(n, lang):
+    # Rounded figure for print: exact below 20, then rounded down with a "+" when rounding cut something off.
+    step = 1 if n < 20 else 10 if n < 200 else 50 if n < 1000 else 100
+    r = n // step * step
+    s = f'{r:,}'.replace(',', '.' if lang == 'id' else ',')
+    return s + ('+' if r < n else '')
+
+
+def counts(cc, data):
+    laws = [r for r in data['laws'] if r['s'] == cc]
+    new = [r for r in laws if (r['year'] or '')[:4].isdigit() and int(r['year'][:4]) >= 2024]
+    agree = [r for r in data['instruments'] if r['level'] == 'bilateral' and cc in r['s'].split(',')]
+    dec = [d for d in data['decisions'] if d['country'] == cc]
+    return len(laws), len(new), len(agree), len(dec)
+
+
+def pick_recent(cc, laws, skip):
+    rows = [r for r in laws if r['s'] == cc and r['id'] not in skip and 'repealed' not in r['title'].lower() and (r['year'] or '')[:4].isdigit()
+            and r['type'] in ('statute', 'regulation', 'guidance', 'policy')]
+    # Prefer rules about work abroad (national or regional), newest first.
+    key = re.compile(r'migra|overseas|abroad|foreign employment|emigra|luar negeri|placement|penempatan|recruit|'
+                     r'deploy|seafar|welfare fund|return|trafficking|perdagangan orang', re.I)
+    rel = [r for r in rows if key.search(' '.join((r['title'], r['orig'])))]
+    rel = rel or [r for r in rows if key.search(r['topic'])]
+    rows = rel or rows
+    rows.sort(key=lambda r: (r['year'][:4], r['last_checked']), reverse=True)
+    return rows[:2]
+
+
+def short(s, n=120):
+    return s if len(s) <= n else s[:n].rsplit(' ', 1)[0] + '…'
+
+
+def sheet_body(cc, lang, data, today, logo):
     L = 0 if lang == 'en' else 1
     cname = COUNTRY_NAMES[cc][L]
-    cap = cname[0].upper() + cname[1:]
     t = lambda k, **kw: T[k][L].format(**kw)
     cod = {r['feature']: r for r in data['codings'] if r['country'] == cc}
     cod.update({r['feature']: r for r in data['protection'] if r['country'] == cc})
@@ -164,7 +210,15 @@ def sheet(cc, lang, data, today):
             f'<span class="lv"><i></i>{esc(LEVEL[v][L])}</span></div>'
             f'<p>{esc(ans[v][L])}</p></div></li>')
 
-    laws = ''.join(f'<li>{esc(law_title(r, lang))}</li>' for r in pick_laws(cc, data['laws']))
+    main_laws = pick_laws(cc, data['laws'])
+    laws = ''.join(f'<li>{esc(short(law_title(r, lang)))}</li>' for r in main_laws)
+    recent = ''.join(f'<li>{esc(short(law_title(r, lang), 150))}' + ('' if r['year'][:4] in law_title(r, lang) else f' <em>({esc(r["year"][:4])})</em>') + '</li>'
+                     for r in pick_recent(cc, data['laws'], {r['id'] for r in main_laws}))
+
+    n_laws, n_new, n_agree, n_dec = counts(cc, data)
+    stats = [(approx(n_laws, lang), t('st_laws')), (approx(n_new, lang), t('st_new')),
+             (approx(n_agree, lang), t('st_agree')), (approx(n_dec, lang), t('st_dec', c=cname))]
+    stats_html = ''.join(f'<div><b>{esc(n)}</b><span>{esc(s)}</span></div>' for n, s in stats)
 
     helps = []
     for p in pick_help(cc, data['places']):
@@ -199,22 +253,13 @@ def sheet(cc, lang, data, today):
     lh = f'{SITE}/legal-help/' + ('?lang=id' if lang == 'id' else '')
     more = f'{SITE}/countries-of-origin/'
 
-    return f'''<!doctype html>
-<html lang="{lang}"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{esc(t("title", c=cname))}</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="../sheet.css">
-</head><body>
-<main class="page">
-<header class="hero">
-  <div class="hills">{data["hills"]}</div>
-  <div class="ht">
-    <div class="org">Institute for Migrant Rights · theimr.org</div>
-    <h1>{esc(t("title", c=cname))}</h1>
-    <p class="sub">{esc(t("sub", c=cname))}</p>
-  </div>
-</header>
+    return f'''<div class="page">
+<header class="mast"><img src="{logo}" alt="IMR" width="50" height="47"><div><b>Institute for Migrant Rights</b><small>{esc(t("proj"))}</small></div><div class="tag">{esc(t("tag"))}</div></header>
+<div class="ht">
+  <h1>{esc(t("title", c=cname))}</h1>
+  <p class="sub">{esc(t("sub", c=cname))}</p>
+</div>
+<div class="stats">{stats_html}</div>
 <div class="cols">
   <section class="law">
     <h2>{esc(t("law_h", c=cname))}</h2>
@@ -222,6 +267,7 @@ def sheet(cc, lang, data, today):
     <p class="small">{esc(t("law_note"))}</p>
     <h3>{esc(t("laws_h"))}</h3>
     <ul class="laws">{laws}</ul>
+    {f'<h3>{esc(t("recent_h"))}</h3><ul class="laws">{recent}</ul>' if recent else ''}
     <div class="tips">
       <h2>{esc(t("tips_h"))}</h2>
       <ol>{tips}</ol>
@@ -244,10 +290,86 @@ def sheet(cc, lang, data, today):
   <div class="qr"><div class="code">{qr_svg(lh)}</div><div><b>{esc(t("qr_help"))}</b><span>theimr.org/legal-help</span></div></div>
   <div class="qr"><div class="code">{qr_svg(more)}</div><div><b>{esc(t("qr_more"))}</b><span>theimr.org/countries-of-origin</span></div></div>
   <div class="qr"><div class="code">{qr_svg(SITE + '/updates/')}</div><div><b>{esc(t("qr_updates"))}</b><span>theimr.org/updates</span></div></div>
-  <p class="made"><b>{esc(t("disclaimer"))}</b> {esc(t("made", d=nice_date(today, lang)))}</p>
+  <p class="made"><b>{esc(t("disclaimer"))}</b> {esc(t("about"))} {esc(t("made", d=nice_date(today, lang)))}</p>
 </footer>
+</div>'''
+
+
+FONTS = '''@font-face{{font-family:'Libre Caslon Display';src:url({f}/libre-caslon-display-latin.woff2) format('woff2')}}
+@font-face{{font-family:Figtree;font-weight:300 900;src:url({f}/figtree-latin.woff2) format('woff2')}}
+@font-face{{font-family:Figtree;font-weight:300 900;src:url({f}/figtree-latin-ext.woff2) format('woff2');unicode-range:U+0100-024F,U+1E00-1EFF}}'''
+
+
+def sheet(cc, lang, data, today):
+    # The print file that render.js turns into the PDF and the phone image (fonts from the site, no network).
+    L = 0 if lang == 'en' else 1
+    fonts = FONTS.format(f='../../../site/assets/fonts')
+    return f'''<!doctype html>
+<html lang="{lang}"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{esc(T["title"][L].format(c=COUNTRY_NAMES[cc][L]))}</title>
+<style>{fonts}
+html,body{{margin:0;background:#FBF6EC}}</style>
+<link rel="stylesheet" href="../sheet.css">
+</head><body><div class="cs">
+{sheet_body(cc, lang, data, today, '../../../site/country-sheets/logo-b.png')}
+</div></body></html>'''
+
+
+def web_page(cc, lang, data, today, css):
+    # Read-online page in the site's own frame (head, menu and footer of an existing page).
+    L = 0 if lang == 'en' else 1
+    tpl = open(os.path.join(ROOT, 'site', 'ai-use', 'index.html'), encoding='utf-8').read()
+    head_end = tpl.index('</header>') + len('</header>')
+    foot_start = tpl.index('<div class="imr-ridge"') if '<div class="imr-ridge"' in tpl else tpl.index('<footer')
+    top, bottom = tpl[:head_end], tpl[foot_start:]
+    cname = COUNTRY_NAMES[cc][L]
+    title = T['title'][L].format(c=cname)
+    url = f'{SITE}/country-sheets/{cc.lower()}-{lang}.html'
+    desc = T['sub'][L].format(c=cname) + ('. One page, free to print and share.' if L == 0 else '. Satu halaman, bebas dicetak dan dibagikan.')
+    top = re.sub(r'<html lang="[^"]*"', f'<html lang="{lang}"', top, count=1)
+    top = re.sub(r'<title>.*?</title>', f'<title>{esc(title)} · IMR</title>', top, flags=re.S)
+    top = re.sub(r'(<meta name="description" content=")[^"]*', r'\g<1>' + esc(desc), top)
+    top = re.sub(r'(<meta property="og:title" content=")[^"]*', r'\g<1>' + esc(title), top)
+    top = re.sub(r'(<meta property="og:description" content=")[^"]*', r'\g<1>' + esc(desc), top)
+    top = re.sub(r'(<meta property="og:url" content=")[^"]*', r'\g<1>' + url, top)
+    top = top.replace('https://theimr.org/ai-use/', url)
+    top = re.sub(r'<script type="application/ld\+json">.*?</script>',
+                 '<script type="application/ld+json">' + json.dumps({
+                     "@context": "https://schema.org", "@type": "WebPage", "name": title, "url": url,
+                     "description": desc, "inLanguage": lang,
+                     "license": "https://creativecommons.org/licenses/by/4.0/",
+                     "publisher": {"@type": "Organization", "name": "Institute for Migrant Rights"}}) + '</script>',
+                 top, count=1, flags=re.S)
+    other = 'id' if lang == 'en' else 'en'
+    w = WEB[lang]
+    bar = (f'<nav class="cs-bar" data-noi18n aria-label="{esc(w["nav"])}"><a href="/country-sheets/">← {esc(w["all"])}</a>'
+           f'<a class="cs-b" href="{cc.lower()}-{lang}.pdf" download data-goatcounter-click="country-sheet-{cc.lower()}-{lang}-pdf">{esc(w["pdf"])}</a>'
+           f'<a class="cs-b" href="{cc.lower()}-{lang}.jpg" data-goatcounter-click="country-sheet-{cc.lower()}-{lang}-png">{esc(w["img"])}</a>'
+           f'<a href="{cc.lower()}-{other}.html" hreflang="{other}" lang="{other}">{esc(WEB[other]["other"])}</a></nav>')
+    body = f'''
+<main class="wrap" id="main" style="max-width:920px;margin:0 auto;padding:24px 16px 32px">
+<style>{FONTS.format(f='/assets/fonts')}
+{css}
+.cs-bar{{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:0 auto 16px;max-width:860px;font-family:Figtree,system-ui,sans-serif;font-size:15px}}
+.cs-bar a{{color:#8F4422}}
+.cs-bar .cs-b{{display:inline-block;padding:6px 12px;border:1.5px solid #8F4422;border-radius:99px;text-decoration:none;font-weight:600}}
+</style>
+{bar}
+<div class="cs web" lang="{lang}" data-noi18n data-pn-skip>
+{sheet_body(cc, lang, data, today, 'logo-b.png')}
+</div>
 </main>
-</body></html>'''
+'''
+    return top + body + bottom
+
+
+WEB = {
+    'en': {'nav': 'Country sheet', 'all': 'All country sheets', 'pdf': 'Download PDF (A4)',
+           'img': 'Image for WhatsApp', 'other': 'Read in English'},
+    'id': {'nav': 'Lembar negara', 'all': 'Semua lembar negara', 'pdf': 'Unduh PDF (A4)',
+           'img': 'Gambar untuk WhatsApp', 'other': 'Baca dalam bahasa Indonesia'},
+}
 
 
 def index_page(done, today):
@@ -275,8 +397,8 @@ def index_page(done, today):
     for cc in [c for c in ORDER if c in done]:
         en = COUNTRY_NAMES[cc][0].replace('the ', '')
         links = ' '.join(
-            f'<a class="cs-btn" href="{cc.lower()}-{lg}.pdf" download data-goatcounter-click="country-sheet-{cc.lower()}-{lg}-pdf">'
-            f'{"English" if lg == "en" else "Bahasa Indonesia"} · PDF</a>'
+            f'<a class="cs-btn" href="{cc.lower()}-{lg}.html" lang="{lg}">{"Read in English" if lg == "en" else "Baca dalam bahasa Indonesia"}</a>'
+            f'<a class="cs-btn alt" href="{cc.lower()}-{lg}.pdf" download data-goatcounter-click="country-sheet-{cc.lower()}-{lg}-pdf">PDF</a>'
             f'<a class="cs-btn alt" href="{cc.lower()}-{lg}.jpg" data-goatcounter-click="country-sheet-{cc.lower()}-{lg}-png">'
             f'{"Image for WhatsApp" if lg == "en" else "Gambar untuk WhatsApp"}</a>'
             for lg in LANGS)
@@ -287,16 +409,16 @@ def index_page(done, today):
 <style>
 .cs-intro{{max-width:760px;font-size:18px;line-height:1.55}}
 .cs-grid{{list-style:none;padding:0;margin:28px 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:22px}}
-.cs-card{{background:#fff;border:1px solid var(--rule,#B2C7BC);border-radius:10px;padding:14px}}
-.cs-card img{{width:100%;height:auto;display:block;border:1px solid #DCE8E1;border-radius:4px}}
+.cs-card{{background:#FBF6EC;border:1px solid #DCCDB4;border-radius:10px;padding:14px}}
+.cs-card img{{width:100%;height:auto;display:block;border:1px solid #DCCDB4;border-radius:4px}}
 .cs-card h3{{margin:12px 0 8px;font-size:19px}}
 .cs-links{{display:flex;flex-wrap:wrap;gap:6px}}
-.cs-btn{{display:inline-block;font-size:13.5px;font-weight:600;padding:7px 10px;border-radius:6px;background:#1E6B4A;color:#fff!important;text-decoration:none}}
-.cs-btn.alt{{background:transparent;color:#1E6B4A!important;border:1px solid #1E6B4A}}
+.cs-btn{{display:inline-block;font-size:13.5px;font-weight:600;padding:6px 11px;border-radius:99px;background:transparent;color:#8F4422!important;border:1.5px solid #8F4422;text-decoration:none}}
+.cs-btn.alt{{border-width:1px;font-weight:500}}
 .cs-how{{max-width:760px;font-size:16px;line-height:1.55}}
 </style>
 <h1>{title}</h1>
-<p class="cs-intro">One page for each country. Each sheet says, in plain words, what the law of the worker's own country promises before departure and while abroad, lists free help with checked phone numbers, and summarises court decisions that helped workers. Clinics, unions, embassies and families can print them or send them on WhatsApp.</p>
+<p class="cs-intro">One page for each country. Each sheet says, in plain words, what the law of the worker's own country promises before departure and while abroad, lists free help with checked phone numbers, and summarises court decisions that helped workers. Read them here, print them, or send them on WhatsApp.</p>
 <ul class="cs-grid">{"".join(cards)}</ul>
 <div class="cs-how">
 <h2>Where the content comes from</h2>
@@ -313,8 +435,14 @@ def i18n_block():
     # Indonesian strings for the download page, added to the site switch (assets/lang.js).
     d = {
         'Country sheets to print and share': 'Lembar negara untuk dicetak dan dibagikan',
-        "One page for each country. Each sheet says, in plain words, what the law of the worker's own country promises before departure and while abroad, lists free help with checked phone numbers, and summarises court decisions that helped workers. Clinics, unions, embassies and families can print them or send them on WhatsApp.":
-            'Satu halaman untuk setiap negara. Setiap lembar menjelaskan dengan bahasa sederhana apa yang dijanjikan hukum negara asal pekerja sebelum keberangkatan dan selama di luar negeri, mencantumkan bantuan gratis dengan nomor telepon yang telah diperiksa, serta meringkas putusan pengadilan yang membantu pekerja. Klinik hukum, serikat pekerja, perwakilan, dan keluarga dapat mencetaknya atau mengirimkannya melalui WhatsApp.',
+        "One page for each country. Each sheet says, in plain words, what the law of the worker's own country promises before departure and while abroad, lists free help with checked phone numbers, and summarises court decisions that helped workers. Read them here, print them, or send them on WhatsApp.":
+            'Satu halaman untuk setiap negara. Setiap lembar menjelaskan dengan bahasa sederhana apa yang dijanjikan hukum negara asal pekerja sebelum keberangkatan dan selama di luar negeri, mencantumkan bantuan gratis dengan nomor telepon yang telah diperiksa, serta meringkas putusan pengadilan yang membantu pekerja. Baca di sini, cetak, atau kirimkan melalui WhatsApp.',
+        'Read in English': 'Baca dalam bahasa Inggris',
+        'Country sheets:': 'Lembar negara:',
+        'one page for each country, in plain words, to read online, print or send on WhatsApp.': 'satu halaman untuk setiap negara, dengan bahasa sederhana, untuk dibaca daring, dicetak, atau dikirim melalui WhatsApp.',
+        'All sheets →': 'Semua lembar →',
+        'One page for each of eight countries of origin, in English and Indonesian: read online, download the PDF to print, or send the image on WhatsApp.': 'Satu halaman untuk masing-masing dari delapan negara asal, dalam bahasa Inggris dan Indonesia: baca daring, unduh PDF untuk dicetak, atau kirim gambarnya melalui WhatsApp.',
+        'Open the country sheets': 'Buka lembar negara',
         'Where the content comes from': 'Asal isi lembar',
         'Image for WhatsApp': 'Gambar untuk WhatsApp',
         'English · PDF': 'Bahasa Inggris · PDF',
@@ -349,12 +477,15 @@ def patch_lang():
         open(p, 'w', encoding='utf-8').write(js.replace(head, head + add, 1))
 
 
-def patch_links(today):
+def patch_links(today, done=()):
     # Lists the page in the sitemap and llms.txt and links it from Find legal help. Idempotent.
     url = 'https://theimr.org/country-sheets/'
     p = os.path.join(ROOT, 'site', 'sitemap.xml'); x = open(p, encoding='utf-8').read()
     line = f'  <url><loc>{url}</loc><lastmod>{today.isoformat()}</lastmod></url>'
-    x = re.sub(r'  <url><loc>' + re.escape(url) + r'</loc>.*?</url>\n', '', x)
+    x = re.sub(r'  <url><loc>' + re.escape(url) + r'[^<]*</loc>.*?</url>\n', '', x)
+    for cc in done:
+        for lg in LANGS:
+            line += f'\n  <url><loc>{url}{cc.lower()}-{lg}.html</loc><lastmod>{today.isoformat()}</lastmod></url>'
     open(p, 'w', encoding='utf-8').write(x.replace('</urlset>', line + '\n</urlset>'))
     p = os.path.join(ROOT, 'site', 'llms.txt'); x = open(p, encoding='utf-8').read()
     if url not in x:
@@ -369,19 +500,87 @@ def patch_links(today):
         open(p, 'w', encoding='utf-8').write(x)
 
 
+SLUGS = {'ID': ('indonesia', 'indonesia'), 'PH': ('philippines', 'filipina'), 'NP': ('nepal', 'nepal'),
+         'BD': ('bangladesh', 'bangladesh'), 'VN': ('vietnam', 'vietnam'), 'IN': ('india', 'india'),
+         'LK': ('sri-lanka', 'sri-lanka'), 'PK': ('pakistan', 'pakistan')}
+BOX_START, BOX_END = '<!-- country-sheet-box -->', '<!-- /country-sheet-box -->'
+
+
+def put_box(path, anchor_re, box):
+    # Puts (or replaces) a marked box right after the first match of anchor_re. Idempotent.
+    if not os.path.exists(path):
+        return False
+    x = open(path, encoding='utf-8').read()
+    x = re.sub(re.escape(BOX_START) + '.*?' + re.escape(BOX_END), '', x, flags=re.S)
+    m = re.search(anchor_re, x, flags=re.S)
+    if not m:
+        print('no anchor in', path); return False
+    x = x[:m.end()] + BOX_START + box + BOX_END + x[m.end():]
+    open(path, 'w', encoding='utf-8').write(x)
+    return True
+
+
+BOX_CSS = ('border:1px solid #DCCDB4;background:#F2EADB;border-radius:8px;padding:12px 16px;margin:14px 0 18px;'
+           'font-size:16px;line-height:1.5')
+
+
+def patch_country_pages(done):
+    # Country pages (/countries/<slug>/ and /id/negara/<slug>/): a box with the sheet to read or download.
+    for cc in done:
+        en, idn = SLUGS[cc]
+        box = (f'<p class="cs-box" data-pn-skip style="{BOX_CSS}"><b>One-page sheet for workers going abroad from {esc(COUNTRY_NAMES[cc][0])}:</b> '
+               f'<a href="/country-sheets/{cc.lower()}-en.html">read online</a> · '
+               f'<a href="/country-sheets/{cc.lower()}-en.pdf" download>PDF</a> · '
+               f'<a href="/country-sheets/{cc.lower()}-id.html" lang="id">Bahasa Indonesia</a></p>')
+        put_box(os.path.join(ROOT, 'site', 'countries', en, 'index.html'), r'<h1 class="g-h1">.*?</h1>', box)
+        box = (f'<p class="cs-box" data-pn-skip style="{BOX_CSS}"><b>Lembar satu halaman untuk pekerja dari {esc(COUNTRY_NAMES[cc][1])} yang akan ke luar negeri:</b> '
+               f'<a href="/country-sheets/{cc.lower()}-id.html">baca daring</a> · '
+               f'<a href="/country-sheets/{cc.lower()}-id.pdf" download>PDF</a> · '
+               f'<a href="/country-sheets/{cc.lower()}-en.html" lang="en">English</a></p>')
+        put_box(os.path.join(ROOT, 'site', 'id', 'negara', idn, 'index.html'), r'<h1 class="g-h1">.*?</h1>', box)
+
+
+def sheet_list(done, lang='en'):
+    items = []
+    for cc in [c for c in ORDER if c in done]:
+        nm = COUNTRY_NAMES[cc][0].replace('the ', '')
+        items.append(f'<li><b>{esc(nm)}</b>: <a href="/country-sheets/{cc.lower()}-en.html">English</a> '
+                     f'(<a href="/country-sheets/{cc.lower()}-en.pdf" download>PDF</a>) · '
+                     f'<a href="/country-sheets/{cc.lower()}-id.html" lang="id">Bahasa Indonesia</a> '
+                     f'(<a href="/country-sheets/{cc.lower()}-id.pdf" download>PDF</a>)</li>')
+    return '<ul class="cs-list" data-noi18n style="display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:2px 24px;margin:8px 0 12px;padding-left:20px;line-height:1.7">' + ''.join(items) + '</ul>'
+
+
+def patch_hubs(done):
+    # Countries of Origin page and the Materials page: the list of sheets, to read online or download.
+    p = os.path.join(ROOT, 'site', 'countries-of-origin', 'index.html')
+    box = (f'<div class="cs-box" data-pn-skip style="{BOX_CSS}"><b>Country sheets:</b> one page for each country, '
+           f'in plain words, to read online, print or send on WhatsApp. <a href="/country-sheets/">All sheets →</a>'
+           + sheet_list(done) + '</div>')
+    put_box(p, r'<h1 class="g-h1">.*?</h1>', box)
+    p = os.path.join(ROOT, 'site', 'materials', 'index.html')
+    if os.path.exists(p):
+        x = open(p, encoding='utf-8').read()
+        x = x.replace('<!-- country-sheets-link -->', '')
+        x = x.replace('<p>One page for each of eight countries of origin, in English and Indonesian, as a PDF to print and as an image for phones.</p>',
+                      '<p>One page for each of eight countries of origin, in English and Indonesian: read online, download the PDF to print, or send the image on WhatsApp.</p>')
+        open(p, 'w', encoding='utf-8').write(x)
+        put_box(p, r'<section class="gp-sec" id="country-sheets">.*?</p>\s*<h2>Country sheets</h2>\s*<p>.*?</p>',
+                sheet_list(done) + '<p><a class="gp-btn" href="/country-sheets/">Open the country sheets</a></p>')
+
+
 def main():
     want = [a.upper() for a in sys.argv[1:]] or ORDER
     today = datetime.date.today()
-    hills = open(os.path.join(HERE, 'hills.svg'), encoding='utf-8').read()
-    hills = hills.replace('preserveAspectRatio="xMinYMax slice"', 'preserveAspectRatio="xMidYMax slice"')
     data = {
         'codings': read_csv('data', 'countries-of-origin', 'codings.csv'),
         'protection': read_csv('data', 'countries-of-origin', 'protection.csv'),
         'laws': read_csv('data', 'countries-of-origin', 'laws-policies.csv'),
+        'instruments': read_csv('data', 'countries-of-origin', 'instruments.csv'),
         'decisions': read_csv('data', 'court-decisions', 'decisions.csv'),
         'places': load_places()['places'],
-        'hills': hills,
     }
+    css = open(os.path.join(HERE, 'sheet.css'), encoding='utf-8').read()
     os.makedirs(WORK, exist_ok=True); os.makedirs(OUT, exist_ok=True)
     jobs = []
     for cc in want:
@@ -389,13 +588,18 @@ def main():
             name = f'{cc.lower()}-{lg}'
             with open(os.path.join(WORK, name + '.html'), 'w', encoding='utf-8') as f:
                 f.write(sheet(cc, lg, data, today))
+            with open(os.path.join(OUT, name + '.html'), 'w', encoding='utf-8') as f:
+                f.write(web_page(cc, lg, data, today, css))
             jobs.append(name)
-    subprocess.run(['node', os.path.join(HERE, 'render.js'), WORK, OUT, *jobs], check=True)
-    done = sorted({f.split('-')[0].upper() for f in os.listdir(OUT) if f.endswith('-en.pdf')})
+    if os.environ.get('NO_RENDER') != '1':
+        subprocess.run(['node', os.path.join(HERE, 'render.js'), WORK, OUT, *jobs], check=True)
+    done = [c for c in ORDER if os.path.exists(os.path.join(OUT, c.lower() + '-en.pdf'))]
     with open(os.path.join(OUT, 'index.html'), 'w', encoding='utf-8') as f:
         f.write(index_page(done, today))
     patch_lang()
-    patch_links(today)
+    patch_links(today, done)
+    patch_country_pages(done)
+    patch_hubs(done)
     print('sheets:', ', '.join(jobs))
 
 
