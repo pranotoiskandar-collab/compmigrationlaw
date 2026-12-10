@@ -102,3 +102,4 @@
 /* Site page (read online), wider screens: same sheet, natural height. */
 .cs.web .page{height:auto;overflow:visible;width:auto;max-width:860px;margin:0 auto;border:1px solid var(--rule);border-radius:6px}
 .cs.web .mast{padding-right:30px}
+.cs.web .v0 .lv{color:#5B5446}

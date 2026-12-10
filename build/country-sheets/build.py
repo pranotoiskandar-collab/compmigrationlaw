@@ -548,7 +548,7 @@ def sheet_list(done, lang='en'):
                      f'(<a href="/country-sheets/{cc.lower()}-en.pdf" download>PDF</a>) · '
                      f'<a href="/country-sheets/{cc.lower()}-id.html" lang="id">Bahasa Indonesia</a> '
                      f'(<a href="/country-sheets/{cc.lower()}-id.pdf" download>PDF</a>)</li>')
-    return '<ul class="cs-list" data-noi18n style="display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:2px 24px;margin:8px 0 12px;padding-left:20px;line-height:1.7">' + ''.join(items) + '</ul>'
+    return '<ul class="cs-list" data-noi18n style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:2px 24px;margin:8px 0 12px;padding-left:20px;line-height:1.7">' + ''.join(items) + '</ul>'
 
 
 def patch_hubs(done):
