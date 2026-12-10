@@ -415,9 +415,10 @@ COUNTRIES = {
          "office": {"zh": "泰國貿易經濟辦事處", "id": "Kantor Dagang dan Ekonomi Thailand di Taipei", "en": "Thailand Trade and Economic Office, Taipei"},
          "link": {"zh": "https://theimr.org/countries-of-origin/", "id": "https://theimr.org/countries-of-origin/?lang=id", "en": "https://theimr.org/countries-of-origin/"}},
     ],
-    "office_note": {"zh": "辦事處的電話與地址，會在查核官方網站後加入。",
-                    "id": "Nomor telepon dan alamat kantor akan ditambahkan setelah diperiksa dari situs resmi.",
-                    "en": "Office phone numbers and addresses will be added after checking each official website."},
+    "office_note": {"zh": "各國駐台辦事處的地址和電話，見勞動部勞動力發展署 <a href=\"https://fw.wda.gov.tw/wda-employer/home/consultation\" rel=\"noopener\">諮詢窗口</a> 頁，類別選「移工輸出國家駐臺機構」。",
+                    "id": "Alamat dan telepon kantor perwakilan setiap negara ada di halaman <a href=\"https://fw.wda.gov.tw/wda-employer/home/consultation\" rel=\"noopener\">諮詢窗口 (pusat konsultasi)</a> Workforce Development Agency; pilih kategori 移工輸出國家駐臺機構 (kantor negara asal pekerja migran).",
+                    "vi": "Địa chỉ và số điện thoại văn phòng của từng nước có trên trang <a href=\"https://fw.wda.gov.tw/wda-employer/home/consultation\" rel=\"noopener\">諮詢窗口 (đầu mối tư vấn)</a> của Cục Phát triển Lực lượng Lao động; chọn mục 移工輸出國家駐臺機構 (cơ quan đại diện các nước có lao động di trú).",
+                    "en": "Addresses and phone numbers for each country's office are on the Workforce Development Agency's <a href=\"https://fw.wda.gov.tw/wda-employer/home/consultation\" rel=\"noopener\">consultation contacts page</a>; choose the category 移工輸出國家駐臺機構 (offices of migrant workers' home countries)."},
     "office_label": {"zh": "駐台辦事處", "id": "Kantor di Taipei", "en": "Office in Taipei"},
     "corridor_label": {"zh": "IMR 路線頁", "id": "Halaman koridor IMR", "en": "IMR corridor page"},
 }
