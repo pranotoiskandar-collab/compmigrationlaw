@@ -87,7 +87,7 @@ CSS_HREF = re.compile(r'(<link\b[^>]*?\bhref=")([^"?#]+\.css)(")')
 # Pages already link favicon.ico, favicon-32.png and apple-touch-icon.png themselves; ICON_LINK points
 # every icon link at the site root and adds ?v=ICON_V, so browsers that saved the old tea-hills icon
 # fetch the new one. Change ICON_V whenever the icon files change.
-ICON_V = "boat2"
+ICON_V = "brush1"
 ICON_LINK = re.compile(r'(<link\b[^>]*?\bhref=")(?:\./|/)?(favicon\.ico|favicon-32\.png|favicon\.svg|apple-touch-icon\.png)(?:\?v=[^"]*)?(")')
 ICON_HEAD = '<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=%s">' % ICON_V
 PHONE_BAR = "#F2EADB"
