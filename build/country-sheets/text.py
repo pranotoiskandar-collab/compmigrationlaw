@@ -78,6 +78,15 @@ FEATURES = [
 ]
 
 T = {
+    'tag': ('For workers going abroad', 'Untuk pekerja ke luar negeri'),
+    'proj': ('Migration Jurisprudence from the South', 'Pandangan Hukum Migrasi dari Dunia Berkembang'),
+    'st_laws': ('laws, rules and official guidance on working abroad', 'undang-undang, peraturan, dan pedoman resmi tentang bekerja di luar negeri'),
+    'st_new': ('of these issued in 2024 or later', 'di antaranya terbit pada 2024 atau sesudahnya'),
+    'st_agree': ('agreements and MOUs with destination countries', 'perjanjian dan nota kesepahaman dengan negara tujuan'),
+    'st_dec': ('decisions of courts in {c} in our database', 'putusan pengadilan di {c} dalam basis data kami'),
+    'recent_h': ('Newest rules', 'Peraturan terbaru'),
+    'about': ('The Institute for Migrant Rights is a small team of lawyers, researchers and students. Questions or corrections: secretariat@theimr.org.',
+              'Institute for Migrant Rights adalah tim kecil yang terdiri atas ahli hukum, peneliti, dan mahasiswa. Pertanyaan atau koreksi: secretariat@theimr.org.'),
     'title': ('Working abroad from {c}', 'Bekerja di luar negeri dari {c}'),
     'sub': ('Your rights under the law of {c}, and where to get free help',
             'Hak anda menurut hukum {c}, dan tempat mencari bantuan gratis'),
@@ -102,15 +111,15 @@ T = {
     'cases_h': ('Court decisions that helped workers', 'Putusan pengadilan yang membantu pekerja'),
     'cases_note': ('Short summaries, not yet checked line by line against the full judgment.',
                    'Ringkasan singkat yang belum dicocokkan baris demi baris dengan naskah putusan.'),
-    'cases_none': ('We are still collecting court decisions from {c}.',
-                   'Kami masih menghimpun putusan pengadilan dari {c}.'),
+    'cases_none': ('We are still collecting and summarising court decisions from {c}.',
+                   'Kami masih menghimpun dan meringkas putusan pengadilan dari {c}.'),
     'qr_help': ('Help in the country where you work', 'Bantuan di negara tempat anda bekerja'),
     'qr_updates': ('New court decisions and laws, once a month, free',
                    'Putusan dan undang-undang baru, sebulan sekali, gratis'),
     'qr_more': ('More detail and sources', 'Rincian dan sumber'),
     'disclaimer': ('General information, not legal advice.', 'Informasi umum, bukan nasihat hukum.'),
-    'made': ('Made on {d} from the open data of the Institute for Migrant Rights. Free to copy and share (CC BY 4.0).',
-             'Dibuat pada {d} dari data terbuka Institute for Migrant Rights. Bebas disalin dan dibagikan (CC BY 4.0).'),
+    'made': ('Made on {d} from our open data; the counts grow every week. Free to copy and share (CC BY 4.0).',
+             'Dibuat pada {d} dari data terbuka kami; jumlahnya bertambah setiap pekan. Bebas disalin dan dibagikan (CC BY 4.0).'),
     'level_word': ('Protection', 'Perlindungan'),
 }
 
