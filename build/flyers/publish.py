@@ -41,8 +41,8 @@ INFO = {s[0]: s for s in SECTORS}
 def card(slug):
     _, en, idn, t_en, t_id, d_en, d_id = INFO[slug]
     pdf = f"/materials/flyers/files/imr-flyer-{slug}-"
-    return (f'<div class="imrfl-card"><a href="/materials/flyers/{slug}/"><img class="imrfl-en" src="{pdf}en.jpg" alt="" width="72" height="102" loading="lazy">'
-            f'<img class="imrfl-id" src="{pdf}id.jpg" alt="" width="72" height="102" loading="lazy"></a><div>'
+    return (f'<div class="imrfl-card"><a href="/materials/flyers/{slug}/"><img class="imrfl-en" src="{pdf}en.jpg" alt="Flyer: {t_en}" width="72" height="102" loading="lazy">'
+            f'<img class="imrfl-id" src="{pdf}id.jpg" alt="Selebaran: {t_id}" width="72" height="102" loading="lazy"></a><div>'
             f'<b><span class="imrfl-en">Flyer for {t_en.lower() if slug != "ngos" else "NGOs and worker groups"}</span><span class="imrfl-id">Selebaran untuk {t_id[0].lower() + t_id[1:] if slug != "ngos" else "LSM dan organisasi pekerja"}</span></b>'
             f'<small><span class="imrfl-en">{d_en}</span><span class="imrfl-id">{d_id}</span></small>'
             f'<a class="b p" href="/materials/flyers/{slug}/"><span class="imrfl-en">Read online</span><span class="imrfl-id">Baca daring</span></a>'

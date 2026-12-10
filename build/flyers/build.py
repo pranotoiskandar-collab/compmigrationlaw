@@ -219,7 +219,7 @@ def pages():
         page(f"materials/flyers/{slug}", f"Flyer for {t_en.lower() if slug != 'ngos' else 'NGOs and worker groups'}",
              strip(en["lead"])[:300], WEB_CSS + '<div class="fl" style="padding-top:56px">' + web_body(en, slug) + web_body(idn, slug) + "</div>")
         cards.append(f"""<div class="gp-card" data-pn-skip>
-<a href="/materials/flyers/{slug}/"><img class="gp-thumb fl-en" src="/materials/flyers/files/{pdf_name(slug, 'en').replace('.pdf', '.jpg')}" alt="" width="480" height="679" loading="lazy"><img class="gp-thumb fl-id" src="/materials/flyers/files/{pdf_name(slug, 'id').replace('.pdf', '.jpg')}" alt="" width="480" height="679" loading="lazy"></a>
+<a href="/materials/flyers/{slug}/"><img class="gp-thumb fl-en" src="/materials/flyers/files/{pdf_name(slug, 'en').replace('.pdf', '.jpg')}" alt="Flyer: {t_en}" width="480" height="679" loading="lazy"><img class="gp-thumb fl-id" src="/materials/flyers/files/{pdf_name(slug, 'id').replace('.pdf', '.jpg')}" alt="Selebaran: {t_id}" width="480" height="679" loading="lazy"></a>
 <h3 data-noi18n><span class="fl-en">{t_en}</span><span class="fl-id">{t_id}</span></h3>
 <p data-noi18n><span class="fl-en">{d_en}</span><span class="fl-id">{d_id}</span></p>
 <p data-noi18n><a class="gp-btn" href="/materials/flyers/{slug}/"><span class="fl-en">Read online</span><span class="fl-id">Baca daring</span></a></p>
