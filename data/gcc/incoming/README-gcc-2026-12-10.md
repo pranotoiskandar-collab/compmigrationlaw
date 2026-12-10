@@ -68,3 +68,16 @@ Script: `build/merge-incoming/decisions_gulf_2026_12_10.py`, then `patch_site_de
 - **Rounds 7-10, other courts:** DIFC Courts judgments list gives titles only (low yield); Bahrain Constitutional Court (ccb.bh) lists case numbers with PDFs only; Kuwait court and gazette search still down; Saudi judicial portals still blocked.
 
 Totals after merge: 16 new decisions; site total 12,037.
+
+## Rounds 22-31 (gaps), 10 Dec 2026
+
+Asked for more GCC crawling on the gaps: Kuwait, the northern emirates, Oman and Saudi lower-level rules, and decisions. All rows Unverified.
+
+- **Oman, 3 rows** (`laws-om-2026-12-10c.csv`, mjla.gov.om site search, 41 terms, 545 hits not yet linked): the 2026 amendment to the Social Protection Law's executive regulation (R/12/2026), a 2018 amendment to the OSH regulation, and the 2026 executive regulation of the National Records Law. The rest were already in the data, superseded (2013-2019 recruitment suspensions, MD 1/2011 on recruitment agencies) or unrelated.
+- **Saudi Arabia, 4 rows** (`laws-sa-2026-12-10b.csv`, Umm al-Qura, 60 terms): the September 2026 regulations of the Jazan, King Abdullah Economic City and Ras Al-Khair special economic zones (expatriate levy exemption, reduced Saudization) and the 2026 executive regulation of the law on real estate ownership by non-Saudis. The search API ranks by date, so older texts are hard to reach.
+- **Qatar, 8 rows** (`laws-qa-2026-12-10d.csv`, Al Meezan, 30 new terms): the political asylum law (11/2018) and its benefits decision (CD 13/2019), the health care services law that sets up mandatory health insurance (22/2021), its executive regulation and the 2023 exemption decision, the 2005 labour inspection decision, the Workers' Support and Insurance Fund's 2024 financial regulation, and the 2025 committee on an end-of-service benefit project. Al Meezan now also lists Court of Cassation rulings, but with no case number or date in the search results, so none were taken.
+- **Kuwait: nothing added.** The Ministry of Justice legislation list (moj.gov.kw, 90 texts) holds nothing new on labour or residence; pam.gov.kw still does not load.
+- **Northern emirates: nothing added.** lsda.shj.ae (Sharjah) does not load; no official legislation portal found for Ras Al Khaimah (government HR rules only), Fujairah or Umm Al Quwain; uaelegislation.gov.ae holds federal texts only.
+- **Decisions: nothing added.** 55 of the 438 unread Qatar Cassation candidates from rounds 1-3 were read; the only relevant one (220/2010, sponsorship transfer clause) is already on the site, and the rest use "kafala" in the sense of a court deposit or suretyship. The encyclopedia's bot shield then returned to blocking; ahkam.sjc.bh now returns 403.
+
+Totals after merge: Gulf laws 586 (BH 161, AE 140, QA 101, OM 88, SA 86, KW 10).
