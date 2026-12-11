@@ -604,7 +604,7 @@ Some coders also code extra items outside these samples. Those are scored separa
 3. If you have already seen IMR's answer for an item, write `seen` in the notes, still give your own answer, and go on. IMR will leave that item out.
 4. Use official sources first. If you use a secondary source, name it in the notes.
 5. Follow this codebook. You may answer `unclear` in any answer column when the codebook and the sources do not settle the answer. Always say why in the notes. An honest `unclear` is better than a guess.
-6. For law questions (2/1/0), code the law as it stood on IMR's coding date. The worksheet shows that date for each row. If a row shows none, use 20 November 2026.
+6. For law questions (2/1/0), code the law as it stood on IMR's coding date. If the worksheet shows IMR's coding date for a row, use it. Otherwise use 20 November 2026.
 7. Fill in every answer column of a row before you leave it.
 8. Choose answers from the drop-down lists. Do not type your own words in those cells.
 9. Write the page or paragraph you relied on, and roughly how many minutes the row took.
