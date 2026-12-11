@@ -32,12 +32,12 @@ STRINGS = {
     "Alumni": "Alumni",
     "People who have worked with IMR since 2007: former staff, interns and visiting students from law schools, and volunteers. We thank them all.":
         "Mereka yang pernah bekerja bersama IMR sejak 2007: mantan staf, peserta magang dan mahasiswa tamu dari berbagai fakultas hukum, serta para relawan. Kami berterima kasih kepada mereka semua.",
-    "Listed below are some of those who have worked or interned with us. Others include law students from Cornell, Columbia, Duke and Oxford.":
-        "Berikut sebagian dari mereka yang pernah bekerja atau magang bersama kami. Selain mereka, ada pula mahasiswa hukum dari Cornell, Columbia, Duke, dan Oxford.",
+    "Listed below are some of those who have worked or interned with us. Others include law students from Cornell, Duke and Oxford.":
+        "Berikut sebagian dari mereka yang pernah bekerja atau magang bersama kami. Selain mereka, ada pula mahasiswa hukum dari Cornell, Duke, dan Oxford.",
     "This list is not complete yet. If you worked, studied or volunteered with us and would like to be listed, or would like a correction, write to":
         "Daftar ini belum lengkap. Jika anda pernah bekerja, belajar, atau menjadi relawan bersama kami dan ingin dicantumkan, atau ingin mengusulkan koreksi, silakan tulis ke",
-    "We have hosted law students from Cornell, Columbia, Duke and Oxford, among others, as well as students from universities in Australia and Indonesia.":
-        "Kami pernah menerima mahasiswa hukum dari, antara lain, Cornell, Columbia, Duke, dan Oxford, serta mahasiswa dari berbagai universitas di Australia dan Indonesia.",
+    "We have hosted law students from Cornell, Duke and Oxford, among others, as well as students from universities in Australia and Indonesia.":
+        "Kami pernah menerima mahasiswa hukum dari, antara lain, Cornell, Duke, dan Oxford, serta mahasiswa dari berbagai universitas di Australia dan Indonesia.",
     "Meet our alumni →": "Kenali alumni kami →",
     "Alumni: people who have worked with IMR ↓": "Alumni: mereka yang pernah bekerja bersama IMR ↓",
 }
@@ -83,7 +83,7 @@ def main():
             '<div style="max-width: 1120px; margin: 0 auto; padding: 0 24px">',
             H2.format("Alumni"),
             '<p style="margin: 20px 0 0; max-width: 760px; font-size: 18px; color: #2E493D">People who have worked with IMR since 2007: former staff, interns and visiting students from law schools, and volunteers. We thank them all.</p>',
-            '<p style="margin: 10px 0 0; max-width: 760px; font-size: 17px; color: #2E493D">Listed below are some of those who have worked or interned with us. Others include law students from Cornell, Columbia, Duke and Oxford.</p>']
+            '<p style="margin: 10px 0 0; max-width: 760px; font-size: 17px; color: #2E493D">Listed below are some of those who have worked or interned with us. Others include law students from Cornell, Duke and Oxford.</p>']
     for key, label, _ in GROUPS:
         group = [r for r in rows if r["group"].strip() == key]
         if not group:
