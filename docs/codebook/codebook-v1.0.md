@@ -350,6 +350,7 @@ Rules for `sector`:
 4. If the case is about work but the sources name no sector, write `work, sector not specified`.
 5. If the case is not about work at all (for example citizenship, or an immigration offence), write `not specified`.
 6. Do not add places or schemes in brackets.
+7. On a worksheet with a drop-down list: choose `other` and write the sector in the notes; if several sectors fit, choose the main one and name the others in the notes.
 
 Note: older rows hold about 90 different phrases, some with details in brackets. Group them before using `sector` in a statistical analysis, and publish the grouping. Most `sector` cells in candidate rows were machine-coded.
 
