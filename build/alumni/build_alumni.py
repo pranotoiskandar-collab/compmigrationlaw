@@ -25,6 +25,7 @@ ROLE_ID = {
     "Volunteer": "Relawan",
     "Research assistant": "Asisten peneliti",
     "Volunteer researcher": "Peneliti relawan",
+    "Research and publications; Executive Assistant Editor, Indonesian Journal of International & Comparative Law": "Riset dan publikasi; Asisten Editor Eksekutif, Indonesian Journal of International & Comparative Law",
 }
 STRINGS = {
     "Alumni": "Alumni",
