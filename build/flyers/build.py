@@ -57,8 +57,8 @@ ORG = "Institute for Migrant Rights"
 PROJ = {"en": "Migration Jurisprudence from the South", "id": "Pandangan Hukum Migrasi dari Dunia Berkembang"}
 CAP = {"en": "Ship relief at Borobudur, 9th century. Print, 1899 · Rijksmuseum, CC0",
        "id": "Relief kapal di Borobudur, abad ke-9. Cetakan, 1899 · Rijksmuseum, CC0"}
-FOOT = {"en": "Institute for Migrant Rights · Cianjur, West Java, Indonesia · theimr.org · secretariat@theimr.org",
-        "id": "Institute for Migrant Rights · Cianjur, Jawa Barat · theimr.org · secretariat@theimr.org"}
+FOOT = {"en": "Institute for Migrant Rights · Cianjur, West Java, Indonesia · Taipei, Taiwan · theimr.org · secretariat@theimr.org",
+        "id": "Institute for Migrant Rights · Cianjur, Jawa Barat · Taipei, Taiwan · theimr.org · secretariat@theimr.org"}
 CSS = (HERE / "flyer.css").read_text(encoding="utf-8")
 CSS_ID = (HERE / "flyer-id.css").read_text(encoding="utf-8")
 LOGO = '<img class="boat" src="../assets/logo-b.png" alt="IMR">'

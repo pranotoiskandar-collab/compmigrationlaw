@@ -63,6 +63,7 @@ BODY = CSS + """
 <p class="kick"><a href="/support/" style="color:inherit">Support us</a> · Volunteer</p>
 <h1 style="margin: 16px 0 0; font-weight: 400; font-size: 54px; line-height: 1.1">Work with us</h1>
 <p class="lede" style="margin: 18px 0 0">IMR is a small team. Volunteers help us collect, check and translate migration law so that migrant workers and the people who help them can use it. Tell us what you can do, and we will reply with a first task that fits.</p>
+<p style="margin: 12px 0 0">We have hosted law students from Cornell, Duke and Oxford, among others, as well as students from universities in Australia and Indonesia. <a href="/people.html#alumni">Meet our alumni →</a></p>
 
 <h2>Four ways to help</h2>
 <ul class="lvls">
