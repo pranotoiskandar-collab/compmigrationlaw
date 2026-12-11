@@ -22,6 +22,8 @@ https://www.theimr.org/press/*  https://press.theimr.org/:splat  301!
 # already go to https://theimr.org through Netlify's domain settings.
 /members         /people.html  301
 /members/*       /people.html  301
+/alumni.html     /people.html#alumni  301
+/alumni          /people.html#alumni  301
 /blank-page      /             301
 /home            /             301
 /publications/   /publications.html  301
