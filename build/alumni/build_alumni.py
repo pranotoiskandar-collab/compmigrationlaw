@@ -32,6 +32,8 @@ STRINGS = {
     "Alumni · Institute for Migrant Rights": "Alumni · Institute for Migrant Rights",
     "People who have worked with IMR since 2007: former staff, interns and visiting students from law schools, and volunteers. We thank them all.":
         "Mereka yang pernah bekerja bersama IMR sejak 2007: mantan staf, peserta magang dan mahasiswa tamu dari berbagai fakultas hukum, serta para relawan. Kami berterima kasih kepada mereka semua.",
+    "Listed below are some of those who have worked or interned with us. Others include law students from Cornell, Columbia and Duke.":
+        "Berikut sebagian dari mereka yang pernah bekerja atau magang bersama kami. Selain mereka, ada pula mahasiswa hukum dari Cornell, Columbia, dan Duke.",
     "Current people →": "Orang-orang kami saat ini →",
     "Did you work with IMR?": "Pernah bekerja bersama IMR?",
     "This list is not complete yet. If you worked, studied or volunteered with us and would like to be listed, or would like a correction, write to":
@@ -91,6 +93,7 @@ def main():
             "<p style=\"margin: 0; font-family: 'Figtree', sans-serif; font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase; color: #1E6B4A\"><a href=\"people.html\" style=\"color: #1E6B4A; text-decoration: none\">People</a></p>",
             '<h1 style="margin: 16px 0 0; font-weight: 400; font-size: 54px; line-height: 1.1">Alumni</h1>',
             '<p style="margin: 18px 0 0; font-size: 19px; color: #2E493D">People who have worked with IMR since 2007: former staff, interns and visiting students from law schools, and volunteers. We thank them all.</p>',
+            '<p style="margin: 12px 0 0; font-size: 17px; color: #2E493D">Listed below are some of those who have worked or interned with us. Others include law students from Cornell, Columbia and Duke.</p>',
             "<p style=\"margin: 14px 0 0; font-family: 'Figtree', sans-serif; font-size: 16px; font-weight: 600\"><a href=\"people.html\">Current people →</a></p>",
             '</div>', '</section>', '']
     for key, label, _ in GROUPS:
