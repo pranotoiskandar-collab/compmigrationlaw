@@ -52,9 +52,9 @@ PAGES = {
         "Publications of the Institute for Migrant Rights (IMR): the Indonesian Journal of "
         "International & Comparative Law (IJICL) and IMR Press books on international law."),
     "contact.html": (
-        "Contact the Institute for Migrant Rights (IMR), Cianjur",
-        "Contact the Institute for Migrant Rights (IMR) in Cianjur, West Java, Indonesia: email, "
-        "telephone and postal address."),
+        "Contact IMR: Cianjur, Indonesia and Taipei, Taiwan",
+        "Contact the Institute for Migrant Rights (IMR) in Cianjur, West Java, Indonesia, and "
+        "Taipei, Taiwan: email and postal addresses."),
     "people.html": (
         "People · Institute for Migrant Rights (IMR), Indonesia",
         None),
