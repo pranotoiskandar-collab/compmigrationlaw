@@ -36,6 +36,9 @@ STRINGS = {
         "Berikut sebagian dari mereka yang pernah bekerja atau magang bersama kami. Selain mereka, ada pula mahasiswa hukum dari Cornell, Columbia, dan Duke.",
     "This list is not complete yet. If you worked, studied or volunteered with us and would like to be listed, or would like a correction, write to":
         "Daftar ini belum lengkap. Jika anda pernah bekerja, belajar, atau menjadi relawan bersama kami dan ingin dicantumkan, atau ingin mengusulkan koreksi, silakan tulis ke",
+    "We have hosted law students from Cornell, Columbia and Duke, among others, as well as students from universities in Australia and Indonesia.":
+        "Kami pernah menerima mahasiswa hukum dari, antara lain, Cornell, Columbia, dan Duke, serta mahasiswa dari berbagai universitas di Australia dan Indonesia.",
+    "Meet our alumni →": "Kenali alumni kami →",
     "Alumni: people who have worked with IMR ↓": "Alumni: mereka yang pernah bekerja bersama IMR ↓",
 }
 for _, en, idn in GROUPS:
