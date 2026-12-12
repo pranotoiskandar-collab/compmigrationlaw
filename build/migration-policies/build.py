@@ -37,6 +37,7 @@ REGIONS = [("international", "Regional bodies", "Badan kawasan"),
            ("south-asia", "South Asia", "Asia Selatan"),
            ("southeast-asia", "Southeast Asia", "Asia Tenggara"),
            ("east-asia", "East Asia", "Asia Timur"),
+           ("central-asia", "Central Asia", "Asia Tengah"),
            ("pacific", "Pacific", "Pasifik"),
            ("americas", "Americas", "Amerika")]
 

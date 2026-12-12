@@ -30,7 +30,10 @@ Round 1 (11 Dec 2026) used the UN ESCWA database *Migration Policies in the Arab
 Region* (migrationpolicy.unescwa.org) for the Arab states, and web searches limited
 to official domains elsewhere. Rounds 2 and 3 (12 Dec 2026) went back to the gaps
 from round 1 and added Eswatini, Zambia, Mexico, Vanuatu, Papua New Guinea and a
-newer Cambodian plan; each link was opened in a browser. Gulf rows are described
+newer Cambodian plan; each link was opened in a browser. Rounds 4 and 5 (12 Dec 2026, afternoon) added
+Japan's 17 Memoranda of Cooperation on Specified Skilled Workers (from the
+Immigration Services Agency list) and diaspora and reintegration policies (Kenya,
+Zambia, Malawi, Sri Lanka). Gulf rows are described
 neutrally.
 
 ## How to add rows
