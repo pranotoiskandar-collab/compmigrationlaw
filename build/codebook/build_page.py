@@ -1,5 +1,6 @@
 """Build the public codebook page, site/codebook/index.html, from
-docs/codebook/codebook-v1.0.md (the source of truth).
+docs/codebook/codebook-v1.1.md (the source of truth; older versions stay
+unchanged beside it).
 
     python3 build/codebook/build_page.py
 
@@ -13,13 +14,13 @@ import pathlib
 import re
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
-SRC = ROOT / "docs/codebook/codebook-v1.0.md"
+SRC = ROOT / "docs/codebook/codebook-v1.1.md"
 SHELL = ROOT / "site/data-quality/index.html"
 OUT = ROOT / "site/codebook/index.html"
 
-TITLE = "IMR Codebook, version 1.0"
+TITLE = "IMR Codebook, version 1.1"
 DESC = ("What every column in IMR's Court Decisions and Migrant Domestic Workers databases means, "
-        "which codes are allowed and how to choose between them, in plain words. Version 1.0, 11 December 2026.")
+        "which codes are allowed and how to choose between them, in plain words. Version 1.1, 12 December 2026.")
 
 
 def inline(t):
@@ -124,7 +125,7 @@ main = f"""<main id="codebook" data-noi18n>
 <div style="max-width: 760px; margin: 0 auto; padding: 0 24px; text-align: center">
 <p style="margin: 0; font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase; color: #1E6B4A">Data quality and method</p>
 <h1 style="margin: 16px 0 0; font-weight: 400; font-size: 54px; line-height: 1.1">{TITLE}</h1>
-<p style="margin: 20px 0 0; color: #2E493D">Court Decisions and Migrant Domestic Workers databases. 11 December 2026. Also on GitHub as <a href="https://github.com/pranotoiskandar-collab/compmigrationlaw/blob/main/docs/codebook/codebook-v1.0.md">docs/codebook/codebook-v1.0.md</a>.</p>
+<p style="margin: 20px 0 0; color: #2E493D">Court Decisions and Migrant Domestic Workers databases. 12 December 2026. Also on GitHub as <a href="https://github.com/pranotoiskandar-collab/compmigrationlaw/blob/main/docs/codebook/codebook-v1.1.md">docs/codebook/codebook-v1.1.md</a>.</p>
 </div></section>
 <section style="padding: 0 0 72px"><div style="max-width: 860px; margin: 0 auto; padding: 0 24px">
 {toc_html}
