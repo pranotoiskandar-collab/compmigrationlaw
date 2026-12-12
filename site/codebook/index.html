@@ -1,0 +1,485 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IMR Codebook, version 1.0 · Institute for Migrant Rights</title>
+<meta name="description" content="What every column in IMR&#x27;s Court Decisions and Migrant Domestic Workers databases means, which codes are allowed and how to choose between them, in plain words. Version 1.0, 11 December 2026.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#1E6B4A}a:hover{color:#134A33}
+</style>
+<link rel="canonical" href="https://theimr.org/codebook/">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Institute for Migrant Rights">
+<meta property="og:title" content="IMR Codebook, version 1.0 · Institute for Migrant Rights">
+<meta property="og:description" content="What every column in IMR&#x27;s Court Decisions and Migrant Domestic Workers databases means, which codes are allowed and how to choose between them, in plain words. Version 1.0, 11 December 2026.">
+<meta property="og:url" content="https://theimr.org/codebook/">
+<meta property="og:image" content="https://theimr.org/images/rice-fields-cianjur-1975.jpg">
+<style>
+.nav details{position:relative}
+.nav summary{cursor:pointer;padding:10px 0;list-style:none;color:#172D24;font-weight:600}
+.nav summary::-webkit-details-marker{display:none}
+.nav summary::after{content:" \25BE";font-size:11px}
+.nav .menu{position:absolute;right:0;top:100%;z-index:5;min-width:230px;background:#DCE8E1;border:1px solid #B2C7BC;padding:6px 0}
+.nav .menu a{display:block;padding:8px 16px;color:#172D24;text-decoration:none}
+.nav .menu a:hover{color:#1E6B4A}
+@media (max-width:640px){.nav .menu{right:auto;left:0}}
+</style>
+<link rel="stylesheet" href="/assets/notebook.css">
+<link rel="stylesheet" href="/assets/editorial.css">
+<meta name="twitter:card" content="summary_large_image">
+<!-- imr-analytics -->
+<script data-goatcounter="https://theimr.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script src="/assets/imr-events.js" defer></script>
+<style>body{font-variant-numeric:tabular-nums}</style>
+<style>
+#codebook h2{font-weight:500;font-size:34px;line-height:1.2;margin:56px 0 12px;padding-top:28px;border-top:1px solid #B2C7BC}
+#codebook h3{font-weight:600;font-size:22px;margin:36px 0 8px}
+#codebook code{font-size:.88em;background:#DCE8E1;padding:1px 5px;border-radius:3px}
+#codebook .cb-scroll{overflow-x:auto;margin:16px 0}
+#codebook table{border-collapse:collapse;font-size:16px;line-height:1.5;width:100%}
+#codebook th,#codebook td{border:1px solid #B2C7BC;padding:8px 10px;text-align:left;vertical-align:top}
+#codebook th{background:#DCE8E1;font-weight:600}
+#codebook li{margin:4px 0}
+</style>
+</head>
+<body>
+<div style="background: #E5EEE8; color: #172D24; font-family: 'Figtree', system-ui, sans-serif; font-size: 19px; line-height: 1.65">
+
+<nav class="imr-bentham" aria-label="Jeremy Bentham" style="background:#172D24;color:#D8E5DE;font-family:'Figtree',system-ui,sans-serif;font-size:14px;line-height:1.4"><div style="max-width:1120px;margin:0 auto;padding:7px 24px;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px"><q class="imr-bq" style="font-style:italic">Every man his own lawyer!</q><q class="imr-bq" style="font-style:italic" hidden>Whatever is not in the code of laws, ought not to be law.</q><a href="/databases/#bentham" style="color:#9CC9B2;text-underline-offset:3px">Jeremy Bentham, Legislator of the World</a><button type="button" class="imr-bnext" style="margin-left:auto;background:none;border:0;padding:0;color:#9CC9B2;font:inherit;font-size:13px;cursor:pointer;text-decoration:underline;text-underline-offset:3px">Another maxim</button></div></nav>
+<script>(function(){var b=document.currentScript.previousElementSibling,q=b.querySelectorAll(".imr-bq"),i=0;function sw(){q[i].hidden=true;i=(i+1)%q.length;q[i].hidden=false;}b.querySelector(".imr-bnext").addEventListener("click",sw);if(!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches))setInterval(function(){if(!b.matches(":hover"))sw();},12000);})();</script>
+<header class="ed-mast">
+<div class="ed-in">
+<a class="ed-brand" href="/"><i>IMR</i><span><b>Institute for Migrant Rights</b><small>Migration Jurisprudence from the South</small></span></a>
+<button type="button" class="ed-burger" aria-expanded="false" aria-label="Menu" onclick="var h=this.closest('header');var o=h.classList.toggle('ed-open');this.setAttribute('aria-expanded',o)"><span aria-hidden="true"></span>Menu</button>
+<div class="ed-navrow">
+<nav aria-label="Main" class="nav">
+<details data-imr-nav="clinic">
+<summary>Legal Clinic</summary>
+<div class="menu" style="left:0;right:auto;max-height:80vh;overflow-y:auto;min-width:290px">
+<a href="/legal-clinic/" style="font-weight:600">Prepare a rights communication</a>
+<a href="/legal-clinic/trafficking-check/">Could this be trafficking? Self-check</a>
+<a href="/legal-clinic/how-we-work/">How the Clinic works</a>
+<a href="/legal-help/">Find free legal help</a>
+<a href="/rights-checklist/">Know your rights before you go</a>
+<span style="display:block;padding:12px 16px 2px;font:500 11px 'Figtree',monospace;letter-spacing:.12em;text-transform:uppercase;color:#3D5A4D">Arguments that work</span>
+<a href="/legal-clinic/what-works/">What works where</a>
+<a href="/court-decisions/#argument">Arguments courts accepted or rejected</a>
+<a href="/court-decisions/#compare">Compare courts and countries</a>
+<span style="display:block;padding:12px 16px 2px;font:500 11px 'Figtree',monospace;letter-spacing:.12em;text-transform:uppercase;color:#3D5A4D">Where to take a case</span>
+<a href="/gcc/mechanisms/">Gulf States</a>
+<a href="/east-asia/mechanisms/">East Asia</a>
+<span style="display:block;padding:12px 16px 2px;font:500 11px 'Figtree',monospace;letter-spacing:.12em;text-transform:uppercase;color:#3D5A4D">From research to practice</span>
+<a href="/gcc/#help">Gulf States</a>
+<a href="/east-asia/#help">East Asia</a>
+<a href="/southeast-asia/#help">Southeast Asia</a>
+<a href="/countries-of-origin/#help">Countries of Origin</a>
+<a href="/domestic-workers/#help">Migrant Domestic Workers</a>
+<a href="/government-hate-speech/elections/#help">Elections and non-citizens</a>
+<a href="/government-hate-speech/#report">Report official hate speech</a>
+</div>
+</details>
+<details data-imr-nav="mjs">
+<summary>Migration Jurisprudence from the South</summary>
+<div class="menu" style="max-height:80vh;overflow-y:auto">
+<a href="/databases/" style="font-weight:600">Overview</a>
+<span style="display:block;padding:12px 16px 2px;font:500 11px 'Figtree',monospace;letter-spacing:.12em;text-transform:uppercase;color:#3D5A4D">Law across tiers</span>
+<a href="/migration-law/">Migration Law Atlas</a>
+<a href="/migration-law/?lens=farm" style="padding-left:28px">Farmworker law view</a>
+<span style="display:block;padding:12px 16px 2px;font:500 11px 'Figtree',monospace;letter-spacing:.12em;text-transform:uppercase;color:#3D5A4D">Destination states</span>
+<a href="/gcc/">Gulf States</a>
+<a href="/east-asia/">East Asia</a>
+<a href="/southeast-asia/">Southeast Asia</a>
+<span style="display:block;padding:12px 16px 2px;font:500 11px 'Figtree',monospace;letter-spacing:.12em;text-transform:uppercase;color:#3D5A4D">Origin states</span>
+<a href="/countries-of-origin/">Countries of Origin</a>
+<span style="display:block;padding:12px 16px 2px;font:500 11px 'Figtree',monospace;letter-spacing:.12em;text-transform:uppercase;color:#3D5A4D">Themes</span>
+<a href="/domestic-workers/">Migrant Domestic Workers</a>
+<a href="/government-hate-speech/">Government Hate Speech</a>
+<span style="display:block;padding:12px 16px 2px;font:500 11px 'Figtree',monospace;letter-spacing:.12em;text-transform:uppercase;color:#3D5A4D">Courts</span>
+<a href="/court-decisions/">Court Decisions</a>
+<a href="/court-decisions/highlights/" style="padding-left:28px">Case of the month</a>
+<span style="display:block;padding:12px 16px 2px;font:500 11px 'Figtree',monospace;letter-spacing:.12em;text-transform:uppercase;color:#3D5A4D">Tools</span>
+<a href="/ratifications/">Ratification tracker</a>
+<a href="/research/">Saved searches and reading list</a>
+</div>
+</details>
+<a href="/publications.html" style="color: #172D24; text-decoration: none; padding: 10px 0">Publications</a>
+<a href="/people.html" style="color: #172D24; text-decoration: none; padding: 10px 0">People</a>
+<a href="/volunteer/" style="color: #172D24; text-decoration: none; padding: 10px 0">Volunteer</a>
+<a href="/contact.html" style="color: #172D24; text-decoration: none; padding: 10px 0">Contact</a>
+<a class="cta-clinic" href="/legal-clinic/">Submit a rights communication</a>
+</nav>
+</div>
+</div>
+</header>
+<main id="codebook" data-noi18n>
+<section style="padding: 88px 0 24px">
+<div style="max-width: 760px; margin: 0 auto; padding: 0 24px; text-align: center">
+<p style="margin: 0; font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase; color: #1E6B4A">Data quality and method</p>
+<h1 style="margin: 16px 0 0; font-weight: 400; font-size: 54px; line-height: 1.1">IMR Codebook, version 1.0</h1>
+<p style="margin: 20px 0 0; color: #2E493D">Court Decisions and Migrant Domestic Workers databases. 11 December 2026. Also on GitHub as <a href="https://github.com/pranotoiskandar-collab/compmigrationlaw/blob/main/docs/codebook/codebook-v1.0.md">docs/codebook/codebook-v1.0.md</a>.</p>
+</div></section>
+<section style="padding: 0 0 72px"><div style="max-width: 860px; margin: 0 auto; padding: 0 24px">
+<nav aria-label="On this page" style="margin:0 0 8px"><p style="margin:0;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#3D5A4D">On this page</p><ul style="margin:8px 0 24px;padding-left:22px"><li><a href="#1-about-this-codebook">1. About this codebook</a></li><li><a href="#2-words-used-in-this-codebook">2. Words used in this codebook</a></li><li><a href="#3-how-the-data-are-made-and-how-sure-we-are">3. How the data are made, and how sure we are</a></li><li><a href="#4-court-decisions-database">4. Court Decisions database</a></li><li><a href="#5-migrant-domestic-workers-database">5. Migrant Domestic Workers database</a></li><li><a href="#6-second-coding-how-it-works">6. Second coding: how it works</a></li><li><a href="#7-other-imr-databases">7. Other IMR databases</a></li><li><a href="#8-version-history">8. Version history</a></li></ul></nav>
+<p><strong>Court Decisions and Migrant Domestic Workers databases</strong> Institute for Migrant Rights (IMR), Migration Jurisprudence from the South Version 1.0, 11 December 2026</p>
+<h2 id="1-about-this-codebook">1. About this codebook</h2>
+<p>This codebook explains two IMR databases: Court Decisions, and Migrant Domestic Workers.</p>
+<p>For every column, it says:</p>
+<ul><li>what the column records;</li><li>which answers are allowed;</li><li>an example of each answer;</li><li>the rules for choosing an answer, one rule per line;</li><li>what to do when you are not sure.</li></ul>
+<p>It is written for everyone who uses or checks the data. That includes researchers, journal reviewers, students, volunteers and readers with no legal training.</p>
+<p>It is also the guide for second coding. Second coding means that another person codes the same items again, without seeing IMR's answers, so that we can measure how often two people agree. Section 5 explains how second coding works. Every coder's worksheet is copied from this codebook.</p>
+<p>If a worksheet, a web page or any other text says something different, this codebook is right. Please tell us about the difference at <a href="mailto:secretariat@theimr.org">secretariat@theimr.org</a>.</p>
+<h2 id="2-words-used-in-this-codebook">2. Words used in this codebook</h2>
+<p>Read this list before you start. Every special word in the codebook is explained here.</p>
+<h3 id="2-1-words-about-coding">2.1 Words about coding</h3>
+<ul><li><strong>Code</strong>: a short, fixed answer written in a column. Examples: <code>won</code>, <code>2</code>, <code>3;4</code>.</li><li><strong>Coder</strong>: a person who reads a source and writes down codes.</li><li><strong>Column</strong> (also called a <strong>variable</strong>): one kind of information in a data file. Example: the <code>outcome</code> column.</li><li><strong>Row</strong> (also called a <strong>record</strong> or an <strong>item</strong>): one line of a data file. In Court Decisions, one row is one court decision. In Domestic Workers, one row is one feature of one country's law, for example "weekly rest in Qatar".</li><li><strong>Multi-value column</strong>: a column that can hold more than one code. Codes are separated by a semicolon with no space. Example: <code>3;4</code>.</li><li><strong>Blank</strong>: the cell is empty. In the published data, blank means "not yet coded".</li><li><strong>Notes</strong>: a free-text column on the coder's worksheet. Use it to explain any choice that was hard.</li><li><strong>unclear</strong>: an answer that only coders may give, on the worksheet, when the rules and the sources do not settle the answer. Always say why in the notes. It never appears in the published data.</li><li><strong>Machine-coded</strong>: filled in by a computer program that follows written rules, not by a person reading the source.</li><li><strong>AI-assisted</strong>: written by a person with the help of an AI system (Claude, made by Anthropic), then edited by a person. See <a href="https://theimr.org/ai-use/">theimr.org/ai-use/</a>.</li></ul>
+<h3 id="2-2-words-about-courts-and-judgments">2.2 Words about courts and judgments</h3>
+<ul><li><strong>Court decision</strong> (also <strong>judgment</strong> or <strong>ruling</strong>): a court's written decision in one case.</li><li><strong>Operative part</strong>: the part of a judgment that actually decides and orders something. It is usually at the end. Its name differs by court: "WHEREFORE ... SO ORDERED" (Philippines); 主文 (Japan, Taiwan); 주문 (Korea); "RESUELVE" or "FALLA" (Spanish-language courts); "فلهذه الأسباب" ("for these reasons", Arabic-language courts); "Amar putusan" or "Mengadili" (Indonesia); "Order" or "Orders" (most English-language courts).</li><li><strong>Headnote</strong>: a short summary printed above a judgment by a law reporter or the court's staff. It is not part of the decision.</li><li><strong>Party</strong>: a person, company or government body that brings a case or answers it.</li><li><strong>Claim</strong>: what a party asks the court to give or order. Example: payment of unpaid wages.</li><li><strong>Petition</strong>: a request to a court, often used for a request to review a law or a government act.</li><li><strong>Prosecution</strong>: a criminal case brought by the state against a person accused of a crime.</li><li><strong>Accused</strong> (also <strong>defendant</strong> in a criminal case): the person who is prosecuted.</li><li><strong>Conviction</strong>: the court finds the accused guilty.</li><li><strong>Acquittal</strong>: the court finds the accused not guilty.</li><li><strong>Quashed</strong>: cancelled by a higher court. Example: "the conviction was quashed".</li><li><strong>Appeal</strong>: a request to a higher court to change a lower court's decision.</li><li><strong>Remand</strong> (also <strong>sent back</strong>): a higher court cancels a lower court's decision and sends the case back to the lower court to decide again.</li><li><strong>Jurisdiction</strong>: the power of a court to hear a type of case.</li><li><strong>Standing</strong>: the right of a person to bring a particular case.</li><li><strong>Admissible</strong>: allowed to be heard. A regional or international body first decides whether a complaint is admissible.</li><li><strong>Remedy</strong>: what a court orders to put things right. Examples: payment, release from detention, reinstatement in a job, cancelling a rule.</li><li><strong>Constitutional review</strong>: a court checks whether a law or a government act agrees with the constitution.</li><li><strong>Writ petition</strong> or <strong>fundamental-rights petition</strong>: a direct request to a high court or supreme court to protect a constitutional right. Example: petitions under Article 32 or Article 226 of the Constitution of India.</li><li><strong>Advisory opinion</strong>: an answer by a court or committee to a legal question, given without deciding a dispute between parties.</li><li><strong>Regional human rights body</strong>: a court or commission set up by states of one region. Examples: the Inter-American Court of Human Rights, the African Court on Human and Peoples' Rights, the ECOWAS Court of Justice.</li><li><strong>UN treaty body</strong>: a committee of experts that checks whether states follow a UN human rights treaty, and can decide complaints from individuals. Example: the UN Human Rights Committee.</li><li><strong>Docket number</strong>: the number a court gives a case. Example: G.R. No. 170139.</li></ul>
+<h3 id="2-3-words-about-migration-and-law">2.3 Words about migration and law</h3>
+<ul><li><strong>Migrant worker</strong>: a person who works, or will work, in a country or region that is not their home.</li><li><strong>Migrant side</strong>: the migrant worker or workers in the case, or the person or group arguing for them, such as a union, an NGO or a lawyer. Section 4.6 says who the migrant side is in criminal cases.</li><li><strong>Destination country</strong>: the country where the migrant works.</li><li><strong>Country of origin</strong>: the migrant's home country.</li><li><strong>Recruitment agency</strong>: a business that finds jobs abroad for workers, or workers for employers.</li><li><strong>Deportation</strong> (also <strong>removal</strong> or <strong>expulsion</strong>): the state sends a person out of the country.</li><li><strong>Repatriation</strong>: a worker is brought or sent back home.</li><li><strong>Official source</strong>: the court's own website or law reports, a government database of laws or judgments, the official gazette, or a ministry or agency website.</li><li><strong>Official gazette</strong>: the government publication in which laws are officially printed.</li><li><strong>Secondary source</strong>: anything that is not an official source. Examples: a law firm's website, an NGO report, a news story, an encyclopaedia.</li><li><strong>In force</strong>: valid on a given date: passed, started and not repealed.</li><li><strong>Amendment</strong>: a later law that changes an earlier law.</li><li><strong>ILO</strong>: the International Labour Organization, the UN agency for work.</li><li><strong>C189</strong>: ILO Domestic Workers Convention, 2011 (No. 189). "C189 art 10" means its article 10.</li><li><strong>ISO code</strong>: an international standard short code for a country. Court Decisions uses two letters (ISO 3166-1 alpha-2, for example <code>PH</code> = Philippines). Domestic Workers also gives three letters (alpha-3, for example <code>PHL</code>).</li></ul>
+<h3 id="2-4-words-about-statistics">2.4 Words about statistics</h3>
+<ul><li><strong>Inter-coder reliability</strong>: how often two coders, working separately, give the same code.</li><li><strong>Raw agreement</strong>: the share of items on which two coders gave the same code. Example: same code on 80 of 100 items = 80%.</li><li><strong>Cohen's kappa (κ)</strong>: raw agreement corrected for the agreement two people would reach by chance. 1 = always agree. 0 = no better than chance. Above about 0.6 is usually read as good.</li><li><strong>Weighted kappa</strong>: a version of kappa for ordered codes such as 2, 1, 0. Codes one step apart (for example 2 and 1) get partial credit.</li><li><strong>95% confidence interval</strong>: the range in which the true value very probably lies, given the size of the sample.</li><li><strong>Random sample</strong>: items picked by chance, so that each item has a known chance of being picked.</li><li><strong>Stratified sample</strong>: a random sample drawn separately from each group (for example each region), so that every group is represented.</li><li><strong>Seed</strong>: a number that fixes a computer's random draw, so that anyone can repeat exactly the same draw.</li></ul>
+<h2 id="3-how-the-data-are-made-and-how-sure-we-are">3. How the data are made, and how sure we are</h2>
+<h3 id="3-1-three-levels-of-checking">3.1 Three levels of checking</h3>
+<p>Every court decision has a <code>status</code>. It tells you how far to trust the codes in that row.</p>
+<div class="cb-scroll"><table>
+<thead><tr><th>Code</th><th>Name</th><th>What it means</th><th>Example</th></tr></thead><tbody>
+<tr><td><code>C</code></td><td>Candidate</td><td>Found in a court database, a list or a search. Name, court, year and topic are known. Most other columns were filled by rule or by machine (section 3.3). Not checked by a person.</td><td>A Taiwan administrative court ruling found in the Judicial Yuan database</td></tr>
+<tr><td><code>S</code></td><td>Secondary</td><td>A full entry. A person coded it (AI-assisted) from summaries, law reports or other secondary sources, and from the parts of the judgment that could be reached. Not yet checked line by line against the full judgment.</td><td><em>Sameer Overseas Placement Agency v. Cabiles</em> (Philippines, 2014)</td></tr>
+<tr><td><code>P</code></td><td>Primary</td><td>A full entry checked against the judgment itself, from an official source.</td><td>A decision whose every code was checked against the court's own text</td></tr>
+</tbody></table></div>
+<p>Every Domestic Workers row has an <code>evidence</code> column with two codes:</p>
+<div class="cb-scroll"><table>
+<thead><tr><th>Code</th><th>Meaning</th><th>Example</th></tr></thead><tbody>
+<tr><td><code>P</code></td><td>Coded from the official text of the law</td><td>UAE weekly rest, coded from Federal Decree-Law 9/2022 on the official portal</td></tr>
+<tr><td><code>S</code></td><td>Coded from secondary sources; not yet checked against the official text</td><td>A row coded from an ILO country profile</td></tr>
+</tbody></table></div>
+<h3 id="3-2-how-the-full-entries-were-chosen">3.2 How the full entries were chosen</h3>
+<ul><li>The 257 full entries (225 <code>S</code> and 32 <code>P</code>, on 11 December 2026) were <strong>chosen by hand</strong>.</li><li>They are decisions that IMR, other researchers or the press had already named as important, plus decisions added to fill gaps by region.</li><li>They are <strong>not</strong> a random sample of all migration cases.</li><li>197 of the 257 were won by the migrant side. Results about outcome or follow-up describe important cases, not all cases.</li><li>The candidates (<code>C</code>) come much closer to a full list of what courts publish online. But they depend on which courts publish online and which websites we could reach. Asia, and Taiwan in particular, has many more rows than other regions.</li></ul>
+<h3 id="3-3-codes-filled-by-rule-or-by-machine">3.3 Codes filled by rule or by machine</h3>
+<ul><li><strong>First coding.</strong> IMR staff coded the full entries and the domestic-worker features with the help of an AI system. A person edited every code.</li><li><strong>Candidate rows.</strong> For <code>C</code> rows, the columns <code>tier</code>, <code>forum</code>, <code>level</code>, <code>region</code> and <code>branch</code> were set by computer rules that read the court's name, the parties and the listing text. A person corrected them only where they noticed a mistake. Treat them as machine codes. The <code>machine_coded</code> column does <strong>not</strong> list them.</li><li><strong>The 8 December 2026 pass.</strong> A program filled empty <code>sector</code>, <code>issues</code>, <code>situations</code>, <code>question</code> and <code>holding</code> cells from each row's own text, using keyword rules (<code>build/coding-gaps/classify.py</code>). The <code>machine_coded</code> column names every cell filled this way. No person checked them.</li><li>Machine codes are never counted as a coder when we measure reliability.</li></ul>
+<h3 id="3-4-versions">3.4 Versions</h3>
+<ul><li>This is version 1.0.</li><li>Any change to a definition, an allowed answer or a rule creates a new version number, and a line in section 8.</li><li>The data files are released on Zenodo with their own version numbers. Example: v2026.12, DOI 10.5281/zenodo.24737675. Each release names the codebook version it follows.</li></ul>
+<h2 id="4-court-decisions-database">4. Court Decisions database</h2>
+<p><strong>Files</strong>: <code>data/court-decisions/decisions.csv</code> (also <code>decisions.json</code>). One row is one decision of one court. If several courts decided the same dispute, each decision we hold is its own row. Short definitions are repeated in <code>data/court-decisions/codebook.csv</code>.</p>
+<h3 id="4-1-how-to-code-one-decision-step-by-step">4.1 How to code one decision, step by step</h3>
+<ol><li>Open the judgment. Use the link in <code>sources</code>. Use the court's own website first.</li><li>If no link works, search for the case name and number on the court's website or the national case-law database.</li><li>If you can only find news reports, follow section 4.15 (news only).</li><li>Read, in this order: the summary (if there is one), the facts, and the operative part.</li><li>Fill in the columns in the order of this section.</li><li>For every code, write in the notes the page or paragraph you relied on. Example: "paras 45-60".</li><li>If a rule does not settle a code, write <code>unclear</code> and explain in the notes.</li></ol>
+<h3 id="4-2-identity-of-the-decision">4.2 Identity of the decision</h3>
+<div class="cb-scroll"><table>
+<thead><tr><th>Column</th><th>What it records</th><th>Rule</th><th>Example</th></tr></thead><tbody>
+<tr><td><code>id</code></td><td>IMR's identifier for the row. It is also the web address <code>/court-decisions/d/&lt;id&gt;/</code></td><td>Lower case with hyphens. Never change it.</td><td><code>sameer-2014</code></td></tr>
+<tr><td><code>name</code></td><td>The case name as usually cited</td><td>Use the court's own form. If the court does not publish party names, use the docket number and a short description.</td><td><code>Sameer Overseas Placement Agency v. Cabiles</code></td></tr>
+<tr><td><code>court</code></td><td>The court or body that decided</td><td>Write it in English.</td><td><code>Supreme Court of the Philippines</code></td></tr>
+<tr><td><code>date</code></td><td>Date of the decision</td><td>Write <code>YYYY-MM-DD</code>. If only the month or year is confirmed, write <code>YYYY-MM</code> or <code>YYYY</code>.</td><td><code>2014-08-05</code></td></tr>
+<tr><td><code>citation</code></td><td>Docket number or law-report citation</td><td>Copy it as the court or the report gives it.</td><td><code>G.R. No. 170139</code></td></tr>
+<tr><td><code>country</code></td><td>The state whose law or conduct was at issue</td><td>Two-letter ISO code. For a regional or international body, the state that answered the complaint. For an advisory opinion, a code for the body's system: <code>XA</code> or <code>XM</code> = Inter-American system (both codes are in use; treat them as the same), <code>XF</code> = African system, <code>XI</code> = a global body.</td><td><code>PH</code></td></tr>
+</tbody></table></div>
+<h3 id="4-3-region">4.3 <code>region</code></h3>
+<p><strong>What it records</strong>: the region of the state in <code>country</code>. It is used to sort and group.</p>
+<p>Rules for <code>region</code>:</p>
+<ol><li>For a national court, use the region of its state.</li><li>For a regional body, use the region of that body: the Inter-American system = <code>latam</code>; the African system and the ECOWAS Court = <code>africa</code>; the European Court of Human Rights = <code>europe</code>.</li><li>For a global body, always use <code>intl</code>.</li></ol>
+<div class="cb-scroll"><table>
+<thead><tr><th>Code</th><th>Covers</th><th>Example</th></tr></thead><tbody>
+<tr><td><code>asia</code></td><td>East, Southeast, South and Central Asia</td><td><code>TW</code>, <code>PH</code>, <code>IN</code></td></tr>
+<tr><td><code>africa</code></td><td>All African states</td><td><code>ZA</code>, <code>KE</code></td></tr>
+<tr><td><code>mideast</code></td><td>Middle East outside the Gulf states</td><td><code>LB</code>, <code>JO</code>, <code>IL</code>, <code>TR</code></td></tr>
+<tr><td><code>gulf</code></td><td>The six Gulf Cooperation Council states</td><td><code>AE</code>, <code>SA</code>, <code>QA</code>, <code>KW</code>, <code>BH</code>, <code>OM</code></td></tr>
+<tr><td><code>latam</code></td><td>Latin America and the Caribbean</td><td><code>BR</code>, <code>CL</code>, <code>MX</code></td></tr>
+<tr><td><code>pacific</code></td><td>Pacific states, including Australia and New Zealand</td><td><code>NZ</code>, <code>FJ</code></td></tr>
+<tr><td><code>europe</code></td><td>European states</td><td><code>GB</code>, <code>FR</code></td></tr>
+<tr><td><code>americas</code></td><td>United States and Canada</td><td><code>US</code>, <code>CA</code></td></tr>
+<tr><td><code>intl</code></td><td>Every decision of a global body (the International Court of Justice, a UN treaty body, an ILO supervisory body), whatever state it concerns</td><td><em>Avena</em> (Mexico v. United States), International Court of Justice, 2004</td></tr>
+</tbody></table></div>
+<h3 id="4-4-where-the-court-sits-tier-level-forum">4.4 Where the court sits: <code>tier</code>, <code>level</code>, <code>forum</code></h3>
+<p><strong><code>tier</code></strong>: what kind of body decided.</p>
+<div class="cb-scroll"><table>
+<thead><tr><th>Code</th><th>Meaning</th><th>Example</th></tr></thead><tbody>
+<tr><td><code>national</code></td><td>A court or tribunal of one state</td><td>Supreme Court of the Philippines</td></tr>
+<tr><td><code>regional</code></td><td>A regional human rights body</td><td>Inter-American Court of Human Rights</td></tr>
+<tr><td><code>international</code></td><td>A global court or a UN treaty body</td><td>UN Human Rights Committee</td></tr>
+</tbody></table></div>
+<p><strong><code>level</code></strong>: the body's place in its hierarchy.</p>
+<div class="cb-scroll"><table>
+<thead><tr><th>Code</th><th>Meaning</th><th>Example</th></tr></thead><tbody>
+<tr><td><code>apex</code></td><td>The highest court of the state, or its constitutional court</td><td>Constitutional Court of Indonesia</td></tr>
+<tr><td><code>appeal</code></td><td>An appeal court below the highest court</td><td>Court of Appeal of Malaysia</td></tr>
+<tr><td><code>first</code></td><td>A court or tribunal hearing the case for the first time</td><td>Hong Kong District Court; a labour tribunal</td></tr>
+<tr><td><code>regional</code></td><td>A regional body deciding a case</td><td>African Court, in a complaint against Tanzania</td></tr>
+<tr><td><code>advisory</code></td><td>A regional or international body giving an advisory opinion</td><td>Inter-American Court, OC-18/03</td></tr>
+<tr><td><code>international</code></td><td>A global court or treaty body deciding a case</td><td>UN Committee on the Elimination of Discrimination against Women, deciding a complaint</td></tr>
+</tbody></table></div>
+<p>Rules for <code>level</code>:</p>
+<ol><li>If the highest court hears the case for the first time (for example a constitutional petition), still choose <code>apex</code>.</li><li>Choose <code>appeal</code> for any court that hears appeals but is not the highest court.</li></ol>
+<p><strong><code>forum</code></strong>: whose courts these are, seen from the migrant.</p>
+<div class="cb-scroll"><table>
+<thead><tr><th>Code</th><th>Meaning</th><th>Example</th></tr></thead><tbody>
+<tr><td><code>destination</code></td><td>A court of the country where the migrant works or lives as a migrant</td><td>A Hong Kong court in a case by an Indonesian domestic worker</td></tr>
+<tr><td><code>origin</code></td><td>A court of the migrant's own country</td><td>A Philippine court in a case by a Filipino worker against a Philippine agency</td></tr>
+<tr><td><code>national</code></td><td>A court of one state, in a case about who belongs to that state, where neither label fits</td><td>A case on whether the children of a citizen mother and a foreign father are citizens</td></tr>
+<tr><td><code>regional</code></td><td>Same as <code>tier</code> = <code>regional</code></td><td>Inter-American Court</td></tr>
+<tr><td><code>international</code></td><td>Same as <code>tier</code> = <code>international</code></td><td>UN Human Rights Committee</td></tr>
+</tbody></table></div>
+<p>Rules for <code>forum</code>:</p>
+<ol><li>Ask: where does the migrant at the centre of the case come from, and where do they work or live?</li><li>If the court is in the country of work or residence, choose <code>destination</code>.</li><li>If the court is in the migrant's own country, choose <code>origin</code>.</li><li>Choose <code>national</code> only if the case is about citizenship or membership of the state, and not about a migrant's journey.</li><li>If the case concerns many migrants (for example a challenge to a law), choose by where those migrants are: migrants arriving or living in the state = <code>destination</code>; citizens leaving to work abroad = <code>origin</code>.</li></ol>
+<h3 id="4-5-branch-type-of-case">4.5 <code>branch</code> (type of case)</h3>
+<p><strong>What it records</strong>: the kind of proceeding that brought the case to this court.</p>
+<div class="cb-scroll"><table>
+<thead><tr><th>Code</th><th>Meaning</th><th>Example</th></tr></thead><tbody>
+<tr><td><code>criminal</code></td><td>The state prosecutes a person, including appeals in that prosecution</td><td>Prosecution of an employer for abusing a domestic worker</td></tr>
+<tr><td><code>private</code></td><td>A dispute between private parties: worker against employer or agency, about wages, contract, injury or similar. Includes labour courts and tribunals</td><td>A worker's claim against a recruitment agency for unpaid salary</td></tr>
+<tr><td><code>administrative</code></td><td>A challenge to a decision or practice of a government agency, on ordinary legal grounds</td><td>An appeal against a deportation order or a refused work permit</td></tr>
+<tr><td><code>constitutional</code></td><td>A proceeding whose purpose is to review a law or state act against the constitution or fundamental rights. Also every complaint to, and advisory opinion of, a regional or international body</td><td>A petition to a constitutional court against a migrant worker law</td></tr>
+</tbody></table></div>
+<p>Rules for <code>branch</code>:</p>
+<ol><li>Code the kind of proceeding, not the arguments made in it.</li><li>Look at who started the case, against whom, and under which procedure.</li><li>The state against an accused person = <code>criminal</code>.</li><li>A private person or company against another private person or company = <code>private</code>.</li><li>A person against a government agency's decision, in an ordinary court or tribunal = <code>administrative</code>.</li><li>A petition whose purpose is to test a law or a state act against the constitution = <code>constitutional</code>.</li><li>Any case before a regional or international body = <code>constitutional</code>.</li><li>A private claim stays <code>private</code> even if the court also strikes down a law in it. Example: <em>Sameer v. Cabiles</em> began as a worker's salary claim against her recruiter. The Supreme Court also struck down a statute. The code is <code>private</code>.</li><li>An administrative appeal stays <code>administrative</code> even if the migrant relies on constitutional rights.</li><li>If you cannot find out how the case started, write <code>unclear</code> and say why in the notes.</li></ol>
+<p>Note for analysis: all regional and international cases are <code>constitutional</code>. To separate them from national constitutional cases, combine <code>branch</code> with <code>tier</code>.</p>
+<h3 id="4-6-outcome">4.6 <code>outcome</code></h3>
+<p><strong>What it records</strong>: whether the migrant side won in this court.</p>
+<div class="cb-scroll"><table>
+<thead><tr><th>Code</th><th>Meaning</th><th>Example</th></tr></thead><tbody>
+<tr><td><code>won</code></td><td>The court granted the migrant side's central claim (rule 5)</td><td>A worker is awarded unpaid wages</td></tr>
+<tr><td><code>lost</code></td><td>The court did not grant the central claim</td><td>A worker's appeal against deportation is dismissed</td></tr>
+<tr><td><code>advisory</code></td><td>An advisory opinion; nobody wins or loses</td><td>Inter-American Court, OC-18/03</td></tr>
+<tr><td><code>unknown</code></td><td>Not yet coded. Used only in the published data for candidate rows</td><td>Most <code>C</code> rows</td></tr>
+</tbody></table></div>
+<p>Rules for <code>outcome</code>:</p>
+<ol><li>Read the operative part. Code from it, not from a headnote, a news report or the reasoning.</li><li>Decide who the migrant side is (rules 3 and 4).</li><li>In a prosecution of someone accused of harming migrants (an employer, recruiter or trafficker), the migrant side is the victims.</li><li>In a prosecution of a migrant, or of someone who spoke or acted for migrants, the migrant side is the accused.</li><li>Find the central claim. The central claim is the main thing the migrant side wanted from this court:</li><li>In a money claim: payment. Even a smaller sum than claimed counts as granted.</li><li>In a detention case: release, or a finding that the detention was unlawful.</li><li>In a deportation or residence case: being allowed to stay, or cancelling the removal order.</li><li>In a prosecution of someone who harmed migrants: conviction on at least one charge for harming them.</li><li>In a prosecution of a migrant: acquittal on the most serious charge, or the conviction quashed.</li><li>In a challenge to a law or rule: the result that protects migrants, whether that means striking the rule down or keeping it.</li><li>In an appeal: the change to the lower decision that the migrant side asked for.</li><li>Judge the result from the migrant side's position, not from who filed the case. Example: in Indonesia's Constitutional Court decision 127/PUU-XXI/2023, someone asked the court to take fishers and ship crew out of the migrant worker protection law. The court refused. Fishers stay protected, so the code is <code>won</code>.</li><li>If the court refuses to hear the claim (no jurisdiction, no standing, out of time, not admissible), code <code>lost</code>.</li><li>If the court cancels a decision against the migrant side and sends the case back (remand), code <code>won</code> and write "remanded" in the notes.</li><li>If a law is challenged on several provisions and the court decides some each way, count the provisions. Code <code>won</code> if the migrant side wins on more than half. Code <code>lost</code> if it wins on half or fewer. List the provisions in the notes.</li><li>If several accused are prosecuted for harming migrants, code <code>won</code> if at least one is convicted on a charge for harming them.</li></ol>
+<p>Examples:</p>
+<ul><li><em>HKSAR v. Law Wan-tung</em> (Hong Kong, 2015): the employer of Erwiana Sulistyaningsih was convicted on 18 of 20 charges = <code>won</code> (rule 9).</li><li><em>Parti Liyani v. Public Prosecutor</em> (Singapore, 2020): the domestic worker was acquitted on appeal = <code>won</code> (rule 10).</li><li><em>Sarbananda Sonowal v. Union of India</em> (India, 2005): the court struck down a law that protected people accused of being foreigners = <code>lost</code> (rule 11).</li></ul>
+<h3 id="4-7-follow-up">4.7 <code>follow_up</code></h3>
+<p><strong>What it records</strong>: whether what the decision ordered was actually done.</p>
+<div class="cb-scroll"><table>
+<thead><tr><th>Code</th><th>Meaning</th><th>Example</th></tr></thead><tbody>
+<tr><td><code>carried</code></td><td>Everything the decision ordered was done</td><td>The wages were paid; the law was amended as ordered</td></tr>
+<tr><td><code>partly</code></td><td>Some of it was done, or a payment was made only in part</td><td>Two of three ordered reforms were made</td></tr>
+<tr><td><code>not</code></td><td>A source says it was not done</td><td>A later court finds the employer never paid</td></tr>
+<tr><td><code>unknown</code></td><td>You searched and found nothing either way, or nobody has searched yet</td><td>Most rows</td></tr>
+<tr><td><code>none</code></td><td>The decision ordered nothing that needed doing</td><td>A claim was dismissed; an advisory opinion</td></tr>
+</tbody></table></div>
+<p>Rules for <code>follow_up</code>:</p>
+<ol><li>Ask what the operative part ordered. Then ask whether it was done.</li><li>Follow the order, not the winner. A decision the migrant side lost can still order something. Example: <em>Sonowal</em> struck down a law; the law stopped applying = <code>carried</code>, although the outcome is <code>lost</code>.</li><li>If the decision ordered nothing (claim or petition dismissed, appeal dismissed, advisory opinion), choose <code>none</code>.</li><li>Search for about 15 minutes.</li><li>Look first for official traces: a compliance or contempt order, an amendment in the official gazette, a ministry notice, a UN follow-up report.</li><li>Then look at news or NGO reports.</li><li>Choose <code>not</code> only if a source says the order was not carried out.</li><li>If you find nothing, choose <code>unknown</code>. Never choose <code>not</code> because you found nothing.</li><li>If sources disagree, write <code>unclear</code> and list them.</li><li>Paste the link you relied on in the notes.</li></ol>
+<h3 id="4-8-stages-multi-value">4.8 <code>stages</code> (multi-value)</h3>
+<p><strong>What it records</strong>: the points in the migrant's journey where the disputed events happened.</p>
+<div class="cb-scroll"><table>
+<thead><tr><th>Code</th><th>Stage</th><th>Typical facts</th><th>Example</th></tr></thead><tbody>
+<tr><td><code>1</code></td><td>Recruitment</td><td>Agencies, fees, debts, false promises, contracts signed at home</td><td>A recruiter charged illegal fees</td></tr>
+<tr><td><code>2</code></td><td>Leaving</td><td>Exit permits, departure bans, pre-departure rules, travel and entry</td><td>A ban on women leaving to work as domestic workers</td></tr>
+<tr><td><code>3</code></td><td>Working abroad</td><td>Wages, hours, abuse, housing, passports held, status while employed</td><td>An employer did not pay wages and kept the passport</td></tr>
+<tr><td><code>4</code></td><td>Changing or losing the job</td><td>Dismissal, change of employer, end-of-service pay, losing status because the job ended</td><td>A worker was dismissed before the contract ended</td></tr>
+<tr><td><code>5</code></td><td>Return and after, or staying on</td><td>Being sent or going home: repatriation, deportation, reintegration. Or staying: residence, asylum, family life</td><td>A worker was deported; a worker asked to stay with her child</td></tr>
+</tbody></table></div>
+<p>Rules for <code>stages</code>:</p>
+<ol><li>A disputed event is a fact the parties argue about or the court relies on.</li><li>Give every stage in which a disputed event happened. Separate stages with a semicolon: <code>3;4;5</code>.</li><li>Code where the events happened, not where or when the case was filed.</li><li>A claim filed after the worker came home does not by itself make stage 5. Stage 5 needs a disputed event about going home, being sent home or staying.</li><li>If a case challenges a law rather than events in one person's life, code the stages that the challenged rule governs. Example: a challenge to a recruitment-fee rule = <code>1</code>.</li></ol>
+<p>Examples:</p>
+<ul><li>A worker was dismissed, not paid and deported = <code>3;4;5</code>.</li><li><em>Sameer v. Cabiles</em>: the agency's liability (1), dismissal before the contract ended (4), and being sent home after dismissal (5) = <code>1;4;5</code>.</li></ul>
+<h3 id="4-9-sector">4.9 <code>sector</code></h3>
+<p><strong>What it records</strong>: the kind of work the case is about.</p>
+<p>Rules for <code>sector</code>:</p>
+<ol><li>Write one phrase from this list: <code>domestic work</code>, <code>care work</code>, <code>agriculture</code>, <code>fishing</code>, <code>seafaring</code>, <code>construction</code>, <code>manufacturing</code>, <code>mining</code>, <code>hospitality</code>, <code>health</code>, <code>entertainment</code>, <code>sex work (forced)</code>, <code>all sectors</code>.</li><li>If the work fits none of them, write the sector in two or three plain words. Example: <code>security work</code>.</li><li>If the case is about more than one sector, write each, separated by a comma. Example: <code>construction, domestic work</code>.</li><li>If the case is about work but the sources name no sector, write <code>work, sector not specified</code>.</li><li>If the case is not about work at all (for example citizenship, or an immigration offence), write <code>not specified</code>.</li><li>Do not add places or schemes in brackets.</li><li>On a worksheet with a drop-down list: choose <code>other</code> and write the sector in the notes; if several sectors fit, choose the main one and name the others in the notes.</li></ol>
+<p>Note: older rows hold about 90 different phrases, some with details in brackets. Group them before using <code>sector</code> in a statistical analysis, and publish the grouping. Most <code>sector</code> cells in candidate rows were machine-coded.</p>
+<h3 id="4-10-issues-multi-value">4.10 <code>issues</code> (multi-value)</h3>
+<p><strong>What it records</strong>: the legal issues that the court decided.</p>
+<p>Rules for <code>issues</code>:</p>
+<ol><li>Choose only from the labels in the table below.</li><li>Give a label only if the court decided that issue. Do not add topics that are only mentioned.</li><li>Give every label that applies. Separate them with a semicolon.</li><li>Some labels overlap. Always use the first label of each pair and never the second: <code>dismissal</code> (not <code>dismissed</code>); <code>investigation</code> (not <code>investigate</code>); <code>employment</code> (not <code>work</code>); <code>discrimination</code> (not <code>statusdisc</code>, unless the decision is specifically about unequal treatment because of immigration status); <code>abuse</code> for harm by an employer or private person, <code>violence</code> only for attacks by others, such as officials or strangers.</li><li><code>criminal</code> means a criminal case against the migrant. A criminal case against an employer or trafficker is not <code>criminal</code>; use <code>abuse</code>, <code>forced</code> or <code>trafficking</code>.</li></ol>
+<div class="cb-scroll"><table>
+<thead><tr><th>Label</th><th>Meaning</th><th>Example</th></tr></thead><tbody>
+<tr><td><code>abuse</code></td><td>Physical, sexual or verbal abuse of the worker</td><td>An employer beat a domestic worker</td></tr>
+<tr><td><code>access</code></td><td>Access to a court, a lawyer, an interpreter or a public service</td><td>A worker was refused an interpreter at trial</td></tr>
+<tr><td><code>asylum</code></td><td>Asking for protection as a refugee or asylum seeker</td><td>A refugee claim</td></tr>
+<tr><td><code>children</code></td><td>Children of migrants: schooling, care, custody, birth registration</td><td>A migrant's child is refused school enrolment</td></tr>
+<tr><td><code>climate</code></td><td>Moving because of climate change or disasters</td><td>A claim to stay after a cyclone destroyed the home country's village</td></tr>
+<tr><td><code>consular</code></td><td>Help from the worker's own embassy or consulate</td><td>An arrested foreigner was not told of the right to call the consulate</td></tr>
+<tr><td><code>contract</code></td><td>The employment contract: its terms, breach, or a contract substitution</td><td>The employer changed the contract after arrival</td></tr>
+<tr><td><code>coverage</code></td><td>Whether a law or scheme covers migrants at all</td><td>A labour law leaves out domestic workers</td></tr>
+<tr><td><code>criminal</code></td><td>A criminal case against the migrant</td><td>A worker prosecuted for working without a permit</td></tr>
+<tr><td><code>criminalisation</code></td><td>Making migration itself a crime</td><td>Prison for illegal entry</td></tr>
+<tr><td><code>death</code></td><td>A worker who died; compensation for the family</td><td>A worker died on a construction site</td></tr>
+<tr><td><code>debt</code></td><td>Debts owed to recruiters or employers</td><td>Wages withheld to repay recruitment debt</td></tr>
+<tr><td><code>detention</code></td><td>Locking up migrants: immigration detention, arrest</td><td>Detention pending deportation</td></tr>
+<tr><td><code>disability</code></td><td>Disability of the worker</td><td>A worker was dismissed after becoming disabled</td></tr>
+<tr><td><code>discrimination</code></td><td>Unequal treatment because of nationality, race, sex, religion or migrant status</td><td>Foreign workers paid less than nationals</td></tr>
+<tr><td><code>dismissal</code></td><td>Unfair or unlawful firing</td><td>A worker fired for falling ill</td></tr>
+<tr><td><code>dismissed</code></td><td>Do not use; use <code>dismissal</code></td><td></td></tr>
+<tr><td><code>employment</code></td><td>Employment in general, when no narrower label fits</td><td>A dispute about employment status</td></tr>
+<tr><td><code>equality</code></td><td>Equal treatment with nationals: same pay, same rights</td><td>A claim to equal benefits with citizens</td></tr>
+<tr><td><code>exit</code></td><td>Leaving a country: exit permits, travel bans, passports held</td><td>An exit permit was required to leave</td></tr>
+<tr><td><code>expression</code></td><td>Freedom of speech, protest or the press</td><td>A worker deported for organising a protest</td></tr>
+<tr><td><code>expulsion</code></td><td>Being sent out of the country: deportation, removal</td><td>A deportation order</td></tr>
+<tr><td><code>extradition</code></td><td>Being handed over to another country for a criminal case</td><td>A request to send a worker to face trial abroad</td></tr>
+<tr><td><code>family</code></td><td>Family life: marriage, spouses, family reunion</td><td>A spouse is refused a visa</td></tr>
+<tr><td><code>fees</code></td><td>Recruitment or placement fees charged to the worker</td><td>An agency charged six months' wages as a fee</td></tr>
+<tr><td><code>force</code></td><td>Force used by police or officials</td><td>Police beat migrants during a raid</td></tr>
+<tr><td><code>forced</code></td><td>Forced labour, bonded labour, servitude or slavery</td><td>A worker held and made to work without pay</td></tr>
+<tr><td><code>health</code></td><td>Health care and medical treatment</td><td>A migrant refused emergency treatment</td></tr>
+<tr><td><code>hours</code></td><td>Working hours, overtime and rest days</td><td>No weekly rest day</td></tr>
+<tr><td><code>housing</code></td><td>Housing and living conditions</td><td>A worker forced to sleep in a storeroom</td></tr>
+<tr><td><code>injury</code></td><td>Injury or illness at work, and compensation</td><td>A worker injured by a machine</td></tr>
+<tr><td><code>investigate</code></td><td>Do not use; use <code>investigation</code></td><td></td></tr>
+<tr><td><code>investigation</code></td><td>An investigation by police or inspectors, including the state's duty to investigate</td><td>Police failed to investigate a trafficking report</td></tr>
+<tr><td><code>mobility</code></td><td>Freedom to change employer or move from job to job</td><td>A worker needs the employer's consent to change jobs</td></tr>
+<tr><td><code>nationality</code></td><td>Citizenship and statelessness</td><td>A child born in the country is refused citizenship</td></tr>
+<tr><td><code>noncitizen</code></td><td>Rights of non-citizens in general</td><td>Whether a constitutional right protects foreigners</td></tr>
+<tr><td><code>nonrefoulement</code></td><td>The rule against sending someone back to a place where they face serious harm</td><td>A claim not to be returned to face torture</td></tr>
+<tr><td><code>political</code></td><td>Political rights or political activity</td><td>A ban on migrants joining political parties</td></tr>
+<tr><td><code>pregnancy</code></td><td>Pregnancy and maternity of the worker</td><td>A worker deported for becoming pregnant</td></tr>
+<tr><td><code>punish</code></td><td>The state's duty to punish forced labour or trafficking</td><td>A claim that the state failed to prosecute traffickers</td></tr>
+<tr><td><code>recruitment</code></td><td>Recruitment agencies and the recruitment process</td><td>An agency's licence is cancelled</td></tr>
+<tr><td><code>registration</code></td><td>Registration of workers, agencies or employers with the authorities</td><td>A rule that workers must register before leaving</td></tr>
+<tr><td><code>repatriation</code></td><td>Bringing workers home</td><td>Who pays for a stranded worker's flight home</td></tr>
+<tr><td><code>residence</code></td><td>Permission to live in the country: visa, residence permit</td><td>A residence permit is not renewed</td></tr>
+<tr><td><code>retaliation</code></td><td>Punishment for complaining</td><td>A worker reported for theft after asking for wages</td></tr>
+<tr><td><code>status</code></td><td>Immigration status, including working without papers</td><td>A worker without a permit claims wages</td></tr>
+<tr><td><code>statusdisc</code></td><td>Unequal treatment because of immigration status</td><td>Undocumented workers excluded from a union law</td></tr>
+<tr><td><code>study</code></td><td>Foreign students</td><td>A student visa holder works too many hours</td></tr>
+<tr><td><code>trafficking</code></td><td>Trafficking in persons</td><td>A trafficking prosecution</td></tr>
+<tr><td><code>union</code></td><td>Trade unions; joining or forming a union</td><td>Migrant workers barred from union office</td></tr>
+<tr><td><code>violence</code></td><td>Violence against the worker by officials or strangers</td><td>An attack on migrants by a crowd</td></tr>
+<tr><td><code>vote</code></td><td>The right to vote</td><td>Workers abroad unable to vote at home</td></tr>
+<tr><td><code>wages</code></td><td>Unpaid or underpaid wages</td><td>Three months' wages not paid</td></tr>
+<tr><td><code>welfare</code></td><td>Social security, pensions and welfare benefits</td><td>Migrants left out of a pension scheme</td></tr>
+<tr><td><code>work</code></td><td>Do not use; use <code>employment</code></td><td></td></tr>
+<tr><td><code>work permission</code></td><td>Permission to work: work permit, employment pass</td><td>A work permit is refused</td></tr>
+</tbody></table></div>
+<p>Note: older rows contain the labels marked "Do not use". Treat each as the same as the label it points to.</p>
+<h3 id="4-11-situations-multi-value">4.11 <code>situations</code> (multi-value)</h3>
+<p><strong>What it records</strong>: everyday descriptions used on the website, so that a worker can find decisions about a situation like theirs. It is a search aid. Do not use it in an analysis in place of <code>issues</code>.</p>
+<div class="cb-scroll"><table>
+<thead><tr><th>Code</th><th>Website wording</th><th>Example</th></tr></thead><tbody>
+<tr><td><code>wages</code></td><td>Wages not paid</td><td>Three months unpaid</td></tr>
+<tr><td><code>passport</code></td><td>Passport kept by employer</td><td>The employer holds the passport</td></tr>
+<tr><td><code>employer</code></td><td>Could not change employer</td><td>Consent needed to change jobs</td></tr>
+<tr><td><code>dismissed</code></td><td>Dismissed or sent home</td><td>Fired and put on a plane</td></tr>
+<tr><td><code>forced</code></td><td>Forced labour or trafficking</td><td>Locked in and made to work</td></tr>
+<tr><td><code>injury</code></td><td>Hurt or injured at work</td><td>Injured by a machine</td></tr>
+<tr><td><code>fees</code></td><td>Recruitment and the agency</td><td>Charged a large fee</td></tr>
+<tr><td><code>union</code></td><td>Joining a union</td><td>Barred from a union</td></tr>
+<tr><td><code>discrimination</code></td><td>Treated worse as a foreigner</td><td>Paid less than nationals</td></tr>
+<tr><td><code>housing</code></td><td>Living in the employer's home</td><td>Forced to live in</td></tr>
+<tr><td><code>residence</code></td><td>Residence and staying on</td><td>Permit not renewed</td></tr>
+<tr><td><code>arrest</code></td><td>Arrested, detained or expelled</td><td>Detained for deportation</td></tr>
+<tr><td><code>health</code></td><td>Health care</td><td>Refused treatment</td></tr>
+<tr><td><code>coverage</code></td><td>Who the law protects</td><td>Domestic workers left out of labour law</td></tr>
+<tr><td><code>welfare</code></td><td>Food and support in a crisis</td><td>No food aid during a lockdown</td></tr>
+</tbody></table></div>
+<p>Rule: give every situation that fits the facts. In machine-coded rows, situations were derived from the issues.</p>
+<h3 id="4-12-arguments-multi-value-full-entries-only">4.12 <code>arguments</code> (multi-value; full entries only)</h3>
+<p><strong>What it records</strong>: the legal arguments made for the migrant side, and whether the court accepted each.</p>
+<p>Rules for <code>arguments</code>:</p>
+<ol><li>Use only codes from <code>data/court-decisions/argument-codes.csv</code>. Each code stands for one sentence. Example: <code>status</code> = "Labour rights apply whatever a worker's immigration status".</li><li>Write each code, then <code>=1</code> if the court accepted the argument, or <code>=0</code> if the court rejected it.</li><li>Separate entries with a semicolon. Example: <code>status=1;equality=0</code>.</li><li>Code an argument only if the court answered it. Leave out arguments the court did not decide.</li><li>If the court accepted the argument's sentence but with limits, write <code>=1</code> and describe the limits in the notes.</li><li>If an argument fits no code, do not invent a code. Write the argument in your own words in the notes.</li><li>New codes are added only by IMR, in a new version of this codebook.</li></ol>
+<p><code>arguments.csv</code> repeats the same information with one row per argument, for counting.</p>
+<h3 id="4-13-reasoning-tools-multi-value-full-entries-only">4.13 <code>reasoning_tools</code> (multi-value; full entries only)</h3>
+<p><strong>What it records</strong>: the ways of reasoning the court used. The 17 codes are defined in <code>data/court-decisions/reasoning-tools.csv</code>: <code>exante</code>, <code>policy</code>, <code>lca</code>, <code>agency</code>, <code>rule</code>, <code>standard</code>, <code>slope</code>, <code>analogy</code>, <code>abstraction</code>, <code>remedy</code>, <code>baseline</code>, <code>procedure</code>, <code>text</code>, <code>precedent</code>, <code>authority</code>, <code>substance</code>, <code>proof</code>. Most come from Ward Farnsworth, <em>The Legal Analyst</em> (2007).</p>
+<ul><li>These codes were set by computer rules from the argument codes and the wording of the question and holding (AI-assisted).</li><li>They have not been checked against the judgments.</li><li>They are not part of second coding.</li><li>Use them to explore, not as tested measures.</li></ul>
+<h3 id="4-14-text-written-about-the-decision">4.14 Text written about the decision</h3>
+<div class="cb-scroll"><table>
+<thead><tr><th>Column</th><th>What it holds</th><th>Example</th></tr></thead><tbody>
+<tr><td><code>question</code></td><td>The legal question the court answered, in one sentence</td><td>"Is the three-month cap on salary claims constitutional?"</td></tr>
+<tr><td><code>holding</code></td><td>The court's answer, in one or two sentences</td><td>"No. The worker recovers salary for the unexpired term."</td></tr>
+<tr><td><code>plain_en</code></td><td>A plain-language summary in English, for non-lawyers</td><td></td></tr>
+<tr><td><code>plain_id</code></td><td>The same summary in Indonesian</td><td></td></tr>
+<tr><td><code>sources</code></td><td>Links to the judgment and to where IMR found it, official sources first, separated by spaces</td><td></td></tr>
+</tbody></table></div>
+<p>These texts are AI-assisted and edited by a person. Where <code>machine_coded</code> names <code>question</code> or <code>holding</code>, they were written from the court's own listing. Always check the judgment before quoting them.</p>
+<h3 id="4-15-decisions-known-only-from-news-reports">4.15 Decisions known only from news reports</h3>
+<ol><li>Search for up to 15 minutes for the decision itself: the court's website, the national case-law database, the official gazette.</li><li>If you find it, code from the decision. Put its link and docket number in the notes.</li><li>If you do not find it, code only what the news reports state plainly.</li><li>Where the reports say nothing, write <code>unclear</code>.</li><li>Never fill a gap from IMR's own record or from guesswork.</li><li>Start the notes with "NEWS ONLY:" and list the reports you used.</li><li>A row known only from news can never be marked <code>P</code>.</li></ol>
+<h3 id="4-16-bookkeeping-columns">4.16 Bookkeeping columns</h3>
+<div class="cb-scroll"><table>
+<thead><tr><th>Column</th><th>What it records</th><th>Example</th></tr></thead><tbody>
+<tr><td><code>status</code></td><td><code>C</code>, <code>S</code> or <code>P</code> (section 3.1)</td><td><code>S</code></td></tr>
+<tr><td><code>last_checked</code></td><td>The date IMR last checked or changed the row, <code>YYYY-MM-DD</code></td><td><code>2026-12-10</code></td></tr>
+<tr><td><code>machine_coded</code></td><td>The cells filled by the 8 December 2026 machine pass: any of <code>sector</code>, <code>issues</code>, <code>situations</code>, <code>question</code>, <code>holding</code>, separated by semicolons. Empty = no cell in the row came from that pass. It does not cover the rule-set columns of candidate rows (section 3.3)</td><td><code>sector;issues</code></td></tr>
+</tbody></table></div>
+<h3 id="4-17-worked-example">4.17 Worked example</h3>
+<p><em>Sameer Overseas Placement Agency v. Cabiles</em>, Supreme Court of the Philippines, 5 August 2014.</p>
+<p>Facts: a Philippine agency recruited a Filipina worker for a job in Taiwan. She was dismissed early and sent home. She claimed her salary for the rest of the contract. A law limited such claims to three months' salary. The operative part ("WHEREFORE ... SO ORDERED") declares the limit unconstitutional and orders the agency to pay.</p>
+<div class="cb-scroll"><table>
+<thead><tr><th>Column</th><th>Code</th><th>Why (rule)</th></tr></thead><tbody>
+<tr><td><code>tier</code></td><td><code>national</code></td><td>A court of one state (4.4)</td></tr>
+<tr><td><code>level</code></td><td><code>apex</code></td><td>The highest court (4.4)</td></tr>
+<tr><td><code>forum</code></td><td><code>origin</code></td><td>A court of the worker's own country (4.4, rule 3)</td></tr>
+<tr><td><code>branch</code></td><td><code>private</code></td><td>It began as her claim against the agency (4.5, rule 8)</td></tr>
+<tr><td><code>outcome</code></td><td><code>won</code></td><td>She was awarded the salary she claimed (4.6, rule 6)</td></tr>
+<tr><td><code>follow_up</code></td><td><code>unknown</code></td><td>No source found on payment (4.7, rule 8)</td></tr>
+<tr><td><code>stages</code></td><td><code>1;4;5</code></td><td>Agency liability, early dismissal, sent home (4.8)</td></tr>
+<tr><td><code>arguments</code></td><td><code>equality=1;reenact=1;recruiter=1</code></td><td>Three arguments, all accepted (4.12)</td></tr>
+</tbody></table></div>
+<h2 id="5-migrant-domestic-workers-database">5. Migrant Domestic Workers database</h2>
+<p><strong>Files</strong>:</p>
+<ul><li><code>data/domestic-workers/codings.csv</code>: one row per jurisdiction and feature;</li><li><code>data/domestic-workers/codebook.csv</code>: the 25 features, and what 2, 1 and 0 mean for each, in English and Indonesian;</li><li><code>data/domestic-workers/instruments.csv</code>: the international instruments used as benchmarks;</li><li><code>data/domestic-workers/treaty-status.csv</code>: whether each country has ratified C189 and related treaties.</li></ul>
+<h3 id="5-1-columns-of-codings-csv">5.1 Columns of <code>codings.csv</code></h3>
+<div class="cb-scroll"><table>
+<thead><tr><th>Column</th><th>What it records</th><th>Example</th></tr></thead><tbody>
+<tr><td><code>country</code>, <code>country_name</code>, <code>iso3</code></td><td>The jurisdiction, with two- and three-letter ISO codes</td><td><code>AE</code>, <code>United Arab Emirates</code>, <code>ARE</code></td></tr>
+<tr><td><code>role</code></td><td><code>destination</code> = the country where migrant domestic workers work; <code>origin</code> = their home country. A country can have rows in both roles</td><td><code>destination</code></td></tr>
+<tr><td><code>feature</code>, <code>feature_name</code></td><td>What is measured: one of the 25 features (17 for destinations, 8 for origins)</td><td><code>rest</code>, <code>Weekly rest</code></td></tr>
+<tr><td><code>benchmark</code></td><td>The international standard the feature is measured against</td><td><code>C189 art 10(2)</code></td></tr>
+<tr><td><code>value</code></td><td><code>2</code>, <code>1</code> or <code>0</code>, as defined for that feature in <code>codebook.csv</code>. Blank = not yet coded</td><td><code>2</code></td></tr>
+<tr><td><code>value_label</code></td><td>The words that go with the value</td><td>"At least 24 consecutive hours ..."</td></tr>
+<tr><td><code>note</code></td><td>What the law says, in short, and anything that made the choice hard</td><td></td></tr>
+<tr><td><code>source</code></td><td>The law and article relied on</td><td><code>FDL 9/2022 art. 11</code></td></tr>
+<tr><td><code>evidence</code></td><td><code>P</code> or <code>S</code> (section 3.1)</td><td><code>P</code></td></tr>
+<tr><td><code>coded</code></td><td>The date of coding. The code describes the law in force on that date</td><td><code>2026-11-11</code></td></tr>
+<tr><td><code>last_checked</code></td><td>The date IMR last checked or changed the row</td><td><code>2026-11-11</code></td></tr>
+</tbody></table></div>
+<h3 id="5-2-how-to-choose-2-1-or-0-step-by-step">5.2 How to choose 2, 1 or 0, step by step</h3>
+<ol><li>Read <code>feature_name</code>: what is measured.</li><li>Read <code>benchmark</code>: the international standard.</li><li>Read what 2, 1 and 0 mean for that feature in <code>codebook.csv</code>. These are the only answers allowed.</li><li>Find the law in force on the coding date that applies to domestic workers in that jurisdiction. Check, in this order: a law only for domestic workers; the general labour law, if it covers domestic workers; regulations made under those laws.</li><li>Use official sources first. Check for later amendments.</li><li>Choose the highest level whose description the law fully meets.</li><li>Write the law and article in <code>source</code>, and a short explanation in <code>note</code>.</li></ol>
+<h3 id="5-3-rules-for-hard-cases">5.3 Rules for hard cases</h3>
+<ol><li><strong>Two conditions in one level.</strong> If a level names two conditions, the law must meet both. Example: <code>con</code> (written contract) is 2 only if a written contract is required and it must be in a language the worker understands. If the law meets only one condition, go down to the next level whose description the law fully meets.</li><li><strong>Language rule without a written contract.</strong> For <code>con</code>, if there is a language rule but no written contract is required, choose <code>0</code>, and explain in the note.</li><li><strong>No rule at all.</strong> If no law deals with the matter, choose the level that describes "no rule" for that feature. That is usually 0.</li><li><strong>General rules count.</strong> A rule for all workers that also covers domestic workers counts. Say so in the note.</li><li><strong>Law, not practice.</strong> Code what the law requires, not what happens in practice. Write known gaps in practice in the note.</li><li><strong>Federal and local law.</strong> Code the law of the jurisdiction in the row. If the matter is left to provinces, states or emirates, say so in the note and code the national rule, or its absence.</li><li><strong>A rule that only applies to some domestic workers</strong> (for example only those hired through an agency): code the rule that applies to most migrant domestic workers, and explain in the note.</li><li><strong>Doubt between two levels.</strong> If you cannot tell whether the law fully meets the higher level, choose the lower level and explain in the note.</li><li><strong>Law not found.</strong> If you cannot find the law that applies, a coder writes <code>unclear</code> with a reason. IMR decides after discussion and records the reason in the note.</li></ol>
+<h3 id="5-4-worked-example">5.4 Worked example</h3>
+<p>Hong Kong, feature <code>rest</code> (weekly rest).</p>
+<ul><li>Code 2 means: at least 24 hours in a row each week, which the employer cannot replace with money.</li><li>The Employment Ordinance (Cap. 57), section 17, on the official e-Legislation website gives every worker one rest day of at least 24 continuous hours in every 7 days. It does not let the employer buy the rest day back.</li><li>Domestic workers are covered by the Ordinance.</li><li>Code = <code>2</code>. Source = "Employment Ordinance (Cap. 57) s 17". Evidence = <code>P</code>.</li></ul>
+<h2 id="6-second-coding-how-it-works">6. Second coding: how it works</h2>
+<p>This section is the guide for everyone who does second coding. Each coder's worksheet repeats it.</p>
+<h3 id="6-1-what-second-coding-is-for">6.1 What second coding is for</h3>
+<ul><li>IMR has coded every item once. A second coder codes a sample of the same items again, alone, without seeing IMR's codes.</li><li>IMR then compares the codes and measures agreement (section 2.4).</li><li>Disagreement is useful. It shows where the codebook is unclear or where IMR made a mistake. It never counts against the coder.</li></ul>
+<h3 id="6-2-the-samples">6.2 The samples</h3>
+<div class="cb-scroll"><table>
+<thead><tr><th>Sample</th><th>What it covers</th><th>How it was drawn</th></tr></thead><tbody>
+<tr><td>Data papers sample</td><td>44 full court entries, 131 domestic-worker codings, 54 comparison-page codings</td><td>Stratified random sample, about 20% of each group; seed 20261120 (comparison pages: 18 November 2026)</td></tr>
+<tr><td>PLOS sample</td><td>300 candidate court decisions, to check <code>issues</code>, <code>sector</code> and <code>branch</code></td><td>Stratified by region; seed 20261211</td></tr>
+</tbody></table></div>
+<p>Some coders also code extra items outside these samples. Those are scored separately.</p>
+<h3 id="6-3-rules-for-coders">6.3 Rules for coders</h3>
+<ol><li>Work without seeing IMR's answers. Do not open IMR's data pages, downloads or GitHub page while you code. Do not ask anyone at IMR what IMR's answer was.</li><li>Work alone. Do not discuss any item with other coders until IMR says that all sheets are back.</li><li>If you have already seen IMR's answer for an item, write <code>seen</code> in the notes, still give your own answer, and go on. IMR will leave that item out.</li><li>Use official sources first. If you use a secondary source, name it in the notes.</li><li>Follow this codebook. You may answer <code>unclear</code> in any answer column when the codebook and the sources do not settle the answer. Always say why in the notes. An honest <code>unclear</code> is better than a guess.</li><li>For law questions (2/1/0), code the law as it stood on IMR's coding date. If the worksheet shows IMR's coding date for a row, use it. Otherwise use 20 November 2026.</li><li>Fill in every answer column of a row before you leave it.</li><li>Choose answers from the drop-down lists. Do not type your own words in those cells.</li><li>Write the page or paragraph you relied on, and roughly how many minutes the row took.</li><li>Allow about 1 hour per court decision and about 20 minutes per law question.</li></ol>
+<h3 id="6-4-which-columns-are-second-coded">6.4 Which columns are second-coded</h3>
+<div class="cb-scroll"><table>
+<thead><tr><th>Database</th><th>Columns</th><th>Allowed answers on the worksheet</th></tr></thead><tbody>
+<tr><td>Court Decisions (data papers sample)</td><td><code>branch</code>, <code>outcome</code>, <code>follow_up</code>, <code>stages</code>, <code>arguments</code></td><td>As in section 4, plus <code>unclear</code>. <code>unknown</code> is not offered for <code>outcome</code>: use <code>unclear</code>. Stages are answered as yes or no for each of the five stages</td></tr>
+<tr><td>Court Decisions (PLOS sample)</td><td><code>branch</code>, <code>outcome</code>, <code>sector</code>, <code>issues</code> (up to 3 labels), <code>stages</code></td><td>As in section 4, plus <code>unclear</code></td></tr>
+<tr><td>Domestic Workers and comparison pages</td><td><code>value</code></td><td><code>2</code>, <code>1</code>, <code>0</code> or <code>unclear</code></td></tr>
+</tbody></table></div>
+<h3 id="6-5-how-agreement-is-reported">6.5 How agreement is reported</h3>
+<ol><li>Raw agreement for every column.</li><li>Cohen's kappa for each database and for each court column, with a 95% confidence interval.</li><li>Weighted kappa for the 2/1/0 scale.</li><li>Agreement between two human coders, reported separately from agreement between a coder and IMR's AI-assisted codes.</li><li>No kappa for a single domestic-worker feature: each feature has only 2 to 7 items in the sample, which is too few.</li><li>Items marked <code>seen</code> are left out. Items marked <code>unclear</code> are counted as disagreements and also reported on their own.</li><li>Coders who finished before 11 December 2026 used shorter instructions. Their results are reported separately.</li><li>Until results are published, every method table says "planned".</li></ol>
+<h2 id="7-other-imr-databases">7. Other IMR databases</h2>
+<p>The other databases each have a <code>codebook.csv</code> in their folder under <code>data/</code>: Migration Law Atlas, national laws, Gulf States, East Asia, Southeast Asia, Countries of Origin, Government Hate Speech, International Standards and Ratifications. Their comparison-page codings use the same 2/1/0 rules as section 5. They will be added to this codebook in a later version.</p>
+<h2 id="8-version-history">8. Version history</h2>
+<div class="cb-scroll"><table>
+<thead><tr><th>Version</th><th>Date</th><th>Changes</th></tr></thead><tbody>
+<tr><td>1.0</td><td>11 December 2026</td><td>First full codebook. Before this version, definitions were only in each database's <code>codebook.csv</code>, and the rules were only in coders' worksheets. This version adds: a glossary; an example for every code; written rules for <code>forum</code>, <code>branch</code>, <code>outcome</code>, <code>follow_up</code>, <code>stages</code>, <code>sector</code>, <code>issues</code> and <code>arguments</code>; rules for hard cases in the 2/1/0 scale; the second-coding guide (section 6); definitions of the 56 issue labels, with the overlapping labels resolved; the <code>forum</code> code <code>national</code>; the 17 reasoning-tool codes; which columns are set by rule or machine; and the fact that full entries were chosen by hand. The <code>codebook.csv</code> files were updated to match.</td></tr>
+</tbody></table></div>
+</div></section>
+</main>
+<div class="imr-ridge" aria-hidden="true" style="line-height:0;margin:48px 0 -2px;position:relative;z-index:1"><svg viewBox="0 0 1440 170" preserveAspectRatio="xMidYMax slice" style="display:block;width:100%;height:clamp(84px,11vw,170px)" focusable="false"><path fill="#C7D8CE" d="M0 128 L180 112 L330 96 L470 70 L560 44 L610 26 L640 18 L668 26 L720 46 L760 52 L800 44 L840 34 L866 30 L896 36 L940 52 L1010 72 L1120 90 L1260 104 L1440 116 L1440 170 L0 170Z"/><path fill="#7F9A8C" d="M0 140 C120 124 220 120 320 128 C420 136 470 112 560 108 C650 104 700 126 790 128 C880 130 930 108 1030 106 C1130 104 1190 126 1290 128 C1360 129 1400 124 1440 120 L1440 170 L0 170Z"/><path fill="none" stroke="#B2C7BC" stroke-width="1" opacity=".55" d="M330 140 C420 146 470 126 560 122 C650 118 700 138 790 140 M960 130 C1030 120 1130 118 1220 136"/><path fill="#172D24" d="M0 156 C160 144 300 142 440 150 C580 158 700 140 840 142 C980 144 1100 158 1240 154 C1330 151 1390 146 1440 144 L1440 170 L0 170Z"/></svg></div>
+<footer style="background: #172D24; color: #D8E5DE; padding: 56px 0 44px">
+<div style="max-width: 1120px; margin: 0 auto; padding: 0 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px,100%),1fr)); gap: 28px; font-family: 'Figtree', sans-serif; font-size: 16px">
+<div><p style="margin: 0; font-family: 'Figtree', system-ui, sans-serif; font-size: 26px; color: #FFFFFF">Institute for Migrant Rights</p><p style="margin: 6px 0 0; color: #BCCFC5">and IMR Press</p></div>
+<p style="margin: 0">Jl. Amalia Rubini 35, Sayang<br>Cianjur, Jawa Barat 43213<br>Indonesia</p>
+<p style="margin: 0"><a href="mailto:secretariat@theimr.org" style="color: #FFFFFF">secretariat@theimr.org</a></p>
+</div>
+<div class="imr-foot-ai" style="max-width: 1120px; margin: 32px auto 0; padding: 0 24px; font-family: 'Figtree', sans-serif; font-size: 14px"><p style="margin: 0; padding-top: 16px; border-top: 1px solid #2E493D; color: #BCCFC5"><a href="/ai-use/" style="color: #FFFFFF">How we use AI</a> · <a href="/data-quality/" style="color: #FFFFFF">How we check our data</a></p></div>
+</footer>
+</div>
+<script>
+document.addEventListener('click', function (e) {
+  document.querySelectorAll('.nav details[open]').forEach(function (d) { if (!d.contains(e.target)) d.removeAttribute('open'); });
+});
+</script>
+<script src="/assets/lang.js" defer></script>
+</body>
+</html>

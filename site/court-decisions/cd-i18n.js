@@ -34,6 +34,8 @@
 "Counts of accepted arguments describe this collection, not litigation as a whole. Courts and claimants choose which cases are brought and reported, so these counts are not success rates.": "Jumlah argumen yang diterima menggambarkan koleksi ini, bukan seluruh perkara. Pengadilan dan penggugat memilih perkara mana yang diajukan dan dilaporkan, jadi angka ini bukan tingkat keberhasilan.",
 "Gulf states and parts of South Asia: few judgments are published in full, so some entries rest on news reports of the decision and say so. They will be checked against official texts where these exist.": "Negara-negara Teluk dan sebagian Asia Selatan: sedikit putusan yang diterbitkan lengkap, sehingga sebagian entri bersandar pada laporan berita tentang putusan dan disebutkan demikian. Entri itu akan diperiksa dengan teks resmi bila tersedia.",
 "Codebook": "Buku kode",
+"Rules for hard cases and worked examples:": "Aturan untuk kasus sulit dan contoh pengerjaan:",
+"IMR Codebook, version 1.0": "Buku Kode IMR, versi 1.0",
 "DATA": "DATA",
 "Downloads and citation": "Unduhan dan sitasi",
 "Cite as: Institute for Migrant Rights (2026), Migration Jurisprudence from the South: Court Decisions, version 0.2, https://theimr.org/court-decisions/. The summaries are ours and the judgments belong to their courts. Links point to official or public copies.": "Kutip sebagai: Institute for Migrant Rights (2026), Pandangan Hukum Migrasi dari Dunia Berkembang: Putusan Pengadilan, versi 0.2, https://theimr.org/court-decisions/. Ringkasan adalah karya kami dan putusan milik pengadilannya. Tautan mengarah ke salinan resmi atau publik.",
