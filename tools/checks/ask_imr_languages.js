@@ -19,9 +19,11 @@ for(const r of rows){
   const okT=r.t==='-'||res.topic===r.t;
   const okU=!r.u||res.urgent;
   // CHECKLANG=1 also requires the note to be in the question's language.
-  const okL=!process.env.CHECKLANG||res.sl===r.L;
-  const ok=okC&&okT&&okU&&okL;byL[r.L]=byL[r.L]||[0,0];byL[r.L][ok?0:1]++;
-  if(!ok){bad++;console.log('FAIL ['+r.L+'] '+r.q+'\n     want '+r.c+'/'+r.t+(r.u?'/urgent':'')+' got: '+res.c+'/'+res.topic+' '+res.head.slice(0,90)+(res.urgent?' [urgent]':'')+(okL?'':' [lang '+res.sl+']'));}
+  const okL=!process.env.CHECKLANG||res.sl===r.L||(!res.sl&&!/^Your question is about/.test(res.head));
+  // CHECKFRAME=1 requires the answer frame in the question's language (not the English one).
+  const okF=!process.env.CHECKFRAME||!/^Your question is about/.test(res.head);
+  const ok=okC&&okT&&okU&&okL&&okF;byL[r.L]=byL[r.L]||[0,0];byL[r.L][ok?0:1]++;
+  if(!ok){bad++;console.log('FAIL ['+r.L+'] '+r.q+'\n     want '+r.c+'/'+r.t+(r.u?'/urgent':'')+' got: '+res.c+'/'+res.topic+' '+res.head.slice(0,90)+(res.urgent?' [urgent]':'')+(okL?'':' [lang '+res.sl+']')+(okF?'':' [English frame]'));}
 }
 console.log('\n'+rows.length+' questions, '+bad+' misread');console.log(Object.entries(byL).map(([k,v])=>k+' '+v[0]+'/'+(v[0]+v[1])).join('  '));
 if(errs.length)console.log('ERR',errs);await b.close();process.exit(bad?1:0);})();
