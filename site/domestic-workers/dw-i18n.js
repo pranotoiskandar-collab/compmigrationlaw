@@ -76,7 +76,7 @@
 "XII · FROM RESEARCH TO PRACTICE": "XII · DARI RISET KE PRAKTIK",
 "Free legal help and a way to bring a complaint, for domestic workers and the people who support them.": "Bantuan hukum gratis dan cara mengajukan pengaduan, bagi pekerja rumah tangga dan orang-orang yang mendampingi mereka.",
 "Static CSV files:": "Berkas CSV statis:",
-"IMR Codebook, version 1.0": "Buku Kode IMR, versi 1.0",
+"IMR Codebook, version 1.1": "Buku Kode IMR, versi 1.1",
 "Coded cells with notes and sources": "Sel terkode dengan catatan dan sumber",
 "Codebook": "Buku kode",
 ". Licensed CC BY 4.0.": ". Berlisensi CC BY 4.0.",

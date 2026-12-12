@@ -3,7 +3,7 @@
 Each folder is one database or region. Inside it:
 
 - the published files (CSV, BibTeX, JSON), served on theimr.org at `/<folder>/data/<file>`;
-- `codebook.csv`, which explains the columns and codes (for Court Decisions and Migrant Domestic Workers, the full rules, hard cases and examples are in the IMR Codebook, `docs/codebook/codebook-v1.0.md`, published at theimr.org/codebook/);
+- `codebook.csv`, which explains the columns and codes (for Court Decisions and Migrant Domestic Workers, the full rules, hard cases and examples are in the IMR Codebook, `docs/codebook/codebook-v1.1.md`, published at theimr.org/codebook/);
 - `incoming/`, new rows waiting for review (see `../CONTRIBUTING.md`);
 - `sources/`, the working files the database was built from.
 
