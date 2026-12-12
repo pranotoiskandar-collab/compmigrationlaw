@@ -10,7 +10,7 @@ _AL={k:l for k,e,i,l in m.ARGS}
 for _d in D: _d['branch']=BRM.branch(_d,_AL)
 import reasoning as RSN
 for _d in D: _d['tools']=RSN.code(_d)
-# The codebook is kept in data/court-decisions/codebook.csv (IMR Codebook v1.0, docs/codebook/); read it, never restate it here.
+# The codebook is kept in data/court-decisions/codebook.csv (IMR Codebook, docs/codebook/); read it, never restate it here.
 CODEBOOK=[(r['variable'],r['definition'],r['values']) for r in csv.DictReader(open(os.path.join(os.path.dirname(__file__),'..','..','data','court-decisions','codebook.csv'),encoding='utf-8'))]
 for d in D: d.setdefault('status','S')
 js={'version':VERSION,'date':DATE,'decisions':[{**{k:v for k,v in d.items() if k not in('args','after','src')},
