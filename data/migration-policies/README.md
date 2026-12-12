@@ -28,7 +28,10 @@ organisations (UN ESCWA, ILO, IOM, AU, ASEAN, SADC, IGAD, Pacific Islands Forum,
 EU). The `link` column says which. Secondary copies are labelled `secondary`.
 Round 1 (11 Dec 2026) used the UN ESCWA database *Migration Policies in the Arab
 Region* (migrationpolicy.unescwa.org) for the Arab states, and web searches limited
-to official domains elsewhere. Gulf rows are described neutrally.
+to official domains elsewhere. Rounds 2 and 3 (12 Dec 2026) went back to the gaps
+from round 1 and added Eswatini, Zambia, Mexico, Vanuatu, Papua New Guinea and a
+newer Cambodian plan; each link was opened in a browser. Gulf rows are described
+neutrally.
 
 ## How to add rows
 

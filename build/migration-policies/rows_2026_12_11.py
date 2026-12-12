@@ -131,7 +131,7 @@ ROWS = [
 ("NG","africa","National Policy on Labour Migration (2014)","","Federal Ministry of Labour and Productivity","policy","","2014","Federal Executive Council","superseded",
  "labour migration; protection; diaspora","https://jlmp.au.int/sites/default/files/files/2020-11/nationalpolicylabourmigration.pdf","io",W,
  "First labour migration policy of Nigeria.",
- "Superseded by the revised policy of 2020 (approved 2022, launched April 2023), which is not online. Copy held by the African Union JLMP site."),
+ "Superseded by the revised policy of 2020 (approved 2022, launched April 2023; listed separately, text not online). Copy held by the African Union JLMP site."),
 ("GH","africa","National Migration Policy for Ghana","","Ministry of the Interior","policy","","2016","cabinet","current",
  "internal and international migration; labour migration; diaspora; trafficking","https://www.iom.int/news/ghana-launches-national-migration-policy","io",W,
  "Launched in Accra in April 2016 with an implementation plan; covers internal, regional and international migration.",
