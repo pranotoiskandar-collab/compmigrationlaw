@@ -54,4 +54,13 @@ ssw("TJ","central-asia","","001423074.pdf","Ministry of Labour, Migration and Em
  "return; reintegration; returnees' families; psychosocial support","https://www.ilo.org/publications/sub-policy-and-national-action-plan-return-and-reintegration-migrant","io","web search, checked in browser",
  "Sub-policy that completes the National Labour Migration Policy, with five strategies and an action plan for each: social and economic reintegration, physical and psychological well-being of returnees and their families, organising returnees, and managing return and reintegration.",
  "Published by the ILO on 10 December 2015 in English, Sinhala and Tamil. It says work beyond 2018 would be planned through national consultation; no successor found."),
+# ---------------- Round 6: national plans for the Global Compact for Migration ----------------
+("SL","africa","National Implementation Plan for the Global Compact for Safe, Orderly and Regular Migration","","Government of Sierra Leone (Ministry of Planning and Economic Development and partners)","action-plan","","2025","government","current",
+ "Global Compact for Migration; migration governance; coordination","https://moice.gov.sl/sierra-leone-unveils-national-implementation-plan-for-global-compact-on-migration/","official","web search, checked in browser",
+ "Sierra Leone's framework for carrying out the Global Compact for Migration, launched in Freetown on 21 October 2025, with an emphasis on cooperation between government bodies, civil society and international partners.",
+ "Link is the Ministry of Information and Civic Education's launch report; the plan text was not found online."),
+("BD","south-asia","National Action Plan 2026-2030 for the Global Compact for Safe, Orderly and Regular Migration","","Ministry of Foreign Affairs and Ministry of Expatriates' Welfare and Overseas Employment","action-plan","2026-2030","2026","cabinet","current",
+ "Global Compact for Migration; coordination; protection of migrant workers","https://www.bssnews.net/news/410986","secondary","web search",
+ "Five-year plan to turn Bangladesh's commitments under the Global Compact for Migration into national policies and actions, with stronger coordination between institutions and better protection. Approved by the Cabinet on 21 May 2026 and launched in Dhaka on 2 August 2026, prepared with IOM support.",
+ "Link is the report of Bangladesh Sangbad Sangstha, the state news agency (not opened: the site showed a security check). Plan text not found online."),
 ]
