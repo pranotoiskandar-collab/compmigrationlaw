@@ -1,0 +1,21 @@
+variable,definition,values
+id,Stable identifier of the row: pol-<state>-<year>-<short title>,text
+s,"ISO 3166 code of the state that adopted the document; XR = regional body (ASEAN, AU, SADC, IGAD, Pacific Islands Forum). For memoranda, the first state named in the title",code
+region,Region used for ordering,international | africa | mideast | gcc | south-asia | southeast-asia | east-asia | pacific | americas
+title,Title in English (official English title where one exists),text
+title_original,"Title in the original language, where recorded",text
+issuer,Ministry or body that issued the document,text
+kind,Kind of document,policy | strategy | action-plan | roadmap | programme | mechanism | response-plan | regional-framework | mou
+period,"Years the document covers, where it says so",YYYY-YYYY
+year,Year adopted or launched,YYYY
+adopted_by,"How it was adopted (cabinet, ministry, decree, regional summit, signature)",text
+legal_force,"Plain statement of legal force. Policies are not law. Where a policy was adopted by a decree or regulation, that act binds state bodies, but the policy gives no rights by itself. Memoranda between governments are often not treaties; their force depends on their terms",text
+status,"current; ended = its period is over; superseded = replaced by a newer document; draft; unknown",current | ended | superseded | draft | unknown
+topics,"Subjects, semicolon-separated",text
+url,Link to the document or to the official page that records it,URL
+link,"What the link is: official = government site; io = copy or notice held by an international organisation (UN, ILO, IOM, AU, ASEAN, SADC, IGAD, PIF, EU); secondary = other site",official | io | secondary
+found_via,How the row was found,text
+summary,Plain summary written from the official page or the international organisation's record,text
+note,"Notes for editors: what was and was not opened or read, gaps",text
+verification,Unverified = found with AI help and not yet read in full by a person,Unverified
+last_checked,Date the row was found or last compared with its source,YYYY-MM-DD
