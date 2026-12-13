@@ -12,6 +12,7 @@
 
   var T = {
     en: {
+      machine: 'Caution: this answer is machine work. A computer program matched your question to IMR\'s records, and no person has checked this answer. It can be wrong or incomplete, and it is not legal advice. Check the official source and talk to a legal aid group before you act.', machineLang: 'The wording in your language is a machine translation that native speakers have not yet checked.',
       eyebrow: 'Ask IMR', title: 'Ask a question about your rights',
       sub: 'Write in your own words, for example the country where you work and what happened. The answer comes from the IMR databases, with links to the sources.',
       ph: 'Example: my salary has not been paid in Malaysia', ask: 'Ask', tryq: 'Try:',
@@ -61,6 +62,7 @@
         'return': 'Going home', equality: 'Equal treatment', coverage: 'Coverage by labor law', asylum: 'Refugees and asylum', citizen: 'Citizenship and birth registration', criminal: 'Criminal charges and courts', disability: 'Disability', death: 'Death abroad'}
     },
     id: {
+      machine: 'Perhatian: jawaban ini adalah hasil kerja mesin. Sebuah program komputer mencocokkan pertanyaan anda dengan catatan IMR, dan belum ada orang yang memeriksa jawaban ini. Jawaban ini bisa salah atau tidak lengkap, dan bukan nasihat hukum. Periksa sumber resminya dan bicarakan dengan lembaga bantuan hukum sebelum anda bertindak.', machineLang: 'Teks dalam bahasa anda adalah terjemahan mesin yang belum diperiksa oleh penutur asli.',
       eyebrow: 'Tanya IMR', title: 'Tanyakan hak anda',
       sub: 'Tulis dengan kata-kata anda sendiri, misalnya negara tempat anda bekerja dan apa yang terjadi. Jawaban diambil dari basis data IMR, lengkap dengan tautan ke sumbernya.',
       ph: 'Contoh: gaji saya tidak dibayar di Malaysia', ask: 'Tanya', tryq: 'Coba:',
@@ -116,7 +118,8 @@
   // written in one of them is answered with these labels. Anything missing falls back to English;
   // the records themselves stay in English. Not yet checked by native speakers.
   var MORE = {
-    vi: {eyebrow: 'Hỏi IMR', title: 'Hỏi về quyền của bạn', sub: 'Viết bằng lời của bạn, ví dụ nước bạn làm việc và chuyện gì đã xảy ra. Câu trả lời lấy từ cơ sở dữ liệu của IMR, kèm đường dẫn đến nguồn.',
+    vi: {machine: 'Lưu ý: câu trả lời này do máy làm. Một chương trình máy tính đã ghép câu hỏi của bạn với dữ liệu của IMR, chưa có người kiểm tra. Bản dịch tiếng Việt cũng do máy dịch, chưa được người bản ngữ kiểm tra. Câu trả lời có thể sai hoặc thiếu và không phải là tư vấn pháp lý. Hãy xem nguồn chính thức và hỏi một tổ chức trợ giúp pháp lý trước khi làm gì.',
+      eyebrow: 'Hỏi IMR', title: 'Hỏi về quyền của bạn', sub: 'Viết bằng lời của bạn, ví dụ nước bạn làm việc và chuyện gì đã xảy ra. Câu trả lời lấy từ cơ sở dữ liệu của IMR, kèm đường dẫn đến nguồn.',
       ph: 'Ví dụ: chủ không trả lương cho tôi ở Đài Loan', ask: 'Hỏi', tryq: 'Thử hỏi:', examples: ['Quyền của tôi ở Đài Loan là gì?', 'Chủ giữ hộ chiếu của tôi ở Nhật Bản', 'Tôi có được đổi chủ ở Hàn Quốc không?', 'Phí môi giới đi làm ở Đài Loan'],
       note: 'Đây là thông tin pháp luật chung từ cơ sở dữ liệu của chúng tôi, không phải tư vấn pháp lý. Luật có thể thay đổi: hãy kiểm tra nguồn chính thức. Với trường hợp của riêng bạn, hãy liên hệ trợ giúp pháp lý miễn phí bên dưới.',
       which: 'Bạn muốn hỏi về nước nào? Chọn một nước:', more: 'Các nước khác', understood: 'Câu hỏi của bạn về', anyTopic: 'mọi chủ đề', changeTopic: 'Thu hẹp chủ đề:',
@@ -130,7 +133,8 @@
       topics: {wage: 'Tiền lương', hours: 'Giờ làm và ngày nghỉ', passport: 'Hộ chiếu và giấy tờ', fees: 'Tuyển dụng và phí', employer: 'Đổi hoặc mất việc', violence: 'Bạo lực và ngược đãi', trafficking: 'Buôn người và lao động cưỡng bức',
         status: 'Thị thực, bắt giữ và trục xuất', union: 'Công đoàn', health: 'Tai nạn, ốm đau và bảo hiểm', complain: 'Khiếu nại và trợ giúp pháp lý', family: 'Gia đình', housing: 'Chỗ ở', domestic: 'Giúp việc gia đình',
         farm: 'Nông nghiệp và đồn điền', fishing: 'Đánh cá và làm việc trên tàu', 'return': 'Về nước', equality: 'Đối xử bình đẳng', coverage: 'Phạm vi của luật lao động', asylum: 'Người tị nạn và tị nạn chính trị', citizen: 'Quốc tịch và khai sinh', criminal: 'Cáo buộc hình sự và tòa án', disability: 'Khuyết tật', death: 'Qua đời ở nước ngoài'}},
-    tl: {eyebrow: 'Tanong sa IMR', title: 'Magtanong tungkol sa karapatan mo', sub: 'Isulat sa sarili mong salita, halimbawa ang bansang pinagtatrabahuhan mo at ang nangyari. Ang sagot ay mula sa mga database ng IMR, may link sa pinagmulan.',
+    tl: {machine: 'Paalala: gawa ng makina ang sagot na ito. Isang computer program ang nagtugma ng tanong mo sa mga record ng IMR, at wala pang taong nagsuri nito. Makina rin ang nagsalin sa Tagalog at hindi pa ito nasusuri ng katutubong nagsasalita. Maaaring mali o kulang ito, at hindi ito legal na payo. Tingnan ang opisyal na pinagmulan at kumausap ng legal aid group bago kumilos.',
+      eyebrow: 'Tanong sa IMR', title: 'Magtanong tungkol sa karapatan mo', sub: 'Isulat sa sarili mong salita, halimbawa ang bansang pinagtatrabahuhan mo at ang nangyari. Ang sagot ay mula sa mga database ng IMR, may link sa pinagmulan.',
       ph: 'Halimbawa: hindi binabayaran ang sahod ko sa Hong Kong', ask: 'Itanong', tryq: 'Subukan:', examples: ['Ano ang karapatan ko sa Hong Kong?', 'Kinuha ng amo ang pasaporte ko sa Saudi', 'Walang day off sa Kuwait', 'Puwede ba akong lumipat ng amo sa Singapore?'],
       note: 'Ito ay pangkalahatang impormasyong legal mula sa aming mga database, hindi legal na payo. Nagbabago ang batas: tingnan ang opisyal na pinagmulan. Para sa sarili mong kaso, lumapit sa libreng tulong legal sa ibaba.',
       which: 'Aling bansa ang tinutukoy mo? Pumili ng isa:', more: 'Iba pang bansa', understood: 'Ang tanong mo ay tungkol sa', anyTopic: 'lahat ng paksa', changeTopic: 'Paliitin ang paksa:',
@@ -144,7 +148,8 @@
       topics: {wage: 'Sahod', hours: 'Oras ng trabaho at pahinga', passport: 'Pasaporte at dokumento', fees: 'Recruitment at bayarin', employer: 'Paglipat o pagkawala ng trabaho', violence: 'Karahasan at pang-aabuso', trafficking: 'Human trafficking at sapilitang trabaho',
         status: 'Visa, pag-aresto at deportasyon', union: 'Unyon', health: 'Aksidente, sakit at insurance', complain: 'Reklamo at tulong legal', family: 'Pamilya', housing: 'Tirahan', domestic: 'Trabaho sa bahay',
         farm: 'Bukid at plantasyon', fishing: 'Pangingisda at trabaho sa barko', 'return': 'Pag-uwi', equality: 'Pantay na pagtrato', coverage: 'Saklaw ng batas paggawa', asylum: 'Mga refugee at asylum', citizen: 'Pagkamamamayan at birth certificate', criminal: 'Kasong kriminal at korte', disability: 'Kapansanan', death: 'Pagkamatay sa ibang bansa'}},
-    ne: {eyebrow: 'IMR लाई सोध्नुहोस्', title: 'आफ्नो अधिकारबारे सोध्नुहोस्', sub: 'आफ्नै शब्दमा लेख्नुहोस्, जस्तै तपाईं काम गर्ने देश र के भयो। उत्तर IMR को डाटाबेसबाट आउँछ, स्रोतको लिंकसहित।',
+    ne: {machine: 'सावधान: यो उत्तर मेसिनले तयार पारेको हो। कम्प्युटर प्रोग्रामले तपाईंको प्रश्नलाई IMR को अभिलेखसँग मिलाएको हो, कुनै व्यक्तिले जाँचेको छैन। नेपाली अनुवाद पनि मेसिनले गरेको हो र नेपाली भाषीले जाँचेका छैनन्। यो गलत वा अपूर्ण हुन सक्छ र कानुनी सल्लाह होइन। केही गर्नुअघि आधिकारिक स्रोत हेर्नुहोस् र कानुनी सहायता संस्थासँग कुरा गर्नुहोस्।',
+      eyebrow: 'IMR लाई सोध्नुहोस्', title: 'आफ्नो अधिकारबारे सोध्नुहोस्', sub: 'आफ्नै शब्दमा लेख्नुहोस्, जस्तै तपाईं काम गर्ने देश र के भयो। उत्तर IMR को डाटाबेसबाट आउँछ, स्रोतको लिंकसहित।',
       ph: 'उदाहरण: कतारमा मेरो तलब तिरिएको छैन', ask: 'सोध्नुहोस्', tryq: 'यस्तो सोध्नुहोस्:', examples: ['कतारमा मेरो अधिकार के छ?', 'मलेसियामा कम्पनीले राहदानी राख्यो', 'साउदीमा बिदा दिँदैन', 'दुबईमा कम्पनी फेर्न पाइन्छ?'],
       note: 'यो हाम्रो डाटाबेसको सामान्य कानुनी जानकारी हो, कानुनी सल्लाह होइन। कानुन बदलिन सक्छ: आधिकारिक स्रोत हेर्नुहोस्। आफ्नो मुद्दाका लागि तलको निःशुल्क कानुनी सहायतामा सम्पर्क गर्नुहोस्।',
       which: 'कुन देशबारे सोध्दै हुनुहुन्छ? एउटा छान्नुहोस्:', more: 'अन्य देश', understood: 'तपाईंको प्रश्न यसबारे हो:', anyTopic: 'सबै विषय', changeTopic: 'विषय छान्नुहोस्:',
@@ -158,7 +163,8 @@
       topics: {wage: 'तलब', hours: 'काम गर्ने समय र बिदा', passport: 'राहदानी र कागजात', fees: 'भर्ती र शुल्क', employer: 'काम फेर्ने वा गुमाउने', violence: 'हिंसा र दुर्व्यवहार', trafficking: 'मानव बेचबिखन र जबरजस्ती श्रम',
         status: 'भिसा, पक्राउ र देश निकाला', union: 'ट्रेड युनियन', health: 'दुर्घटना, बिरामी र बीमा', complain: 'उजुरी र कानुनी सहायता', family: 'परिवार', housing: 'बसोबास', domestic: 'घरेलु काम',
         farm: 'खेती र बगान', fishing: 'माछा मार्ने र जहाजको काम', 'return': 'घर फर्कने', equality: 'समान व्यवहार', coverage: 'श्रम कानुनको दायरा', asylum: 'शरणार्थी र शरण', citizen: 'नागरिकता र जन्म दर्ता', criminal: 'फौजदारी मुद्दा र अदालत', disability: 'अपाङ्गता', death: 'विदेशमा मृत्यु'}},
-    bn: {eyebrow: 'IMR-কে জিজ্ঞাসা করুন', title: 'আপনার অধিকার সম্পর্কে জিজ্ঞাসা করুন', sub: 'নিজের ভাষায় লিখুন, যেমন আপনি কোন দেশে কাজ করেন এবং কী হয়েছে। উত্তর আসে IMR-এর ডেটাবেস থেকে, উৎসের লিংকসহ।',
+    bn: {machine: 'সতর্কতা: এই উত্তরটি যন্ত্রের তৈরি। একটি কম্পিউটার প্রোগ্রাম আপনার প্রশ্নকে IMR-এর তথ্যের সঙ্গে মিলিয়েছে, কোনো মানুষ এটি যাচাই করেনি। বাংলা অনুবাদও যন্ত্রে করা, মাতৃভাষী কেউ এখনও দেখেননি। এটি ভুল বা অসম্পূর্ণ হতে পারে এবং এটি আইনি পরামর্শ নয়। কিছু করার আগে সরকারি উৎস দেখুন এবং আইনি সহায়তা সংস্থার সঙ্গে কথা বলুন।',
+      eyebrow: 'IMR-কে জিজ্ঞাসা করুন', title: 'আপনার অধিকার সম্পর্কে জিজ্ঞাসা করুন', sub: 'নিজের ভাষায় লিখুন, যেমন আপনি কোন দেশে কাজ করেন এবং কী হয়েছে। উত্তর আসে IMR-এর ডেটাবেস থেকে, উৎসের লিংকসহ।',
       ph: 'উদাহরণ: সৌদি আরবে আমার বেতন দেয়নি', ask: 'জিজ্ঞাসা', tryq: 'এভাবে জিজ্ঞাসা করুন:', examples: ['মালয়েশিয়ায় আমার অধিকার কী?', 'সৌদিতে মালিক পাসপোর্ট রেখে দিয়েছে', 'সিঙ্গাপুরে কাজে দুর্ঘটনা', 'কুয়েতে ছুটি দেয় না'],
       note: 'এটি আমাদের ডেটাবেসের সাধারণ আইনি তথ্য, আইনি পরামর্শ নয়। আইন বদলাতে পারে: সরকারি উৎস দেখুন। নিজের মামলার জন্য নিচের বিনামূল্যে আইনি সহায়তার সঙ্গে যোগাযোগ করুন।',
       which: 'কোন দেশের কথা বলছেন? একটি বেছে নিন:', more: 'অন্যান্য দেশ', understood: 'আপনার প্রশ্ন এ বিষয়ে:', anyTopic: 'সব বিষয়', changeTopic: 'বিষয় বেছে নিন:',
@@ -201,7 +207,8 @@
         status: 'ویزا، بازداشت و اخراج', union: 'اتحادیه', health: 'حادثه، بیماری و بیمه', complain: 'شکایت و کمک حقوقی', family: 'خانواده', housing: 'محل زندگی', domestic: 'کار خانگی',
         farm: 'کشاورزی', fishing: 'ماهیگیری و کار در دریا', 'return': 'بازگشت به وطن', equality: 'رفتار برابر', coverage: 'شمول قانون کار', asylum: 'پناهندگان و پناهندگی', citizen: 'تابعیت و ثبت تولد', criminal: 'اتهام کیفری و دادگاه', disability: 'معلولیت', death: 'فوت در خارج'}},
     // Full answer frames, fourth round (8 Dec 2026, oto: "a more complicated answer", "especially African"). Machine-drafted, not yet checked by native speakers.
-    sw: {which: 'Unamaanisha nchi gani? Chagua moja:', more: 'Nchi zaidi', understood: 'Swali lako linahusu', anyTopic: 'mada zote', changeTopic: 'Punguza mada:',
+    sw: {machine: 'Tahadhari: jibu hili ni kazi ya mashine. Programu ya kompyuta imelinganisha swali lako na kumbukumbu za IMR, na hakuna mtu aliyelikagua. Tafsiri ya Kiswahili pia ni ya mashine na wazungumzaji asilia hawajaikagua. Linaweza kuwa na makosa au kutokamilika, na si ushauri wa kisheria. Angalia chanzo rasmi na zungumza na shirika la msaada wa kisheria kabla ya kuchukua hatua.',
+      which: 'Unamaanisha nchi gani? Chagua moja:', more: 'Nchi zaidi', understood: 'Swali lako linahusu', anyTopic: 'mada zote', changeTopic: 'Punguza mada:',
       loading: 'Inatafuta kwenye hifadhidata…', rules: 'Sheria inasema nini', laws: 'Sheria na kanuni', decisions: 'Maamuzi ya mahakama', help: 'Msaada wa kisheria bure',
       next: 'Unachoweza kufanya sasa', showAll: 'Onyesha zote', details: 'Maelezo (kwa Kiingereza)', source: 'Chanzo', official: 'Maandishi rasmi', readDecision: 'Soma muhtasari wa uamuzi',
       won: 'Mfanyakazi alishinda', lost: 'Mfanyakazi alishindwa', unknown: 'Matokeo bado hayajaandikwa', checked: 'Imehakikiwa na maandishi rasmi', notChecked: 'Bado haijahakikiwa na maandishi rasmi',
@@ -216,7 +223,8 @@
         trafficking: 'Usafirishaji haramu wa watu na kazi ya kulazimishwa', status: 'Viza, kukamatwa na kufukuzwa nchini', union: 'Vyama vya wafanyakazi', health: 'Ajali, ugonjwa na bima', complain: 'Malalamiko na msaada wa kisheria',
         family: 'Familia', housing: 'Makazi', domestic: 'Kazi za nyumbani', farm: 'Kilimo na mashamba', fishing: 'Uvuvi na kazi baharini', 'return': 'Kurudi nyumbani', equality: 'Usawa wa haki',
         coverage: 'Kulindwa na sheria ya kazi', asylum: 'Wakimbizi na hifadhi', citizen: 'Uraia na usajili wa kuzaliwa', criminal: 'Mashtaka ya jinai na mahakama', disability: 'Ulemavu', death: 'Kifo ugenini'}},
-    am: {which: 'የትኛውን አገር ማለትዎ ነው? አንዱን ይምረጡ:', more: 'ሌሎች አገሮች', understood: 'ጥያቄዎ ስለ', anyTopic: 'ሁሉም ርዕሶች', changeTopic: 'ርዕሱን ያጥቡ:',
+    am: {machine: 'ማሳሰቢያ፦ ይህ መልስ የማሽን ሥራ ነው። የኮምፒውተር ፕሮግራም ጥያቄዎን ከIMR መዝገቦች ጋር አዛምዷል፤ ማንም ሰው አላረጋገጠውም። የአማርኛው ትርጉምም በማሽን የተሠራ ሲሆን በአፍ መፍቻ ተናጋሪ አልተፈተሸም። ስህተት ወይም ያልተሟላ ሊሆን ይችላል፤ የሕግ ምክርም አይደለም። ከመንቀሳቀስዎ በፊት ይፋዊ ምንጩን ይመልከቱ እና የሕግ ድጋፍ ድርጅትን ያነጋግሩ።',
+      which: 'የትኛውን አገር ማለትዎ ነው? አንዱን ይምረጡ:', more: 'ሌሎች አገሮች', understood: 'ጥያቄዎ ስለ', anyTopic: 'ሁሉም ርዕሶች', changeTopic: 'ርዕሱን ያጥቡ:',
       loading: 'በመረጃ ቋቱ ውስጥ በመፈለግ ላይ…', rules: 'ሕጉ ምን ይላል', laws: 'ሕጎችና ደንቦች', decisions: 'የፍርድ ቤት ውሳኔዎች', help: 'ነጻ የሕግ ድጋፍ',
       next: 'ቀጥሎ ማድረግ የሚችሉት', showAll: 'ሁሉንም አሳይ', details: 'ዝርዝር (በእንግሊዝኛ)', source: 'ምንጭ', official: 'ይፋዊ ጽሑፍ', readDecision: 'የውሳኔውን ማጠቃለያ ያንብቡ',
       won: 'ሠራተኛው አሸነፈ', lost: 'ሠራተኛው ተሸነፈ', unknown: 'ውጤቱ ገና አልተመዘገበም', checked: 'ከይፋዊ ጽሑፉ ጋር ተረጋግጧል', notChecked: 'ከይፋዊ ጽሑፉ ጋር ገና አልተረጋገጠም',
@@ -231,7 +239,8 @@
         trafficking: 'ሕገወጥ የሰው ዝውውርና የግዳጅ ሥራ', status: 'ቪዛ፣ እስርና ማባረር', union: 'የሠራተኛ ማኅበራት', health: 'አደጋ፣ ሕመምና መድን', complain: 'አቤቱታና የሕግ ድጋፍ',
         family: 'ቤተሰብ', housing: 'መኖሪያ', domestic: 'የቤት ሠራተኝነት', farm: 'ግብርናና እርሻ', fishing: 'ዓሣ ማጥመድና የባሕር ሥራ', 'return': 'ወደ አገር መመለስ', equality: 'እኩል አያያዝ',
         coverage: 'በሥራ ሕግ መሸፈን', asylum: 'ስደተኞችና ጥገኝነት', citizen: 'ዜግነትና የልደት ምዝገባ', criminal: 'የወንጀል ክስና ፍርድ ቤት', disability: 'አካል ጉዳት', death: 'በውጭ አገር መሞት'}},
-    so: {which: 'Waddankee ayaad ula jeeddaa? Mid dooro:', more: 'Waddamo kale', understood: 'Su\'aashaadu waxay ku saabsan tahay', anyTopic: 'dhammaan mawduucyada', changeTopic: 'Yaree mawduuca:',
+    so: {machine: 'Digniin: jawaabtan waa shaqo mashiin. Barnaamij kombiyuutar ayaa su\'aashaada la barbardhigay diiwaanada IMR, qofna ma hubin. Turjumaadda Soomaaliga sidoo kale waa mashiin, af-yaqaanna ma eegin. Waxay noqon kartaa khalad ama aan dhammaystirnayn, mana aha talo sharci. Fiiri ishii rasmiga ahayd oo la hadal hay\'ad gargaar sharci ka hor intaadan wax samayn.',
+      which: 'Waddankee ayaad ula jeeddaa? Mid dooro:', more: 'Waddamo kale', understood: 'Su\'aashaadu waxay ku saabsan tahay', anyTopic: 'dhammaan mawduucyada', changeTopic: 'Yaree mawduuca:',
       loading: 'Waxaa laga raadinayaa xogta…', rules: 'Waxa sharcigu dhaho', laws: 'Sharciyada iyo xeerarka', decisions: 'Go\'aannada maxkamadda', help: 'Caawimaad sharci oo bilaash ah',
       next: 'Waxa aad samayn karto', showAll: 'Tus dhammaan', details: 'Faahfaahin (Ingiriisi)', source: 'Isha', official: 'Qoraalka rasmiga ah', readDecision: 'Akhri soo koobidda go\'aanka',
       won: 'Shaqaaluhu wuu guuleystay', lost: 'Shaqaaluhu wuu lumiyay', unknown: 'Natiijada weli lama qorin',
@@ -245,7 +254,8 @@
         trafficking: 'Ka ganacsiga dadka iyo shaqo qasab ah', status: 'Fiisaha, xarigga iyo masaafurinta', union: 'Ururrada shaqaalaha', health: 'Shil, jirro iyo caymis', complain: 'Cabashooyin iyo caawimaad sharci',
         family: 'Qoyska', housing: 'Hoyga', domestic: 'Shaqada guryaha', farm: 'Beeraha', fishing: 'Kalluumaysiga iyo shaqada badda', 'return': 'Ku noqoshada dalka', equality: 'Sinnaan',
         coverage: 'Daboolka sharciga shaqada', asylum: 'Qaxootiga iyo magangalyada', citizen: 'Dhalashada iyo diiwaangelinta dhalashada', criminal: 'Dacwado dembi iyo maxkamado', disability: 'Naafonimo', death: 'Dhimasho dibadda'}},
-    om: {which: 'Biyya kam jechuu keessan? Tokko filadhaa:', more: 'Biyyoota biroo', understood: 'Gaaffiin keessan waa waa\'ee', anyTopic: 'mata dureewwan hunda', changeTopic: 'Mata duree dhiphisaa:',
+    om: {machine: 'Akeekkachiisa: deebiin kun hojii maashinaati. Sagantaan kompiitaraa gaaffii kee galmee IMR waliin wal simsiise, namni tokkollee hin mirkaneessine. Hiikkaan Afaan Oromoo illee maashinaan kan hojjetame yoo ta\'u, dubbattoota afaanichaatiin hin ilaalamne. Dogoggora ykn guutuu dhabuu danda\'a, gorsa seeraas miti. Osoo tarkaanfii hin fudhatin madda seera qabeessa ilaali, dhaabbata gargaarsa seeraa waliin haasa\'i.',
+      which: 'Biyya kam jechuu keessan? Tokko filadhaa:', more: 'Biyyoota biroo', understood: 'Gaaffiin keessan waa waa\'ee', anyTopic: 'mata dureewwan hunda', changeTopic: 'Mata duree dhiphisaa:',
       loading: 'Kuusa odeeffannoo keessatti barbaadamaa jira…', rules: 'Seerri maal jedha', laws: 'Seerotaa fi qajeelfamoota', decisions: 'Murtiiwwan mana murtii', help: 'Gargaarsa seeraa bilisaa',
       next: 'Itti aansee maal gochuu dandeessu', showAll: 'Hunda agarsiisi', details: 'Bal\'ina (Afaan Ingiliziitiin)', source: 'Madda', official: 'Barreeffama mootummaa', readDecision: 'Cuunfaa murtii dubbisaa',
       won: 'Hojjetaan mo\'ate', lost: 'Hojjetaan mo\'ame', unknown: 'Bu\'aan ammayyuu hin galmoofne',
@@ -259,7 +269,8 @@
         trafficking: 'Daldala namaa fi hojii dirqamaa', status: 'Viizaa, hidhaa fi biyyaa ari\'amuu', union: 'Waldaalee hojjettootaa', health: 'Balaa, dhukkuba fi inshuraansii', complain: 'Komii fi gargaarsa seeraa',
         family: 'Maatii', housing: 'Mana jireenyaa', domestic: 'Hojii manaa', farm: 'Qonna', fishing: 'Qurxummii qabuu fi hojii galaanaa', 'return': 'Biyyatti deebi\'uu', equality: 'Walqixxummaa',
         coverage: 'Seera hojiitiin eegamuu', asylum: 'Baqattootaa fi koolu-galtummaa', citizen: 'Lammummaa fi galmee dhalootaa', criminal: 'Himannaa yakkaa fi mana murtii', disability: 'Qaama miidhamuu', death: 'Biyya alaatti du\'uu'}},
-    ti: {which: 'ኣየናይ ሃገር ማለትኩም ኢኹም? ሓደ ምረጹ:', more: 'ካልኦት ሃገራት', understood: 'ሕቶኹም ብዛዕባ', anyTopic: 'ኩሎም ኣርእስቲ', changeTopic: 'ኣርእስቲ ኣጽብቡ:',
+    ti: {machine: 'መጠንቀቕታ፦ እዚ መልሲ ናይ ማሽን ስራሕ እዩ። ናይ ኮምፒተር ፕሮግራም ሕቶኹም ምስ መዝገባት IMR ኣሰናሲኑዎ፤ ዝኾነ ሰብ ኣይመርመሮን። ናይ ትግርኛ ትርጉም እውን ብማሽን እዩ፤ ብተዛረብቲ ቋንቋ ኣይተመርመረን። ጌጋ ወይ ዘይምሉእ ክኸውን ይኽእል፤ ሕጋዊ ምኽሪ ድማ ኣይኮነን። ቅድሚ ስጉምቲ ምውሳድኩም ወግዓዊ ምንጪ ርኣዩ፤ ምስ ትካል ሕጋዊ ሓገዝ ተዘራረቡ።',
+      which: 'ኣየናይ ሃገር ማለትኩም ኢኹም? ሓደ ምረጹ:', more: 'ካልኦት ሃገራት', understood: 'ሕቶኹም ብዛዕባ', anyTopic: 'ኩሎም ኣርእስቲ', changeTopic: 'ኣርእስቲ ኣጽብቡ:',
       loading: 'ኣብ ዳታቤዝ ይድለ ኣሎ…', rules: 'ሕጊ እንታይ ይብል', laws: 'ሕግታትን ደንብታትን', decisions: 'ውሳኔታት ቤት ፍርዲ', help: 'ነጻ ሕጋዊ ሓገዝ',
       next: 'ቀጺልኩም ክትገብርዎ እትኽእሉ', showAll: 'ኩሉ ኣርኢ', details: 'ዝርዝር (ብእንግሊዝኛ)', source: 'ምንጪ', official: 'ወግዓዊ ጽሑፍ', readDecision: 'ጽማቝ ውሳኔ ኣንብቡ',
       won: 'ሰራሕተኛ ዓወተ', lost: 'ሰራሕተኛ ተሳዕረ', unknown: 'ውጽኢት ገና ኣይተመዝገበን',
@@ -273,7 +284,8 @@
         trafficking: 'ዘዋዋሪ ደቂ ሰባትን ናይ ግዲ ስራሕን', status: 'ቪዛ፡ ማእሰርትን ምስጓግን', union: 'ማሕበራት ሰራሕተኛታት', health: 'ሓደጋ፡ ሕማምን መድሕንን', complain: 'ጥርዓንን ሕጋዊ ሓገዝን',
         family: 'ስድራ', housing: 'መንበሪ', domestic: 'ስራሕ ገዛ', farm: 'ሕርሻ', fishing: 'ገፊፍ ዓሳን ስራሕ ባሕርን', 'return': 'ናብ ዓዲ ምምላስ', equality: 'ማዕረ ኣተሓሕዛ',
         coverage: 'ብሕጊ ስራሕ ምሽፋን', asylum: 'ስደተኛታትን ዑቑባን', citizen: 'ዜግነትን ምዝገባ ልደትን', criminal: 'ገበናዊ ክስን ቤት ፍርድን', disability: 'ስንክልና', death: 'ኣብ ወጻኢ ምሟት'}},
-    ha: {which: 'Wace ƙasa kake nufi? Zaɓi ɗaya:', more: 'Ƙarin ƙasashe', understood: 'Tambayarka game da', anyTopic: 'dukkan batutuwa', changeTopic: 'Taƙaita batun:',
+    ha: {machine: 'Gargaɗi: wannan amsa aikin na\'ura ce. Shirin kwamfuta ne ya haɗa tambayarka da bayanan IMR, babu mutumin da ya duba ta. Fassarar Hausa ma ta na\'ura ce, masu jin harshen ba su duba ba tukuna. Tana iya zama kuskure ko rashin cikawa, kuma ba shawarar shari\'a ba ce. Duba asalin hukuma kuma ka yi magana da ƙungiyar taimakon shari\'a kafin ka ɗauki mataki.',
+      which: 'Wace ƙasa kake nufi? Zaɓi ɗaya:', more: 'Ƙarin ƙasashe', understood: 'Tambayarka game da', anyTopic: 'dukkan batutuwa', changeTopic: 'Taƙaita batun:',
       loading: 'Ana bincike a cikin bayanai…', rules: 'Abin da doka ta ce', laws: 'Dokoki da ka\'idoji', decisions: 'Hukunce-hukuncen kotu', help: 'Taimakon shari\'a kyauta',
       next: 'Abin da za ka iya yi gaba', showAll: 'Nuna duka', details: 'Cikakken bayani (da Turanci)', source: 'Tushe', official: 'Rubutun hukuma', readDecision: 'Karanta taƙaitaccen hukunci',
       won: 'Ma\'aikaci ya yi nasara', lost: 'Ma\'aikaci ya sha kaye', unknown: 'Ba a rubuta sakamakon ba tukuna',
@@ -287,7 +299,8 @@
         trafficking: 'Fataucin mutane da aikin tilas', status: 'Biza, kamu da korar mutum', union: 'Ƙungiyoyin ma\'aikata', health: 'Haɗari, rashin lafiya da inshora', complain: 'Ƙorafi da taimakon shari\'a',
         family: 'Iyali', housing: 'Mazauni', domestic: 'Aikin gida', farm: 'Noma', fishing: 'Kamun kifi da aikin teku', 'return': 'Komawa gida', equality: 'Daidaito',
         coverage: 'Kariyar dokar aiki', asylum: '\'Yan gudun hijira da mafaka', citizen: 'Zama ɗan ƙasa da rajistar haihuwa', criminal: 'Tuhumar laifi da kotu', disability: 'Nakasa', death: 'Mutuwa a ƙasar waje'}},
-    yo: {which: 'Orílẹ̀-èdè wo ni o ń sọ? Yan ọ̀kan:', more: 'Àwọn orílẹ̀-èdè míì', understood: 'Ìbéèrè rẹ jẹ́ nípa', anyTopic: 'gbogbo àkòrí', changeTopic: 'Dín àkòrí kù:',
+    yo: {machine: 'Ìkìlọ̀: iṣẹ́ ẹ̀rọ ni ìdáhùn yìí. Ètò kọ̀ǹpútà ló so ìbéèrè rẹ pọ̀ mọ́ àkọsílẹ̀ IMR, kò sí ènìyàn tó ṣàyẹ̀wò rẹ̀. Ẹ̀rọ ló tún túmọ̀ rẹ̀ sí Yorùbá, àwọn tó ń sọ èdè náà kò tíì ṣàyẹ̀wò rẹ̀. Ó lè ṣàṣìṣe tàbí kò pé, kì í sì í ṣe ìmọ̀ràn òfin. Wo orísun ìjọba, kí o sì bá ẹgbẹ́ ìrànlọ́wọ́ òfin sọ̀rọ̀ kí o tó ṣe ohunkóhun.',
+      which: 'Orílẹ̀-èdè wo ni o ń sọ? Yan ọ̀kan:', more: 'Àwọn orílẹ̀-èdè míì', understood: 'Ìbéèrè rẹ jẹ́ nípa', anyTopic: 'gbogbo àkòrí', changeTopic: 'Dín àkòrí kù:',
       loading: 'À ń wá nínú àkójọ ìwífún…', rules: 'Ohun tí òfin sọ', laws: 'Àwọn òfin àti ìlànà', decisions: 'Àwọn ìdájọ́ ilé ẹjọ́', help: 'Ìrànlọ́wọ́ òfin ọ̀fẹ́',
       next: 'Ohun tí o lè ṣe tẹ̀lé', showAll: 'Fi gbogbo rẹ̀ hàn', details: 'Àlàyé (ní Gẹ̀ẹ́sì)', source: 'Orísun', official: 'Ọ̀rọ̀ ìjọba', readDecision: 'Ka àkópọ̀ ìdájọ́',
       won: 'Òṣìṣẹ́ jàre', lost: 'Òṣìṣẹ́ jẹ̀bi', unknown: 'A kò tíì kọ àbájáde sílẹ̀',
@@ -301,7 +314,8 @@
         trafficking: 'Fífi ènìyàn ṣòwò àti iṣẹ́ àfipáṣe', status: 'Físà, ìmúni àti lílé jáde', union: 'Ẹgbẹ́ òṣìṣẹ́', health: 'Ìjàǹbá, àìsàn àti ìdánilójú', complain: 'Ẹ̀sùn àti ìrànlọ́wọ́ òfin',
         family: 'Ẹbí', housing: 'Ibùgbé', domestic: 'Iṣẹ́ ilé', farm: 'Iṣẹ́ oko', fishing: 'Ìpẹja àti iṣẹ́ òkun', 'return': 'Padà sílé', equality: 'Ìdọ́gba',
         coverage: 'Ààbò òfin iṣẹ́', asylum: 'Àwọn asásàlà àti ibi ààbò', citizen: 'Ọmọ ìlú àti ìforúkọsílẹ̀ ìbí', criminal: 'Ẹ̀sùn ọ̀daràn àti ilé ẹjọ́', disability: 'Àìlera ara', death: 'Ikú ní òkèèrè'}},
-    lg: {which: 'Ggwanga ki ly\'otegeeza? Londako limu:', more: 'Amawanga amalala', understood: 'Ekibuuzo kyo kikwata ku', anyTopic: 'emitwe gyonna', changeTopic: 'Kendeeza omutwe:',
+    lg: {machine: 'Okulabula: okuddamu kuno mulimu gwa kyuma. Pulogulaamu ya kompyuta ye yakwataganya ekibuuzo kyo n\'ebiwandiiko bya IMR, era tewali muntu akukebedde. N\'okuvvuunula mu Luganda kwakoleddwa kyuma, abogezi b\'olulimi tebannakukebera. Kuyinza okuba nga kukyamu oba tekumala, era si magezi ga mateeka. Tunuulira ensibuko entongole era oyogere n\'ekibiina ekiyamba mu mateeka nga tonnaba kubaako ky\'okola.',
+      which: 'Ggwanga ki ly\'otegeeza? Londako limu:', more: 'Amawanga amalala', understood: 'Ekibuuzo kyo kikwata ku', anyTopic: 'emitwe gyonna', changeTopic: 'Kendeeza omutwe:',
       loading: 'Tunoonya mu bitereke by\'amawulire…', rules: 'Etteeka ky\'ligamba', laws: 'Amateeka n\'ebiragiro', decisions: 'Ensala z\'kkooti', help: 'Obuyambi bw\'amateeka obw\'obwereere',
       next: 'Ky\'osobola okukola ekiddako', showAll: 'Laga byonna', details: 'Ebikwata ku nsonga (mu Lungereza)', source: 'Ensibuko', official: 'Ekiwandiiko ekitongole', readDecision: 'Soma mu bufunze ensala',
       won: 'Omukozi yawangula', lost: 'Omukozi yawangulwa', unknown: 'Ebyavaamu tebinnawandiikibwa',
@@ -315,7 +329,8 @@
         trafficking: 'Okusuubula abantu n\'emirimu egy\'empaka', status: 'Viza, okukwatibwa n\'okugobebwa', union: 'Ebibiina by\'abakozi', health: 'Obubenje, obulwadde n\'yinsuwa', complain: 'Okwemulugunya n\'obuyambi bw\'amateeka',
         family: 'Amaka', housing: 'Aw\'okusula', domestic: 'Emirimu gy\'awaka', farm: 'Ebyobulimi', fishing: 'Okuvuba n\'emirimu gy\'ennyanja', 'return': 'Okuddayo eka', equality: 'Okuyisibwa kyenkanyi',
         coverage: 'Okukuumibwa etteeka ly\'abakozi', asylum: 'Ababundabunda n\'obubudamu', citizen: 'Obutuuze n\'okuwandiisa okuzaalibwa', criminal: 'Emisango n\'kkooti', disability: 'Obulemu', death: 'Okufiira ebweru'}},
-    fr: {which: 'De quel pays parlez-vous ? Choisissez-en un :', more: 'Autres pays', understood: 'Votre question porte sur', anyTopic: 'tous les sujets', changeTopic: 'Précisez le sujet :',
+    fr: {machine: 'Attention : cette réponse est un travail de machine. Un programme informatique a rapproché votre question des données de l\'IMR, et personne ne l\'a vérifiée. La traduction française est aussi automatique et n\'a pas été relue par un locuteur natif. Elle peut être fausse ou incomplète et ne constitue pas un conseil juridique. Consultez la source officielle et parlez à une association d\'aide juridique avant d\'agir.',
+      which: 'De quel pays parlez-vous ? Choisissez-en un :', more: 'Autres pays', understood: 'Votre question porte sur', anyTopic: 'tous les sujets', changeTopic: 'Précisez le sujet :',
       loading: 'Recherche dans les bases de données…', rules: 'Ce que dit la loi', laws: 'Lois et règlements', decisions: 'Décisions de justice', help: 'Aide juridique gratuite',
       next: 'Ce que vous pouvez faire ensuite', showAll: 'Tout afficher', details: 'Détails (en anglais)', source: 'Source', official: 'Texte officiel', readDecision: 'Lire le résumé de la décision',
       won: 'Le travailleur a gagné', lost: 'Le travailleur a perdu', unknown: 'Résultat pas encore codé', checked: 'Vérifié sur le texte officiel', notChecked: 'Pas encore vérifié sur le texte officiel',
@@ -329,7 +344,8 @@
         trafficking: 'Traite et travail forcé', status: 'Visa, arrestation et expulsion', union: 'Syndicats', health: 'Accident, maladie et assurance', complain: 'Plaintes et aide juridique',
         family: 'Famille', housing: 'Logement', domestic: 'Travail domestique', farm: 'Agriculture et plantations', fishing: 'Pêche et travail en mer', 'return': 'Rentrer au pays', equality: 'Égalité de traitement',
         coverage: 'Couverture par le droit du travail', asylum: 'Réfugiés et asile', citizen: 'Nationalité et enregistrement des naissances', criminal: 'Poursuites pénales et tribunaux', disability: 'Handicap', death: 'Décès à l\'étranger'}},
-    pt: {which: 'Qual país você quer dizer? Escolha um:', more: 'Mais países', understood: 'Sua pergunta é sobre', anyTopic: 'todos os temas', changeTopic: 'Escolha o tema:',
+    pt: {machine: 'Atenção: esta resposta é trabalho de máquina. Um programa de computador relacionou a sua pergunta aos registos do IMR, e nenhuma pessoa a verificou. A tradução para português também é automática e ainda não foi revista por um falante nativo. Pode estar errada ou incompleta e não é aconselhamento jurídico. Consulte a fonte oficial e fale com uma organização de apoio jurídico antes de agir.',
+      which: 'Qual país você quer dizer? Escolha um:', more: 'Mais países', understood: 'Sua pergunta é sobre', anyTopic: 'todos os temas', changeTopic: 'Escolha o tema:',
       loading: 'Procurando nas bases de dados…', rules: 'O que diz a lei', laws: 'Leis e regulamentos', decisions: 'Decisões judiciais', help: 'Ajuda jurídica gratuita',
       next: 'O que você pode fazer agora', showAll: 'Mostrar tudo', details: 'Detalhes (em inglês)', source: 'Fonte', official: 'Texto oficial', readDecision: 'Ler o resumo da decisão',
       won: 'O trabalhador ganhou', lost: 'O trabalhador perdeu', unknown: 'Resultado ainda não codificado', checked: 'Conferido com o texto oficial', notChecked: 'Ainda não conferido com o texto oficial',
@@ -343,7 +359,8 @@
         trafficking: 'Tráfico de pessoas e trabalho forçado', status: 'Visto, prisão e deportação', union: 'Sindicatos', health: 'Acidente, doença e seguro', complain: 'Denúncias e ajuda jurídica',
         family: 'Família', housing: 'Moradia', domestic: 'Trabalho doméstico', farm: 'Agricultura e lavoura', fishing: 'Pesca e trabalho no mar', 'return': 'Voltar para casa', equality: 'Igualdade de tratamento',
         coverage: 'Proteção da lei trabalhista', asylum: 'Refugiados e asilo', citizen: 'Nacionalidade e registro de nascimento', criminal: 'Acusações criminais e tribunais', disability: 'Deficiência', death: 'Morte no exterior'}},
-    hi: {which: 'आप किस देश की बात कर रहे हैं? एक चुनें:', more: 'और देश', understood: 'आपका सवाल इस बारे में है:', anyTopic: 'सभी विषय', changeTopic: 'विषय चुनें:',
+    hi: {machine: 'सावधान: यह उत्तर मशीन का काम है। एक कंप्यूटर प्रोग्राम ने आपके सवाल को IMR के रिकॉर्ड से मिलाया है, किसी व्यक्ति ने इसकी जाँच नहीं की है। हिंदी अनुवाद भी मशीन से किया गया है और मूल भाषी ने अभी इसकी जाँच नहीं की है। यह गलत या अधूरा हो सकता है और यह कानूनी सलाह नहीं है। कुछ करने से पहले आधिकारिक स्रोत देखें और किसी कानूनी सहायता संगठन से बात करें।',
+      which: 'आप किस देश की बात कर रहे हैं? एक चुनें:', more: 'और देश', understood: 'आपका सवाल इस बारे में है:', anyTopic: 'सभी विषय', changeTopic: 'विषय चुनें:',
       loading: 'डेटाबेस में खोज रहे हैं…', rules: 'क़ानून क्या कहता है', laws: 'क़ानून और नियम', decisions: 'अदालत के फ़ैसले', help: 'मुफ़्त क़ानूनी मदद',
       next: 'आप आगे क्या कर सकते हैं', showAll: 'सब दिखाएँ', details: 'विवरण (अंग्रेज़ी में)', source: 'स्रोत', official: 'आधिकारिक पाठ', readDecision: 'फ़ैसले का सार पढ़ें',
       won: 'मज़दूर जीता', lost: 'मज़दूर हारा', unknown: 'नतीजा अभी दर्ज नहीं', checked: 'आधिकारिक पाठ से जाँचा गया', notChecked: 'आधिकारिक पाठ से अभी जाँचा नहीं गया',
@@ -357,7 +374,8 @@
         trafficking: 'मानव तस्करी और बंधुआ मज़दूरी', status: 'वीज़ा, गिरफ़्तारी और निर्वासन', union: 'यूनियन', health: 'दुर्घटना, बीमारी और बीमा', complain: 'शिकायत और क़ानूनी मदद',
         family: 'परिवार', housing: 'रहने की जगह', domestic: 'घरेलू काम', farm: 'खेती', fishing: 'मछली पकड़ना और समुद्री काम', 'return': 'घर वापसी', equality: 'बराबरी का व्यवहार',
         coverage: 'श्रम क़ानून का दायरा', asylum: 'शरणार्थी और शरण', citizen: 'नागरिकता और जन्म पंजीकरण', criminal: 'आपराधिक आरोप और अदालत', disability: 'विकलांगता', death: 'विदेश में मृत्यु'}},
-    my: {which: 'ဘယ်နိုင်ငံကို ဆိုလိုတာလဲ။ တစ်ခု ရွေးပါ:', more: 'နောက်ထပ်နိုင်ငံများ', understood: 'သင့်မေးခွန်းသည် ဤအကြောင်း:', anyTopic: 'ခေါင်းစဉ်အားလုံး', changeTopic: 'ခေါင်းစဉ် ရွေးပါ:',
+    my: {machine: 'သတိပြုရန် - ဤအဖြေသည် စက်ဖြင့်ပြုလုပ်ထားခြင်း ဖြစ်သည်။ ကွန်ပျူတာပရိုဂရမ်တစ်ခုက သင့်မေးခွန်းကို IMR ၏ မှတ်တမ်းများနှင့် တိုက်ဆိုင်ထားပြီး မည်သူမျှ မစစ်ဆေးရသေးပါ။ မြန်မာဘာသာပြန်ကိုလည်း စက်ဖြင့်ပြန်ထားပြီး မိခင်ဘာသာစကားပြောသူ မစစ်ဆေးရသေးပါ။ မှားယွင်းနိုင် သို့မဟုတ် မပြည့်စုံနိုင်ပြီး ဥပဒေအကြံဉာဏ် မဟုတ်ပါ။ မလုပ်ဆောင်မီ တရားဝင်ရင်းမြစ်ကို ကြည့်ပြီး ဥပဒေအကူအညီအဖွဲ့နှင့် ဆွေးနွေးပါ။',
+      which: 'ဘယ်နိုင်ငံကို ဆိုလိုတာလဲ။ တစ်ခု ရွေးပါ:', more: 'နောက်ထပ်နိုင်ငံများ', understood: 'သင့်မေးခွန်းသည် ဤအကြောင်း:', anyTopic: 'ခေါင်းစဉ်အားလုံး', changeTopic: 'ခေါင်းစဉ် ရွေးပါ:',
       loading: 'ဒေတာဘေ့စ်တွင် ရှာနေသည်…', rules: 'ဥပဒေက ဘာပြောသလဲ', laws: 'ဥပဒေနှင့် စည်းမျဉ်းများ', decisions: 'တရားရုံးစီရင်ချက်များ', help: 'အခမဲ့ ဥပဒေအကူအညီ',
       next: 'နောက်ထပ် လုပ်နိုင်သည်များ', showAll: 'အားလုံးပြပါ', details: 'အသေးစိတ် (အင်္ဂလိပ်ဘာသာ)', source: 'ရင်းမြစ်', official: 'တရားဝင်စာသား', readDecision: 'စီရင်ချက်အကျဉ်း ဖတ်ပါ',
       won: 'အလုပ်သမား အနိုင်ရ', lost: 'အလုပ်သမား ရှုံး', unknown: 'ရလဒ် မမှတ်ရသေး',
@@ -371,7 +389,8 @@
         trafficking: 'လူကုန်ကူးမှုနှင့် အဓမ္မလုပ်အား', status: 'ဗီဇာ၊ ဖမ်းဆီးခြင်းနှင့် ပြန်ပို့ခြင်း', union: 'အလုပ်သမားသမဂ္ဂ', health: 'မတော်တဆမှု၊ ဖျားနာမှုနှင့် အာမခံ', complain: 'တိုင်ကြားခြင်းနှင့် ဥပဒေအကူအညီ',
         family: 'မိသားစု', housing: 'နေထိုင်ရာ', domestic: 'အိမ်အကူအလုပ်', farm: 'စိုက်ပျိုးရေး', fishing: 'ငါးဖမ်းနှင့် ပင်လယ်အလုပ်', 'return': 'အိမ်ပြန်ခြင်း', equality: 'တန်းတူဆက်ဆံမှု',
         coverage: 'အလုပ်သမားဥပဒေ အကာအကွယ်', asylum: 'ဒုက္ခသည်နှင့် ခိုလှုံခွင့်', citizen: 'နိုင်ငံသားဖြစ်မှုနှင့် မွေးစာရင်း', criminal: 'ရာဇဝတ်စွဲချက်နှင့် တရားရုံး', disability: 'မသန်စွမ်းမှု', death: 'နိုင်ငံခြားတွင် သေဆုံးခြင်း'}},
-    th: {which: 'คุณหมายถึงประเทศไหน เลือกหนึ่งประเทศ:', more: 'ประเทศอื่น', understood: 'คำถามของคุณเกี่ยวกับ', anyTopic: 'ทุกหัวข้อ', changeTopic: 'เลือกหัวข้อ:',
+    th: {machine: 'ข้อควรระวัง: คำตอบนี้เป็นงานของเครื่อง โปรแกรมคอมพิวเตอร์จับคู่คำถามของคุณกับข้อมูลของ IMR และยังไม่มีคนตรวจสอบ คำแปลภาษาไทยก็แปลด้วยเครื่องและยังไม่มีเจ้าของภาษาตรวจ อาจผิดหรือไม่ครบถ้วน และไม่ใช่คำปรึกษาทางกฎหมาย โปรดดูแหล่งข้อมูลทางการและปรึกษาองค์กรช่วยเหลือทางกฎหมายก่อนลงมือทำ',
+      which: 'คุณหมายถึงประเทศไหน เลือกหนึ่งประเทศ:', more: 'ประเทศอื่น', understood: 'คำถามของคุณเกี่ยวกับ', anyTopic: 'ทุกหัวข้อ', changeTopic: 'เลือกหัวข้อ:',
       loading: 'กำลังค้นหาในฐานข้อมูล…', rules: 'กฎหมายว่าอย่างไร', laws: 'กฎหมายและระเบียบ', decisions: 'คำพิพากษาศาล', help: 'ความช่วยเหลือทางกฎหมายฟรี',
       next: 'สิ่งที่คุณทำได้ต่อไป', showAll: 'แสดงทั้งหมด', details: 'รายละเอียด (ภาษาอังกฤษ)', source: 'แหล่งที่มา', official: 'ข้อความทางการ', readDecision: 'อ่านสรุปคำพิพากษา',
       won: 'แรงงานชนะ', lost: 'แรงงานแพ้', unknown: 'ยังไม่ได้บันทึกผล',
@@ -385,7 +404,8 @@
         trafficking: 'การค้ามนุษย์และแรงงานบังคับ', status: 'วีซ่า การจับกุม และการส่งกลับ', union: 'สหภาพแรงงาน', health: 'อุบัติเหตุ เจ็บป่วย และประกัน', complain: 'การร้องเรียนและความช่วยเหลือทางกฎหมาย',
         family: 'ครอบครัว', housing: 'ที่พัก', domestic: 'งานบ้าน', farm: 'เกษตรกรรม', fishing: 'ประมงและงานในทะเล', 'return': 'กลับบ้าน', equality: 'การปฏิบัติที่เท่าเทียม',
         coverage: 'ความคุ้มครองตามกฎหมายแรงงาน', asylum: 'ผู้ลี้ภัยและการขอลี้ภัย', citizen: 'สัญชาติและการแจ้งเกิด', criminal: 'ข้อหาอาญาและศาล', disability: 'ความพิการ', death: 'เสียชีวิตในต่างประเทศ'}},
-    km: {which: 'តើអ្នកចង់និយាយពីប្រទេសណា? ជ្រើសរើសមួយ:', more: 'ប្រទេសផ្សេងទៀត', understood: 'សំណួររបស់អ្នកអំពី', anyTopic: 'គ្រប់ប្រធានបទ', changeTopic: 'ជ្រើសប្រធានបទ:',
+    km: {machine: 'ប្រុងប្រយ័ត្ន៖ ចម្លើយនេះជាការងាររបស់ម៉ាស៊ីន។ កម្មវិធីកុំព្យូទ័របានផ្គូផ្គងសំណួររបស់អ្នកជាមួយកំណត់ត្រារបស់ IMR ហើយមិនទាន់មានមនុស្សពិនិត្យទេ។ ការបកប្រែជាភាសាខ្មែរក៏ធ្វើដោយម៉ាស៊ីន ហើយមិនទាន់មានអ្នកនិយាយភាសាកំណើតពិនិត្យទេ។ វាអាចខុស ឬមិនពេញលេញ ហើយមិនមែនជាដំបូន្មានផ្លូវច្បាប់ទេ។ សូមមើលប្រភពផ្លូវការ និងនិយាយជាមួយអង្គការជំនួយផ្លូវច្បាប់ មុននឹងធ្វើអ្វីមួយ។',
+      which: 'តើអ្នកចង់និយាយពីប្រទេសណា? ជ្រើសរើសមួយ:', more: 'ប្រទេសផ្សេងទៀត', understood: 'សំណួររបស់អ្នកអំពី', anyTopic: 'គ្រប់ប្រធានបទ', changeTopic: 'ជ្រើសប្រធានបទ:',
       loading: 'កំពុងស្វែងរកក្នុងមូលដ្ឋានទិន្នន័យ…', rules: 'ច្បាប់និយាយយ៉ាងដូចម្តេច', laws: 'ច្បាប់ និងបទប្បញ្ញត្តិ', decisions: 'សេចក្តីសម្រេចតុលាការ', help: 'ជំនួយផ្លូវច្បាប់ឥតគិតថ្លៃ',
       next: 'អ្វីដែលអ្នកអាចធ្វើបន្ទាប់', showAll: 'បង្ហាញទាំងអស់', details: 'ព័ត៌មានលម្អិត (ភាសាអង់គ្លេស)', source: 'ប្រភព', official: 'អត្ថបទផ្លូវការ', readDecision: 'អានសេចក្តីសង្ខេបនៃសេចក្តីសម្រេច',
       won: 'កម្មករឈ្នះ', lost: 'កម្មករចាញ់', unknown: 'លទ្ធផលមិនទាន់កត់ត្រា',
@@ -399,7 +419,8 @@
         trafficking: 'ការជួញដូរមនុស្ស និងពលកម្មដោយបង្ខំ', status: 'ទិដ្ឋាការ ការចាប់ខ្លួន និងការបណ្តេញចេញ', union: 'សហជីព', health: 'គ្រោះថ្នាក់ ជំងឺ និងធានារ៉ាប់រង', complain: 'ពាក្យបណ្តឹង និងជំនួយផ្លូវច្បាប់',
         family: 'គ្រួសារ', housing: 'ទីលំនៅ', domestic: 'ការងារផ្ទះ', farm: 'កសិកម្ម', fishing: 'នេសាទ និងការងារសមុទ្រ', 'return': 'ត្រឡប់ទៅផ្ទះវិញ', equality: 'ការប្រព្រឹត្តស្មើភាព',
         coverage: 'ការការពារដោយច្បាប់ការងារ', asylum: 'ជនភៀសខ្លួន និងសិទ្ធិជ្រកកោន', citizen: 'សញ្ជាតិ និងសំបុត្រកំណើត', criminal: 'ការចោទប្រកាន់ព្រហ្មទណ្ឌ និងតុលាការ', disability: 'ពិការភាព', death: 'ស្លាប់នៅបរទេស'}},
-    si: {which: 'ඔබ අදහස් කරන්නේ කුමන රටද? එකක් තෝරන්න:', more: 'තවත් රටවල්', understood: 'ඔබේ ප්‍රශ්නය මේ ගැනයි:', anyTopic: 'සියලු මාතෘකා', changeTopic: 'මාතෘකාව තෝරන්න:',
+    si: {machine: 'අවවාදයයි: මෙම පිළිතුර යන්ත්‍රයක වැඩකි. පරිගණක වැඩසටහනක් ඔබේ ප්‍රශ්නය IMR වාර්තා සමඟ ගැළපූ අතර කිසිවෙකු එය පරීක්ෂා කර නැත. සිංහල පරිවර්තනයද යන්ත්‍රයෙන් කළ අතර මව් භාෂාව කතා කරන අයෙකු තවම පරීක්ෂා කර නැත. එය වැරදි හෝ අසම්පූර්ණ විය හැකි අතර නීති උපදෙසක් නොවේ. ක්‍රියා කිරීමට පෙර නිල මූලාශ්‍රය බලා නීති ආධාර සංවිධානයක් සමඟ කතා කරන්න.',
+      which: 'ඔබ අදහස් කරන්නේ කුමන රටද? එකක් තෝරන්න:', more: 'තවත් රටවල්', understood: 'ඔබේ ප්‍රශ්නය මේ ගැනයි:', anyTopic: 'සියලු මාතෘකා', changeTopic: 'මාතෘකාව තෝරන්න:',
       loading: 'දත්ත ගබඩාවේ සොයමින්…', rules: 'නීතිය කියන්නේ කුමක්ද', laws: 'නීති සහ රෙගුලාසි', decisions: 'අධිකරණ තීන්දු', help: 'නොමිලේ නීති ආධාර',
       next: 'ඔබට ඊළඟට කළ හැකි දේ', showAll: 'සියල්ල පෙන්වන්න', details: 'විස්තර (ඉංග්‍රීසියෙන්)', source: 'මූලාශ්‍රය', official: 'නිල පාඨය', readDecision: 'තීන්දුවේ සාරාංශය කියවන්න',
       won: 'සේවකයා ජය ගත්තා', lost: 'සේවකයා පරාජය වුණා', unknown: 'ප්‍රතිඵලය තවම සටහන් කර නැත',
@@ -413,7 +434,8 @@
         trafficking: 'මිනිස් ජාවාරම සහ බලහත්කාර ශ්‍රමය', status: 'වීසා, අත්අඩංගුවට ගැනීම සහ පිටුවහල් කිරීම', union: 'වෘත්තීය සමිති', health: 'අනතුරු, අසනීප සහ රක්ෂණය', complain: 'පැමිණිලි සහ නීති ආධාර',
         family: 'පවුල', housing: 'නවාතැන', domestic: 'ගෘහ සේවය', farm: 'කෘෂිකර්මය', fishing: 'ධීවර සහ මුහුදු වැඩ', 'return': 'නැවත ගෙදර යාම', equality: 'සමාන සැලකීම',
         coverage: 'කම්කරු නීතියේ ආරක්ෂාව', asylum: 'සරණාගතයින් සහ සරණාගතභාවය', citizen: 'පුරවැසිභාවය සහ උප්පැන්න ලියාපදිංචිය', criminal: 'අපරාධ චෝදනා සහ අධිකරණ', disability: 'ආබාධිතභාවය', death: 'විදේශයේදී මරණය'}},
-    ta: {which: 'நீங்கள் எந்த நாட்டைக் குறிப்பிடுகிறீர்கள்? ஒன்றைத் தேர்ந்தெடுங்கள்:', more: 'மேலும் நாடுகள்', understood: 'உங்கள் கேள்வி இதைப் பற்றியது:', anyTopic: 'எல்லா தலைப்புகளும்', changeTopic: 'தலைப்பைத் தேர்ந்தெடுங்கள்:',
+    ta: {machine: 'எச்சரிக்கை: இந்தப் பதில் இயந்திரத்தின் வேலை. ஒரு கணினி நிரல் உங்கள் கேள்வியை IMR பதிவுகளுடன் பொருத்தியது; எந்த மனிதரும் இதைச் சரிபார்க்கவில்லை. தமிழ் மொழிபெயர்ப்பும் இயந்திரத்தால் செய்யப்பட்டது, தாய்மொழியாளர் இன்னும் சரிபார்க்கவில்லை. இது தவறாகவோ முழுமையற்றதாகவோ இருக்கலாம், இது சட்ட ஆலோசனை அல்ல. எதையும் செய்வதற்கு முன் அதிகாரப்பூர்வ மூலத்தைப் பார்த்து, சட்ட உதவி அமைப்புடன் பேசுங்கள்.',
+      which: 'நீங்கள் எந்த நாட்டைக் குறிப்பிடுகிறீர்கள்? ஒன்றைத் தேர்ந்தெடுங்கள்:', more: 'மேலும் நாடுகள்', understood: 'உங்கள் கேள்வி இதைப் பற்றியது:', anyTopic: 'எல்லா தலைப்புகளும்', changeTopic: 'தலைப்பைத் தேர்ந்தெடுங்கள்:',
       loading: 'தரவுத்தளத்தில் தேடுகிறோம்…', rules: 'சட்டம் என்ன சொல்கிறது', laws: 'சட்டங்களும் விதிகளும்', decisions: 'நீதிமன்றத் தீர்ப்புகள்', help: 'இலவச சட்ட உதவி',
       next: 'அடுத்து நீங்கள் செய்யக்கூடியவை', showAll: 'அனைத்தையும் காட்டு', details: 'விவரங்கள் (ஆங்கிலத்தில்)', source: 'மூலம்', official: 'அதிகாரப்பூர்வ உரை', readDecision: 'தீர்ப்பின் சுருக்கத்தைப் படியுங்கள்',
       won: 'தொழிலாளர் வென்றார்', lost: 'தொழிலாளர் தோற்றார்', unknown: 'முடிவு இன்னும் பதிவாகவில்லை',
@@ -427,7 +449,8 @@
         trafficking: 'மனிதக் கடத்தலும் கட்டாய உழைப்பும்', status: 'விசா, கைது மற்றும் நாடு கடத்தல்', union: 'தொழிற்சங்கங்கள்', health: 'விபத்து, நோய் மற்றும் காப்பீடு', complain: 'புகார்களும் சட்ட உதவியும்',
         family: 'குடும்பம்', housing: 'தங்குமிடம்', domestic: 'வீட்டு வேலை', farm: 'விவசாயம்', fishing: 'மீன்பிடி மற்றும் கடல் வேலை', 'return': 'வீடு திரும்புதல்', equality: 'சம நடத்தை',
         coverage: 'தொழிலாளர் சட்டப் பாதுகாப்பு', asylum: 'அகதிகளும் புகலிடமும்', citizen: 'குடியுரிமையும் பிறப்புப் பதிவும்', criminal: 'குற்றச்சாட்டுகளும் நீதிமன்றமும்', disability: 'மாற்றுத்திறன்', death: 'வெளிநாட்டில் மரணம்'}},
-    es: {which: '¿De qué país habla? Elija uno:', more: 'Más países', understood: 'Su pregunta trata de', anyTopic: 'todos los temas', changeTopic: 'Elija el tema:',
+    es: {machine: 'Atención: esta respuesta es trabajo de una máquina. Un programa informático relacionó su pregunta con los registros del IMR, y ninguna persona la ha revisado. La traducción al español también es automática y aún no la ha revisado un hablante nativo. Puede estar equivocada o incompleta y no es asesoría legal. Consulte la fuente oficial y hable con una organización de asistencia legal antes de actuar.',
+      which: '¿De qué país habla? Elija uno:', more: 'Más países', understood: 'Su pregunta trata de', anyTopic: 'todos los temas', changeTopic: 'Elija el tema:',
       loading: 'Buscando en las bases de datos…', rules: 'Lo que dice la ley', laws: 'Leyes y reglamentos', decisions: 'Decisiones judiciales', help: 'Ayuda legal gratuita',
       next: 'Qué puede hacer ahora', showAll: 'Mostrar todo', details: 'Detalles (en inglés)', source: 'Fuente', official: 'Texto oficial', readDecision: 'Leer el resumen de la decisión',
       won: 'El trabajador ganó', lost: 'El trabajador perdió', unknown: 'Resultado aún no codificado', checked: 'Verificado con el texto oficial', notChecked: 'Aún no verificado con el texto oficial',
@@ -441,7 +464,8 @@
         trafficking: 'Trata de personas y trabajo forzoso', status: 'Visa, detención y deportación', union: 'Sindicatos', health: 'Accidente, enfermedad y seguro', complain: 'Denuncias y ayuda legal',
         family: 'Familia', housing: 'Vivienda', domestic: 'Trabajo del hogar', farm: 'Trabajo agrícola', fishing: 'Pesca y trabajo en el mar', 'return': 'Volver a casa', equality: 'Igualdad de trato',
         coverage: 'Protección de la ley laboral', asylum: 'Refugiados y asilo', citizen: 'Nacionalidad y registro de nacimiento', criminal: 'Cargos penales y tribunales', disability: 'Discapacidad', death: 'Muerte en el extranjero'}},
-    ceb: {which: 'Unsang nasod ang imong gipasabot? Pili og usa:', more: 'Ubang mga nasod', understood: 'Ang imong pangutana mahitungod sa', anyTopic: 'tanang hilisgutan', changeTopic: 'Pilia ang hilisgutan:',
+    ceb: {machine: 'Pahinumdom: buhat sa makina kining tubag. Usa ka computer program ang nagpares sa imong pangutana sa mga rekord sa IMR, ug wala pay tawo nga nagsusi niini. Makina usab ang naghubad sa Cebuano ug wala pa kini susiha sa lumad nga mamumulong. Mahimong sayop o kulang kini, ug dili kini legal nga tambag. Tan-awa ang opisyal nga tinubdan ug pakigsulti sa usa ka legal aid group sa dili pa ka molihok.',
+      which: 'Unsang nasod ang imong gipasabot? Pili og usa:', more: 'Ubang mga nasod', understood: 'Ang imong pangutana mahitungod sa', anyTopic: 'tanang hilisgutan', changeTopic: 'Pilia ang hilisgutan:',
       loading: 'Nangita sa database…', rules: 'Unsay giingon sa balaod', laws: 'Mga balaod ug regulasyon', decisions: 'Mga desisyon sa korte', help: 'Libreng tabang legal',
       next: 'Unsay imong mahimo sunod', showAll: 'Ipakita tanan', details: 'Detalye (sa English)', source: 'Tinubdan', official: 'Opisyal nga teksto', readDecision: 'Basaha ang mubo nga desisyon',
       won: 'Midaog ang mamumuo', lost: 'Napildi ang mamumuo', unknown: 'Wala pa marekord ang resulta',
@@ -766,11 +790,27 @@
   // advice in that language at the top of the hotline box.
   function decorate(out, ex) {
     var L = ex.lang, n = LEX && LEX.src.note && LEX.src.note[L];
-    if (REG[L] && REG[L].recNote) { out.insertAdjacentHTML('afterbegin', '<p class="ai-none ai-said" lang="' + esc(L) + '">' + esc(REG[L].recNote) + '</p>'); return; }
-    if (!n || T[L] || AS_ID.indexOf(' ' + L + ' ') >= 0) return;
-    var u = out.querySelector('.ai-urgent');
-    if (u) u.insertAdjacentHTML('afterbegin', '<span class="ai-said" lang="' + esc(L) + '" dir="auto">' + esc(n.urgent) + '</span><br>');
-    out.insertAdjacentHTML('afterbegin', '<p class="ai-none ai-said" lang="' + esc(L) + '" dir="auto">' + esc(n.said) + '</p>');
+    if (REG[L] && REG[L].recNote) out.insertAdjacentHTML('afterbegin', '<p class="ai-none ai-said" lang="' + esc(L) + '">' + esc(REG[L].recNote) + '</p>');
+    else if (n && !T[L] && AS_ID.indexOf(' ' + L + ' ') < 0) {
+      var u = out.querySelector('.ai-urgent');
+      if (u) u.insertAdjacentHTML('afterbegin', '<span class="ai-said" lang="' + esc(L) + '" dir="auto">' + esc(n.urgent) + '</span><br>');
+      out.insertAdjacentHTML('afterbegin', '<p class="ai-none ai-said" lang="' + esc(L) + '" dir="auto">' + esc(n.said) + '</p>');
+    }
+    caution(out, L);
+  }
+  // oto 13 Dec 2026: every answer says plainly that it is still machine work (automatic matching, and
+  // machine translation for any language other than English and Indonesian).
+  function caution(out, L) {
+    var A = lang(), h;
+    var translated = L && L !== 'en' && L !== 'id';
+    if (MORE[A] && MORE[A].machine) h = '<span lang="' + esc(A) + '" dir="auto">' + esc(MORE[A].machine) + '</span><br><span lang="en">' + esc(T.en.machine + ' ' + T.en.machineLang) + '</span>';
+    else {
+      var base = (A === 'en' || A === 'id') ? A : (AS_ID.indexOf(' ' + A + ' ') >= 0 || T[A] === undefined ? 'id' : 'en');
+      if (AS_ID.indexOf(' ' + A + ' ') >= 0) base = 'id';
+      h = '<span lang="' + base + '">' + esc(T[base].machine + (translated ? ' ' + T[base].machineLang : '')) + '</span>';
+    }
+    // Urgent answers keep the help numbers first; the caution then goes at the end.
+    out.insertAdjacentHTML(out.querySelector('.ai-urgent') ? 'beforeend' : 'afterbegin', '<p class="ai-none ai-machine" role="note">' + h + '</p>');
   }
   function count(path) { try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({path: path, title: path, event: true}); } catch (e) {} }
 
