@@ -2,7 +2,7 @@
    Phone numbers appear only where two sources agree or the source is the organization itself.
    type: legal = free legal aid or lawyers, ngo = support organization, union = workers' union, gov = official hotline or office. */
 window.LEGAL_HELP = {
-  updated: "2026-10-31",
+  updated: "2026-12-11",
   countries: {
     ID: { en: "Indonesia", id: "Indonesia", lat: -2.5, lng: 117, z: 5 },
     MY: { en: "Malaysia", id: "Malaysia", lat: 3.6, lng: 102, z: 6 },
@@ -121,6 +121,9 @@ window.LEGAL_HELP = {
       d: "Receives complaints about human rights violations, including against employers.", d_id: "Menerima pengaduan pelanggaran hak asasi manusia, termasuk terhadap majikan.", src: "hrc.gov.sa", checked: "2026-10-30" },
     { c: "AE", t: "gov", n: "MOHRE (Ministry of Human Resources and Emiratisation)", city: "All of the UAE", city_id: "Seluruh UEA", lat: 24.4539, lng: 54.3773, tel: ["800 84"], web: "https://www.mohre.gov.ae/",
       d: "Toll-free line for labor complaints in Arabic, English and Urdu.", d_id: "Saluran bebas pulsa untuk pengaduan ketenagakerjaan dalam bahasa Arab, Inggris dan Urdu.", src: "Gulf News (Oct 2023)", checked: "2026-10-30" },
+    { c: "AE", t: "ngo", n: "Nepal Association – NRNA, National Coordination Council UAE", city: "Dubai, for Nepalis in the UAE", city_id: "Dubai, bagi warga Nepal di UEA", lat: 25.2048, lng: 55.2708, tel: ["+971 50 956 2045"], web: "https://www.facebook.com/nrnauae/",
+      d: "UAE chapter of the Non-Resident Nepali Association, the community organization of Nepalis abroad. Nepali workers in the UAE can contact it for help and community support.",
+      d_id: "Cabang UEA dari Non-Resident Nepali Association (Asosiasi Warga Nepal di Luar Negeri), organisasi komunitas warga Nepal di luar negeri. Pekerja Nepal di UEA bisa menghubunginya untuk meminta bantuan dan dukungan komunitas.", src: "the association's own official Facebook page (contact details); nrna.org (NRNA and its National Coordination Councils)", checked: "2026-12-11" },
     { c: "QA", t: "gov", n: "Ministry of Labour: complaints platform", city: "Doha", lat: 25.2854, lng: 51.531, web: "https://www.mol.gov.qa/",
       d: "Workers can file complaints online with their Qatar ID or visa number; disputes go to the Labour Dispute Settlement Committees. Check the Ministry's website for the current hotline.", d_id: "Pekerja bisa mengajukan pengaduan secara daring dengan nomor Qatar ID atau visa; perselisihan dibawa ke Komite Penyelesaian Perselisihan Perburuhan. Periksa situs Kementerian untuk nomor bantuan terbaru.", src: "The Peninsula (24 May 2021)", checked: "2026-10-30" },
 
