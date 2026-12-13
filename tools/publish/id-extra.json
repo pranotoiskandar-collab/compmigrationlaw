@@ -390,5 +390,15 @@
  "Every file you download from theimr.org carries the IMR mark: a round seal and a faint watermark on documents and images, and a note naming IMR, the licence and how to cite it on data files. The QR code in the seal opens the file's own check page.": "Setiap berkas yang anda unduh dari theimr.org membawa tanda IMR: segel bundar dan tanda air samar pada dokumen dan gambar, serta catatan yang menyebut IMR, lisensi, dan cara mengutip pada berkas data. Kode QR di dalam segel membuka halaman pemeriksaan berkas tersebut.",
  "A mark can be copied or cut out, so we also publish the fingerprint (SHA-256) of every file. If your copy has the same fingerprint, it is exactly the file IMR published.": "Tanda dapat disalin atau dipotong, karena itu kami juga menerbitkan sidik digital (SHA-256) setiap berkas. Jika salinan anda memiliki sidik digital yang sama, berkas itu persis sama dengan yang diterbitkan IMR.",
  "Spreadsheets and data files (CSV) are not changed, so that programs can still read them. Each one has a description file next to it, in a W3C standard format, that names IMR, the licence and the citation. ZIP downloads include a read-me file from IMR.": "Lembar kerja dan berkas data (CSV) tidak diubah, agar program tetap dapat membacanya. Setiap berkas memiliki berkas keterangan di sebelahnya, dalam format standar W3C, yang menyebut IMR, lisensi, dan cara mengutip. Unduhan ZIP memuat berkas keterangan dari IMR.",
- "All fingerprints in one file": "Semua sidik digital dalam satu berkas"
+ "All fingerprints in one file": "Semua sidik digital dalam satu berkas",
+ "Where next?": "Langkah berikutnya",
+ "Need help with a problem at work abroad?": "Butuh bantuan untuk masalah kerja di luar negeri?",
+ "Ask IMR in your own language, or let our free Legal Clinic help you take it further.": "Tanyakan kepada IMR dalam bahasa anda, atau minta bantuan Klinik Hukum kami yang gratis.",
+ "Ask IMR →": "Tanya IMR →",
+ "Look up the law and the court decisions": "Cari hukum dan putusan pengadilan",
+ "Search thousands of court decisions and the laws of each country, with links to official sources.": "Telusuri ribuan putusan pengadilan dan hukum setiap negara, dengan tautan ke sumber resmi.",
+ "Explore the databases →": "Buka basis data →",
+ "Help us read the cases": "Bantu kami membaca putusan",
+ "Students, lawyers and translators can volunteer with IMR, even for an hour a week.": "Mahasiswa, advokat dan penerjemah dapat menjadi relawan IMR, walau hanya satu jam seminggu.",
+ "Volunteer with IMR →": "Jadi relawan IMR →"
 }
