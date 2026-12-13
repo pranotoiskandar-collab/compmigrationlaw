@@ -18,7 +18,10 @@ from texts import TOPICS, ORIGINS, DESTS, GCC, EXTRA_CORRIDORS, INSTRUMENTS, ATL
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 SITE = os.path.join(ROOT, 'site'); DATA = os.path.join(ROOT, 'data')
 BASE = 'https://theimr.org'
-TODAY = '2026-11-21'
+TODAY = '2026-12-13'
+# ONLY=corridors rebuilds only /corridors/ and /id/koridor/ (and their sitemap lines and counts). Country and topic
+# pages carry boxes that later steps add (country sheets and others), so a full rebuild must be followed by those steps.
+ONLY = os.environ.get('ONLY', '')
 MIN_CT = 4          # decisions needed for a country x topic page
 MIN_COUNTRY = 5     # decisions needed for a country page (coded countries always get one)
 E = lambda x: html.escape(str(x if x is not None else ''), quote=True)
@@ -106,6 +109,12 @@ def agreements(o, d):
 # corridors with numbers
 NAME2CODE = {v[0]: k for k, v in COUNTRY.items()}; NAME2CODE.update({'Viet Nam': 'VN', 'Vietnam': 'VN', 'Myanmar': 'MM'})
 CORR = {}
+EA_POP_ID = {'Migrant workers with valid permits': 'pekerja migran dengan izin kerja yang berlaku', 'Foreign domestic helpers': 'pekerja rumah tangga asing',
+             'All foreign workers': 'seluruh pekerja asing', 'Distant-water fishing crew': 'awak kapal perikanan jarak jauh'}
+EA_MON_ID = {'Jan': 'Januari', 'Feb': 'Februari', 'Mar': 'Maret', 'Apr': 'April', 'May': 'Mei', 'Jun': 'Juni', 'Jul': 'Juli', 'Aug': 'Agustus', 'Sep': 'September', 'Oct': 'Oktober', 'Nov': 'November', 'Dec': 'Desember'}
+def ea_when_id(y):  # 'Sep 2026' -> 'September 2026', 'end 2025' -> 'akhir 2025'
+    w = y.split()
+    return ('akhir ' + w[1]) if w[0] == 'end' else ' '.join([EA_MON_ID.get(w[0], w[0])] + w[1:])
 for r in rcsv('gcc/corridors.csv'):
     o = NAME2CODE.get(r['origin']); d = NAME2CODE.get(r['gcc'])
     if o in ORIGINS and d: CORR[(o, d)] = dict(n=int(r['stock']), en='migrants from %s living in %s in 2024 (UN DESA International Migrant Stock 2024; all migrants, not only workers)' % (cn(o), cn(d)),
@@ -113,7 +122,7 @@ for r in rcsv('gcc/corridors.csv'):
 for r in rcsv('east-asia/corridors.csv'):
     o = NAME2CODE.get(r['origin']); d = NAME2CODE.get(r['destination'])
     if o in ORIGINS and d: CORR[(o, d)] = dict(n=int(r['workers']), en='%s in %s (%s)' % (r['population'].lower(), r['year'], 'official statistics of the destination, see East Asia corridors data'),
-                                                  id='%s, %s (statistik resmi negara tujuan; lihat data koridor Asia Timur)' % (r['population'], r['year']), db='east-asia')
+                                                  id='%s, %s (statistik resmi negara tujuan; lihat data koridor Asia Timur)' % (EA_POP_ID.get(r['population'], r['population']), ea_when_id(r['year'])), db='east-asia')
 for r in rcsv('countries-of-origin/corridors.csv'):
     o = r['origin']; d = NAME2CODE.get(r['destination'])
     if o in ORIGINS and d and (o, d) not in CORR:
@@ -131,7 +140,11 @@ cc_count = Counter(d['country'] for d in D)
 CODED_STATES = set(CODED) | set(LAWS)
 COUNTRIES = sorted({c for c, n in cc_count.items() if n >= MIN_COUNTRY and c in COUNTRY and not c.startswith('X')} |
                    {c for c in CODED_STATES if c in COUNTRY} | {c for c in ORIGINS if c in COUNTRY}, key=lambda c: cn(c))
-CSLUG = {c: slug(cn(c)) for c in COUNTRIES}; CSLUG_ID = {c: slug(cn(c, 'id')) for c in COUNTRIES}
+# Keep the addresses Google already knows when a country's display name changes (Vietnam -> Viet Nam, 2026-12).
+SLUG_PIN = {'VN': ('vietnam', 'vietnam'), 'BN': ('brunei', 'brunei-darussalam')}
+CSLUG = {c: SLUG_PIN.get(c, (slug(cn(c)),))[0] for c in COUNTRIES}; CSLUG_ID = {c: SLUG_PIN[c][1] if c in SLUG_PIN else slug(cn(c, 'id')) for c in COUNTRIES}
+if ONLY == 'corridors':  # link only to country pages that are already on the site
+    COUNTRIES = [c for c in COUNTRIES if os.path.isdir(os.path.join(SITE, 'countries', CSLUG[c])) and os.path.isdir(os.path.join(SITE, 'id', 'negara', CSLUG_ID[c]))]
 by_c = defaultdict(list)
 for d in D: by_c[d['country']].append(d)
 CT = {}  # (country, topic key) -> decisions
@@ -139,9 +152,14 @@ for c in COUNTRIES:
     for t in TOPICS:
         ds = [d for d in by_c[c] if in_topic(d, t)]
         if len(ds) >= MIN_CT: CT[(c, t['k'])] = ds
+if ONLY == 'corridors':
+    CT = {k: v for k, v in CT.items() if os.path.isdir(os.path.join(SITE, 'countries', CSLUG[k[0]], TOPIC[k[1]]['en_slug']))
+          and os.path.isdir(os.path.join(SITE, 'id', 'negara', CSLUG_ID[k[0]], TOPIC[k[1]]['id_slug']))}
 # corridors: origin x destination in the data, or listed as an extra; both ends need a country page
 CORRS = sorted({k for k in CORR if k[1] in DESTS} | set(EXTRA_CORRIDORS), key=lambda k: (cn(k[0]), cn(k[1])))
 CORRS = [k for k in CORRS if k[0] in COUNTRIES and k[1] in COUNTRIES]
+# Origins added on 2026-12-13 get a page only where the corridor holds at least 20,000 people in the data.
+CORRS = [k for k in CORRS if k[0] not in ('EG', 'JO', 'TH', 'CN') or (k in CORR and CORR[k]['n'] >= 20000)]
 
 def u_country(c, L): return '/countries/%s/' % CSLUG[c] if L == 'en' else '/id/negara/%s/' % CSLUG_ID[c]
 def u_ct(c, t, L): return u_country(c, L) + (TOPIC[t]['en_slug'] if L == 'en' else TOPIC[t]['id_slug']) + '/'
@@ -181,6 +199,10 @@ CSS = '''<style id="sp-css">
 .sp-chips a{display:inline-flex;align-items:center;min-height:40px;padding:0 12px;border:1px solid currentColor;text-decoration:none;font-size:15px}
 .sp-lang{font-size:15px;margin:0 0 6px}
 .sp-src{font-size:14px;opacity:.85}
+.sp-jump{font-size:15px;margin:18px 0 0;line-height:1.7}
+.sp-q{border-top:1px solid rgba(127,127,127,.35);padding:10px 0}.sp-q:last-of-type{border-bottom:1px solid rgba(127,127,127,.35)}
+.sp-q summary{cursor:pointer;font-size:18px;font-weight:500;min-height:32px;list-style-position:inside}
+.sp-q .sp-list{margin:10px 0 0}.sp-q .sp-list li{font-size:15.5px}
 @media (max-width:640px){.sp-main h2{font-size:22px}.g-t th,.g-t td{padding:8px}}
 </style>
 '''
@@ -193,6 +215,7 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
 '''
 
 def page(path, L, title, desc, body, alt=None, ld=None, crumbs=None):
+    if ONLY == 'corridors' and not path.startswith(('/corridors/', '/id/koridor/')): return
     h = HEAD
     h = h.replace('<html lang="en">', '<html lang="%s">' % L, 1)
     h = re.sub(r'<title>.*?</title>', '<title>%s</title>' % E(title + ' · Institute for Migrant Rights'), h, count=1, flags=re.S)
@@ -359,7 +382,7 @@ def role(c):
     return r
 
 # ---------------------------------------------------------------- clean old output
-for d in ['countries', 'topics', 'corridors', os.path.join('id', 'negara'), os.path.join('id', 'topik'), os.path.join('id', 'koridor')]:
+for d in (['corridors', os.path.join('id', 'koridor')] if ONLY == 'corridors' else ['countries', 'topics', 'corridors', os.path.join('id', 'negara'), os.path.join('id', 'topik'), os.path.join('id', 'koridor')]):
     p = os.path.join(SITE, d)
     if os.path.isdir(p): shutil.rmtree(p)
 
@@ -483,11 +506,150 @@ for t in TOPICS:
         crumbs = [(tr(L, 'home'), '/' if L == 'en' else '/?lang=id'), (tr(L, 'topics'), IDX['topics'][0 if L == 'en' else 1]), (t[L], path)]
         page(path, L, title, lede, '\n'.join(b), alt, {"about": {"@type": "Thing", "name": t['en']}}, crumbs)
 
+# ---------------------------------------------------------------- corridor depth (2026-12-13)
+# Plain answers to common questions, domestic-worker rules against ILO C189, recent changes and related corridors.
+# Every answer is a coded row from the databases, with its source and the date it was checked; nothing is written by hand.
+NOTE_ID = {}
+_tj = open(os.path.join(SITE, 'assets', 'titles-id.js'), encoding='utf-8').read()  # wording already translated elsewhere on the site
+NOTE_ID.update(json.loads('{' + _tj.split('var T = {', 1)[1].split('\n};', 1)[0] + '}'))
+NOTE_ID.update(json.load(open(os.path.join(ROOT, 'tools', 'publish', 'search-pages-id.json'), encoding='utf-8')))
+NOTE_ID.update(json.load(open(os.path.join(os.path.dirname(__file__), 'notes_id.json'), encoding='utf-8')))
+MISSING_ID = Counter()
+def nid(t, L):  # Indonesian wording of a data note, from notes_id.json; English (marked) where none yet
+    if L == 'en' or not t: return E(t)
+    if t in NOTE_ID: return E(NOTE_ID[t])
+    MISSING_ID[t] += 1
+    return E(t) + ' <span class="g-note">(dalam bahasa Inggris)</span>'
+NOTES = defaultdict(list)  # state -> coded rows with notes (destination groups and origin rules)
+for p, db, cb in [('southeast-asia/codings.csv', 'southeast-asia', CB_SEA), ('east-asia/codings.csv', 'east-asia', CB_SEA)]:
+    for r in rcsv(p):
+        n_id, v_id = val_id(cb, r['feature'], r['value'])
+        NOTES[r['state']].append(dict(k=r['feature'], group=r['group_name'].split('·')[-1].strip(), f=r['feature_name'], f_id=n_id, v=r['value_label'], v_id=v_id,
+                                      note=r['note'], src=r['source'], chk=r.get('last_checked', ''), db=db))
+for r in rcsv('countries-of-origin/codings.csv'):
+    n_id, v_id = val_id(CB_OC, r['feature'], r['value'])
+    NOTES[r['country']].append(dict(k=r['feature'], group='', f=r['feature_name'], f_id=n_id, v=r['value_label'], v_id=v_id,
+                                    note=r['note'], src=r['source'], chk=r.get('last_checked', ''), db='countries-of-origin'))
+CB_DW = {(r['role'], r['feature']): r for r in rcsv('domestic-workers/codebook.csv')}
+DW = defaultdict(list)
+for r in rcsv('domestic-workers/codings.csv'):
+    cb = CB_DW.get((r['role'], r['feature']), {})
+    DW[r['country']].append(dict(k=r['feature'], role=r['role'], f=r['feature_name'], f_id=cb.get('label_id') or r['feature_name'], bench=r['benchmark'],
+                                 val=r['value'], v=r['value_label'], v_id=cb.get(r['value'] + '_id') or r['value_label'], note=r['note'], src=r['source'],
+                                 chk=r.get('last_checked', ''), db='domestic-workers'))
+DBNAME['domestic-workers'] = ('Domestic Workers', 'Pekerja Rumah Tangga', '/domestic-workers/')
+DEV = defaultdict(list)
+for p, ck, idk in [('east-asia/developments.csv', 'jurisdiction', None), ('southeast-asia/developments.csv', 'state', 'change_id'), ('countries-of-origin/developments.csv', 'country', None)]:
+    for r in rcsv(p):
+        DEV[r[ck]].append(dict(date=r['date'], en=r['change'], id=(r.get(idk) if idk else '') or '', db=p.split('/')[0]))
+
+# question, then (side, keys in the destination/origin codings, keys in the domestic-worker codings)
+FAQ = [
+    ('Does the labor law of {D} protect {dem} workers?', 'Apakah hukum ketenagakerjaan {D} melindungi pekerja asal {O}?', 'd', ['lab'], ['cov']),
+    ('Is there a minimum wage for {dem} workers in {D}?', 'Apakah ada upah minimum bagi pekerja asal {O} di {D}?', 'd', ['wage'], ['wage', 'pay']),
+    ('Can a recruitment agency charge me fees?', 'Apakah agen perekrut boleh memungut biaya dari saya?', 'd', ['fees'], ['fee', 'agen']),
+    ('Can my employer keep my passport?', 'Apakah majikan boleh menyimpan paspor saya?', 'd', [], ['doc']),
+    ('How long can I be made to work, and do I get a day off?', 'Berapa lama saya boleh dipekerjakan, dan apakah saya berhak atas hari libur?', 'd', ['hours'], ['hrs', 'rest', 'leave']),
+    ('Can I change employer in {D}?', 'Apakah saya boleh pindah majikan di {D}?', 'd', ['mob'], ['mob']),
+    ('Am I insured if I get sick or hurt at work?', 'Apakah saya diasuransikan bila sakit atau cedera saat bekerja?', 'd', ['ins'], ['soc']),
+    ('Where can I complain in {D}?', 'Ke mana saya dapat mengadu di {D}?', 'd', ['comp'], ['disp']),
+    ('Can I stay in {D} for good, or bring my family?', 'Apakah saya dapat menetap di {D}, atau membawa keluarga?', 'd', ['res', 'fam'], []),
+    ('What must happen in {O} before I leave?', 'Apa yang harus dilakukan di {O} sebelum saya berangkat?', 'o', ['contract', 'predep', 'fees', 'exit'], ['ocon', 'pdo', 'ofee', 'exit']),
+    ('What help does {O} give me while I work abroad and when I come home?', 'Bantuan apa yang diberikan {O} selama saya bekerja di luar negeri dan saat saya pulang?', 'o', ['attache', 'welfare', 'redress', 'return'], ['att', 'wel']),
+]
+def the_(c, L):  # 'the Philippines', 'the United Arab Emirates' in English sentences
+    return ('the ' if L == 'en' and c in ('PH', 'AE', 'US', 'GB', 'NL') else '') + cn(c, L)
+def src_html(src, L):
+    s, url = (src.split(' · official text: ') + [''])[:2]
+    out = E(s)
+    if url.startswith('http'): out += ' · <a href="%s" rel="noopener">%s</a>' % (E(url.split()[0]), 'official text' if L == 'en' else 'teks resmi')
+    return out
+def chk_txt(c, L):
+    c = (c or '')[:10]
+    return ('checked %s' % c if L == 'en' else 'diperiksa %s' % c) if re.match(r'\d{4}-\d\d-\d\d', c) else ''
+def answer_rows(c, keys, dw_keys, side):
+    rows = [r for r in NOTES.get(c, []) if r['k'] in keys]
+    if not rows: rows = [r for r in DW.get(c, []) if r['k'] in dw_keys and r['role'] == ('destination' if side == 'd' else 'origin')]
+    return rows
+def faq_block(o, d_, L):
+    O, Dn = cn(o, L), cn(d_, L); out = []; ld = []
+    for q_en, q_id, side, keys, dw_keys in FAQ:
+        c = d_ if side == 'd' else o
+        rows = answer_rows(c, keys, dw_keys, side)
+        if not rows: continue
+        q = (q_en if L == 'en' else q_id).format(D=the_(d_, L), O=the_(o, L), dem=ORIGINS[o]['dem'])
+        items = []; plain = []
+        for r in rows:
+            who = r['group'] if r.get('group') else ('domestic workers' if r['db'] == 'domestic-workers' else '')
+            if L == 'id' and who: who = NOTE_ID.get(who, who) if who != 'domestic workers' else 'pekerja rumah tangga'
+            head = (r['v'] if L == 'en' else (r['v_id'] or r['v']))
+            meta = ' · '.join(x for x in [src_html(r['src'], L) if r['src'] else '', chk_txt(r['chk'], L)] if x)
+            items.append('<li>%s<b>%s.</b> %s%s</li>' % (('<span class="g-note">%s · %s:</span> ' % (E(who), E(r['f'] if L == 'en' else (r['f_id'] or r['f'])))) if who else
+                                                      ('<span class="g-note">%s:</span> ' % E(r['f'] if L == 'en' else (r['f_id'] or r['f']))),
+                                                      E(head), nid(r['note'], L), (' <span class="sp-src">%s: %s</span>' % ('Source' if L == 'en' else 'Sumber', meta)) if meta else ''))
+            plain.append('%s%s. %s' % ((who + ': ') if who else '', head, NOTE_ID.get(r['note'], r['note']) if L == 'id' else r['note']))
+        out.append('<details class="sp-q"><summary>%s</summary><ul class="sp-list">%s</ul></details>' % (E(q), ''.join(items)))
+        ld.append({"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": ' '.join(plain)[:1200]}})
+    if not out: return '', []
+    h = ('<h2 id="questions">%s</h2><p class="g-note">%s</p>' % (
+        'Common questions' if L == 'en' else 'Pertanyaan yang sering diajukan',
+        ('Short answers from the coded rules in the IMR databases. Each answer names its legal source and the date we last checked it. Rules change: check with an official source or a legal-help group before you act.' if L == 'en'
+         else 'Jawaban singkat dari aturan yang telah kami kodekan dalam basis data IMR. Setiap jawaban menyebut sumber hukumnya dan tanggal terakhir kami memeriksanya. Aturan dapat berubah, sehingga periksalah kembali pada sumber resmi atau lembaga bantuan hukum sebelum anda bertindak.')))
+    return h + '\n'.join(out), ld
+def dw_table(o, d_, L):
+    side = {d_: 'destination', o: 'origin'}  # a state's rows count only in the role it plays in this corridor
+    cols = [c for c in (d_, o) if any(r['role'] == side[c] for r in DW.get(c, []))]
+    if not cols: return ''
+    s = '<h2 id="domestic">%s</h2><p class="g-note">%s</p>' % (
+        ('Domestic workers: %s measured against ILO Convention 189' % ' and '.join(cn(c, L) for c in cols)) if L == 'en'
+        else ('Pekerja rumah tangga: %s diukur terhadap Konvensi ILO 189' % ' dan '.join(cn(c, L) for c in cols)),
+        ('Each rule is scored 2 (meets the standard), 1 (partly) or 0 (does not), against the article of the ILO Domestic Workers Convention, 2011 (No. 189) or related standard shown. See the <a href="/domestic-workers/">Domestic Workers</a> database for notes and sources.' if L == 'en'
+         else 'Setiap aturan diberi nilai 2 (memenuhi standar), 1 (sebagian), atau 0 (tidak memenuhi), diukur terhadap pasal Konvensi ILO tentang Pekerja Rumah Tangga, 2011 (No. 189) atau standar terkait yang disebutkan. Lihat basis data <a href="/domestic-workers/">Pekerja Rumah Tangga</a> untuk catatan dan sumbernya.'))
+    for c in cols:
+        rows = [r for r in DW[c] if r['role'] == side[c]]
+        s += '<h3>%s <span class="g-note">(%s)</span></h3>' % (E(cn(c, L)), ('destination' if rows[0]['role'] == 'destination' else 'country of origin') if L == 'en' else ('negara tujuan' if rows[0]['role'] == 'destination' else 'negara asal'))
+        hd = ('Rule', 'Standard', 'Score', 'What the law says') if L == 'en' else ('Aturan', 'Standar', 'Nilai', 'Ketentuan hukum')
+        s += '<div class="g-scroll"><table class="g-t"><thead><tr>%s</tr></thead><tbody>' % ''.join('<th>%s</th>' % h for h in hd)
+        for r in rows:
+            s += '<tr><td>%s</td><td>%s</td><td class="c">%s</td><td>%s</td></tr>' % (E(r['f'] if L == 'en' else r['f_id']), E(r['bench']), E(r['val']), E(r['v'] if L == 'en' else r['v_id']))
+        s += '</tbody></table></div>'
+    return s
+def dev_block(o, d_, L):
+    out = []
+    for c in (d_, o):
+        rows = sorted(DEV.get(c, []), key=lambda r: r['date'], reverse=True)[:5]
+        if not rows: continue
+        out.append('<h3>%s</h3><ul class="sp-list">%s</ul>' % (E(cn(c, L)), ''.join('<li><b>%s</b> %s</li>' % (E(r['date']), E(r['en']) if L == 'en' else (E(r['id']) if r['id'] else nid(r['en'], L))) for r in rows)))
+    if not out: return ''
+    return '<h2 id="changes">%s</h2>%s<p class="g-note">%s</p>' % ('Recent changes in the law' if L == 'en' else 'Perubahan hukum terbaru', ''.join(out),
+        'The five newest changes recorded for each side in the East Asia, Southeast Asia and Countries of Origin databases (year and month).' if L == 'en'
+        else 'Lima perubahan terbaru yang tercatat untuk masing-masing pihak dalam basis data Asia Timur, Asia Tenggara, dan Negara Asal (tahun dan bulan).')
+def glance(o, d_, m, ag, num, L):
+    facts = []
+    if num: facts.append((format(num['n'], ',') if L == 'en' else format(num['n'], ',').replace(',', '.'), num['en'].split(' (')[0] if L == 'en' else num['id'].split(' (')[0]))
+    facts.append((str(len(m)), 'court decisions on this corridor' if L == 'en' else 'putusan pengadilan tentang koridor ini'))
+    facts.append((format(len(by_c[d_]), ',') if L == 'en' else format(len(by_c[d_]), ',').replace(',', '.'), ('decisions from courts in %s' % cn(d_, L)) if L == 'en' else ('putusan pengadilan di %s' % cn(d_, L))))
+    facts.append((str(len(ag)), 'agreements between the two' if L == 'en' else 'perjanjian antara keduanya'))
+    nrules = len(NOTES.get(d_, [])) + len([r for r in DW.get(d_, []) if r['role'] == 'destination'])
+    if nrules: facts.append((str(nrules), ('coded rules for %s' % cn(d_, L)) if L == 'en' else ('aturan terkode untuk %s' % cn(d_, L))))
+    return '<ul class="sp-facts">%s</ul>' % ''.join('<li><b>%s</b>%s</li>' % (E(a), E(b)) for a, b in facts)
+def jump_links(L, have):
+    names = [('questions', 'Common questions', 'Pertanyaan umum'), ('decisions', 'Court decisions', 'Putusan pengadilan'), ('domestic', 'Domestic workers', 'Pekerja rumah tangga'),
+             ('changes', 'Recent changes', 'Perubahan terbaru'), ('help', 'Free legal help', 'Bantuan hukum gratis'), ('related', 'Related corridors', 'Koridor terkait')]
+    return '<p class="sp-jump">%s %s</p>' % ('On this page:' if L == 'en' else 'Di halaman ini:', ' · '.join('<a href="#%s">%s</a>' % (k, en if L == 'en' else idn) for k, en, idn in names if k in have))
+def related(o, d_, L):
+    same_o = [k for k in CORRS if k[0] == o and k != (o, d_)]; same_d = [k for k in CORRS if k[1] == d_ and k != (o, d_)]
+    if not same_o and not same_d: return ''
+    s = '<h2 id="related">%s</h2>' % ('Related corridors' if L == 'en' else 'Koridor terkait')
+    if same_o: s += '<h3>%s</h3><ul class="sp-chips">%s</ul>' % (E(('Other destinations from %s' if L == 'en' else 'Tujuan lain dari %s') % cn(o, L)), ''.join('<li><a href="%s">%s</a></li>' % (u_corr(*k, L), E(cn(k[1], L))) for k in same_o))
+    if same_d: s += '<h3>%s</h3><ul class="sp-chips">%s</ul>' % (E(('Other workers in %s' if L == 'en' else 'Pekerja lain di %s') % cn(d_, L)), ''.join('<li><a href="%s">%s</a></li>' % (u_corr(*k, L), E(cn(k[0], L))) for k in same_d))
+    return s
+
 # ---------------------------------------------------------------- corridor pages
 def matched(o, d_):
     ro = re.compile(ORIGINS[o]['rx']); rd = re.compile(DESTS[d_])
     return [x for x in D if (x['country'] == d_ and ro.search(x['text'])) or (x['country'] == o and rd.search(x['text']))]
-CORR_TOPICS = ['wages', 'fees', 'passport', 'employer', 'dismissed', 'forced', 'injury', 'arrest', 'residence', 'discrimination']
+CORR_TOPICS = ['wages', 'fees', 'passport', 'employer', 'dismissed', 'forced', 'injury', 'arrest', 'residence', 'discrimination', 'sector:domestic']
 for o, d_ in CORRS:
     m = matched(o, d_); ag = agreements(o, d_); num = CORR.get((o, d_))
     for L in ('en', 'id'):
@@ -502,6 +664,11 @@ for o, d_ in CORRS:
             if num: lede += ' Besaran koridor: %s %s.' % (format(num['n'], ',').replace(',', '.'), num['id'])
         b = ['<h1 class="g-h1">%s</h1>' % E(title), '<p class="sp-lede">%s</p>' % E(lede)]
         b.append('<ul class="sp-chips"><li><a href="%s">%s</a></li><li><a href="%s">%s</a></li></ul>' % (u_country(o, L), E(O), u_country(d_, L), E(Dn)))
+        b.append(glance(o, d_, m, ag, num, L))
+        faq, faq_ld = faq_block(o, d_, L); dwt = dw_table(o, d_, L); dev = dev_block(o, d_, L); rel = related(o, d_, L)
+        have = {'decisions'} | ({'questions'} if faq else set()) | ({'domestic'} if dwt else set()) | ({'changes'} if dev else set()) | ({'related'} if rel else set()) | ({'help'} if PLACES.get(o) or PLACES.get(d_) else set())
+        b.append(jump_links(L, have))
+        if faq: b.append(faq)
         b.append('<h2>%s</h2>' % ('Agreements between %s and %s' % (O, Dn) if L == 'en' else 'Perjanjian antara %s dan %s' % (O, Dn)))
         if ag:
             b.append('<ul class="sp-list">' + ''.join('<li>%s <span class="g-note">%s%s</span></li>' % (
@@ -515,11 +682,11 @@ for o, d_ in CORRS:
         b.append('<h2>%s</h2>' % ('Treaty status side by side' if L == 'en' else 'Status perjanjian internasional berdampingan'))
         b.append(treaty_table([o, d_], L) if d_ not in ('HK', 'MO', 'TW') else treaty_table([o], L) + treaty_table([d_], L))
         if m:
-            b.append('<h2>%s</h2>' % ('Court decisions on this corridor' if L == 'en' else 'Putusan pengadilan tentang koridor ini'))
+            b.append('<h2 id="decisions">%s</h2>' % ('Court decisions on this corridor' if L == 'en' else 'Putusan pengadilan tentang koridor ini'))
             b.append('<p class="g-note">%s</p>' % ('Decisions from courts in %s that name %s workers, and decisions from courts in %s that concern work in %s (found by text search of the summaries).' % (Dn, ORIGINS[o]['dem'], O, Dn) if L == 'en'
                                                  else 'Putusan pengadilan di %s yang menyebut pekerja asal %s, dan putusan pengadilan di %s tentang kerja di %s (ditemukan melalui penelusuran teks ringkasan).' % (Dn, O, O, Dn)))
             b.append(dec_list(m, L, 20, True))
-        b.append('<h2>%s</h2>' % ('Court decisions by topic, in both countries' if L == 'en' else 'Putusan pengadilan menurut topik, di kedua negara'))
+        b.append('<h2%s>%s</h2>' % ('' if m else ' id="decisions"', 'Court decisions by topic, in both countries' if L == 'en' else 'Putusan pengadilan menurut topik, di kedua negara'))
         any_t = False; shown = set(x['id'] for x in m)
         for k in CORR_TOPICS:
             t = TOPIC[k]
@@ -538,14 +705,20 @@ for o, d_ in CORRS:
                 b.append('<h2>%s</h2>' % E((h_en if L == 'en' else h_id) % cn(c, L)))
                 if CODED.get(c): b.append(coded_table(c, L))
                 if LAWS.get(c): b.append(law_rows(c, L, 15))
+        if dwt: b.append(dwt)
+        if dev: b.append(dev)
+        first = True
         for c in (d_, o):
             if PLACES.get(c):
-                b.append('<h2>%s</h2>' % ('Free legal help in %s' % cn(c, L) if L == 'en' else 'Bantuan hukum gratis di %s' % cn(c, L)))
+                b.append('<h2%s>%s</h2>' % (' id="help"' if first else '', 'Free legal help in %s' % cn(c, L) if L == 'en' else 'Bantuan hukum gratis di %s' % cn(c, L))); first = False
                 b.append(help_list(c, L))
         b.append('<p><a href="/legal-clinic/">%s →</a></p>' % ('IMR Legal Clinic: prepare a rights communication' if L == 'en' else 'Klinik Hukum IMR: siapkan pengaduan hak'))
+        if rel: b.append(rel)
         b.append(foot_notes(L, path)); b.append(research_box(L, KW_EN if L == 'en' else KW_ID))
         crumbs = [(tr(L, 'home'), '/' if L == 'en' else '/?lang=id'), (tr(L, 'corridors'), IDX['corridors'][0 if L == 'en' else 1]), ('%s → %s' % (O, Dn), path)]
-        page(path, L, title, lede, '\n'.join(b), alt, {"about": [{"@type": "Country", "name": cn(o)}, {"@type": "Country", "name": cn(d_)}]}, crumbs)
+        ld = {"about": [{"@type": "Country", "name": cn(o)}, {"@type": "Country", "name": cn(d_)}]}
+        if faq_ld: ld.update({"@type": ["WebPage", "FAQPage"], "mainEntity": faq_ld})
+        page(path, L, title, lede, '\n'.join(b), alt, ld, crumbs)
 
 # ---------------------------------------------------------------- index pages
 for L in ('en', 'id'):
@@ -585,12 +758,22 @@ for L in ('en', 'id'):
 
 # ---------------------------------------------------------------- sitemap
 sp = os.path.join(SITE, 'sitemap.xml'); s = open(sp, encoding='utf-8').read()
-s = re.sub(r'\s*<url><loc>https://theimr\.org/(?:countries|topics|corridors|id/negara|id/topik|id/koridor)/[^<]*</loc>[^\n]*</url>', '', s)
+s = re.sub(r'\s*<url><loc>https://theimr\.org/(?:%s)/[^<]*</loc>[^\n]*</url>' % ('corridors|id/koridor' if ONLY == 'corridors' else 'countries|topics|corridors|id/negara|id/topik|id/koridor'), '', s)
 s = s.replace('</urlset>', ''.join('\n  <url><loc>%s%s</loc><lastmod>%s</lastmod></url>' % (BASE, u, TODAY) for u in URLS) + '\n</urlset>')
 open(sp, 'w', encoding='utf-8').write(s)
 
 # ---------------------------------------------------------------- llms.txt
 lp = os.path.join(SITE, 'llms.txt'); s = open(lp, encoding='utf-8').read()
+if ONLY == 'corridors':
+    s = re.sub(r'(\[Migration corridors\]\(%s/corridors/\): )\d+' % re.escape(BASE), lambda m: m.group(1) + str(len(CORRS)), s)
+    open(lp, 'w', encoding='utf-8').write(s)
+    dp = os.path.join(SITE, 'databases', 'index.html'); s = open(dp, encoding='utf-8').read()
+    s = re.sub(r'Migration corridors \(\d+\)', 'Migration corridors (%d)' % len(CORRS), s)
+    open(dp, 'w', encoding='utf-8').write(s)
+    if MISSING_ID:
+        print('notes without Indonesian wording (add to notes_id.json):', len(MISSING_ID))
+        if os.environ.get('DUMP_MISSING'): json.dump(sorted(MISSING_ID), open(os.environ['DUMP_MISSING'], 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
+    print('corridors only | corridors', len(CORRS), '| pages written', len(URLS)); sys.exit(0)
 s = re.sub(r'\n## Browse by country, topic and corridor\n.*?(?=\n## |\Z)', '', s, flags=re.S)
 sec = ['\n## Browse by country, topic and corridor',
        '- [Countries](%s/countries/): one page per country (%d) with court decisions, laws, treaty status, corridors and free legal help. Indonesian: %s/id/negara/' % (BASE, len(COUNTRIES), BASE),
