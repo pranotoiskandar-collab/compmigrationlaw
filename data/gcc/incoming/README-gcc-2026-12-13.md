@@ -10,12 +10,13 @@ Every row is unverified: it was gathered from an official portal and the full te
 | laws-om-2026-12-13.csv | 8 | Ministry of Justice and Legal Affairs (mjla.gov.om) |
 | laws-bh-2026-12-13.csv | 8 | Legislation and Legal Opinion Commission (lloc.gov.bh), 2025-2026 gazette items |
 | laws-sa-2026-12-13.csv | 9 | Ministry of Human Resources (hrsd.gov.sa) regulations and Saudisation guides |
-| laws-policy-2026-12-13.csv | 19 | Government policy documents and official guidance (QA, AE, SA, OM, BH, KW) |
+| laws-guidance-2026-12-13.csv | 4 | Official guidance (AE workers' rights page, KW leaflets, OM wage protection explainer) |
+| ../../../build/migration-policies/rows_2026_12_13.py | 16 | Government policy documents (strategies, action plans, referral mechanisms: QA, AE, SA, OM, KW, TR, PS), kept in the Migration policies (not law) database, not in the law tables. The Qatar workforce strategy and the Bahrain referral mechanism were already there. |
 | court-decisions-qa-2026-12-13.csv | 2 | Al Meezan rulings (Court of Cassation), summarised from the full text |
-| ../../middle-east/incoming/laws-{ps,eg,tr,ir}-2026-12-13.csv | 6 + 2 + 3 + 1 | Palestinian Ministry of Labour (new country), Egyptian Ministry of Labour (Arab labour conventions), Turkish Presidency of Migration Management (policy), qavanin.ir |
+| ../../middle-east/incoming/laws-{ps,eg,ir}-2026-12-13.csv | 5 + 2 + 1 | Palestinian Ministry of Labour (new country), Egyptian Ministry of Labour (Arab labour conventions), qavanin.ir |
 
 Merge: `python3 build/merge-incoming/laws_gcc_2026_12_13.py`, `python3 build/merge-incoming/laws_me_2026_12_13.py`,
-`MERGE_DATE=2026-12-13 python3 build/merge-incoming/national_laws_page.py`, and for the rulings
+`MERGE_DATE=2026-12-13 python3 build/merge-incoming/national_laws_page.py`, `python3 build/migration-policies/build.py`, and for the rulings
 `decisions_gulf_2026_12_13.py site OUT.json` then `patch_site_decisions.py site OUT.json` (with site/court-decisions/data
 symlinked to ../../data/court-decisions while it runs).
 
