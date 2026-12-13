@@ -9,6 +9,9 @@
 # site/legal-help/places.js. The page shell (header, menu, footer, styles) is copied from site/court-decisions/all/index.html,
 # so the pages follow whatever look the site has when this runs.
 # Idempotent. Usage (from the repo root): python3 build/search-pages/build.py
+# Corridor pages only (keeps the boxes other steps add to country pages): ONLY=corridors python3 build/search-pages/build.py
+# Corridor pages also draw on data/domestic-workers and the developments.csv files; Indonesian wording for the data notes
+# they quote is in notes_id.json (the build prints how many notes still lack it).
 # Rerun after any change to these data files, after restructure.py/puncak_green.py, and before ai_use.py/analytics.py.
 import csv, html, json, os, re, shutil, subprocess, sys, unicodedata
 from collections import Counter, defaultdict
