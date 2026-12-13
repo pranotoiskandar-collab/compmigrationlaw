@@ -109,4 +109,17 @@ ROWS = [
  "https://www.mol.pna.ps/uploads/STRATEGIES/16764491960.pdf", "official", F,
  "The Palestinian Ministry of Labour's national employment strategy for 2021-2025.",
  "PDF on the Ministry's strategies page. Period ended in 2025; no successor found. Text not read."),
+("BH", "gcc", "National Plan for the Labour Market", "الخطة الوطنية بشأن سوق العمل",
+ "Labour Market Regulatory Authority; Minister of Labour", "policy", "", "2007", "ministerial decision (Decision 89/2007)",
+ "unknown", "labour market; foreign workers; work permits; employment of nationals",
+ "https://www.lloc.gov.bh/Legislation/HTM/RLMKT8907", "official", F + " (Legislation and Legal Opinion Commission, lloc.gov.bh)",
+ "Bahrain's national plan for the labour market, approved by the Cabinet on 9 September 2007 and adopted by Minister of Labour Decision 89/2007 under Law 19/2006 on regulating the labour market. The plan text is published with the decision.",
+ "Gazette of 15 Nov 2007. Whether a newer plan has replaced it was not checked. Text not read in full."),
+("XR", "gcc", "GCC Strategy for Labour and Manpower in the GCC States 2020-2025", "استراتيجية مجلس التعاون في مجال العمل والقوى العاملة بدول مجلس التعاون (2020-2025)",
+ "Gulf Cooperation Council, ministers of labour", "regional-framework", "2020-2025", "2020", "regional ministerial council",
+ "ended", "labour market; manpower; employment of nationals; foreign labour; GCC cooperation",
+ "https://www.uqn.gov.sa/details?p=17175", "official", F + " (Umm al-Qura gazette, uqn.gov.sa)",
+ "The Gulf Cooperation Council's joint strategy on labour and manpower for 2020-2025, published in Saudi Arabia's official gazette on 19 February 2021.",
+ "Period ended in 2025; a successor strategy was not found. Text not read in full."),
 ]
+
