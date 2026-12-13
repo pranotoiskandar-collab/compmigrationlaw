@@ -1,92 +1,105 @@
-/* Country sheet: one A4 page (794 x 1123 CSS px). Puncak green palette, Figtree. */
-:root{--ink:#172D24;--muted:#3D5A4D;--rule:#B2C7BC;--panel:#E5EEE8;--panel2:#DCE8E1;--bg:#EEF4F0;--accent:#1E6B4A;--dark:#134A33;
-  --strong:#1E6B4A;--part:#B7791F;--none:#8A9A92}
-@page{size:A4;margin:0}
-*{box-sizing:border-box}
-html,body{margin:0;background:#fff;color:var(--ink);font-family:'Figtree',system-ui,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-.page{width:794px;height:1123px;overflow:hidden;display:flex;flex-direction:column;background:#fff}
-p{margin:0}
-ul,ol{margin:0;padding:0}
-.hero{flex:none;position:relative;height:136px;overflow:hidden;background:var(--bg)}
-.hills{position:absolute;left:0;right:0;bottom:0;height:46px}
-.hills svg{width:100%;height:100%;display:block}
-.ht{position:relative;padding:14px 30px 0}
-.org{font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--dark)}
-h1{font-size:33px;line-height:1.05;margin:6px 0 6px;font-weight:800;letter-spacing:-.01em;max-width:560px}
-.sub{font-size:15px;font-weight:500;color:var(--ink);max-width:520px;line-height:1.3}
-.cols{flex:1;display:grid;grid-template-columns:1.08fr 1fr;gap:22px;padding:12px 30px 2px}
-h2{font-size:17px;margin:0 0 8px;font-weight:800;display:flex;align-items:center;gap:7px;color:var(--dark)}
-h3{font-size:13px;margin:10px 0 4px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
-.ic{width:26px;height:26px;flex:none;color:var(--accent)}
-.ic.h{width:20px;height:20px}
-.ic.s{width:13px;height:13px;margin-right:4px;vertical-align:-1px}
-.feat{list-style:none}
-.f{display:flex;gap:10px;padding:5px 0;border-bottom:1px solid var(--panel2)}
-.f:last-child{border-bottom:0}
-.f .ic{margin-top:2px}
-.f>div{flex:1}
-.fl{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.fl b{font-size:14.5px}
-.f p{font-size:12.8px;line-height:1.32;color:var(--ink);margin-top:2px}
-.lv{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;white-space:nowrap;display:inline-flex;align-items:center;gap:5px;padding:2px 8px 2px 6px;border-radius:99px}
-.lv i{display:inline-block;width:10px;height:10px;border-radius:50%;border:2px solid currentColor}
-.v2 .lv{color:var(--strong);background:#E1EFE7}.v2 .lv i{background:currentColor}
-.v1 .lv{color:#8A5A12;background:#F6EBD6}.v1 .lv i{background:linear-gradient(90deg,currentColor 50%,transparent 50%)}
-.v0 .lv{color:#4E5C55;background:#ECEFED}
-.small{font-size:10.5px;color:var(--muted);line-height:1.35;margin-top:5px}
-.laws{list-style:none}
-.laws li{font-size:11.6px;line-height:1.3;padding:2px 0 2px 12px;position:relative}
-.laws li:before{content:"";position:absolute;left:0;top:8px;width:5px;height:5px;background:var(--accent);border-radius:1px}
-.side{display:flex;flex-direction:column;gap:10px}
-.law .tips{margin-top:14px}
-.law .court{margin-top:14px}
-.help{background:var(--panel);border-radius:10px;padding:12px 14px}
-.hl{list-style:none}
-.hl li{padding:3px 0;border-bottom:1px solid var(--rule)}
-.hl li:last-child{border-bottom:0}
-.hl b{font-size:13px}
-.city{font-size:11px;color:var(--muted)}
-.tel{font-size:15px;font-weight:800;color:var(--dark);margin-top:1px}
-.web{font-size:11.5px;color:var(--accent);font-weight:600}
-.hl p{font-size:10.8px;line-height:1.3;margin-top:1px}
-.none{font-size:12.5px;line-height:1.35;padding:4px 0 6px}
-.tips{border:2px solid var(--accent);border-radius:10px;padding:10px 14px 10px}
-.tips h2{margin-bottom:5px}
-.tips ol{padding-left:18px}
-.tips li{font-size:12.5px;line-height:1.32;margin:2px 0}
-.cases{list-style:none}
-.cases li{padding:4px 0 6px;border-bottom:1px solid var(--panel2)}
-.cases li:last-child{border-bottom:0}
-.cases p{font-size:12px;line-height:1.33}
-.cite{font-size:10px;color:var(--muted);margin-top:2px}
-.foot{flex:none;display:grid;grid-template-columns:auto auto auto;justify-content:space-between;gap:6px 16px;align-items:center;background:var(--ink);color:#E5EEE8;padding:9px 30px}
-.qr{display:flex;align-items:center;gap:9px}
-.qr .code{width:62px;height:62px;background:#fff;padding:3px;border-radius:4px;flex:none}
-.qr .code svg{display:block}
-.qr b{display:block;font-size:11.5px;line-height:1.2;max-width:150px}
-.qr span{display:block;font-size:10.5px;opacity:.85;margin-top:2px}
-.made{grid-column:1/-1;font-size:9.5px;line-height:1.3;opacity:.95}
-.made b{font-size:10.5px;margin-right:4px}
+/* Country sheet in the theimr.org look (cream paper, Libre Caslon headlines, Figtree text, brush-ink logo).
+   Everything sits under .cs so the same rules work in the print file and inside a site page.
+   Print: one A4 page (794 x 1123 CSS px). Keep the top-right corner (about 110 x 100 px) empty:
+   the IMR seal is stamped there on the PDF at publish (tools/imr_mark). */
+.cs{--paper:#FBF6EC;--cream:#F2EADB;--ink:#2E2116;--muted:#5B5446;--rule:#DCCDB4;--accent:#8F4422;
+  --green:#1E6B4A;--amber:#B7791F;--grey:#7A7266;
+  color:var(--ink);font-family:Figtree,system-ui,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.cs *{box-sizing:border-box}
+.cs p{margin:0}
+.cs ul,.cs ol{margin:0;padding:0}
+.cs .page{width:794px;height:1123px;overflow:hidden;display:flex;flex-direction:column;background:var(--paper)}
+.cs .mast{flex:none;display:flex;align-items:center;gap:12px;padding:16px 120px 8px 30px;border-bottom:1px solid var(--ink);margin:0 0 0}
+.cs .mast img{width:46px;height:auto;flex:none}
+.cs .mast b{display:block;font-family:'Libre Caslon Display',Georgia,serif;font-weight:400;font-size:22px;line-height:1}
+.cs .mast small{display:block;font-size:9.5px;font-weight:600;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);margin-top:4px}
+.cs .mast .tag{margin-left:auto;text-align:right;font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.cs .ht{flex:none;padding:10px 30px 7px}
+.cs h1{font-family:'Libre Caslon Display',Georgia,serif;font-weight:400;font-size:33px;line-height:1.02;margin:0 0 3px;letter-spacing:0}
+.cs .sub{font-size:14px;color:var(--muted);line-height:1.3}
+.cs .stats{flex:none;display:grid;grid-template-columns:repeat(4,1fr);margin:0 30px;border-top:1px solid var(--ink);border-bottom:1px solid var(--rule)}
+.cs .stats div{padding:5px 6px 5px 0;display:flex;align-items:center;gap:7px}
+.cs .stats div+div{border-left:1px solid var(--rule);padding-left:10px}
+.cs .stats b{display:block;flex:none;font-family:'Libre Caslon Display',Georgia,serif;font-weight:400;font-size:23px;line-height:1;color:var(--accent)}
+.cs .stats span{display:block;font-size:9.6px;line-height:1.2;color:var(--muted)}
+.cs .cols{flex:1;display:grid;grid-template-columns:1.08fr 1fr;gap:22px;padding:8px 30px 4px;min-height:0}
+.cs h2{font-family:'Libre Caslon Display',Georgia,serif;font-weight:400;font-size:20px;line-height:1.1;margin:0 0 5px;display:flex;align-items:center;gap:7px;color:var(--ink)}
+.cs h3{font-size:10.5px;margin:8px 0 3px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}
+.cs .ic{width:24px;height:24px;flex:none;color:var(--accent)}
+.cs .ic.h{width:19px;height:19px}
+.cs .ic.s{width:13px;height:13px;margin-right:4px;vertical-align:-1px}
+.cs .feat{list-style:none}
+.cs .f{display:flex;gap:9px;padding:3px 0;border-bottom:1px solid var(--rule)}
+.cs .f:last-child{border-bottom:0}
+.cs .f .ic{margin-top:2px}
+.cs .f>div{flex:1}
+.cs .fl{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.cs .fl b{font-size:13.8px}
+.cs .f p{font-size:12px;line-height:1.28;margin-top:1px}
+.cs .lv{font-size:10.3px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;white-space:nowrap;display:inline-flex;align-items:center;gap:5px;padding:1px 8px 1px 6px;border-radius:99px;border:1px solid currentColor}
+.cs .lv i{display:inline-block;width:9px;height:9px;border-radius:50%;border:2px solid currentColor}
+.cs .v2 .lv{color:var(--green)}.cs .v2 .lv i{background:currentColor}
+.cs .v1 .lv{color:#8A5A12}.cs .v1 .lv i{background:linear-gradient(90deg,currentColor 50%,transparent 50%)}
+.cs .v0 .lv{color:var(--grey)}
+.cs .small{font-size:10px;color:var(--muted);line-height:1.35;margin-top:4px}
+.cs .laws{list-style:none}
+.cs .laws li{font-size:11.2px;line-height:1.28;padding:1.5px 0 1.5px 11px;position:relative}
+.cs .laws li:before{content:"";position:absolute;left:0;top:7px;width:5px;height:5px;background:var(--accent);border-radius:50%}
+.cs .laws li em{font-style:normal;color:var(--muted)}
+.cs .side{display:flex;flex-direction:column;gap:9px;min-height:0}
+.cs .help{background:var(--cream);border-radius:8px;padding:10px 13px}
+.cs .hl{list-style:none}
+.cs .hl li{padding:2px 0;border-bottom:1px solid var(--rule)}
+.cs .hl li:last-child{border-bottom:0}
+.cs .hl b{font-size:12.6px}
+.cs .city{font-size:10.5px;color:var(--muted)}
+.cs .tel{font-size:14.5px;font-weight:800;color:var(--ink);margin-top:1px}
+.cs .web{font-size:11px;color:var(--accent);font-weight:600}
+.cs .hl p{font-size:10.2px;line-height:1.25;margin-top:1px}
+.cs .none{font-size:12px;line-height:1.35;padding:3px 0 5px}
+.cs .tips{border:1.5px solid var(--accent);border-radius:8px;padding:8px 13px;margin-top:10px}
+.cs .tips ol{padding-left:17px}
+.cs .tips li{font-size:12px;line-height:1.3;margin:2px 0}
+.cs .cases{list-style:none}
+.cs .cases li{padding:3px 0 5px;border-bottom:1px solid var(--rule)}
+.cs .cases li:last-child{border-bottom:0}
+.cs .cases p{font-size:11.8px;line-height:1.32}
+.cs .cite{font-size:9.8px;color:var(--muted);margin-top:2px}
+.cs .foot{flex:none;display:grid;grid-template-columns:auto auto auto;justify-content:space-between;gap:6px 16px;align-items:center;background:var(--ink);color:#F2EADB;padding:9px 30px 10px}
+.cs .qr{display:flex;align-items:center;gap:9px}
+.cs .qr .code{width:60px;height:60px;background:#fff;padding:3px;border-radius:3px;flex:none}
+.cs .qr .code svg{display:block}
+.cs .qr b{display:block;font-size:11px;line-height:1.2;max-width:150px}
+.cs .qr span{display:block;font-size:10px;opacity:.85;margin-top:2px}
+.cs .made{grid-column:1/-1;font-size:9.3px;line-height:1.35;opacity:.95}
+.cs .made b{font-size:10px;margin-right:4px}
+.cs .made a{color:inherit}
 
-/* Phone image for WhatsApp: one column, bigger type, no fixed height. */
+/* Phone image for WhatsApp, and the site page on a phone: one column, bigger type, no fixed height. */
 @media screen and (max-width:600px){
-  .page{width:100%;height:auto;overflow:visible}
-  .hero{height:190px}
-  .hills{height:56px}
-  .ht{padding:16px 18px 0}
-  h1{font-size:30px}
-  .sub{font-size:15px}
-  .cols{display:block;padding:14px 16px 4px}
-  .law{margin-bottom:14px}
-  .side{gap:14px}
-  .f p{font-size:14px}
-  .fl b{font-size:15.5px}
-  .hl p,.cases p,.tips li{font-size:13.5px}
-  .tel{font-size:17px}
-  .foot{grid-template-columns:1fr;padding:14px 16px;margin-top:14px;gap:10px}
-  .made{grid-column:1/-1}
-  .side .help{order:-1}
+  .cs .page{width:100%;height:auto;overflow:visible}
+  .cs .mast{padding:16px 16px 10px}
+  .cs .mast .tag{display:none}
+  .cs .ht{padding:12px 16px 8px}
+  .cs h1{font-size:31px}
+  .cs .stats{margin:0 16px;grid-template-columns:1fr 1fr}
+  .cs .stats div:nth-child(3){border-left:0;padding-left:0}
+  .cs .stats div:nth-child(n+3){border-top:1px solid var(--rule)}
+  .cs .cols{display:block;padding:12px 16px 4px}
+  .cs .law{margin-bottom:14px}
+  .cs .side{gap:14px}
+  .cs .f p{font-size:13.6px}
+  .cs .fl b{font-size:15px}
+  .cs .laws li{font-size:13px}
+  .cs .hl p,.cs .cases p,.cs .tips li{font-size:13.4px}
+  .cs .tel{font-size:16.5px}
+  .cs .foot{grid-template-columns:1fr;padding:14px 16px;margin-top:14px;gap:10px}
+  .cs .side .help{order:-1}
 }
-/* A4: one court decision fits; the phone image shows two. */
-@media print, screen and (min-width:601px){ .cases li:nth-child(n+2){display:none} }
-@media print, screen and (min-width:601px){ .cases li{border-bottom:0} }
+/* A4: one court decision fits; the phone image and the site page show two. */
+@media print, screen and (min-width:601px){ .cs:not(.web) .cases li:nth-child(n+2){display:none} .cs:not(.web) .cases li{border-bottom:0} }
+
+/* Site page (read online), wider screens: same sheet, natural height. */
+.cs.web .page{height:auto;overflow:visible;width:auto;max-width:860px;margin:0 auto;border:1px solid var(--rule);border-radius:6px}
+.cs.web .mast{padding-right:30px}
+.cs.web .v0 .lv{color:#5B5446}

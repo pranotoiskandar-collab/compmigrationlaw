@@ -1,0 +1,641 @@
+# IMR Codebook, version 1.0
+
+**Court Decisions and Migrant Domestic Workers databases**
+Institute for Migrant Rights (IMR), Migration Jurisprudence from the South
+Version 1.0, 11 December 2026
+
+## 1. About this codebook
+
+This codebook explains two IMR databases: Court Decisions, and Migrant Domestic Workers.
+
+For every column, it says:
+
+- what the column records;
+- which answers are allowed;
+- an example of each answer;
+- the rules for choosing an answer, one rule per line;
+- what to do when you are not sure.
+
+It is written for everyone who uses or checks the data. That includes researchers, journal reviewers, students, volunteers and readers with no legal training.
+
+It is also the guide for second coding. Second coding means that another person codes the same items again, without seeing IMR's answers, so that we can measure how often two people agree. Section 5 explains how second coding works. Every coder's worksheet is copied from this codebook.
+
+If a worksheet, a web page or any other text says something different, this codebook is right. Please tell us about the difference at secretariat@theimr.org.
+
+## 2. Words used in this codebook
+
+Read this list before you start. Every special word in the codebook is explained here.
+
+### 2.1 Words about coding
+
+- **Code**: a short, fixed answer written in a column. Examples: `won`, `2`, `3;4`.
+- **Coder**: a person who reads a source and writes down codes.
+- **Column** (also called a **variable**): one kind of information in a data file. Example: the `outcome` column.
+- **Row** (also called a **record** or an **item**): one line of a data file. In Court Decisions, one row is one court decision. In Domestic Workers, one row is one feature of one country's law, for example "weekly rest in Qatar".
+- **Multi-value column**: a column that can hold more than one code. Codes are separated by a semicolon with no space. Example: `3;4`.
+- **Blank**: the cell is empty. In the published data, blank means "not yet coded".
+- **Notes**: a free-text column on the coder's worksheet. Use it to explain any choice that was hard.
+- **unclear**: an answer that only coders may give, on the worksheet, when the rules and the sources do not settle the answer. Always say why in the notes. It never appears in the published data.
+- **Machine-coded**: filled in by a computer program that follows written rules, not by a person reading the source.
+- **AI-assisted**: written by a person with the help of an AI system (Claude, made by Anthropic), then edited by a person. See theimr.org/ai-use/.
+
+### 2.2 Words about courts and judgments
+
+- **Court decision** (also **judgment** or **ruling**): a court's written decision in one case.
+- **Operative part**: the part of a judgment that actually decides and orders something. It is usually at the end. Its name differs by court: "WHEREFORE ... SO ORDERED" (Philippines); 主文 (Japan, Taiwan); 주문 (Korea); "RESUELVE" or "FALLA" (Spanish-language courts); "فلهذه الأسباب" ("for these reasons", Arabic-language courts); "Amar putusan" or "Mengadili" (Indonesia); "Order" or "Orders" (most English-language courts).
+- **Headnote**: a short summary printed above a judgment by a law reporter or the court's staff. It is not part of the decision.
+- **Party**: a person, company or government body that brings a case or answers it.
+- **Claim**: what a party asks the court to give or order. Example: payment of unpaid wages.
+- **Petition**: a request to a court, often used for a request to review a law or a government act.
+- **Prosecution**: a criminal case brought by the state against a person accused of a crime.
+- **Accused** (also **defendant** in a criminal case): the person who is prosecuted.
+- **Conviction**: the court finds the accused guilty.
+- **Acquittal**: the court finds the accused not guilty.
+- **Quashed**: cancelled by a higher court. Example: "the conviction was quashed".
+- **Appeal**: a request to a higher court to change a lower court's decision.
+- **Remand** (also **sent back**): a higher court cancels a lower court's decision and sends the case back to the lower court to decide again.
+- **Jurisdiction**: the power of a court to hear a type of case.
+- **Standing**: the right of a person to bring a particular case.
+- **Admissible**: allowed to be heard. A regional or international body first decides whether a complaint is admissible.
+- **Remedy**: what a court orders to put things right. Examples: payment, release from detention, reinstatement in a job, cancelling a rule.
+- **Constitutional review**: a court checks whether a law or a government act agrees with the constitution.
+- **Writ petition** or **fundamental-rights petition**: a direct request to a high court or supreme court to protect a constitutional right. Example: petitions under Article 32 or Article 226 of the Constitution of India.
+- **Advisory opinion**: an answer by a court or committee to a legal question, given without deciding a dispute between parties.
+- **Regional human rights body**: a court or commission set up by states of one region. Examples: the Inter-American Court of Human Rights, the African Court on Human and Peoples' Rights, the ECOWAS Court of Justice.
+- **UN treaty body**: a committee of experts that checks whether states follow a UN human rights treaty, and can decide complaints from individuals. Example: the UN Human Rights Committee.
+- **Docket number**: the number a court gives a case. Example: G.R. No. 170139.
+
+### 2.3 Words about migration and law
+
+- **Migrant worker**: a person who works, or will work, in a country or region that is not their home.
+- **Migrant side**: the migrant worker or workers in the case, or the person or group arguing for them, such as a union, an NGO or a lawyer. Section 4.6 says who the migrant side is in criminal cases.
+- **Destination country**: the country where the migrant works.
+- **Country of origin**: the migrant's home country.
+- **Recruitment agency**: a business that finds jobs abroad for workers, or workers for employers.
+- **Deportation** (also **removal** or **expulsion**): the state sends a person out of the country.
+- **Repatriation**: a worker is brought or sent back home.
+- **Official source**: the court's own website or law reports, a government database of laws or judgments, the official gazette, or a ministry or agency website.
+- **Official gazette**: the government publication in which laws are officially printed.
+- **Secondary source**: anything that is not an official source. Examples: a law firm's website, an NGO report, a news story, an encyclopaedia.
+- **In force**: valid on a given date: passed, started and not repealed.
+- **Amendment**: a later law that changes an earlier law.
+- **ILO**: the International Labour Organization, the UN agency for work.
+- **C189**: ILO Domestic Workers Convention, 2011 (No. 189). "C189 art 10" means its article 10.
+- **ISO code**: an international standard short code for a country. Court Decisions uses two letters (ISO 3166-1 alpha-2, for example `PH` = Philippines). Domestic Workers also gives three letters (alpha-3, for example `PHL`).
+
+### 2.4 Words about statistics
+
+- **Inter-coder reliability**: how often two coders, working separately, give the same code.
+- **Raw agreement**: the share of items on which two coders gave the same code. Example: same code on 80 of 100 items = 80%.
+- **Cohen's kappa (κ)**: raw agreement corrected for the agreement two people would reach by chance. 1 = always agree. 0 = no better than chance. Above about 0.6 is usually read as good.
+- **Weighted kappa**: a version of kappa for ordered codes such as 2, 1, 0. Codes one step apart (for example 2 and 1) get partial credit.
+- **95% confidence interval**: the range in which the true value very probably lies, given the size of the sample.
+- **Random sample**: items picked by chance, so that each item has a known chance of being picked.
+- **Stratified sample**: a random sample drawn separately from each group (for example each region), so that every group is represented.
+- **Seed**: a number that fixes a computer's random draw, so that anyone can repeat exactly the same draw.
+
+## 3. How the data are made, and how sure we are
+
+### 3.1 Three levels of checking
+
+Every court decision has a `status`. It tells you how far to trust the codes in that row.
+
+| Code | Name | What it means | Example |
+|---|---|---|---|
+| `C` | Candidate | Found in a court database, a list or a search. Name, court, year and topic are known. Most other columns were filled by rule or by machine (section 3.3). Not checked by a person. | A Taiwan administrative court ruling found in the Judicial Yuan database |
+| `S` | Secondary | A full entry. A person coded it (AI-assisted) from summaries, law reports or other secondary sources, and from the parts of the judgment that could be reached. Not yet checked line by line against the full judgment. | *Sameer Overseas Placement Agency v. Cabiles* (Philippines, 2014) |
+| `P` | Primary | A full entry checked against the judgment itself, from an official source. | A decision whose every code was checked against the court's own text |
+
+Every Domestic Workers row has an `evidence` column with two codes:
+
+| Code | Meaning | Example |
+|---|---|---|
+| `P` | Coded from the official text of the law | UAE weekly rest, coded from Federal Decree-Law 9/2022 on the official portal |
+| `S` | Coded from secondary sources; not yet checked against the official text | A row coded from an ILO country profile |
+
+### 3.2 How the full entries were chosen
+
+- The 257 full entries (225 `S` and 32 `P`, on 11 December 2026) were **chosen by hand**.
+- They are decisions that IMR, other researchers or the press had already named as important, plus decisions added to fill gaps by region.
+- They are **not** a random sample of all migration cases.
+- 197 of the 257 were won by the migrant side. Results about outcome or follow-up describe important cases, not all cases.
+- The candidates (`C`) come much closer to a full list of what courts publish online. But they depend on which courts publish online and which websites we could reach. Asia, and Taiwan in particular, has many more rows than other regions.
+
+### 3.3 Codes filled by rule or by machine
+
+- **First coding.** IMR staff coded the full entries and the domestic-worker features with the help of an AI system. A person edited every code.
+- **Candidate rows.** For `C` rows, the columns `tier`, `forum`, `level`, `region` and `branch` were set by computer rules that read the court's name, the parties and the listing text. A person corrected them only where they noticed a mistake. Treat them as machine codes. The `machine_coded` column does **not** list them.
+- **The 8 December 2026 pass.** A program filled empty `sector`, `issues`, `situations`, `question` and `holding` cells from each row's own text, using keyword rules (`build/coding-gaps/classify.py`). The `machine_coded` column names every cell filled this way. No person checked them.
+- Machine codes are never counted as a coder when we measure reliability.
+
+### 3.4 Versions
+
+- This is version 1.0.
+- Any change to a definition, an allowed answer or a rule creates a new version number, and a line in section 8.
+- The data files are released on Zenodo with their own version numbers. Example: v2026.12, DOI 10.5281/zenodo.24737675. Each release names the codebook version it follows.
+
+## 4. Court Decisions database
+
+**Files**: `data/court-decisions/decisions.csv` (also `decisions.json`). One row is one decision of one court. If several courts decided the same dispute, each decision we hold is its own row. Short definitions are repeated in `data/court-decisions/codebook.csv`.
+
+### 4.1 How to code one decision, step by step
+
+1. Open the judgment. Use the link in `sources`. Use the court's own website first.
+2. If no link works, search for the case name and number on the court's website or the national case-law database.
+3. If you can only find news reports, follow section 4.15 (news only).
+4. Read, in this order: the summary (if there is one), the facts, and the operative part.
+5. Fill in the columns in the order of this section.
+6. For every code, write in the notes the page or paragraph you relied on. Example: "paras 45-60".
+7. If a rule does not settle a code, write `unclear` and explain in the notes.
+
+### 4.2 Identity of the decision
+
+| Column | What it records | Rule | Example |
+|---|---|---|---|
+| `id` | IMR's identifier for the row. It is also the web address `/court-decisions/d/<id>/` | Lower case with hyphens. Never change it. | `sameer-2014` |
+| `name` | The case name as usually cited | Use the court's own form. If the court does not publish party names, use the docket number and a short description. | `Sameer Overseas Placement Agency v. Cabiles` |
+| `court` | The court or body that decided | Write it in English. | `Supreme Court of the Philippines` |
+| `date` | Date of the decision | Write `YYYY-MM-DD`. If only the month or year is confirmed, write `YYYY-MM` or `YYYY`. | `2014-08-05` |
+| `citation` | Docket number or law-report citation | Copy it as the court or the report gives it. | `G.R. No. 170139` |
+| `country` | The state whose law or conduct was at issue | Two-letter ISO code. For a regional or international body, the state that answered the complaint. For an advisory opinion, a code for the body's system: `XA` or `XM` = Inter-American system (both codes are in use; treat them as the same), `XF` = African system, `XI` = a global body. | `PH` |
+
+### 4.3 `region`
+
+**What it records**: the region of the state in `country`. It is used to sort and group.
+
+Rules for `region`:
+
+1. For a national court, use the region of its state.
+2. For a regional body, use the region of that body: the Inter-American system = `latam`; the African system and the ECOWAS Court = `africa`; the European Court of Human Rights = `europe`.
+3. For a global body, always use `intl`.
+
+| Code | Covers | Example |
+|---|---|---|
+| `asia` | East, Southeast, South and Central Asia | `TW`, `PH`, `IN` |
+| `africa` | All African states | `ZA`, `KE` |
+| `mideast` | Middle East outside the Gulf states | `LB`, `JO`, `IL`, `TR` |
+| `gulf` | The six Gulf Cooperation Council states | `AE`, `SA`, `QA`, `KW`, `BH`, `OM` |
+| `latam` | Latin America and the Caribbean | `BR`, `CL`, `MX` |
+| `pacific` | Pacific states, including Australia and New Zealand | `NZ`, `FJ` |
+| `europe` | European states | `GB`, `FR` |
+| `americas` | United States and Canada | `US`, `CA` |
+| `intl` | Every decision of a global body (the International Court of Justice, a UN treaty body, an ILO supervisory body), whatever state it concerns | *Avena* (Mexico v. United States), International Court of Justice, 2004 |
+
+### 4.4 Where the court sits: `tier`, `level`, `forum`
+
+**`tier`**: what kind of body decided.
+
+| Code | Meaning | Example |
+|---|---|---|
+| `national` | A court or tribunal of one state | Supreme Court of the Philippines |
+| `regional` | A regional human rights body | Inter-American Court of Human Rights |
+| `international` | A global court or a UN treaty body | UN Human Rights Committee |
+
+**`level`**: the body's place in its hierarchy.
+
+| Code | Meaning | Example |
+|---|---|---|
+| `apex` | The highest court of the state, or its constitutional court | Constitutional Court of Indonesia |
+| `appeal` | An appeal court below the highest court | Court of Appeal of Malaysia |
+| `first` | A court or tribunal hearing the case for the first time | Hong Kong District Court; a labour tribunal |
+| `regional` | A regional body deciding a case | African Court, in a complaint against Tanzania |
+| `advisory` | A regional or international body giving an advisory opinion | Inter-American Court, OC-18/03 |
+| `international` | A global court or treaty body deciding a case | UN Committee on the Elimination of Discrimination against Women, deciding a complaint |
+
+Rules for `level`:
+
+1. If the highest court hears the case for the first time (for example a constitutional petition), still choose `apex`.
+2. Choose `appeal` for any court that hears appeals but is not the highest court.
+
+**`forum`**: whose courts these are, seen from the migrant.
+
+| Code | Meaning | Example |
+|---|---|---|
+| `destination` | A court of the country where the migrant works or lives as a migrant | A Hong Kong court in a case by an Indonesian domestic worker |
+| `origin` | A court of the migrant's own country | A Philippine court in a case by a Filipino worker against a Philippine agency |
+| `national` | A court of one state, in a case about who belongs to that state, where neither label fits | A case on whether the children of a citizen mother and a foreign father are citizens |
+| `regional` | Same as `tier` = `regional` | Inter-American Court |
+| `international` | Same as `tier` = `international` | UN Human Rights Committee |
+
+Rules for `forum`:
+
+1. Ask: where does the migrant at the centre of the case come from, and where do they work or live?
+2. If the court is in the country of work or residence, choose `destination`.
+3. If the court is in the migrant's own country, choose `origin`.
+4. Choose `national` only if the case is about citizenship or membership of the state, and not about a migrant's journey.
+5. If the case concerns many migrants (for example a challenge to a law), choose by where those migrants are: migrants arriving or living in the state = `destination`; citizens leaving to work abroad = `origin`.
+
+### 4.5 `branch` (type of case)
+
+**What it records**: the kind of proceeding that brought the case to this court.
+
+| Code | Meaning | Example |
+|---|---|---|
+| `criminal` | The state prosecutes a person, including appeals in that prosecution | Prosecution of an employer for abusing a domestic worker |
+| `private` | A dispute between private parties: worker against employer or agency, about wages, contract, injury or similar. Includes labour courts and tribunals | A worker's claim against a recruitment agency for unpaid salary |
+| `administrative` | A challenge to a decision or practice of a government agency, on ordinary legal grounds | An appeal against a deportation order or a refused work permit |
+| `constitutional` | A proceeding whose purpose is to review a law or state act against the constitution or fundamental rights. Also every complaint to, and advisory opinion of, a regional or international body | A petition to a constitutional court against a migrant worker law |
+
+Rules for `branch`:
+
+1. Code the kind of proceeding, not the arguments made in it.
+2. Look at who started the case, against whom, and under which procedure.
+3. The state against an accused person = `criminal`.
+4. A private person or company against another private person or company = `private`.
+5. A person against a government agency's decision, in an ordinary court or tribunal = `administrative`.
+6. A petition whose purpose is to test a law or a state act against the constitution = `constitutional`.
+7. Any case before a regional or international body = `constitutional`.
+8. A private claim stays `private` even if the court also strikes down a law in it. Example: *Sameer v. Cabiles* began as a worker's salary claim against her recruiter. The Supreme Court also struck down a statute. The code is `private`.
+9. An administrative appeal stays `administrative` even if the migrant relies on constitutional rights.
+10. If you cannot find out how the case started, write `unclear` and say why in the notes.
+
+Note for analysis: all regional and international cases are `constitutional`. To separate them from national constitutional cases, combine `branch` with `tier`.
+
+### 4.6 `outcome`
+
+**What it records**: whether the migrant side won in this court.
+
+| Code | Meaning | Example |
+|---|---|---|
+| `won` | The court granted the migrant side's central claim (rule 5) | A worker is awarded unpaid wages |
+| `lost` | The court did not grant the central claim | A worker's appeal against deportation is dismissed |
+| `advisory` | An advisory opinion; nobody wins or loses | Inter-American Court, OC-18/03 |
+| `unknown` | Not yet coded. Used only in the published data for candidate rows | Most `C` rows |
+
+Rules for `outcome`:
+
+1. Read the operative part. Code from it, not from a headnote, a news report or the reasoning.
+2. Decide who the migrant side is (rules 3 and 4).
+3. In a prosecution of someone accused of harming migrants (an employer, recruiter or trafficker), the migrant side is the victims.
+4. In a prosecution of a migrant, or of someone who spoke or acted for migrants, the migrant side is the accused.
+5. Find the central claim. The central claim is the main thing the migrant side wanted from this court:
+6. In a money claim: payment. Even a smaller sum than claimed counts as granted.
+7. In a detention case: release, or a finding that the detention was unlawful.
+8. In a deportation or residence case: being allowed to stay, or cancelling the removal order.
+9. In a prosecution of someone who harmed migrants: conviction on at least one charge for harming them.
+10. In a prosecution of a migrant: acquittal on the most serious charge, or the conviction quashed.
+11. In a challenge to a law or rule: the result that protects migrants, whether that means striking the rule down or keeping it.
+12. In an appeal: the change to the lower decision that the migrant side asked for.
+13. Judge the result from the migrant side's position, not from who filed the case. Example: in Indonesia's Constitutional Court decision 127/PUU-XXI/2023, someone asked the court to take fishers and ship crew out of the migrant worker protection law. The court refused. Fishers stay protected, so the code is `won`.
+14. If the court refuses to hear the claim (no jurisdiction, no standing, out of time, not admissible), code `lost`.
+15. If the court cancels a decision against the migrant side and sends the case back (remand), code `won` and write "remanded" in the notes.
+16. If a law is challenged on several provisions and the court decides some each way, count the provisions. Code `won` if the migrant side wins on more than half. Code `lost` if it wins on half or fewer. List the provisions in the notes.
+17. If several accused are prosecuted for harming migrants, code `won` if at least one is convicted on a charge for harming them.
+
+Examples:
+
+- *HKSAR v. Law Wan-tung* (Hong Kong, 2015): the employer of Erwiana Sulistyaningsih was convicted on 18 of 20 charges = `won` (rule 9).
+- *Parti Liyani v. Public Prosecutor* (Singapore, 2020): the domestic worker was acquitted on appeal = `won` (rule 10).
+- *Sarbananda Sonowal v. Union of India* (India, 2005): the court struck down a law that protected people accused of being foreigners = `lost` (rule 11).
+
+### 4.7 `follow_up`
+
+**What it records**: whether what the decision ordered was actually done.
+
+| Code | Meaning | Example |
+|---|---|---|
+| `carried` | Everything the decision ordered was done | The wages were paid; the law was amended as ordered |
+| `partly` | Some of it was done, or a payment was made only in part | Two of three ordered reforms were made |
+| `not` | A source says it was not done | A later court finds the employer never paid |
+| `unknown` | You searched and found nothing either way, or nobody has searched yet | Most rows |
+| `none` | The decision ordered nothing that needed doing | A claim was dismissed; an advisory opinion |
+
+Rules for `follow_up`:
+
+1. Ask what the operative part ordered. Then ask whether it was done.
+2. Follow the order, not the winner. A decision the migrant side lost can still order something. Example: *Sonowal* struck down a law; the law stopped applying = `carried`, although the outcome is `lost`.
+3. If the decision ordered nothing (claim or petition dismissed, appeal dismissed, advisory opinion), choose `none`.
+4. Search for about 15 minutes.
+5. Look first for official traces: a compliance or contempt order, an amendment in the official gazette, a ministry notice, a UN follow-up report.
+6. Then look at news or NGO reports.
+7. Choose `not` only if a source says the order was not carried out.
+8. If you find nothing, choose `unknown`. Never choose `not` because you found nothing.
+9. If sources disagree, write `unclear` and list them.
+10. Paste the link you relied on in the notes.
+
+### 4.8 `stages` (multi-value)
+
+**What it records**: the points in the migrant's journey where the disputed events happened.
+
+| Code | Stage | Typical facts | Example |
+|---|---|---|---|
+| `1` | Recruitment | Agencies, fees, debts, false promises, contracts signed at home | A recruiter charged illegal fees |
+| `2` | Leaving | Exit permits, departure bans, pre-departure rules, travel and entry | A ban on women leaving to work as domestic workers |
+| `3` | Working abroad | Wages, hours, abuse, housing, passports held, status while employed | An employer did not pay wages and kept the passport |
+| `4` | Changing or losing the job | Dismissal, change of employer, end-of-service pay, losing status because the job ended | A worker was dismissed before the contract ended |
+| `5` | Return and after, or staying on | Being sent or going home: repatriation, deportation, reintegration. Or staying: residence, asylum, family life | A worker was deported; a worker asked to stay with her child |
+
+Rules for `stages`:
+
+1. A disputed event is a fact the parties argue about or the court relies on.
+2. Give every stage in which a disputed event happened. Separate stages with a semicolon: `3;4;5`.
+3. Code where the events happened, not where or when the case was filed.
+4. A claim filed after the worker came home does not by itself make stage 5. Stage 5 needs a disputed event about going home, being sent home or staying.
+5. If a case challenges a law rather than events in one person's life, code the stages that the challenged rule governs. Example: a challenge to a recruitment-fee rule = `1`.
+
+Examples:
+
+- A worker was dismissed, not paid and deported = `3;4;5`.
+- *Sameer v. Cabiles*: the agency's liability (1), dismissal before the contract ended (4), and being sent home after dismissal (5) = `1;4;5`.
+
+### 4.9 `sector`
+
+**What it records**: the kind of work the case is about.
+
+Rules for `sector`:
+
+1. Write one phrase from this list: `domestic work`, `care work`, `agriculture`, `fishing`, `seafaring`, `construction`, `manufacturing`, `mining`, `hospitality`, `health`, `entertainment`, `sex work (forced)`, `all sectors`.
+2. If the work fits none of them, write the sector in two or three plain words. Example: `security work`.
+3. If the case is about more than one sector, write each, separated by a comma. Example: `construction, domestic work`.
+4. If the case is about work but the sources name no sector, write `work, sector not specified`.
+5. If the case is not about work at all (for example citizenship, or an immigration offence), write `not specified`.
+6. Do not add places or schemes in brackets.
+7. On a worksheet with a drop-down list: choose `other` and write the sector in the notes; if several sectors fit, choose the main one and name the others in the notes.
+
+Note: older rows hold about 90 different phrases, some with details in brackets. Group them before using `sector` in a statistical analysis, and publish the grouping. Most `sector` cells in candidate rows were machine-coded.
+
+### 4.10 `issues` (multi-value)
+
+**What it records**: the legal issues that the court decided.
+
+Rules for `issues`:
+
+1. Choose only from the labels in the table below.
+2. Give a label only if the court decided that issue. Do not add topics that are only mentioned.
+3. Give every label that applies. Separate them with a semicolon.
+4. Some labels overlap. Always use the first label of each pair and never the second: `dismissal` (not `dismissed`); `investigation` (not `investigate`); `employment` (not `work`); `discrimination` (not `statusdisc`, unless the decision is specifically about unequal treatment because of immigration status); `abuse` for harm by an employer or private person, `violence` only for attacks by others, such as officials or strangers.
+5. `criminal` means a criminal case against the migrant. A criminal case against an employer or trafficker is not `criminal`; use `abuse`, `forced` or `trafficking`.
+
+| Label | Meaning | Example |
+|---|---|---|
+| `abuse` | Physical, sexual or verbal abuse of the worker | An employer beat a domestic worker |
+| `access` | Access to a court, a lawyer, an interpreter or a public service | A worker was refused an interpreter at trial |
+| `asylum` | Asking for protection as a refugee or asylum seeker | A refugee claim |
+| `children` | Children of migrants: schooling, care, custody, birth registration | A migrant's child is refused school enrolment |
+| `climate` | Moving because of climate change or disasters | A claim to stay after a cyclone destroyed the home country's village |
+| `consular` | Help from the worker's own embassy or consulate | An arrested foreigner was not told of the right to call the consulate |
+| `contract` | The employment contract: its terms, breach, or a contract substitution | The employer changed the contract after arrival |
+| `coverage` | Whether a law or scheme covers migrants at all | A labour law leaves out domestic workers |
+| `criminal` | A criminal case against the migrant | A worker prosecuted for working without a permit |
+| `criminalisation` | Making migration itself a crime | Prison for illegal entry |
+| `death` | A worker who died; compensation for the family | A worker died on a construction site |
+| `debt` | Debts owed to recruiters or employers | Wages withheld to repay recruitment debt |
+| `detention` | Locking up migrants: immigration detention, arrest | Detention pending deportation |
+| `disability` | Disability of the worker | A worker was dismissed after becoming disabled |
+| `discrimination` | Unequal treatment because of nationality, race, sex, religion or migrant status | Foreign workers paid less than nationals |
+| `dismissal` | Unfair or unlawful firing | A worker fired for falling ill |
+| `dismissed` | Do not use; use `dismissal` | |
+| `employment` | Employment in general, when no narrower label fits | A dispute about employment status |
+| `equality` | Equal treatment with nationals: same pay, same rights | A claim to equal benefits with citizens |
+| `exit` | Leaving a country: exit permits, travel bans, passports held | An exit permit was required to leave |
+| `expression` | Freedom of speech, protest or the press | A worker deported for organising a protest |
+| `expulsion` | Being sent out of the country: deportation, removal | A deportation order |
+| `extradition` | Being handed over to another country for a criminal case | A request to send a worker to face trial abroad |
+| `family` | Family life: marriage, spouses, family reunion | A spouse is refused a visa |
+| `fees` | Recruitment or placement fees charged to the worker | An agency charged six months' wages as a fee |
+| `force` | Force used by police or officials | Police beat migrants during a raid |
+| `forced` | Forced labour, bonded labour, servitude or slavery | A worker held and made to work without pay |
+| `health` | Health care and medical treatment | A migrant refused emergency treatment |
+| `hours` | Working hours, overtime and rest days | No weekly rest day |
+| `housing` | Housing and living conditions | A worker forced to sleep in a storeroom |
+| `injury` | Injury or illness at work, and compensation | A worker injured by a machine |
+| `investigate` | Do not use; use `investigation` | |
+| `investigation` | An investigation by police or inspectors, including the state's duty to investigate | Police failed to investigate a trafficking report |
+| `mobility` | Freedom to change employer or move from job to job | A worker needs the employer's consent to change jobs |
+| `nationality` | Citizenship and statelessness | A child born in the country is refused citizenship |
+| `noncitizen` | Rights of non-citizens in general | Whether a constitutional right protects foreigners |
+| `nonrefoulement` | The rule against sending someone back to a place where they face serious harm | A claim not to be returned to face torture |
+| `political` | Political rights or political activity | A ban on migrants joining political parties |
+| `pregnancy` | Pregnancy and maternity of the worker | A worker deported for becoming pregnant |
+| `punish` | The state's duty to punish forced labour or trafficking | A claim that the state failed to prosecute traffickers |
+| `recruitment` | Recruitment agencies and the recruitment process | An agency's licence is cancelled |
+| `registration` | Registration of workers, agencies or employers with the authorities | A rule that workers must register before leaving |
+| `repatriation` | Bringing workers home | Who pays for a stranded worker's flight home |
+| `residence` | Permission to live in the country: visa, residence permit | A residence permit is not renewed |
+| `retaliation` | Punishment for complaining | A worker reported for theft after asking for wages |
+| `status` | Immigration status, including working without papers | A worker without a permit claims wages |
+| `statusdisc` | Unequal treatment because of immigration status | Undocumented workers excluded from a union law |
+| `study` | Foreign students | A student visa holder works too many hours |
+| `trafficking` | Trafficking in persons | A trafficking prosecution |
+| `union` | Trade unions; joining or forming a union | Migrant workers barred from union office |
+| `violence` | Violence against the worker by officials or strangers | An attack on migrants by a crowd |
+| `vote` | The right to vote | Workers abroad unable to vote at home |
+| `wages` | Unpaid or underpaid wages | Three months' wages not paid |
+| `welfare` | Social security, pensions and welfare benefits | Migrants left out of a pension scheme |
+| `work` | Do not use; use `employment` | |
+| `work permission` | Permission to work: work permit, employment pass | A work permit is refused |
+
+Note: older rows contain the labels marked "Do not use". Treat each as the same as the label it points to.
+
+### 4.11 `situations` (multi-value)
+
+**What it records**: everyday descriptions used on the website, so that a worker can find decisions about a situation like theirs. It is a search aid. Do not use it in an analysis in place of `issues`.
+
+| Code | Website wording | Example |
+|---|---|---|
+| `wages` | Wages not paid | Three months unpaid |
+| `passport` | Passport kept by employer | The employer holds the passport |
+| `employer` | Could not change employer | Consent needed to change jobs |
+| `dismissed` | Dismissed or sent home | Fired and put on a plane |
+| `forced` | Forced labour or trafficking | Locked in and made to work |
+| `injury` | Hurt or injured at work | Injured by a machine |
+| `fees` | Recruitment and the agency | Charged a large fee |
+| `union` | Joining a union | Barred from a union |
+| `discrimination` | Treated worse as a foreigner | Paid less than nationals |
+| `housing` | Living in the employer's home | Forced to live in |
+| `residence` | Residence and staying on | Permit not renewed |
+| `arrest` | Arrested, detained or expelled | Detained for deportation |
+| `health` | Health care | Refused treatment |
+| `coverage` | Who the law protects | Domestic workers left out of labour law |
+| `welfare` | Food and support in a crisis | No food aid during a lockdown |
+
+Rule: give every situation that fits the facts. In machine-coded rows, situations were derived from the issues.
+
+### 4.12 `arguments` (multi-value; full entries only)
+
+**What it records**: the legal arguments made for the migrant side, and whether the court accepted each.
+
+Rules for `arguments`:
+
+1. Use only codes from `data/court-decisions/argument-codes.csv`. Each code stands for one sentence. Example: `status` = "Labour rights apply whatever a worker's immigration status".
+2. Write each code, then `=1` if the court accepted the argument, or `=0` if the court rejected it.
+3. Separate entries with a semicolon. Example: `status=1;equality=0`.
+4. Code an argument only if the court answered it. Leave out arguments the court did not decide.
+5. If the court accepted the argument's sentence but with limits, write `=1` and describe the limits in the notes.
+6. If an argument fits no code, do not invent a code. Write the argument in your own words in the notes.
+7. New codes are added only by IMR, in a new version of this codebook.
+
+`arguments.csv` repeats the same information with one row per argument, for counting.
+
+### 4.13 `reasoning_tools` (multi-value; full entries only)
+
+**What it records**: the ways of reasoning the court used. The 17 codes are defined in `data/court-decisions/reasoning-tools.csv`: `exante`, `policy`, `lca`, `agency`, `rule`, `standard`, `slope`, `analogy`, `abstraction`, `remedy`, `baseline`, `procedure`, `text`, `precedent`, `authority`, `substance`, `proof`. Most come from Ward Farnsworth, *The Legal Analyst* (2007).
+
+- These codes were set by computer rules from the argument codes and the wording of the question and holding (AI-assisted).
+- They have not been checked against the judgments.
+- They are not part of second coding.
+- Use them to explore, not as tested measures.
+
+### 4.14 Text written about the decision
+
+| Column | What it holds | Example |
+|---|---|---|
+| `question` | The legal question the court answered, in one sentence | "Is the three-month cap on salary claims constitutional?" |
+| `holding` | The court's answer, in one or two sentences | "No. The worker recovers salary for the unexpired term." |
+| `plain_en` | A plain-language summary in English, for non-lawyers | |
+| `plain_id` | The same summary in Indonesian | |
+| `sources` | Links to the judgment and to where IMR found it, official sources first, separated by spaces | |
+
+These texts are AI-assisted and edited by a person. Where `machine_coded` names `question` or `holding`, they were written from the court's own listing. Always check the judgment before quoting them.
+
+### 4.15 Decisions known only from news reports
+
+1. Search for up to 15 minutes for the decision itself: the court's website, the national case-law database, the official gazette.
+2. If you find it, code from the decision. Put its link and docket number in the notes.
+3. If you do not find it, code only what the news reports state plainly.
+4. Where the reports say nothing, write `unclear`.
+5. Never fill a gap from IMR's own record or from guesswork.
+6. Start the notes with "NEWS ONLY:" and list the reports you used.
+7. A row known only from news can never be marked `P`.
+
+### 4.16 Bookkeeping columns
+
+| Column | What it records | Example |
+|---|---|---|
+| `status` | `C`, `S` or `P` (section 3.1) | `S` |
+| `last_checked` | The date IMR last checked or changed the row, `YYYY-MM-DD` | `2026-12-10` |
+| `machine_coded` | The cells filled by the 8 December 2026 machine pass: any of `sector`, `issues`, `situations`, `question`, `holding`, separated by semicolons. Empty = no cell in the row came from that pass. It does not cover the rule-set columns of candidate rows (section 3.3) | `sector;issues` |
+
+### 4.17 Worked example
+
+*Sameer Overseas Placement Agency v. Cabiles*, Supreme Court of the Philippines, 5 August 2014.
+
+Facts: a Philippine agency recruited a Filipina worker for a job in Taiwan. She was dismissed early and sent home. She claimed her salary for the rest of the contract. A law limited such claims to three months' salary. The operative part ("WHEREFORE ... SO ORDERED") declares the limit unconstitutional and orders the agency to pay.
+
+| Column | Code | Why (rule) |
+|---|---|---|
+| `tier` | `national` | A court of one state (4.4) |
+| `level` | `apex` | The highest court (4.4) |
+| `forum` | `origin` | A court of the worker's own country (4.4, rule 3) |
+| `branch` | `private` | It began as her claim against the agency (4.5, rule 8) |
+| `outcome` | `won` | She was awarded the salary she claimed (4.6, rule 6) |
+| `follow_up` | `unknown` | No source found on payment (4.7, rule 8) |
+| `stages` | `1;4;5` | Agency liability, early dismissal, sent home (4.8) |
+| `arguments` | `equality=1;reenact=1;recruiter=1` | Three arguments, all accepted (4.12) |
+
+## 5. Migrant Domestic Workers database
+
+**Files**:
+
+- `data/domestic-workers/codings.csv`: one row per jurisdiction and feature;
+- `data/domestic-workers/codebook.csv`: the 25 features, and what 2, 1 and 0 mean for each, in English and Indonesian;
+- `data/domestic-workers/instruments.csv`: the international instruments used as benchmarks;
+- `data/domestic-workers/treaty-status.csv`: whether each country has ratified C189 and related treaties.
+
+### 5.1 Columns of `codings.csv`
+
+| Column | What it records | Example |
+|---|---|---|
+| `country`, `country_name`, `iso3` | The jurisdiction, with two- and three-letter ISO codes | `AE`, `United Arab Emirates`, `ARE` |
+| `role` | `destination` = the country where migrant domestic workers work; `origin` = their home country. A country can have rows in both roles | `destination` |
+| `feature`, `feature_name` | What is measured: one of the 25 features (17 for destinations, 8 for origins) | `rest`, `Weekly rest` |
+| `benchmark` | The international standard the feature is measured against | `C189 art 10(2)` |
+| `value` | `2`, `1` or `0`, as defined for that feature in `codebook.csv`. Blank = not yet coded | `2` |
+| `value_label` | The words that go with the value | "At least 24 consecutive hours ..." |
+| `note` | What the law says, in short, and anything that made the choice hard | |
+| `source` | The law and article relied on | `FDL 9/2022 art. 11` |
+| `evidence` | `P` or `S` (section 3.1) | `P` |
+| `coded` | The date of coding. The code describes the law in force on that date | `2026-11-11` |
+| `last_checked` | The date IMR last checked or changed the row | `2026-11-11` |
+
+### 5.2 How to choose 2, 1 or 0, step by step
+
+1. Read `feature_name`: what is measured.
+2. Read `benchmark`: the international standard.
+3. Read what 2, 1 and 0 mean for that feature in `codebook.csv`. These are the only answers allowed.
+4. Find the law in force on the coding date that applies to domestic workers in that jurisdiction. Check, in this order: a law only for domestic workers; the general labour law, if it covers domestic workers; regulations made under those laws.
+5. Use official sources first. Check for later amendments.
+6. Choose the highest level whose description the law fully meets.
+7. Write the law and article in `source`, and a short explanation in `note`.
+
+### 5.3 Rules for hard cases
+
+1. **Two conditions in one level.** If a level names two conditions, the law must meet both. Example: `con` (written contract) is 2 only if a written contract is required and it must be in a language the worker understands. If the law meets only one condition, go down to the next level whose description the law fully meets.
+2. **Language rule without a written contract.** For `con`, if there is a language rule but no written contract is required, choose `0`, and explain in the note.
+3. **No rule at all.** If no law deals with the matter, choose the level that describes "no rule" for that feature. That is usually 0.
+4. **General rules count.** A rule for all workers that also covers domestic workers counts. Say so in the note.
+5. **Law, not practice.** Code what the law requires, not what happens in practice. Write known gaps in practice in the note.
+6. **Federal and local law.** Code the law of the jurisdiction in the row. If the matter is left to provinces, states or emirates, say so in the note and code the national rule, or its absence.
+7. **A rule that only applies to some domestic workers** (for example only those hired through an agency): code the rule that applies to most migrant domestic workers, and explain in the note.
+8. **Doubt between two levels.** If you cannot tell whether the law fully meets the higher level, choose the lower level and explain in the note.
+9. **Law not found.** If you cannot find the law that applies, a coder writes `unclear` with a reason. IMR decides after discussion and records the reason in the note.
+
+### 5.4 Worked example
+
+Hong Kong, feature `rest` (weekly rest).
+
+- Code 2 means: at least 24 hours in a row each week, which the employer cannot replace with money.
+- The Employment Ordinance (Cap. 57), section 17, on the official e-Legislation website gives every worker one rest day of at least 24 continuous hours in every 7 days. It does not let the employer buy the rest day back.
+- Domestic workers are covered by the Ordinance.
+- Code = `2`. Source = "Employment Ordinance (Cap. 57) s 17". Evidence = `P`.
+
+## 6. Second coding: how it works
+
+This section is the guide for everyone who does second coding. Each coder's worksheet repeats it.
+
+### 6.1 What second coding is for
+
+- IMR has coded every item once. A second coder codes a sample of the same items again, alone, without seeing IMR's codes.
+- IMR then compares the codes and measures agreement (section 2.4).
+- Disagreement is useful. It shows where the codebook is unclear or where IMR made a mistake. It never counts against the coder.
+
+### 6.2 The samples
+
+| Sample | What it covers | How it was drawn |
+|---|---|---|
+| Data papers sample | 44 full court entries, 131 domestic-worker codings, 54 comparison-page codings | Stratified random sample, about 20% of each group; seed 20261120 (comparison pages: 18 November 2026) |
+| PLOS sample | 300 candidate court decisions, to check `issues`, `sector` and `branch` | Stratified by region; seed 20261211 |
+
+Some coders also code extra items outside these samples. Those are scored separately.
+
+### 6.3 Rules for coders
+
+1. Work without seeing IMR's answers. Do not open IMR's data pages, downloads or GitHub page while you code. Do not ask anyone at IMR what IMR's answer was.
+2. Work alone. Do not discuss any item with other coders until IMR says that all sheets are back.
+3. If you have already seen IMR's answer for an item, write `seen` in the notes, still give your own answer, and go on. IMR will leave that item out.
+4. Use official sources first. If you use a secondary source, name it in the notes.
+5. Follow this codebook. You may answer `unclear` in any answer column when the codebook and the sources do not settle the answer. Always say why in the notes. An honest `unclear` is better than a guess.
+6. For law questions (2/1/0), code the law as it stood on IMR's coding date. If the worksheet shows IMR's coding date for a row, use it. Otherwise use 20 November 2026.
+7. Fill in every answer column of a row before you leave it.
+8. Choose answers from the drop-down lists. Do not type your own words in those cells.
+9. Write the page or paragraph you relied on, and roughly how many minutes the row took.
+10. Allow about 1 hour per court decision and about 20 minutes per law question.
+
+### 6.4 Which columns are second-coded
+
+| Database | Columns | Allowed answers on the worksheet |
+|---|---|---|
+| Court Decisions (data papers sample) | `branch`, `outcome`, `follow_up`, `stages`, `arguments` | As in section 4, plus `unclear`. `unknown` is not offered for `outcome`: use `unclear`. Stages are answered as yes or no for each of the five stages |
+| Court Decisions (PLOS sample) | `branch`, `outcome`, `sector`, `issues` (up to 3 labels), `stages` | As in section 4, plus `unclear` |
+| Domestic Workers and comparison pages | `value` | `2`, `1`, `0` or `unclear` |
+
+### 6.5 How agreement is reported
+
+1. Raw agreement for every column.
+2. Cohen's kappa for each database and for each court column, with a 95% confidence interval.
+3. Weighted kappa for the 2/1/0 scale.
+4. Agreement between two human coders, reported separately from agreement between a coder and IMR's AI-assisted codes.
+5. No kappa for a single domestic-worker feature: each feature has only 2 to 7 items in the sample, which is too few.
+6. Items marked `seen` are left out. Items marked `unclear` are counted as disagreements and also reported on their own.
+7. Coders who finished before 11 December 2026 used shorter instructions. Their results are reported separately.
+8. Until results are published, every method table says "planned".
+
+## 7. Other IMR databases
+
+The other databases each have a `codebook.csv` in their folder under `data/`: Migration Law Atlas, national laws, Gulf States, East Asia, Southeast Asia, Countries of Origin, Government Hate Speech, International Standards and Ratifications. Their comparison-page codings use the same 2/1/0 rules as section 5. They will be added to this codebook in a later version.
+
+## 8. Version history
+
+| Version | Date | Changes |
+|---|---|---|
+| 1.0 | 11 December 2026 | First full codebook. Before this version, definitions were only in each database's `codebook.csv`, and the rules were only in coders' worksheets. This version adds: a glossary; an example for every code; written rules for `forum`, `branch`, `outcome`, `follow_up`, `stages`, `sector`, `issues` and `arguments`; rules for hard cases in the 2/1/0 scale; the second-coding guide (section 6); definitions of the 56 issue labels, with the overlapping labels resolved; the `forum` code `national`; the 17 reasoning-tool codes; which columns are set by rule or machine; and the fact that full entries were chosen by hand. The `codebook.csv` files were updated to match. |

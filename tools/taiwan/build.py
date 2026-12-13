@@ -571,7 +571,7 @@ def build_countries(lang):
         f'<li class="ctry"><h2>{esc(c["name"][lang])}</h2><p><span class="meta">{esc(C.COUNTRIES["office_label"][lang])}:</span> {esc(c["office"][lang])}</p>'
         f'<p><a href="{esc(c["link"][lang])}">{esc(C.COUNTRIES["corridor_label"][lang])} →</a></p></li>' for c in C.COUNTRIES["list"])
     body = (f'<h1>{esc(C.COUNTRIES["title"][lang])}</h1><p class="lede">{esc(C.COUNTRIES["lede"][lang])}</p>'
-            f'<ul class="ctrys">{cards}</ul><p class="meta">{esc(C.COUNTRIES["office_note"][lang])}</p>')
+            f'<ul class="ctrys">{cards}</ul><p class="meta">{C.COUNTRIES["office_note"][lang]}</p>')
     write(path, page(lang, path, C.COUNTRIES["title"][lang], body, C.COUNTRIES["lede"][lang]))
 
 

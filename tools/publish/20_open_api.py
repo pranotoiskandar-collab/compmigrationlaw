@@ -31,6 +31,7 @@ TITLES = {
     "ratifications": "Ratification tracker",
     "plain-summaries": "Laws in plain words (Indonesian summaries)",
     "international-standards": "International standards tags",
+    "migration-policies": "Migration policies (not law)",
 }
 # Columns that name a state. Values may be names, ISO-2 or ISO-3 codes, or lists.
 COUNTRY_COLS = ["country", "iso3", "s", "state", "gcc", "gcc_state", "origin", "destination", "jurisdiction", "o",
