@@ -768,6 +768,23 @@ open(sp, 'w', encoding='utf-8').write(s)
 # ---------------------------------------------------------------- llms.txt
 lp = os.path.join(SITE, 'llms.txt'); s = open(lp, encoding='utf-8').read()
 if ONLY == 'corridors':
+    # Country pages are not rewritten in this mode, so bring their corridor list and count up to date in place.
+    for c in COUNTRIES:
+        for L in ('en', 'id'):
+            corr = [k for k in CORRS if c in k]
+            if not corr: continue
+            fp = os.path.join(SITE, u_country(c, L).strip('/'), 'index.html'); t = open(fp, encoding='utf-8').read()
+            h2 = '<h2>%s</h2>' % ('Migration corridors' if L == 'en' else 'Koridor migrasi')
+            chips = '<ul class="sp-chips">' + ''.join('<li><a href="%s">%s → %s</a></li>' % (u_corr(o, d_, L), E(cn(o, L)), E(cn(d_, L))) for o, d_ in corr) + '</ul>'
+            if h2 + '\n<ul class="sp-chips">' in t:
+                t = re.sub(re.escape(h2) + r'\n<ul class="sp-chips">.*?</ul>', lambda m: h2 + '\n' + chips, t, count=1, flags=re.S)
+            else:
+                anchor = re.search(r'<h2>(?:Free legal help in|Bantuan hukum gratis di|About this page|Tentang halaman ini)', t)
+                if not anchor: continue
+                t = t[:anchor.start()] + h2 + '\n' + chips + '\n' + t[anchor.start():]
+            lab = 'corridor pages' if L == 'en' else 'halaman koridor'
+            if '</b>' + lab in t: t = re.sub(r'<b>\d+</b>' + lab, '<b>%d</b>%s' % (len(corr), lab), t, count=1)
+            open(fp, 'w', encoding='utf-8').write(t)
     s = re.sub(r'(\[Migration corridors\]\(%s/corridors/\): )\d+' % re.escape(BASE), lambda m: m.group(1) + str(len(CORRS)), s)
     open(lp, 'w', encoding='utf-8').write(s)
     dp = os.path.join(SITE, 'databases', 'index.html'); s = open(dp, encoding='utf-8').read()
