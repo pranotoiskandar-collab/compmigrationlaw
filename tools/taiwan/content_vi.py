@@ -50,7 +50,6 @@ VI = {
     "COUNTRIES.list.3.name": "Thái Lan",
     "COUNTRIES.list.3.office": "Văn phòng Thương mại và Kinh tế Thái Lan tại Đài Bắc",
     "COUNTRIES.list.3.link": "https://theimr.org/countries-of-origin/",
-    "COUNTRIES.office_note": "Số điện thoại và địa chỉ của các văn phòng sẽ được bổ sung sau khi kiểm tra trang web chính thức của từng văn phòng.",
     "COUNTRIES.office_label": "Văn phòng tại Đài Bắc",
     "COUNTRIES.corridor_label": "Trang tuyến di cư của IMR",
     "FEATURE_NAME.cov": "Phạm vi áp dụng luật lao động",
