@@ -30,7 +30,9 @@ NAMES = {"ZA": "South Africa", "KE": "Kenya", "UG": "Uganda", "GH": "Ghana", "NG
          "SV": "El Salvador", "NI": "Nicaragua", "CR": "Costa Rica", "PA": "Panama", "DO": "Dominican Republic", "HT": "Haiti",
          "JM": "Jamaica", "TT": "Trinidad and Tobago", "BZ": "Belize", "GY": "Guyana", "CU": "Cuba",
          # South Asia, 2026-12-04
-         "BT": "Bhutan", "MV": "Maldives"}
+         "BT": "Bhutan", "MV": "Maldives",
+         # Middle East, 2026-12-13
+         "PS": "Palestine"}
 REG = OrderedDict([("africa", ("Africa", "Afrika")), ("mideast", ("Middle East and North Africa (outside the Gulf States)", "Timur Tengah dan Afrika Utara (di luar Negara-Negara Teluk)")),
                    ("asia", ("Asia (outside the East Asia and Southeast Asia pages)", "Asia (di luar halaman Asia Timur dan Asia Tenggara)")),
                    ("pacific", ("Pacific, with Australia and New Zealand", "Pasifik, dengan Australia dan Selandia Baru")),
