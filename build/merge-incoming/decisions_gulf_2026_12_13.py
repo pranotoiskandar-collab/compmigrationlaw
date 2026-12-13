@@ -55,7 +55,7 @@ def add(r, did):
 
 
 for r in csv.DictReader(open(INC / "court-decisions-qa-2026-12-13.csv", encoding="utf-8")):
-    m = re.search(r"Appeal (\d+)/(\d{4})", r["case_no"])
+    m = re.search(r"Appeals? (\d+)/(\d{4})", r["case_no"])
     add(r, "c-l-qa-cassation-%s-%s" % m.groups() if m else "c-l-qa-cassation-meezan-" + r["official_link"].rsplit("/", 1)[-1][:8])
 json.dump({"new": new, "links": {}, "cites": {}}, open(sys.argv[2], "w", encoding="utf-8"), ensure_ascii=False, indent=0)
 print("new", len(new), "skipped", skipped)
