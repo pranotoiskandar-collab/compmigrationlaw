@@ -46,7 +46,7 @@ for _, en, idn in GROUPS:
 STRINGS.update(ROLE_ID)
 
 H2 = ('<h2 style="margin: 0; padding-bottom: 12px; border-bottom: 1px solid #B2C7BC; '
-      "font-family: 'Figtree', sans-serif; font-size: 13px; font-weight: 600; letter-spacing: 0.14em; "
+      "font-family: 'Figtree', sans-serif; font-size: 19px; font-weight: 600; letter-spacing: 0.1em; "
       'text-transform: uppercase; color: #1E6B4A">{}</h2>')
 SMALL = "margin: 6px 0 0; font-family: 'Figtree', sans-serif; font-size: 15px"
 
