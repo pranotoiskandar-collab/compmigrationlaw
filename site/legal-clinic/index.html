@@ -214,6 +214,31 @@ body.easy #step legend{font-size:clamp(24px,5vw,32px)}
 <script src="/assets/imr-events.js" defer></script>
 <style>body{font-variant-numeric:tabular-nums}</style>
 <link rel="stylesheet" href="/assets/ask-imr.css">
+<style>
+/* Drafting tool (drafter.js) */
+.dmeter{display:flex;align-items:center;gap:12px;margin:0 0 14px;font-family:var(--sans);font-size:13.5px;color:var(--soft)}
+.dm-bar{flex:1;height:8px;border-radius:99px;background:#E3ECE7;overflow:hidden}.dm-bar i{display:block;height:100%;width:0;background:#2F7D4A;transition:width .3s}
+.dchecks{list-style:none;margin:8px 0 0;padding:0;font-family:var(--sans);font-size:14.5px;line-height:1.5}
+.dchecks li{position:relative;padding:8px 12px 8px 34px;margin:6px 0;border-radius:10px;background:#F4F8F5}
+.dchecks li:before{position:absolute;left:12px;top:8px;font-weight:700}
+.dchecks li.ok:before{content:"\2713";color:#2F7D4A}.dchecks li.warn{background:#FBEFD9}.dchecks li.warn:before{content:"!";color:#7A4B0E}.dchecks li.mid:before{content:"\2022";color:#7A4B0E}
+.mopt.off{opacity:.55}
+.drow{position:relative;margin:12px 0 0;padding:12px 14px 10px 46px;border:1px solid var(--line);border-radius:12px;background:#fff}
+.dnum{position:absolute;left:12px;top:14px;width:24px;height:24px;border-radius:50%;background:var(--navy);color:#fff;font-family:var(--sans);font-size:13px;font-weight:600;display:flex;align-items:center;justify-content:center}
+.grid3{display:grid;grid-template-columns:1fr 1.3fr 1.3fr;gap:0 12px}
+.addrow{margin-top:12px}
+.linkbtn{background:none;border:0;padding:4px 0;color:var(--navy);font-family:var(--sans);font-size:14px;text-decoration:underline;cursor:pointer;min-height:32px}
+.chkgrid .chk,#rights .chk,#precs .chk,#wcats .chk{display:block;margin-top:8px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff}
+.chk small.why{display:block;margin:4px 0 0 26px;color:var(--soft);font-size:13px;line-height:1.5}
+.dmissing ul{margin:6px 0 0;padding-left:18px;font-family:var(--sans);font-size:14.5px}
+.okline{font-family:var(--sans);color:#1F5A2E;font-weight:600}.warnline{font-family:var(--sans);font-size:14px;padding:10px 14px;border-radius:10px;background:#FBEFD9;color:#7A4B0E}
+.sendbox{margin-top:16px;padding:14px 16px;border:1px dashed #B2C7BC;border-radius:12px}
+.paper .dtitle{font-family:var(--sans);font-size:14px;font-weight:700;letter-spacing:.04em;text-align:center;margin:8px 0 14px;line-height:1.4}
+.paper .li{margin:2px 0 2px 16px}.paper .own{background:#EAF1FB;border-radius:3px}.paper hr.pb{border:0;border-top:2px dashed #D8E5DE;margin:28px 0}
+.paper .small{font-size:13px;color:var(--soft)}
+@media (min-width:1001px){#paperfull .paper{display:none}}
+@media (max-width:640px){.grid3{grid-template-columns:1fr}.drow{padding-left:14px;padding-top:40px}.dnum{top:10px}}
+</style>
 </head>
 <body>
 <div style="background: #E5EEE8; color: #172D24; font-family: 'Figtree', system-ui, sans-serif; font-size: 19px; line-height: 1.65">
@@ -382,87 +407,186 @@ if(!o){b.setAttribute("aria-expanded","true");r.querySelector('.jy-p[data-j="'+b
 <input type="hidden" name="draft" id="draftfield">
 <input type="hidden" name="language" id="draftlang" value="en">
 <input type="hidden" name="rights" id="rightsfield">
-<ol class="dsteps" id="dsteps" aria-hidden="true"><li></li><li></li><li></li><li></li><li></li><li></li></ol>
-<p class="stepno" id="dstepno" role="status" style="margin:0 0 6px"></p>
-
-<fieldset class="dpart" data-d="1"><legend>Where to send it, and who you are</legend>
-<p class="hint">Choose the body for this draft. You can change it later.</p>
-<div id="targets"></div>
+<input type="hidden" name="author_name" id="authorname">
+<input type="hidden" name="contact" id="contactfield">
 <select name="mechanism" id="target" hidden></select>
-<p class="sub">About you</p>
-<div class="grid2">
-<label>Full name <input name="author_name" required autocomplete="name"></label>
-<label>Nationality <span class="opt-l">(optional)</span><input name="author_nationality"></label>
-<label>Date of birth <span class="opt-l">(optional)</span><input name="author_dob" type="date"></label>
-<label>Safe contact: email, phone or WhatsApp <input name="contact" required></label>
+<ol class="dsteps" id="dsteps" aria-hidden="true"><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li></ol>
+<p class="stepno" id="dstepno" role="status" style="margin:0 0 6px"></p>
+<div class="dmeter noprint" id="dmeter" aria-live="polite"><span class="dm-bar"><i id="dmfill"></i></span><span id="dmtext"></span></div>
+
+<fieldset class="dpart" data-d="1"><legend>Where to send it</legend>
+<p class="hint">Choose one body. Each body has its own form and rules, and the draft follows them.</p>
+<div id="targets"></div>
+<div id="tbpick" data-for="tb" hidden>
+<p class="sub">Which UN committee?</p>
+<p class="hint">You can send the same case to only one committee. The committees the country has accepted are marked. The first one fits your answers best.</p>
+<div id="committees"></div>
 </div>
-<label>Are you the person affected? <select name="author_is_victim" id="isvictim"><option value="yes">Yes</option><option value="no">No, I am acting for them</option></select></label>
+<p class="sub">Checks for this body</p>
+<p class="hint">Green means the rule seems met. Orange means it needs your attention or a lawyer's check.</p>
+<ul class="dchecks" id="dchecks"></ul>
+<p class="small" id="langnote"></p>
 </fieldset>
 
-<fieldset class="dpart" data-d="2" hidden><legend>The person affected and the State</legend>
+<fieldset class="dpart" data-d="2" hidden><legend>About you</legend>
+<p class="hint">The body needs to know who is writing. It will not accept a nameless communication, but it can keep your name out of what it publishes.</p>
+<div class="grid2">
+<label>First name <input id="f_first" required autocomplete="given-name"></label>
+<label>Last name <input id="f_last" autocomplete="family-name"></label>
+<label>Gender <select id="f_gender"><option value="">Choose</option><option value="Female">Female</option><option value="Male">Male</option><option value="Other">Other</option><option value="Prefer not to say">Prefer not to say</option></select></label>
+<label>Nationality <input id="f_nat"></label>
+<label>Date of birth <input id="f_dob" type="date"></label>
+<label>Organization <span class="opt-l">(optional)</span><input id="f_org"></label>
+<label>Email <input id="f_email" type="email" autocomplete="email"></label>
+<label>Phone or WhatsApp <input id="f_phone" type="tel" autocomplete="tel"></label>
+</div>
+<label>Address for letters <input id="f_addr" autocomplete="street-address"></label>
+<label>Country where you live now <input id="f_country"></label>
+<label>Are you the person affected? <select id="isvictim"><option value="yes">Yes</option><option value="no">No, I am acting for them</option></select></label>
+<label class="chk"><input type="checkbox" id="f_anon"> Keep my name and the name of the person affected out of anything the body publishes</label>
+<p class="small" data-for="tb">The committee's final decision is public. Ask now if names should be hidden; later it may be too late.</p>
+</fieldset>
+
+<fieldset class="dpart" data-d="3" hidden><legend>The person affected, and their consent</legend>
 <div id="victimpart">
 <p class="hint">Tell us about the person whose rights were violated.</p>
 <div class="grid2">
-<label>Full name <input name="victim_name"></label>
-<label>Nationality <input name="victim_nationality"></label>
-<label>Date of birth <input name="victim_dob" type="date"></label>
-<label>Where they are now <input name="victim_location"></label>
+<label>First name <input id="v_first"></label>
+<label>Last name <input id="v_last"></label>
+<label>Gender <select id="v_gender"><option value="">Choose</option><option value="Female">Female</option><option value="Male">Male</option><option value="Other">Other</option><option value="Prefer not to say">Prefer not to say</option></select></label>
+<label>Nationality <input id="v_nat"></label>
+<label>Date of birth <input id="v_dob" type="date"></label>
+<label>Where they are now <input id="v_loc"></label>
 </div>
-<label>Your relationship to them, and whether they have agreed <input name="authority" placeholder="For example: brother, with written consent"></label>
-<p class="small authnote">Before anything is filed, the person affected must sign an authorization letting you, or IMR, act for them. If they cannot sign, for example because they are detained, the Clinic officer will explain what can be done instead.</p>
+<label>Your relationship to them <input id="v_rel" placeholder="For example: brother, lawyer, trade union"></label>
+<p class="sub">Consent</p>
+<label>Has the person agreed, in writing, that you send this? <select id="v_consent"><option value="yes">Yes, they signed</option><option value="will">Not yet, they will sign</option><option value="cannot">They cannot sign</option></select></label>
+<label id="v_whyrow" hidden>Why can they not sign? <textarea id="v_why" rows="2" placeholder="For example: detained without contact, disappeared, or died"></textarea></label>
+<p class="small">The download includes a simple authorization letter for the person to sign.</p>
 </div>
-<p class="sub">Recruiting agency and employer <span class="opt-l">(if any)</span></p>
-<div class="grid2">
-<label>Recruiting agency or agent <input name="agency" placeholder="Name of the company or person who arranged the job"></label>
-<label>Employer <input name="employer" placeholder="Name of the employer, farm or household"></label>
+<p class="hint" id="selfnote" hidden>You are the person affected, so you only need to sign the draft yourself.</p>
+<div data-for="sp wgad" hidden>
+<p class="sub">Names in letters and reports</p>
+<p class="hint">The UN experts write to the government. Their letters, and later a public report, normally include the name of the person affected (never for children or victims of sexual violence).</p>
+<label>May the name be given to the government? <select id="c_gov"><option value="yes">Yes</option><option value="no">No, it is not safe</option></select></label>
+<label>May the name appear in a public UN report? <select id="c_pub"><option value="no">No</option><option value="yes">Yes</option></select></label>
 </div>
-<p class="sub">The State concerned</p>
-<label>Country responsible <input name="state" id="statefield" required></label>
+<p class="sub">Other people affected <span class="opt-l">(optional)</span></p>
+<label>Names of other people affected in the same way <textarea id="v_others" rows="2"></textarea></label>
 </fieldset>
 
-<fieldset class="dpart" data-d="3" hidden><legend>What happened</legend>
-<p class="hint">Describe the events in date order, in your own words and in any language. The Clinic will help with the legal wording.</p>
+<fieldset class="dpart" data-d="4" hidden><legend>What happened, in date order</legend>
+<p class="hint">Add one line for each event. Short is fine. Write in your own words, in any language. Only facts here; the rights come later.</p>
+<div id="events"></div>
+<button type="button" class="b2 addrow" id="addevent">+ Add another event</button>
 <div class="voice" id="voicebox"><p><b style="color:#172D24">You can speak instead of writing.</b> Press the red button and tell us what happened, in your own language. Up to 5 minutes.</p>
 <div class="vrow"><button type="button" class="rec" id="recbtn"><span class="dot" aria-hidden="true"></span><span id="rectext">Record my story</span></button><span id="rectime" style="font-family:ui-monospace,Menlo,monospace"></span></div>
 <div class="vrow" id="recplay" hidden><audio controls id="recaudio"></audio><button type="button" class="b2" id="recdel">Delete and record again</button></div>
 <input type="file" name="voice_message" id="voicefile" accept="audio/*" hidden>
 </div>
-<p class="or">or write it</p>
-<label>The facts <textarea name="facts" id="facts" rows="9" required></textarea></label>
-<div class="tips">A strong account usually says:<ul><li>who did what, when and where, with dates if you know them;</li><li>what officials did or failed to do;</li><li>the harm caused, and what is happening now.</li></ul></div>
+<label>Anything else about what happened <span class="opt-l">(optional)</span><textarea name="facts" id="facts" rows="4"></textarea></label>
+<p class="sub">Who did it</p>
+<div class="grid2">
+<label>Recruiting agency or agent <input id="p_agency" placeholder="Name of the company or person who arranged the job"></label>
+<label>Employer <input id="p_employer" placeholder="Name of the employer, farm or household"></label>
+</div>
+<label>Officials involved <span class="opt-l">(police, immigration, labour office: name, rank, office)</span><input id="p_officials"></label>
+<label>What did the authorities know, and what did they do or fail to do? <textarea id="p_state" rows="3"></textarea></label>
+<div data-for="wgad" hidden>
+<p class="sub">The arrest and detention</p>
+<div class="grid2">
+<label>Date of arrest <input id="w_date" type="date"></label>
+<label>Place of arrest <input id="w_place"></label>
+<label>Who arrested the person? <input id="w_forces" placeholder="Police, immigration, army; uniforms; how many"></label>
+<label>Was a warrant or decision shown? Who issued it? <input id="w_warrant"></label>
+<label>Reason given, and when <input id="w_reason"></label>
+<label>Law cited as the legal basis <input id="w_law"></label>
+<label>How long held so far <input id="w_duration"></label>
+<label>Authority holding the person <input id="w_auth"></label>
+</div>
+<label>Places of detention and transfers <input id="w_places" placeholder="For example: police station, then immigration detention centre"></label>
+<label>Lawyer, family and consulate: could the person reach them? <textarea id="w_access" rows="2"></textarea></label>
+<label>Conditions and health in detention <textarea id="w_cond" rows="2"></textarea></label>
+<label>Court hearings: when was the person first brought before a judge? Could the detention be challenged? <textarea id="w_court" rows="2"></textarea></label>
+</div>
 </fieldset>
 
-<fieldset class="dpart" data-d="4" hidden><legend>Rights and remedies</legend>
-<p class="hint">These rights are suggested from your answers for the body you chose. Untick any that do not fit; the officer will refine them.</p>
-<div id="rights"></div>
-<p class="sub">National remedies</p>
-<label>Courts or authorities approached, with dates and results <textarea name="remedies" rows="4"></textarea></label>
-<label>If none were used, why not? <span class="opt-l">(optional)</span><textarea name="remedies_why" rows="3"></textarea></label>
-<p class="sub">Other international procedures</p>
-<label>Has this been sent anywhere else? Give the body, date and result. <textarea name="other_procedures" rows="2" id="otherfield"></textarea></label>
+<fieldset class="dpart" data-d="5" hidden><legend>Steps taken at home</legend>
+<p class="hint">Most bodies need you to try the national courts or authorities first. List each step: where you went, what you asked for, and what they decided.</p>
+<div id="remedies"></div>
+<button type="button" class="b2 addrow" id="addremedy">+ Add another step</button>
+<label>Date of the last decision <span class="opt-l">(or when you were told of it)</span><input id="r_last" type="date"></label>
+<p class="sub">If you could not use the courts</p>
+<div class="chkgrid" id="r_whys">
+<label class="chk"><input type="checkbox" value="The alleged victim was deported or had to leave the country, and cannot return to pursue proceedings."> I was sent home or had to leave</label>
+<label class="chk"><input type="checkbox" value="The alleged victim could not afford a lawyer or court fees, and no legal aid was available."> No money for a lawyer, and no free help</label>
+<label class="chk"><input type="checkbox" value="Going to the authorities would have exposed the alleged victim to arrest, detention or deportation because of their immigration status."> Going to the police or court was not safe</label>
+<label class="chk"><input type="checkbox" value="Migrant workers in this sector are excluded from the labour law, so no court or labour office could hear the claim."> The law does not cover my kind of work</label>
+<label class="chk"><input type="checkbox" value="The authorities refused to register or act on the complaint."> They refused to take my complaint</label>
+<label class="chk"><input type="checkbox" value="The available proceedings are unreasonably prolonged."> It takes many years</label>
+</div>
+<label>Explain in your own words <span class="opt-l">(optional)</span><textarea id="r_why" rows="2"></textarea></label>
+<p class="sub">Other international bodies</p>
+<label>Has the same case been sent to another international body? <select id="o_yes"><option value="no">No</option><option value="yes">Yes</option></select></label>
+<label id="o_row" hidden>Which body, when, and what happened <textarea id="o_text" rows="2"></textarea></label>
 </fieldset>
 
-<fieldset class="dpart" data-d="5" hidden><legend>What you are asking for</legend>
-<label>Remedy sought <span class="opt-l">(for example release, compensation, halting a deportation, an investigation)</span><textarea name="remedy" rows="4"></textarea></label>
-<label class="chk"><input type="checkbox" name="interim" value="yes" id="interim"> Ask for urgent interim measures because someone is at immediate risk</label>
-<p class="sub">Documents</p>
-<label>Documents you have <span class="opt-l">(court decisions, medical reports, contracts, ID). Do not upload them here; the officer will ask for copies.</span><textarea name="documents" rows="3"></textarea></label>
+<fieldset class="dpart" data-d="6" hidden><legend>Which rights were violated</legend>
+<div data-for="tb sp hrccp reg"><p class="hint">Suggested from your answers, for the body you chose. Untick any that do not fit. Each one becomes a paragraph of legal argument in the draft.</p>
+<div id="rights"></div></div>
+<div data-for="wgad" hidden>
+<p class="sub">Why the detention is arbitrary</p>
+<div id="wcats"></div>
+</div>
+<div id="precbox" hidden>
+<p class="sub">Similar decisions to cite</p>
+<p class="hint">From IMR's database of decisions by international bodies. Ticked ones are cited in the draft.</p>
+<div id="precs"></div>
+</div>
+<label>Your own argument <span class="opt-l">(optional)</span><textarea id="claims_own" rows="3"></textarea></label>
 </fieldset>
 
-<fieldset class="dpart" data-d="6" hidden><legend>Review and send</legend>
-<p class="hint">Read the draft below. When you send it, it goes only to the IMR International Legal Clinic, not to any international body. An officer will contact you to review it.</p>
+<fieldset class="dpart" data-d="7" hidden><legend>What you are asking for</legend>
+<p class="hint">Tick what should happen if the body agrees with you.</p>
+<div class="chkgrid" id="asks"></div>
+<label>Something else <span class="opt-l">(optional)</span><textarea id="ask_other" rows="2"></textarea></label>
+<p class="sub">Urgent protection</p>
+<label class="chk"><input type="checkbox" name="interim" value="yes" id="interim"> Someone faces serious harm that cannot be undone, such as a deportation soon. Ask for urgent measures.</label>
+<div id="interimbox" hidden>
+<label>What should the State do now, and why is it urgent? <textarea id="i_text" rows="3" placeholder="For example: do not deport him before the committee decides; he faces torture in his home country"></textarea></label>
+<label>Date the harm is expected <span class="opt-l">(for example, the deportation date)</span><input id="i_date" type="date"></label>
+<p class="small">Send an urgent request as early as possible, at least three working days before that date. If someone is in danger now, also contact the Clinic at <a href="mailto:secretariat@theimr.org">secretariat@theimr.org</a>.</p>
+</div>
+</fieldset>
+
+<fieldset class="dpart" data-d="8" hidden><legend>Documents</legend>
+<p class="hint">Tick the documents you have. They become a numbered list of annexes. Keep copies; never send originals.</p>
+<div class="chkgrid" id="annexes"></div>
+<label>Other documents, one per line <span class="opt-l">(optional)</span><textarea id="ann_other" rows="2"></textarea></label>
+<p class="small" id="annnote">Documents not in English, French, Russian or Spanish need a translation. It does not have to be official.</p>
+</fieldset>
+
+<fieldset class="dpart" data-d="9" hidden><legend>Review and send</legend>
+<p class="hint">Read the draft. Fill what is still missing, then download it. A lawyer should check it before it is filed.</p>
+<div class="dmissing" id="dmissing"></div>
+<label>Place where you sign <input id="f_place" placeholder="Town, country"></label>
 <div class="paperwrap full" id="paperfull" data-noi18n></div>
 <p class="refbox" style="margin-top:14px">Your reference: <b id="refshow"></b>. Keep it in case you need to contact the Clinic.</p>
-<label class="chk"><input type="checkbox" name="consent" value="yes" required id="consent"> I agree that the Clinic may keep these details to assess the case, and will not share them without my permission.</label>
-<p class="privacy">How we handle your data: the form is stored by our web host, Netlify, whose servers are mostly in the United States, and is then read only by Clinic staff. If that is a risk for you, download the draft instead and send it to <a href="mailto:secretariat@theimr.org">secretariat@theimr.org</a> or bring it to the Clinic.</p>
+<p class="privacy"><b>Privacy.</b> What you type stays on this phone or computer. Nothing is saved on our website. Download the draft to keep it; closing the page erases it.</p>
+<div class="sendbox">
+<p class="sub" style="margin-top:6px">Want a lawyer to check it?</p>
+<label class="chk"><input type="checkbox" name="consent" value="yes" id="consent"> Send the draft to the IMR International Legal Clinic. I agree that the Clinic may keep it to assess the case and will not share it without my permission.</label>
+<p class="privacy">If you send it, the form is stored by our web host, Netlify, whose servers are mostly in the United States, and is then read only by Clinic staff. If that is a risk for you, download the draft instead and email it to <a href="mailto:secretariat@theimr.org">secretariat@theimr.org</a>.</p>
+</div>
 <div id="sendfail" class="sendfail" hidden></div>
 </fieldset>
 
 <div class="navrow">
 <button type="button" class="b2" id="dback">Back</button>
 <span style="display:flex;gap:10px;flex-wrap:wrap">
-<button type="button" class="b2 noprint" id="dldraft" hidden>Download (.doc)</button>
+<button type="button" class="b2 noprint" id="erase" hidden>Erase everything</button>
 <button type="button" class="b2 noprint" id="printdraft" hidden>Print</button>
+<button type="button" class="b1 noprint" id="dldraft" hidden>Download the draft (.doc)</button>
 <button type="button" class="b1" id="dnext">Next</button>
 <button type="submit" class="b3" id="dsend" hidden>Send to an IMR lawyer</button>
 </span>
@@ -488,6 +612,8 @@ if(!o){b.setAttribute("aria-expanded","true");r.querySelector('.jy-p[data-j="'+b
 </div>
 <script src="i18n.js"></script>
 <script src="procedures.js"></script>
+<script src="drafter-i18n.js"></script>
+<script src="drafter.js"></script>
 <script src="outbox.js" defer></script>
 <style>/* accessibility: readable stage names, visible focus on form fields */
 .rail li b{color:var(--ink)}
@@ -879,75 +1005,8 @@ if(!o){b.setAttribute("aria-expanded","true");r.querySelector('.jy-p[data-j="'+b
     $('#rail').scrollIntoView(); $('#result h2').focus({preventScroll: true});
   }
 
-  // ---------- drafting ----------
-  // Rights by issue for each instrument; the officer refines them.
-  var RIGHTS = {
-    iccpr: {torture: 'ICCPR art. 7 (torture and ill-treatment)', detention: 'ICCPR arts. 9 and 10 (liberty; humane treatment in detention)', return: 'ICCPR arts. 6 and 7 (non-refoulement) and art. 13 (expulsion of aliens)', refugee: 'ICCPR art. 13 (procedural guarantees against expulsion)', forced: 'ICCPR art. 8 (slavery, servitude and forced labor)', discrim: 'ICCPR arts. 2(1) and 26 (non-discrimination)', women: 'ICCPR arts. 3 and 26 (equality of women and men)', child: 'ICCPR art. 24 (protection of children)', civil: 'ICCPR arts. 14, 17, 19 and 23 (fair trial, privacy and family, expression, family life)', work: 'ICCPR art. 8(3) (forced or compulsory labor)'},
-    cat: {torture: 'CAT arts. 1, 2 and 16 (torture and ill-treatment)', return: 'CAT art. 3 (non-refoulement)', detention: 'CAT art. 16 (ill-treatment in detention)'},
-    cedaw: {women: 'CEDAW arts. 2 and 11, read with General Recommendation No. 26 on women migrant workers'},
-    crc: {child: 'CRC arts. 3, 22 and 37 (best interests; refugee children; detention)'},
-    cerd: {discrim: 'ICERD arts. 2 and 5 (racial discrimination)'},
-    cescr: {work: 'ICESCR art. 7 (just and favorable conditions of work)', esc: 'ICESCR arts. 11, 12 and 13 (housing, health, education)', discrim: 'ICESCR art. 2(2) (non-discrimination)'},
-    echr: {torture: 'ECHR art. 3', return: 'ECHR art. 3 (expulsion to a risk of ill-treatment) and Protocol 4, art. 4', detention: 'ECHR art. 5', forced: 'ECHR art. 4', civil: 'ECHR arts. 6, 8 and 10', discrim: 'ECHR art. 14'},
-    achr: {torture: 'American Convention art. 5', detention: 'American Convention art. 7', return: 'American Convention art. 22(8)', forced: 'American Convention art. 6', discrim: 'American Convention art. 24', civil: 'American Convention arts. 8, 11 and 13', child: 'American Convention art. 19', refugee: 'American Convention art. 22(7)'},
-    achpr: {torture: 'African Charter art. 5', detention: 'African Charter art. 6', return: 'African Charter art. 12(4) and (5)', discrim: 'African Charter arts. 2 and 3', work: 'African Charter art. 15', forced: 'African Charter art. 5', civil: 'African Charter arts. 7 and 9', esc: 'African Charter arts. 16 and 17'}
-  };
-  function profile(name) {
-    var n = name.toLowerCase();
-    if (n.indexOf('treaty committees') >= 0) return {to: 'The Human Rights Committee (or other treaty committee), c/o Petitions and Urgent Actions Section, Office of the United Nations High Commissioner for Human Rights, United Nations Office at Geneva, 1211 Geneva 10, Switzerland (petitions@ohchr.org)', sets: ['iccpr', 'cat', 'cedaw', 'crc', 'cerd', 'cescr'], kind: 'Individual communication under the Optional Protocol or communications procedure'};
-    if (n.indexOf('european court') >= 0) return {to: 'The Registrar, European Court of Human Rights, Council of Europe, 67075 Strasbourg Cedex, France (the official application form must be used)', sets: ['echr'], kind: 'Application under Article 34 of the European Convention on Human Rights'};
-    if (n.indexOf('inter-american') >= 0) return {to: 'Executive Secretariat, Inter-American Commission on Human Rights, 1889 F Street NW, Washington, DC 20006, United States (online petition system)', sets: ['achr'], kind: 'Petition under Article 44 of the American Convention / Article 23 of the Commission\'s Rules'};
-    if (n.indexOf('ecowas') >= 0) return {to: 'The Chief Registrar, ECOWAS Community Court of Justice, 10 Dar es Salaam Crescent, off Aminu Kano Crescent, Wuse II, Abuja, Nigeria', sets: ['achpr'], kind: 'Application under Article 10(d) of the Protocol on the Community Court of Justice, as amended by the Supplementary Protocol of 2005'};
-    if (n.indexOf('east african court') >= 0) return {to: 'The Registrar, East African Court of Justice, Arusha, United Republic of Tanzania', sets: ['achpr'], kind: 'Reference under Article 30 of the Treaty for the Establishment of the East African Community, read with Articles 6(d) and 7(2)'};
-    if (n.indexOf('african commission') >= 0) return {to: 'The Secretary, African Commission on Human and Peoples\' Rights, Banjul, The Gambia', sets: ['achpr'], kind: 'Communication under Article 55 of the African Charter'};
-    if (n.indexOf('arbitrary detention') >= 0) return {to: 'UN Working Group on Arbitrary Detention, c/o OHCHR, United Nations Office at Geneva, 1211 Geneva 10, Switzerland', sets: ['iccpr'], kind: 'Individual communication (model questionnaire of the Working Group)'};
-    if (n.indexOf('special procedures') >= 0) return {to: 'UN Special Procedures, OHCHR (online submission at spsubmission.ohchr.org)', sets: ['iccpr', 'cat', 'cescr'], kind: 'Communication to Special Procedures mandate holders'};
-    if (n.indexOf('komnas') >= 0) return {to: 'Komisi Nasional Hak Asasi Manusia (Komnas HAM), Jl. Latuharhary No. 4B, Menteng, Jakarta Pusat 10310, Indonesia', sets: ['iccpr', 'cat', 'cescr'], kind: 'Report (pengaduan)'};
-    return {to: name, sets: ['iccpr', 'cescr'], kind: 'Communication'};
-  }
-  var LAST = [], REF = '';
-  function cur() { var n = $('#target').value; return LAST.filter(function (m) { return m.name === n; })[0]; }
-  function setupDraft(res) {
-    var sel = $('#target');
-    sel.innerHTML = LAST.map(function (m) { return '<option>' + m.name + '</option>'; }).join('');
-    $('#targets').innerHTML = LAST.map(function (m, i) { return '<label class="mopt"><input type="radio" name="target_pick" value="' + i + '"><span>' + m.name + '<small>' + ST[m.status][0] + '</small></span></label>'; }).join('');
-    var WHERE = {id: 'Indonesia'};
-    $('#statefield').value = WHERE[A.where] || (A.country && A.country !== 'unsure' ? A.country : '') || PRESTATE || '';
-    $('#interim').checked = A.urgent === 'yes';
-    $('#isvictim').value = A.who === 'self' ? 'yes' : 'no'; $('#victimpart').hidden = A.who === 'self';
-    var firstIntl = LAST.findIndex(function (m) { return m.name.indexOf('Komnas') < 0 && m.name.indexOf('UNHCR') < 0; }); pickTarget(firstIntl > 0 ? firstIntl : 0);
-    $('#otherfield').value = A.elsewhere === 'no' ? 'The same matter has not been submitted to any other procedure of international investigation or settlement.' : '';
-  }
-  function pickTarget(i) {
-    var m = LAST[i]; if (!m) return; $('#target').value = m.name;
-    var r = document.querySelector('#targets input[value="' + i + '"]'); if (r) r.checked = true;
-    $('#previewtarget').textContent = m.name.replace(/:.*$/, '').replace(/ \(.*$/, '');
-    drawRights(); paint();
-  }
-  $('#targets').addEventListener('change', function (e) { if (e.target.name === 'target_pick') pickTarget(+e.target.value); });
-  function drawRights() {
-    var m = cur(); if (!m) return;
-    var p = profile(m.name), list = [];
-    p.sets.forEach(function (k) { (A.issue || []).forEach(function (i) { var r = RIGHTS[k][i]; if (r && list.indexOf(r) < 0) list.push(r); }); });
-    $('#rights').innerHTML = list.map(function (r) { return '<label class="chk"><input type="checkbox" class="rt" value="' + r + '" checked> ' + r + '</label>'; }).join('') || '<p class="hint">The officer will identify the provisions.</p>';
-  }
-  function newRef() { var d = new Date(), c = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', s = ''; for (var i = 0; i < 5; i++) s += c[Math.floor(Math.random() * c.length)]; return 'IMR-' + d.toISOString().slice(0, 10).replace(/-/g, '') + '-' + s; }
-  // draft stepper
-  var dpos = 1, DN = 6;
-  function openDraft(i) {
-    if (!REF) { REF = newRef(); $('#reference').value = REF; $('#refshow').textContent = REF; }
-    if (i != null) pickTarget(i);
-    setStage(3); dpos = 1; drawD(); $('#rail').scrollIntoView();
-  }
-  function drawD() {
-    document.querySelectorAll('.dpart').forEach(function (f) { f.hidden = +f.dataset.d !== dpos; });
-    document.querySelectorAll('#dsteps li').forEach(function (li, i) { li.classList.toggle('on', i < dpos); });
-    $('#dstepno').textContent = 'Step ' + dpos + ' of ' + DN;
-    document.querySelectorAll('.dpart').forEach(function (f) { if (CAN_SPEAK && !f.querySelector('.listen')) { var lg = f.querySelector('legend'); var w = document.createElement('div'); w.className = 'qhead'; w.style.marginBottom = '4px'; lg.parentNode.insertBefore(w, lg); w.appendChild(lg); w.insertAdjacentHTML('beforeend', listenBtn('d')); } });
-    $('#dback').textContent = dpos === 1 ? '← Back to results' : 'Back';
-    var last = dpos === DN; $('#dnext').hidden = last; $('#dsend').hidden = !last; $('#dldraft').hidden = !last; $('#printdraft').hidden = !last;
-    buildDraft();
-  }
+  // ---------- drafting (drafter.js) ----------
+  var LAST = [], DR = null;
   // Voice message instead of writing
   var REC = null, VOICE = null, VSEC = 0, vt;
   if (!(navigator.mediaDevices && window.MediaRecorder)) $('#voicebox').hidden = true;
@@ -967,93 +1026,26 @@ if(!o){b.setAttribute("aria-expanded","true");r.querySelector('.jy-p[data-j="'+b
       vt = setInterval(function () { VSEC++; $('#rectime').textContent = Math.floor(VSEC / 60) + ':' + ('0' + VSEC % 60).slice(-2); if (VSEC >= 300 && REC) REC.stop(); }, 1000);
     }).catch(function () { $('#rectext').textContent = 'Microphone not allowed. Please write instead.'; });
   });
-  $('#recdel').addEventListener('click', function () { VOICE = null; VSEC = 0; $('#recplay').hidden = true; $('#recbtn').hidden = false; paint(); });
-  function stepOK() {
-    $('#facts').required = !VOICE;
-    var bad = Array.prototype.filter.call(document.querySelectorAll('.dpart[data-d="' + dpos + '"] [required]'), function (e) { return !e.closest('[hidden]') && !e.checkValidity(); });
-    if (bad.length) { bad[0].reportValidity(); bad[0].focus(); return false; } return true;
-  }
-  $('#dnext').addEventListener('click', function () { if (!stepOK()) return; dpos++; drawD(); $('.formcard').scrollIntoView({block: 'start'}); focusPart(); });
-  // Screen readers: start reading at the new step's title.
-  function focusPart() { var lg = document.querySelector('.dpart:not([hidden]) legend'); if (lg) { lg.tabIndex = -1; lg.focus({preventScroll: true}); } }
-  $('#dback').addEventListener('click', function () { if (dpos === 1) { setStage(2); $('#rail').scrollIntoView(); return; } dpos--; drawD(); });
+  function clearVoice() { VOICE = null; VSEC = 0; $('#recplay').hidden = true; $('#recbtn').hidden = false; }
+  $('#recdel').addEventListener('click', function () { clearVoice(); paint(); });
+  if (window.ClinicDrafter) DR = window.ClinicDrafter({
+    A: function () { return A; }, LAST: function () { return LAST; }, ST: ST, lang: function () { return LANG; }, dv: function () { return DV; },
+    setStage: setStage, listenBtn: listenBtn, CAN_SPEAK: CAN_SPEAK, procOf: procOf, PRESTATE: function () { return PRESTATE; },
+    voice: function () { return !!VOICE; }, clearVoice: clearVoice
+  });
+  function paint() { if (DR) DR.paint(); }
+  function setupDraft() { if (DR) DR.setup(); }
+  function openDraft(i) { if (DR) DR.open(i); }
   $('#todraft').addEventListener('click', function () { openDraft(null); });
   $('#cards').addEventListener('click', function (e) { var b = e.target.closest('[data-draft]'); if (b) openDraft(+b.dataset.draft); });
-  var pt; $('#intake').addEventListener('input', function () { clearTimeout(pt); pt = setTimeout(paint, 120); });
-  $('#intake').addEventListener('change', function (e) { if (e.target.classList.contains('rt') || e.target.id === 'interim') paint(); });
-  $('#isvictim').addEventListener('change', function () { $('#victimpart').hidden = this.value === 'yes'; paint(); });
-  function v(n) { var e = document.querySelector('#intake [name="' + n + '"]'); return e ? e.value.trim() : ''; }
-  function buildDraft() {
-    var m = cur() || {name: ''}, p = profile(m.name);
-    var rights = Array.prototype.map.call(document.querySelectorAll('.rt:checked'), function (c) { return c.value; });
-    $('#rightsfield').value = rights.join('; ');
-    var self = v('author_is_victim') === 'yes', d = new Date().toISOString().slice(0, 10), L = [];
-    L.push('DRAFT FOR REVIEW BY THE IMR INTERNATIONAL LEGAL CLINIC. NOT YET SUBMITTED.', '');
-    L.push('To: ' + p.to, 'Type: ' + p.kind, 'Date: ' + d, 'IMR reference: ' + (REF || '[ ]'), '');
-    L.push('I. INFORMATION ON THE AUTHOR', 'Name: ' + (v('author_name') || '[ ]'), 'Nationality: ' + (v('author_nationality') || '[ ]'), 'Date of birth: ' + (v('author_dob') || '[ ]'), 'Address for correspondence: [to be completed with the Clinic]', '');
-    L.push('II. INFORMATION ON THE ALLEGED VICTIM');
-    if (self) L.push('The author is the alleged victim.'); else L.push('Name: ' + (v('victim_name') || '[ ]'), 'Nationality: ' + (v('victim_nationality') || '[ ]'), 'Date of birth: ' + (v('victim_dob') || '[ ]'), 'Present location: ' + (v('victim_location') || '[ ]'), 'Authority to act: ' + (v('authority') || '[written consent of the victim to be attached]'));
-    if (v('agency') || v('employer')) L.push('Recruiting agency: ' + (v('agency') || '[ ]'), 'Employer: ' + (v('employer') || '[ ]'));
-    L.push('', 'III. STATE CONCERNED', v('state') || '[ ]', '');
-    L.push('IV. FACTS OF THE CASE', v('facts') || (VOICE ? '[Told in a voice message, attached. The Clinic will transcribe it.]' : '[ ]'), '');
-    if (v('facts') && VOICE) L.push('A voice message is also attached.', '');
-    L.push('V. RIGHTS ALLEGED TO HAVE BEEN VIOLATED'); (rights.length ? rights : ['[to be identified]']).forEach(function (r, i) { L.push((i + 1) + '. ' + r); });
-    L.push('', 'VI. EXHAUSTION OF DOMESTIC REMEDIES', v('remedies') || '[ ]'); if (v('remedies_why')) L.push('Remedies unavailable or ineffective because: ' + v('remedies_why'));
-    L.push('', 'VII. OTHER INTERNATIONAL PROCEDURES', v('other_procedures') || '[ ]', '');
-    L.push('VIII. REMEDY SOUGHT', v('remedy') || '[ ]');
-    if ($('#interim').checked) L.push('', 'REQUEST FOR INTERIM MEASURES: the author asks that the State be requested to take interim measures to avoid irreparable harm to the alleged victim while the communication is under consideration.');
-    L.push('', 'IX. SUPPORTING DOCUMENTS', v('documents') || '[to be listed]', '', 'Signature: ____________________     Date: ' + d);
-    var own = LANG !== 'en' ? L.map(trLine) : null;
-    if (own) {
-      // In the English version, flag the person's own words, which stay in their language until the Clinic translates them
-      var mine = ['facts', 'remedies', 'remedies_why', 'other_procedures', 'remedy', 'documents'].map(v).filter(Boolean), tag = ' [In ' + {id: 'Indonesian', ar: 'Arabic', fa: 'Dari/Farsi', bn: 'Bengali', ne: 'Nepali', tl: 'Tagalog', vi: 'Vietnamese'}[LANG] + ': English translation pending]';
-      L = L.map(function (line) { return mine.some(function (t) { return line === t || line.slice(-t.length - 2) === ': ' + t; }) ? line + tag : line; });
-    }
-    var text = L.join('\n');
-    if (own) text += '\n\n==================== ' + LNAME[LANG] + ' ====================\n\n' + own.join('\n');
-    $('#draftfield').value = text; $('#draftlang').value = LANG;
-    $('#dtabs').hidden = !own;
-    var show = own && DV === 'own' ? own : L, h = paperHTML(L, show);
-    $('#paper').innerHTML = h; $('#paper').dir = show === own ? (RTL[LANG] ? 'rtl' : 'ltr') : 'ltr';
-    $('#paperfull').innerHTML = own ? '<div class="paper" dir="' + (RTL[LANG] ? 'rtl' : 'ltr') + '">' + paperHTML(L, own) + '</div><div class="paper" style="margin-top:18px">' + paperHTML(L, L) + '</div>' : '<div class="paper">' + h + '</div>';
-    return text;
-  }
-  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
-  // L: the English lines (decide the layout); S: the lines to show (English or translated)
-  function paperHTML(L, S) {
-    var out = [], en = S === L;
-    L.forEach(function (l, i) {
-      var x = S[i];
-      if (i === 0) { out.push('<span class="stamp">' + esc(en ? 'Draft for IMR review · not yet submitted' : T('Draft for IMR review · not yet submitted')) + '</span>'); return; }
-      if (/^[IVX]+\. [A-Z]/.test(l)) { out.push('<h5>' + esc(x) + '</h5>'); return; }
-      if (/^(To|Type|Date|IMR reference): /.test(l)) { var k = x.indexOf(': '); out.push('<p class="meta"><b>' + esc(x.slice(0, k)) + ':</b> ' + esc(x.slice(k + 2)) + '</p>'); return; }
-      if (/^REQUEST FOR INTERIM/.test(l)) { var k2 = x.indexOf(': '); out.push('<h5>' + esc(x.slice(0, k2)) + '</h5><p>' + esc(x.slice(k2 + 2)) + '</p>'); return; }
-      if (/^Signature:/.test(l)) { out.push('<p class="sig">' + esc(x) + '</p>'); return; }
-      if (l === '') return;
-      out.push('<p>' + esc(x).replace(/\[[^\]]*\]/g, function (m) { return '<span class="empty">' + (m === '[ ]' ? esc(en ? 'not yet given' : T('not yet given')) : m.slice(1, -1)) + '</span>'; }) + '</p>');
-    });
-    return out.join('');
-  }
-  // One English draft line in the chosen language; the person's own words stay as written
-  function trVal(v) { return v.replace(/\[([^\]]*)\]/g, function (m, x) { return x === ' ' ? m : '[' + T(x.replace(/\.$/, '.')) + ']'; }); }
-  function trLine(l, i) {
-    if (i === 0) return T(l);
-    var m = /^([IVX]+)\. (.+)$/.exec(l); if (m && /^[A-Z ]+$/.test(m[2])) return m[1] + '. ' + T(m[2]);
-    if (/^REQUEST FOR INTERIM MEASURES: /.test(l)) return T('Request for interim measures') + ': ' + T(l.slice(30));
-    m = /^Signature: (_+)\s+Date: (.*)$/.exec(l); if (m) return T('Signature') + ': ' + m[1] + '     ' + T('Date') + ': ' + m[2];
-    if (hasT(l)) return T(l);
-    m = /^([^:\[]{1,45}): (.*)$/.exec(l); if (m && hasT(m[1])) return T(m[1]) + ': ' + trVal(m[2]);
-    return trVal(l);
-  }
-  function paint() { if (!$('#draftstage').hidden) buildDraft(); }
   function fallback(msg) {
-    var f = $('#sendfail'); f.hidden = false;
+    var f = $('#sendfail'), REF = DR ? DR.ref() : ''; f.hidden = false;
     f.innerHTML = '<b>' + msg + '</b> Your draft is safe on this page. Please download it and email it to <a href="mailto:secretariat@theimr.org?subject=' + encodeURIComponent('Legal Clinic draft ' + REF) + '">secretariat@theimr.org</a>, quoting reference ' + REF + '.';
   }
   $('#intake').addEventListener('submit', function (e) {
     e.preventDefault();
-    if (!$('#consent').checked) { $('#consent').reportValidity(); return; }
-    buildDraft(); $('#rightsfield').value = Array.prototype.map.call(document.querySelectorAll('.rt:checked'), function (c) { return c.value; }).join('; ');
+    if (!$('#consent').checked) { $('#consent').required = true; $('#consent').reportValidity(); return; }
+    var REF = DR ? DR.ref() : ''; if (DR) DR.text();
     var btn = $('#dsend'); btn.disabled = true; btn.textContent = 'Sending…';
     var fd = new FormData(this); fd.delete('voice_message');
     if (VOICE) fd.append('voice_message', new File([VOICE], (REF || 'imr') + '-voice.' + ((VOICE.type.split('/')[1] || 'webm').split(';')[0]), {type: VOICE.type}));
@@ -1067,11 +1059,6 @@ if(!o){b.setAttribute("aria-expanded","true");r.querySelector('.jy-p[data-j="'+b
         btn.disabled = false; btn.textContent = 'Send to an IMR lawyer'; fallback('The draft could not be sent just now.');
       });
   });
-  $('#dldraft').addEventListener('click', function () {
-    buildDraft(); var html = '<html><head><meta charset="utf-8"><style>body{font-family:"Times New Roman";font-size:12pt;line-height:1.5}h5{font-size:11pt;letter-spacing:1px;text-transform:uppercase;border-bottom:1px solid #7A9488;margin:18pt 0 6pt}.stamp{color:#900;font-weight:bold}.empty{color:#7A9488;font-style:italic}.paper+.paper{page-break-before:always}</style></head><body>' + $('#paperfull').innerHTML + '</body></html>';
-    var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([html], {type: 'application/msword'})); a.download = (REF || 'imr-draft') + '-communication.doc'; document.body.appendChild(a); a.click(); a.remove();
-  });
-  $('#printdraft').addEventListener('click', function () { buildDraft(); window.print(); });
   preCountry();
   render();
   var saved = null; try { saved = localStorage.getItem('imr-clinic-lang'); } catch (e) {}

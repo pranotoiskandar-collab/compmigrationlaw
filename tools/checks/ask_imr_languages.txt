@@ -1,0 +1,123 @@
+# Ask IMR questions in the regional and origin languages of IMR's audiences (8 Dec 2026).
+# Format: language | country code expected | topic expected (- = any) | U if the urgent hotline box must show | question
+# Run: node tools/checks/ask_imr_languages.js tools/checks/ask_imr_languages.txt (site served at :8765)
+#
+# Javanese (ngoko and krama)
+jv|MY|wage|-|gajiku durung dibayar telung sasi neng Malaysia
+jv|TW|passport|-|paspor kula dipun tahan juragan wonten Taiwan
+jv|HK|violence|U|aku digebuki majikan neng Hongkong, tulung
+jv|SA|return|-|aku pengin mulih saka Arab nanging ora oleh
+jv|TW|hours|-|ora tau prei, kerjo terus saben dino neng Taiwan
+jv|SG|employer|-|aku dipecat majikan neng Singapura, piye?
+jv|MY|health|-|aku lara lan ora diobati majikan neng Malaysia
+# Sundanese
+su|SA|wage|-|gajih abdi teu acan dibayar ku dunungan di Saudi
+su|HK|passport|-|paspor abdi dicekel ku majikan di Hongkong
+su|MY|violence|U|abdi sok digebugan ku dunungan di Malaysia, tulungan
+su|TW|return|-|hoyong uih ka lembur ti Taiwan
+# Madurese
+mad|MY|wage|-|bajeran engkok ta' e bajar majikan e Malaysia
+mad|SA|violence|U|engkok e pokol majikan e Arab, tolong
+# Minangkabau
+min|MY|wage|-|gaji awak alun dibayia dek induak samang di Malaysia
+min|SG|passport|-|paspor ambo ditahan majikan di Singapura
+# Bugis / Makassar / Banjar / Betawi
+bug|MY|wage|-|gajiku de'pa nabayara bosku ri Malaysia
+bjn|MY|wage|-|gajih ulun balum dibayar lawan majikan di Malaysia
+bjn|SA|violence|U|ulun dipukuli majikan di Arab, tulungi
+# Malay (Malaysian workers and Indonesians in Malaysia)
+ms|SG|wage|-|gaji saya belum dibayar majikan di Singapura
+# Tagalog / Cebuano / Ilocano
+tl|HK|wage|-|hindi binabayaran ng amo ko ang sahod ko sa Hong Kong
+tl|SA|passport|-|kinuha ng amo ang pasaporte ko sa Saudi
+tl|KW|violence|U|sinasaktan ako ng amo ko sa Kuwait, tulong po
+tl|SG|hours|-|walang day off ako dito sa Singapore
+tl|AE|return|-|gusto ko nang umuwi galing Dubai pero ayaw ng amo
+tl|HK|employer|-|tinanggal ako sa trabaho ng amo ko sa Hong Kong
+ceb|SA|wage|-|wala gibayran akong sweldo sa akong amo sa Saudi
+ceb|KW|violence|U|gibunalan ko sa akong amo diri sa Kuwait, tabang
+ilo|HK|wage|-|saan nga mabayadan ti sueldo ko ditoy Hong Kong
+# Vietnamese (with and without accents)
+vi|TW|wage|-|chủ không trả lương cho tôi ở Đài Loan
+vi|JP|passport|-|công ty giữ hộ chiếu của tôi ở Nhật Bản
+vi|KR|employer|-|tôi muốn đổi chủ ở Hàn Quốc được không
+vi|TW|violence|U|tôi bị chủ đánh ở Đài Loan, cứu tôi
+vi|TW|wage|-|chu khong tra luong o dai loan
+vi|JP|fees|-|phí môi giới quá cao khi sang Nhật làm việc
+vi|SA|trafficking|-|tôi bị lừa và bị ép làm việc ở Ả Rập Xê Út
+# Nepali (Devanagari and romanised)
+ne|QA|wage|-|कतारमा मेरो तलब तिरिएको छैन
+ne|MY|passport|-|मलेसियामा कम्पनीले मेरो राहदानी राखेको छ
+ne|AE|violence|U|दुबईमा मालिकले मलाई कुट्यो, मद्दत गर्नुहोस्
+ne|QA|wage|-|qatar ma mero talab aayeko chaina
+ne|SA|return|-|साउदीबाट घर फर्किन चाहन्छु
+# Hindi
+hi|SA|wage|-|सऊदी में मालिक ने मेरी तनख्वाह नहीं दी
+hi|AE|passport|-|दुबई में मेरा पासपोर्ट मालिक ने रख लिया है
+hi|KW|violence|U|कुवैत में मालिक मुझे मारता है, मदद करो
+hi|AE|wage|-|dubai me salary nahi mili 3 mahine se
+# Urdu (script and Roman Urdu)
+ur|SA|wage|-|سعودی عرب میں میری تنخواہ نہیں ملی
+ur|AE|passport|-|دبئی میں کفیل نے میرا پاسپورٹ رکھ لیا ہے
+ur|QA|violence|U|قطر میں مالک مجھے مارتا ہے، مدد کریں
+ur|SA|wage|-|saudi mein meri tankhwah nahi mili
+ur|AE|employer|-|kafeel ne huroob laga diya dubai mein
+# Bengali
+bn|SA|wage|-|সৌদি আরবে আমার বেতন দেয়নি
+bn|MY|passport|-|মালয়েশিয়ায় কোম্পানি আমার পাসপোর্ট রেখে দিয়েছে
+bn|SG|health|-|সিঙ্গাপুরে কাজের সময় দুর্ঘটনায় আহত হয়েছি
+bn|KW|violence|U|কুয়েতে মালিক আমাকে মারধর করে, সাহায্য করুন
+bn|MY|wage|-|malaysia te amar beton dey nai
+# Sinhala
+si|KW|wage|-|කුවේට් වල මගේ පඩිය ගෙව්වේ නැහැ
+si|SA|passport|-|සෞදි අරාබියේ ගෙදර අයිතිකරු මගේ ගමන් බලපත්‍රය තියාගෙන
+si|JO|violence|U|ජෝර්දානයේ ගෙදර අය මට ගහනවා, උදව් කරන්න
+# Tamil
+ta|SG|wage|-|சிங்கப்பூரில் என் சம்பளம் கொடுக்கவில்லை
+ta|MY|passport|-|மலேசியாவில் முதலாளி என் கடவுச்சீட்டை வைத்திருக்கிறார்
+ta|AE|violence|U|துபாயில் முதலாளி என்னை அடிக்கிறார், உதவி செய்யுங்கள்
+# Burmese
+my|TH|wage|-|ထိုင်းမှာ အလုပ်ရှင်က လစာမပေးဘူး
+my|MY|passport|-|မလေးရှားမှာ ပတ်စပို့ကို အလုပ်ရှင်က သိမ်းထားတယ်
+my|TH|status|-|ထိုင်းမှာ ရဲက ဖမ်းသွားတယ်
+my|TH|violence|U|ထိုင်းမှာ အလုပ်ရှင်က ရိုက်တယ် ကူညီပါ
+# Khmer
+km|TH|wage|-|ថៅកែមិនបើកប្រាក់ខែឱ្យខ្ញុំនៅថៃ
+km|MY|passport|-|ថៅកែយកលិខិតឆ្លងដែនខ្ញុំនៅម៉ាឡេស៊ី
+km|TH|violence|U|ថៅកែវាយខ្ញុំនៅថៃ ជួយខ្ញុំផង
+# Thai
+th|TW|wage|-|นายจ้างไม่จ่ายเงินเดือนที่ไต้หวัน
+th|KR|passport|-|นายจ้างยึดพาสปอร์ตที่เกาหลี
+th|IL|health|-|ประสบอุบัติเหตุจากการทำงานในฟาร์มที่อิสราเอล
+# Lao
+lo|TH|wage|-|ນາຍຈ້າງບໍ່ຈ່າຍເງິນເດືອນຢູ່ໄທ
+# Chinese (traditional and simplified)
+zh|TW|wage|-|雇主不給我薪水 在台灣
+zh|TW|employer|-|移工在台灣可以轉換雇主嗎
+zh|HK|passport|-|僱主扣留我的護照 香港
+zh|HK|violence|U|在香港僱主打我 救命
+zh|SG|wage|-|新加坡老板不发工资
+# Arabic (MSA and Gulf)
+ar|SA|wage|-|الكفيل لم يدفع راتبي في السعودية
+ar|AE|passport|-|صاحب العمل أخذ جوازي في الإمارات
+ar|LB|violence|U|صاحب العمل يضربني في لبنان ساعدوني
+ar|QA|employer|-|كيف أنقل كفالتي في قطر
+ar|KW|employer|-|سجلوا علي هروب في الكويت
+# Dari / Farsi (Afghan workers)
+fa|IR|wage|-|کارفرما در ایران حقوقم را نداده است
+fa|TR|status|-|پلیس مرا در ترکیه دستگیر کرد
+# Amharic (Ethiopian domestic workers)
+am|LB|wage|-|በሊባኖስ አሰሪዬ ደሞዜን አልከፈለችኝም
+am|SA|violence|U|በሳውዲ አሰሪዬ ትደበድበኛለች እርዱኝ
+am|SA|passport|-|በሳውዲ አሰሪዬ ፓስፖርቴን ወሰደችብኝ
+# Swahili (East African workers in the Gulf)
+sw|SA|wage|-|mwajiri hajanilipa mshahara Saudi Arabia
+sw|OM|violence|U|mwajiri ananipiga Oman, nisaidieni
+sw|QA|passport|-|mwajiri amechukua pasipoti yangu Qatar
+# Korean / Japanese (people asking about Korea and Japan in the local language)
+ko|KR|wage|-|사장님이 월급을 안 줘요
+ja|JP|wage|-|会社が給料を払ってくれない
+# Spanish / Portuguese (Americas)
+es|MX|wage|-|mi patrón no me pagó el salario en México
+es|CL|status|-|me detuvo la policía en Chile por no tener papeles
+pt|BR|wage|-|meu patrão não pagou meu salário no Brasil

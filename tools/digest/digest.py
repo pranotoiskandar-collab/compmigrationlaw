@@ -538,7 +538,7 @@ def email_html(month, labels, secs, url):
 <h1 style="margin:8px 0 4px;font-size:28px;line-height:1.2;font-weight:600">{esc(labels['h1_en'])}</h1>
 <p style="margin:0;color:{c['soft']}">{esc(labels['h1_id'])} · <a style="color:{c['accent']}" href="#id">Baca dalam bahasa Indonesia</a></p>
 {''.join(parts)}
-<p style="margin:32px 0 0;font-size:13px;color:{c['mute']}">Institute for Migrant Rights, Jl. Amalia Rubini 35, Sayang, Cianjur, Jawa Barat 43213, Indonesia.
+<p style="margin:32px 0 0;font-size:13px;color:{c['mute']}">Institute for Migrant Rights, Jl. Amalia Rubini 35, Sayang, Cianjur, Jawa Barat 43213, Indonesia, and 8F, No. 105, Sec. 2, Roosevelt Rd., Da'an Dist., Taipei 106, Taiwan.
 You receive this because you signed up at theimr.org/updates/. / Anda menerima email ini karena mendaftar di theimr.org/updates/.</p>
 </div></body></html>
 """

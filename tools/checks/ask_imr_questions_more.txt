@@ -1,0 +1,73 @@
+# Ask IMR: kinds of questions added 8 Dec 2026 (refugees, citizenship, criminal cases, disability, death abroad,
+# work permits, scams, interns and students, social security, religion, confinement, heat, child labor).
+# Format: language | country code expected | topic expected (- = any) | U if the urgent hotline box must show | question
+# Run: node tools/checks/ask_imr_languages.js tools/checks/ask_imr_questions_more.txt (site served at :8765)
+en|MY|asylum|-|I am a Rohingya refugee in Malaysia, can I work?
+en|TH|asylum|-|can I apply for asylum in Thailand
+en|ID|asylum|-|refugees in Indonesia waiting for UNHCR resettlement
+en|HK|asylum|-|non-refoulement claim in Hong Kong
+en|JP|asylum|-|my refugee application in Japan was rejected
+id|MY|asylum|-|saya pengungsi Rohingya di Malaysia, boleh kerja?
+id|ID|asylum|-|pencari suaka di Indonesia menunggu UNHCR
+en|MY|citizen|-|my child was born in Malaysia, can she get a birth certificate?
+en|SA|citizen|-|my baby born in Saudi has no birth certificate
+en|TH|citizen|-|stateless children in Thailand
+en|ID|citizen|-|can I keep Indonesian citizenship if I marry a foreigner
+id|MY|citizen|-|anak saya lahir di Malaysia tidak punya akta kelahiran
+id|ID|citizen|-|anak TKI tanpa kewarganegaraan
+en|SG|criminal|-|I am accused of theft by my employer in Singapore
+en|SA|criminal|U|my sister faces the death penalty in Saudi Arabia
+en|MY|criminal|-|caught with drugs in Malaysia, what happens
+en|HK|criminal|-|I have a court case in Hong Kong, do I need a lawyer
+id|SA|criminal|U|kakak saya terancam hukuman mati di Arab Saudi
+id|MY|criminal|-|saya dituduh mencuri oleh majikan di Malaysia
+id|TW|criminal|-|saya disidang di pengadilan Taiwan
+en|TW|disability|-|I became disabled after an accident at work in Taiwan
+en|KR|disability|-|disability benefits for migrant workers in Korea
+id|TW|disability|-|saya cacat karena kecelakaan kerja di Taiwan
+id|MY|disability|-|tunjangan disabilitas pekerja migran di Malaysia
+en|SA|death|-|my husband died in Saudi, how do we bring his body home
+en|MY|death|-|compensation when a migrant worker dies in Malaysia
+id|SA|death|-|suami saya meninggal di Arab Saudi, bagaimana memulangkan jenazah
+id|MY|death|-|santunan kematian TKI di Malaysia
+en|SG|status|-|my work permit was cancelled in Singapore
+en|MY|status|-|how do I renew my work permit in Malaysia
+id|MY|status|-|permit kerja saya habis di Malaysia
+en|KH|trafficking|U|I was tricked into an online scam company in Cambodia and cannot leave
+en|MM|trafficking|U|scam compound in Myanmar, they took my passport
+id|KH|trafficking|U|saya ditipu kerja di perusahaan scam online di Kamboja, tidak bisa keluar
+id|MM|trafficking|U|dipaksa jadi scammer di Myanmar
+en|JP|employer|-|technical intern trainee in Japan wants to change company
+id|JP|employer|-|saya peserta magang di Jepang, boleh pindah perusahaan?
+en|KR|employer|-|EPS worker in Korea wants to change workplace
+en|TW|status|-|foreign student in Taiwan, can I work part time
+id|TW|status|-|mahasiswa asing di Taiwan boleh kerja paruh waktu?
+en|MY|health|-|do migrant workers get social security in Malaysia
+en|ID|health|-|how do I claim my BPJS Ketenagakerjaan old age savings
+en|SA|health|-|end of service benefit and pension in Saudi
+id|ID|health|-|cara klaim JHT BPJS Ketenagakerjaan setelah pulang
+id|MY|health|-|apakah pekerja migran dapat jaminan sosial di Malaysia
+en|SA|equality|-|my employer does not let me pray in Saudi
+en|TW|equality|-|can I fast during Ramadan at work in Taiwan
+id|TW|equality|-|majikan melarang saya sholat di Taiwan
+id|HK|equality|-|majikan melarang pakai jilbab di Hong Kong
+en|SA|violence|U|my employer locks me in the house in Saudi and gives me no food
+id|SA|violence|U|saya dikurung di rumah dan tidak diberi makan di Arab Saudi
+en|QA|health|-|working outside in extreme heat in Qatar
+id|SA|health|-|kerja di luar saat panas ekstrem di Arab Saudi
+en|MY|family|-|child labour on plantations in Malaysia
+id|MY|family|-|anak-anak bekerja di perkebunan sawit di Malaysia
+en|MY|family|-|can my children go to school in Malaysia
+id|MY|family|-|anak saya bisa sekolah di Malaysia?
+en|ID|wage|-|how do I send money home safely from Indonesia
+en|SA|fees|-|I owe money to the agency in Saudi
+en|HK|wage|-|my employer cut my salary for broken things in Hong Kong
+en|AE|employer|-|absconding case filed against me in UAE
+id|AE|employer|-|majikan melaporkan saya kabur di UEA
+en|SG|employer|-|my employer wants to send me home early in Singapore
+en|MY|housing|-|my employer keeps my phone in Malaysia
+en|KW|status|-|amnesty for overstayers in Kuwait
+id|MY|status|-|pemutihan untuk pekerja tanpa dokumen di Malaysia
+en|TW|domestic|-|caregiver in Taiwan looking after grandma
+en|SA|health|-|I am pregnant and working in Saudi
+id|HK|health|-|saya hamil, apakah majikan boleh memecat saya di Hong Kong

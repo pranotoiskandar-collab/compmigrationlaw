@@ -3,7 +3,7 @@
 Each folder is one database or region. Inside it:
 
 - the published files (CSV, BibTeX, JSON), served on theimr.org at `/<folder>/data/<file>`;
-- `codebook.csv`, which explains the columns and codes;
+- `codebook.csv`, which explains the columns and codes (for Court Decisions and Migrant Domestic Workers, the full rules, hard cases and examples are in the IMR Codebook, `docs/codebook/codebook-v1.1.md`, published at theimr.org/codebook/);
 - `incoming/`, new rows waiting for review (see `../CONTRIBUTING.md`);
 - `sources/`, the working files the database was built from.
 
@@ -19,6 +19,7 @@ Each folder is one database or region. Inside it:
 | `domestic-workers/` | Migrant domestic workers | list of cited documents (not copied) |
 | `government-hate-speech/` | Government hate speech; `elections/` for votes and non-citizens | ODIHR, V-Dem and V-Party extracts |
 | `international-standards/` | Tags linking every court decision and national law to ILO conventions, UN Migrant Workers Convention articles and Global Compact objectives | (none; rules in `tools/standards/`) |
+| `social-safeguards/` | Development-bank labour safeguards (ADB, World Bank, IFC, AIIB, JICA), accountability-mechanism cases on project workers, and national rules on labour in public works (incoming only, 2026-12-10) | (none yet) |
 
 ## Columns every record file shares
 

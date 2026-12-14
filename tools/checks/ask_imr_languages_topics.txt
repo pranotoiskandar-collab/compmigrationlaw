@@ -1,0 +1,91 @@
+# Third list (8 Dec 2026): every topic, not only wages, passports and beatings.
+# Same format as ask_imr_languages.txt.
+# Unions
+tl|HK|union|-|puwede ba akong sumali sa unyon sa Hong Kong
+vi|TW|union|-|lao động nước ngoài có được vào công đoàn ở Đài Loan không
+ne|MY|union|-|मलेसियामा ट्रेड युनियनमा सामेल हुन पाइन्छ?
+bn|SG|union|-|সিঙ্গাপুরে বিদেশি শ্রমিক কি ইউনিয়নে যোগ দিতে পারে
+zh|HK|union|-|外傭可以參加工會嗎 香港
+ar|JO|union|-|هل يحق للعامل المهاجر الانضمام إلى نقابة في الأردن
+jv|HK|union|-|aku pengin melu serikat buruh neng Hongkong
+# Housing / phone
+tl|SA|housing|-|sa bodega ako pinapatulog ng amo ko sa Saudi
+vi|KR|housing|-|chỗ ở của công nhân ở Hàn Quốc rất tệ, ở trong container
+ne|QA|housing|-|कतारमा कोठामा धेरै मान्छे बस्छन्, बस्ने ठाउँ खराब छ
+hi|AE|housing|-|दुबई में कैंप में रहने की जगह बहुत खराब है
+ur|SA|housing|-|سعودیہ میں رہائش بہت خراب ہے
+th|KR|housing|-|ที่พักที่เกาหลีแย่มาก
+km|KR|housing|-|កន្លែងស្នាក់នៅនៅកូរ៉េអាក្រក់ណាស់
+# Family
+tl|SG|family|-|puwede ko bang dalhin ang pamilya ko sa Singapore
+vi|JP|family|-|tôi có được đưa vợ con sang Nhật không
+ne|KR|family|-|कोरियामा परिवार ल्याउन पाइन्छ?
+zh|TW|family|-|移工可以帶家人來台灣嗎
+ar|AE|family|-|هل أستطيع إحضار عائلتي إلى الإمارات
+# Discrimination
+tl|HK|equality|-|diskriminasyon sa mga Pilipino sa Hong Kong
+vi|TW|equality|-|người nước ngoài bị phân biệt đối xử ở Đài Loan
+bn|MY|equality|-|মালয়েশিয়ায় বিদেশি শ্রমিকদের সঙ্গে বৈষম্য
+ur|AE|equality|-|دبئی میں غیر ملکی مزدوروں کے ساتھ امتیازی سلوک
+zh|HK|equality|-|香港外傭受到種族歧視
+ko|KR|equality|-|이주노동자 차별
+# Fishing / sea
+vi|TW|fishing|-|tôi làm thuyền viên tàu cá ở Đài Loan
+my|TH|fishing|-|ထိုင်းမှာ ငါးဖမ်းလှေပေါ်မှာ အလုပ်လုပ်တယ်
+km|TH|fishing|-|ខ្ញុំធ្វើការលើទូកនេសាទនៅថៃ
+tl|KR|fishing|-|seaman ako sa barkong pangisda sa Korea
+jv|TW|fishing|-|aku dadi ABK kapal iwak neng Taiwan
+zh|TW|wage|-|漁工在台灣的薪水
+# Farm / plantation
+ne|MY|farm|-|मलेसियामा पाम तेल बगानमा काम गर्छु
+th|IL|farm|-|ทำงานภาคเกษตรที่อิสราเอล
+vi|JP|farm|-|tôi làm nông nghiệp ở Nhật
+km|KR|farm|-|ធ្វើការកសិកម្មនៅកូរ៉េ
+es|CA|farm|-|trabajo en el campo en Canadá
+bn|MY|farm|-|মালয়েশিয়ায় পাম বাগানে কাজ করি
+# Trafficking / forced labour
+ne|MY|trafficking|-|मलेसियामा मानव बेचबिखनमा परें
+bn|MY|trafficking|-|মালয়েশিয়ায় পাচার হয়ে এসেছি
+my|TH|trafficking|-|ထိုင်းမှာ လူကုန်ကူးခံရတယ်
+ar|LB|trafficking|-|تعرضت للاتجار بالبشر في لبنان
+sw|OM|trafficking|-|nimeuzwa Oman, biashara ya binadamu
+tl|AE|trafficking|-|biktima ako ng human trafficking sa Dubai, pinilit magtrabaho
+# Visa / arrest / deportation
+tl|JP|status|-|nag-overstay ako sa Japan, ano ang mangyayari
+ne|MY|status|-|मलेसियामा भिसा सकियो
+ur|SA|status|-|سعودیہ میں اقامہ ختم ہو گیا
+vi|KR|status|-|tôi bị hết hạn visa ở Hàn Quốc
+th|KR|status|-|ผีน้อยที่เกาหลีโดนจับ
+id|MY|status|-|saya pati di Malaysia, permit habis
+# Health / injury / insurance
+tl|HK|health|-|naospital ako, sino ang magbabayad sa Hong Kong
+vi|TW|health|-|tôi bị bệnh ở Đài Loan, bảo hiểm có trả không
+ne|QA|health|-|कतारमा बिरामी भएँ, कम्पनीले उपचार गराएन
+hi|SA|health|-|सऊदी में काम करते समय चोट लगी
+zh|TW|health|-|看護工在台灣生病了 健保
+ar|QA|health|-|تعرضت لإصابة في العمل في قطر
+# Complaints / legal help
+tl|SA|complain|-|saan ako pwedeng magreklamo sa Saudi
+vi|TW|complain|-|tôi muốn khiếu nại ở Đài Loan
+ne|AE|complain|-|दुबईमा उजुरी कहाँ गर्ने
+bn|SA|complain|-|সৌদিতে কোথায় অভিযোগ করব
+ur|AE|complain|-|دبئی میں شکایت کہاں کروں
+zh|HK|complain|-|在香港可以去哪裡投訴
+ar|KW|complain|-|أين أقدم شكوى في الكويت
+# Recruitment fees
+ne|QA|fees|-|कतार जान म्यानपावरले धेरै पैसा लियो
+bn|SA|fees|-|সৌদি যেতে দালালকে অনেক টাকা দিয়েছি
+vi|JP|fees|-|tôi phải trả nhiều tiền cho công ty môi giới để sang Nhật
+my|TH|fees|-|ထိုင်းကို လာဖို့ ပွဲစားကို ပိုက်ဆံ အများကြီး ပေးရတယ်
+tl|HK|fees|-|sobra ang singil ng agency sa Hong Kong
+# Return
+ur|SA|return|-|کفیل exit نہیں دے رہا، وطن جانا ہے سعودیہ
+bn|KW|return|-|কুয়েত থেকে দেশে ফিরতে চাই, মালিক যেতে দিচ্ছে না
+vi|KR|return|-|tôi muốn về nước từ Hàn Quốc
+# Domestic work
+si|KW|domestic|-|කුවේට් වල ගෘහ සේවිකාවක් ලෙස වැඩ කරනවා, මගේ අයිතිවාසිකම් මොනවාද
+am|LB|domestic|-|በሊባኖስ የቤት ሰራተኛ ነኝ መብቴ ምንድን ነው
+tl|HK|domestic|-|domestic helper ako sa HK, ano ang karapatan ko
+# Coverage by labour law
+vi|TW|coverage|-|luật lao động có bảo vệ người giúp việc ở Đài Loan không
+ar|SA|coverage|-|هل يشمل نظام العمل العمالة المنزلية في السعودية

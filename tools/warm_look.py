@@ -298,7 +298,7 @@ FOOT_NEW = """<div class="wm-foot">
 <div><p class="wm-foot-h">Get help</p><ul><li><a href="/legal-clinic/">Prepare a rights communication</a></li><li><a href="/legal-help/">Find free legal help</a></li><li><a href="/rights-checklist/">Know your rights before you go</a></li></ul></div>
 <div><p class="wm-foot-h">Research and data</p><ul><li><a href="/databases/">All databases</a></li><li><a href="/court-decisions/">Court Decisions</a></li><li><a href="/migration-law/">Migration Law Atlas</a></li><li><a href="/publications.html">Publications</a></li></ul></div>
 <div><p class="wm-foot-h">About IMR</p><ul><li><a href="/people.html">People</a></li><li><a href="/support/">Support us</a></li><li><a href="/support/volunteer/">Volunteer</a></li><li><a href="/impact/">Our impact</a></li></ul></div>
-<div><p class="wm-foot-h">Contact</p><p data-noi18n>Jl. Amalia Rubini 35, Sayang<br>Cianjur, Jawa Barat 43213<br>Indonesia</p><p><a href="mailto:secretariat@theimr.org" data-noi18n>secretariat@theimr.org</a></p>@@SOCIAL@@</div>
+<div><p class="wm-foot-h">Contact</p><p data-noi18n>Jl. Amalia Rubini 35, Sayang<br>Cianjur, Jawa Barat 43213<br>Indonesia</p><p data-noi18n>8F, No. 105, Sec. 2, Roosevelt Rd.<br>Da'an Dist., Taipei 106<br>Taiwan</p><p><a href="mailto:secretariat@theimr.org" data-noi18n>secretariat@theimr.org</a></p>@@SOCIAL@@</div>
 </div>
 </div>
 """
@@ -312,7 +312,7 @@ SOCIAL = [
      '<path d="M22 12.06C22 6.5 17.52 2 12 2S2 6.5 2 12.06c0 5 3.66 9.15 8.44 9.94v-7.03H7.9v-2.91h2.54V9.84c0-2.52 1.49-3.91 3.78-3.91 1.1 0 2.24.2 2.24.2v2.47h-1.26c-1.24 0-1.63.78-1.63 1.57v1.89h2.78l-.44 2.91h-2.34V22c4.78-.79 8.43-4.94 8.43-9.94z"/>'),
     ("X", "https://x.com/theimrofficial",
      '<path d="M17.75 3h3.07l-6.71 7.67L22 21h-6.18l-4.84-6.33L5.44 21H2.37l7.18-8.2L2 3h6.34l4.37 5.78zm-1.08 16.18h1.7L7.4 4.73H5.58z"/>'),
-    ("LinkedIn", "https://www.linkedin.com/in/theimrofficial/",
+    ("LinkedIn", "https://www.linkedin.com/company/institute-for-migrant-rights/",
      '<path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1V21h-4v-5.2c0-1.24-.02-2.84-1.73-2.84-1.73 0-2 1.35-2 2.75V21h-4z"/>'),
 ]
 SOCIAL_HTML = '<p class="wm-social">' + "".join(

@@ -397,6 +397,14 @@
   }
 
   /* ---------- one decision ---------- */
+  // Fields filled by the machine-coding pass of 8 Dec 2026 (d.mc): say so, so nobody mistakes them for a person's coding.
+  var MCF = { sector: ["sector", "sektor"], issues: ["issues", "isu"], situations: ["situations", "situasi"], question: ["question", "pertanyaan"], holding: ["holding", "putusan"] };
+  function mcNote(d) {
+    if (!d.mc || !d.mc.length) return "";
+    var en = d.mc.map(function (k) { return (MCF[k] || [k])[0]; }).join(", "), id = d.mc.map(function (k) { return (MCF[k] || [k, k])[1]; }).join(", ");
+    return '<p class="g-note">' + esc(t("Machine-coded, not yet checked by a person: " + en + ". Filled on 8 December 2026 from this entry's own summary or the court's published headnote.",
+      "Dikodekan mesin, belum diperiksa orang: " + id + ". Diisi pada 8 Desember 2026 dari ringkasan entri ini atau kaidah hukum yang diterbitkan pengadilan.")) + "</p>";
+  }
   function detail() {
     var box = $("cd-detail"), d = S.open && byId[S.open];
     if (!d) { box.hidden = true; box.innerHTML = ""; return; }
@@ -407,6 +415,8 @@
         '<p class="cd-pills">' + aipill(t("Unchecked candidate: not yet verified", "Kandidat belum diperiksa: belum diverifikasi"), "s-C") + "</p>" +
         '<div class="cd-warn" style="margin-top:12px"><p>' + esc(t("This is a lead for researchers, not a checked entry. The name, court, year and citation may be wrong, and no summary of the decision has been written yet. Do not rely on it.", "Ini petunjuk untuk peneliti, bukan entri yang sudah diperiksa. Nama, pengadilan, tahun, dan sitasi bisa saja keliru, dan ringkasan putusan belum ditulis. Jangan dijadikan pegangan.")) + "</p></div>" +
         '<h3 class="g-h4">' + esc(t("Topic", "Topik")) + "</h3><p>" + esc(t(d.plain, d.plain_id)) + "</p>" +
+        (d.held ? '<h3 class="g-h4">' + esc(t("What the court decided", "Apa yang diputuskan")) + "</h3><p>" + esc(t(d.held, d.held_id)) + "</p>" : "") +
+        mcNote(d) +
         stdBlock(d) +
         '<h3 class="g-h4">' + esc(t("Where to check", "Tempat memeriksa")) + "</h3><ul>" + d.src.map(function (s) { return '<li><a href="' + esc(s.u) + '" rel="noopener">' + esc(s.t) + "</a></li>"; }).join("") + "</ul>" +
         '<p class="g-note">' + esc(t("Know this case? Send the judgment or a correction to secretariat@theimr.org.", "Mengenal perkara ini? Kirim putusan atau koreksi ke secretariat@theimr.org.")) + "</p>";
@@ -423,6 +433,7 @@
       '<div class="cd-plain"><h3>' + esc(t("In plain language", "Dalam bahasa sederhana")) + "</h3><p>" + esc(t(d.plain, d.plain_id)) + "</p></div>" +
       '<div class="g-grid2"><div><h3 class="g-h4">' + esc(t("Question", "Pertanyaan")) + "</h3><p>" + esc(t(d.q, d.q_id)) + '</p><h3 class="g-h4">' + esc(t("What the court decided", "Apa yang diputuskan")) + "</h3><p>" + esc(t(d.held, d.held_id)) + "</p>" +
       (ID() && d.held && !d.held_id ? '<p class="g-note">Ringkasan putusan ini dalam bahasa Inggris.</p>' : "") +
+      mcNote(d) +
       '<h3 class="g-h4">' + esc(t("Arguments made for the worker side", "Argumen untuk pihak pekerja")) + "</h3><ul>" + argl + "</ul>" +
       ((d.tools || []).length ? '<h3 class="g-h4">' + esc(t("Reasoning tools", "Alat penalaran")) + '</h3><ul>' + d.tools.map(function (k) { var x = toolOf[k]; return x ? "<li><b>" + esc(t(x.en, x.id)) + "</b>: " + esc(t(x.def, x.def_id)) + ' <span class="g-mono">(' + esc(x.ch) + ")</span></li>" : ""; }).join("") + '</ul><p class="g-note" style="margin-top:0">' + esc(t("Coded by rule from the arguments and the wording of the holding, with AI assistance; to be confirmed against the judgment.", "Dikodekan menurut aturan dari argumen dan rumusan putusan, dengan bantuan AI; perlu dikonfirmasi dengan teks putusan.")) + "</p>" : "") +
       (function () { var C = comparators(d); return C.length ? '<h3 class="g-h4">' + esc(t("Comparators from liberal jurisdictions", "Pembanding dari yurisdiksi liberal")) + '</h3><p class="g-note" style="margin-top:0">' + esc(t("The closest decisions on the same question from the European Court of Human Rights and from national courts of liberal democracies such as Canada, the UK, the US, Australia and New Zealand, for comparison.", "Putusan terdekat untuk pertanyaan yang sama dari Mahkamah HAM Eropa dan dari pengadilan nasional negara demokrasi liberal seperti Kanada, Inggris, AS, Australia, dan Selandia Baru, sebagai pembanding.")) + "</p><ul>" + C.map(function (c) { var e = c[1]; return '<li><span class="cd-flab">' + esc(c[0]) + '</span><br><a href="#d/' + esc(e.id) + '" data-open="' + esc(e.id) + '">' + esc(e.name) + "</a> (" + esc(year(e)) + "): " + pill(t(OUT[e.outcome][0], OUT[e.outcome][1]), "o-" + e.outcome) + ' <button type="button" class="cd-link" data-addcmp2="' + esc(d.id) + "|" + esc(e.id) + '">' + esc(t("Compare side by side", "Bandingkan berdampingan")) + "</button></li>"; }).join("") + "</ul>" : ""; })() + "</div>" +

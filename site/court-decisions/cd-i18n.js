@@ -2,6 +2,9 @@
    to window.SITE_I18N is extended at the moment it is assigned, so lang.js itself needs no change. */
 (function () {
   var A = {
+"Counted separately: 3,577 Hong Kong Court of First Instance rulings (mostly non-refoulement leave refusals, 2021 to 2026) are listed on their own page,": "Dihitung terpisah: 3.577 putusan Pengadilan Tingkat Pertama (Court of First Instance) Hong Kong (sebagian besar penolakan izin dalam perkara non-refoulement, 2021 sampai 2026) dicantumkan di halaman tersendiri,",
+"Hong Kong first-instance rulings": "Putusan tingkat pertama Hong Kong",
+". They are not in the numbers, charts or search on this page.": ". Putusan-putusan ini tidak termasuk dalam angka, grafik maupun pencarian di halaman ini.",
 "list of all decisions": "daftar semua putusan",
 "Work in progress: please read with care.": "Masih dalam pengerjaan: harap dibaca dengan hati-hati.",
 "This collection is still being built and checked. Most summaries were prepared from the courts' own summaries, law reports and news coverage, and have not yet been checked line by line against the judgments. Some dates, case numbers and outcomes may be incomplete or wrong; details still to confirm are shown in [square brackets]. Entries marked “Unchecked candidate” are leads for researchers only: they have no summary yet and may contain errors. Do not rely on this page for a case of your own: read the judgment itself, or ask the": "Koleksi ini masih disusun dan diperiksa. Sebagian besar ringkasan disusun dari ringkasan pengadilan, laporan hukum dan berita, dan belum diperiksa baris demi baris dengan teks putusan. Sebagian tanggal, nomor perkara dan hasil mungkin belum lengkap atau keliru; rincian yang masih perlu dipastikan ditulis dalam [kurung siku]. Entri bertanda “Kandidat belum diperiksa” hanya petunjuk bagi peneliti: belum ada ringkasannya dan bisa mengandung kesalahan. Jangan mengandalkan halaman ini untuk perkara anda sendiri: bacalah putusannya, atau tanyakan kepada",
@@ -31,6 +34,8 @@
 "Counts of accepted arguments describe this collection, not litigation as a whole. Courts and claimants choose which cases are brought and reported, so these counts are not success rates.": "Jumlah argumen yang diterima menggambarkan koleksi ini, bukan seluruh perkara. Pengadilan dan penggugat memilih perkara mana yang diajukan dan dilaporkan, jadi angka ini bukan tingkat keberhasilan.",
 "Gulf states and parts of South Asia: few judgments are published in full, so some entries rest on news reports of the decision and say so. They will be checked against official texts where these exist.": "Negara-negara Teluk dan sebagian Asia Selatan: sedikit putusan yang diterbitkan lengkap, sehingga sebagian entri bersandar pada laporan berita tentang putusan dan disebutkan demikian. Entri itu akan diperiksa dengan teks resmi bila tersedia.",
 "Codebook": "Buku kode",
+"Rules for hard cases and worked examples:": "Aturan untuk kasus sulit dan contoh pengerjaan:",
+"IMR Codebook, version 1.1": "Buku Kode IMR, versi 1.1",
 "DATA": "DATA",
 "Downloads and citation": "Unduhan dan sitasi",
 "Cite as: Institute for Migrant Rights (2026), Migration Jurisprudence from the South: Court Decisions, version 0.2, https://theimr.org/court-decisions/. The summaries are ours and the judgments belong to their courts. Links point to official or public copies.": "Kutip sebagai: Institute for Migrant Rights (2026), Pandangan Hukum Migrasi dari Dunia Berkembang: Putusan Pengadilan, versi 0.2, https://theimr.org/court-decisions/. Ringkasan adalah karya kami dan putusan milik pengadilannya. Tautan mengarah ke salinan resmi atau publik.",

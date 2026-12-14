@@ -1,0 +1,16 @@
+# Ask IMR: the new kinds of questions asked in other languages (8 Dec 2026).
+# Format: language | country code expected | topic expected (- = any) | U if the urgent hotline box must show | question
+jv|SA|death|-|bojoku seda neng Arab, piye carane mulih jenazahe
+su|MY|death|-|salaki abdi pupus di Malaysia
+tl|HK|criminal|-|inakusahan ako ng amo ko na nagnakaw sa Hong Kong
+vi|TW|disability|-|tôi bị khuyết tật sau tai nạn lao động ở Đài Loan
+vi|JP|asylum|-|đơn xin tị nạn của tôi ở Nhật Bản bị từ chối
+my|MY|asylum|-|မလေးရှားမှာ ဒုက္ခသည် ဖြစ်တယ်
+ar|LB|asylum|-|أنا لاجئ في لبنان هل يمكنني العمل
+ur|SA|criminal|U|میرے بھائی کو سعودی عرب میں سزائے موت
+bn|MY|death|-|মালয়েশিয়ায় আমার ভাই মারা গেছে
+fa|TR|asylum|-|پناهجو در ترکیه هستم
+so|KE|asylum|-|waxaan ahay qaxooti Kenya
+fr|LB|death|-|mon mari est décédé au Liban
+ru|KR|death|-|мой брат умер в Корее
+es|US|asylum|-|quiero pedir asilo en Estados Unidos

@@ -144,7 +144,7 @@ FEATURE_TAGS = {
     "wage": "wage", "pay": "wage", "hours": "hours", "hrs": "hours", "rest": "hours", "leave": "hours",
     "doc": "passport", "mob": "employer", "fees": "fees", "fee": "fees", "ofee": "fees", "rec": "fees",
     "agen": "fees", "contract": "fees", "ocon": "fees", "con": "fees", "predep": "fees",
-    "union": "union", "org": "union", "ins": "health", "soc": "health", "death": "health",
+    "union": "union", "org": "union", "ins": "health", "soc": "health", "death": ["health", "death"],
     "comp": "complain", "disp": "complain", "insp": "complain", "legalaid": "complain", "redress": "complain",
     "hotline": "complain", "res": "status", "fam": "family", "viol": "violence", "gender": "violence",
     "traffic": "trafficking", "live": "housing", "shelter": "violence", "welfare": "return",
@@ -157,11 +157,14 @@ SITUATION_TAGS = {
     "welfare": "return", "housing": "housing", "union": "union", "passport": "passport",
     "coverage": "coverage", "employer": "employer",
     # issues column
-    "equality": "equality", "expulsion": "status", "detention": "status", "asylum": "status",
-    "recruitment": "fees", "nationality": "status", "status": "status", "family": "family",
+    "equality": "equality", "expulsion": "status", "detention": "status", "asylum": ["status", "asylum"],
+    "recruitment": "fees", "nationality": ["status", "citizen"], "status": "status", "family": "family",
     "children": "family", "mobility": "employer", "abuse": "violence", "violence": "violence",
     "trafficking": "trafficking", "dismissal": "employer", "contract": "fees", "hours": "hours",
-    "exit": "status", "punish": "status", "criminal": "status", "nonrefoulement": "status",
+    "exit": "status", "punish": ["status", "criminal"], "criminal": ["status", "criminal"], "nonrefoulement": ["status", "asylum"],
+    "work permission": "status", "repatriation": "return", "consular": "complain", "debt": "fees", "retaliation": "complain",
+    "study": "status", "pregnancy": "health", "extradition": "criminal", "criminalisation": "criminal", "statusdisc": "asylum",
+    "death": "death",
 }
 WORD_TAGS = [
     ("wage", r"\b(wage|salar|pay|paid|unpaid)"), ("hours", r"\b(hours|rest day|day off|leave)\b"),
@@ -172,11 +175,21 @@ WORD_TAGS = [
     ("family", r"(family|child|spouse)"), ("housing", r"(housing|dormitor|accommodation)"),
     ("domestic", r"(domestic work|domestic employee|household|maid)"),
     ("farm", r"(agricultur|plantation|farm|estate worker|palm)"), ("fishing", r"(fish|seafar|crew|vessel|ship)"),
+    ("asylum", r"(refugee|asylum|refoulement|unhcr|pengungsi|suaka)"),
+    ("citizen", r"(nationality|citizenship|stateless|birth regist|birth certificate|naturali[sz]|kewarganegaraan|akta kelahiran)"),
+    ("criminal", r"(criminal|death penalty|capital punishment|death sentence|narcotic|drug traffick|prosecut|accused|pidana|hukuman mati)"),
+    ("disability", r"(disab|incapacit|invalidity|cacat|disabilitas)"),
+    ("death", r"(death|died|deceased|fatal|funeral|mortal remains|meninggal|kematian|jenazah)"),
+    ("health", r"(social security|pension|maternity|pregnan|heat stress)"), ("family", r"(school|education|child labo)"),
+    ("trafficking", r"(online scam|scam compound|scam cent)"), ("status", r"(work permit|work pass|amnesty)"),
 ]
 
 
 def tags_for(codes=(), text=""):
-    tags = {FEATURE_TAGS.get(c) or SITUATION_TAGS.get(c) for c in codes}
+    tags = set()
+    for c in codes:
+        t = FEATURE_TAGS.get(c) or SITUATION_TAGS.get(c)
+        tags.update(t if isinstance(t, list) else [t])
     low = (text or "").lower()
     for tag, pat in WORD_TAGS:
         if re.search(pat, low):

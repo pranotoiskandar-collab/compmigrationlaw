@@ -154,7 +154,7 @@ SAME_AS = [
     "https://doi.org/10.5281/zenodo.24389324",
     "https://github.com/pranotoiskandar-collab/compmigrationlaw",
     # IMR's official social media accounts (oto, 2026-12-04); also in the footer (tools/warm_look.py SOCIAL).
-    "https://www.linkedin.com/in/theimrofficial/",
+    "https://www.linkedin.com/company/institute-for-migrant-rights/",
     "https://www.instagram.com/theimr.official/",
     "https://x.com/theimrofficial",
     "https://www.facebook.com/profile.php?id=61596901794349",
@@ -186,7 +186,8 @@ for page in [SITE / "index.html", SITE / "contact.html", SITE / "people.html", S
     if '"foundingDate"' not in new and page.name == "index.html" and page.parent == SITE:
         ld = {"@context": "https://schema.org", "@type": "Organization", "name": "Institute for Migrant Rights",
               "alternateName": "IMR", "url": f"{BASE}/", "foundingDate": FOUNDED, "sameAs": SAME_AS,
-              "address": {"@type": "PostalAddress", "addressLocality": "Cianjur", "addressRegion": "Jawa Barat", "addressCountry": "ID"}}
+              "address": [{"@type": "PostalAddress", "addressLocality": "Cianjur", "addressRegion": "Jawa Barat", "addressCountry": "ID"},
+                          {"@type": "PostalAddress", "streetAddress": "8F, No. 105, Sec. 2, Roosevelt Rd., Da'an Dist.", "addressLocality": "Taipei", "postalCode": "106", "addressCountry": "TW"}]}
         new = new.replace("</head>", f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>\n</head>', 1)
     if new != html:
         page.write_text(new, encoding="utf-8")

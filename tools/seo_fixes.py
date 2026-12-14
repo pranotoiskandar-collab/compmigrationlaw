@@ -202,6 +202,37 @@ def fix_title(s):
 
 
 # ------------------------------------------------------------------------ /court-decisions/all/
+def split_section(sec):
+    """A country section bigger than one part (Hong Kong passed 1 MB on 5 Dec 2026) is cut into pieces of
+    at most PART_BYTES. The first piece keeps the heading and its anchor; the others get a heading
+    "<country>, continued" without an id, so each anchor stays unique."""
+    if len(sec.encode("utf-8")) <= PART_BYTES:
+        return [sec]
+    m = re.match(r"(<h2[^>]*>.*?</h2>)\s*(<ul[^>]*>)(.*)(</ul>)(.*)$", sec, re.S)
+    if not m:
+        return [sec]
+    h, ul, body, _, tail = m.groups()
+    items = re.findall(r"<li\b.*?</li>\s*", body, re.S)
+    chunks, cur, size = [], [], 0
+    for x in items:
+        n = len(x.encode("utf-8"))
+        if cur and size + n > PART_BYTES:
+            chunks.append(cur)
+            cur, size = [], 0
+        cur.append(x)
+        size += n
+    if cur:
+        chunks.append(cur)
+    if len(chunks) < 2:
+        return [sec]
+    name = re.sub(r"<span.*?</span>", "", re.match(r"<h2[^>]*>(.*?)</h2>", h, re.S).group(1), flags=re.S).strip()
+    out = []
+    for i, c in enumerate(chunks):
+        head = h if i == 0 else '<h2>%s, continued <span class="g-note">(%d)</span></h2>' % (name, len(c))
+        out.append(head + ul + "".join(c) + "</ul>" + (tail if i == len(chunks) - 1 else ""))
+    return out
+
+
 def split_all():
     page = SITE / "court-decisions" / "all" / "index.html"
     if not page.exists():
@@ -219,6 +250,7 @@ def split_all():
     sections, rest = body[:end], body[end:]
     secs = re.split(r"(?=<h2 )", sections)
     secs = [x for x in secs if x.strip()]
+    secs = [y for x in secs for y in split_section(x)]
     parts, cur, size = [], [], 0
     for x in secs:
         n = len(x.encode("utf-8"))

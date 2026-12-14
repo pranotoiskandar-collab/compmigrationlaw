@@ -21,16 +21,21 @@ a{color:#1E6B4A}
 <body>
 <main id="main">
 <section lang="en">
-<h1>No internet right now</h1>
-<p>This page has not been saved on this phone yet, so it cannot open without a connection. Pages you opened before still work.</p>
+<h1 data-off>No internet right now</h1>
+<h1 data-on data-noi18n hidden>This page cannot open right now</h1>
+<p data-off>This page has not been saved on this device yet, so it cannot open without a connection. Pages you opened before still work.</p>
+<p data-on data-noi18n hidden>Your device seems to be online, but it could not reach theimr.org. Try again in a minute, or try another browser. If it keeps happening, please email us.</p>
 <p><a class="btn" href="/legal-clinic/">Open the Legal Clinic</a><a class="btn alt" href="/rights-checklist/">Rights checklists</a><button type="button" class="btn alt" onclick="location.reload()">Try again</button></p>
 </section>
 <section lang="id">
-<h2>Sedang tidak ada internet</h2>
-<p>Halaman ini belum tersimpan di ponsel ini, sehingga tidak bisa dibuka tanpa sambungan. Halaman yang pernah anda buka sebelumnya tetap bisa dipakai.</p>
+<h2 data-off>Sedang tidak ada internet</h2>
+<h2 data-on hidden>Halaman ini belum bisa dibuka</h2>
+<p data-off>Halaman ini belum tersimpan di perangkat ini, sehingga tidak bisa dibuka tanpa sambungan. Halaman yang pernah anda buka sebelumnya tetap bisa dipakai.</p>
+<p data-on hidden>Perangkat anda tampaknya tersambung ke internet, tetapi tidak dapat menjangkau theimr.org. Silakan coba lagi sebentar lagi, atau gunakan peramban lain. Jika masalah ini terus terjadi, silakan kirim surel kepada kami.</p>
 <p><a class="btn" href="/legal-clinic/?lang=id">Buka Klinik Hukum</a><a class="btn alt" href="/rights-checklist/">Daftar periksa hak</a><button type="button" class="btn alt" onclick="location.reload()">Coba lagi</button></p>
 </section>
 <p class="box">Need help now? / Butuh bantuan sekarang?<br>Email / Surel <a href="mailto:secretariat@theimr.org">secretariat@theimr.org</a></p>
 </main>
+<script>if(navigator.onLine){document.querySelectorAll('[data-off]').forEach(function(e){e.hidden=true});document.querySelectorAll('[data-on]').forEach(function(e){e.hidden=false});document.title='Cannot open · Institute for Migrant Rights'}</script>
 </body>
 </html>
