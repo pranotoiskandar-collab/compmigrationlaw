@@ -110,8 +110,8 @@
   "status": "fail"
  },
  "zm-zambialii-immigration": {
-  "detail": "ok",
-  "since": "2026-11-20",
-  "status": "ok"
+  "detail": "refused (HTTP 403)",
+  "since": "2026-12-14",
+  "status": "fail"
  }
 }
