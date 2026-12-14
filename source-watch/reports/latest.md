@@ -1,13 +1,14 @@
-# Source watch, 2026-12-07
+# Source watch, 2026-12-14
 
-11 of 23 sources read. 3 new item(s) in `source-watch/found/new-2026-12-07.csv`.
+10 of 23 sources read. 4 new item(s) in `source-watch/found/new-2026-12-14.csv`.
 
 ## New items to read and confirm
 
-- **NP · Nepal Law Commission: foreign employment** (Nepal Law Commission): 3 new
-  - https://lawcommission.gov.np/content/13638/science--technology-and-innovation-ordinance--2083/  <https://lawcommission.gov.np/content/13638/science--technology-and-innovation-ordinance--2083/>
-  - https://lawcommission.gov.np/content/13637/nepal-science--technology-and-innovation-wisdom-establishment-ordinance-/  <https://lawcommission.gov.np/content/13637/nepal-science--technology-and-innovation-wisdom-establishment-ordinance-/>
-  - https://lawcommission.gov.np/content/13636/national-forensic-science-laboratory--establishment-and-operation-/  <https://lawcommission.gov.np/content/13636/national-forensic-science-laboratory--establishment-and-operation-/>
+- **NP · Nepal Law Commission: foreign employment** (Nepal Law Commission): 4 new
+  - https://lawcommission.gov.np/content/13641/ordinance--2083-to-amend-some-nepal-acts/                              <https://lawcommission.gov.np/content/13641/ordinance--2083-to-amend-some-nepal-acts/                            >
+  - https://lawcommission.gov.np/content/13646/central-law-library-development-committee--constitution--order-/  <https://lawcommission.gov.np/content/13646/central-law-library-development-committee--constitution--order-/>
+  - https://lawcommission.gov.np/content/13645/ordinance-to-amend-certain2083/  <https://lawcommission.gov.np/content/13645/ordinance-to-amend-certain2083/>
+  - https://lawcommission.gov.np/content/13644/national-enterprise-facilitation-ordinance--2083/  <https://lawcommission.gov.np/content/13644/national-enterprise-facilitation-ordinance--2083/>
 
 ## Work for a person
 
@@ -15,6 +16,7 @@ Sources the watch could not read. Items marked NEW stopped working this week (or
 
 - PH · Supreme Court E-Library, decisions of the month (Supreme Court of the Philippines): checked by hand: the E-Library refuses automated visits (HTTP 403); open the month list and look for overseas-work cases. Check by hand: <https://elibrary.judiciary.gov.ph/>
 - JP · Courts in Japan, recent judgments (Supreme Court of Japan): checked by hand: the judgment search only shows results after scripts run in a browser; search 出入国管理 sorted by date. Check by hand: <https://www.courts.go.jp/hanrei/search1/index.html>
+- NEW ZM · ZambiaLII: judgments on immigration (Judiciary of Zambia): refused (HTTP 403). Check by hand: <https://zambialii.org/>
 - ZA · Home Affairs immigration directives and circulars (Department of Home Affairs): checked by hand: the site refuses connections from GitHub; open the immigration directives page. Check by hand: <http://www.dha.gov.za/>
 - XR · NORMLEX: Domestic Workers Convention (C189) ratifications (International Labour Organization): checked by hand: NORMLEX refuses automated visits (HTTP 403); compare the ratification table with the Atlas. Check by hand: <https://normlex.ilo.org/dyn/nrmlx_en/f?p=NORMLEXPUB:11300:0::NO::P11300_INSTRUMENT_ID:2551460>
 - XR · NORMLEX: Migrant Workers (Supplementary Provisions) Convention (C143) ratifications (International Labour Organization): checked by hand: NORMLEX refuses automated visits (HTTP 403); compare the ratification table with the Atlas. Check by hand: <https://normlex.ilo.org/dyn/nrmlx_en/f?p=NORMLEXPUB:11300:0::NO::P11300_INSTRUMENT_ID:312288>
