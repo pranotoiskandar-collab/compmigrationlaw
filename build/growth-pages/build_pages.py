@@ -133,12 +133,12 @@ def impact(n):
 
     period = fig.get("period")
     use = "".join([
-        stat(fig["visitors"]["value"], tr("people visited the site", "orang mengunjungi situs ini"), tr("Unique visitors, counted without cookies.", "Pengunjung unik, dihitung tanpa kuki.")),
+        stat(fig["visitors"]["value"], tr("pages opened by visitors", "halaman yang dibuka pengunjung"), tr("Page visits, not counting automated (bot) traffic or IMR's own visits from the United Arab Emirates.", "Kunjungan halaman, tanpa lalu lintas otomatis (bot) dan tanpa kunjungan IMR sendiri dari Uni Emirat Arab.")),
         stat(fig["visitor_countries"]["value"], tr("countries they came from", "negara asal pengunjung"), tr("Countries with at least one visit.", "Negara dengan sedikitnya satu kunjungan.")),
-        stat(fig["downloads"]["value"], tr("data downloads", "unduhan data"), tr("CSV, PDF and other files downloaded.", "Berkas CSV, PDF dan lainnya yang diunduh.")),
+        stat(fig["downloads"]["value"], tr("data downloads", "unduhan data"), tr("CSV, PDF and other files downloaded, not counting IMR's own downloads.", "Berkas CSV, PDF dan lainnya yang diunduh, tanpa unduhan IMR sendiri.")),
         stat(fig["ask_questions"]["value"], tr("questions asked to Ask IMR", "pertanyaan kepada Tanya IMR"), tr("Only the country and topic are counted, never the question.", "Hanya negara dan topiknya yang dihitung, bukan pertanyaannya.")),
         stat(fig["clinic_drafts"]["value"], tr("rights communications prepared with the Clinic", "pengaduan hak yang disiapkan bersama Klinik"), tr("Drafts sent to the Clinic for review.", "Draf yang dikirim ke Klinik untuk ditinjau.")),
-        stat(fig["widget_views"]["value"], tr("views of the IMR country box on partner sites", "tayangan kotak negara IMR di situs mitra"), tr("Counted on the box itself.", "Dihitung pada kotak itu sendiri.")),
+        "" if fig["widget_views"]["value"] == 0 else stat(fig["widget_views"]["value"], tr("views of the IMR country box on partner sites", "tayangan kotak negara IMR di situs mitra"), tr("Counted on the box itself.", "Dihitung pada kotak itu sendiri.")),
     ])
     data = "".join([
         stat(n["decisions"], tr("court decisions", "putusan pengadilan"), tr(f"From courts in {n['dec_countries']} countries, and from regional and international bodies.", f"Dari pengadilan di {n['dec_countries']} negara, serta dari badan kawasan dan internasional.")),
@@ -160,6 +160,9 @@ def impact(n):
                        tr("No partner sites are listed yet. Organizations that show the IMR badge or country box will appear here with their permission.", "Belum ada situs mitra yang tercantum. Organisasi yang memasang lencana atau kotak negara IMR akan tampil di sini dengan izin mereka."))
     stories = items(fig["stories"], lambda s: f'<li><b>{esc(s["title"])}</b>. {esc(s["text"])}</li>',
                     tr("Stories will be published only with the written consent of the people involved, and without names or details that could identify them.", "Kisah hanya akan diterbitkan dengan persetujuan tertulis dari orang-orang yang terlibat, tanpa nama atau rincian yang dapat mengenali mereka."))
+    if period and fig.get("period_id"):
+        tr(period, fig["period_id"])
+        tr(f"Who uses it ({period})", f"Siapa yang memakainya ({fig['period_id']})")
     per = f" ({esc(period)})" if period else ""
     m = f"""
 <section class="gp gp-hero"><p class="gp-eb">{tr("Impact", "Dampak")}</p>
@@ -294,8 +297,8 @@ def materials():
 {card("imr-relawan-mahasiswa-hukum-id.pdf", tr("Volunteer brief for law students (Indonesian)", "Panduan relawan untuk mahasiswa hukum (bahasa Indonesia)"), tr("Tasks for Indonesian law students and campus legal clinics.", "Tugas bagi mahasiswa hukum Indonesia dan klinik hukum kampus."), "Bahasa Indonesia")}</div></section>
 <section class="gp-sec" id="field-staff"><p class="gp-num">IV</p><h2>{tr("Handbook for field staff", "Buku saku untuk pendamping lapangan")}</h2>
 <p>{tr("A step-by-step handbook for people who meet migrant workers and their families face to face and are not lawyers: how to use the IMR databases to find help, explain the law in plain words and refer people on, with five worked cases. A5, to print as a booklet or read on a phone.", "Panduan langkah demi langkah bagi orang yang bertemu langsung dengan pekerja migran dan keluarganya dan bukan ahli hukum: cara memakai basis data IMR untuk mencari bantuan, menjelaskan hukum dengan bahasa sederhana, dan merujuk orang, dengan lima contoh kasus. Ukuran A5, untuk dicetak sebagai buklet atau dibaca di ponsel.")}</p>
-<div class="gp-grid">{card("imr-buku-saku-pendamping-lapangan.pdf", tr("Field staff handbook (Indonesian)", "Buku saku pendamping lapangan (bahasa Indonesia)"), tr("Buku saku pendamping lapangan: 24 pages, A5.", "24 halaman, A5."), "Bahasa Indonesia").replace("</div>", "<a class=\"gp-btn ghost\" href=\"/field-guide/id/\">" + tr("Read on the web", "Baca di web") + "</a></div>")}
-{card("imr-field-staff-handbook.pdf", tr("Field staff handbook (English)", "Buku saku pendamping lapangan (bahasa Inggris)"), tr("The same handbook in English: 23 pages, A5.", "Buku saku yang sama dalam bahasa Inggris: 23 halaman, A5."), "English").replace("</div>", "<a class=\"gp-btn ghost\" href=\"/field-guide/\">" + tr("Read on the web", "Baca di web") + "</a></div>")}</div></section>
+<div class="gp-grid">{card("imr-buku-saku-pendamping-lapangan.pdf", tr("Field staff handbook (Indonesian)", "Buku saku pendamping lapangan (bahasa Indonesia)"), tr("Buku saku pendamping lapangan: 27 pages, A5.", "27 halaman, A5."), "Bahasa Indonesia").replace("</div>", "<a class=\"gp-btn ghost\" href=\"/field-guide/id/\">" + tr("Read on the web", "Baca di web") + "</a></div>")}
+{card("imr-field-staff-handbook.pdf", tr("Field staff handbook (English)", "Buku saku pendamping lapangan (bahasa Inggris)"), tr("The same handbook in English: 26 pages, A5.", "Buku saku yang sama dalam bahasa Inggris: 26 halaman, A5."), "English").replace("</div>", "<a class=\"gp-btn ghost\" href=\"/field-guide/\">" + tr("Read on the web", "Baca di web") + "</a></div>")}</div></section>
 <section class="gp-sec" id="teaching"><p class="gp-num">V</p><h2>{tr("Teaching packs", "Bahan ajar")}</h2>{packs_html}</section>
 <section class="gp-sec" id="badge"><p class="gp-num">VI</p><h2>{tr("Partner badge", "Lencana mitra")}</h2>
 <p>{tr("If you use IMR data on your site, show the badge with a link to theimr.org.", "Jika anda memakai data IMR di situs anda, pasanglah lencananya dengan tautan ke theimr.org.")}</p>

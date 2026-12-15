@@ -1,11 +1,11 @@
 RAW = {
-"ID": """exit|0|Placement of domestic workers with individual employers in 19 Middle East countries suspended since 2015; a one-channel pilot to Saudi Arabia from 2022.|Kepmenaker 260/2015
+"ID": """exit|0|Placement of domestic workers with individual employers in 19 Middle East countries has been halted since 2015 (Decision 260/2015, still in force). The one-channel pilot to Saudi Arabia (Decision 291/2018) was revoked on 20 January 2026 (Decision 8/2026).|Kepmenaker 260/2015; Kepmenaker 8/2026
 ocon|2|Employment contract signed before departure in front of the placement agency.|Law 18/2017 art. 13
-ofee|2|Zero placement costs for 10 occupations, including domestic workers.|Law 18/2017 art. 30; BP2MI Regulation 9/2020
-pdo|2|Mandatory final pre-departure orientation.|Law 18/2017 art. 41
-wel|2|Compulsory social security through BPJS Ketenagakerjaan.|Permenaker 4/2023
+ofee|1|Workers may not be charged placement costs (Law 18/2017 Art. 30(1)), but since August 2025 KP2MI Regulation 17/2025 lets listed exceptions shift some costs to workers (Art. 3) and lets the Minister set caps (Art. 6). Coded 1, as in the Countries of Origin database.|Law 18/2017 art. 30; KP2MI Regulation 17/2025
+pdo|2|Pre-departure orientation (OPP) is compulsory and, under the general ban on placement costs, free to the worker.|Govt Reg. 59/2021 arts. 1(11), 86(3)(k); Law 18/2017 art. 30(1)
+wel|2|Compulsory social security through BPJS Ketenagakerjaan.|Law 18/2017 art. 29; KP2MI Regulation 9/2026
 att|2|Labor attachés and embassy shelters in main destinations.|
-home|1|Ministerial regulation only; the Domestic Workers Protection Bill is pending.|Permenaker 2/2015
+home|2|Law 2/2026 on the Protection of Domestic Workers, in force since 30 April 2026.|UU 2/2026 (State Gazette 2026 No. 47)
 bil|2|Malaysia MoU 2022; Saudi Arabia agreement 2014.|""",
 "PH": """exit|1|Minimum age 23 for household service workers; destination bans imposed from time to time.|POEA Governing Board Resolution 2006
 ocon|2|Standard contract verified by the migrant workers office before deployment.|RA 11641; DMW rules
