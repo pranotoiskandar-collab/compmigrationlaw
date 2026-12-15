@@ -8,8 +8,9 @@
       - its laws in IMR's collection that fit the problem (with the official link);
       - what courts there have decided in similar cases (plain summaries, with the outcome);
       - three ideas that decide most cases: which state answers for it, using remedies at home first, time limits.
-   2. Two ways to send: a simple way (name, how to reach you, the story by voice or in writing; an IMR Clinic
-      officer prepares the draft with the person) or the full draft (the existing drafting tool).
+   2. Two ways to send: a simple way (name, the story by voice or in writing, contact optional; the page says
+      plainly that IMR reads cases when it can and promises no contact or draft: Pranoto, 15 Dec 2026) or the
+      full draft (the existing drafting tool).
       The simple way posts to the same Netlify form as the full draft ("clinic-intake"), so nothing changes
       on Netlify. Nothing is sent until the person presses Send.
 
@@ -226,15 +227,15 @@
     var canRec = !!(navigator.mediaDevices && window.MediaRecorder);
     w.innerHTML = '<h3 class="lw-h">' + H('Two ways to send your case', 'Dua cara mengirim kasus anda') + '</h3>' +
       '<div class="sw-row">' +
-      '<button type="button" class="sw-opt" id="sw-simple"><b>' + H('The simple way', 'Cara sederhana') + '</b><span>' + H('About 5 minutes. Tell us your story by voice or in writing, and how to reach you. An IMR Clinic officer contacts you and prepares the draft with you.', 'Sekitar 5 menit. Ceritakan kejadiannya dengan suara atau tulisan, dan cara menghubungi anda. Petugas Klinik IMR akan menghubungi anda dan menyusun draf bersama anda.') + '</span></button>' +
+      '<button type="button" class="sw-opt" id="sw-simple"><b>' + H('The simple way', 'Cara sederhana') + '</b><span>' + H('About 5 minutes. Tell us your story by voice or in writing. IMR is a small team: we read every case when we can, and it helps us understand what workers face. We cannot promise to contact you or to prepare a draft.', 'Sekitar 5 menit. Ceritakan kejadiannya dengan suara atau tulisan. IMR adalah tim kecil: kami membaca setiap kasus jika kami sempat, dan kasus itu membantu kami memahami apa yang dihadapi pekerja. Kami tidak dapat menjanjikan akan menghubungi anda atau menyusun draf.') + '</span></button>' +
       '<button type="button" class="sw-opt" id="sw-full"><b>' + H('Write the full draft yourself', 'Tulis sendiri draf lengkapnya') + '</b><span>' + H('About 30 minutes. For a lawyer, an NGO or anyone who wants to prepare the whole communication. You can download it, or send it to IMR to check.', 'Sekitar 30 menit. Untuk pengacara, LSM, atau siapa pun yang ingin menyiapkan seluruh komunikasi. Anda dapat mengunduhnya, atau mengirimnya ke IMR untuk diperiksa.') + '</span></button></div>' +
       '<form id="sw-form" class="sw-form" novalidate' + (keep ? '' : ' hidden') + '>' +
       '<label>' + H('Your name', 'Nama anda') + ' <input id="sw-name" autocomplete="name" required></label>' +
-      '<label>' + H('How can we reach you? Email, or a phone number with WhatsApp', 'Bagaimana kami dapat menghubungi anda? Email, atau nomor telepon dengan WhatsApp') + ' <input id="sw-contact" required></label>' +
+      '<label>' + H('If we are able to help, how can we reach you? Email, or a phone number with WhatsApp', 'Jika kami dapat membantu, bagaimana kami dapat menghubungi anda? Email, atau nomor telepon dengan WhatsApp') + ' <span class="opt-l">' + H('(optional)', '(tidak wajib)') + '</span><input id="sw-contact"></label>' +
       '<label>' + H('Are you the person this happened to?', 'Apakah anda orang yang mengalami kejadian ini?') + ' <select id="sw-who"><option value="self">' + H('Yes', 'Ya') + '</option><option value="other">' + H('No, I am helping them (family, friend, field staff)', 'Bukan, saya membantunya (keluarga, teman, pendamping lapangan)') + '</option></select></label>' +
       (canRec ? '<div class="voice"><p><b>' + H('Speak instead of writing.', 'Anda dapat berbicara, tidak perlu menulis.') + '</b> ' + H('Press the button and tell us what happened, in your own language. Up to 5 minutes.', 'Tekan tombolnya dan ceritakan apa yang terjadi, dalam bahasa anda sendiri. Paling lama 5 menit.') + '</p><div class="vrow"><button type="button" class="rec" id="sw-rec"><span class="dot" aria-hidden="true"></span><span id="sw-rectext">' + (VOICE ? H('Record again', 'Rekam ulang') : H('Record my story', 'Rekam cerita saya')) + '</span></button><span id="sw-time"></span></div>' + (VOICE ? '<p class="small" id="sw-have">' + H('Your recording is ready to send.', 'Rekaman anda siap dikirim.') + '</p>' : '') + '</div>' : '') +
       '<label>' + H('What happened? Short is fine: when, where, who, and what you want now.', 'Apa yang terjadi? Singkat saja cukup: kapan, di mana, siapa, dan apa yang anda inginkan sekarang.') + ' <textarea id="sw-story" rows="5"></textarea></label>' +
-      '<p class="small">' + H('Keep your documents (passport copy, contract, payslips, messages, any decision). The officer will ask for what is needed.', 'Simpan dokumen anda (salinan paspor, kontrak, slip gaji, pesan, putusan apa pun). Petugas akan meminta yang diperlukan.') + '</p>' +
+      '<p class="small">' + H('Keep your documents (passport copy, contract, payslips, messages, any decision). If you are in danger now, call the police or your embassy first; this form is not an emergency service. ', 'Simpan dokumen anda (salinan paspor, kontrak, slip gaji, pesan, putusan apa pun). Jika anda dalam bahaya sekarang, hubungi polisi atau kedutaan lebih dulu; formulir ini bukan layanan darurat. ') + ' <a href="/legal-help/' + (CC ? '?country=' + esc(CC) : '') + '">' + H('Find free legal help →', 'Cari bantuan hukum gratis →') + '</a></p>' +
       '<label class="chk"><input type="checkbox" id="sw-ok"> ' + H('Send this to the IMR Legal Clinic. The Clinic may keep it to assess the case and will not share it without my permission.', 'Kirim ini ke Klinik Hukum IMR. Klinik boleh menyimpannya untuk menilai kasus ini dan tidak akan membagikannya tanpa izin saya.') + '</label>' +
       '<p class="sendfail" id="sw-err" hidden></p>' +
       '<div class="navrow"><button type="submit" class="b1" id="sw-send">' + H('Send to the Clinic', 'Kirim ke Klinik') + '</button></div></form>';
@@ -261,26 +262,27 @@
     if (e.target.id !== 'sw-form') return;
     e.preventDefault();
     var name = $('#sw-name').value.trim(), contact = $('#sw-contact').value.trim(), story = $('#sw-story').value.trim();
-    if (!name || !contact) { err(H('Please write your name and how we can reach you.', 'Mohon tulis nama anda dan cara kami dapat menghubungi anda.')); return; }
+    if (!name) { err(H('Please write your name.', 'Mohon tulis nama anda.')); return; }
     if (!story && !VOICE) { err(H('Please record or write what happened.', 'Mohon rekam atau tulis apa yang terjadi.')); return; }
     if (!$('#sw-ok').checked) { err(H('Please tick the box to agree to send it.', 'Mohon centang kotak persetujuan untuk mengirimnya.')); return; }
     var REF = newRef(), who = $('#sw-who').value === 'self' ? 'The person affected' : 'Someone helping the person affected';
-    var draft = 'SIMPLE WAY: the person asked an IMR Clinic officer to prepare the draft with them.\nReference: ' + REF +
+    var draft = 'SIMPLE WAY: story only. The page told the person that IMR reads cases when it can and does not promise contact or a draft.\nReference: ' + REF +
       '\nState responsible: ' + (stateName() || 'not given') + '\nSent by: ' + who + '\nName: ' + name + '\nContact: ' + contact +
       '\nPage language: ' + (document.documentElement.lang || 'en') + '\nVoice message: ' + (VOICE ? 'yes (attached)' : 'no') +
       '\n\nWhat happened, in their own words:\n' + (story || '(see voice message)') + '\n\nAnswers to the eight questions:\n' + (($('#answers') || {}).value || '');
     var fd = new FormData();
     [['form-name', 'clinic-intake'], ['reference', REF], ['answers', ($('#answers') || {}).value || ''], ['suggested_mechanisms', ($('#suggested') || {}).value || ''],
-      ['draft', draft], ['language', document.documentElement.lang || 'en'], ['author_name', name], ['contact', contact], ['facts', story],
-      ['mechanism', 'Simple way: IMR Clinic officer to choose with the person'], ['consent', 'yes']].forEach(function (p) { fd.append(p[0], p[1]); });
+      ['draft', draft], ['language', document.documentElement.lang || 'en'], ['author_name', name], ['contact', contact || 'not given'], ['facts', story],
+      ['mechanism', 'Simple way: story only, no draft requested'], ['consent', 'yes']].forEach(function (p) { fd.append(p[0], p[1]); });
     if (VOICE) fd.append('voice_message', new File([VOICE], REF + '-voice.' + ((VOICE.type.split('/')[1] || 'webm').split(';')[0]), {type: VOICE.type}));
     var btn = $('#sw-send'); btn.disabled = true; btn.textContent = H('Sending…', 'Mengirim…');
     function again() { btn.disabled = false; btn.textContent = H('Send to the Clinic', 'Kirim ke Klinik'); }
     function keep() { again(); if (window.IMROutbox) window.IMROutbox.queue(REF, fd).catch(function () { fail(); }); else fail(); }
     function fail() { again(); err(H('It could not be sent just now. Please try again, or email your story to secretariat@theimr.org with the reference ' + REF + '.', 'Belum dapat dikirim. Silakan coba lagi, atau kirim cerita anda lewat email ke secretariat@theimr.org dengan nomor referensi ' + REF + '.')); }
+    function done(ref) { VOICE = null; var f = $('#sw-form'); f.innerHTML = '<p><b>' + H('Sent. Thank you.', 'Terkirim. Terima kasih.') + '</b> ' + H('Your reference: ', 'Nomor referensi anda: ') + '<b>' + esc(ref) + '</b>.</p><p>' + H('IMR reads every case when it can. We cannot promise a reply. If you want to take the case further yourself, use "Write the full draft yourself" above, or contact a legal help organisation.', 'IMR membaca setiap kasus jika sempat. Kami tidak dapat menjanjikan balasan. Jika anda ingin membawa kasus ini lebih jauh sendiri, pakai "Tulis sendiri draf lengkapnya" di atas, atau hubungi organisasi bantuan hukum.') + ' <a href="/legal-help/">' + H('Find free legal help →', 'Cari bantuan hukum gratis →') + '</a></p>'; f.scrollIntoView({block: 'center'}); }
     if (navigator.onLine === false) { keep(); return; }
     fetch('/', {method: 'POST', body: fd})
-      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); location.href = '/legal-clinic/thanks.html?ref=' + encodeURIComponent(REF); })
+      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); done(REF); })
       .catch(function (x) { if (!/^HTTP /.test(x && x.message)) keep(); else fail(); });
   });
 
