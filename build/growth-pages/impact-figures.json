@@ -1,16 +1,49 @@
 {
   "_read_me": "Figures for /impact/. Leave a value null until it has been counted; the page then shows 'Being collected' instead of a number. Never estimate. After editing, run: python3 build/growth-pages/build_pages.py",
-  "period": null,
-  "visitors": {"value": null, "source": "GoatCounter (theimr.goatcounter.com), unique visitors in the period"},
-  "visitor_countries": {"value": null, "source": "GoatCounter, countries with at least one visit in the period"},
-  "downloads": {"value": null, "source": "GoatCounter events starting with event/download"},
-  "ask_questions": {"value": null, "source": "GoatCounter events starting with event/ask (country and topic only; the questions themselves are never stored)"},
-  "clinic_drafts": {"value": null, "source": "Rights communications prepared with the Legal Clinic tool and sent to the Clinic (Clinic log)"},
-  "widget_views": {"value": null, "source": "GoatCounter page views of /embed/country/"},
+  "period": "15 November to 14 December 2026",
+  "visitors": {
+    "value": 1410,
+    "source": "GoatCounter, 15 Nov-14 Dec 2026 (dashboard UTC+4), read 15 Dec 2026. Page visits (event/ paths excluded): 6,817 all visits - 3,449 event visits = 3,368; minus 355 /report visits (form-spam bots), minus 1,456 /court-decisions/d/ page visits on 5-6 Dec (automated burst), minus 147 remaining visits from the United Arab Emirates (IMR's own use) = 1,410."
+  },
+  "visitor_countries": {
+    "value": null,
+    "source": "GoatCounter, countries with at least one visit in the period",
+    "note_2026_12_15": "Left null: the dashboard can't separate countries of people from countries of the bot traffic."
+  },
+  "downloads": {
+    "value": 16,
+    "source": "GoatCounter events starting with event/download, 15 Nov-14 Dec 2026: 19, minus 3 from the United Arab Emirates (IMR's own use) = 16."
+  },
+  "ask_questions": {
+    "value": null,
+    "source": "GoatCounter events starting with event/ask (country and topic only; the questions themselves are never stored)",
+    "note_2026_12_15": "Left null: all 22 event/ask hits in 15 Nov-14 Dec came from Taiwan during IMR's own testing of Ask IMR; count again after Dec."
+  },
+  "clinic_drafts": {
+    "value": null,
+    "source": "Rights communications prepared with the Legal Clinic tool and sent to the Clinic (Clinic log)"
+  },
+  "widget_views": {
+    "value": 0,
+    "source": "GoatCounter page views of /embed/country/: none in 15 Nov-14 Dec 2026."
+  },
   "citations": [],
-  "_citations_example": {"title": "Author, Title, Journal or report, year", "url": "https://...", "type": "scholarship | policy | media | court"},
+  "_citations_example": {
+    "title": "Author, Title, Journal or report, year",
+    "url": "https://...",
+    "type": "scholarship | policy | media | court"
+  },
   "partners": [],
-  "_partners_example": {"name": "Organization name", "url": "https://...", "uses": "badge | widget | data"},
+  "_partners_example": {
+    "name": "Organization name",
+    "url": "https://...",
+    "uses": "badge | widget | data"
+  },
   "stories": [],
-  "_stories_example": {"title": "Short title", "text": "Two or three sentences, anonymized, published with written consent", "consent": "date consent was given"}
+  "_stories_example": {
+    "title": "Short title",
+    "text": "Two or three sentences, anonymized, published with written consent",
+    "consent": "date consent was given"
+  },
+  "period_id": "15 November sampai 14 Desember 2026"
 }
