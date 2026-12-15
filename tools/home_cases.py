@@ -196,7 +196,7 @@ def build():
         f'<div class="hc-tiers"><div><b>{fmt(tiers["national"], "en")}</b><span>{t["nat"]}</span></div>'
         f'<div><b>{fmt(tiers["regional"], "en")}</b><span>{t["reg"]}</span></div>'
         f'<div><b>{fmt(tiers["international"], "en")}</b><span>{t["int"]}</span></div></div>'
-        f'<div class="hc-bar" aria-hidden="true">{bar}</div>'
+        f'<div class="hc-bar" aria-hidden="true" data-noi18n>{bar}</div>'
         f'<p class="hc-legend"><span>{E(t["coded"])}</span> '
         f'<span style="--c:#1E6B4A">{t["won"]}</span> <b data-noi18n>{out["won"]}</b> · '
         f'<span style="--c:#172D24">{t["lost"]}</span> <b data-noi18n>{out["lost"]}</b> · '
