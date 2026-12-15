@@ -104,8 +104,6 @@ window.LEGAL_HELP = {
     { c: "TW", t: "gov", n: "Foreign Worker Consultation Service Centers (city and county labor bureaus)", city: "All of Taiwan", city_id: "Seluruh Taiwan", lat: 25.04, lng: 121.52, tel: [], hours: "Office hours", hours_id: "Jam kerja kantor", web: "https://fw.wda.gov.tw/wda-employer/home/consultation",
       d: "Free advice and mediation for migrant workers at the labor bureau of the city or county where you work. Ask your local labor bureau for its center.", d_id: "Konsultasi dan mediasi gratis bagi pekerja migran di dinas tenaga kerja kota atau kabupaten tempat anda bekerja. Tanyakan pusat layanan di dinas tenaga kerja setempat.", src: "mol.gov.tw", checked: "2026-10-30" },
 
-    { c: "TW", t: "gov", n: "1955 Foreign Worker Hotline (Ministry of Labor)", city: "All of Taiwan", city_id: "Seluruh Taiwan", lat: 25.06, lng: 121.53, tel: ["1955"], hours: "24 hours, every day", hours_id: "24 jam, setiap hari", web: "https://fw.wda.gov.tw/wda-employer/home/lazypg/index",
-      d: "Free call from any phone in Taiwan, day and night. Advice and complaints about pay, contracts, brokers and abuse, in Indonesian, Vietnamese, Thai, English and Chinese.", d_id: "Telepon gratis dari ponsel atau telepon mana pun di Taiwan, siang dan malam. Konsultasi dan pengaduan tentang upah, kontrak, agensi dan kekerasan, dalam bahasa Indonesia, Vietnam, Thai, Inggris dan Mandarin.", src: "fw.wda.gov.tw (Workforce Development Agency, 1955 page)", checked: "2026-12-15" },
 
     // Japan
     { c: "JP", t: "legal", n: "Houterasu (Japan Legal Support Center): multilingual line", city: "All of Japan", city_id: "Seluruh Jepang", lat: 35.68, lng: 139.76, tel: ["0570-078377"], web: "https://www.houterasu.or.jp/",
