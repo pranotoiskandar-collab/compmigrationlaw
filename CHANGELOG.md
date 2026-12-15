@@ -37,6 +37,7 @@ Counts are taken from main at commit 01643f2e (14 December 2026). New rows were 
 - New: Migration policies (109 policies, kept apart from the law files) and International standards tags (73 standards; tags on decisions and laws).
 - Unchanged: farmworker view 106 norms; Migrant Domestic Workers 115 instruments in 44 jurisdictions; ratifications 895 records for 17 instruments in 187 countries.
 - Documents refreshed to these counts on 15 December 2026: annual report (EN/ID), data paper figures and texts, outreach materials.
+- Added in the 15 December 15:00 batch (PR #229), after the documents were refreshed: 80 decisions (12,660 in all, still 122 countries), 219 national laws (1,185 from 84 states), 19 Gulf domestic laws (696), 1 migration policy (110). The release archive holds these rows; the documents quote the 01643f2e counts until the 1 January 2027 refresh.
 
 ## v2026.12 (2 December 2026)
 
