@@ -32,7 +32,14 @@ NAMES = {"ZA": "South Africa", "KE": "Kenya", "UG": "Uganda", "GH": "Ghana", "NG
          # South Asia, 2026-12-04
          "BT": "Bhutan", "MV": "Maldives", "AF": "Afghanistan",
          # Middle East, 2026-12-13
-         "PS": "Palestine", "SY": "Syria", "YE": "Yemen"}
+         "PS": "Palestine", "SY": "Syria", "YE": "Yemen",
+         # Africa: countries listed earlier without a name, and the ILO NATLEX round of 2026-12-15
+         "BW": "Botswana", "ET": "Ethiopia", "LR": "Liberia", "ML": "Mali", "MU": "Mauritius", "RW": "Rwanda",
+         "SC": "Seychelles", "SL": "Sierra Leone", "SN": "Senegal", "CI": "Côte d'Ivoire", "BJ": "Benin",
+         "BF": "Burkina Faso", "CM": "Cameroon", "NE": "Niger", "TG": "Togo", "GA": "Gabon", "CG": "Republic of the Congo",
+         "CD": "Democratic Republic of the Congo", "MG": "Madagascar", "TD": "Chad", "GN": "Guinea", "MR": "Mauritania",
+         "DJ": "Djibouti", "BI": "Burundi", "KM": "Comoros", "MZ": "Mozambique", "AO": "Angola", "CV": "Cabo Verde",
+         "ER": "Eritrea", "SO": "Somalia", "SS": "South Sudan", "SD": "Sudan", "GM": "Gambia"}
 REG = OrderedDict([("africa", ("Africa", "Afrika")), ("mideast", ("Middle East and North Africa (outside the Gulf States)", "Timur Tengah dan Afrika Utara (di luar Negara-Negara Teluk)")),
                    ("asia", ("Asia (outside the East Asia and Southeast Asia pages)", "Asia (di luar halaman Asia Timur dan Asia Tenggara)")),
                    ("pacific", ("Pacific, with Australia and New Zealand", "Pasifik, dengan Australia dan Selandia Baru")),
