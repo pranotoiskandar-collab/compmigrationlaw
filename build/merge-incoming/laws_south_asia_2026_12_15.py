@@ -2,12 +2,12 @@
 
 Usage: python3 build/merge-incoming/laws_south_asia_2026_12_15.py SITE   then national_laws_page.py
 Idempotent: rows already in a table (same link, or same country and title) are not added twice.
-Reads data/countries-of-origin/incoming/laws-south-asia-2026-12-15.csv.
+Reads data/countries-of-origin/incoming/laws-south-asia-2026-12-15.csv (or the file named by LAWS_IN; the second batch of 15 Dec is laws-south-asia-2026-12-15b.csv).
 IN, BD, PK, NP, LK -> countries of origin (laws-policies.csv + oc-data.js); BT, MV, AF -> national-laws.csv.
 ILO NATLEX records (source_tier "UN-hosted ...") get link type "un"; official guidance gets "guidance".
 Every new row says it was added on 2026-12-15 and is unverified. Descriptive only: no scores or rankings.
 """
-import csv, json, re, sys
+import csv, json, os, re, sys
 from collections import Counter
 from pathlib import Path
 
@@ -55,7 +55,7 @@ TYPE = {"act": "statute", "ordinance": "statute", "rules": "regulation", "regula
         "policy": "policy", "guidance": "guidance", "procedure": "regulation", "draft": "draft"}
 INC = D / "countries-of-origin/incoming"
 GENERIC = {"https://documents.gov.lk/web/acts"}
-NEW = rows(INC / "laws-south-asia-2026-12-15.csv")
+NEW = rows(INC / os.environ.get("LAWS_IN", "laws-south-asia-2026-12-15.csv"))
 
 
 def kind(r):
