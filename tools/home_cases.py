@@ -162,7 +162,9 @@ def build():
            f'<title id="hc-t">World map: court decisions in the database by country</title>'
            f'<path class="hc-land" d="{d}"/><g class="hc-dots">{"".join(circles)}</g>'
            f'<g class="hc-lab" data-noi18n>{lab_svg}</g></svg>')
-    countries = len(by_c)
+    # Regional and international bodies have codes starting with X (XA, XM ...): not countries.
+    # Same rule as tools/publish/15_live_counts.py, so every page gives the same number.
+    countries = len([c for c in by_c if len(c) == 2 and not c.startswith('X')])
     coded = out['won'] + out['lost'] + out['advisory']
     T = {  # English -> Indonesian; numbers are filled in for both
         'cap': (f'{fmt(n, "en")} court decisions on migrant workers, from {countries} countries',
