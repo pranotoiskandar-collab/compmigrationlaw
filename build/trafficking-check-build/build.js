@@ -32,9 +32,9 @@ for (const k of Object.keys(TC.DEST)) {
     o.tr.c189 = [not.includes('C189') ? 'n' : 'p', ''];
     o.tr.p29 = [/ratified|in force/.test(g.p29 || '') ? 'p' : 'n', yr(g.p29)];
     o.tr.icrmw = ['n', ''];
-    o.tr.palermo = [TC.PAL_EXTRA[k] || '?', '', 1];
+    o.tr.palermo = TC.PAL_EXTRA[k] ? [TC.PAL_EXTRA[k][0], TC.PAL_EXTRA[k][1], 1] : ['?', '', 1];
   }
-  if (k === 'BN' && TC.PAL_EXTRA.BN && o.tr.palermo[0] === '?') o.tr.palermo = [TC.PAL_EXTRA.BN, '', 1];
+  if (k === 'BN' && TC.PAL_EXTRA.BN && o.tr.palermo[0] === '?') o.tr.palermo = [TC.PAL_EXTRA.BN[0], TC.PAL_EXTRA.BN[1], 1];
   const L = [...(EA.laws || []), ...(SEA.laws || []), ...(GCC.laws || [])].filter(l => l.s === k && /traffick|domestic work/i.test(l.topic + ' ' + l.title));
   o.laws = L.map(l => ({ t: l.title, no: l.no || '', y: l.year, am: l.amended || '', u: l.url || '', topic: l.topic }));
   const st2 = [...EA.states, ...SEA.states].find(s => s.k === k);
