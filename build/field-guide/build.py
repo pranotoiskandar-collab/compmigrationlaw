@@ -181,6 +181,18 @@ def web_html(lang, asset='/field-guide/assets'):
             f'<link rel="icon" href="/favicon.svg" type="image/svg+xml">'
             f'<meta property="og:title" content="{m["title"]}"><meta property="og:description" content="{m["desc"]}">'
             f'<style>{css}</style></head>')
+    # The handbook has its own page for each language, so the site's EN | ID choice opens the other page
+    # instead of translating this one: ?lang= or a saved Indonesian choice on the English page, a tap on
+    # the site's language switch, or a tap on this page's own link (which also saves the choice).
+    swap = ('<script>(function(){var L="%s",O="%s",K="imr-lang";'
+            'function go(l){try{localStorage.setItem(K,l)}catch(e){}if(l!==L)location.replace(l==="id"?"/field-guide/id/":"/field-guide/")}'
+            'var q=new URLSearchParams(location.search).get("lang"),s=null;try{s=localStorage.getItem(K)}catch(e){}'
+            'if(q==="en"||q==="id"){if(q!==L)go(q)}else if(L==="en"&&s==="id")location.replace("/field-guide/id/");'
+            'document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-sl]");'
+            'if(b&&(b.dataset.sl==="en"||b.dataset.sl==="id")){e.preventDefault();e.stopPropagation();go(b.dataset.sl);return}'
+            'var a=e.target.closest&&e.target.closest("a[hreflang]");if(a&&a.getAttribute("hreflang")===O){try{localStorage.setItem(K,O)}catch(x){}}},true)'
+            '})();</script>') % (lang, m['other'])
+    head = head.replace('</head>', swap + '</head>', 1)
     return f'{head}<body data-noi18n data-imr-lang-fixed="{lang}"><main data-pagefind-body lang="{lang}">{top}{body}</main></body></html>'
 
 
