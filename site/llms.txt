@@ -40,7 +40,7 @@ Summaries are for research and advocacy, not legal advice. Cite the dataset name
 ## Browse by country, topic and corridor
 - [Countries](https://theimr.org/countries/): one page per country (66) with court decisions, laws, treaty status, corridors and free legal help. Indonesian: https://theimr.org/id/negara/
 - [Topics](https://theimr.org/topics/): court decisions by problem (18 topics), e.g. unpaid wages, recruitment fees, passport confiscation, detention and deportation. Indonesian: https://theimr.org/id/topik/
-- [Migration corridors](https://theimr.org/corridors/): 62 origin–destination pages, e.g. [Indonesian workers in Malaysia](https://theimr.org/corridors/indonesia-to-malaysia/). Indonesian: https://theimr.org/id/koridor/
+- [Migration corridors](https://theimr.org/corridors/): 75 origin–destination pages, e.g. [Indonesian workers in Malaysia](https://theimr.org/corridors/indonesia-to-malaysia/). Indonesian: https://theimr.org/id/koridor/
 - [Unpaid wages](https://theimr.org/topics/unpaid-wages/)
 - [Passport kept by the employer](https://theimr.org/topics/passport-confiscation/)
 - [Changing employer](https://theimr.org/topics/changing-employer/)
