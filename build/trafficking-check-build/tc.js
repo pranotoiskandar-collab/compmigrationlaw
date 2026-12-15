@@ -168,7 +168,10 @@
     if (R.child) R.ilo.push('vuln');
     R.ilo = uniq(R.ilo); R.co = uniq(R.co); R.inv = uniq(R.inv);
     // Forced labor, ICLS 2018 test: involuntary work AND coercion
-    R.fl = R.co.length > 0 && R.inv.length > 0;
+    // Withheld pay on its own is weak evidence of coercion: it counts only together with another
+    // sign of coercion, or when the person could not leave without losing a lot (oto, 15 Dec 2026).
+    R.wageOnly = R.co.length === 1 && R.co[0] === 'wages' && !has('trick', 'noquit');
+    R.fl = R.co.length > 0 && !R.wageOnly && R.inv.length > 0;
     R.purpSt = R.purpose.length ? 'yes' : has('purpose', 'unsure') ? 'unk' : 'no';
     R.purpInferred = false;
     if (R.fl && R.purpSt !== 'yes') { R.purpSt = 'yes'; R.purpInferred = true; ref(['c29', 'uu21_7']); }
@@ -340,6 +343,7 @@
       '<p class="tc-lead">' + L('Forced labor is work taken under the threat of a penalty that the person did not offer freely (ILO Convention 29, Art. 2). Following the ILO statistical guidelines (2018), this check finds forced labor when the work was <b>not free</b> and was kept in place by <b>coercion</b>.', 'Kerja paksa adalah pekerjaan yang diambil di bawah ancaman hukuman dan tidak ditawarkan dengan sukarela (Konvensi ILO 29, Pasal 2). Mengikuti pedoman statistik ILO (2018), pemeriksaan ini menemukan kerja paksa bila pekerjaan itu <b>tidak sukarela</b> dan dipertahankan dengan <b>paksaan</b>.') + '</p>' +
       '<p><b>' + (R.fl ? L('Result: signs of forced labor found.', 'Hasil: ditemukan tanda kerja paksa.') : L('Result: the two-part test is not met by your answers.', 'Hasil: uji dua bagian tidak terpenuhi oleh jawaban Anda.')) + '</b> ' +
       L('Not free: ' + R.inv.length + ' sign(s). Coercion: ' + R.co.length + ' sign(s).', 'Tidak sukarela: ' + R.inv.length + ' tanda. Paksaan: ' + R.co.length + ' tanda.') + '</p><ul class="tc-ilo">';
+    if (R.wageOnly && R.inv.length) h += '<p class="tc-note">' + L('Pay that was held back is counted as pressure only together with another sign of pressure, such as threats, being locked in, kept papers or debt, or when the person could not leave without losing a lot. If any of these also happened, go back and tick it.', 'Gaji yang ditahan baru dihitung sebagai paksaan bila disertai tanda paksaan lain, seperti ancaman, dikurung, dokumen ditahan, atau utang, atau bila orang itu tidak bisa pergi tanpa kehilangan banyak hal. Bila salah satunya juga terjadi, kembali dan centang.') + '</p>';
     TC.ILO.forEach(function (x) { var on = R.ilo.indexOf(x[0]) >= 0; h += '<li class="' + (on ? 'on' : '') + '">' + ico(on ? 'check' : 'dash') + T(x[1]) + '</li>'; });
     h += '</ul><p class="tc-small">' + L('The eleven ILO indicators of forced labor (2012). Ticked = found in your answers.', 'Sebelas indikator kerja paksa ILO (2012). Dicentang = ditemukan dalam jawaban Anda.') + '</p></section>';
 
