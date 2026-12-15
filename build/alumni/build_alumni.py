@@ -2,7 +2,7 @@
 Re-runnable: replaces the block between the alumni:start/end comments.
 
 Run from the repo root:  python3 build/alumni/build_alumni.py
-alumni.csv columns: group (staff|students|volunteers), name, role, affiliation, years, link
+alumni.csv columns: group (board|staff|students|volunteers), name, role, affiliation, years, link
 Only names Pranoto has approved go in alumni.csv. Indonesian strings for the page
 are added to site/assets/lang.js (roles and affiliations stay as written unless an
 ID translation is given in ROLE_ID below).
@@ -14,6 +14,7 @@ SITE = os.path.join(ROOT, "site")
 HERE = os.path.dirname(os.path.abspath(__file__))
 
 GROUPS = [
+    ("board", "Former advisory board members", "Mantan anggota Dewan Penasihat"),
     ("staff", "Former staff", "Mantan staf"),
     ("students", "Interns and visiting students", "Peserta magang dan mahasiswa tamu"),
     ("volunteers", "Volunteers", "Relawan"),
@@ -30,8 +31,8 @@ ROLE_ID = {
 }
 STRINGS = {
     "Alumni": "Alumni",
-    "People who have worked with IMR since 2007: former staff, interns and visiting students from law schools, and volunteers. We thank them all.":
-        "Mereka yang pernah bekerja bersama IMR sejak 2007: mantan staf, peserta magang dan mahasiswa tamu dari berbagai fakultas hukum, serta para relawan. Kami berterima kasih kepada mereka semua.",
+    "People who have worked with IMR since 2007: former advisory board members, former staff, interns and visiting students from law schools, and volunteers. We thank them all.":
+        "Mereka yang pernah bekerja bersama IMR sejak 2007: mantan anggota Dewan Penasihat, mantan staf, peserta magang dan mahasiswa tamu dari berbagai fakultas hukum, serta para relawan. Kami berterima kasih kepada mereka semua.",
     "Listed below are some of those who have worked or interned with us. Others include law students from Cornell, Duke and Oxford.":
         "Berikut sebagian dari mereka yang pernah bekerja atau magang bersama kami. Selain mereka, ada pula mahasiswa hukum dari Cornell, Duke, dan Oxford.",
     "This list is not complete yet. If you worked, studied or volunteered with us and would like to be listed, or would like a correction, write to":
@@ -82,7 +83,7 @@ def main():
             '<section id="alumni" style="padding: 72px 0 24px">',
             '<div style="max-width: 1120px; margin: 0 auto; padding: 0 24px">',
             H2.format("Alumni"),
-            '<p style="margin: 20px 0 0; max-width: 760px; font-size: 18px; color: #2E493D">People who have worked with IMR since 2007: former staff, interns and visiting students from law schools, and volunteers. We thank them all.</p>',
+            '<p style="margin: 20px 0 0; max-width: 760px; font-size: 18px; color: #2E493D">People who have worked with IMR since 2007: former advisory board members, former staff, interns and visiting students from law schools, and volunteers. We thank them all.</p>',
             '<p style="margin: 10px 0 0; max-width: 760px; font-size: 17px; color: #2E493D">Listed below are some of those who have worked or interned with us. Others include law students from Cornell, Duke and Oxford.</p>']
     for key, label, _ in GROUPS:
         group = [r for r in rows if r["group"].strip() == key]
