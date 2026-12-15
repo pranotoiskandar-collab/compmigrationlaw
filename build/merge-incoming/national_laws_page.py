@@ -30,7 +30,7 @@ NAMES = {"ZA": "South Africa", "KE": "Kenya", "UG": "Uganda", "GH": "Ghana", "NG
          "SV": "El Salvador", "NI": "Nicaragua", "CR": "Costa Rica", "PA": "Panama", "DO": "Dominican Republic", "HT": "Haiti",
          "JM": "Jamaica", "TT": "Trinidad and Tobago", "BZ": "Belize", "GY": "Guyana", "CU": "Cuba",
          # South Asia, 2026-12-04
-         "BT": "Bhutan", "MV": "Maldives",
+         "BT": "Bhutan", "MV": "Maldives", "AF": "Afghanistan",
          # Middle East, 2026-12-13
          "PS": "Palestine", "SY": "Syria", "YE": "Yemen",
          # Africa: countries listed earlier without a name, and the ILO NATLEX round of 2026-12-15
