@@ -53,7 +53,7 @@ ORIGIN = len(set(r['country'] for r in csv.DictReader(open(os.path.join(REPO, 'd
 _lh = open(os.path.join(REPO, 'site/legal-help/places.js'), encoding='utf-8').read()
 _places = _lh[_lh.index('places:'):]
 _codes = re.findall(r'\{\s*c:\s*"([A-Z]{2})"', _places)
-HELP, HELP_C = len(_codes), len(set(_codes))
+HELP, HELP_C = len(_codes), len(set(c for c in _codes if not c.startswith('X')))  # XB = cross-border entries
 WORDS_EN = {8: 'eight', 9: 'nine', 10: 'ten', 11: 'eleven', 12: 'twelve'}
 WORDS_ID = {8: 'delapan', 9: 'sembilan', 10: 'sepuluh', 11: 'sebelas', 12: 'dua belas'}
 
