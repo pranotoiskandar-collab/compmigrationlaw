@@ -17,6 +17,7 @@ CSS = r"""<link rel="stylesheet" href="/assets/features.css">
 .rc-job{margin:4px 0 0;font-size:19px}
 .rc-badge{display:inline-block;margin:10px 0 0;padding:4px 10px;background:#FFF6E0;border:1px solid #D9B25C;font-size:14px;font-weight:600}
 .rc-sec{margin:24px 0 8px;font-size:21px;font-weight:600;border-bottom:1px solid #DCE8E1;padding-bottom:4px}
+.rc-sos{margin:0 0 10px;padding:8px 12px;border:2px solid #B3261E;border-radius:8px;background:#FFF6F4;font-size:17px}.rc-sos a{color:#8C1D18;font-weight:700}
 .rc-boxes,.rc-rules,.rc-list{list-style:none;margin:0;padding:0}
 .rc-boxes li{display:flex;gap:12px;align-items:flex-start;margin:8px 0}
 .rc-box{flex:0 0 22px;height:22px;border:2px solid #172D24;border-radius:3px;margin-top:2px;text-align:center;font-weight:700;line-height:20px}
@@ -44,6 +45,7 @@ CSS = r"""<link rel="stylesheet" href="/assets/features.css">
   #rc-sheet{margin:0;border:0;padding:0;font-size:9pt;line-height:1.28}
   #rc-app>.ft-note{display:none!important}
   .rc-h{font-size:20pt}.rc-job{font-size:11pt}.rc-sec{margin:9pt 0 4pt;font-size:12pt}
+  .rc-sos{margin:0 0 4pt;padding:3pt 6pt;font-size:9.5pt;border-width:1.5pt}
   .rc-boxes li{margin:3pt 0}.rc-box{flex-basis:12pt;height:12pt;line-height:11pt}
   .rc-rules{columns:2;column-gap:7mm}
   .rc-rules li{display:flex;padding:3pt 0;break-inside:avoid;page-break-inside:avoid}

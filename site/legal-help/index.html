@@ -11,6 +11,10 @@
 <style>
 body{margin:0}
 a{color:#1E6B4A}a:hover{color:#134A33}
+.lh-sos{margin:14px 0 4px;padding:14px 16px;border:2px solid #B3261E;border-radius:12px;background:#FFF6F4}
+.lh-sos h2{font-size:18px;margin:0 0 8px;color:#8C1D18}
+.lh-sos a.lh-call{display:inline-flex;align-items:center;min-height:48px;padding:0 14px;margin:6px 8px 0 0;background:#B3261E;color:#fff;text-decoration:none;font-weight:600;font-size:16px;border-radius:8px}
+.lh-sos small{display:block;margin-top:6px;color:#5A3A36;font-size:12px}
 </style>
 <link rel="canonical" href="https://theimr.org/legal-help/">
 <link rel="icon" href="/favicon.ico" sizes="any">
@@ -151,6 +155,7 @@ a{color:#1E6B4A}a:hover{color:#134A33}
 <p class="lh-sheets" style="margin:6px 0 0;font-size:15px"><a href="/country-sheets/">One-page country sheets to print or send on WhatsApp →</a></p>
 <p class="lh-lede">Organizations that give free legal advice or help migrant workers with their cases, in Indonesia, in the countries where many Indonesians work, and in other major countries of origin and destination around the world. Search by country or by the kind of help you need.</p>
 <p class="lh-warn"><b>If you are in danger now,</b> call the local emergency number or your embassy first. This list is a guide, not legal advice. Call before you visit, because opening hours change.</p>
+<div id="lh-sos" data-noi18n></div>
 
 <div class="lh-tools">
 <div><label for="lh-q">Search</label><input id="lh-q" type="search" placeholder="City, organization or problem" autocomplete="off"></div>
@@ -188,6 +193,7 @@ document.addEventListener('click', function (e) {
 </script>
 <script src="/assets/leaflet/leaflet.js"></script>
 <script src="/legal-help/places.js"></script>
+<script src="/legal-help/emergency.js"></script>
 <script>
 (function () {
   var D = window.LEGAL_HELP, P = D.places, C = D.countries;
@@ -254,8 +260,19 @@ document.addEventListener('click', function (e) {
     h += '<div class="lh-src">' + t.src + ": " + esc(p.src) + " · " + t.chk + " " + esc(p.checked) + '</div></li>';
     return h;
   }
+  function sos(L_) {
+    var E = window.IMR_EMERGENCY || {}, e = st.c && E[st.c];
+    if (!e) return "";
+    var h = '<div class="lh-sos"><h2>' + (L_ === "id" ? "Keadaan darurat di " : "Emergency in ") + esc(C[st.c][L_]) + '</h2><div>';
+    e.n.forEach(function (x) {
+      var href = x[3] === "sms" ? "sms:" + x[0] : "tel:" + x[0];
+      h += '<a class="lh-call" href="' + href + '">' + (x[3] === "sms" ? "SMS" : T[L_].call) + " " + esc(x[0]) + " · " + esc(L_ === "id" ? x[2] : x[1]) + '</a>';
+    });
+    return h + '</div><small>' + T[L_].src + ": " + esc(e.src) + " · " + T[L_].chk + " " + esc(e.checked) + '</small></div>';
+  }
   function draw() {
     var L_ = lang(), t = T[L_];
+    $("lh-sos").innerHTML = sos(L_);
     var rows = P.filter(match);
     if (st.here) { rows.forEach(function (p) { p._km = p.lat != null && p.c !== "XB" ? dist(st.here, p) : null; }); rows.sort(function (a, b) { return (a._km == null ? 1e9 : a._km) - (b._km == null ? 1e9 : b._km); }); }
     else P.forEach(function (p) { p._km = null; });

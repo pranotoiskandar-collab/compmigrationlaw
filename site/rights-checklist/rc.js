@@ -19,7 +19,7 @@
       todo: 'Yang perlu anda lakukan: ', src: 'Dasar hukum: ', star: '*',
       treaties: 'Janji internasional negara ini', yes: 'sudah meratifikasi', wait: 'sudah meratifikasi, belum berlaku', signed: 'baru menandatangani', no: 'belum meratifikasi',
       idnote: 'Indonesia sudah meratifikasi Konvensi PBB tentang Pekerja Migran (ICRMW) pada 2012.',
-      help: 'Jika ada masalah, hubungi', home: 'Di Indonesia', abroad: function (c) { return 'Di ' + c; },
+      help: 'Jika ada masalah, hubungi', sos: function (c) { return 'Dalam bahaya di ' + c + ':'; }, home: 'Di Indonesia', abroad: function (c) { return 'Di ' + c; },
       nohelp: 'Kami belum punya kontak yang sudah diperiksa untuk negara ini. Hubungi KBRI/KJRI atau Klinik Hukum IMR.',
       clinic: 'Klinik Hukum IMR (gratis): siapkan pengaduan hak di theimr.org/legal-clinic/',
       foot: function (d, n) { return 'Disusun dari basis data Institute for Migrant Rights (theimr.org), ' + n + '. Data dikodekan per ' + d + '. Hukum bisa berubah; periksa kembali sebelum berangkat. Tanda * berarti belum dicocokkan dengan teks resmi undang-undang. Lembar ini berisi informasi hukum umum, bukan nasihat hukum untuk kasus anda.'; },
@@ -33,7 +33,7 @@
       todo: 'What to do: ', src: 'Legal basis: ', star: '*',
       treaties: "This country's international commitments", yes: 'has ratified', wait: 'has ratified, not yet in force', signed: 'has only signed', no: 'has not ratified',
       idnote: 'Indonesia ratified the UN Migrant Workers Convention (ICRMW) in 2012.',
-      help: 'If something goes wrong, contact', home: 'In Indonesia', abroad: function (c) { return 'In ' + c; },
+      help: 'If something goes wrong, contact', sos: function (c) { return 'In danger in ' + c + ':'; }, home: 'In Indonesia', abroad: function (c) { return 'In ' + c; },
       nohelp: 'We do not yet have checked contacts for this country. Contact the Indonesian embassy or consulate, or the IMR Legal Clinic.',
       clinic: 'IMR Legal Clinic (free): prepare a rights communication at theimr.org/legal-clinic/',
       foot: function (d, n) { return 'Compiled from the Institute for Migrant Rights databases (theimr.org), ' + n + '. Data coded as of ' + d + '. Laws change; check again before you leave. * means not yet checked against the official text of the law. This sheet is general legal information, not legal advice on your case.'; },
@@ -66,6 +66,8 @@
 
   function contact(p, l) {
     var tel = (p.tel || []).map(function (t) { return '<a href="tel:' + esc(t.replace(/[^+\d]/g, '')) + '">' + esc(t) + '</a>'; }).join(' · ');
+    var wa = (p.wa || []).map(function (t) { var n = t.replace(/\(.*?\)/g, '').replace(/[^\d]/g, ''); return '<a href="https://wa.me/' + n + '" rel="noopener">WhatsApp ' + esc(t.replace(/\s*\(.*\)/, '')) + '</a>'; }).join(' · ');
+    if (wa) tel = tel ? tel + ' · ' + wa : wa;
     var desc = l === 'id' ? (p.d_id || '') : (p.d || '');
     return '<li><b>' + esc(p.n) + '</b>' + (p.city ? ' (' + esc(l === 'id' && p.city_id ? p.city_id : p.city) + ')' : '') +
       (tel ? '<br>☎ ' + tel : '') + (p.web ? '<br><span class="rc-url">' + esc(p.web.replace(/^https?:\/\//, '').replace(/\/$/, '')) + '</span>' : '') +
@@ -108,7 +110,10 @@
     h += '<li>' + esc(t.idnote) + '</li></ul>';
     // help
     var home = (data.home_help || []).filter(function (p) { return p.t === 'gov' || /YLBHI|SBMI|Migrant CARE/i.test(p.n); }).slice(0, 4);
-    h += '<h3 class="rc-sec">' + esc(t.help) + '</h3><div class="rc-cols"><div><p class="rc-sub">' + esc(t.abroad(cname)) + '</p>' +
+    h += '<h3 class="rc-sec">' + esc(t.help) + '</h3>';
+    if (c.sos) h += '<p class="rc-sos"><b>' + esc(t.sos(cname)) + '</b> ' + c.sos.n.filter(function (x) { return x[3] !== 'info'; }).map(function (x) {
+      return '<a href="' + (x[3] === 'sms' ? 'sms:' : 'tel:') + x[0] + '">' + (x[3] === 'sms' ? 'SMS ' : '') + esc(x[0]) + '</a> ' + esc(l === 'id' ? x[2] : x[1]); }).join(' · ') + '</p>';
+    h += '<div class="rc-cols"><div><p class="rc-sub">' + esc(t.abroad(cname)) + '</p>' +
       (c.help.length ? '<ul class="rc-list">' + c.help.map(function (p) { return contact(p, l); }).join('') + '</ul>' : '<p class="rc-small">' + esc(t.nohelp) + '</p>') +
       '</div><div><p class="rc-sub">' + esc(t.home) + '</p><ul class="rc-list">' + home.map(function (p) { return contact(p, l); }).join('') +
       '<li><b>' + esc(t.clinic) + '</b></li></ul></div></div>';
