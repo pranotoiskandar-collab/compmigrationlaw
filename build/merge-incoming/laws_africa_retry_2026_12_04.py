@@ -6,13 +6,13 @@ to data/migration-law/national-laws.csv. Every row is "Unverified". Idempotent: 
 (same link, or same country and title) are skipped. New rows are added at the end of the Africa block; the rest of the
 table keeps its order.
 """
-import csv, re
+import csv, os, re
 from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 D = ROOT / "data"
-DATE = "2026-12-04"
+DATE = os.environ.get("LAWS_DATE", "2026-12-04")  # LAWS_DATE for later batches (15 Dec: 2026-12-15)
 NL_FIELDS = ["id", "s", "region", "title", "orig", "no", "year", "amended", "type", "topic", "farm_domestic",
              "url", "link", "source_tier", "status", "note", "last_checked"]
 NLP = D / "migration-law/national-laws.csv"
