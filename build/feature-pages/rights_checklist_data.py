@@ -135,7 +135,7 @@ ORIGIN = {
              "Sign the employment contract before you leave, in front of an official. Read it and ask for a copy."),
     "ofee": ("Menurut undang-undang, anda tidak boleh dibebani biaya penempatan. Sejak Agustus 2025 biaya itu pada dasarnya ditanggung pemberi kerja, dengan beberapa pengecualian. Minta rincian biaya tertulis dan kuitansi. Jika diminta membayar, tanyakan dulu ke KP2MI.",
              "By law you must not be charged placement costs. Since August 2025 these costs are in principle paid by the employer, with some exceptions. Ask for the costs in writing and a receipt for every payment. If you are asked to pay, check with KP2MI first."),
-    "pdo": ("Ikuti Orientasi Pra Pemberangkatan (OPP). Ini wajib.", "Attend the pre-departure orientation (OPP). It is compulsory."),
+    "pdo": ("Ikuti Orientasi Pra Pemberangkatan (OPP). Ini wajib, dan anda tidak boleh dimintai biaya untuk OPP.", "Attend the pre-departure orientation (OPP). It is compulsory, and you must not be charged for it."),
     "wel": ("Pastikan anda terdaftar di BPJS Ketenagakerjaan sebelum berangkat, dan simpan nomor kartunya.",
             "Make sure you are registered with BPJS Ketenagakerjaan before you leave, and keep the card number."),
     "att": ("Catat alamat KBRI atau KJRI di negara tujuan. Nomor resminya ada di aplikasi Safe Travel Kementerian Luar Negeri.",
