@@ -66,7 +66,7 @@
 
   function contact(p, l) {
     var tel = (p.tel || []).map(function (t) { return '<a href="tel:' + esc(t.replace(/[^+\d]/g, '')) + '">' + esc(t) + '</a>'; }).join(' · ');
-    var wa = (p.wa || []).map(function (t) { var n = t.replace(/\(.*?\)/g, '').replace(/[^\d]/g, ''); return '<a href="https://wa.me/' + n + '" rel="noopener">WhatsApp ' + esc(t.replace(/\s*\(.*\)/, '')) + '</a>'; }).join(' · ');
+    var wa = (p.wa || []).map(function (t) { var n = t.replace(/\(.*?\)/g, '').replace(/[^\d]/g, ''); return '<a href="https://wa.me/' + n + '" rel="noopener">WhatsApp ' + esc(t.replace(/\s*\(.*\)/, '').replace(/^\+62\s?/, '0')) + '</a>'; }).join(' · ');
     if (wa) tel = tel ? tel + ' · ' + wa : wa;
     var desc = l === 'id' ? (p.d_id || '') : (p.d || '');
     return '<li><b>' + esc(p.n) + '</b>' + (p.city ? ' (' + esc(l === 'id' && p.city_id ? p.city_id : p.city) + ')' : '') +
