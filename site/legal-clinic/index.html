@@ -1040,7 +1040,7 @@ if(!o){b.setAttribute("aria-expanded","true");r.querySelector('.jy-p[data-j="'+b
   $('#cards').addEventListener('click', function (e) { var b = e.target.closest('[data-draft]'); if (b) openDraft(+b.dataset.draft); });
   function fallback(msg) {
     var f = $('#sendfail'), REF = DR ? DR.ref() : ''; f.hidden = false;
-    f.innerHTML = '<b>' + msg + '</b> Your draft is safe on this page. Please download it and email it to <a href="mailto:secretariat@theimr.org?subject=' + encodeURIComponent('Legal Clinic draft ' + REF) + '">secretariat@theimr.org</a>, quoting reference ' + REF + '.';
+    f.innerHTML = '<b>' + msg + '</b> <span>Your draft is safe on this page. Please download it and email it to</span> <a href="mailto:secretariat@theimr.org?subject=' + encodeURIComponent('Legal Clinic draft ' + REF) + '">secretariat@theimr.org</a>. <span>Your reference:</span> <b data-noi18n>' + REF + '</b>';
   }
   $('#intake').addEventListener('submit', function (e) {
     e.preventDefault();
