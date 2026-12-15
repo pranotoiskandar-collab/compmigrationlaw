@@ -96,6 +96,8 @@
   function intro() {
     root.innerHTML =
       '<div class="tc-card tc-intro">' +
+      '<div class="tc-danger" style="margin-top:0"><p class="tc-say" style="margin:0">' + L('<b>In danger now?</b> Stop here and get help first. Call the local police, or the nearest Indonesian embassy or consulate if you are abroad. In Indonesia, women and children can call <b>SAPA 129</b>. <a href="/legal-help/">Find free help near you</a>.',
+        '<b>Dalam bahaya sekarang?</b> Berhenti di sini dan cari bantuan dulu. Hubungi polisi setempat, atau KBRI/KJRI terdekat bila Anda di luar negeri. Di Indonesia, perempuan dan anak bisa menelepon <b>SAPA 129</b>. <a href="/legal-help/">Cari bantuan di dekat Anda</a>.') + '</p>' + helpLinks(['SAPA']) + '</div>' +
       '<p class="tc-big tc-say">' + L('Answer a few short questions about what happened. At the end you get a result sheet that explains, in plain words, whether the situation may be human trafficking or forced labor under international law, Indonesian law and the law of the country where it happened.',
         'Jawab beberapa pertanyaan singkat tentang apa yang terjadi. Di akhir Anda mendapat lembar hasil yang menjelaskan, dengan kata-kata sederhana, apakah keadaan itu mungkin perdagangan orang atau kerja paksa menurut hukum internasional, hukum Indonesia, dan hukum negara tempat kejadiannya.') + '</p>' +
       '<ul class="tc-ticks">' +
@@ -104,8 +106,6 @@
       '<li class="tc-say">' + ico('adult') + L('If you are asking for someone else, answer for them.', 'Bila Anda bertanya untuk orang lain, jawablah untuk orang itu.') + '</li>' +
       '<li class="tc-say">' + ico('warn') + L('This is not legal advice. It shows what the law looks for, so that you can talk to a lawyer or a legal helper.', 'Ini bukan nasihat hukum. Ini menunjukkan apa yang dicari hukum, agar Anda bisa berbicara dengan pengacara atau pendamping hukum.') + '</li>' +
       '</ul>' +
-      '<p class="tc-danger tc-say">' + L('<b>In danger now?</b> Call the local police, or the nearest Indonesian embassy or consulate if you are abroad. <a href="/legal-help/">Find free legal help</a>.',
-        '<b>Dalam bahaya sekarang?</b> Hubungi polisi setempat, atau KBRI/KJRI terdekat bila Anda di luar negeri. <a href="/legal-help/">Cari bantuan hukum gratis</a>.') + '</p>' +
       '<div class="tc-nav"><button type="button" class="tc-go" id="tc-start">' + L('Start', 'Mulai') + ' →</button>' +
       (CAN ? '<button type="button" class="tc-listen" data-say="card">' + ico('speak') + L('Listen', 'Dengarkan') + '</button>' : '') + '</div></div>';
     $('#tc-start').onclick = function () { A = {}; pos = 0; count('start', 'Trafficking check started'); show(); };
@@ -190,7 +190,7 @@
     else R.level = 'N';
     R.present = present; R.unk = unk; R.labor = labor;
     // Fixed references by situation
-    if (R.level === 'T' || R.level === 'P') ref(['pal3a', 'actip', 'uu21_1', 'uu21_2', 'kuhp']);
+    if (R.level === 'T' || R.level === 'P') ref(['pal3a', 'actip', 'uu21_1', 'kuhp455', 'kuhp']);
     if (R.level === 'F') ref(['c29', 'icls', 'ilo11', 'iccpr8', 'cmw']);
     if (R.ilo.length) ref(['ilo11', 'icls']);
     if (R.child || R.maybeChild) ref(['pal3c', 'crc', 'opsc', 'c182', 'uu21_6', 'uu35_76f', 'uu35_76i', 'uu35_59', 'jgc']);
@@ -260,6 +260,44 @@
   var TIER = { national: { en: 'National court', id: 'Pengadilan nasional' }, regional: { en: 'Regional body', id: 'Badan kawasan' }, international: { en: 'International body', id: 'Badan internasional' } };
   var OUT = { won: { en: 'Worker or victim won', id: 'Pekerja atau korban menang' }, lost: { en: 'Worker or victim lost', id: 'Pekerja atau korban kalah' }, partly: { en: 'Partly won', id: 'Menang sebagian' }, advisory: { en: 'Advisory', id: 'Nasihat' }, unknown: { en: 'Outcome being coded', id: 'Hasil sedang dikodekan' } };
 
+  /* ---------- help first ----------
+     Contacts come from /legal-help/places.js (each entry checked against its source) plus SAPA 129,
+     the hotline of the Ministry of Women's Empowerment and Child Protection (kemenpppa.go.id, checked 15 Dec 2026). */
+  var SAPA = { n: 'SAPA 129 (Kemen PPPA)', tel: ['129'], wa: ['08-111-129-129'],
+    d: { en: 'Indonesian government hotline for violence against women and children, including trafficking. Call 129 or WhatsApp 08-111-129-129.', id: 'Layanan pengaduan pemerintah untuk kekerasan terhadap perempuan dan anak, termasuk perdagangan orang. Telepon 129 atau WhatsApp 08-111-129-129.' } };
+  function telBtn(x) { return '<a class="tc-tel" href="tel:' + x.replace(/[^+0-9]/g, '') + '">' + ico('phone') + L('Call ', 'Telepon ') + x + '</a>'; }
+  function waBtn(x) {
+    var d = x.replace(/\(.*\)/, '').replace(/[^0-9]/g, ''); if (d.charAt(0) === '0') d = '62' + d.slice(1);
+    return '<a class="tc-tel" href="https://wa.me/' + d + '" rel="noopener">WhatsApp ' + x + '</a>';
+  }
+  function helpCard(p) {
+    var d = p.d && p.d.en ? T(p.d) : (lang() === 'id' && p.d_id ? p.d_id : p.d || '');
+    return '<li><b>' + p.n + '</b>' + (d ? '<br><span class="tc-small">' + d + '</span>' : '') +
+      ((p.tel && p.tel.length) || p.wa || p.web ? '<br>' : '') + (p.tel || []).map(telBtn).join(' ') + ' ' + [].concat(p.wa || []).map(waBtn).join(' ') +
+      (p.web && !(p.tel && p.tel.length) ? ' <a href="' + p.web + '" rel="noopener">' + L('Website', 'Situs') + ' ↗</a>' : '') + '</li>';
+  }
+  function helpList(c, R) {
+    var LH = window.LEGAL_HELP, out = [], P = LH && LH.places ? LH.places : [];
+    var pick = function (cc, n) { return P.filter(function (p) { return p.c === cc && (p.t === 'gov' || (p.tel && p.tel.length)); }).slice(0, n); };
+    if (c && c !== 'ID') out = out.concat(pick(c, 3), P.filter(function (p) { return p.c === 'XB' && p.t === 'gov'; }));
+    if (!c || c === 'ID' || (R && (R.woman || R.child || R.maybeChild))) out.push(SAPA);
+    if (!c || c === 'ID') out = out.concat(P.filter(function (p) { return p.c === 'ID' && p.t === 'gov'; }));
+    return out;
+  }
+  function helpLinks(which) { return which[0] === 'SAPA' ? '<p>' + telBtn('129') + ' ' + waBtn(SAPA.wa[0]) + '</p>' : ''; }
+  function urgent(R) {
+    return has('force', 'violence') || has('force', 'threat') || has('force', 'confine') || has('force', 'abduct') ||
+      has('purpose', 'organs') || has('purpose', 'sex') || ((R.child || R.maybeChild) && R.level !== 'N') || R.level === 'T';
+  }
+  function helpBox(R, first) {
+    var c = R.abroad ? (R.dest || 'XB') : 'ID';
+    var list = helpList(c === 'XB' ? 'OTHER' : c, R);
+    return '<section class="tc-help' + (first ? ' tc-help-first' : '') + '"><p class="tc-eye">' + (first ? L('Help first', 'Bantuan dulu') : L('Where to get help', 'Tempat mencari bantuan')) + '</p>' +
+      (first ? '<h3>' + L('Your safety comes first', 'Keselamatan Anda yang utama') + '</h3><p>' + L('Your answers show danger. If you or the person are not safe now, call the local police or one of these first. The law can wait.', 'Jawaban Anda menunjukkan bahaya. Bila Anda atau orang itu tidak aman sekarang, hubungi polisi setempat atau salah satu layanan ini dulu. Urusan hukum bisa menyusul.') + '</p>' : '') +
+      '<ul class="tc-helplist">' + list.map(helpCard).join('') + '</ul>' +
+      '<p class="tc-small">' + L('More free help, by country and city: <a href="/legal-help/">Find free legal help</a>. IMR cannot come in person or answer emergencies.', 'Bantuan gratis lain, menurut negara dan kota: <a href="/legal-help/">Cari bantuan hukum gratis</a>. IMR tidak bisa datang langsung atau menjawab keadaan darurat.') + '</p></section>';
+  }
+
   function result() {
     var R = analyse(), LV = TC.LEVEL[R.level];
     count('finish/' + R.level + '/' + (R.abroad ? 'abroad' : 'indonesia'), 'Trafficking check finished: ' + R.level);
@@ -269,6 +307,9 @@
       '<h2>' + L('Result sheet: could this be human trafficking?', 'Lembar hasil: apakah ini perdagangan orang?') + '</h2>' +
       '<p class="tc-meta">' + L('Made on ' + today + ' in your browser. Not saved or sent anywhere. Keep it safe: it shows your answers.', 'Dibuat pada ' + today + ' di peramban Anda. Tidak disimpan atau dikirim ke mana pun. Simpan baik-baik: lembar ini memuat jawaban Anda.') + '</p></header>';
 
+    // 0. Help first, when the answers show danger
+    var URG = urgent(R);
+    if (URG) h += helpBox(R, true);
     // 1. Verdict
     h += '<section class="tc-verdict tc-v-' + LV.c + '"><p class="tc-eye">' + L('1 · Result', '1 · Hasil') + '</p><h3>' + T(LV) + '</h3><p>' + T(LV.s) + '</p>';
     if (R.childOnly) h += '<p>' + L('If the person was under 18 when it started, the answers already meet the definition of child trafficking, because no “means” is needed for a child.', 'Bila orang itu berusia di bawah 18 tahun ketika semua ini dimulai, jawaban ini sudah memenuhi definisi perdagangan anak, karena untuk anak tidak diperlukan “cara”.') + '</p>';
@@ -307,8 +348,8 @@
     if (R.child || R.maybeChild || R.woman) {
       h += '<section class="tc-wc"><p class="tc-eye">' + L(n + ' · Extra protection', n + ' · Pelindungan tambahan') + '</p>';
       if (R.child || R.maybeChild) h += '<h4>' + L('Children (under 18)', 'Anak (di bawah 18 tahun)') + '</h4><ul>' +
-        '<li>' + L('No “means” is needed: moving or receiving a child for exploitation is trafficking (Palermo Protocol, Art. 3(c)–(d); UU 21/2007, Arts. 5–6).', 'Tidak diperlukan “cara”: memindahkan atau menerima anak untuk dieksploitasi adalah perdagangan orang (Protokol Palermo, Pasal 3(c)–(d); UU 21/2007, Pasal 5–6).') + '</li>' +
-        '<li>' + L('Penalties are one third higher when the victim is a child (UU 21/2007, Art. 17). Selling or trafficking a child, and exploiting a child economically or sexually, are also crimes under the Child Protection Law (UU 35/2014, Arts. 76F, 76I, 83, 88).', 'Pidana ditambah sepertiga bila korbannya anak (UU 21/2007, Pasal 17). Menjual atau memperdagangkan anak, serta mengeksploitasi anak secara ekonomi atau seksual, juga tindak pidana menurut UU Perlindungan Anak (UU 35/2014, Pasal 76F, 76I, 83, 88).') + '</li>' +
+        '<li>' + L('No “means” is needed: moving or receiving a child for exploitation is trafficking (Palermo Protocol, Art. 3(c)–(d)). Indonesian law punishes sending a child within or out of the country “in any way” that leads to exploitation (UU 21/2007, Art. 6) and trafficking a child (UU 35/2014, Art. 76F).', 'Tidak diperlukan “cara”: memindahkan atau menerima anak untuk dieksploitasi adalah perdagangan orang (Protokol Palermo, Pasal 3(c)–(d)). Hukum Indonesia memidana pengiriman anak ke dalam atau ke luar negeri “dengan cara apa pun” yang mengakibatkan anak tereksploitasi (UU 21/2007, Pasal 6) dan perdagangan anak (UU 35/2014, Pasal 76F).') + '</li>' +
+        '<li>' + L('When a child is brought into or taken out of Indonesia to be exploited, the penalty is one third higher (UU 21/2007, Arts. 3–4 and 17). Selling or trafficking a child, and exploiting a child economically or sexually, are also crimes under the Child Protection Law (UU 35/2014, Arts. 76F, 76I, 83, 88).', 'Bila anak dimasukkan ke atau dibawa ke luar Indonesia untuk dieksploitasi, pidananya ditambah sepertiga (UU 21/2007, Pasal 3–4 dan 17). Menjual atau memperdagangkan anak, serta mengeksploitasi anak secara ekonomi atau seksual, juga tindak pidana menurut UU Perlindungan Anak (UU 35/2014, Pasal 76F, 76I, 83, 88).') + '</li>' +
         '<li>' + L('A child’s real age counts, even if papers were faked to show an adult. Child victims have a right to special protection and restitution (UU 35/2014, Arts. 59, 71D) and to child-friendly procedures (CRC Optional Protocol, Art. 8).', 'Usia sebenarnya anak yang dihitung, meskipun dokumennya dipalsukan agar tampak dewasa. Anak korban berhak atas perlindungan khusus dan restitusi (UU 35/2014, Pasal 59, 71D) serta proses yang ramah anak (Protokol Opsional KHA, Pasal 8).') + '</li>' +
         (has('purpose', 'marriage') ? '<li>' + L('Marriage under 19 is not allowed in Indonesia (UU 16/2019), and child marriage is a form of forced marriage under UU TPKS, Art. 10.', 'Perkawinan di bawah 19 tahun tidak diperbolehkan di Indonesia (UU 16/2019), dan perkawinan anak merupakan bentuk pemaksaan perkawinan menurut UU TPKS, Pasal 10.') + '</li>' : '') +
         '</ul>';
@@ -323,17 +364,17 @@
     // 5. Indonesian law: possible charges
     var ch = [];
     if (R.level === 'T' || R.level === 'P' || R.level === 'F') {
-      ch.push(L('<b>Trafficking in persons</b>, UU 21/2007, Art. 2: 3 to 15 years in prison and a fine of Rp120–600 million. Attempting or helping is punished the same way (Art. 10).', '<b>Tindak pidana perdagangan orang</b>, UU 21/2007, Pasal 2: penjara 3 sampai 15 tahun dan denda Rp120–600 juta. Percobaan atau pembantuan dipidana sama (Pasal 10).'));
-      if (R.abroad) ch.push(L('<b>Taking an Indonesian abroad for exploitation</b>, UU 21/2007, Art. 4: same penalty. Indonesian courts can try recruiters and agents in Indonesia even when the exploitation happened abroad.', '<b>Membawa WNI ke luar negeri untuk dieksploitasi</b>, UU 21/2007, Pasal 4: pidana yang sama. Pengadilan Indonesia bisa mengadili perekrut dan agen di Indonesia meskipun eksploitasinya terjadi di luar negeri.'));
-      if (R.child || R.maybeChild) ch.push(L('<b>Child victim</b>: penalties one third higher (UU 21/2007, Art. 17); trafficking or exploiting a child under UU 35/2014, Arts. 76F/83 and 76I/88.', '<b>Korban anak</b>: pidana ditambah sepertiga (UU 21/2007, Pasal 17); memperdagangkan atau mengeksploitasi anak menurut UU 35/2014, Pasal 76F/83 dan 76I/88.'));
+      ch.push(L('<b>Trafficking in persons</b>, Criminal Code (KUHP 2023), Art. 455, in force since 2 January 2026: up to 15 years in prison or a fine of up to Rp5 billion. It replaced UU 21/2007, Art. 2. Attempting or helping is punished like the offense itself (UU 21/2007, Art. 10).', '<b>Tindak pidana perdagangan orang</b>, KUHP 2023, Pasal 455, berlaku sejak 2 Januari 2026: penjara paling lama 15 tahun atau denda paling banyak Rp5 miliar. Pasal ini menggantikan Pasal 2 UU 21/2007. Percobaan atau pembantuan dipidana seperti tindak pidananya (UU 21/2007, Pasal 10).'));
+      if (R.abroad) ch.push(L('<b>Taking an Indonesian abroad for exploitation</b>, UU 21/2007, Art. 4: up to 15 years in prison and a fine of up to Rp600 million. Indonesian courts can try recruiters and agents in Indonesia even when the exploitation happened abroad.', '<b>Membawa WNI ke luar negeri untuk dieksploitasi</b>, UU 21/2007, Pasal 4: penjara paling lama 15 tahun dan denda paling banyak Rp600 juta. Pengadilan Indonesia bisa mengadili perekrut dan agen di Indonesia meskipun eksploitasinya terjadi di luar negeri.'));
+      if (R.child || R.maybeChild) ch.push(L('<b>Child victim</b>: trafficking a child (UU 35/2014, Arts. 76F and 83: up to 15 years) or exploiting a child economically or sexually (Arts. 76I and 88: up to 10 years). If the child was taken into or out of Indonesia, the trafficking penalty is one third higher (UU 21/2007, Art. 17).', '<b>Korban anak</b>: memperdagangkan anak (UU 35/2014, Pasal 76F dan 83: paling lama 15 tahun) atau mengeksploitasi anak secara ekonomi atau seksual (Pasal 76I dan 88: paling lama 10 tahun). Bila anak dibawa masuk atau keluar Indonesia, pidana perdagangan orang ditambah sepertiga (UU 21/2007, Pasal 17).'));
       if (has('trick', 'power')) ch.push(L('<b>Official who abused power</b>: one third higher (UU 21/2007, Art. 8).', '<b>Pejabat yang menyalahgunakan kekuasaan</b>: ditambah sepertiga (UU 21/2007, Pasal 8).'));
       if (has('money', 'forged')) ch.push(L('<b>False information in documents</b> to make trafficking easier (UU 21/2007, Art. 19).', '<b>Keterangan palsu dalam dokumen</b> untuk mempermudah perdagangan orang (UU 21/2007, Pasal 19).'));
       if (has('force', 'violence')) ch.push(L('<b>Serious injury or death</b> makes the penalty heavier (UU 21/2007, Art. 7).', '<b>Luka berat atau kematian</b> memperberat pidana (UU 21/2007, Pasal 7).'));
-      ch.push(L('The new Criminal Code (KUHP 2023, in force since 2 January 2026) also has a chapter on trafficking; UU 21/2007 still applies as a special law.', 'KUHP baru (KUHP 2023, berlaku sejak 2 Januari 2026) juga memuat bab tentang perdagangan orang; UU 21/2007 tetap berlaku sebagai undang-undang khusus.'));
+      ch.push(L('The rest of UU 21/2007 still applies: the other offenses, victims’ rights, restitution and procedure. Since 2 January 2026 there are no minimum prison terms for these offenses (Law 1/2026 on Penalty Adjustment, Art. I).', 'Bagian lain UU 21/2007 tetap berlaku: tindak pidana lainnya, hak korban, restitusi, dan hukum acara. Sejak 2 Januari 2026 tidak ada lagi ancaman penjara minimum untuk tindak pidana ini (UU 1/2026 tentang Penyesuaian Pidana, Pasal I).'));
     }
-    if (has('purpose', 'sex')) ch.push(L('<b>Sexual exploitation or sexual slavery</b>, UU TPKS, Arts. 12–13: up to 15 years.', '<b>Eksploitasi seksual atau perbudakan seksual</b>, UU TPKS, Pasal 12–13: paling lama 15 tahun.'));
+    if (has('purpose', 'sex')) ch.push(L('<b>Sexual exploitation or sexual slavery</b>, UU TPKS, Arts. 12–13: up to 15 years in prison and/or a fine of up to Rp1 billion.', '<b>Eksploitasi seksual atau perbudakan seksual</b>, UU TPKS, Pasal 12–13: penjara paling lama 15 tahun dan/atau denda paling banyak Rp1 miliar.'));
     if (has('purpose', 'marriage')) ch.push(L('<b>Forced marriage</b>, including child marriage, UU TPKS, Art. 10: up to 9 years.', '<b>Pemaksaan perkawinan</b>, termasuk perkawinan anak, UU TPKS, Pasal 10: paling lama 9 tahun.'));
-    if (has('act', 'recruit') || has('act', 'send')) ch.push(L('<b>Unlawful placement of migrant workers</b>: only licensed placement companies may place workers abroad (UU 18/2017, Art. 69), and placement costs may not be charged to the worker (Art. 30).', '<b>Penempatan pekerja migran secara melawan hukum</b>: hanya perusahaan penempatan berizin yang boleh menempatkan pekerja ke luar negeri (UU 18/2017, Pasal 69), dan biaya penempatan tidak boleh dibebankan kepada pekerja (Pasal 30).'));
+    if (has('act', 'recruit') || has('act', 'send')) ch.push(L('<b>Unlawful placement of migrant workers</b>: only licensed placement companies may place workers abroad (UU 18/2017, Art. 69); an individual who does so faces up to 10 years in prison and a fine of up to Rp15 billion (Art. 81). Placement costs may not be charged to the worker (Art. 30).', '<b>Penempatan pekerja migran secara melawan hukum</b>: orang perseorangan dilarang menempatkan pekerja migran (UU 18/2017, Pasal 69) dan diancam penjara paling lama 10 tahun dan denda paling banyak Rp15 miliar (Pasal 81). Biaya penempatan tidak boleh dibebankan kepada pekerja (Pasal 30).'));
     if (R.level === 'F') ch.push(L('Where the trafficking act is not proved, the conduct may still be charged under the Criminal Code (for example deprivation of liberty, threats or assault).', 'Bila unsur perbuatan perdagangan orang tidak terbukti, perbuatan itu tetap bisa didakwakan menurut KUHP (misalnya perampasan kemerdekaan, pengancaman, atau penganiayaan).'));
     if (R.level === 'L' || R.level === 'N' || R.level === 'S') {
       if (R.labor) ch.push(L('Unpaid wages and broken contracts are labor claims: in Indonesia through bipartite talks, mediation and the Industrial Relations Court (UU 2/2004); for work abroad, through KP2MI and the Indonesian embassy.', 'Upah yang tidak dibayar dan kontrak yang dilanggar adalah tuntutan ketenagakerjaan: di Indonesia melalui perundingan bipartit, mediasi, dan Pengadilan Hubungan Industrial (UU 2/2004); untuk kerja di luar negeri, melalui KP2MI dan KBRI.'));
@@ -341,7 +382,7 @@
     }
     if (ch.length) {
       h += '<section><p class="tc-eye">' + L(n + ' · Under Indonesian law: what could be charged', n + ' · Menurut hukum Indonesia: apa yang bisa didakwakan') + '</p><ul class="tc-list">' + ch.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>' +
-        '<p class="tc-small">' + L('Penalties as written in the statutes; article references are being checked against the official texts (JDIH BPK, peraturan.go.id). Prosecutors choose the charges.', 'Pidana sebagaimana tertulis dalam undang-undang; rujukan pasal sedang diperiksa terhadap naskah resmi (JDIH BPK, peraturan.go.id). Jaksa yang memilih dakwaan.') + '</p></section>';
+        '<p class="tc-small">' + L('Maximum penalties as written in the statutes, checked against the official texts on JDIH BPK (peraturan.bpk.go.id) on 15 December 2026, including the changes made by the new Criminal Code and Law 1/2026. Prosecutors choose the charges.', 'Ancaman pidana maksimum sebagaimana tertulis dalam undang-undang, diperiksa terhadap naskah resmi di JDIH BPK (peraturan.bpk.go.id) pada 15 Desember 2026, termasuk perubahan oleh KUHP baru dan UU 1/2026. Jaksa yang memilih dakwaan.') + '</p></section>';
       n++;
     }
 
@@ -362,7 +403,7 @@
            ['c105', 'ILO Abolition of Forced Labour (C105)', 'Penghapusan Kerja Paksa ILO (C105)'], ['c189', 'ILO Domestic Workers (C189)', 'Pekerja Rumah Tangga ILO (C189)'], ['icrmw', 'UN Migrant Workers Convention', 'Konvensi Pekerja Migran PBB']]
             .map(function (r) { return '<tr><th>' + L(r[1], r[2]) + '</th><td>' + trStat(tr[r[0]]) + '</td></tr>'; }).join('') +
           (De.asean ? '<tr><th>' + L('ASEAN Convention against Trafficking (ACTIP)', 'Konvensi ASEAN Menentang Perdagangan Orang (ACTIP)') + '</th><td><b class="tc-yes">' + L('Party', 'Negara pihak') + '</b></td></tr>' : '') +
-          '</tbody></table>' + (tr.palermo && tr.palermo[2] ? '<p class="tc-small">* ' + L('From the UN Treaty Collection; being checked.', 'Dari UN Treaty Collection; sedang diperiksa.') + '</p>' : '') +
+          '</tbody></table>' + (tr.palermo && tr.palermo[2] ? '<p class="tc-small">* ' + L('From the UN Treaty Collection, checked 15 December 2026.', 'Dari UN Treaty Collection, diperiksa 15 Desember 2026.') + '</p>' : '') +
           (R.dest === 'HK' ? '<p class="tc-small">' + L('Hong Kong treaty status shows treaties applied to Hong Kong by China.', 'Status traktat Hong Kong menunjukkan traktat yang diberlakukan Tiongkok untuk Hong Kong.') + '</p>' : '');
         var mob = (Dd.mob || {})[R.sector] || (Dd.mob || {})._;
         var rules = [];
@@ -416,7 +457,7 @@
       var ks = R.refs.filter(function (k) { return TC.REF[k].g === g[0]; });
       if (ks.length) h += '<h4>' + L(g[1], g[2]) + '</h4><ul class="tc-refs">' + ks.map(refLine).join('') + '</ul>';
     });
-    h += '<p class="tc-small">' + L('“Being checked”: the article reference is still being compared with the official text.', '“Sedang diperiksa”: rujukan pasal masih dibandingkan dengan naskah resmi.') + '</p></section>'; n++;
+    h += '<p class="tc-small">' + L('Indonesian references were checked against the official texts on 15 December 2026. “Being checked” marks a note that is still being compared with the official text.', 'Rujukan hukum Indonesia diperiksa terhadap naskah resmi pada 15 Desember 2026. “Sedang diperiksa” menandai catatan yang masih dibandingkan dengan naskah resmi.') + '</p></section>'; n++;
 
     // 10. Next steps
     h += '<section class="tc-next"><p class="tc-eye">' + L(n + ' · What you can do now', n + ' · Apa yang bisa Anda lakukan sekarang') + '</p><ol class="tc-list">' +
@@ -425,6 +466,7 @@
       '<li>' + L('Show this sheet to a lawyer or a legal aid group. <a href="/legal-help/">Find free legal help</a> near you.', 'Tunjukkan lembar ini kepada pengacara atau lembaga bantuan hukum. <a href="/legal-help/">Cari bantuan hukum gratis</a> di dekat Anda.') + '</li>' +
       '<li>' + L('To take the case to an international body, <a href="/legal-clinic/">prepare a rights communication</a> with the Legal Clinic.', 'Untuk membawa perkara ke badan internasional, <a href="/legal-clinic/">siapkan pengaduan hak</a> bersama Klinik Hukum.') + '</li>' +
       '</ol></section>';
+    if (!URG) h += helpBox(R, false);
 
     // 11. Answers
     h += '<section><p class="tc-eye">' + L((n + 1) + ' · Your answers', (n + 1) + ' · Jawaban Anda') + '</p><dl class="tc-ans">';
