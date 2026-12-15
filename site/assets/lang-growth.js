@@ -2,6 +2,7 @@
    Built by build/growth-pages/build_pages.py. Loaded just before /assets/lang.js. */
 (function () {
   var A = {
+"Who uses it (15 November to 14 December 2026)": "Siapa yang memakainya (15 November sampai 14 Desember 2026)",
 "15 November to 14 December 2026": "15 November sampai 14 Desember 2026",
 "pages opened by visitors": "halaman yang dibuka pengunjung",
 "Page visits, not counting automated (bot) traffic or IMR's own visits from the United Arab Emirates.": "Kunjungan halaman, tanpa lalu lintas otomatis (bot) dan tanpa kunjungan IMR sendiri dari Uni Emirat Arab.",

@@ -162,6 +162,7 @@ def impact(n):
                     tr("Stories will be published only with the written consent of the people involved, and without names or details that could identify them.", "Kisah hanya akan diterbitkan dengan persetujuan tertulis dari orang-orang yang terlibat, tanpa nama atau rincian yang dapat mengenali mereka."))
     if period and fig.get("period_id"):
         tr(period, fig["period_id"])
+        tr(f"Who uses it ({period})", f"Siapa yang memakainya ({fig['period_id']})")
     per = f" ({esc(period)})" if period else ""
     m = f"""
 <section class="gp gp-hero"><p class="gp-eb">{tr("Impact", "Dampak")}</p>
