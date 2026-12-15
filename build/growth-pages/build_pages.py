@@ -138,7 +138,7 @@ def impact(n):
         stat(fig["downloads"]["value"], tr("data downloads", "unduhan data"), tr("CSV, PDF and other files downloaded, not counting IMR's own downloads.", "Berkas CSV, PDF dan lainnya yang diunduh, tanpa unduhan IMR sendiri.")),
         stat(fig["ask_questions"]["value"], tr("questions asked to Ask IMR", "pertanyaan kepada Tanya IMR"), tr("Only the country and topic are counted, never the question.", "Hanya negara dan topiknya yang dihitung, bukan pertanyaannya.")),
         stat(fig["clinic_drafts"]["value"], tr("rights communications prepared with the Clinic", "pengaduan hak yang disiapkan bersama Klinik"), tr("Drafts sent to the Clinic for review.", "Draf yang dikirim ke Klinik untuk ditinjau.")),
-        stat(fig["widget_views"]["value"], tr("views of the IMR country box on partner sites", "tayangan kotak negara IMR di situs mitra"), tr("Counted on the box itself.", "Dihitung pada kotak itu sendiri.")),
+        "" if fig["widget_views"]["value"] == 0 else stat(fig["widget_views"]["value"], tr("views of the IMR country box on partner sites", "tayangan kotak negara IMR di situs mitra"), tr("Counted on the box itself.", "Dihitung pada kotak itu sendiri.")),
     ])
     data = "".join([
         stat(n["decisions"], tr("court decisions", "putusan pengadilan"), tr(f"From courts in {n['dec_countries']} countries, and from regional and international bodies.", f"Dari pengadilan di {n['dec_countries']} negara, serta dari badan kawasan dan internasional.")),
