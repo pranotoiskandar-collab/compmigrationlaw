@@ -7,8 +7,9 @@ On every page of the build copy:
   rights checklist, trafficking self-check, after you return, Ask IMR, offline app), then
   "For helpers and lawyers" (rights communication, how the Clinic works, and the sections that were
   already there: arguments that work, where to take a case, from research to practice);
-- the self-help tool pages (TOOLS) get an "In danger now?" strip above the old-photo band
-  (/assets/sos-strip.js: pick a country, then call buttons), and on phones the photo band is hidden there;
+- the self-help tool pages (TOOLS), every corridor page and the country pages with emergency numbers get an "In danger now?" strip above the old-photo band
+  (/assets/sos-strip.js: pick a country, then call buttons; on corridor and country pages the page's own
+  country is chosen first), and on phones the photo band is hidden there;
 - /help/ is added to sitemap.xml and llms.txt.
 Indonesian for the new menu words is in tools/publish/id-extra.json (merged into lang.js at publish).
 
@@ -83,15 +84,16 @@ def add_strip(s):
 
 
 n_strip = 0
-for rel in TOOLS:
-    p = SITE / rel
+PAGES = [SITE / rel for rel in TOOLS] + sorted(SITE.glob('corridors/*/index.html')) + sorted(SITE.glob('id/koridor/*/index.html')) \
+    + [p for p in sorted(SITE.glob('countries/*/index.html')) + sorted(SITE.glob('id/negara/*/index.html')) if 'class="sp-sos"' in p.read_text(encoding='utf-8')]
+for p in PAGES:
     if p.exists():
         s = p.read_text(encoding='utf-8')
         t = add_strip(s)
         if t != s:
             p.write_text(t, encoding='utf-8')
             n_strip += 1
-print(f'  help menu: "In danger now?" strip on {n_strip} tool pages')
+print(f'  help menu: "In danger now?" strip on {n_strip} tool, corridor and country pages')
 
 n_menu = n_cta = 0
 for p in SITE.rglob('*.html'):

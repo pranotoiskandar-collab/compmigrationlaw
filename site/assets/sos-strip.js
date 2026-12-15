@@ -1,4 +1,4 @@
-/* "In danger now?" strip at the top of the self-help tool pages (added at publish by tools/help_menu.py).
+/* "In danger now?" strip at the top of the self-help tool pages, corridor pages and country pages (added at publish by tools/help_menu.py).
    The person picks the country they are in and gets large buttons for its emergency numbers, from
    /legal-help/emergency.js (each checked on an official page), then KP2MI, then a link to /help/.
    The chosen country is remembered on this phone (the same key as the /help/ page). */
@@ -14,6 +14,8 @@
   };
   var cur = "";
   try { cur = localStorage.getItem("imr-help-c") || ""; } catch (e) {}
+  var here = document.querySelector(".sp-sos[data-c]"); // corridor and country pages: the country of the page comes first
+  if (here && N[here.getAttribute("data-c")]) cur = here.getAttribute("data-c");
   function esc(s) { return String(s).replace(/[&<>"]/g, function (m) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[m]; }); }
   function draw() {
     var l = document.documentElement.lang === "id" ? "id" : "en", t = T[l], li = l === "id" ? 1 : 0, E = window.IMR_EMERGENCY || {};

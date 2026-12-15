@@ -55,8 +55,8 @@ def emergency_box(c, name, emer, L):
     e = emer.get(c)
     if not e:
         return ''
-    s = ('<div class="sp-sos" style="margin:12px 0;padding:14px 16px;border:2px solid #B3261E;border-radius:12px;background:#FFF6F4">'
-         '<p style="margin:0 0 4px;font-weight:700;color:#8C1D18">%s</p><div>' % E(('In danger now in %s? Call:' if L == 'en' else 'Dalam bahaya sekarang di %s? Hubungi:') % name))
+    s = ('<div class="sp-sos" data-c="%s" style="margin:12px 0;padding:14px 16px;border:2px solid #B3261E;border-radius:12px;background:#FFF6F4">'
+         '<p style="margin:0 0 4px;font-weight:700;color:#8C1D18">%s</p><div>' % (E(c), E(('In danger now in %s? Call:' if L == 'en' else 'Dalam bahaya sekarang di %s? Hubungi:') % name)))
     for x in e['n']:
         kind = x[3] if len(x) > 3 else ''
         href = ('sms:' if kind == 'sms' else 'tel:') + x[0]
