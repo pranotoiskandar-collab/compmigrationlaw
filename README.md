@@ -49,6 +49,10 @@ Every database page on theimr.org has a "How to cite" block with a citation, Bib
 
 This DOI always points to the newest release. Each GitHub release is also archived on Zenodo with its own DOI (v2026.11: 10.5281/zenodo.24389325); see [docs/RELEASING.md](docs/RELEASING.md) and [CHANGELOG.md](CHANGELOG.md). GitHub's "Cite this repository" button reads [CITATION.cff](CITATION.cff).
 
+## Tell us how you use the data
+
+Downloads need no sign-up. If you use the data, we would be glad to know how: there is a short, optional form at [theimr.org/open-data](https://theimr.org/open-data/#tell-us) and under "How to cite" on every database page. Answers arrive in the Netlify form `data-use` (see `tools/data_use_form.py`).
+
 ## Adding data
 
 New legal sources from the Middle East, East Asia and other regions go into `data/<database>/incoming/` (for example `data/east-asia/incoming/` or `data/gcc/incoming/`), using the same columns as `data/court-decisions/decisions.csv` where they are court decisions, so rows can move into the database as they are.
