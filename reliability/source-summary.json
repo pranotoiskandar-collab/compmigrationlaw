@@ -1,0 +1,124 @@
+{
+ "run": "2026-12-16",
+ "kind": "machine check (source links), not human verification",
+ "links_checked": 20057,
+ "seconds": 3906,
+ "by_category": {
+  "live": 15486,
+  "unreachable": 4522,
+  "broken": 49
+ },
+ "by_database": {
+  "countries-of-origin": {
+   "live": 603,
+   "unreachable": 462,
+   "broken": 3
+  },
+  "court-decisions": {
+   "unreachable": 3238,
+   "live": 12991,
+   "broken": 9
+  },
+  "east-asia": {
+   "live": 386,
+   "unreachable": 32,
+   "broken": 1
+  },
+  "gcc": {
+   "live": 607,
+   "unreachable": 84,
+   "broken": 12
+  },
+  "migration-law": {
+   "unreachable": 612,
+   "live": 563,
+   "broken": 18
+  },
+  "migration-policies": {
+   "broken": 6,
+   "unreachable": 25,
+   "live": 80
+  },
+  "southeast-asia": {
+   "live": 256,
+   "unreachable": 69
+  }
+ },
+ "decisions_live_text_checks": {
+  "number_found": {
+   "no": 1442,
+   "yes": 5669,
+   "not tested": 5880
+  },
+  "date_found": {
+   "not tested": 6101,
+   "no": 1610,
+   "yes": 4946,
+   "year only: no": 270,
+   "year only: yes": 64
+  },
+  "court_found": {
+   "yes": 5857,
+   "no": 445,
+   "not tested": 6689
+  },
+  "operative": {
+   "operative part not found": 199,
+   "mixed or unclear": 16,
+   "": 12766,
+   "granted or allowed": 5,
+   "dismissed or rejected": 5
+  }
+ },
+ "flags": 3551,
+ "flags_by_kind": {
+  "Link broken": 49,
+  "Our case number was not found in the source text.": 1442,
+  "Our court name was not found in the source text.": 445,
+  "Our decision date was not found in the source text.": 1610,
+  "Coded 'lost'": 1,
+  "Coded 'won'": 4
+ },
+ "unreachable_sites": {
+  "elibrary.judiciary.gov.ph": 1017,
+  "www.paclii.org": 566,
+  "lawlibrary.org.za": 352,
+  "peraturan.bpk.go.id": 235,
+  "efs.kehakiman.gov.my": 217,
+  "ahkam.sjc.bh": 214,
+  "tanzlii.org": 193,
+  "natlex.ilo.org": 188,
+  "vbpl.vn": 102,
+  "ulii.org": 101,
+  "zambialii.org": 86,
+  "namiblii.org": 85,
+  "africanlii.org": 72,
+  "zimlii.org": 71,
+  "encyclop.sjc.gov.qa": 62,
+  "ghalii.org": 53,
+  "rcms.usc.gov.mm": 51,
+  "judgment.judicial.gov.tw": 50,
+  "uaelegislation.gov.ae": 42,
+  "sso.agc.gov.sg": 37,
+  "legalref.judiciary.hk": 36,
+  "eswatinilii.org": 36,
+  "malawilii.org": 35,
+  "www.sccourt.gov.eg": 30,
+  "www.peshawarhighcourt.gov.pk": 29,
+  "www.doe.go.th": 28,
+  "laws.mol.gov.tw": 27,
+  "dlp.dubai.gov.ae": 27,
+  "www.mol.gov.jo": 23,
+  "pakistancode.gov.pk": 22,
+  "www.corteidh.or.cr": 22,
+  "www.labour.gov.eg": 21,
+  "lesotholii.org": 19,
+  "www.iraqfsc.iq": 16,
+  "dole.gov.ph": 15,
+  "decisions.fct-cf.gc.ca": 15,
+  "indiankanoon.org": 11,
+  "beoe.gov.pk": 10,
+  "na.gov.pk": 10,
+  "cons.judicial.gov.tw": 10
+ }
+}

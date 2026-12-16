@@ -1,0 +1,30 @@
+{
+ "run": "2026-12-16",
+ "kind": "machine check (rules), not human verification",
+ "decisions_checked": 16239,
+ "laws_and_policies_checked": 3822,
+ "flags": 644,
+ "entries_flagged": {
+  "countries-of-origin": 42,
+  "court-decisions": 362,
+  "east-asia": 204,
+  "gcc": 6,
+  "migration-law": 21,
+  "migration-policies": 1,
+  "southeast-asia": 5
+ },
+ "by_check": {
+  "court-ended (problem)": 1,
+  "court-name (check)": 2,
+  "court-name-date (check)": 47,
+  "duplicate (check)": 7,
+  "filed-after (problem)": 3,
+  "home-page-link (check)": 41,
+  "law-year (check)": 198,
+  "neutral-year (check)": 4,
+  "no-date (check)": 208,
+  "no-source (problem)": 4,
+  "not-https (check)": 76,
+  "region (check)": 53
+ }
+}

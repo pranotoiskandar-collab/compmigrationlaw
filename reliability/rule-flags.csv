@@ -1,0 +1,645 @@
+database,file,id,check,level,field,value,explanation
+countries-of-origin,data/countries-of-origin/laws-policies.csv,bd-2016-overseas-employment-and-migrants-policy,home-page-link,check,url,https://probashi.gov.bd/,"The link goes to the home page of a website, not to this law. A reader cannot check the entry from it."
+countries-of-origin,data/countries-of-origin/laws-policies.csv,bd-2019-recruiting-agents-licence-and-conduct-ru,home-page-link,check,url,http://bdlaws.minlaw.gov.bd/,"The link goes to the home page of a website, not to this law. A reader cannot check the entry from it."
+countries-of-origin,data/countries-of-origin/laws-policies.csv,id-1945-constitution-arts-27-2-28d-2-and-28i-2,home-page-link,check,url,https://peraturan.bpk.go.id/,"The link goes to the home page of a website, not to this law. A reader cannot check the entry from it."
+countries-of-origin,data/countries-of-origin/laws-policies.csv,id-2007-law-no-21-of-2007-on-the-eradication-of,home-page-link,check,url,https://peraturan.bpk.go.id/,"The link goes to the home page of a website, not to this law. A reader cannot check the entry from it."
+countries-of-origin,data/countries-of-origin/laws-policies.csv,id-2012-law-no-6-of-2012-ratifying-the-un-migran,home-page-link,check,url,https://peraturan.bpk.go.id/,"The link goes to the home page of a website, not to this law. A reader cannot check the entry from it."
+countries-of-origin,data/countries-of-origin/laws-policies.csv,id-2015-manpower-decision-no-260-of-2015-on-halt,home-page-link,check,url,https://jdih.kemnaker.go.id/,"The link goes to the home page of a website, not to this law. A reader cannot check the entry from it."
+countries-of-origin,data/countries-of-origin/laws-policies.csv,in-1983-emigration-rules-1983,home-page-link,check,url,https://www.indiacode.nic.in/,"The link goes to the home page of a website, not to this law. A reader cannot check the entry from it."
+countries-of-origin,data/countries-of-origin/laws-policies.csv,in-2009-guidelines-for-the-indian-community-welf,home-page-link,check,url,https://www.mea.gov.in/,"The link goes to the home page of a website, not to this law. A reader cannot check the entry from it."
+countries-of-origin,data/countries-of-origin/laws-policies.csv,in-2017-pravasi-bharatiya-bima-yojana,home-page-link,check,url,https://emigrate.gov.in/,"The link goes to the home page of a website, not to this law. A reader cannot check the entry from it."
+countries-of-origin,data/countries-of-origin/laws-policies.csv,in-2021-draft-emigration-bill,home-page-link,check,url,https://www.mea.gov.in/,"The link goes to the home page of a website, not to this law. A reader cannot check the entry from it."
+countries-of-origin,data/countries-of-origin/laws-policies.csv,np-2012-foreign-employment-policy-2068-2012,home-page-link,check,url,https://moless.gov.np/,"The link goes to the home page of a website, not to this law. A reader cannot check the entry from it."
+countries-of-origin,data/countries-of-origin/laws-policies.csv,np-2015-cabinet-decision-on-free-visa-free-ticke,home-page-link,check,url,https://dofe.gov.np/,"The link goes to the home page of a website, not to this law. A reader cannot check the entry from it."
+countries-of-origin,data/countries-of-origin/laws-policies.csv,np-2017-guidelines-for-sending-domestic-workers,home-page-link,check,url,https://dofe.gov.np/,"The link goes to the home page of a website, not to this law. A reader cannot check the entry from it."
+countries-of-origin,data/countries-of-origin/laws-policies.csv,ph-2003-expanded-anti-trafficking-in-persons-act,home-page-link,check,url,https://www.officialgazette.gov.ph/,"The link goes to the home page of a website, not to this law. A reader cannot check the entry from it."
+countries-of-origin,data/countries-of-origin/laws-policies.csv,ph-2016-overseas-workers-welfare-administration,home-page-link,check,url,https://www.officialgazette.gov.ph/,"The link goes to the home page of a website, not to this law. A reader cannot check the entry from it."
+countries-of-origin,data/countries-of-origin/laws-policies.csv,ph-2019-office-for-social-welfare-attach-act-ra,home-page-link,check,url,https://www.officialgazette.gov.ph/,"The link goes to the home page of a website, not to this law. A reader cannot check the entry from it."
+countries-of-origin,data/countries-of-origin/laws-policies.csv,ph-2023-dmw-rules-and-regulations-on-the-recruit,home-page-link,check,url,https://dmw.gov.ph/,"The link goes to the home page of a website, not to this law. A reader cannot check the entry from it."
+countries-of-origin,data/countries-of-origin/laws-policies.csv,pk-2020-national-emigration-and-welfare-policy-f,home-page-link,check,url,https://ophrd.gov.pk/,"The link goes to the home page of a website, not to this law. A reader cannot check the entry from it."
+countries-of-origin,data/countries-of-origin/laws-policies.csv,bd-1874-the-foreign-recruiting-act-1874,not-https,check,url,http://bdlaws.minlaw.gov.bd/act-31.html,Link is not a full https:// address.
+countries-of-origin,data/countries-of-origin/laws-policies.csv,bd-1920-the-passport-act-1920,not-https,check,url,http://bdlaws.minlaw.gov.bd/act-121.html,Link is not a full https:// address.
+countries-of-origin,data/countries-of-origin/laws-policies.csv,bd-1926-the-naturalization-act-1926,not-https,check,url,http://bdlaws.minlaw.gov.bd/act-139.html,Link is not a full https:// address.
+countries-of-origin,data/countries-of-origin/laws-policies.csv,bd-1939-the-registration-of-foreigners-act-1939,not-https,check,url,http://bdlaws.minlaw.gov.bd/act-182.html,Link is not a full https:// address.
+countries-of-origin,data/countries-of-origin/laws-policies.csv,bd-1946-the-foreigners-act-1946,not-https,check,url,http://bdlaws.minlaw.gov.bd/act-216.html,Link is not a full https:// address.
+countries-of-origin,data/countries-of-origin/laws-policies.csv,bd-1951-the-citizenship-act-1951,not-https,check,url,http://bdlaws.minlaw.gov.bd/act-242.html,Link is not a full https:// address.
+countries-of-origin,data/countries-of-origin/laws-policies.csv,bd-1952-the-control-of-entry-act-1952,not-https,check,url,http://bdlaws.minlaw.gov.bd/act-251.html,Link is not a full https:// address.
+countries-of-origin,data/countries-of-origin/laws-policies.csv,bd-1952-the-passport-offences-act-1952,not-https,check,url,http://bdlaws.minlaw.gov.bd/act-252.html,Link is not a full https:// address.
+countries-of-origin,data/countries-of-origin/laws-policies.csv,bd-1961-the-domestic-servants-registration-ordin,not-https,check,url,http://bdlaws.minlaw.gov.bd/act-321.html,Link is not a full https:// address.
+countries-of-origin,data/countries-of-origin/laws-policies.csv,bd-1965-the-control-of-employment-ordinance-1965,not-https,check,url,http://bdlaws.minlaw.gov.bd/act-342.html,Link is not a full https:// address.
+countries-of-origin,data/countries-of-origin/laws-policies.csv,bd-1972-the-bangladesh-citizenship-temporary-pro,not-https,check,url,http://bdlaws.minlaw.gov.bd/act-423.html,Link is not a full https:// address.
+countries-of-origin,data/countries-of-origin/laws-policies.csv,bd-1973-the-bangladesh-passport-order-1973,not-https,check,url,http://bdlaws.minlaw.gov.bd/act-445.html,Link is not a full https:// address.
+countries-of-origin,data/countries-of-origin/laws-policies.csv,bd-1974-the-extradition-act-1974,not-https,check,url,http://bdlaws.minlaw.gov.bd/act-479.html,Link is not a full https:// address.
+countries-of-origin,data/countries-of-origin/laws-policies.csv,bd-1983-the-bangladesh-merchant-shipping-ordinan,not-https,check,url,http://bdlaws.minlaw.gov.bd/act-642.html,Link is not a full https:// address.
+countries-of-origin,data/countries-of-origin/laws-policies.csv,bd-1984-the-agricultural-labour-minimum-wages-or,not-https,check,url,http://bdlaws.minlaw.gov.bd/act-666.html,Link is not a full https:// address.
+countries-of-origin,data/countries-of-origin/laws-policies.csv,bd-2006-bangladesh-labour-act-2006,not-https,check,url,http://bdlaws.minlaw.gov.bd/act-952.html,Link is not a full https:// address.
+countries-of-origin,data/countries-of-origin/laws-policies.csv,bd-2006-bangladesh-labour-welfare-foundation-act,not-https,check,url,http://bdlaws.minlaw.gov.bd/act-943.html,Link is not a full https:// address.
+countries-of-origin,data/countries-of-origin/laws-policies.csv,bd-2010-probashi-kallyan-bank-act-2010,not-https,check,url,http://bdlaws.minlaw.gov.bd/act-1060.html,Link is not a full https:// address.
+countries-of-origin,data/countries-of-origin/laws-policies.csv,bd-2016-bangladesh-tea-workers-welfare-fund-act,not-https,check,url,http://bdlaws.minlaw.gov.bd/act-1173.html,Link is not a full https:// address.
+countries-of-origin,data/countries-of-origin/laws-policies.csv,bd-2019-bangladesh-epz-labour-act-2019,not-https,check,url,http://bdlaws.minlaw.gov.bd/act-1285.html,Link is not a full https:// address.
+countries-of-origin,data/countries-of-origin/laws-policies.csv,bd-2019-recruiting-agents-licence-and-conduct-ru,not-https,check,url,http://bdlaws.minlaw.gov.bd/,Link is not a full https:// address.
+countries-of-origin,data/countries-of-origin/laws-policies.csv,bd-2024-overseas-employment-and-migrants-amendme,not-https,check,url,http://bdlaws.minlaw.gov.bd/act-1509.html,Link is not a full https:// address.
+countries-of-origin,data/countries-of-origin/laws-policies.csv,bd-2025-bangladesh-labour-amendment-ordinance-20,not-https,check,url,http://bdlaws.minlaw.gov.bd/act-1578.html,Link is not a full https:// address.
+countries-of-origin,data/countries-of-origin/laws-policies.csv,bd-2026-bangladesh-labour-amendment-act-2026,not-https,check,url,http://bdlaws.minlaw.gov.bd/act-1672.html,Link is not a full https:// address.
+countries-of-origin,data/countries-of-origin/laws-policies.csv,bd-2026-prevention-and-suppression-of-human-traf,not-https,check,url,http://bdlaws.minlaw.gov.bd/act-1598.html,Link is not a full https:// address.
+court-decisions,data/court-decisions/decisions.csv,c-l-kr-230409,court-ended,problem,date,2011-04-15,"Dated 2011-04-15, but 'Seoul District Court' stopped existing (under this name) on 2004-02-08. Renamed Seoul Central District Court in February 2004."
+court-decisions,data/court-decisions/decisions.csv,c-l-eaca-ramji-1950,filed-after,problem,citation,Civil Appeal 85 of 1954; [1950] EACA 20,"The case number (case number) says the case was filed in 1954, after the decision date 1950-01-01."
+court-decisions,data/court-decisions/decisions.csv,c-l-reg-ntaka-1988,filed-after,problem,citation,[1988] ACHPR 18; Communication 33 of 1989,"The case number (case number) says the case was filed in 1989, after the decision date 1988-10-26."
+court-decisions,data/court-decisions/decisions.csv,c-l-tw-pcda-104-24-20140514-1,filed-after,problem,citation,104年度簡字第24號 PCDA,"The case number (ROC year 104) says the case was filed in 2015, after the decision date 2014-05-14."
+court-decisions,data/court-decisions/decisions.csv,c-l-mo-court-of-sec-199-2000,no-source,problem,sources,,No source link.
+court-decisions,data/court-decisions/decisions.csv,c-l-kr-410704,court-name,check,court,Court of Korea (to be checked),"Court name has empty brackets, a placeholder or mixed scripts."
+court-decisions,data/court-decisions/decisions.csv,c-l-kr-412972,court-name,check,court,Court of Korea (to be checked),"Court name has empty brackets, a placeholder or mixed scripts."
+court-decisions,data/court-decisions/decisions.csv,c-h-za-jaga-1950,court-name-date,check,date,1950-10-17,"Dated 1950-10-17, but 'Supreme Court of Appeal of South Africa' only existed (under this name) from 1997-02-04. This name dates from 4 February 1997; before that it was the Appellate Division of the Supreme Court."
+court-decisions,data/court-decisions/decisions.csv,c-l-tw-tpaa-88-22-19990114,court-name-date,check,date,1999-01-14,"Dated 1999-01-14, but 'Supreme Administrative Court, Taiwan' only existed (under this name) from 2000-07-01. This name dates from 1 July 2000; before that the court was the Administrative Court (行政法院)."
+court-decisions,data/court-decisions/decisions.csv,c-l-za-aronwicz-1949,court-name-date,check,date,1949-12-12,"Dated 1949-12-12, but 'Supreme Court of Appeal of South Africa' only existed (under this name) from 1997-02-04. This name dates from 4 February 1997; before that it was the Appellate Division of the Supreme Court."
+court-decisions,data/court-decisions/decisions.csv,c-l-za-bhana-r-1953,court-name-date,check,date,1953-11-16,"Dated 1953-11-16, but 'Supreme Court of Appeal of South Africa' only existed (under this name) from 1997-02-04. This name dates from 4 February 1997; before that it was the Appellate Division of the Supreme Court."
+court-decisions,data/court-decisions/decisions.csv,c-l-za-ebrahim-1976,court-name-date,check,date,1976-11-30,"Dated 1976-11-30, but 'Supreme Court of Appeal of South Africa' only existed (under this name) from 1997-02-04. This name dates from 4 February 1997; before that it was the Appellate Division of the Supreme Court."
+court-decisions,data/court-decisions/decisions.csv,c-l-za-khan-1951,court-name-date,check,date,1951-12-10,"Dated 1951-12-10, but 'Supreme Court of Appeal of South Africa' only existed (under this name) from 1997-02-04. This name dates from 4 February 1997; before that it was the Appellate Division of the Supreme Court."
+court-decisions,data/court-decisions/decisions.csv,c-l-za-malilang-1986,court-name-date,check,date,1986-06-19,"Dated 1986-06-19, but 'Supreme Court of Appeal of South Africa' only existed (under this name) from 1997-02-04. This name dates from 4 February 1997; before that it was the Appellate Division of the Supreme Court."
+court-decisions,data/court-decisions/decisions.csv,c-l-za-motsoeneng-1995,court-name-date,check,date,1995-05-19,"Dated 1995-05-19, but 'Supreme Court of Appeal of South Africa' only existed (under this name) from 1997-02-04. This name dates from 4 February 1997; before that it was the Appellate Division of the Supreme Court."
+court-decisions,data/court-decisions/decisions.csv,c-l-za-tshwete-1987,court-name-date,check,date,1987-12-02,"Dated 1987-12-02, but 'Supreme Court of Appeal of South Africa' only existed (under this name) from 1997-02-04. This name dates from 4 February 1997; before that it was the Appellate Division of the Supreme Court."
+court-decisions,data/court-decisions/decisions.csv,c-mm-mlr-1963-753-755,court-name-date,check,court,Supreme Court of the Union (Myanmar),"Dated 1963, but Myanmar had no 'Supreme Court of the Union' between March 1962 and March 2011 (the top court was the Chief Court, then the Central Court, then the Supreme Court). The court name, or the date, needs checking."
+court-decisions,data/court-decisions/decisions.csv,c-mm-mlr-1963-831-833,court-name-date,check,court,Supreme Court of the Union (Myanmar),"Dated 1963, but Myanmar had no 'Supreme Court of the Union' between March 1962 and March 2011 (the top court was the Chief Court, then the Central Court, then the Supreme Court). The court name, or the date, needs checking."
+court-decisions,data/court-decisions/decisions.csv,c-mm-mlr-1964-189-191,court-name-date,check,court,Supreme Court of the Union (Myanmar),"Dated 1964, but Myanmar had no 'Supreme Court of the Union' between March 1962 and March 2011 (the top court was the Chief Court, then the Central Court, then the Supreme Court). The court name, or the date, needs checking."
+court-decisions,data/court-decisions/decisions.csv,c-mm-mlr-1964-661-665,court-name-date,check,court,Supreme Court of the Union (Myanmar),"Dated 1964, but Myanmar had no 'Supreme Court of the Union' between March 1962 and March 2011 (the top court was the Chief Court, then the Central Court, then the Supreme Court). The court name, or the date, needs checking."
+court-decisions,data/court-decisions/decisions.csv,c-mm-mlr-1965-108-111,court-name-date,check,court,Supreme Court of the Union (Myanmar),"Dated 1965, but Myanmar had no 'Supreme Court of the Union' between March 1962 and March 2011 (the top court was the Chief Court, then the Central Court, then the Supreme Court). The court name, or the date, needs checking."
+court-decisions,data/court-decisions/decisions.csv,c-mm-mlr-1965-657-658,court-name-date,check,court,Supreme Court of the Union (Myanmar),"Dated 1965, but Myanmar had no 'Supreme Court of the Union' between March 1962 and March 2011 (the top court was the Chief Court, then the Central Court, then the Supreme Court). The court name, or the date, needs checking."
+court-decisions,data/court-decisions/decisions.csv,c-mm-mlr-1966-111-113,court-name-date,check,court,Supreme Court of the Union (Myanmar),"Dated 1966, but Myanmar had no 'Supreme Court of the Union' between March 1962 and March 2011 (the top court was the Chief Court, then the Central Court, then the Supreme Court). The court name, or the date, needs checking."
+court-decisions,data/court-decisions/decisions.csv,c-mm-mlr-1966-320-323,court-name-date,check,court,Supreme Court of the Union (Myanmar),"Dated 1966, but Myanmar had no 'Supreme Court of the Union' between March 1962 and March 2011 (the top court was the Chief Court, then the Central Court, then the Supreme Court). The court name, or the date, needs checking."
+court-decisions,data/court-decisions/decisions.csv,c-mm-mlr-1966-508-512,court-name-date,check,court,Supreme Court of the Union (Myanmar),"Dated 1966, but Myanmar had no 'Supreme Court of the Union' between March 1962 and March 2011 (the top court was the Chief Court, then the Central Court, then the Supreme Court). The court name, or the date, needs checking."
+court-decisions,data/court-decisions/decisions.csv,c-mm-mlr-1966-583-585,court-name-date,check,court,Supreme Court of the Union (Myanmar),"Dated 1966, but Myanmar had no 'Supreme Court of the Union' between March 1962 and March 2011 (the top court was the Chief Court, then the Central Court, then the Supreme Court). The court name, or the date, needs checking."
+court-decisions,data/court-decisions/decisions.csv,c-mm-mlr-1967-51-54,court-name-date,check,court,Supreme Court of the Union (Myanmar),"Dated 1967, but Myanmar had no 'Supreme Court of the Union' between March 1962 and March 2011 (the top court was the Chief Court, then the Central Court, then the Supreme Court). The court name, or the date, needs checking."
+court-decisions,data/court-decisions/decisions.csv,c-mm-mlr-1968-127-130,court-name-date,check,court,Supreme Court of the Union (Myanmar),"Dated 1968, but Myanmar had no 'Supreme Court of the Union' between March 1962 and March 2011 (the top court was the Chief Court, then the Central Court, then the Supreme Court). The court name, or the date, needs checking."
+court-decisions,data/court-decisions/decisions.csv,c-mm-mlr-1968-134-138,court-name-date,check,court,Supreme Court of the Union (Myanmar),"Dated 1968, but Myanmar had no 'Supreme Court of the Union' between March 1962 and March 2011 (the top court was the Chief Court, then the Central Court, then the Supreme Court). The court name, or the date, needs checking."
+court-decisions,data/court-decisions/decisions.csv,c-mm-mlr-1968-42-45,court-name-date,check,court,Supreme Court of the Union (Myanmar),"Dated 1968, but Myanmar had no 'Supreme Court of the Union' between March 1962 and March 2011 (the top court was the Chief Court, then the Central Court, then the Supreme Court). The court name, or the date, needs checking."
+court-decisions,data/court-decisions/decisions.csv,c-mm-mlr-1969-99-106,court-name-date,check,court,Supreme Court of the Union (Myanmar),"Dated 1969, but Myanmar had no 'Supreme Court of the Union' between March 1962 and March 2011 (the top court was the Chief Court, then the Central Court, then the Supreme Court). The court name, or the date, needs checking."
+court-decisions,data/court-decisions/decisions.csv,c-mm-mlr-1970-172-176,court-name-date,check,court,Supreme Court of the Union (Myanmar),"Dated 1970, but Myanmar had no 'Supreme Court of the Union' between March 1962 and March 2011 (the top court was the Chief Court, then the Central Court, then the Supreme Court). The court name, or the date, needs checking."
+court-decisions,data/court-decisions/decisions.csv,c-mm-mlr-1970-222-231,court-name-date,check,court,Supreme Court of the Union (Myanmar),"Dated 1970, but Myanmar had no 'Supreme Court of the Union' between March 1962 and March 2011 (the top court was the Chief Court, then the Central Court, then the Supreme Court). The court name, or the date, needs checking."
+court-decisions,data/court-decisions/decisions.csv,c-mm-mlr-1970-49-63,court-name-date,check,court,Supreme Court of the Union (Myanmar),"Dated 1970, but Myanmar had no 'Supreme Court of the Union' between March 1962 and March 2011 (the top court was the Chief Court, then the Central Court, then the Supreme Court). The court name, or the date, needs checking."
+court-decisions,data/court-decisions/decisions.csv,c-mm-mlr-1971-156-159,court-name-date,check,court,Supreme Court of the Union (Myanmar),"Dated 1971, but Myanmar had no 'Supreme Court of the Union' between March 1962 and March 2011 (the top court was the Chief Court, then the Central Court, then the Supreme Court). The court name, or the date, needs checking."
+court-decisions,data/court-decisions/decisions.csv,c-mm-mlr-1975-84-86,court-name-date,check,court,Supreme Court of the Union (Myanmar),"Dated 1975, but Myanmar had no 'Supreme Court of the Union' between March 1962 and March 2011 (the top court was the Chief Court, then the Central Court, then the Supreme Court). The court name, or the date, needs checking."
+court-decisions,data/court-decisions/decisions.csv,c-mm-mlr-1975-87-89,court-name-date,check,court,Supreme Court of the Union (Myanmar),"Dated 1975, but Myanmar had no 'Supreme Court of the Union' between March 1962 and March 2011 (the top court was the Chief Court, then the Central Court, then the Supreme Court). The court name, or the date, needs checking."
+court-decisions,data/court-decisions/decisions.csv,c-mm-mlr-1976-12-16,court-name-date,check,court,Supreme Court of the Union (Myanmar),"Dated 1976, but Myanmar had no 'Supreme Court of the Union' between March 1962 and March 2011 (the top court was the Chief Court, then the Central Court, then the Supreme Court). The court name, or the date, needs checking."
+court-decisions,data/court-decisions/decisions.csv,c-mm-mlr-1976-20-22,court-name-date,check,court,Supreme Court of the Union (Myanmar),"Dated 1976, but Myanmar had no 'Supreme Court of the Union' between March 1962 and March 2011 (the top court was the Chief Court, then the Central Court, then the Supreme Court). The court name, or the date, needs checking."
+court-decisions,data/court-decisions/decisions.csv,c-mm-mlr-1976-95-96,court-name-date,check,court,Supreme Court of the Union (Myanmar),"Dated 1976, but Myanmar had no 'Supreme Court of the Union' between March 1962 and March 2011 (the top court was the Chief Court, then the Central Court, then the Supreme Court). The court name, or the date, needs checking."
+court-decisions,data/court-decisions/decisions.csv,c-mm-mlr-1977-28-31,court-name-date,check,court,Supreme Court of the Union (Myanmar),"Dated 1977, but Myanmar had no 'Supreme Court of the Union' between March 1962 and March 2011 (the top court was the Chief Court, then the Central Court, then the Supreme Court). The court name, or the date, needs checking."
+court-decisions,data/court-decisions/decisions.csv,c-mm-mlr-1977-31-34,court-name-date,check,court,Supreme Court of the Union (Myanmar),"Dated 1977, but Myanmar had no 'Supreme Court of the Union' between March 1962 and March 2011 (the top court was the Chief Court, then the Central Court, then the Supreme Court). The court name, or the date, needs checking."
+court-decisions,data/court-decisions/decisions.csv,c-mm-mlr-1984-28-29,court-name-date,check,court,Supreme Court of the Union (Myanmar),"Dated 1984, but Myanmar had no 'Supreme Court of the Union' between March 1962 and March 2011 (the top court was the Chief Court, then the Central Court, then the Supreme Court). The court name, or the date, needs checking."
+court-decisions,data/court-decisions/decisions.csv,c-mm-mlr-1991-58-62,court-name-date,check,court,Supreme Court of the Union (Myanmar),"Dated 1991, but Myanmar had no 'Supreme Court of the Union' between March 1962 and March 2011 (the top court was the Chief Court, then the Central Court, then the Supreme Court). The court name, or the date, needs checking."
+court-decisions,data/court-decisions/decisions.csv,c-mm-mlr-1992-16-19,court-name-date,check,court,Supreme Court of the Union (Myanmar),"Dated 1992, but Myanmar had no 'Supreme Court of the Union' between March 1962 and March 2011 (the top court was the Chief Court, then the Central Court, then the Supreme Court). The court name, or the date, needs checking."
+court-decisions,data/court-decisions/decisions.csv,c-mm-mlr-1993-106-109,court-name-date,check,court,Supreme Court of the Union (Myanmar),"Dated 1993, but Myanmar had no 'Supreme Court of the Union' between March 1962 and March 2011 (the top court was the Chief Court, then the Central Court, then the Supreme Court). The court name, or the date, needs checking."
+court-decisions,data/court-decisions/decisions.csv,c-mm-mlr-1993-47-51,court-name-date,check,court,Supreme Court of the Union (Myanmar),"Dated 1993, but Myanmar had no 'Supreme Court of the Union' between March 1962 and March 2011 (the top court was the Chief Court, then the Central Court, then the Supreme Court). The court name, or the date, needs checking."
+court-decisions,data/court-decisions/decisions.csv,c-mm-mlr-1993-56-61,court-name-date,check,court,Supreme Court of the Union (Myanmar),"Dated 1993, but Myanmar had no 'Supreme Court of the Union' between March 1962 and March 2011 (the top court was the Chief Court, then the Central Court, then the Supreme Court). The court name, or the date, needs checking."
+court-decisions,data/court-decisions/decisions.csv,c-mm-mlr-1996-114-118,court-name-date,check,court,Supreme Court of the Union (Myanmar),"Dated 1996, but Myanmar had no 'Supreme Court of the Union' between March 1962 and March 2011 (the top court was the Chief Court, then the Central Court, then the Supreme Court). The court name, or the date, needs checking."
+court-decisions,data/court-decisions/decisions.csv,c-mm-mlr-1999-190-199,court-name-date,check,court,Supreme Court of the Union (Myanmar),"Dated 1999, but Myanmar had no 'Supreme Court of the Union' between March 1962 and March 2011 (the top court was the Chief Court, then the Central Court, then the Supreme Court). The court name, or the date, needs checking."
+court-decisions,data/court-decisions/decisions.csv,c-mm-mlr-1999-224-233,court-name-date,check,court,Supreme Court of the Union (Myanmar),"Dated 1999, but Myanmar had no 'Supreme Court of the Union' between March 1962 and March 2011 (the top court was the Chief Court, then the Central Court, then the Supreme Court). The court name, or the date, needs checking."
+court-decisions,data/court-decisions/decisions.csv,c-mm-mlr-2007-44-51,court-name-date,check,court,Supreme Court of the Union (Myanmar),"Dated 2007, but Myanmar had no 'Supreme Court of the Union' between March 1962 and March 2011 (the top court was the Chief Court, then the Central Court, then the Supreme Court). The court name, or the date, needs checking."
+court-decisions,data/court-decisions/decisions.csv,c-mm-usc-cr-480b-1992,court-name-date,check,court,Supreme Court of the Union (Myanmar),"Dated 1993-07-23, but Myanmar had no 'Supreme Court of the Union' between March 1962 and March 2011 (the top court was the Chief Court, then the Central Court, then the Supreme Court). The court name, or the date, needs checking."
+court-decisions,data/court-decisions/decisions.csv,c-mm-usc-cv-50-1965,court-name-date,check,court,Supreme Court of the Union (Myanmar),"Dated 1966-03-19, but Myanmar had no 'Supreme Court of the Union' between March 1962 and March 2011 (the top court was the Chief Court, then the Central Court, then the Supreme Court). The court name, or the date, needs checking."
+court-decisions,,c-l-lb-crimapp-2013-70584,duplicate,check,citation,"criminal court of appeal, decision of 2013-03-14 (number not given)","Same court and case number as c-l-lb-crimapp-2013-70589, c-l-lb-crimapp-2013-70640. May be one decision entered twice, or separate rulings with one number."
+court-decisions,,c-l-lb-crimapp-2013-70589,duplicate,check,citation,"criminal court of appeal, decision of 2013-03-14 (number not given)","Same court and case number as c-l-lb-crimapp-2013-70584, c-l-lb-crimapp-2013-70640. May be one decision entered twice, or separate rulings with one number."
+court-decisions,,c-l-lb-crimapp-2013-70640,duplicate,check,citation,"criminal court of appeal, decision of 2013-03-14 (number not given)","Same court and case number as c-l-lb-crimapp-2013-70584, c-l-lb-crimapp-2013-70589. May be one decision entered twice, or separate rulings with one number."
+court-decisions,,c-l-lb-shura-1954-61458,duplicate,check,citation,"state shura council, decision 512/1954","Same court and case number as c-l-lb-shura-1954-61479. May be one decision entered twice, or separate rulings with one number."
+court-decisions,,c-l-lb-shura-1954-61479,duplicate,check,citation,"state shura council, decision 512/1954","Same court and case number as c-l-lb-shura-1954-61458. May be one decision entered twice, or separate rulings with one number."
+court-decisions,,c-l-tw-tpba-96-1224-20080505,duplicate,check,citation,96年度訴字第1224號 tpba,"Same court and case number as c-l-tw-tpba-96-1224-20081127. May be one decision entered twice, or separate rulings with one number."
+court-decisions,,c-l-tw-tpba-96-1224-20081127,duplicate,check,citation,96年度訴字第1224號 tpba,"Same court and case number as c-l-tw-tpba-96-1224-20080505. May be one decision entered twice, or separate rulings with one number."
+court-decisions,data/court-decisions/hk-cfi-nonrefoulement.csv,c-l-hk-2021-hkcfi-3835,neutral-year,check,date,2022-01-03,"Neutral citation [2021] HKCFI 3835 carries the year 2021, but the decision date is 2022-01-03. A neutral citation normally carries the year of judgment."
+court-decisions,data/court-decisions/hk-cfi-nonrefoulement.csv,c-l-hk-2021-hkcfi-3921,neutral-year,check,date,2022-01-17,"Neutral citation [2021] HKCFI 3921 carries the year 2021, but the decision date is 2022-01-17. A neutral citation normally carries the year of judgment."
+court-decisions,data/court-decisions/decisions.csv,c-l-pg-1988-pgsc-19-1989,neutral-year,check,date,1989-04-13,"Neutral citation [1988] PGSC 19 carries the year 1988, but the decision date is 1989-04-13. A neutral citation normally carries the year of judgment."
+court-decisions,data/court-decisions/decisions.csv,lubiano-2020,neutral-year,check,date,2020-09-21,"Neutral citation [2018] HKCFI 331 carries the year 2018, but the decision date is 2020-09-21. A neutral citation normally carries the year of judgment."
+court-decisions,data/court-decisions/decisions.csv,c-h-kr-2010guhap19089,no-date,check,date,,No decision date. Look up the date in the official source.
+court-decisions,data/court-decisions/decisions.csv,c-h-kr-2010nu7811,no-date,check,date,,No decision date. Look up the date in the official source.
+court-decisions,data/court-decisions/decisions.csv,c-h-kr-2014gudan30668,no-date,check,date,,No decision date. Look up the date in the official source.
+court-decisions,data/court-decisions/decisions.csv,c-h-kr-2015gudan100121,no-date,check,date,,No decision date. Look up the date in the official source.
+court-decisions,data/court-decisions/decisions.csv,c-h-kr-2015guhap80277,no-date,check,date,,No decision date. Look up the date in the official source.
+court-decisions,data/court-decisions/decisions.csv,c-h-kr-2015nu41960,no-date,check,date,,No decision date. Look up the date in the official source.
+court-decisions,data/court-decisions/decisions.csv,c-h-kr-2017hun-ma1270,no-date,check,date,,No decision date. Look up the date in the official source.
+court-decisions,data/court-decisions/decisions.csv,c-h-kr-2017nu48224,no-date,check,date,,No decision date. Look up the date in the official source.
+court-decisions,data/court-decisions/decisions.csv,c-h-kr-2019guhap75983,no-date,check,date,,No decision date. Look up the date in the official source.
+court-decisions,data/court-decisions/decisions.csv,c-h-kr-2019hun-ma465,no-date,check,date,,No decision date. Look up the date in the official source.
+court-decisions,data/court-decisions/decisions.csv,c-h-kr-2019hun-ma607,no-date,check,date,,No decision date. Look up the date in the official source.
+court-decisions,data/court-decisions/decisions.csv,c-h-kr-2019hun-ma610,no-date,check,date,,No decision date. Look up the date in the official source.
+court-decisions,data/court-decisions/decisions.csv,c-h-kr-2020gudan102336,no-date,check,date,,No decision date. Look up the date in the official source.
+court-decisions,data/court-decisions/decisions.csv,c-h-kr-2020guhap80714,no-date,check,date,,No decision date. Look up the date in the official source.
+court-decisions,data/court-decisions/decisions.csv,c-h-kr-2020nu10363,no-date,check,date,,No decision date. Look up the date in the official source.
+court-decisions,data/court-decisions/decisions.csv,c-h-kr-2021nu62692,no-date,check,date,,No decision date. Look up the date in the official source.
+court-decisions,data/court-decisions/decisions.csv,c-h-kr-2024guhap11303,no-date,check,date,,No decision date. Look up the date in the official source.
+court-decisions,data/court-decisions/decisions.csv,c-l-kr-361614,no-date,check,date,,No decision date. Look up the date in the official source.
+court-decisions,data/court-decisions/decisions.csv,c-l-kr-361618,no-date,check,date,,No decision date. Look up the date in the official source.
+court-decisions,data/court-decisions/decisions.csv,c-l-kr-362692,no-date,check,date,,No decision date. Look up the date in the official source.
+court-decisions,data/court-decisions/decisions.csv,c-l-kr-362826,no-date,check,date,,No decision date. Look up the date in the official source.
+court-decisions,data/court-decisions/decisions.csv,c-l-kr-363528,no-date,check,date,,No decision date. Look up the date in the official source.
+court-decisions,data/court-decisions/decisions.csv,c-l-kr-364032,no-date,check,date,,No decision date. Look up the date in the official source.
+court-decisions,data/court-decisions/decisions.csv,c-l-kr-364270,no-date,check,date,,No decision date. Look up the date in the official source.
+court-decisions,data/court-decisions/decisions.csv,c-l-kr-364556,no-date,check,date,,No decision date. Look up the date in the official source.
+court-decisions,data/court-decisions/decisions.csv,c-l-kr-364584,no-date,check,date,,No decision date. Look up the date in the official source.
+court-decisions,data/court-decisions/decisions.csv,c-l-kr-364800,no-date,check,date,,No decision date. Look up the date in the official source.
+court-decisions,data/court-decisions/decisions.csv,c-l-kr-364874,no-date,check,date,,No decision date. Look up the date in the official source.
+court-decisions,data/court-decisions/decisions.csv,c-l-kr-365046,no-date,check,date,,No decision date. Look up the date in the official source.
+court-decisions,data/court-decisions/decisions.csv,c-l-kr-365074,no-date,check,date,,No decision date. Look up the date in the official source.
+court-decisions,data/court-decisions/decisions.csv,c-l-kr-365868,no-date,check,date,,No decision date. Look up the date in the official source.
+court-decisions,data/court-decisions/decisions.csv,c-l-kr-366814,no-date,check,date,,No decision date. Look up the date in the official source.
+court-decisions,data/court-decisions/decisions.csv,c-l-kr-366894,no-date,check,date,,No decision date. Look up the date in the official source.
+court-decisions,data/court-decisions/decisions.csv,c-l-kr-367074,no-date,check,date,,No decision date. Look up the date in the official source.
+court-decisions,data/court-decisions/decisions.csv,c-l-kr-367456,no-date,check,date,,No decision date. Look up the date in the official source.
+court-decisions,data/court-decisions/decisions.csv,c-l-kr-368152,no-date,check,date,,No decision date. Look up the date in the official source.
+court-decisions,data/court-decisions/decisions.csv,c-l-kr-368462,no-date,check,date,,No decision date. Look up the date in the official source.
+court-decisions,data/court-decisions/decisions.csv,c-l-kr-369494,no-date,check,date,,No decision date. Look up the date in the official source.
+court-decisions,data/court-decisions/decisions.csv,c-l-kr-370190,no-date,check,date,,No decision date. Look up the date in the official source.
+court-decisions,data/court-decisions/decisions.csv,c-l-kr-370400,no-date,check,date,,No decision date. Look up the date in the official source.
+court-decisions,data/court-decisions/decisions.csv,c-l-kr-370674,no-date,check,date,,No decision date. Look up the date in the official source.
+court-decisions,data/court-decisions/decisions.csv,c-l-kr-371520,no-date,check,date,,No decision date. Look up the date in the official source.
+court-decisions,data/court-decisions/decisions.csv,c-l-kr-372520,no-date,check,date,,No decision date. Look up the date in the official source.
+court-decisions,data/court-decisions/decisions.csv,c-l-kr-372686,no-date,check,date,,No decision date. Look up the date in the official source.
+court-decisions,data/court-decisions/decisions.csv,c-l-kr-373092,no-date,check,date,,No decision date. Look up the date in the official source.
+court-decisions,data/court-decisions/decisions.csv,c-l-kr-373228,no-date,check,date,,No decision date. Look up the date in the official source.
+court-decisions,data/court-decisions/decisions.csv,c-l-kr-373234,no-date,check,date,,No decision date. Look up the date in the official source.
+court-decisions,data/court-decisions/decisions.csv,c-l-kr-373374,no-date,check,date,,No decision date. Look up the date in the official source.
+court-decisions,data/court-decisions/decisions.csv,c-l-kr-373386,no-date,check,date,,No decision date. Look up the date in the official source.
+court-decisions,data/court-decisions/decisions.csv,c-l-kr-373602,no-date,check,date,,No decision date. Look up the date in the official source.
+court-decisions,data/court-decisions/decisions.csv,c-l-kr-373680,no-date,check,date,,No decision date. Look up the date in the official source.
+court-decisions,data/court-decisions/decisions.csv,c-l-kr-373974,no-date,check,date,,No decision date. Look up the date in the official source.
+court-decisions,data/court-decisions/decisions.csv,c-l-kr-374034,no-date,check,date,,No decision date. Look up the date in the official source.
+court-decisions,data/court-decisions/decisions.csv,c-l-kr-374158,no-date,check,date,,No decision date. Look up the date in the official source.
+court-decisions,data/court-decisions/decisions.csv,c-l-kr-374310,no-date,check,date,,No decision date. Look up the date in the official source.
+court-decisions,data/court-decisions/decisions.csv,c-l-kr-374476,no-date,check,date,,No decision date. Look up the date in the official source.
+court-decisions,data/court-decisions/decisions.csv,c-l-kr-375206,no-date,check,date,,No decision date. Look up the date in the official source.
+court-decisions,data/court-decisions/decisions.csv,c-l-kr-376254,no-date,check,date,,No decision date. Look up the date in the official source.
+court-decisions,data/court-decisions/decisions.csv,c-l-kr-376472,no-date,check,date,,No decision date. Look up the date in the official source.
+court-decisions,data/court-decisions/decisions.csv,c-l-kr-377486,no-date,check,date,,No decision date. Look up the date in the official source.
+court-decisions,data/court-decisions/decisions.csv,c-l-kr-377772,no-date,check,date,,No decision date. Look up the date in the official source.
+court-decisions,data/court-decisions/decisions.csv,c-l-kr-377892,no-date,check,date,,No decision date. Look up the date in the official source.
+court-decisions,data/court-decisions/decisions.csv,c-l-kr-377908,no-date,check,date,,No decision date. Look up the date in the official source.
+court-decisions,data/court-decisions/decisions.csv,c-l-kr-378844,no-date,check,date,,No decision date. Look up the date in the official source.
+court-decisions,data/court-decisions/decisions.csv,c-l-kr-379132,no-date,check,date,,No decision date. Look up the date in the official source.
+court-decisions,data/court-decisions/decisions.csv,c-l-kr-380442,no-date,check,date,,No decision date. Look up the date in the official source.
+court-decisions,data/court-decisions/decisions.csv,c-l-kr-380850,no-date,check,date,,No decision date. Look up the date in the official source.
+court-decisions,data/court-decisions/decisions.csv,c-l-kr-381240,no-date,check,date,,No decision date. Look up the date in the official source.
+court-decisions,data/court-decisions/decisions.csv,c-l-kr-381260,no-date,check,date,,No decision date. Look up the date in the official source.
+court-decisions,data/court-decisions/decisions.csv,c-l-kr-381872,no-date,check,date,,No decision date. Look up the date in the official source.
+court-decisions,data/court-decisions/decisions.csv,c-l-kr-384314,no-date,check,date,,No decision date. Look up the date in the official source.
+court-decisions,data/court-decisions/decisions.csv,c-l-kr-384382,no-date,check,date,,No decision date. Look up the date in the official source.
+court-decisions,data/court-decisions/decisions.csv,c-l-kr-384414,no-date,check,date,,No decision date. Look up the date in the official source.
+court-decisions,data/court-decisions/decisions.csv,c-l-kr-384620,no-date,check,date,,No decision date. Look up the date in the official source.
+court-decisions,data/court-decisions/decisions.csv,c-l-kr-385454,no-date,check,date,,No decision date. Look up the date in the official source.
+court-decisions,data/court-decisions/decisions.csv,c-l-kr-385670,no-date,check,date,,No decision date. Look up the date in the official source.
+court-decisions,data/court-decisions/decisions.csv,c-l-kr-385742,no-date,check,date,,No decision date. Look up the date in the official source.
+court-decisions,data/court-decisions/decisions.csv,c-l-kr-385924,no-date,check,date,,No decision date. Look up the date in the official source.
+court-decisions,data/court-decisions/decisions.csv,c-l-kr-386238,no-date,check,date,,No decision date. Look up the date in the official source.
+court-decisions,data/court-decisions/decisions.csv,c-l-kr-386282,no-date,check,date,,No decision date. Look up the date in the official source.
+court-decisions,data/court-decisions/decisions.csv,c-l-kr-386392,no-date,check,date,,No decision date. Look up the date in the official source.
+court-decisions,data/court-decisions/decisions.csv,c-l-kr-386670,no-date,check,date,,No decision date. Look up the date in the official source.
+court-decisions,data/court-decisions/decisions.csv,c-l-kr-387764,no-date,check,date,,No decision date. Look up the date in the official source.
+court-decisions,data/court-decisions/decisions.csv,c-l-kr-387800,no-date,check,date,,No decision date. Look up the date in the official source.
+court-decisions,data/court-decisions/decisions.csv,c-l-kr-389226,no-date,check,date,,No decision date. Look up the date in the official source.
+court-decisions,data/court-decisions/decisions.csv,c-l-kr-389382,no-date,check,date,,No decision date. Look up the date in the official source.
+court-decisions,data/court-decisions/decisions.csv,c-l-kr-389660,no-date,check,date,,No decision date. Look up the date in the official source.
+court-decisions,data/court-decisions/decisions.csv,c-l-kr-389684,no-date,check,date,,No decision date. Look up the date in the official source.
+court-decisions,data/court-decisions/decisions.csv,c-l-kr-389896,no-date,check,date,,No decision date. Look up the date in the official source.
+court-decisions,data/court-decisions/decisions.csv,c-l-kr-390160,no-date,check,date,,No decision date. Look up the date in the official source.
+court-decisions,data/court-decisions/decisions.csv,c-l-kr-390438,no-date,check,date,,No decision date. Look up the date in the official source.
+court-decisions,data/court-decisions/decisions.csv,c-l-kr-390840,no-date,check,date,,No decision date. Look up the date in the official source.
+court-decisions,data/court-decisions/decisions.csv,c-l-kr-392772,no-date,check,date,,No decision date. Look up the date in the official source.
+court-decisions,data/court-decisions/decisions.csv,c-l-kr-392902,no-date,check,date,,No decision date. Look up the date in the official source.
+court-decisions,data/court-decisions/decisions.csv,c-l-kr-393122,no-date,check,date,,No decision date. Look up the date in the official source.
+court-decisions,data/court-decisions/decisions.csv,c-l-kr-393172,no-date,check,date,,No decision date. Look up the date in the official source.
+court-decisions,data/court-decisions/decisions.csv,c-l-kr-393200,no-date,check,date,,No decision date. Look up the date in the official source.
+court-decisions,data/court-decisions/decisions.csv,c-l-kr-393318,no-date,check,date,,No decision date. Look up the date in the official source.
+court-decisions,data/court-decisions/decisions.csv,c-l-kr-393414,no-date,check,date,,No decision date. Look up the date in the official source.
+court-decisions,data/court-decisions/decisions.csv,c-l-kr-393494,no-date,check,date,,No decision date. Look up the date in the official source.
+court-decisions,data/court-decisions/decisions.csv,c-l-kr-393820,no-date,check,date,,No decision date. Look up the date in the official source.
+court-decisions,data/court-decisions/decisions.csv,c-l-kr-393940,no-date,check,date,,No decision date. Look up the date in the official source.
+court-decisions,data/court-decisions/decisions.csv,c-l-kr-394124,no-date,check,date,,No decision date. Look up the date in the official source.
+court-decisions,data/court-decisions/decisions.csv,c-l-kr-394370,no-date,check,date,,No decision date. Look up the date in the official source.
+court-decisions,data/court-decisions/decisions.csv,c-l-kr-394446,no-date,check,date,,No decision date. Look up the date in the official source.
+court-decisions,data/court-decisions/decisions.csv,c-l-kr-395220,no-date,check,date,,No decision date. Look up the date in the official source.
+court-decisions,data/court-decisions/decisions.csv,c-l-kr-395376,no-date,check,date,,No decision date. Look up the date in the official source.
+court-decisions,data/court-decisions/decisions.csv,c-l-kr-395444,no-date,check,date,,No decision date. Look up the date in the official source.
+court-decisions,data/court-decisions/decisions.csv,c-l-kr-396440,no-date,check,date,,No decision date. Look up the date in the official source.
+court-decisions,data/court-decisions/decisions.csv,c-l-kr-396492,no-date,check,date,,No decision date. Look up the date in the official source.
+court-decisions,data/court-decisions/decisions.csv,c-l-kr-396546,no-date,check,date,,No decision date. Look up the date in the official source.
+court-decisions,data/court-decisions/decisions.csv,c-l-kr-398002,no-date,check,date,,No decision date. Look up the date in the official source.
+court-decisions,data/court-decisions/decisions.csv,c-l-kr-398348,no-date,check,date,,No decision date. Look up the date in the official source.
+court-decisions,data/court-decisions/decisions.csv,c-l-kr-399050,no-date,check,date,,No decision date. Look up the date in the official source.
+court-decisions,data/court-decisions/decisions.csv,c-l-kr-399456,no-date,check,date,,No decision date. Look up the date in the official source.
+court-decisions,data/court-decisions/decisions.csv,c-l-kr-400042,no-date,check,date,,No decision date. Look up the date in the official source.
+court-decisions,data/court-decisions/decisions.csv,c-l-kr-400092,no-date,check,date,,No decision date. Look up the date in the official source.
+court-decisions,data/court-decisions/decisions.csv,c-l-kr-400100,no-date,check,date,,No decision date. Look up the date in the official source.
+court-decisions,data/court-decisions/decisions.csv,c-l-kr-400102,no-date,check,date,,No decision date. Look up the date in the official source.
+court-decisions,data/court-decisions/decisions.csv,c-l-kr-400160,no-date,check,date,,No decision date. Look up the date in the official source.
+court-decisions,data/court-decisions/decisions.csv,c-l-kr-400406,no-date,check,date,,No decision date. Look up the date in the official source.
+court-decisions,data/court-decisions/decisions.csv,c-l-kr-400434,no-date,check,date,,No decision date. Look up the date in the official source.
+court-decisions,data/court-decisions/decisions.csv,c-l-kr-400920,no-date,check,date,,No decision date. Look up the date in the official source.
+court-decisions,data/court-decisions/decisions.csv,c-l-kr-400954,no-date,check,date,,No decision date. Look up the date in the official source.
+court-decisions,data/court-decisions/decisions.csv,c-l-kr-402254,no-date,check,date,,No decision date. Look up the date in the official source.
+court-decisions,data/court-decisions/decisions.csv,c-l-kr-404772,no-date,check,date,,No decision date. Look up the date in the official source.
+court-decisions,data/court-decisions/decisions.csv,c-l-kr-406128,no-date,check,date,,No decision date. Look up the date in the official source.
+court-decisions,data/court-decisions/decisions.csv,c-l-kr-406634,no-date,check,date,,No decision date. Look up the date in the official source.
+court-decisions,data/court-decisions/decisions.csv,c-l-kr-406638,no-date,check,date,,No decision date. Look up the date in the official source.
+court-decisions,data/court-decisions/decisions.csv,c-l-kr-406660,no-date,check,date,,No decision date. Look up the date in the official source.
+court-decisions,data/court-decisions/decisions.csv,c-l-kr-406760,no-date,check,date,,No decision date. Look up the date in the official source.
+court-decisions,data/court-decisions/decisions.csv,c-l-kr-407504,no-date,check,date,,No decision date. Look up the date in the official source.
+court-decisions,data/court-decisions/decisions.csv,c-l-kr-407784,no-date,check,date,,No decision date. Look up the date in the official source.
+court-decisions,data/court-decisions/decisions.csv,c-l-kr-407806,no-date,check,date,,No decision date. Look up the date in the official source.
+court-decisions,data/court-decisions/decisions.csv,c-l-kr-408066,no-date,check,date,,No decision date. Look up the date in the official source.
+court-decisions,data/court-decisions/decisions.csv,c-l-kr-408204,no-date,check,date,,No decision date. Look up the date in the official source.
+court-decisions,data/court-decisions/decisions.csv,c-l-kr-408220,no-date,check,date,,No decision date. Look up the date in the official source.
+court-decisions,data/court-decisions/decisions.csv,c-l-kr-408660,no-date,check,date,,No decision date. Look up the date in the official source.
+court-decisions,data/court-decisions/decisions.csv,c-l-kr-409836,no-date,check,date,,No decision date. Look up the date in the official source.
+court-decisions,data/court-decisions/decisions.csv,c-l-kr-409942,no-date,check,date,,No decision date. Look up the date in the official source.
+court-decisions,data/court-decisions/decisions.csv,c-l-kr-410242,no-date,check,date,,No decision date. Look up the date in the official source.
+court-decisions,data/court-decisions/decisions.csv,c-l-kr-410704,no-date,check,date,,No decision date. Look up the date in the official source.
+court-decisions,data/court-decisions/decisions.csv,c-l-kr-410792,no-date,check,date,,No decision date. Look up the date in the official source.
+court-decisions,data/court-decisions/decisions.csv,c-l-kr-410890,no-date,check,date,,No decision date. Look up the date in the official source.
+court-decisions,data/court-decisions/decisions.csv,c-l-kr-410958,no-date,check,date,,No decision date. Look up the date in the official source.
+court-decisions,data/court-decisions/decisions.csv,c-l-kr-411404,no-date,check,date,,No decision date. Look up the date in the official source.
+court-decisions,data/court-decisions/decisions.csv,c-l-kr-411564,no-date,check,date,,No decision date. Look up the date in the official source.
+court-decisions,data/court-decisions/decisions.csv,c-l-kr-411588,no-date,check,date,,No decision date. Look up the date in the official source.
+court-decisions,data/court-decisions/decisions.csv,c-l-kr-411670,no-date,check,date,,No decision date. Look up the date in the official source.
+court-decisions,data/court-decisions/decisions.csv,c-l-kr-411894,no-date,check,date,,No decision date. Look up the date in the official source.
+court-decisions,data/court-decisions/decisions.csv,c-l-kr-412418,no-date,check,date,,No decision date. Look up the date in the official source.
+court-decisions,data/court-decisions/decisions.csv,c-l-kr-412666,no-date,check,date,,No decision date. Look up the date in the official source.
+court-decisions,data/court-decisions/decisions.csv,c-l-kr-412972,no-date,check,date,,No decision date. Look up the date in the official source.
+court-decisions,data/court-decisions/decisions.csv,c-l-kr-413326,no-date,check,date,,No decision date. Look up the date in the official source.
+court-decisions,data/court-decisions/decisions.csv,c-l-kr-413674,no-date,check,date,,No decision date. Look up the date in the official source.
+court-decisions,data/court-decisions/decisions.csv,c-l-kr-414436,no-date,check,date,,No decision date. Look up the date in the official source.
+court-decisions,data/court-decisions/decisions.csv,c-l-kr-414618,no-date,check,date,,No decision date. Look up the date in the official source.
+court-decisions,data/court-decisions/decisions.csv,c-l-kr-414716,no-date,check,date,,No decision date. Look up the date in the official source.
+court-decisions,data/court-decisions/decisions.csv,c-l-kr-414914,no-date,check,date,,No decision date. Look up the date in the official source.
+court-decisions,data/court-decisions/decisions.csv,c-l-kr-415252,no-date,check,date,,No decision date. Look up the date in the official source.
+court-decisions,data/court-decisions/decisions.csv,c-l-kr-415270,no-date,check,date,,No decision date. Look up the date in the official source.
+court-decisions,data/court-decisions/decisions.csv,c-l-kr-415830,no-date,check,date,,No decision date. Look up the date in the official source.
+court-decisions,data/court-decisions/decisions.csv,c-l-kr-416400,no-date,check,date,,No decision date. Look up the date in the official source.
+court-decisions,data/court-decisions/decisions.csv,c-l-kr-609817,no-date,check,date,,No decision date. Look up the date in the official source.
+court-decisions,data/court-decisions/decisions.csv,c-l-kr-609823,no-date,check,date,,No decision date. Look up the date in the official source.
+court-decisions,data/court-decisions/decisions.csv,c-l-kr-609925,no-date,check,date,,No decision date. Look up the date in the official source.
+court-decisions,data/court-decisions/decisions.csv,c-l-kr-609955,no-date,check,date,,No decision date. Look up the date in the official source.
+court-decisions,data/court-decisions/decisions.csv,c-l-kr-610137,no-date,check,date,,No decision date. Look up the date in the official source.
+court-decisions,data/court-decisions/decisions.csv,c-l-kr-610267,no-date,check,date,,No decision date. Look up the date in the official source.
+court-decisions,data/court-decisions/decisions.csv,c-l-kr-611179,no-date,check,date,,No decision date. Look up the date in the official source.
+court-decisions,data/court-decisions/decisions.csv,c-l-kr-611259,no-date,check,date,,No decision date. Look up the date in the official source.
+court-decisions,data/court-decisions/decisions.csv,c-l-kr-611645,no-date,check,date,,No decision date. Look up the date in the official source.
+court-decisions,data/court-decisions/decisions.csv,c-mv-employment-tribunal-100-vtr-2022,no-date,check,date,,No decision date. Look up the date in the official source.
+court-decisions,data/court-decisions/decisions.csv,c-mv-employment-tribunal-101-vtr-2022,no-date,check,date,,No decision date. Look up the date in the official source.
+court-decisions,data/court-decisions/decisions.csv,c-mv-employment-tribunal-101-vtr-2023,no-date,check,date,,No decision date. Look up the date in the official source.
+court-decisions,data/court-decisions/decisions.csv,c-mv-employment-tribunal-117-vtr-2023,no-date,check,date,,No decision date. Look up the date in the official source.
+court-decisions,data/court-decisions/decisions.csv,c-mv-employment-tribunal-120-vtr-2022,no-date,check,date,,No decision date. Look up the date in the official source.
+court-decisions,data/court-decisions/decisions.csv,c-mv-employment-tribunal-124-vtr-2023,no-date,check,date,,No decision date. Look up the date in the official source.
+court-decisions,data/court-decisions/decisions.csv,c-mv-employment-tribunal-132-vtr-2022,no-date,check,date,,No decision date. Look up the date in the official source.
+court-decisions,data/court-decisions/decisions.csv,c-mv-employment-tribunal-133-vtr-2025,no-date,check,date,,No decision date. Look up the date in the official source.
+court-decisions,data/court-decisions/decisions.csv,c-mv-employment-tribunal-136-vtr-2025,no-date,check,date,,No decision date. Look up the date in the official source.
+court-decisions,data/court-decisions/decisions.csv,c-mv-employment-tribunal-140-vtr-2023,no-date,check,date,,No decision date. Look up the date in the official source.
+court-decisions,data/court-decisions/decisions.csv,c-mv-employment-tribunal-162-vtr-2022,no-date,check,date,,No decision date. Look up the date in the official source.
+court-decisions,data/court-decisions/decisions.csv,c-mv-employment-tribunal-168-vtr-2022,no-date,check,date,,No decision date. Look up the date in the official source.
+court-decisions,data/court-decisions/decisions.csv,c-mv-employment-tribunal-181-vtr-2022,no-date,check,date,,No decision date. Look up the date in the official source.
+court-decisions,data/court-decisions/decisions.csv,c-mv-employment-tribunal-181-vtr-2023,no-date,check,date,,No decision date. Look up the date in the official source.
+court-decisions,data/court-decisions/decisions.csv,c-mv-employment-tribunal-186-vtr-2023,no-date,check,date,,No decision date. Look up the date in the official source.
+court-decisions,data/court-decisions/decisions.csv,c-mv-employment-tribunal-193-vtr-2025,no-date,check,date,,No decision date. Look up the date in the official source.
+court-decisions,data/court-decisions/decisions.csv,c-mv-employment-tribunal-222-vtr-2022,no-date,check,date,,No decision date. Look up the date in the official source.
+court-decisions,data/court-decisions/decisions.csv,c-mv-employment-tribunal-247-vtr-2025,no-date,check,date,,No decision date. Look up the date in the official source.
+court-decisions,data/court-decisions/decisions.csv,c-mv-employment-tribunal-256-vtr-2024,no-date,check,date,,No decision date. Look up the date in the official source.
+court-decisions,data/court-decisions/decisions.csv,c-mv-employment-tribunal-28-vtr-2023,no-date,check,date,,No decision date. Look up the date in the official source.
+court-decisions,data/court-decisions/decisions.csv,c-mv-employment-tribunal-29-vtr-2023,no-date,check,date,,No decision date. Look up the date in the official source.
+court-decisions,data/court-decisions/decisions.csv,c-mv-employment-tribunal-30-vtr-2023,no-date,check,date,,No decision date. Look up the date in the official source.
+court-decisions,data/court-decisions/decisions.csv,c-mv-employment-tribunal-32-vtr-2023,no-date,check,date,,No decision date. Look up the date in the official source.
+court-decisions,data/court-decisions/decisions.csv,c-mv-employment-tribunal-47-vtr-2023,no-date,check,date,,No decision date. Look up the date in the official source.
+court-decisions,data/court-decisions/decisions.csv,c-mv-employment-tribunal-50-vtr-2023,no-date,check,date,,No decision date. Look up the date in the official source.
+court-decisions,data/court-decisions/decisions.csv,c-mv-employment-tribunal-55-vtr-2022,no-date,check,date,,No decision date. Look up the date in the official source.
+court-decisions,data/court-decisions/decisions.csv,c-mv-employment-tribunal-57-vtr-2026,no-date,check,date,,No decision date. Look up the date in the official source.
+court-decisions,data/court-decisions/decisions.csv,c-mv-employment-tribunal-58-vtr-2023,no-date,check,date,,No decision date. Look up the date in the official source.
+court-decisions,data/court-decisions/decisions.csv,c-mv-employment-tribunal-60-vtr-2025,no-date,check,date,,No decision date. Look up the date in the official source.
+court-decisions,data/court-decisions/decisions.csv,c-mv-employment-tribunal-7-vtr-2026,no-date,check,date,,No decision date. Look up the date in the official source.
+court-decisions,data/court-decisions/decisions.csv,c-mv-employment-tribunal-74-vtr-2025,no-date,check,date,,No decision date. Look up the date in the official source.
+court-decisions,data/court-decisions/decisions.csv,c-mv-employment-tribunal-77-vtr-2021,no-date,check,date,,No decision date. Look up the date in the official source.
+court-decisions,data/court-decisions/decisions.csv,c-mv-employment-tribunal-78-vtr-2021,no-date,check,date,,No decision date. Look up the date in the official source.
+court-decisions,data/court-decisions/decisions.csv,c-mv-employment-tribunal-97-vtr-2022,no-date,check,date,,No decision date. Look up the date in the official source.
+court-decisions,data/court-decisions/decisions.csv,c-np-supreme-court-of-nep-nkp-decision-no-6287,no-date,check,date,,No decision date. Look up the date in the official source.
+court-decisions,data/court-decisions/decisions.csv,c-np-supreme-court-of-nep-nkp-decision-no-8732,no-date,check,date,,No decision date. Look up the date in the official source.
+court-decisions,data/court-decisions/decisions.csv,af-za-aparty-2009,not-https,check,sources,http://hdl.handle.net/20.500.12144/3575,Link is not a full https:// address (old http links can break or be unsafe).
+court-decisions,data/court-decisions/decisions.csv,af-za-eisenberg-associates-2003,not-https,check,sources,http://hdl.handle.net/20.500.12144/2189,Link is not a full https:// address (old http links can break or be unsafe).
+court-decisions,data/court-decisions/decisions.csv,af-za-gavric-refugee-status-2018,not-https,check,sources,http://hdl.handle.net/20.500.12144/34563,Link is not a full https:// address (old http links can break or be unsafe).
+court-decisions,data/court-decisions/decisions.csv,af-za-liebenberg-2001,not-https,check,sources,http://hdl.handle.net/20.500.12144/2143,Link is not a full https:// address (old http links can break or be unsafe).
+court-decisions,data/court-decisions/decisions.csv,af-za-mail-guardian-media-2013,not-https,check,sources,http://hdl.handle.net/20.500.12144/3700,Link is not a full https:// address (old http links can break or be unsafe).
+court-decisions,data/court-decisions/decisions.csv,af-za-national-coalition-for-1999,not-https,check,sources,http://hdl.handle.net/20.500.12144/2072,Link is not a full https:// address (old http links can break or be unsafe).
+court-decisions,data/court-decisions/decisions.csv,af-za-rahim-2016,not-https,check,sources,http://hdl.handle.net/20.500.12144/3813,Link is not a full https:// address (old http links can break or be unsafe).
+court-decisions,data/court-decisions/decisions.csv,af-za-rayment-2023,not-https,check,sources,http://hdl.handle.net/20.500.12144/38245,Link is not a full https:// address (old http links can break or be unsafe).
+court-decisions,data/court-decisions/decisions.csv,af-za-university-witwatersrand-law-2007,not-https,check,sources,http://hdl.handle.net/20.500.12144/3257,Link is not a full https:// address (old http links can break or be unsafe).
+court-decisions,data/court-decisions/decisions.csv,c-bd-abid-khan-2003,not-https,check,sources,http://www.commonlii.org/bd/,Link is not a full https:// address (old http links can break or be unsafe).
+court-decisions,data/court-decisions/decisions.csv,c-h-za-booysen-and-others-2001,not-https,check,sources,http://hdl.handle.net/20.500.12144/2135,Link is not a full https:// address (old http links can break or be unsafe).
+court-decisions,data/court-decisions/decisions.csv,c-h-za-centre-for-child-law-2021,not-https,check,sources,http://hdl.handle.net/20.500.12144/36654,Link is not a full https:// address (old http links can break or be unsafe).
+court-decisions,data/court-decisions/decisions.csv,c-h-za-chisuse-and-others-2020,not-https,check,sources,http://hdl.handle.net/20.500.12144/36628,Link is not a full https:// address (old http links can break or be unsafe).
+court-decisions,data/court-decisions/decisions.csv,c-h-za-democratic-alliance-2025,not-https,check,sources,http://hdl.handle.net/20.500.12144/38508,Link is not a full https:// address (old http links can break or be unsafe).
+court-decisions,data/court-decisions/decisions.csv,c-h-za-director-general-2026,not-https,check,sources,http://hdl.handle.net/20.500.12144/38655,Link is not a full https:// address (old http links can break or be unsafe).
+court-decisions,data/court-decisions/decisions.csv,c-h-za-ex-parte-minister-of-home-af-2023,not-https,check,sources,http://hdl.handle.net/20.500.12144/38265,Link is not a full https:// address (old http links can break or be unsafe).
+court-decisions,data/court-decisions/decisions.csv,c-h-za-minister-of-home-affairs-and-2012,not-https,check,sources,http://hdl.handle.net/20.500.12144/3660,Link is not a full https:// address (old http links can break or be unsafe).
+court-decisions,data/court-decisions/decisions.csv,c-h-za-minister-of-home-affairs-and-2015-2,not-https,check,sources,http://hdl.handle.net/20.500.12144/3788,Link is not a full https:// address (old http links can break or be unsafe).
+court-decisions,data/court-decisions/decisions.csv,c-h-za-mulowayi-and-others-2019,not-https,check,sources,http://hdl.handle.net/20.500.12144/36589,Link is not a full https:// address (old http links can break or be unsafe).
+court-decisions,data/court-decisions/decisions.csv,c-l-lr-nasser-1976,not-https,check,sources,http://www.liberlii.org/lr/cases/LRSC/1976/78.html,Link is not a full https:// address (old http links can break or be unsafe).
+court-decisions,data/court-decisions/decisions.csv,c-za-ahmed-2018,not-https,check,sources,http://hdl.handle.net/20.500.12144/34593,Link is not a full https:// address (old http links can break or be unsafe).
+court-decisions,data/court-decisions/decisions.csv,c-za-ashebo-2023,not-https,check,sources,http://hdl.handle.net/20.500.12144/38250,Link is not a full https:// address (old http links can break or be unsafe).
+court-decisions,data/court-decisions/decisions.csv,c-za-koyabe-2009,not-https,check,sources,http://hdl.handle.net/20.500.12144/3568,Link is not a full https:// address (old http links can break or be unsafe).
+court-decisions,data/court-decisions/decisions.csv,c-za-mukhamadiva-2013,not-https,check,sources,http://hdl.handle.net/20.500.12144/3744,Link is not a full https:// address (old http links can break or be unsafe).
+court-decisions,data/court-decisions/decisions.csv,ecowas-koraou-2008,not-https,check,sources,http://www.courtecowas.org/,Link is not a full https:// address (old http links can break or be unsafe).
+court-decisions,data/court-decisions/decisions.csv,png-namah-2016,not-https,check,sources,http://www.paclii.org/,Link is not a full https:// address (old http links can break or be unsafe).
+court-decisions,data/court-decisions/decisions.csv,za-abore-2021,not-https,check,sources,http://hdl.handle.net/20.500.12144/36781,Link is not a full https:// address (old http links can break or be unsafe).
+court-decisions,data/court-decisions/decisions.csv,za-dawood-2000,not-https,check,sources,http://hdl.handle.net/20.500.12144/2084,Link is not a full https:// address (old http links can break or be unsafe).
+court-decisions,data/court-decisions/decisions.csv,za-khosa-2004,not-https,check,sources,http://hdl.handle.net/20.500.12144/2211,Link is not a full https:// address (old http links can break or be unsafe).
+court-decisions,data/court-decisions/decisions.csv,za-larbi-odam-1997,not-https,check,sources,http://hdl.handle.net/20.500.12144/2030,Link is not a full https:// address (old http links can break or be unsafe).
+court-decisions,data/court-decisions/decisions.csv,za-lhr-2004,not-https,check,sources,http://hdl.handle.net/20.500.12144/2206,Link is not a full https:// address (old http links can break or be unsafe).
+court-decisions,data/court-decisions/decisions.csv,za-lhr-2017,not-https,check,sources,http://hdl.handle.net/20.500.12144/3865,Link is not a full https:// address (old http links can break or be unsafe).
+court-decisions,data/court-decisions/decisions.csv,za-mohamed-2001,not-https,check,sources,http://hdl.handle.net/20.500.12144/2133,Link is not a full https:// address (old http links can break or be unsafe).
+court-decisions,data/court-decisions/decisions.csv,za-nandutu-2019,not-https,check,sources,http://hdl.handle.net/20.500.12144/36578,Link is not a full https:// address (old http links can break or be unsafe).
+court-decisions,data/court-decisions/decisions.csv,za-ruta-2018,not-https,check,sources,http://hdl.handle.net/20.500.12144/34618,Link is not a full https:// address (old http links can break or be unsafe).
+court-decisions,data/court-decisions/decisions.csv,za-saidi-2018,not-https,check,sources,http://hdl.handle.net/20.500.12144/34556,Link is not a full https:// address (old http links can break or be unsafe).
+court-decisions,data/court-decisions/decisions.csv,za-scalabrini-2023,not-https,check,sources,http://hdl.handle.net/20.500.12144/38270,Link is not a full https:// address (old http links can break or be unsafe).
+court-decisions,data/court-decisions/decisions.csv,za-urw-2006,not-https,check,sources,http://hdl.handle.net/20.500.12144/2966,Link is not a full https:// address (old http links can break or be unsafe).
+court-decisions,data/court-decisions/decisions.csv,br-stf-adpf-509-2020,region,check,region,latam,Other national decisions from BR use region 'americas'.
+court-decisions,data/court-decisions/decisions.csv,br-stf-re-587970-2017,region,check,region,latam,Other national decisions from BR use region 'americas'.
+court-decisions,data/court-decisions/decisions.csv,c-br-stf-aco-3121,region,check,region,latam,Other national decisions from BR use region 'americas'.
+court-decisions,data/court-decisions/decisions.csv,c-br-stf-adi-5465,region,check,region,latam,Other national decisions from BR use region 'americas'.
+court-decisions,data/court-decisions/decisions.csv,c-br-stf-are-1150960-agr,region,check,region,latam,Other national decisions from BR use region 'americas'.
+court-decisions,data/court-decisions/decisions.csv,c-br-stf-are-1306496-agr,region,check,region,latam,Other national decisions from BR use region 'americas'.
+court-decisions,data/court-decisions/decisions.csv,c-br-stf-are-1315207-agr,region,check,region,latam,Other national decisions from BR use region 'americas'.
+court-decisions,data/court-decisions/decisions.csv,c-br-stf-are-1547781-agr,region,check,region,latam,Other national decisions from BR use region 'americas'.
+court-decisions,data/court-decisions/decisions.csv,c-br-stf-ext-1726,region,check,region,latam,Other national decisions from BR use region 'americas'.
+court-decisions,data/court-decisions/decisions.csv,c-br-stf-hc-102439,region,check,region,latam,Other national decisions from BR use region 'americas'.
+court-decisions,data/court-decisions/decisions.csv,c-br-stf-hc-119645,region,check,region,latam,Other national decisions from BR use region 'americas'.
+court-decisions,data/court-decisions/decisions.csv,c-br-stf-hc-165581-agr,region,check,region,latam,Other national decisions from BR use region 'americas'.
+court-decisions,data/court-decisions/decisions.csv,c-br-stf-hc-264978-agr,region,check,region,latam,Other national decisions from BR use region 'americas'.
+court-decisions,data/court-decisions/decisions.csv,c-br-stf-hc-84860,region,check,region,latam,Other national decisions from BR use region 'americas'.
+court-decisions,data/court-decisions/decisions.csv,c-br-stf-hc-91959,region,check,region,latam,Other national decisions from BR use region 'americas'.
+court-decisions,data/court-decisions/decisions.csv,c-br-stf-inq-2131,region,check,region,latam,Other national decisions from BR use region 'americas'.
+court-decisions,data/court-decisions/decisions.csv,c-br-stf-inq-3412,region,check,region,latam,Other national decisions from BR use region 'americas'.
+court-decisions,data/court-decisions/decisions.csv,c-br-stf-inq-3564,region,check,region,latam,Other national decisions from BR use region 'americas'.
+court-decisions,data/court-decisions/decisions.csv,c-br-stf-rcl-62654-agr,region,check,region,latam,Other national decisions from BR use region 'americas'.
+court-decisions,data/court-decisions/decisions.csv,c-br-stf-re-1018911,region,check,region,latam,Other national decisions from BR use region 'americas'.
+court-decisions,data/court-decisions/decisions.csv,c-br-stf-re-1052420-agr,region,check,region,latam,Other national decisions from BR use region 'americas'.
+court-decisions,data/court-decisions/decisions.csv,c-br-stf-re-1279023-agr,region,check,region,latam,Other national decisions from BR use region 'americas'.
+court-decisions,data/court-decisions/decisions.csv,c-br-stf-re-1323708-rg,region,check,region,latam,Other national decisions from BR use region 'americas'.
+court-decisions,data/court-decisions/decisions.csv,c-br-stf-re-1454936-agr,region,check,region,latam,Other national decisions from BR use region 'americas'.
+court-decisions,data/court-decisions/decisions.csv,c-br-stf-re-1518833-agr,region,check,region,latam,Other national decisions from BR use region 'americas'.
+court-decisions,data/court-decisions/decisions.csv,c-br-stf-re-1545151-agr,region,check,region,latam,Other national decisions from BR use region 'americas'.
+court-decisions,data/court-decisions/decisions.csv,c-br-stf-re-1562740-rg,region,check,region,latam,Other national decisions from BR use region 'americas'.
+court-decisions,data/court-decisions/decisions.csv,c-br-stf-re-398041,region,check,region,latam,Other national decisions from BR use region 'americas'.
+court-decisions,data/court-decisions/decisions.csv,c-br-stf-re-459510,region,check,region,latam,Other national decisions from BR use region 'americas'.
+court-decisions,data/court-decisions/decisions.csv,c-br-stf-re-466508,region,check,region,latam,Other national decisions from BR use region 'americas'.
+court-decisions,data/court-decisions/decisions.csv,c-br-stf-re-507110-ed,region,check,region,latam,Other national decisions from BR use region 'americas'.
+court-decisions,data/court-decisions/decisions.csv,c-br-stf-re-541627,region,check,region,latam,Other national decisions from BR use region 'americas'.
+court-decisions,data/court-decisions/decisions.csv,c-br-stf-rhc-127528,region,check,region,latam,Other national decisions from BR use region 'americas'.
+court-decisions,data/court-decisions/decisions.csv,c-br-stf-rhc-224794-agr,region,check,region,latam,Other national decisions from BR use region 'americas'.
+court-decisions,data/court-decisions/decisions.csv,c-br-stf-rhc-277141-agr,region,check,region,latam,Other national decisions from BR use region 'americas'.
+court-decisions,data/court-decisions/decisions.csv,c-br-stf-rvc-5532-agr,region,check,region,latam,Other national decisions from BR use region 'americas'.
+court-decisions,data/court-decisions/decisions.csv,c-br-tst-ag-airr-11032-36-2019-5-03-0031,region,check,region,latam,Other national decisions from BR use region 'americas'.
+court-decisions,data/court-decisions/decisions.csv,c-br-tst-ag-airr-2018-41-2021-5-12-0020,region,check,region,latam,Other national decisions from BR use region 'americas'.
+court-decisions,data/court-decisions/decisions.csv,c-br-tst-ag-airr-20865-73-2016-5-04-0381,region,check,region,latam,Other national decisions from BR use region 'americas'.
+court-decisions,data/court-decisions/decisions.csv,c-br-tst-ag-airr-777-45-2021-5-12-0048,region,check,region,latam,Other national decisions from BR use region 'americas'.
+court-decisions,data/court-decisions/decisions.csv,c-br-tst-airr-0001450-51-2024-5-11-0051,region,check,region,latam,Other national decisions from BR use region 'americas'.
+court-decisions,data/court-decisions/decisions.csv,c-br-tst-airr-0010798-97-2021-5-15-0080,region,check,region,latam,Other national decisions from BR use region 'americas'.
+court-decisions,data/court-decisions/decisions.csv,c-br-tst-airr-17-51-2016-5-12-0055,region,check,region,latam,Other national decisions from BR use region 'americas'.
+court-decisions,data/court-decisions/decisions.csv,c-br-tst-airr-312-08-2018-5-09-0668,region,check,region,latam,Other national decisions from BR use region 'americas'.
+court-decisions,data/court-decisions/decisions.csv,c-br-tst-airr-852-22-2011-5-18-0128,region,check,region,latam,Other national decisions from BR use region 'americas'.
+court-decisions,data/court-decisions/decisions.csv,c-br-tst-cc-54-74-2016-5-14-0006,region,check,region,latam,Other national decisions from BR use region 'americas'.
+court-decisions,data/court-decisions/decisions.csv,c-br-tst-csjt-an-3452-85-2023-5-90-0000,region,check,region,latam,Other national decisions from BR use region 'americas'.
+court-decisions,data/court-decisions/decisions.csv,c-br-tst-incjulgrrembrep-1000646-58-2024-5-02-0361,region,check,region,latam,Other national decisions from BR use region 'americas'.
+court-decisions,data/court-decisions/decisions.csv,c-br-tst-rot-0025533-22-2023-5-04-0000,region,check,region,latam,Other national decisions from BR use region 'americas'.
+court-decisions,data/court-decisions/decisions.csv,c-br-tst-rot-633-66-2020-5-08-0000,region,check,region,latam,Other national decisions from BR use region 'americas'.
+court-decisions,data/court-decisions/decisions.csv,c-br-tst-rr-1002238-02-2016-5-02-0432,region,check,region,latam,Other national decisions from BR use region 'americas'.
+court-decisions,data/court-decisions/decisions.csv,c-br-tst-rr-1002736-56-2017-5-02-0467,region,check,region,latam,Other national decisions from BR use region 'americas'.
+court-decisions,data/court-decisions/decisions.csv,c-br-tst-rr-1406-71-2015-5-12-0034,region,check,region,latam,Other national decisions from BR use region 'americas'.
+east-asia,data/east-asia/domestic-laws.csv,jp-1950-nationality-act,home-page-link,check,url,https://laws.e-gov.go.jp/,"The link goes to the home page of a website, not to this law. A reader cannot check the entry from it."
+east-asia,data/east-asia/domestic-laws.csv,kr-1948-nationality-act,home-page-link,check,url,https://www.law.go.kr/,"The link goes to the home page of a website, not to this law. A reader cannot check the entry from it."
+east-asia,data/east-asia/domestic-laws.csv,kr-1963-immigration-act,home-page-link,check,url,https://www.law.go.kr/,"The link goes to the home page of a website, not to this law. A reader cannot check the entry from it."
+east-asia,data/east-asia/domestic-laws.csv,kr-2003-act-on-the-employment-of-foreign-workers,home-page-link,check,url,https://www.law.go.kr/,"The link goes to the home page of a website, not to this law. A reader cannot check the entry from it."
+east-asia,data/east-asia/domestic-laws.csv,kr-2007-framework-act-on-treatment-of-foreigners,home-page-link,check,url,https://www.law.go.kr/,"The link goes to the home page of a website, not to this law. A reader cannot check the entry from it."
+east-asia,data/east-asia/domestic-laws.csv,kr-2008-multicultural-families-support-act,home-page-link,check,url,https://www.law.go.kr/,"The link goes to the home page of a website, not to this law. A reader cannot check the entry from it."
+east-asia,data/east-asia/domestic-laws.csv,kr-2012-refugee-act,home-page-link,check,url,https://www.law.go.kr/,"The link goes to the home page of a website, not to this law. A reader cannot check the entry from it."
+east-asia,data/east-asia/domestic-laws.csv,tw-1929-nationality-act,home-page-link,check,url,https://law.moj.gov.tw/,"The link goes to the home page of a website, not to this law. A reader cannot check the entry from it."
+east-asia,data/east-asia/domestic-laws.csv,tw-1999-immigration-act,home-page-link,check,url,https://law.moj.gov.tw/,"The link goes to the home page of a website, not to this law. A reader cannot check the entry from it."
+east-asia,data/east-asia/domestic-laws.csv,hk-employees-compensation-assistance-ordina,law-year,check,year,,No year of adoption.
+east-asia,data/east-asia/domestic-laws.csv,hk-guidebook-for-the-employment-of-domestic,law-year,check,year,,No year of adoption.
+east-asia,data/east-asia/domestic-laws.csv,hk-hong-kong-bill-of-rights-ordinance-cap-3,law-year,check,year,,No year of adoption.
+east-asia,data/east-asia/domestic-laws.csv,hk-immigration-places-of-detention-order-ca,law-year,check,year,,No year of adoption.
+east-asia,data/east-asia/domestic-laws.csv,hk-immigration-regulations-cap-115a,law-year,check,year,,No year of adoption.
+east-asia,data/east-asia/domestic-laws.csv,hk-immigration-treatment-of-detainees-order,law-year,check,year,,No year of adoption.
+east-asia,data/east-asia/domestic-laws.csv,hk-immigration-unauthorized-entrants-order,law-year,check,year,,No year of adoption.
+east-asia,data/east-asia/domestic-laws.csv,hk-labour-tribunal-general-rules-cap-25a,law-year,check,year,,No year of adoption.
+east-asia,data/east-asia/domestic-laws.csv,hk-labour-tribunal-ordinance-cap-25,law-year,check,year,,No year of adoption.
+east-asia,data/east-asia/domestic-laws.csv,hk-mandatory-provident-fund-schemes-ordinan,law-year,check,year,,No year of adoption.
+east-asia,data/east-asia/domestic-laws.csv,hk-minor-employment-claims-adjudication-boa,law-year,check,year,,No year of adoption.
+east-asia,data/east-asia/domestic-laws.csv,hk-occupational-safety-and-health-ordinance,law-year,check,year,,No year of adoption.
+east-asia,data/east-asia/domestic-laws.csv,hk-practical-guide-for-employment-of-foreig,law-year,check,year,,No year of adoption.
+east-asia,data/east-asia/domestic-laws.csv,hk-protection-of-wages-on-insolvency-ordina,law-year,check,year,,No year of adoption.
+east-asia,data/east-asia/domestic-laws.csv,hk-race-discrimination-ordinance-cap-602,law-year,check,year,,No year of adoption.
+east-asia,data/east-asia/domestic-laws.csv,kr-boeun-county-ordinance-on-support-for-foreign-seasonal-worke,law-year,check,year,,"No year of adoption (only the latest amendment, 2023-11, is recorded)."
+east-asia,data/east-asia/domestic-laws.csv,kr-cheongsong-county-ordinance-on-support-for-foreign-seasonal,law-year,check,year,,"No year of adoption (only the latest amendment, 2026-11, is recorded)."
+east-asia,data/east-asia/domestic-laws.csv,kr-dangjin-city-ordinance-on-establishment-and-operation-of-the,law-year,check,year,,"No year of adoption (only the latest amendment, 2026-04, is recorded)."
+east-asia,data/east-asia/domestic-laws.csv,kr-detailed-rules-for-the-rules-on-the-prot,law-year,check,year,,"No year of adoption (only the latest amendment, 2023-08, is recorded)."
+east-asia,data/east-asia/domestic-laws.csv,kr-enforcement-decree-of-the-act-on-the-emp,law-year,check,year,,"No year of adoption (only the latest amendment, 2023-02, is recorded)."
+east-asia,data/east-asia/domestic-laws.csv,kr-enforcement-decree-of-the-act-on-the-imp,law-year,check,year,,"No year of adoption (only the latest amendment, 2024-12, is recorded)."
+east-asia,data/east-asia/domestic-laws.csv,kr-enforcement-decree-of-the-act-on-the-pre,law-year,check,year,,"No year of adoption (only the latest amendment, 2026-03, is recorded)."
+east-asia,data/east-asia/domestic-laws.csv,kr-enforcement-decree-of-the-distant-water,law-year,check,year,,"No year of adoption (only the latest amendment, 2026-01, is recorded)."
+east-asia,data/east-asia/domestic-laws.csv,kr-enforcement-decree-of-the-framework-act,law-year,check,year,,"No year of adoption (only the latest amendment, 2026-01, is recorded)."
+east-asia,data/east-asia/domestic-laws.csv,kr-enforcement-decree-of-the-immigration-ac,law-year,check,year,,"No year of adoption (only the latest amendment, 2026-12, is recorded)."
+east-asia,data/east-asia/domestic-laws.csv,kr-enforcement-decree-of-the-labor-standard,law-year,check,year,,"No year of adoption (only the latest amendment, 2025-10, is recorded)."
+east-asia,data/east-asia/domestic-laws.csv,kr-enforcement-decree-of-the-minimum-wage-a,law-year,check,year,,"No year of adoption (only the latest amendment, 2019-01, is recorded)."
+east-asia,data/east-asia/domestic-laws.csv,kr-enforcement-decree-of-the-nationality-ac,law-year,check,year,,"No year of adoption (only the latest amendment, 2022-12, is recorded)."
+east-asia,data/east-asia/domestic-laws.csv,kr-enforcement-decree-of-the-refugee-act,law-year,check,year,,"No year of adoption (only the latest amendment, 2025-09, is recorded)."
+east-asia,data/east-asia/domestic-laws.csv,kr-enforcement-decree-of-the-seafarers-act,law-year,check,year,,"No year of adoption (only the latest amendment, 2026-03, is recorded)."
+east-asia,data/east-asia/domestic-laws.csv,kr-enforcement-rule-of-the-act-on-the-emplo,law-year,check,year,,"No year of adoption (only the latest amendment, 2025-06, is recorded)."
+east-asia,data/east-asia/domestic-laws.csv,kr-enforcement-rule-of-the-act-on-the-preve,law-year,check,year,,"No year of adoption (only the latest amendment, 2026-07, is recorded)."
+east-asia,data/east-asia/domestic-laws.csv,kr-enforcement-rule-of-the-immigration-act,law-year,check,year,,"No year of adoption (only the latest amendment, 2026-10, is recorded)."
+east-asia,data/east-asia/domestic-laws.csv,kr-enforcement-rule-of-the-nationality-act,law-year,check,year,,"No year of adoption (only the latest amendment, 2026-10, is recorded)."
+east-asia,data/east-asia/domestic-laws.csv,kr-enforcement-rule-of-the-refugee-act,law-year,check,year,,"No year of adoption (only the latest amendment, 2024-12, is recorded)."
+east-asia,data/east-asia/domestic-laws.csv,kr-enforcement-rule-of-the-seafarers-act,law-year,check,year,,"No year of adoption (only the latest amendment, 2026-07, is recorded)."
+east-asia,data/east-asia/domestic-laws.csv,kr-eumseong-county-ordinance-on-support-for-foreign-seasonal-wo,law-year,check,year,,"No year of adoption (only the latest amendment, 2025-10, is recorded)."
+east-asia,data/east-asia/domestic-laws.csv,kr-gangneung-city-ordinance-on-establishment-and-operation-of-t,law-year,check,year,,"No year of adoption (only the latest amendment, 2022-07, is recorded)."
+east-asia,data/east-asia/domestic-laws.csv,kr-gijang-county-busan-ordinance-on-support-for-foreign-workers,law-year,check,year,,"No year of adoption (only the latest amendment, 2025-09, is recorded)."
+east-asia,data/east-asia/domestic-laws.csv,kr-gimje-city-ordinance-on-support-for-foreign-workers,law-year,check,year,,"No year of adoption (only the latest amendment, 2026-08, is recorded)."
+east-asia,data/east-asia/domestic-laws.csv,kr-grounds-for-change-of-workplace-not-attr,law-year,check,year,,"No year of adoption (only the latest amendment, 2021-04, is recorded)."
+east-asia,data/east-asia/domestic-laws.csv,kr-guidelines-on-aggravated-administrative,law-year,check,year,,"No year of adoption (only the latest amendment, 2023-09, is recorded)."
+east-asia,data/east-asia/domestic-laws.csv,kr-guidelines-on-receipt-and-handling-of-re,law-year,check,year,,"No year of adoption (only the latest amendment, 2023-04, is recorded)."
+east-asia,data/east-asia/domestic-laws.csv,kr-guidelines-on-the-committee-reviewing-lo,law-year,check,year,,"No year of adoption (only the latest amendment, 2020-04, is recorded)."
+east-asia,data/east-asia/domestic-laws.csv,kr-guidelines-on-the-management-of-foreign,law-year,check,year,,"No year of adoption (only the latest amendment, 2025-12, is recorded)."
+east-asia,data/east-asia/domestic-laws.csv,kr-gyeonggi-province-ordinance-on-human-rights-and-support-of-f,law-year,check,year,,"No year of adoption (only the latest amendment, 2024-12, is recorded)."
+east-asia,data/east-asia/domestic-laws.csv,kr-incheon-metropolitan-city-ordinance-on-establishment-and-ope,law-year,check,year,,"No year of adoption (only the latest amendment, 2021-12, is recorded)."
+east-asia,data/east-asia/domestic-laws.csv,kr-michuhol-district-incheon-ordinance-on-establishment-and-ope,law-year,check,year,,"No year of adoption (only the latest amendment, 2018-05, is recorded)."
+east-asia,data/east-asia/domestic-laws.csv,kr-mungyeong-city-ordinance-on-support-for-foreign-seasonal-wor,law-year,check,year,,"No year of adoption (only the latest amendment, 2026-11, is recorded)."
+east-asia,data/east-asia/domestic-laws.csv,kr-notice-on-contributions-to-return-cost-i,law-year,check,year,,"No year of adoption (only the latest amendment, 2004-08, is recorded)."
+east-asia,data/east-asia/domestic-laws.csv,kr-notice-on-criteria-and-procedure-for-des,law-year,check,year,,"No year of adoption (only the latest amendment, 2026-04, is recorded)."
+east-asia,data/east-asia/domestic-laws.csv,kr-notice-on-death-and-disability-benefits,law-year,check,year,,"No year of adoption (only the latest amendment, 2026-02, is recorded)."
+east-asia,data/east-asia/domestic-laws.csv,kr-notice-on-indicators-for-identifying-and,law-year,check,year,,"No year of adoption (only the latest amendment, 2026-09, is recorded)."
+east-asia,data/east-asia/domestic-laws.csv,kr-notice-on-monthly-contributions-to-depar,law-year,check,year,,"No year of adoption (only the latest amendment, 2011-08, is recorded)."
+east-asia,data/east-asia/domestic-laws.csv,kr-notice-on-the-amount-covered-by-wage-arr,law-year,check,year,,"No year of adoption (only the latest amendment, 2026-02, is recorded)."
+east-asia,data/east-asia/domestic-laws.csv,kr-notice-on-the-amount-covered-by-wage-arr-2,law-year,check,year,,"No year of adoption (only the latest amendment, 2026-02, is recorded)."
+east-asia,data/east-asia/domestic-laws.csv,kr-notice-on-the-amount-covered-by-wage-pay,law-year,check,year,,"No year of adoption (only the latest amendment, 2021-02, is recorded)."
+east-asia,data/east-asia/domestic-laws.csv,kr-notice-on-the-amount-of-accident-insuran,law-year,check,year,,"No year of adoption (only the latest amendment, 2004-08, is recorded)."
+east-asia,data/east-asia/domestic-laws.csv,kr-pyeongtaek-city-ordinance-on-management-of-and-support-for-f,law-year,check,year,,"No year of adoption (only the latest amendment, 2024-02, is recorded)."
+east-asia,data/east-asia/domestic-laws.csv,kr-rules-on-agencies-handling-employment-pr,law-year,check,year,,"No year of adoption (only the latest amendment, 2019-10, is recorded)."
+east-asia,data/east-asia/domestic-laws.csv,kr-rules-on-due-process-and-human-rights-pr,law-year,check,year,,"No year of adoption (only the latest amendment, 2022-08, is recorded)."
+east-asia,data/east-asia/domestic-laws.csv,kr-rules-on-providing-dormitory-information,law-year,check,year,,"No year of adoption (only the latest amendment, 2021-12, is recorded)."
+east-asia,data/east-asia/domestic-laws.csv,kr-rules-on-specialised-refugee-interpreter,law-year,check,year,,"No year of adoption (only the latest amendment, 2025-05, is recorded)."
+east-asia,data/east-asia/domestic-laws.csv,kr-rules-on-the-operation-of-the-councils-f,law-year,check,year,,"No year of adoption (only the latest amendment, 2024-06, is recorded)."
+east-asia,data/east-asia/domestic-laws.csv,kr-rules-on-the-protection-detention-of-for,law-year,check,year,,"No year of adoption (only the latest amendment, 2026-10, is recorded)."
+east-asia,data/east-asia/domestic-laws.csv,kr-siheung-city-ordinance-on-establishment-and-operation-of-the,law-year,check,year,,"No year of adoption (only the latest amendment, 2026-09, is recorded)."
+east-asia,data/east-asia/domestic-laws.csv,kr-sinan-county-ordinance-on-support-for-foreign-seasonal-worke,law-year,check,year,,"No year of adoption (only the latest amendment, 2025-03, is recorded)."
+east-asia,data/east-asia/domestic-laws.csv,kr-standards-and-scope-for-foreign-crew-on,law-year,check,year,,"No year of adoption (only the latest amendment, 2025-01, is recorded)."
+east-asia,data/east-asia/domestic-laws.csv,kr-wanju-county-ordinance-on-support-for-foreign-seasonal-worke,law-year,check,year,,"No year of adoption (only the latest amendment, 2025-06, is recorded)."
+east-asia,data/east-asia/domestic-laws.csv,kr-wonju-city-ordinance-on-support-for-foreign-seasonal-workers,law-year,check,year,,"No year of adoption (only the latest amendment, 2025-12, is recorded)."
+east-asia,data/east-asia/domestic-laws.csv,kr-yecheon-county-ordinance-on-support-for-foreign-seasonal-wor,law-year,check,year,,"No year of adoption (only the latest amendment, 2024-11, is recorded)."
+east-asia,data/east-asia/domestic-laws.csv,kr-yeongdeok-county-ordinance-on-operation-of-and-support-for-t,law-year,check,year,,"No year of adoption (only the latest amendment, 2023-10, is recorded)."
+east-asia,data/east-asia/domestic-laws.csv,kr-yeongwol-county-ordinance-on-support-for-foreign-seasonal-wo,law-year,check,year,,"No year of adoption (only the latest amendment, 2026-02, is recorded)."
+east-asia,data/east-asia/domestic-laws.csv,kr-yeongwol-county-ordinance-on-support-for-foreign-workers,law-year,check,year,,"No year of adoption (only the latest amendment, 2026-05, is recorded)."
+east-asia,data/east-asia/domestic-laws.csv,tw-act-for-the-recruitment-and-employment-o,law-year,check,year,,"No year of adoption (only the latest amendment, 2025-09, is recorded)."
+east-asia,data/east-asia/domestic-laws.csv,tw-act-governing-relations-between-the-peop,law-year,check,year,,"No year of adoption (only the latest amendment, 2022-06, is recorded)."
+east-asia,data/east-asia/domestic-laws.csv,tw-act-governing-the-investment-and-operati,law-year,check,year,,"No year of adoption (only the latest amendment, 2016-07, is recorded)."
+east-asia,data/east-asia/domestic-laws.csv,tw-criteria-for-employers-assigning-migrant,law-year,check,year,,"No year of adoption (only the latest amendment, 2025-08, is recorded)."
+east-asia,data/east-asia/domestic-laws.csv,tw-directions-for-evaluating-the-service-qu,law-year,check,year,,"No year of adoption (only the latest amendment, 2026-09, is recorded)."
+east-asia,data/east-asia/domestic-laws.csv,tw-directions-for-local-governments-on-non,law-year,check,year,,"No year of adoption (only the latest amendment, 2024-04, is recorded)."
+east-asia,data/east-asia/domestic-laws.csv,tw-directions-for-management-and-visits-con,law-year,check,year,,"No year of adoption (only the latest amendment, 2015-07, is recorded)."
+east-asia,data/east-asia/domestic-laws.csv,tw-directions-for-subsidies-to-local-govern,law-year,check,year,,"No year of adoption (only the latest amendment, 2023-02, is recorded)."
+east-asia,data/east-asia/domestic-laws.csv,tw-directions-for-temporary-shelter-of-migr,law-year,check,year,,"No year of adoption (only the latest amendment, 2017-06, is recorded)."
+east-asia,data/east-asia/domestic-laws.csv,tw-directions-on-ministry-of-education-subs,law-year,check,year,,"No year of adoption (only the latest amendment, 2025-01, is recorded)."
+east-asia,data/east-asia/domestic-laws.csv,tw-directions-on-the-ministry-of-education,law-year,check,year,,"No year of adoption (only the latest amendment, 2025-11, is recorded)."
+east-asia,data/east-asia/domestic-laws.csv,tw-discretionary-standards-for-employers-li,law-year,check,year,,"No year of adoption (only the latest amendment, 2026-08, is recorded)."
+east-asia,data/east-asia/domestic-laws.csv,tw-discretionary-standards-for-refusing-per,law-year,check,year,,"No year of adoption (only the latest amendment, 2007-02, is recorded)."
+east-asia,data/east-asia/domestic-laws.csv,tw-discretionary-standards-for-revoking-rec,law-year,check,year,,"No year of adoption (only the latest amendment, 2022-05, is recorded)."
+east-asia,data/east-asia/domestic-laws.csv,tw-discretionary-standards-for-revoking-the,law-year,check,year,,"No year of adoption (only the latest amendment, 2007-11, is recorded)."
+east-asia,data/east-asia/domestic-laws.csv,tw-eligibility-conditions-and-related-rules,law-year,check,year,,"No year of adoption (only the latest amendment, 2001-07, is recorded)."
+east-asia,data/east-asia/domestic-laws.csv,tw-enforcement-rules-for-the-act-governing,law-year,check,year,,"No year of adoption (only the latest amendment, 2018-05, is recorded)."
+east-asia,data/east-asia/domestic-laws.csv,tw-enforcement-rules-of-employment-service,law-year,check,year,,"No year of adoption (only the latest amendment, 2024-06, is recorded)."
+east-asia,data/east-asia/domestic-laws.csv,tw-enforcement-rules-of-labor-union-act,law-year,check,year,,"No year of adoption (only the latest amendment, 2014-10, is recorded)."
+east-asia,data/east-asia/domestic-laws.csv,tw-enforcement-rules-of-the-labor-standards,law-year,check,year,,"No year of adoption (only the latest amendment, 2024-03, is recorded)."
+east-asia,data/east-asia/domestic-laws.csv,tw-enforcement-rules-of-the-nationality-act,law-year,check,year,,"No year of adoption (only the latest amendment, 2024-11, is recorded)."
+east-asia,data/east-asia/domestic-laws.csv,tw-enforcement-rules-of-the-seafarer-act,law-year,check,year,,"No year of adoption (only the latest amendment, 2018-03, is recorded)."
+east-asia,data/east-asia/domestic-laws.csv,tw-fisheries-act,law-year,check,year,,"No year of adoption (only the latest amendment, 2018-12, is recorded)."
+east-asia,data/east-asia/domestic-laws.csv,tw-guidelines-on-exemption-from-the-employm,law-year,check,year,,"No year of adoption (only the latest amendment, 2015-10, is recorded)."
+east-asia,data/east-asia/domestic-laws.csv,tw-implementation-regulations-of-employers,law-year,check,year,,"No year of adoption (only the latest amendment, 2020-06, is recorded)."
+east-asia,data/east-asia/domestic-laws.csv,tw-labor-insurance-act,law-year,check,year,,"No year of adoption (only the latest amendment, 2026-01, is recorded)."
+east-asia,data/east-asia/domestic-laws.csv,tw-labor-occupational-accident-insurance-an,law-year,check,year,,"No year of adoption (only the latest amendment, 2021-04, is recorded)."
+east-asia,data/east-asia/domestic-laws.csv,tw-local-government-interpreter-training-pr,law-year,check,year,,"No year of adoption (only the latest amendment, 2026-09, is recorded)."
+east-asia,data/east-asia/domestic-laws.csv,tw-ministry-of-labor-review-guidelines-for,law-year,check,year,,"No year of adoption (only the latest amendment, 2025-12, is recorded)."
+east-asia,data/east-asia/domestic-laws.csv,tw-new-taipei-city-government-directions-on-scholarships-and-gr,law-year,check,year,,No year of adoption.
+east-asia,data/east-asia/domestic-laws.csv,tw-new-taipei-city-government-new-residents-affairs-committee-e,law-year,check,year,,No year of adoption.
+east-asia,data/east-asia/domestic-laws.csv,tw-occupational-safety-and-health-act,law-year,check,year,,"No year of adoption (only the latest amendment, 2025-12, is recorded)."
+east-asia,data/east-asia/domestic-laws.csv,tw-other-documents-required-for-employers-a,law-year,check,year,,"No year of adoption (only the latest amendment, 2026-10, is recorded)."
+east-asia,data/east-asia/domestic-laws.csv,tw-periodic-inspection-standards-for-employ,law-year,check,year,,"No year of adoption (only the latest amendment, 2025-07, is recorded)."
+east-asia,data/east-asia/domestic-laws.csv,tw-periodic-inspection-standards-for-employ-2,law-year,check,year,,"No year of adoption (only the latest amendment, 2022-04, is recorded)."
+east-asia,data/east-asia/domestic-laws.csv,tw-pilot-guidelines-on-outreach-care-servic,law-year,check,year,,"No year of adoption (only the latest amendment, 2016-09, is recorded)."
+east-asia,data/east-asia/domestic-laws.csv,tw-points-for-attention-for-colleges-on-saf,law-year,check,year,,"No year of adoption (only the latest amendment, 2025-09, is recorded)."
+east-asia,data/east-asia/domestic-laws.csv,tw-principles-and-flowchart-for-coordinatio,law-year,check,year,,"No year of adoption (only the latest amendment, 2025-07, is recorded)."
+east-asia,data/east-asia/domestic-laws.csv,tw-principles-for-handling-foreign-workers,law-year,check,year,,"No year of adoption (only the latest amendment, 2023-05, is recorded)."
+east-asia,data/east-asia/domestic-laws.csv,tw-qualifications-and-criteria-standards-fo,law-year,check,year,,"No year of adoption (only the latest amendment, 2024-08, is recorded)."
+east-asia,data/east-asia/domestic-laws.csv,tw-ratio-or-quota-standards-for-employers-t,law-year,check,year,,"No year of adoption (only the latest amendment, 2025-08, is recorded)."
+east-asia,data/east-asia/domestic-laws.csv,tw-regulations-for-decision-on-the-unfair-l,law-year,check,year,,"No year of adoption (only the latest amendment, 2021-09, is recorded)."
+east-asia,data/east-asia/domestic-laws.csv,tw-regulations-for-determining-lack-of-bad,law-year,check,year,,"No year of adoption (only the latest amendment, 2026-07, is recorded)."
+east-asia,data/east-asia/domestic-laws.csv,tw-regulations-for-permission-and-supervisi,law-year,check,year,,"No year of adoption (only the latest amendment, 2024-01, is recorded)."
+east-asia,data/east-asia/domestic-laws.csv,tw-regulations-for-petitions-against-discri,law-year,check,year,,"No year of adoption (only the latest amendment, 2025-08, is recorded)."
+east-asia,data/east-asia/domestic-laws.csv,tw-regulations-for-the-assistance-of-victim,law-year,check,year,,"No year of adoption (only the latest amendment, 2023-12, is recorded)."
+east-asia,data/east-asia/domestic-laws.csv,tw-regulations-for-the-management-repayment,law-year,check,year,,"No year of adoption (only the latest amendment, 2015-05, is recorded)."
+east-asia,data/east-asia/domestic-laws.csv,tw-regulations-for-the-mediation-of-labor-m,law-year,check,year,,"No year of adoption (only the latest amendment, 2019-07, is recorded)."
+east-asia,data/east-asia/domestic-laws.csv,tw-regulations-for-the-minimum-standards-of,law-year,check,year,,"No year of adoption (only the latest amendment, 2024-10, is recorded)."
+east-asia,data/east-asia/domestic-laws.csv,tw-regulations-governing-employment-transfe,law-year,check,year,,"No year of adoption (only the latest amendment, 2026-04, is recorded)."
+east-asia,data/east-asia/domestic-laws.csv,tw-regulations-governing-enrollment-into-th,law-year,check,year,,"No year of adoption (only the latest amendment, 2026-11, is recorded)."
+east-asia,data/east-asia/domestic-laws.csv,tw-regulations-governing-entry-and-exit-ins,law-year,check,year,,"No year of adoption (only the latest amendment, 2023-12, is recorded)."
+east-asia,data/east-asia/domestic-laws.csv,tw-regulations-governing-forcible-deportati,law-year,check,year,,"No year of adoption (only the latest amendment, 2024-02, is recorded)."
+east-asia,data/east-asia/domestic-laws.csv,tw-regulations-governing-inspection-visits,law-year,check,year,,"No year of adoption (only the latest amendment, 2024-02, is recorded)."
+east-asia,data/east-asia/domestic-laws.csv,tw-regulations-governing-interview-implemen,law-year,check,year,,"No year of adoption (only the latest amendment, 2023-12, is recorded)."
+east-asia,data/east-asia/domestic-laws.csv,tw-regulations-governing-interviews-of-main,law-year,check,year,,"No year of adoption (only the latest amendment, 2009-08, is recorded)."
+east-asia,data/east-asia/domestic-laws.csv,tw-regulations-governing-juridical-persons,law-year,check,year,,"No year of adoption (only the latest amendment, 2023-12, is recorded)."
+east-asia,data/east-asia/domestic-laws.csv,tw-regulations-governing-management-of-the,law-year,check,year,,"No year of adoption (only the latest amendment, 2025-12, is recorded)."
+east-asia,data/east-asia/domestic-laws.csv,tw-regulations-governing-rewards-for-report,law-year,check,year,,"No year of adoption (only the latest amendment, 2024-02, is recorded)."
+east-asia,data/east-asia/domestic-laws.csv,tw-regulations-governing-small-amount-remit,law-year,check,year,,"No year of adoption (only the latest amendment, 2024-12, is recorded)."
+east-asia,data/east-asia/domestic-laws.csv,tw-regulations-governing-stay-residence-and,law-year,check,year,,"No year of adoption (only the latest amendment, 2023-12, is recorded)."
+east-asia,data/east-asia/domestic-laws.csv,tw-regulations-governing-subsidy-for-victim,law-year,check,year,,"No year of adoption (only the latest amendment, 2023-12, is recorded)."
+east-asia,data/east-asia/domestic-laws.csv,tw-regulations-governing-temporary-detentio,law-year,check,year,,"No year of adoption (only the latest amendment, 2008-08, is recorded)."
+east-asia,data/east-asia/domestic-laws.csv,tw-regulations-governing-the-designation-an,law-year,check,year,,"No year of adoption (only the latest amendment, 2015-12, is recorded)."
+east-asia,data/east-asia/domestic-laws.csv,tw-regulations-governing-the-detention-of-t,law-year,check,year,,"No year of adoption (only the latest amendment, 2015-12, is recorded)."
+east-asia,data/east-asia/domestic-laws.csv,tw-regulations-governing-the-detention-of-t-2,law-year,check,year,,"No year of adoption (only the latest amendment, 2017-11, is recorded)."
+east-asia,data/east-asia/domestic-laws.csv,tw-regulations-governing-the-forcible-depor,law-year,check,year,,"No year of adoption (only the latest amendment, 2016-11, is recorded)."
+east-asia,data/east-asia/domestic-laws.csv,tw-regulations-governing-the-management-and,law-year,check,year,,"No year of adoption (only the latest amendment, 2022-01, is recorded)."
+east-asia,data/east-asia/domestic-laws.csv,tw-regulations-governing-the-placement-and,law-year,check,year,,"No year of adoption (only the latest amendment, 2023-12, is recorded)."
+east-asia,data/east-asia/domestic-laws.csv,tw-regulations-governing-the-recognition-an,law-year,check,year,,"No year of adoption (only the latest amendment, 2025-10, is recorded)."
+east-asia,data/east-asia/domestic-laws.csv,tw-regulations-governing-the-residence-and,law-year,check,year,,"No year of adoption (only the latest amendment, 2023-12, is recorded)."
+east-asia,data/east-asia/domestic-laws.csv,tw-regulations-governing-visiting-residency,law-year,check,year,,"No year of adoption (only the latest amendment, 2025-12, is recorded)."
+east-asia,data/east-asia/domestic-laws.csv,tw-regulations-of-foreigners-engaging-in-jo,law-year,check,year,,"No year of adoption (only the latest amendment, 2024-03, is recorded)."
+east-asia,data/east-asia/domestic-laws.csv,tw-regulations-of-leave-taking-by-workers,law-year,check,year,,"No year of adoption (only the latest amendment, 2026-09, is recorded)."
+east-asia,data/east-asia/domestic-laws.csv,tw-regulations-of-temporary-entry-permit-fo,law-year,check,year,,"No year of adoption (only the latest amendment, 2026-08, is recorded)."
+east-asia,data/east-asia/domestic-laws.csv,tw-regulations-on-aids-for-legal-service-an,law-year,check,year,,"No year of adoption (only the latest amendment, 2026-08, is recorded)."
+east-asia,data/east-asia/domestic-laws.csv,tw-regulations-on-compulsory-departure-of-n,law-year,check,year,,"No year of adoption (only the latest amendment, 2024-02, is recorded)."
+east-asia,data/east-asia/domestic-laws.csv,tw-regulations-on-confidentiality-and-handl,law-year,check,year,,"No year of adoption (only the latest amendment, 2017-05, is recorded)."
+east-asia,data/east-asia/domestic-laws.csv,tw-regulations-on-counseling-and-management,law-year,check,year,,"No year of adoption (only the latest amendment, 2023-12, is recorded)."
+east-asia,data/east-asia/domestic-laws.csv,tw-regulations-on-fingerprinting-and-record,law-year,check,year,,"No year of adoption (only the latest amendment, 2012-10, is recorded)."
+east-asia,data/east-asia/domestic-laws.csv,tw-regulations-on-industry-academia-coopera,law-year,check,year,,"No year of adoption (only the latest amendment, 2025-06, is recorded)."
+east-asia,data/east-asia/domestic-laws.csv,tw-regulations-on-installation-and-manageme,law-year,check,year,,"No year of adoption (only the latest amendment, 2023-10, is recorded)."
+east-asia,data/east-asia/domestic-laws.csv,tw-regulations-on-labor-mediation-committee,law-year,check,year,,"No year of adoption (only the latest amendment, 2025-05, is recorded)."
+east-asia,data/east-asia/domestic-laws.csv,tw-regulations-on-overseas-employment-and-t,law-year,check,year,,"No year of adoption (only the latest amendment, 2026-04, is recorded)."
+east-asia,data/east-asia/domestic-laws.csv,tw-regulations-on-permits-for-and-managemen,law-year,check,year,,"No year of adoption (only the latest amendment, 2018-12, is recorded)."
+east-asia,data/east-asia/domestic-laws.csv,tw-regulations-on-permits-for-family-based,law-year,check,year,,"No year of adoption (only the latest amendment, 2025-10, is recorded)."
+east-asia,data/east-asia/domestic-laws.csv,tw-regulations-on-permits-for-mainland-area,law-year,check,year,,"No year of adoption (only the latest amendment, 2021-07, is recorded)."
+east-asia,data/east-asia/domestic-laws.csv,tw-regulations-on-residence-or-settlement-a,law-year,check,year,,"No year of adoption (only the latest amendment, 2009-06, is recorded)."
+east-asia,data/east-asia/domestic-laws.csv,tw-regulations-on-restoring-taiwan-area-sta,law-year,check,year,,"No year of adoption (only the latest amendment, 2025-11, is recorded)."
+east-asia,data/east-asia/domestic-laws.csv,tw-regulations-on-supplementary-training-fo,law-year,check,year,,"No year of adoption (only the latest amendment, 2017-06, is recorded)."
+east-asia,data/east-asia/domestic-laws.csv,tw-regulations-on-the-investment-in-or-the,law-year,check,year,,"No year of adoption (only the latest amendment, 2018-01, is recorded)."
+east-asia,data/east-asia/domestic-laws.csv,tw-regulations-on-the-permission-and-admini,law-year,check,year,,"No year of adoption (only the latest amendment, 2025-12, is recorded)."
+east-asia,data/east-asia/domestic-laws.csv,tw-regulations-on-the-work-eligibility-perm,law-year,check,year,,"No year of adoption (only the latest amendment, 2025-12, is recorded)."
+east-asia,data/east-asia/domestic-laws.csv,tw-regulations-on-transfer-and-remote-heari,law-year,check,year,,"No year of adoption (only the latest amendment, 2024-03, is recorded)."
+east-asia,data/east-asia/domestic-laws.csv,tw-regulations-on-work-permit-and-administr,law-year,check,year,,"No year of adoption (only the latest amendment, 2023-12, is recorded)."
+east-asia,data/east-asia/domestic-laws.csv,tw-regulations-regarding-international-stud,law-year,check,year,,"No year of adoption (only the latest amendment, 2025-09, is recorded)."
+east-asia,data/east-asia/domestic-laws.csv,tw-regulations-regarding-study-and-counseli,law-year,check,year,,"No year of adoption (only the latest amendment, 2023-10, is recorded)."
+east-asia,data/east-asia/domestic-laws.csv,tw-review-standards-and-employment-qualific,law-year,check,year,,"No year of adoption (only the latest amendment, 2026-04, is recorded)."
+east-asia,data/east-asia/domestic-laws.csv,tw-rules-on-compensation-of-necessary-trave,law-year,check,year,,"No year of adoption (only the latest amendment, 2020-04, is recorded)."
+east-asia,data/east-asia/domestic-laws.csv,tw-seafarer-s-service-regulations,law-year,check,year,,"No year of adoption (only the latest amendment, 2018-06, is recorded)."
+east-asia,data/east-asia/domestic-laws.csv,tw-standards-for-fee-charging-items-and-amo,law-year,check,year,,"No year of adoption (only the latest amendment, 2017-04, is recorded)."
+east-asia,data/east-asia/domestic-laws.csv,tw-standards-for-fees-for-entry-and-exit-pe,law-year,check,year,,"No year of adoption (only the latest amendment, 2014-11, is recorded)."
+east-asia,data/east-asia/domestic-laws.csv,tw-standards-for-identification-of-basic-la,law-year,check,year,,"No year of adoption (only the latest amendment, 2017-06, is recorded)."
+east-asia,data/east-asia/domestic-laws.csv,tw-standards-for-periodic-checks-on-employe,law-year,check,year,,"No year of adoption (only the latest amendment, 2023-11, is recorded)."
+east-asia,data/east-asia/domestic-laws.csv,tw-standards-for-review-fees-and-permit-fee,law-year,check,year,,"No year of adoption (only the latest amendment, 2025-12, is recorded)."
+east-asia,data/east-asia/domestic-laws.csv,tw-standards-governing-the-determination-of,law-year,check,year,,"No year of adoption (only the latest amendment, 2023-12, is recorded)."
+east-asia,data/east-asia/domestic-laws.csv,tw-taipei-city-department-of-social-welfare-plan-for-social-ass,law-year,check,year,,"No year of adoption (only the latest amendment, 2025-09, is recorded)."
+east-asia,data/east-asia/domestic-laws.csv,tw-taipei-city-government-new-residents-affairs-advisory-commit,law-year,check,year,,"No year of adoption (only the latest amendment, 2025-01, is recorded)."
+east-asia,data/east-asia/domestic-laws.csv,tw-taipei-city-new-residents-affairs-office-establishment-direc,law-year,check,year,,"No year of adoption (only the latest amendment, 2024-03, is recorded)."
+east-asia,data/east-asia/domestic-laws.csv,tw-taoyuan-city-government-new-residents-affairs-council-establ,law-year,check,year,,"No year of adoption (only the latest amendment, 2024-01, is recorded)."
+east-asia,data/east-asia/domestic-laws.csv,tw-taoyuan-city-government-new-residents-joint-service-centre-e,law-year,check,year,,"No year of adoption (only the latest amendment, 2026-06, is recorded)."
+east-asia,data/east-asia/domestic-laws.csv,tw-taoyuan-city-standard-procedure-for-school-admission-of-cros,law-year,check,year,,"No year of adoption (only the latest amendment, 2018-01, is recorded)."
+east-asia,data/east-asia/domestic-laws.csv,tw-the-enforcement-rules-of-the-human-traff,law-year,check,year,,"No year of adoption (only the latest amendment, 2023-12, is recorded)."
+east-asia,data/east-asia/domestic-laws.csv,tw-the-enforcement-rules-of-the-immigration,law-year,check,year,,"No year of adoption (only the latest amendment, 2023-12, is recorded)."
+east-asia,data/east-asia/domestic-laws.csv,tw-the-enforcement-rules-of-the-labor-incid,law-year,check,year,,"No year of adoption (only the latest amendment, 2023-08, is recorded)."
+east-asia,data/east-asia/domestic-laws.csv,tw-the-labor-incident-adjudication-rules,law-year,check,year,,"No year of adoption (only the latest amendment, 2023-08, is recorded)."
+east-asia,data/east-asia/domestic-laws.csv,tw-the-seafarer-act,law-year,check,year,,"No year of adoption (only the latest amendment, 2021-04, is recorded)."
+east-asia,data/east-asia/domestic-laws.csv,tw-validity-of-documents-application-proced,law-year,check,year,,"No year of adoption (only the latest amendment, 2026-05, is recorded)."
+east-asia,data/east-asia/domestic-laws.csv,tw-validity-of-documents-application-proced-2,law-year,check,year,,"No year of adoption (only the latest amendment, 2026-08, is recorded)."
+east-asia,data/east-asia/domestic-laws.csv,tw-verification-procedure-for-termination-o,law-year,check,year,,"No year of adoption (only the latest amendment, 2022-04, is recorded)."
+east-asia,data/east-asia/domestic-laws.csv,tw-wage-subsidy-guidelines-for-employers-of,law-year,check,year,,"No year of adoption (only the latest amendment, 2022-08, is recorded)."
+gcc,data/gcc/domestic-laws.csv,kw-2026-resolution-banning-outdoor-work-at-midda,home-page-link,check,url,https://www.pam.gov.kw/,"The link goes to the home page of a website, not to this law. A reader cannot check the entry from it."
+gcc,data/gcc/domestic-laws.csv,kw-nd-wage-protection-rules-pam-tr,home-page-link,check,url,https://www.pam.gov.kw/,"The link goes to the home page of a website, not to this law. A reader cannot check the entry from it."
+gcc,data/gcc/domestic-laws.csv,sa-1992-basic-law-of-governance,home-page-link,check,url,https://laws.boe.gov.sa/,"The link goes to the home page of a website, not to this law. A reader cannot check the entry from it."
+gcc,data/gcc/domestic-laws.csv,sa-2007-law-of-the-judiciary-establishes-labor-c,home-page-link,check,url,https://laws.boe.gov.sa/,"The link goes to the home page of a website, not to this law. A reader cannot check the entry from it."
+gcc,data/gcc/domestic-laws.csv,bh-1965-aliens-immigration-and-residence-act,not-https,check,url,http://www.legalaffairs.gov.bh/Media/LegalPDF/K0365.pdf,Link is not a full https:// address.
+gcc,data/gcc/domestic-laws.csv,bh-1977-decree-suspending-certain-provisions-of,not-https,check,url,http://www.legalaffairs.gov.bh/Media/LegalPDF/L1277.pdf,Link is not a full https:// address.
+migration-law,data/migration-law/national-laws.csv,ke-2006-refugees-act-2006-repealed,no-source,problem,url,,No source link.
+migration-law,data/migration-law/national-laws.csv,lb-1946-code-of-labour-law-of-23-september-1946,no-source,problem,url,,No source link.
+migration-law,data/migration-law/national-laws.csv,ls-1966-aliens-control-act-1966,no-source,problem,url,,No source link.
+migration-law,data/migration-law/national-laws.csv,br-2022-par-state-law-9-662-of-2022-establishing-the-state-p,home-page-link,check,url,https://bancodeleis.alepa.pa.gov.br/,"The link goes to the home page of a website, not to this law. A reader cannot check the entry from it."
+migration-law,data/migration-law/national-laws.csv,mo-2004-law-1-2004-regime-for-recognition-and-loss-of-refuge,home-page-link,check,url,https://bo.io.gov.mo/,"The link goes to the home page of a website, not to this law. A reader cannot check the entry from it."
+migration-law,data/migration-law/national-laws.csv,mo-2008-law-6-2008-combating-the-crime-of-trafficking-in-per,home-page-link,check,url,https://bo.io.gov.mo/,"The link goes to the home page of a website, not to this law. A reader cannot check the entry from it."
+migration-law,data/migration-law/national-laws.csv,mo-2009-law-21-2009-employment-of-non-resident-workers,home-page-link,check,url,https://bo.io.gov.mo/,"The link goes to the home page of a website, not to this law. A reader cannot check the entry from it."
+migration-law,data/migration-law/national-laws.csv,mo-2021-law-16-2021-legal-regime-of-migration-control-and-au,home-page-link,check,url,https://bo.io.gov.mo/,"The link goes to the home page of a website, not to this law. A reader cannot check the entry from it."
+migration-law,data/migration-law/national-laws.csv,et-2024-directive-private-employment-agencies-local,law-year,check,year,,No year of adoption.
+migration-law,data/migration-law/national-laws.csv,et-2024-directive-work-permits-foreign-nationals,law-year,check,year,,No year of adoption.
+migration-law,data/migration-law/national-laws.csv,jo--guide-to-the-documents-and-procedures-required-to-licens,law-year,check,year,,No year of adoption.
+migration-law,data/migration-law/national-laws.csv,co-1950-substantive-labour-code,not-https,check,url,http://www.secretariasenado.gov.co/senado/basedoc/codigo_sustantivo_trabajo.html,Link is not a full https:// address.
+migration-law,data/migration-law/national-laws.csv,co-2021-law-2136-of-2021-on-the-comprehensive-migration-policy,not-https,check,url,http://www.secretariasenado.gov.co/senado/basedoc/ley_2136_2021.html,Link is not a full https:// address.
+migration-law,data/migration-law/national-laws.csv,co-2025-law-2466-of-2025-labour-reform,not-https,check,url,http://www.secretariasenado.gov.co/senado/basedoc/ley_2466_2025.html,Link is not a full https:// address.
+migration-law,data/migration-law/national-laws.csv,lr-2005-an-act-to-ban-trafficking-in-persons-within-the-repu,not-https,check,url,http://www.liberlii.org/lr/legis/acts/tipa234/,Link is not a full https:// address.
+migration-law,data/migration-law/national-laws.csv,lr-2012-extortion-environmental-crime-and-illicit-traffickin,not-https,check,url,http://www.liberlii.org/lr/legis/acts/eecaitihbamsa2012834/,Link is not a full https:// address.
+migration-law,data/migration-law/national-laws.csv,lr-nd-alien-and-nationality-law-title-4-liberian-code-of-law,not-https,check,url,http://www.liberlii.org/lr/legis/codes/aanlt4lcolr505/,Link is not a full https:// address.
+migration-law,data/migration-law/national-laws.csv,lr-nd-labor-law-title-18-liberian-code-of-laws-revised,not-https,check,url,http://www.liberlii.org/lr/legis/codes/llt18lcolr367/,Link is not a full https:// address.
+migration-law,data/migration-law/national-laws.csv,lr-nd-labor-practices-chapter-16-amending-title-18,not-https,check,url,http://www.liberlii.org/lr/legis/acts/lpc16t18312/,Link is not a full https:// address.
+migration-law,data/migration-law/national-laws.csv,za-1998-refugees-act-1998,not-https,check,url,http://www.dha.gov.za/images/REFUGEES_ACT_130_OF_1998.pdf,Link is not a full https:// address.
+migration-law,data/migration-law/national-laws.csv,za-2014-immigration-regulations-2014-updated-2018,not-https,check,url,http://www.dha.gov.za/images/PDFs/ImmigrationRegulations2014-Updated2018-compressed.pdf,Link is not a full https:// address.
+migration-policies,data/migration-policies/policies.csv,pol-lb-2016-unified-lebanese-vision-for-the-palestinian-refugees-affairs,not-https,check,url,http://www.lpdc.gov.lb/DocumentFiles/unified%20vision-636365069171725661.pdf,Link is not a full https:// address.
+southeast-asia,data/southeast-asia/domestic-laws.csv,sg-2012-employment-of-foreign-manpower-work-pass,home-page-link,check,url,https://sso.agc.gov.sg/,"The link goes to the home page of a website, not to this law. A reader cannot check the entry from it."
+southeast-asia,data/southeast-asia/domestic-laws.csv,th-1975-labour-relations-act-b-e-2518-1975,home-page-link,check,url,https://www.krisdika.go.th/,"The link goes to the home page of a website, not to this law. A reader cannot check the entry from it."
+southeast-asia,data/southeast-asia/domestic-laws.csv,th-1990-social-security-act-b-e-2533-1990,home-page-link,check,url,https://www.krisdika.go.th/,"The link goes to the home page of a website, not to this law. A reader cannot check the entry from it."
+southeast-asia,data/southeast-asia/domestic-laws.csv,th-1994-workmen-s-compensation-act-b-e-2537-1994,home-page-link,check,url,https://www.krisdika.go.th/,"The link goes to the home page of a website, not to this law. A reader cannot check the entry from it."
+southeast-asia,data/southeast-asia/domestic-laws.csv,th-1998-labour-protection-act-b-e-2541-1998,home-page-link,check,url,https://www.krisdika.go.th/,"The link goes to the home page of a website, not to this law. A reader cannot check the entry from it."
