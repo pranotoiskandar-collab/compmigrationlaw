@@ -171,7 +171,9 @@ class Fetcher:
 def html_text(raw, enc):
     text = None
     m = re.search(rb'<meta[^>]+charset=["\']?([A-Za-z0-9_-]+)', raw[:4000], re.I)
-    for e in [m.group(1).decode() if m else None, enc, "utf-8", "big5", "cp949", "shift_jis", "cp1256", "latin-1"]:
+    # Try UTF-8 before the encoding the server reports: when a server names no charset, the HTTP library
+    # assumes ISO-8859-1, which never fails and turned Japanese court pages into unreadable text.
+    for e in [m.group(1).decode() if m else None, "utf-8", enc, "big5", "cp949", "shift_jis", "cp1256", "latin-1"]:
         if not e:
             continue
         try:
