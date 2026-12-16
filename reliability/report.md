@@ -31,19 +31,19 @@ Opened 20,057 official links from GitHub's machines.
 
 | Result | Links |
 |---|---|
-| Opened | 15,486 |
-| Broken (the site says the page does not exist) | 49 |
-| Unreachable (no answer, or the site refuses automated visitors; not the same as broken) | 4,522 |
+| Opened | 15,401 |
+| Broken (the site says the page does not exist) | 55 |
+| Unreachable (no answer, or the site refuses automated visitors; not the same as broken) | 4,601 |
 
 For court decisions whose source opened, did the source text contain our details?
 
 | Detail | yes | no | not tested |
 |---|---|---|---|
-| Case number | 5,669 | 1,442 | 5,880 |
-| Decision date | 4,946 | 1,610 | 6,435 |
-| Court | 5,857 | 445 | 6,689 |
+| Case number | 5,717 | 1,312 | 5,884 |
+| Decision date | 5,071 | 1,414 | 6,428 |
+| Court | 5,773 | 445 | 6,695 |
 
-Operative part of decisions coded won or lost: operative part not found 199, mixed or unclear 16, granted or allowed 5, dismissed or rejected 5
+Operative part of decisions coded won or lost: operative part not found 189, mixed or unclear 16, granted or allowed 5, dismissed or rejected 5
 
 
 Sites that could not be reached most often:
@@ -57,6 +57,7 @@ Sites that could not be reached most often:
 - tanzlii.org: 193
 - natlex.ilo.org: 188
 - vbpl.vn: 102
+- decisions.fct-cf.gc.ca: 102
 - ulii.org: 101
 - zambialii.org: 86
 - namiblii.org: 85
@@ -65,9 +66,8 @@ Sites that could not be reached most often:
 - encyclop.sjc.gov.qa: 62
 - ghalii.org: 53
 - rcms.usc.gov.mm: 51
-- judgment.judicial.gov.tw: 50
 - uaelegislation.gov.ae: 42
-- sso.agc.gov.sg: 37
+- legalref.judiciary.hk: 38
 
 Full lists: `source-results.csv` (every link) and `source-flags.csv` (links a person should look at).
 
