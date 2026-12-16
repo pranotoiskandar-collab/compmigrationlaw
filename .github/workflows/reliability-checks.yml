@@ -46,8 +46,9 @@ jobs:
           cp -r reliability /tmp/reliability
           git config user.name "IMR reliability checks"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          rm -rf reliability  # copied to /tmp above; untracked copies would block the checkout
           if git fetch origin reliability-checks 2>/dev/null; then
-            git checkout -B reliability-checks origin/reliability-checks
+            git checkout -f -B reliability-checks origin/reliability-checks
           else
             git checkout --orphan reliability-checks && git rm -rfq .
           fi

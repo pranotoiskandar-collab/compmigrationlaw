@@ -54,9 +54,10 @@ jobs:
           cp -r reliability/ai-pilot /tmp/ai-pilot
           git config user.name "IMR reliability checks"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          rm -rf reliability  # copied to /tmp above; untracked copies would block the checkout
           for i in 1 2 3; do
             git fetch origin reliability-checks
-            git checkout -B reliability-checks origin/reliability-checks
+            git checkout -f -B reliability-checks origin/reliability-checks
             rm -rf reliability/ai-pilot && mkdir -p reliability && cp -r /tmp/ai-pilot reliability/ai-pilot
             git add -A reliability/ai-pilot
             if git diff --cached --quiet; then echo "Nothing changed."; exit 0; fi
