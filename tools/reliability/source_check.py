@@ -37,6 +37,7 @@ import json
 import pathlib
 import random
 import re
+import unicodedata
 import sys
 import threading
 import time
@@ -108,7 +109,19 @@ JP_CITY = {"Tokyo": "東京", "Osaka": "大阪", "Nagoya": "名古屋", "Fukuoka
 
 
 def compact(s):
-    return re.sub(r"\s+", "", s or "").lower()
+    # NFKC turns full-width digits (３９０) into 390 and the radical forms that PDF readers
+    # often give for Japanese and Chinese characters (⾼) into the usual ones (高).
+    return re.sub(r"\s+", "", unicodedata.normalize("NFKC", s or "")).lower()
+
+
+KANJI_DIGITS = "〇一二三四五六七八九"
+
+
+def kanji_number(n):
+    """30 -> 三十, 11 -> 十一, 2 -> 二 (the way older Japanese judgments write dates)."""
+    tens, ones = divmod(n, 10)
+    out = ("" if tens == 0 else ("十" if tens == 1 else KANJI_DIGITS[tens] + "十"))
+    return out + (KANJI_DIGITS[ones] if ones else "") or "〇"
 
 
 class Fetcher:
@@ -231,6 +244,7 @@ def date_forms(date):
     for era, start, base in ERAS:
         if y >= start:
             f.append(f"{era}{y-base}年{m}月{d}日")
+            f.append(f"{era}{kanji_number(y-base)}年{kanji_number(m)}月{kanji_number(d)}日")
             if y - base == 1:
                 f.append(f"{era}元年{m}月{d}日")
             break
