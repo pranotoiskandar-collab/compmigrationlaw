@@ -50,6 +50,7 @@ jobs:
           openssl pkeyutl -encrypt -pubin -inkey ../../tools/ai_pilot/texts-public-key.pem -pkeyopt rsa_padding_mode:oaep -in /tmp/k.bin -out texts-key.enc
           rm -rf texts /tmp/k.bin /tmp/texts.tgz
       - name: Save results on the branch reliability-checks (folder reliability/ai-pilot only)
+        if: hashFiles('reliability/ai-pilot/sample.csv') != ''
         run: |
           cp -r reliability/ai-pilot /tmp/ai-pilot
           git config user.name "IMR reliability checks"
