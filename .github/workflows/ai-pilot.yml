@@ -1,0 +1,45 @@
+# Two-AI coding pilot (approved by Pranoto, 16 December 2026): machine checks, not human verification.
+# Fetches the full judgment text for the decisions in reliability/ai-pilot/sample.csv, codes them with
+# Google Gemini (secret GEMINI_API_KEY), and compares with Claude's separate coding when it is there.
+# Results are attached to the run. Nothing in data/ is changed. See tools/ai_pilot/README.md.
+name: Two-AI coding pilot
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - tools/ai_pilot/**
+      - reliability/ai-pilot/sample.csv
+      - reliability/ai-pilot/claude-codes.csv
+      - .github/workflows/ai-pilot.yml
+permissions:
+  contents: read
+jobs:
+  pilot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests "pypdf>=4.0,<7"
+      - name: Check the Gemini key
+        run: python3 tools/ai_pilot/gemini_code.py --test
+      - name: Fetch the judgments
+        if: hashFiles('reliability/ai-pilot/sample.csv') != ''
+        run: python3 tools/ai_pilot/fetch_texts.py
+      - name: Gemini codes them
+        if: hashFiles('reliability/ai-pilot/sample.csv') != ''
+        run: python3 tools/ai_pilot/gemini_code.py
+      - name: Compare with Claude
+        if: hashFiles('reliability/ai-pilot/claude-codes.csv') != ''
+        run: |
+          python3 tools/ai_pilot/compare.py
+          cat reliability/ai-pilot/summary.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ai-pilot-results
+          path: reliability/ai-pilot/

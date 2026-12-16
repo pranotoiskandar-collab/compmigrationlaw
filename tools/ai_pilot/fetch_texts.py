@@ -1,0 +1,37 @@
+"""Fetch the full judgment text for every decision in reliability/ai-pilot/sample.csv.
+
+Runs on GitHub's machines (official court sites block IMR's cloud workspace). Writes
+reliability/ai-pilot/texts/<id>.txt. Nothing in data/ is changed.
+"""
+import csv
+import sys
+
+from common import PILOT, ROOT
+
+sys.path.insert(0, str(ROOT / "tools" / "reliability"))
+from source_check import Fetcher, fetch_text  # noqa: E402
+
+MAX_CHARS = 150_000
+
+
+def main():
+    out = PILOT / "texts"
+    out.mkdir(parents=True, exist_ok=True)
+    f = Fetcher(per_host=2, timeout=40, delay=0.5)
+    ok = 0
+    with open(PILOT / "sample.csv", encoding="utf-8") as fh:
+        rows = list(csv.DictReader(fh))
+    for r in rows:
+        cat, code, final, text, note = fetch_text(f, r["url"])
+        text = (text or "").strip()
+        if cat == "live" and len(text) > 1500:
+            (out / f"{r['id']}.txt").write_text(text[:MAX_CHARS], encoding="utf-8")
+            ok += 1
+            print(f"ok    {r['id']}  {len(text):,} characters")
+        else:
+            print(f"FAIL  {r['id']}  {cat} {code} {note} ({len(text)} characters)")
+    print(f"{ok} of {len(rows)} judgments fetched")
+
+
+if __name__ == "__main__":
+    main()
