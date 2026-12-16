@@ -2,8 +2,8 @@
 Re-runnable: replaces the block between the alumni:start/end comments.
 
 Run from the repo root:  python3 build/alumni/build_alumni.py
-alumni.csv columns: group (board|staff|students|volunteers), name, role, affiliation, years, link, bio, bio_id
-(bio_id = the Indonesian text of bio; both optional)
+alumni.csv columns: group (board|staff|students|volunteers), name, role, affiliation, years, link, bio, bio_id, photo
+(bio_id = the Indonesian text of bio; photo = file name in site/images/people/; all optional)
 Only names Pranoto has approved go in alumni.csv. Indonesian strings for the page
 are added to site/assets/lang.js (roles and affiliations stay as written unless an
 ID translation is given in ROLE_ID below).
@@ -58,7 +58,10 @@ def e(s):
 
 
 def card(r):
-    out = ['<div>', f'<h3 style="margin: 0; font-weight: 500; font-size: 22px">{e(r["name"])}</h3>']
+    out = ['<div>']
+    if r.get("photo"):
+        out.append(f'<img src="/images/people/{html.escape(r["photo"])}" alt="{html.escape(r["name"])}" title="{html.escape(r["name"])}" width="96" height="96" loading="lazy" decoding="async" style="display: block; width: 96px; height: 96px; border-radius: 50%; object-fit: cover; margin: 0 0 14px; background: #E8E1D3">')
+    out += [f'<h3 style="margin: 0; font-weight: 500; font-size: 22px">{e(r["name"])}</h3>']
     if r.get("role"):
         out.append(f'<p style="margin: 2px 0 0; font-style: italic; color: #2E493D">{e(r["role"])}</p>')
     if r.get("affiliation"):
