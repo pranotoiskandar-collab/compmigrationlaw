@@ -25,3 +25,14 @@ stages: sections 4.5, 4.6 and 4.8).
 
 The Gemini key is the repository secret `GEMINI_API_KEY` (free Google AI Studio key). On the free plan Google
 may use what is sent to improve its products; only public court judgments are sent.
+
+## Second set: decisions that already carry codes (approved 16 December 2026)
+
+After the pilot, Pranoto approved a two-AI check of the decisions that already carry coded values a machine can
+check (outcome won or lost, or status S or P): `select_coded.py` writes `reliability/ai-check-coded/sample.csv`
+(438 decisions; the 100 pilot decisions and the human second-coding items are left out). Run the workflow by hand
+with the input `set: ai-check-coded`. For this set Claude codes through the Anthropic API (`claude_code.py`,
+secret `ANTHROPIC_API_KEY`, Message Batches at half price) and Gemini runs on a paid key, several questions at once.
+`compare.py` also checks the outcome against IMR's own code, which neither AI ever sees: decisions where both AIs
+agree with each other but not with IMR are listed in `both-ais-differ-from-imr.csv`, for a person to read first.
+Still machine checks only: nothing in `data/` changes, and none of this counts as human second coding.

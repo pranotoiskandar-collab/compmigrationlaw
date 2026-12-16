@@ -52,10 +52,11 @@ jobs:
           else
             git checkout --orphan reliability-checks && git rm -rfq .
           fi
-          # keep the two-AI pilot's results, which its own workflow saves in reliability/ai-pilot
-          if [ -d reliability/ai-pilot ]; then mv reliability/ai-pilot /tmp/keep-ai-pilot; fi
+          # keep the two-AI results, which their own workflow saves in reliability/ai-pilot and reliability/ai-check-coded
+          rm -rf /tmp/keep-ai && mkdir -p /tmp/keep-ai
+          for d in ai-pilot ai-check-coded; do if [ -d "reliability/$d" ]; then mv "reliability/$d" /tmp/keep-ai/; fi; done
           rm -rf reliability && cp -r /tmp/reliability reliability
-          if [ -d /tmp/keep-ai-pilot ]; then rm -rf reliability/ai-pilot; mv /tmp/keep-ai-pilot reliability/ai-pilot; fi
+          for d in ai-pilot ai-check-coded; do if [ -d "/tmp/keep-ai/$d" ]; then rm -rf "reliability/$d"; mv "/tmp/keep-ai/$d" reliability/; fi; done
           git add reliability
           if git diff --cached --quiet; then echo "Nothing changed."; exit 0; fi
           git commit -q -m "Reliability checks $(date -u +%F)"

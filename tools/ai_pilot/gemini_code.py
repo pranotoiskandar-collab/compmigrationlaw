@@ -6,10 +6,12 @@ Needs the repository secret GEMINI_API_KEY. Picks the newest stable "Flash" mode
 These are machine codes, not human verification. Nothing in data/ is changed.
 """
 import argparse
+import concurrent.futures
 import csv
 import os
 import re
 import sys
+import threading
 import time
 
 import requests
@@ -94,17 +96,31 @@ def main():
             csv.DictWriter(f, fieldnames=fields).writeheader()
     texts = [t for t in sorted((PILOT / "texts").glob("*.txt")) if t.stem not in done]
     print(f"{len(done)} already coded, {len(texts)} to go")
-    for i, t in enumerate(texts, 1):
+    # Free key: one at a time with a pause. Paid key (billing on): GEMINI_WORKERS questions at once.
+    workers = int(os.environ.get("GEMINI_WORKERS", "1"))
+    pause = 15 if workers == 1 else 0
+    lock = threading.Lock()
+    stop = threading.Event()
+
+    def one(t):
+        if stop.is_set():
+            return
         try:
             raw = ask(k, model, guide + "\n\nJUDGMENT TEXT:\n" + excerpt(t.read_text(encoding="utf-8")))
         except RuntimeError as e:
-            print(f"Stopped after {i - 1}: {str(e)[:120]}. The next run carries on from here.")
+            stop.set()
+            print(f"Stopped: {str(e)[:120]}. The next run carries on from here.")
             return
         d = parse_answer(raw) or {f: "" for f in FIELDS} | {"branch": "unclear", "outcome": "unclear", "reason": "no readable answer"}
-        with open(out, "a", encoding="utf-8", newline="") as f:
-            csv.DictWriter(f, fieldnames=fields).writerow({"id": t.stem, "coder": f"Gemini ({model})", **d})
-        print(f"{i}/{len(texts)} {t.stem}: {d['branch']}, {d['outcome']}, stages {d['stages']}")
-        time.sleep(15)  # free tier: stay under the per-minute limits
+        with lock:
+            with open(out, "a", encoding="utf-8", newline="") as f:
+                csv.DictWriter(f, fieldnames=fields).writerow({"id": t.stem, "coder": f"Gemini ({model})", **d})
+            print(f"{t.stem}: {d['branch']}, {d['outcome']}, stages {d['stages']}")
+        time.sleep(pause)  # free tier: stay under the per-minute limits
+
+    with concurrent.futures.ThreadPoolExecutor(max_workers=workers) as pool:
+        list(pool.map(one, texts))
+
 
 if __name__ == "__main__":
     main()

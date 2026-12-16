@@ -4,11 +4,15 @@ Both AIs get exactly the same instructions, taken from the IMR Codebook (docs/co
 is told what the other answered or what IMR's own coding says.
 """
 import json
+import os
 import pathlib
 import re
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
-PILOT = ROOT / "reliability" / "ai-pilot"
+# Which set of decisions: "ai-pilot" (the 100-decision pilot) or "ai-check-coded" (decisions that already
+# carry coded values; approved 16 December 2026). Each set keeps its own folder under reliability/.
+SET = os.environ.get("AI_CHECK_SET", "ai-pilot")
+PILOT = ROOT / "reliability" / SET
 FIELDS = ["branch", "outcome", "stages", "migrant_side", "operative_quote", "confidence", "reason"]
 BRANCH = {"criminal", "private", "administrative", "constitutional", "unclear"}
 OUTCOME = {"won", "lost", "advisory", "unclear"}
