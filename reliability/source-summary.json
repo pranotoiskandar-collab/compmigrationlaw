@@ -1,38 +1,38 @@
 {
  "run": "2026-12-16",
  "kind": "machine check (source links), not human verification",
- "links_checked": 20057,
- "seconds": 3662,
+ "links_checked": 20370,
+ "seconds": 3716,
  "by_category": {
-  "live": 15401,
-  "unreachable": 4601,
-  "broken": 55
+  "live": 15571,
+  "unreachable": 4748,
+  "broken": 51
  },
  "by_database": {
   "countries-of-origin": {
-   "live": 596,
-   "unreachable": 469,
+   "live": 642,
+   "unreachable": 464,
    "broken": 3
   },
   "court-decisions": {
-   "unreachable": 3316,
-   "live": 12913,
+   "unreachable": 3246,
+   "live": 13011,
    "broken": 9
   },
   "east-asia": {
-   "live": 384,
-   "unreachable": 34,
+   "live": 387,
+   "unreachable": 31,
    "broken": 1
   },
   "gcc": {
-   "live": 601,
-   "unreachable": 84,
-   "broken": 18
+   "live": 606,
+   "unreachable": 85,
+   "broken": 12
   },
   "migration-law": {
-   "unreachable": 605,
-   "live": 570,
-   "broken": 18
+   "unreachable": 829,
+   "live": 588,
+   "broken": 20
   },
   "migration-policies": {
    "broken": 6,
@@ -46,64 +46,64 @@
  },
  "decisions_live_text_checks": {
   "number_found": {
-   "no": 1312,
-   "yes": 5717,
-   "not tested": 5884
+   "no": 1395,
+   "yes": 5761,
+   "not tested": 5855
   },
   "date_found": {
-   "not tested": 6094,
-   "no": 1414,
-   "yes": 5071,
-   "year only: no": 270,
-   "year only: yes": 64
+   "not tested": 6076,
+   "no": 1462,
+   "yes": 5126,
+   "year only: no": 282,
+   "year only: yes": 65
   },
   "court_found": {
-   "yes": 5773,
-   "no": 445,
-   "not tested": 6695
+   "yes": 5892,
+   "no": 449,
+   "not tested": 6670
   },
   "operative": {
-   "operative part not found": 189,
+   "operative part not found": 198,
    "mixed or unclear": 16,
-   "": 12698,
+   "": 12787,
    "granted or allowed": 5,
    "dismissed or rejected": 5
   }
  },
- "flags": 3231,
+ "flags": 3362,
  "flags_by_kind": {
-  "Link broken": 55,
-  "Our case number was not found in the source text.": 1312,
-  "Our court name was not found in the source text.": 445,
-  "Our decision date was not found in the source text.": 1414,
+  "Link broken": 51,
+  "Our case number was not found in the source text.": 1395,
+  "Our court name was not found in the source text.": 449,
+  "Our decision date was not found in the source text.": 1462,
   "Coded 'lost'": 1,
   "Coded 'won'": 4
  },
  "unreachable_sites": {
   "elibrary.judiciary.gov.ph": 1017,
   "www.paclii.org": 566,
-  "lawlibrary.org.za": 352,
+  "lawlibrary.org.za": 379,
+  "natlex.ilo.org": 367,
   "peraturan.bpk.go.id": 235,
   "efs.kehakiman.gov.my": 217,
   "ahkam.sjc.bh": 214,
-  "tanzlii.org": 193,
-  "natlex.ilo.org": 188,
+  "tanzlii.org": 205,
+  "ulii.org": 103,
   "vbpl.vn": 102,
-  "decisions.fct-cf.gc.ca": 102,
-  "ulii.org": 101,
-  "zambialii.org": 86,
-  "namiblii.org": 85,
-  "africanlii.org": 72,
-  "zimlii.org": 71,
+  "zambialii.org": 98,
+  "namiblii.org": 89,
+  "africanlii.org": 76,
+  "zimlii.org": 73,
+  "legalref.judiciary.hk": 65,
   "encyclop.sjc.gov.qa": 62,
-  "ghalii.org": 53,
+  "ghalii.org": 54,
   "rcms.usc.gov.mm": 51,
   "uaelegislation.gov.ae": 42,
-  "legalref.judiciary.hk": 38,
+  "eswatinilii.org": 37,
   "sso.agc.gov.sg": 37,
-  "eswatinilii.org": 36,
-  "malawilii.org": 35,
+  "malawilii.org": 36,
   "www.sccourt.gov.eg": 30,
+  "judgment.judicial.gov.tw": 29,
   "www.peshawarhighcourt.gov.pk": 29,
   "www.doe.go.th": 28,
   "laws.mol.gov.tw": 27,
@@ -115,10 +115,10 @@
   "lesotholii.org": 19,
   "www.iraqfsc.iq": 16,
   "dole.gov.ph": 15,
-  "www.law.go.kr": 13,
-  "judgment.judicial.gov.tw": 13,
-  "indiankanoon.org": 12,
+  "consultaprocessual.tst.jus.br": 12,
   "beoe.gov.pk": 10,
-  "na.gov.pk": 10
+  "na.gov.pk": 10,
+  "cons.judicial.gov.tw": 10,
+  "www.refworld.org": 9
  }
 }

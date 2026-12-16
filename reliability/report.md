@@ -4,7 +4,7 @@
 
 ## Rule checks (2026-12-16)
 
-Looked for impossible or inconsistent values in 16,239 court decisions and 3,822 laws and policies.
+Looked for impossible or inconsistent values in 16,267 court decisions and 4,107 laws and policies.
 
 | What was found | Level | Number |
 |---|---|---|
@@ -12,62 +12,62 @@ Looked for impossible or inconsistent values in 16,239 court decisions and 3,822
 | Case number says it was filed after the decision date | likely error | 3 |
 | Dated after the court stopped existing | likely error | 1 |
 | Decision has no date | worth a look | 208 |
-| Law has no year of adoption, or an impossible one | worth a look | 198 |
+| Law has no year of adoption, or an impossible one | worth a look | 203 |
 | Link is not https:// | worth a look | 76 |
 | Region differs from other decisions of that country | worth a look | 53 |
-| Court existed, but not yet under the name we use | worth a look | 47 |
+| Court existed, but not yet under the name we use | worth a look | 49 |
 | Link goes to a website's home page, not to the law | worth a look | 41 |
 | Same court and case number as another entry | worth a look | 7 |
 | Neutral citation year differs from the decision date | worth a look | 4 |
 | Court name has a placeholder or mixed scripts | worth a look | 2 |
 
-Entries flagged, by database: countries-of-origin 42, court-decisions 362, east-asia 204, gcc 6, migration-law 21, migration-policies 1, southeast-asia 5
+Entries flagged, by database: countries-of-origin 42, court-decisions 364, east-asia 204, gcc 6, migration-law 26, migration-policies 1, southeast-asia 5
 
 Full list: `rule-flags.csv`.
 
 ## Source check (2026-12-16)
 
-Opened 20,057 official links from GitHub's machines.
+Opened 20,370 official links from GitHub's machines.
 
 | Result | Links |
 |---|---|
-| Opened | 15,401 |
-| Broken (the site says the page does not exist) | 55 |
-| Unreachable (no answer, or the site refuses automated visitors; not the same as broken) | 4,601 |
+| Opened | 15,571 |
+| Broken (the site says the page does not exist) | 51 |
+| Unreachable (no answer, or the site refuses automated visitors; not the same as broken) | 4,748 |
 
 For court decisions whose source opened, did the source text contain our details?
 
 | Detail | yes | no | not tested |
 |---|---|---|---|
-| Case number | 5,717 | 1,312 | 5,884 |
-| Decision date | 5,071 | 1,414 | 6,428 |
-| Court | 5,773 | 445 | 6,695 |
+| Case number | 5,761 | 1,395 | 5,855 |
+| Decision date | 5,126 | 1,462 | 6,423 |
+| Court | 5,892 | 449 | 6,670 |
 
-Operative part of decisions coded won or lost: operative part not found 189, mixed or unclear 16, granted or allowed 5, dismissed or rejected 5
+Operative part of decisions coded won or lost: operative part not found 198, mixed or unclear 16, granted or allowed 5, dismissed or rejected 5
 
 
 Sites that could not be reached most often:
 
 - elibrary.judiciary.gov.ph: 1,017
 - www.paclii.org: 566
-- lawlibrary.org.za: 352
+- lawlibrary.org.za: 379
+- natlex.ilo.org: 367
 - peraturan.bpk.go.id: 235
 - efs.kehakiman.gov.my: 217
 - ahkam.sjc.bh: 214
-- tanzlii.org: 193
-- natlex.ilo.org: 188
+- tanzlii.org: 205
+- ulii.org: 103
 - vbpl.vn: 102
-- decisions.fct-cf.gc.ca: 102
-- ulii.org: 101
-- zambialii.org: 86
-- namiblii.org: 85
-- africanlii.org: 72
-- zimlii.org: 71
+- zambialii.org: 98
+- namiblii.org: 89
+- africanlii.org: 76
+- zimlii.org: 73
+- legalref.judiciary.hk: 65
 - encyclop.sjc.gov.qa: 62
-- ghalii.org: 53
+- ghalii.org: 54
 - rcms.usc.gov.mm: 51
 - uaelegislation.gov.ae: 42
-- legalref.judiciary.hk: 38
+- eswatinilii.org: 37
 
 Full lists: `source-results.csv` (every link) and `source-flags.csv` (links a person should look at).
 
