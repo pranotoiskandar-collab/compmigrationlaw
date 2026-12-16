@@ -2,7 +2,8 @@
 Re-runnable: replaces the block between the alumni:start/end comments.
 
 Run from the repo root:  python3 build/alumni/build_alumni.py
-alumni.csv columns: group (board|staff|students|volunteers), name, role, affiliation, years, link
+alumni.csv columns: group (board|staff|students|volunteers), name, role, affiliation, years, link, bio, bio_id
+(bio_id = the Indonesian text of bio; both optional)
 Only names Pranoto has approved go in alumni.csv. Indonesian strings for the page
 are added to site/assets/lang.js (roles and affiliations stay as written unless an
 ID translation is given in ROLE_ID below).
@@ -40,6 +41,8 @@ STRINGS = {
     "We have hosted law students from Cornell, Duke and Oxford, among others, as well as students from universities in Australia and Indonesia.":
         "Kami pernah menerima mahasiswa hukum dari, antara lain, Cornell, Duke, dan Oxford, serta mahasiswa dari berbagai universitas di Australia dan Indonesia.",
     "Meet our alumni →": "Kenali alumni kami →",
+    "Until 2021": "Hingga 2021",
+    "Until 2023": "Hingga 2023",
     "Alumni: people who have worked with IMR ↓": "Alumni: mereka yang pernah bekerja bersama IMR ↓",
 }
 for _, en, idn in GROUPS:
@@ -64,6 +67,8 @@ def card(r):
         out.append(f'<p style="margin: 8px 0 0">{e(r["affiliation"])}</p>')
     if r.get("years"):
         out.append(f'<p style="{SMALL}">{e(r["years"])}</p>')
+    if r.get("bio"):
+        out.append(f'<p style="margin: 8px 0 0; font-size: 16px">{e(r["bio"])}</p>')
     if r.get("link"):
         out.append(f'<p style="{SMALL}"><a href="{html.escape(r["link"])}" rel="noopener" style="color: #1E6B4A">Profile</a></p>')
     out.append('</div>')
@@ -74,6 +79,10 @@ def main():
     path = os.path.join(HERE, "alumni.csv")
     with open(path, encoding="utf-8") as f:
         rows = [r for r in csv.DictReader(f) if (r.get("name") or "").strip()]
+
+    for r in rows:
+        if r.get("bio") and r.get("bio_id"):
+            STRINGS[r["bio"]] = r["bio_id"]
 
     pp = os.path.join(SITE, "people.html")
     people = open(pp, encoding="utf-8").read()
