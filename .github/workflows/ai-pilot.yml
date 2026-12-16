@@ -11,6 +11,9 @@ on:
       - reliability/ai-pilot/sample.csv
       - reliability/ai-pilot/claude-codes.csv
       - .github/workflows/ai-pilot.yml
+concurrency:
+  group: ai-pilot-${{ github.ref }}
+  cancel-in-progress: false
 permissions:
   contents: write
 jobs:
