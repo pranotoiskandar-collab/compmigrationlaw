@@ -1,0 +1,38 @@
+# After each merge to main, tell Bing (via IndexNow) which pages are new or changed.
+# It waits for Netlify to publish, so Bing never fetches the old version.
+# How it works: tools/indexnow_send.py and tools/indexnow_manifest.py.
+name: IndexNow
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: indexnow
+  cancel-in-progress: false
+jobs:
+  indexnow:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Get the page list from the last run
+        uses: actions/cache/restore@v4
+        with:
+          path: .indexnow/manifest.json
+          key: indexnow-${{ github.run_id }}
+          restore-keys: indexnow-
+      - name: Send new and changed pages
+        run: |
+          mkdir -p .indexnow-new
+          python3 tools/indexnow_send.py "${{ github.sha }}" .indexnow/manifest.json .indexnow-new/manifest.json
+          mkdir -p .indexnow && cp .indexnow-new/manifest.json .indexnow/manifest.json
+      - name: Keep this page list for the next run
+        uses: actions/cache/save@v4
+        with:
+          path: .indexnow/manifest.json
+          key: indexnow-${{ github.run_id }}
