@@ -158,8 +158,14 @@ def help_places():
     for p in places:
         if not p.get("tel") and not p.get("web"):
             continue
-        out.setdefault(p["c"], []).append({k: p.get(k) for k in ("t", "n", "city", "city_id", "tel", "web", "d", "d_id", "hours", "hours_id", "checked") if p.get(k)})
+        out.setdefault(p["c"], []).append({k: p.get(k) for k in ("t", "n", "city", "city_id", "tel", "wa", "web", "d", "d_id", "hours", "hours_id", "checked") if p.get(k)})
     return out
+
+
+def emergency_numbers():
+    """Emergency numbers per country, from site/legal-help/emergency.js (checked on official pages)."""
+    js = "global.window={};require(%r);process.stdout.write(JSON.stringify(window.IMR_EMERGENCY));" % os.path.join(ROOT, "site", "legal-help", "emergency.js")
+    return json.loads(subprocess.check_output(["node", "-e", js]))
 
 
 def main():
@@ -169,6 +175,7 @@ def main():
     ea = rows("east-asia/codings.csv") + rows("southeast-asia/codings.csv")
     rat = rows("ratifications/ratifications.csv")
     places = help_places()
+    sos = emergency_numbers()
 
     def item(feat, value, lab_id, lab_en, note, source, evidence, coded, checked=""):
         q = FEATURES[feat]
@@ -178,7 +185,7 @@ def main():
 
     out = {"built": "", "countries": []}
     for iso, name_id, name_en, groups in COUNTRIES:
-        c = {"iso2": iso, "id": name_id, "en": name_en, "groups": [], "treaties": {}, "help": places.get(iso, [])}
+        c = {"iso2": iso, "id": name_id, "en": name_en, "groups": [], "treaties": {}, "help": places.get(iso, []), "sos": sos.get(iso)}
         for g in groups:
             items = []
             if g == "PRT":
