@@ -26,34 +26,51 @@ def key():
     return k
 
 
-def pick_model(k):
+def candidates(k):
     want = os.environ.get("GEMINI_MODEL", "").strip()
     if want:
-        return want
+        return [want]
     r = requests.get(f"{API}/models", params={"key": k, "pageSize": 200}, timeout=30)
     r.raise_for_status()
     names = [m["name"].split("/", 1)[1] for m in r.json().get("models", [])
              if "generateContent" in m.get("supportedGenerationMethods", [])]
-    flash = [n for n in names if re.fullmatch(r"gemini-\d+(\.\d+)?-flash", n)]
-    if not flash:
-        flash = [n for n in names if "flash" in n and "lite" not in n and "preview" not in n and "exp" not in n]
-    if not flash:
-        sys.exit("No Gemini Flash model is available to this key: " + ", ".join(names[:20]))
-    return sorted(flash, key=lambda n: [float(x) for x in re.findall(r"\d+(?:\.\d+)?", n)[:1]] or [0])[-1]
+    print("Models this key can use:", ", ".join(names))
+    bad = re.compile(r"preview|exp|lite|image|tts|live|audio|thinking|embedding|latest|\d{3}$")
+    flash = [n for n in names if "flash" in n and not bad.search(n)]
+    ver = lambda n: float((re.findall(r"\d+(?:\.\d+)?", n) or ["0"])[0])
+    return sorted(flash, key=ver, reverse=True) or names
 
 
-def ask(k, model, prompt):
+def ask(k, model, prompt, timeout=300, tries=6):
     body = {"contents": [{"role": "user", "parts": [{"text": prompt}]}],
             "generationConfig": {"temperature": 0, "responseMimeType": "application/json"}}
-    for attempt in range(6):
-        r = requests.post(f"{API}/models/{model}:generateContent", params={"key": k}, json=body, timeout=180)
+    last = ""
+    for attempt in range(tries):
+        try:
+            r = requests.post(f"{API}/models/{model}:generateContent", params={"key": k}, json=body, timeout=timeout)
+        except requests.exceptions.Timeout:
+            last = "no answer in time"
+            continue
         if r.status_code in (429, 500, 503):
+            last = f"{r.status_code} {r.text[:200]}"
             time.sleep(20 * (attempt + 1))  # free tier: wait out the per-minute limit
             continue
         r.raise_for_status()
         c = r.json().get("candidates", [])
         return "".join(p.get("text", "") for p in (c[0].get("content", {}).get("parts", []) if c else []))
-    raise RuntimeError(f"Gemini kept refusing ({r.status_code}): {r.text[:200]}")
+    raise RuntimeError(f"Gemini did not answer ({last})")
+
+
+def pick_model(k):
+    """The newest stable Flash model that actually answers a test question."""
+    for m in candidates(k):
+        try:
+            reply = ask(k, m, 'Reply with this JSON and nothing else: {"ok": true}', timeout=60, tries=2)
+            print(f"Using {m}. Test reply: {reply[:60]}")
+            return m
+        except Exception as e:  # noqa: BLE001
+            print(f"{m} did not work: {str(e)[:150]}")
+    sys.exit("No Gemini model answered.")
 
 
 def main():
@@ -63,8 +80,7 @@ def main():
     k = key()
     model = pick_model(k)
     if a.test:
-        reply = ask(k, model, 'Reply with this JSON and nothing else: {"ok": true}')
-        print(f"Key works. Model: {model}. Test reply: {reply[:80]}")
+        print("Key works.")
         return
     guide = instructions()
     rows = []

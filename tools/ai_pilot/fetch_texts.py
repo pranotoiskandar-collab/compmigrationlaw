@@ -4,6 +4,8 @@ Runs on GitHub's machines (official court sites block IMR's cloud workspace). Wr
 reliability/ai-pilot/texts/<id>.txt. Nothing in data/ is changed.
 """
 import csv
+import datetime
+import hashlib
 import sys
 
 from common import PILOT, ROOT
@@ -19,17 +21,27 @@ def main():
     out.mkdir(parents=True, exist_ok=True)
     f = Fetcher(per_host=2, timeout=40, delay=0.5)
     ok = 0
+    manifest = []
     with open(PILOT / "sample.csv", encoding="utf-8") as fh:
         rows = list(csv.DictReader(fh))
     for r in rows:
         cat, code, final, text, note = fetch_text(f, r["url"])
         text = (text or "").strip()
         if cat == "live" and len(text) > 1500:
-            (out / f"{r['id']}.txt").write_text(text[:MAX_CHARS], encoding="utf-8")
+            text = text[:MAX_CHARS]
+            (out / f"{r['id']}.txt").write_text(text, encoding="utf-8")
+            manifest.append({"id": r["id"], "url": r["url"], "final_url": final,
+                             "fetched_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
+                             "sha256": hashlib.sha256(text.encode("utf-8")).hexdigest(), "characters": len(text)})
             ok += 1
             print(f"ok    {r['id']}  {len(text):,} characters")
         else:
             print(f"FAIL  {r['id']}  {cat} {code} {note} ({len(text)} characters)")
+    # Which text, from where, when: so other studies can reuse exactly the same texts.
+    with open(PILOT / "texts-manifest.csv", "w", encoding="utf-8", newline="") as fh:
+        w = csv.DictWriter(fh, fieldnames=["id", "url", "final_url", "fetched_utc", "sha256", "characters"])
+        w.writeheader()
+        w.writerows(manifest)
     print(f"{ok} of {len(rows)} judgments fetched")
 
 
