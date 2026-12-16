@@ -64,7 +64,7 @@ def parse_answer(raw):
     return d
 
 
-def excerpt(text, head=20000, tail=40000):
+def excerpt(text, head=30000, tail=70000):
     """What each AI reads: the start (parties, court, facts) and the end (the operative part).
     The free Gemini tier limits how much text it takes per minute, and both AIs get exactly the same excerpt."""
     if len(text) <= head + tail:
