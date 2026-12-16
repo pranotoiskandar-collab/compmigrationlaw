@@ -23,7 +23,8 @@ Output:
   data/africa/incoming/laws-2026-12-16.csv
 """
 
-import csv, re, sys
+import csv
+import os, re, sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -32,8 +33,11 @@ import build_2026_12_04e as e  # noqa: E402  (COURTS, PORTALS, KEEP, BRANCH, par
 
 ROOT = b.ROOT
 RAW = ROOT / "data/africa/incoming/raw-2026-12-16"
-OUT_DEC = ROOT / "data/africa/incoming/court-decisions-2026-12-16.csv"
-OUT_LAW = ROOT / "data/africa/incoming/laws-2026-12-16.csv"
+# OUT_SUFFIX=b writes the second pass (rows found after the first commit) to separate files;
+# rows already on the site or in the first-pass files are skipped by the usual dedupe.
+SUF = os.environ.get("OUT_SUFFIX", "")
+OUT_DEC = ROOT / f"data/africa/incoming/court-decisions-2026-12-16{SUF}.csv"
+OUT_LAW = ROOT / f"data/africa/incoming/laws-2026-12-16{SUF}.csv"
 b.OUT_DEC = OUT_DEC  # so known() skips this file
 TODAY = "2026-12-16"
 
