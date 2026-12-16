@@ -55,6 +55,19 @@ jobs:
       - name: Check the Claude key
         if: env.AI_CHECK_SET != 'ai-pilot'
         run: python3 tools/ai_pilot/claude_code.py --test
+      - name: Unpack texts fetched on IMR's own computer (sites that block GitHub)
+        # Fetched on Pranoto's iMac, encrypted there with a passphrase that only exists as the secret
+        # AI_TEXTS_PASSPHRASE, and kept on the branch ai-texts-imac. Never stored unencrypted.
+        env:
+          PASS: ${{ secrets.AI_TEXTS_PASSPHRASE }}
+        run: |
+          test -n "$PASS" || exit 0
+          git fetch --depth 1 origin ai-texts-imac 2>/dev/null || exit 0
+          git show "origin/ai-texts-imac:$AI_CHECK_SET.tgz.enc" > /tmp/imac.enc 2>/dev/null || exit 0
+          printf %s "$PASS" > /tmp/pass && openssl enc -d -aes-256-cbc -pbkdf2 -in /tmp/imac.enc -out /tmp/imac.tgz -pass file:/tmp/pass
+          rm -f /tmp/pass /tmp/imac.enc
+          tar xzf /tmp/imac.tgz -C "$D" && rm /tmp/imac.tgz
+          ls "$D/texts" | wc -l
       - name: Fetch the judgments
         run: test -f "$D/sample.csv" && python3 tools/ai_pilot/fetch_texts.py
       - name: Claude codes them (sent as one batch; Gemini works meanwhile)
