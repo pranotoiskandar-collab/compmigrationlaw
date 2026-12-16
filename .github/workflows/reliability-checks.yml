@@ -1,0 +1,59 @@
+# Monthly data reliability checks (machine checks, not human verification).
+# Rule checks look for impossible or inconsistent values; the source check opens every official link
+# and compares the source text with our record. Results go to the branch "reliability-checks"
+# (folder reliability/) and are attached to each run. Nothing in data/ is changed. See tools/reliability/README.md.
+name: Reliability checks
+on:
+  schedule:
+    - cron: "23 2 1 * *"   # 1st of each month, 02:23 UTC (10:23 in Taipei)
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - tools/reliability/**
+      - .github/workflows/reliability-checks.yml
+permissions:
+  contents: write
+concurrency:
+  group: reliability-${{ github.event_name }}
+  cancel-in-progress: true
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests "pypdf>=4.0,<7"
+      - name: Rule checks
+        run: python3 tools/reliability/rules.py
+      - name: Source check
+        run: python3 tools/reliability/source_check.py
+      - name: Report
+        run: |
+          python3 tools/reliability/report.py
+          cat reliability/report.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: reliability-results
+          path: reliability/
+      - name: Save results on the branch reliability-checks
+        if: github.event_name != 'pull_request'
+        run: |
+          cp -r reliability /tmp/reliability
+          git config user.name "IMR reliability checks"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git fetch origin reliability-checks 2>/dev/null; then
+            git checkout -B reliability-checks origin/reliability-checks
+          else
+            git checkout --orphan reliability-checks && git rm -rfq .
+          fi
+          rm -rf reliability && cp -r /tmp/reliability reliability
+          git add reliability
+          if git diff --cached --quiet; then echo "Nothing changed."; exit 0; fi
+          git commit -q -m "Reliability checks $(date -u +%F)"
+          git push origin reliability-checks
