@@ -132,11 +132,10 @@ for r in rcsv('countries-of-origin/corridors.csv'):
         CORR[(o, d)] = dict(n=int(r['workers']), en='workers leaving %s for %s in %s, as recorded by the country of origin (%s%% of its departures)' % (cn(o), cn(d), r['period'], r['share']),
                             id='pekerja yang berangkat dari %s ke %s pada %s menurut catatan negara asal (%s%% dari seluruh keberangkatan)' % (cn(o, 'id'), cn(d, 'id'), r['period'], r['share']), db='countries-of-origin')
 
-# legal help places
-LH = json.loads(subprocess.check_output(['node', '-e', "global.window={};require(process.argv[1]);process.stdout.write(JSON.stringify(window.LEGAL_HELP))",
-                                         os.path.join(SITE, 'legal-help', 'places.js')]))
-PLACES = defaultdict(list)
-for p in LH['places']: PLACES[p['c']].append(p)
+# legal help places and emergency numbers (shared with patch_help.py)
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import helpbox
+PLACES, EMER = helpbox.load(SITE)
 
 # ---------------------------------------------------------------- which pages
 cc_count = Counter(d['country'] for d in D)
@@ -356,18 +355,7 @@ def treaty_table(cs, L):
     return s
 
 def help_list(c, L):
-    ps = PLACES.get(c)
-    if not ps: return ''
-    s = '<ul class="sp-list">'
-    for p in ps[:8]:
-        d = p.get('d_id') if L == 'id' and p.get('d_id') else p.get('d', '')
-        tel = ', '.join(p.get('tel') or [])
-        s += '<li><b>%s</b>%s<br>%s%s%s</li>' % (E(p['n']), (' · ' + E(p.get('city_id') if L == 'id' and p.get('city_id') else p.get('city', ''))) if p.get('city') else '',
-                                              E(d), ('<br>' + ('Phone' if L == 'en' else 'Telepon') + ': ' + E(tel)) if tel else '',
-                                              (' · <a href="%s" rel="noopener">%s</a>' % (E(p['web']), 'website' if L == 'en' else 'situs web')) if p.get('web') else '')
-    s += '</ul><p class="g-note">%s</p>' % (('Checked against the named source; phone numbers only where two sources agree. Map and more places: <a href="/legal-help/">Find free legal help</a>.') if L == 'en'
-                                           else ('Diperiksa terhadap sumber yang disebutkan; nomor telepon hanya dicantumkan bila dua sumber sesuai. Peta dan tempat lain: <a href="/legal-help/">Cari bantuan hukum gratis</a>.'))
-    return s
+    return helpbox.help_list(c, cn(c, L), PLACES, EMER, L)
 
 def foot_notes(L, path):
     return ('<h2>%s</h2><p class="g-note">%s</p><p class="g-note">%s</p><p class="g-note">%s</p>' % (
@@ -437,7 +425,7 @@ for c in COUNTRIES:
         if corr:
             b.append('<h2>%s</h2>' % ('Migration corridors' if L == 'en' else 'Koridor migrasi'))
             b.append('<ul class="sp-chips">' + ''.join('<li><a href="%s">%s → %s</a></li>' % (u_corr(o, d_, L), E(cn(o, L)), E(cn(d_, L))) for o, d_ in corr) + '</ul>')
-        if PLACES.get(c):
+        if PLACES.get(c) or EMER.get(c):
             b.append('<h2>%s</h2>' % ('Free legal help in %s' % C if L == 'en' else 'Bantuan hukum gratis di %s' % C))
             b.append(help_list(c, L))
         b.append(foot_notes(L, path)); b.append(research_box(L, KW_EN if L == 'en' else KW_ID))
@@ -712,7 +700,7 @@ for o, d_ in CORRS:
         if dev: b.append(dev)
         first = True
         for c in (d_, o):
-            if PLACES.get(c):
+            if PLACES.get(c) or EMER.get(c):
                 b.append('<h2%s>%s</h2>' % (' id="help"' if first else '', 'Free legal help in %s' % cn(c, L) if L == 'en' else 'Bantuan hukum gratis di %s' % cn(c, L))); first = False
                 b.append(help_list(c, L))
         b.append('<p><a href="/legal-clinic/">%s →</a></p>' % ('IMR Legal Clinic: prepare a rights communication' if L == 'en' else 'Klinik Hukum IMR: siapkan pengaduan hak'))
