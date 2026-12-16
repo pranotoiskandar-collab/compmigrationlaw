@@ -1,7 +1,7 @@
 variable,definition,values
 id,Stable identifier of the row,text
 s,ISO 3166 code of the state that made the law,code
-region,Region used for ordering,africa | mideast | asia | pacific
+region,"Region used for ordering; comparator = the United States, listed only as a background comparator, not a focus country",africa | mideast | asia | pacific | americas | comparator
 title,Title in English (official English title where one exists),text
 orig,"Title in the original language, where recorded",text
 no,Official number,text

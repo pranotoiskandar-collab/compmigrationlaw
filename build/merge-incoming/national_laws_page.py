@@ -39,11 +39,14 @@ NAMES = {"ZA": "South Africa", "KE": "Kenya", "UG": "Uganda", "GH": "Ghana", "NG
          "BF": "Burkina Faso", "CM": "Cameroon", "NE": "Niger", "TG": "Togo", "GA": "Gabon", "CG": "Republic of the Congo",
          "CD": "Democratic Republic of the Congo", "MG": "Madagascar", "TD": "Chad", "GN": "Guinea", "MR": "Mauritania",
          "DJ": "Djibouti", "BI": "Burundi", "KM": "Comoros", "MZ": "Mozambique", "AO": "Angola", "CV": "Cabo Verde",
-         "ER": "Eritrea", "SO": "Somalia", "SS": "South Sudan", "SD": "Sudan", "GM": "Gambia"}
+         "ER": "Eritrea", "SO": "Somalia", "SS": "South Sudan", "SD": "Sudan", "GM": "Gambia",
+         # Background comparator only (oto 2026-12-16): not a focus country
+         "US": "United States"}
 REG = OrderedDict([("africa", ("Africa", "Afrika")), ("mideast", ("Middle East and North Africa (outside the Gulf States)", "Timur Tengah dan Afrika Utara (di luar Negara-Negara Teluk)")),
                    ("asia", ("Asia (outside the East Asia and Southeast Asia pages)", "Asia (di luar halaman Asia Timur dan Asia Tenggara)")),
                    ("pacific", ("Pacific, with Australia and New Zealand", "Pasifik, dengan Australia dan Selandia Baru")),
-                   ("americas", ("Americas (outside the United States)", "Amerika (di luar Amerika Serikat)"))])
+                   ("americas", ("Americas (outside the United States)", "Amerika (di luar Amerika Serikat)")),
+                   ("comparator", ("United States: background comparator only, not a focus country", "Amerika Serikat: hanya pembanding latar, bukan negara fokus"))])
 # The regions this page covers, as they appear in its description, the Atlas link and the databases card.
 REGIONS = "Africa, the Middle East, other parts of Asia, the Pacific and the Americas"
 REGIONS_ID = "Afrika, Timur Tengah, bagian lain Asia, Pasifik, dan Amerika"
@@ -89,7 +92,8 @@ if 'href="/court-decisions/highlights/"' not in HEAD:
 title = "National laws: other regions"
 n_c = len({r["s"] for r in R})
 desc = (f"{len(R)} national migration, labour and trafficking laws from {n_c} states in Africa, the Middle East outside the Gulf, "
-        "other parts of Asia, the Pacific and the Americas (outside the United States), each with a link to its source. Gathered with AI help from official portals; not yet read by a person.")
+        "other parts of Asia, the Pacific and the Americas (outside the United States), with a few US federal laws as background comparators, "
+        "each with a link to its source. Gathered with AI help from official portals; not yet read by a person.")
 h = re.sub(r"<title>.*?</title>", f"<title>{E(title)} · Institute for Migrant Rights</title>", HEAD, count=1, flags=re.S)
 h = re.sub(r'<meta name="description" content="[^"]*">', f'<meta name="description" content="{E(desc)}">', h, count=1)
 h = re.sub(r'<link rel="canonical" href="[^"]*">', f'<link rel="canonical" href="https://theimr.org{PATH}">', h, count=1)
