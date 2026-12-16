@@ -31,19 +31,19 @@ Opened 20,370 official links from GitHub's machines.
 
 | Result | Links |
 |---|---|
-| Opened | 15,527 |
+| Opened | 15,577 |
 | Broken (the site says the page does not exist) | 51 |
-| Unreachable (no answer, or the site refuses automated visitors; not the same as broken) | 4,792 |
+| Unreachable (no answer, or the site refuses automated visitors; not the same as broken) | 4,742 |
 
 For court decisions whose source opened, did the source text contain our details?
 
 | Detail | yes | no | not tested |
 |---|---|---|---|
-| Case number | 5,750 | 1,371 | 5,862 |
-| Decision date | 5,116 | 1,438 | 6,429 |
-| Court | 5,861 | 449 | 6,673 |
+| Case number | 5,781 | 1,386 | 5,851 |
+| Decision date | 5,147 | 1,455 | 6,416 |
+| Court | 5,905 | 449 | 6,664 |
 
-Operative part of decisions coded won or lost: operative part not found 198, mixed or unclear 16, granted or allowed 5, dismissed or rejected 6
+Operative part of decisions coded won or lost: operative part not found 198, mixed or unclear 17, granted or allowed 5, dismissed or rejected 5
 
 
 Sites that could not be reached most often:
@@ -62,12 +62,12 @@ Sites that could not be reached most often:
 - namiblii.org: 89
 - africanlii.org: 76
 - zimlii.org: 73
-- judgment.judicial.gov.tw: 72
+- legalref.judiciary.hk: 66
 - encyclop.sjc.gov.qa: 62
 - ghalii.org: 54
 - rcms.usc.gov.mm: 51
-- legalref.judiciary.hk: 47
 - uaelegislation.gov.ae: 42
+- eswatinilii.org: 37
 
 Full lists: `source-results.csv` (every link) and `source-flags.csv` (links a person should look at).
 
