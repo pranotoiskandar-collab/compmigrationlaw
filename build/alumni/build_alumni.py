@@ -41,8 +41,6 @@ STRINGS = {
     "We have hosted law students from Cornell, Duke and Oxford, among others, as well as students from universities in Australia and Indonesia.":
         "Kami pernah menerima mahasiswa hukum dari, antara lain, Cornell, Duke, dan Oxford, serta mahasiswa dari berbagai universitas di Australia dan Indonesia.",
     "Meet our alumni →": "Kenali alumni kami →",
-    "Until 2021": "Hingga 2021",
-    "Until 2023": "Hingga 2023",
     "Alumni: people who have worked with IMR ↓": "Alumni: mereka yang pernah bekerja bersama IMR ↓",
 }
 for _, en, idn in GROUPS:
