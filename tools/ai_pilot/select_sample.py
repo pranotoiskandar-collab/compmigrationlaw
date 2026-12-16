@@ -43,18 +43,32 @@ def main():
                 continue
             pool[urllib.parse.urlsplit(r["url"]).hostname].append(r["id"])
     rnd = random.Random(SEED)
-    chosen = []
-    for host in sorted(pool):
-        ids = sorted(pool[host])
-        rnd.shuffle(ids)
-        # Half from entries that already carry a won/lost outcome (most of them set while crawling and never
-        # checked by a person), so the pilot also gives an early error rate for those outcomes.
-        # IMR's outcome is never shown to either AI.
-        with_outcome = [i for i in ids if dec[i]["outcome"] in ("won", "lost")]
-        rest = [i for i in ids if i not in set(with_outcome)]
-        take = (with_outcome[: a.per_site // 2] + rest)[: a.per_site]
-        chosen += take
-    rnd.shuffle(chosen)
+    # Half from entries that already carry a won/lost outcome (most of them set while crawling and never
+    # checked by a person), so the pilot also gives an early error rate for those outcomes; the other half
+    # from the rest. At most --per-site decisions from one website, so no single court dominates.
+    # IMR's outcome is never shown to either AI.
+    per_host = collections.Counter()
+
+    def draw(want, keep):
+        got = []
+        hosts = sorted(pool)
+        lists = {}
+        for h in hosts:
+            ids = sorted(i for i in pool[h] if keep(i))
+            rnd.shuffle(ids)
+            lists[h] = ids
+        while len(got) < want and any(lists[h] and per_host[h] < a.per_site for h in hosts):
+            for h in rnd.sample(hosts, len(hosts)):  # one per site per round, in random order
+                if len(got) >= want:
+                    break
+                if lists[h] and per_host[h] < a.per_site:
+                    got.append(lists[h].pop())
+                    per_host[h] += 1
+        return got
+
+    chosen = draw(a.n // 2, lambda i: dec[i]["outcome"] in ("won", "lost"))
+    taken = set(chosen)
+    chosen += draw(a.n - len(chosen), lambda i: i not in taken and dec[i]["outcome"] not in ("won", "lost"))
     chosen = sorted(chosen[: a.n])
     PILOT.mkdir(parents=True, exist_ok=True)
     with open(PILOT / "sample.csv", "w", encoding="utf-8", newline="") as f:
