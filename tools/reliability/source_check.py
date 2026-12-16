@@ -240,7 +240,9 @@ def date_forms(date):
          f"{y}年{m}月{d}日", f"{y-1911}年{m}月{d}日", f"{y-1911:03d}年{m:02d}月{d:02d}日", f"{y}년{m}월{d}일",
          f"{d} de {MONTHS_PT[m-1]} de {y}", f"{d} de {MONTHS_ES[m-1]} de {y}", f"{d} {MONTHS_FR[m-1]} {y}",
          f"{d}er {MONTHS_FR[m-1]} {y}", f"{d}th {MONTHS_EN[m-1]} {y}", f"{d}st {MONTHS_EN[m-1]} {y}",
-         f"{d}nd {MONTHS_EN[m-1]} {y}", f"{d}rd {MONTHS_EN[m-1]} {y}", f"{y}-{m}-{d}"]
+         f"{d}nd {MONTHS_EN[m-1]} {y}", f"{d}rd {MONTHS_EN[m-1]} {y}", f"{y}-{m}-{d}",
+         # days written with a leading zero ("March 08, 2017", Philippines e-Library)
+         f"{MONTHS_EN[m-1]} {d:02d}, {y}", f"{d:02d} {MONTHS_EN[m-1]} {y}", f"{MONTHS_EN[m-1]} {d:02d} {y}"]
     for era, start, base in ERAS:
         if y >= start:
             f.append(f"{era}{y-base}年{m}月{d}日")
