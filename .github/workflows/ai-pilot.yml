@@ -1,7 +1,7 @@
 # Two-AI coding pilot (approved by Pranoto, 16 December 2026): machine checks, not human verification.
 # Fetches the full judgment text for the decisions in reliability/ai-pilot/sample.csv, codes them with
 # Google Gemini (secret GEMINI_API_KEY), and compares with Claude's separate coding when it is there.
-# Results are attached to the run. Nothing in data/ is changed. See tools/ai_pilot/README.md.
+# Results go to the branch reliability-checks (texts encrypted). Nothing in data/ is changed. See tools/ai_pilot/README.md.
 name: Two-AI coding pilot
 on:
   workflow_dispatch:
@@ -12,7 +12,7 @@ on:
       - reliability/ai-pilot/claude-codes.csv
       - .github/workflows/ai-pilot.yml
 permissions:
-  contents: read
+  contents: write
 jobs:
   pilot:
     runs-on: ubuntu-latest
@@ -38,8 +38,30 @@ jobs:
         run: |
           python3 tools/ai_pilot/compare.py
           cat reliability/ai-pilot/summary.md >> "$GITHUB_STEP_SUMMARY"
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: ai-pilot-results
-          path: reliability/ai-pilot/
+      - name: Lock the judgment texts
+        # The full texts stay private (Codebook 3.6): they are encrypted with IMR's public key
+        # before anything is saved, and only the matching private key (kept off GitHub) opens them.
+        if: hashFiles('reliability/ai-pilot/texts-manifest.csv') != ''
+        run: |
+          cd reliability/ai-pilot
+          tar czf /tmp/texts.tgz texts
+          openssl rand -out /tmp/k.bin 32
+          openssl enc -aes-256-cbc -pbkdf2 -salt -in /tmp/texts.tgz -out texts.tgz.enc -pass file:/tmp/k.bin
+          openssl pkeyutl -encrypt -pubin -inkey ../../tools/ai_pilot/texts-public-key.pem -pkeyopt rsa_padding_mode:oaep -in /tmp/k.bin -out texts-key.enc
+          rm -rf texts /tmp/k.bin /tmp/texts.tgz
+      - name: Save results on the branch reliability-checks (folder reliability/ai-pilot only)
+        run: |
+          cp -r reliability/ai-pilot /tmp/ai-pilot
+          git config user.name "IMR reliability checks"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for i in 1 2 3; do
+            git fetch origin reliability-checks
+            git checkout -B reliability-checks origin/reliability-checks
+            rm -rf reliability/ai-pilot && mkdir -p reliability && cp -r /tmp/ai-pilot reliability/ai-pilot
+            git add -A reliability/ai-pilot
+            if git diff --cached --quiet; then echo "Nothing changed."; exit 0; fi
+            git commit -q -m "AI pilot $(date -u +%F)"
+            git push origin reliability-checks && exit 0
+            sleep 10
+          done
+          exit 1
