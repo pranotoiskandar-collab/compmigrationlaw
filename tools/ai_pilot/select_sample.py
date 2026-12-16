@@ -4,7 +4,7 @@
 
 Only decisions whose source opened AND contained our case number are eligible (so the text is the
 judgment itself). The sample is spread over the sites the texts come from (at most 8 per site) and
-mixes entries IMR has already coded (S or P) with candidates (C). --exclude takes a file of ids to
+mixes entries that already carry a won/lost outcome with entries that do not. --exclude takes a file of ids to
 leave out (for example the human second-coding sample, so the two exercises never overlap).
 Fixed seed, so the same inputs give the same sample. Writes reliability/ai-pilot/sample.csv.
 """
@@ -47,9 +47,12 @@ def main():
     for host in sorted(pool):
         ids = sorted(pool[host])
         rnd.shuffle(ids)
-        coded = [i for i in ids if dec[i]["status"] in ("S", "P")]
-        rest = [i for i in ids if dec[i]["status"] == "C"]
-        take = (coded[: a.per_site // 2] + rest)[: a.per_site]
+        # Half from entries that already carry a won/lost outcome (most of them set while crawling and never
+        # checked by a person), so the pilot also gives an early error rate for those outcomes.
+        # IMR's outcome is never shown to either AI.
+        with_outcome = [i for i in ids if dec[i]["outcome"] in ("won", "lost")]
+        rest = [i for i in ids if i not in set(with_outcome)]
+        take = (with_outcome[: a.per_site // 2] + rest)[: a.per_site]
         chosen += take
     rnd.shuffle(chosen)
     chosen = sorted(chosen[: a.n])
@@ -61,7 +64,7 @@ def main():
             d = dec[i]
             w.writerow([i, d["country"], d["court"], d["date"], d["status"], d["sources"].split("|")[0].strip()])
     print(f"{len(chosen)} decisions from {len({urllib.parse.urlsplit(dec[i]['sources'].split('|')[0].strip()).hostname for i in chosen})} sites; "
-          f"{sum(dec[i]['status'] != 'C' for i in chosen)} already coded by IMR")
+          f"{sum(dec[i]['outcome'] in ('won', 'lost') for i in chosen)} already carry a won/lost outcome")
 
 
 if __name__ == "__main__":
