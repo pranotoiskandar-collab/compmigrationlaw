@@ -28,6 +28,11 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install requests "pypdf>=4.0,<7"
+      - name: Restore earlier answers (the pilot carries on where the last run stopped)
+        run: |
+          mkdir -p reliability/ai-pilot
+          git fetch --depth 1 origin reliability-checks || exit 0
+          git show origin/reliability-checks:reliability/ai-pilot/gemini-codes.csv > reliability/ai-pilot/gemini-codes.csv 2>/dev/null || rm -f reliability/ai-pilot/gemini-codes.csv
       - name: Check the Gemini key
         run: python3 tools/ai_pilot/gemini_code.py --test
       - name: Fetch the judgments
@@ -44,7 +49,7 @@ jobs:
       - name: Lock the judgment texts
         # The full texts stay private (Codebook 3.6): they are encrypted with IMR's public key
         # before anything is saved, and only the matching private key (kept off GitHub) opens them.
-        if: hashFiles('reliability/ai-pilot/texts-manifest.csv') != ''
+        if: always() && hashFiles('reliability/ai-pilot/texts-manifest.csv') != ''
         run: |
           cd reliability/ai-pilot
           tar czf /tmp/texts.tgz texts
@@ -53,7 +58,7 @@ jobs:
           openssl pkeyutl -encrypt -pubin -inkey ../../tools/ai_pilot/texts-public-key.pem -pkeyopt rsa_padding_mode:oaep -in /tmp/k.bin -out texts-key.enc
           rm -rf texts /tmp/k.bin /tmp/texts.tgz
       - name: Save results on the branch reliability-checks (folder reliability/ai-pilot only)
-        if: hashFiles('reliability/ai-pilot/sample.csv') != ''
+        if: always() && hashFiles('reliability/ai-pilot/sample.csv') != ''
         run: |
           cp -r reliability/ai-pilot /tmp/ai-pilot
           git config user.name "IMR reliability checks"

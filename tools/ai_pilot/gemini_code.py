@@ -14,7 +14,7 @@ import time
 
 import requests
 
-from common import FIELDS, PILOT, instructions, parse_answer
+from common import FIELDS, PILOT, excerpt, instructions, parse_answer
 
 API = "https://generativelanguage.googleapis.com/v1beta"
 
@@ -83,19 +83,28 @@ def main():
         print("Key works.")
         return
     guide = instructions()
-    rows = []
-    texts = sorted((PILOT / "texts").glob("*.txt"))
+    out = PILOT / "gemini-codes.csv"
+    fields = ["id", "coder"] + FIELDS
+    done = set()
+    if out.exists():  # resume: a free key allows only so many questions a day
+        with open(out, encoding="utf-8") as f:
+            done = {r["id"] for r in csv.DictReader(f) if r.get("reason") != "no readable answer"}
+    else:
+        with open(out, "w", encoding="utf-8", newline="") as f:
+            csv.DictWriter(f, fieldnames=fields).writeheader()
+    texts = [t for t in sorted((PILOT / "texts").glob("*.txt")) if t.stem not in done]
+    print(f"{len(done)} already coded, {len(texts)} to go")
     for i, t in enumerate(texts, 1):
-        raw = ask(k, model, guide + "\n\nJUDGMENT TEXT:\n" + t.read_text(encoding="utf-8"))
+        try:
+            raw = ask(k, model, guide + "\n\nJUDGMENT TEXT:\n" + excerpt(t.read_text(encoding="utf-8")))
+        except RuntimeError as e:
+            print(f"Stopped after {i - 1}: {str(e)[:120]}. The next run carries on from here.")
+            return
         d = parse_answer(raw) or {f: "" for f in FIELDS} | {"branch": "unclear", "outcome": "unclear", "reason": "no readable answer"}
-        rows.append({"id": t.stem, "coder": f"Gemini ({model})", **d})
+        with open(out, "a", encoding="utf-8", newline="") as f:
+            csv.DictWriter(f, fieldnames=fields).writerow({"id": t.stem, "coder": f"Gemini ({model})", **d})
         print(f"{i}/{len(texts)} {t.stem}: {d['branch']}, {d['outcome']}, stages {d['stages']}")
-        time.sleep(4)
-    with open(PILOT / "gemini-codes.csv", "w", encoding="utf-8", newline="") as f:
-        w = csv.DictWriter(f, fieldnames=["id", "coder"] + FIELDS)
-        w.writeheader()
-        w.writerows(rows)
-
+        time.sleep(15)  # free tier: stay under the per-minute limits
 
 if __name__ == "__main__":
     main()

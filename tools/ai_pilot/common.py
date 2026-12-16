@@ -62,3 +62,11 @@ def parse_answer(raw):
     st = sorted({s for s in re.findall(r"[1-5]", d["stages"])})
     d["stages"] = ";".join(st)
     return d
+
+
+def excerpt(text, head=20000, tail=40000):
+    """What each AI reads: the start (parties, court, facts) and the end (the operative part).
+    The free Gemini tier limits how much text it takes per minute, and both AIs get exactly the same excerpt."""
+    if len(text) <= head + tail:
+        return text
+    return text[:head] + "\n\n[... middle of the judgment left out ...]\n\n" + text[-tail:]
