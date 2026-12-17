@@ -16,7 +16,7 @@ import time
 
 import requests
 
-from common import FIELDS, OUT, PILOT, excerpt, instructions, parse_answer
+from common import FIELDS, ONLY, OUT, PILOT, excerpt, instructions, parse_answer, promise_note
 
 API = "https://generativelanguage.googleapis.com/v1beta"
 
@@ -107,12 +107,12 @@ def main():
         if stop.is_set():
             return
         try:
-            raw = ask(k, model, guide + "\n\nJUDGMENT TEXT:\n" + excerpt(t.read_text(encoding="utf-8")))
+            raw = ask(k, model, guide + "\n\n" + (promise_note(t.stem) if ONLY == "promise" else "") + "JUDGMENT TEXT:\n" + excerpt(t.read_text(encoding="utf-8")))
         except RuntimeError as e:
             stop.set()
             print(f"Stopped: {str(e)[:120]}. The next run carries on from here.")
             return
-        d = parse_answer(raw) or {f: "" for f in FIELDS} | {"branch": "unclear", "outcome": "unclear", "reason": "no readable answer"}
+        d = parse_answer(raw) or {f: ("unclear" if f in ("branch", "outcome", "relied", "facts_found", "remedy") else "") for f in FIELDS} | {"reason": "no readable answer"}
         with lock:
             with open(out, "a", encoding="utf-8", newline="") as f:
                 csv.DictWriter(f, fieldnames=fields).writerow({"id": t.stem, "coder": f"Gemini ({model})", **d})

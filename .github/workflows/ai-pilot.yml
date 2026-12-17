@@ -12,10 +12,10 @@ on:
         type: choice
         options: [ai-pilot, ai-check-coded, law-applied]
       only:
-        description: "Ask only about one variable again, under the newest codebook (answers kept in their own folder)"
+        description: "Ask only about one variable again, under the newest codebook, or promise = the three written-law questions (answers kept in their own folder)"
         default: ""
         type: choice
-        options: ["", stages]
+        options: ["", stages, promise]
   pull_request:
     paths:
       - tools/ai_pilot/**

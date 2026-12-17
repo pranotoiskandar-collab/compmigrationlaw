@@ -17,7 +17,7 @@ import anthropic
 from anthropic.types.message_create_params import MessageCreateParamsNonStreaming
 from anthropic.types.messages.batch_create_params import Request
 
-from common import FIELDS, OUT, PILOT, excerpt, instructions, parse_answer
+from common import FIELDS, ONLY, OUT, PILOT, excerpt, instructions, parse_answer, promise_note
 
 MODEL = os.environ.get("CLAUDE_MODEL", "claude-opus-5-5")
 FIELDNAMES = ["id", "coder"] + FIELDS
@@ -47,7 +47,7 @@ def collect(c, batch_id, names, out):
             else:
                 print(f"{i}: {res.result.type}; will be asked again next run")
                 continue
-            d = d or {f: "" for f in FIELDS} | {"branch": "unclear", "outcome": "unclear", "reason": "no readable answer"}
+            d = d or {f: ("unclear" if f in ("branch", "outcome", "relied", "facts_found", "remedy") else "") for f in FIELDS} | {"reason": "no readable answer"}
             w.writerow({"id": i, "coder": f"Claude ({MODEL})", **d})
             n += 1
     print(f"{n} answers saved")
@@ -87,7 +87,7 @@ def main():
         reqs = [Request(custom_id=f"d{n}", params=MessageCreateParamsNonStreaming(
             model=MODEL, max_tokens=16000, output_config={"effort": "medium"},
             system=[{"type": "text", "text": guide, "cache_control": {"type": "ephemeral"}}],
-            messages=[{"role": "user", "content": "JUDGMENT TEXT:\n" + excerpt(t.read_text(encoding="utf-8"))}]))
+            messages=[{"role": "user", "content": (promise_note(t.stem) if ONLY == "promise" else "") + "JUDGMENT TEXT:\n" + excerpt(t.read_text(encoding="utf-8"))}]))
             for n, t in enumerate(todo)]
         batch_id = c.messages.batches.create(requests=reqs).id
         pending.write_text(" ".join([batch_id] + [t.stem for t in todo]), encoding="utf-8")

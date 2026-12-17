@@ -75,7 +75,45 @@ def imr_codes():
     return out
 
 
+def promise_only():
+    """Written-law pilot: do the two AIs give the same three answers? Machine sorting only, not codes."""
+    c, g = read("claude-codes.csv", OUT), read("gemini-codes.csv", OUT)
+    sample = read("sample.csv")
+    ids = sorted(set(c) & set(g))
+    qs = ("relied", "facts_found", "remedy")
+    rows = []
+    for i in ids:
+        diffs = [q for q in qs if c[i][q] != g[i][q]]
+        unclear = any("unclear" in (c[i][q], g[i][q]) for q in qs)
+        row = {"id": i, "pool": sample.get(i, {}).get("pool", ""), "url": sample.get(i, {}).get("url", ""),
+               "queue": "read first" if diffs or unclear else "read later (two AIs agree)",
+               "differs_on": ";".join(diffs)}
+        for q in qs:
+            row[f"claude_{q}"], row[f"gemini_{q}"] = c[i][q], g[i][q]
+        row["claude_quote"], row["gemini_quote"], row["claude_reason"] = c[i]["operative_quote"], g[i]["operative_quote"], c[i]["reason"]
+        rows.append(row)
+    rows.sort(key=lambda r: (r["queue"] != "read first", r["pool"], r["id"]))
+    with open(OUT / "reading-queue.csv", "w", encoding="utf-8", newline="") as f:
+        if rows:
+            w = csv.DictWriter(f, fieldnames=list(rows[0]))
+            w.writeheader()
+            w.writerows(rows)
+    L = ["# Written-law pilot: machine sorting of the reading queue", "",
+         "**Machine sorting, not codes.** Claude and Google Gemini each answered three questions about one written "
+         "protection, without seeing each other's answers. A person reads and codes every decision; decisions where the "
+         "machines differ or cannot tell are read first. Nothing in the data was changed.", "",
+         f"Decisions answered by both: {len(ids)}. Read first: {sum(r['queue'] == 'read first' for r in rows)}.", "",
+         "| Question | Same answer | Agreement |", "|---|---|---|"]
+    for q in qs:
+        same = sum(c[i][q] == g[i][q] for i in ids)
+        L.append(f"| {q} | {same} of {len(ids)} | {same / len(ids):.0%} |" if ids else f"| {q} | 0 | - |")
+    (OUT / "summary.md").write_text("\n".join(L) + "\n", encoding="utf-8")
+    print("\n".join(L))
+
+
 def main():
+    if ONLY == "promise":
+        return promise_only()
     if ONLY == "stages":
         return stages_only()
     c, g = read("claude-codes.csv"), read("gemini-codes.csv")
