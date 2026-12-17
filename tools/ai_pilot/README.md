@@ -36,3 +36,12 @@ secret `ANTHROPIC_API_KEY`, Message Batches at half price) and Gemini runs on a 
 `compare.py` also checks the outcome against IMR's own code, which neither AI ever sees: decisions where both AIs
 agree with each other but not with IMR are listed in `both-ais-differ-from-imr.csv`, for a person to read first.
 Still machine checks only: nothing in `data/` changes, and none of this counts as human second coding.
+
+## Asking only about stages again (after a codebook change)
+
+When the rules for one variable change, both AIs can be asked about that variable alone, on the same
+decisions and the same texts. Run the workflow with `set` = `ai-pilot` or `ai-check-coded` and
+`only` = `stages`. The AIs read only section 4.8 of the newest codebook. The answers go to a folder
+named after the codebook version, for example `reliability/ai-check-coded/stages-v1.3/`, so the
+earlier answers stay as they were. `summary.md` there compares agreement in the earlier run and the
+new one, on the same decisions. Machine checks, not human verification; nothing in `data/` changes.

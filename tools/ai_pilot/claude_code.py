@@ -17,7 +17,7 @@ import anthropic
 from anthropic.types.message_create_params import MessageCreateParamsNonStreaming
 from anthropic.types.messages.batch_create_params import Request
 
-from common import FIELDS, PILOT, excerpt, instructions, parse_answer
+from common import FIELDS, OUT, PILOT, excerpt, instructions, parse_answer
 
 MODEL = os.environ.get("CLAUDE_MODEL", "claude-opus-5-5")
 FIELDNAMES = ["id", "coder"] + FIELDS
@@ -64,11 +64,12 @@ def main():
                               messages=[{"role": "user", "content": 'Reply with this JSON and nothing else: {"ok": true}'}])
         print(f"Key works. Using {MODEL}. Test reply: {text_of(r)[:60]}")
         return
-    out = PILOT / "claude-codes.csv"
+    OUT.mkdir(parents=True, exist_ok=True)
+    out = OUT / "claude-codes.csv"
     if not out.exists():
         with open(out, "w", encoding="utf-8", newline="") as f:
             csv.DictWriter(f, fieldnames=FIELDNAMES).writeheader()
-    pending = PILOT / "claude-batch.txt"
+    pending = OUT / "claude-batch.txt"
     texts = sorted((PILOT / "texts").glob("*.txt"))
     names = {f"d{n}": t.stem for n, t in enumerate(texts)}
     if pending.exists():  # an earlier run sent a batch that had not ended yet

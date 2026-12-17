@@ -16,7 +16,7 @@ import time
 
 import requests
 
-from common import FIELDS, PILOT, excerpt, instructions, parse_answer
+from common import FIELDS, OUT, PILOT, excerpt, instructions, parse_answer
 
 API = "https://generativelanguage.googleapis.com/v1beta"
 
@@ -85,7 +85,8 @@ def main():
         print("Key works.")
         return
     guide = instructions()
-    out = PILOT / "gemini-codes.csv"
+    OUT.mkdir(parents=True, exist_ok=True)
+    out = OUT / "gemini-codes.csv"
     fields = ["id", "coder"] + FIELDS
     done = set()
     if out.exists():  # resume: a free key allows only so many questions a day
