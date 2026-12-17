@@ -7,7 +7,7 @@ each code the same court decisions from the full official judgment text. Neither
 IMR's own codes. Both get the same instructions, taken word for word from the IMR Codebook (branch, outcome,
 stages: sections 4.5, 4.6 and 4.8).
 
-- Where both give the same branch, outcome and stages, the decision is labelled **machine double-checked**.
+- Where both give the same branch, outcome and stages, the decision is labelled **machine pre-check**.
   That means two machines agree. It does not mean a person has checked it.
 - Where they differ, or either cannot tell, the decision goes on a short list for a person to read.
 - **Nothing in `data/` is changed** by the pilot. Results stay in `reliability/ai-pilot/`.

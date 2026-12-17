@@ -74,13 +74,14 @@
   }
   function pill(txt, cls) { return '<span class="cd-pill ' + (cls || "") + '">' + esc(txt) + "</span>"; }
   function aipill(txt, cls) { return '<a class="cd-pill ' + (cls || "") + '" href="/ai-use/#composition">' + esc(txt) + "</a>"; }
-  /* "Machine double-checked": two AI models read the judgment separately and both gave this entry's type of case
-     and outcome (list in ai-check.js, made by tools/ai_pilot/site_mark.py). A machine check, not human verification. */
+  /* "Machine pre-check": a preliminary step in which two AI models read the judgment separately and both gave this
+     entry's type of case and outcome (list in ai-check.js, made by tools/ai_pilot/site_mark.py). People make the
+     final check; this is not human verification. */
   var MDC = {};
   ((window.CD_AICHECK || {}).ids || []).forEach(function (i) { MDC[i] = 1; });
   function mdc(d) {
     if (!MDC[d.id]) return "";
-    return '<a class="cd-pill s-M" href="/data-quality/#machine" title="' + esc(t("Two AI models read the judgment separately and both gave the type of case and outcome shown here. A machine check, not human verification.", "Dua model AI membaca putusan secara terpisah dan keduanya memberi jenis perkara dan hasil yang sama dengan yang tertera di sini. Ini pemeriksaan mesin, bukan verifikasi oleh manusia.")) + '">' + esc(t("Machine double-checked", "Diperiksa ganda oleh mesin")) + "</a>";
+    return '<a class="cd-pill s-M" href="/data-quality/#machine" title="' + esc(t("Preliminary step: two AI tools read the judgment separately and gave the type of case and outcome shown here. People make the final check; this is not human verification.", "Langkah awal: dua alat AI membaca putusan secara terpisah dan memberi jenis perkara dan hasil yang tertera di sini. Manusia yang melakukan pemeriksaan akhir; ini bukan verifikasi oleh manusia.")) + '">' + esc(t("Machine pre-check", "Pra-periksa mesin")) + "</a>";
   }
   function meta(d) {
     var tier = t(TIER[d.tier][0], TIER[d.tier][1]);

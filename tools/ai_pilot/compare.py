@@ -2,7 +2,7 @@
 
 Reads reliability/ai-pilot/claude-codes.csv and gemini-codes.csv. Writes:
   agreements.csv     decisions where both AIs gave the same branch, outcome and stages
-                     ("machine double-checked": two machines agree; still NOT human verification)
+                     ("machine pre-check": two machines agree; still NOT human verification)
   disagreements.csv  decisions where they differ, for a person to read against the judgment
   summary.md         agreement rates and Cohen's kappa between the two machines, per variable
 The kappa here measures agreement between two AIs only. It is not the human second coding and
@@ -95,7 +95,7 @@ def main():
             row["differs_on"] = ";".join(diffs + (["an AI could not tell the outcome"] if unclear else []))
             differ.append(row)
         else:
-            row["label"] = "machine double-checked (two AIs agree; not human verification)"
+            row["label"] = "machine pre-check (two AIs agree; not human verification)"
             agree.append(row)
     for name, rows in (("agreements.csv", agree), ("disagreements.csv", differ)):
         with open(PILOT / name, "w", encoding="utf-8", newline="") as f:
