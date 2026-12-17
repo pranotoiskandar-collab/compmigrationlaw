@@ -2,7 +2,7 @@
 
 **These are machine checks, not human verification.** A flag means a person should look at the entry. It does not mean the entry is wrong, and no entry was changed because of a flag. Machine checks do not replace the planned second coding by a person (Cohen's kappa).
 
-## Rule checks (2026-12-16)
+## Rule checks (2026-12-17)
 
 Looked for impossible or inconsistent values in 16,267 court decisions and 4,107 laws and policies.
 
@@ -25,25 +25,25 @@ Entries flagged, by database: countries-of-origin 42, court-decisions 364, east-
 
 Full list: `rule-flags.csv`.
 
-## Source check (2026-12-16)
+## Source check (2026-12-17)
 
 Opened 20,370 official links from GitHub's machines.
 
 | Result | Links |
 |---|---|
-| Opened | 15,577 |
-| Broken (the site says the page does not exist) | 51 |
-| Unreachable (no answer, or the site refuses automated visitors; not the same as broken) | 4,742 |
+| Opened | 15,390 |
+| Broken (the site says the page does not exist) | 36 |
+| Unreachable (no answer, or the site refuses automated visitors; not the same as broken) | 4,944 |
 
 For court decisions whose source opened, did the source text contain our details?
 
 | Detail | yes | no | not tested |
 |---|---|---|---|
-| Case number | 5,781 | 1,386 | 5,851 |
-| Decision date | 5,147 | 1,455 | 6,416 |
-| Court | 5,905 | 449 | 6,664 |
+| Case number | 5,661 | 1,325 | 5,839 |
+| Decision date | 5,023 | 1,396 | 6,406 |
+| Court | 5,731 | 447 | 6,647 |
 
-Operative part of decisions coded won or lost: operative part not found 198, mixed or unclear 17, granted or allowed 5, dismissed or rejected 5
+Operative part of decisions coded won or lost: operative part not found 189, mixed or unclear 17, granted or allowed 5, dismissed or rejected 5
 
 
 Sites that could not be reached most often:
@@ -56,18 +56,18 @@ Sites that could not be reached most often:
 - efs.kehakiman.gov.my: 217
 - ahkam.sjc.bh: 214
 - tanzlii.org: 205
+- decisions.fct-cf.gc.ca: 104
 - ulii.org: 103
 - vbpl.vn: 102
 - zambialii.org: 98
 - namiblii.org: 89
 - africanlii.org: 76
 - zimlii.org: 73
-- legalref.judiciary.hk: 66
+- legalref.judiciary.hk: 67
 - encyclop.sjc.gov.qa: 62
 - ghalii.org: 54
 - rcms.usc.gov.mm: 51
-- uaelegislation.gov.ae: 42
-- eswatinilii.org: 37
+- judgment.judicial.gov.tw: 50
 
 Full lists: `source-results.csv` (every link) and `source-flags.csv` (links a person should look at).
 
