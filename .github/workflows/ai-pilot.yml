@@ -136,7 +136,7 @@ jobs:
             git checkout -f -B reliability-checks origin/reliability-checks
             # A full run keeps the answers of earlier stages-only runs (subfolders such as stages-v1.3).
             if [ -z "$AI_ONLY" ]; then
-              for sub in "$S"/*-v*/; do [ -d "$sub" ] && [ ! -e "/tmp/ai-set/$(basename "$sub")" ] && cp -r "$sub" /tmp/ai-set/; done
+              for sub in "$S"/*-v*/; do if [ -d "$sub" ] && [ ! -e "/tmp/ai-set/$(basename "$sub")" ]; then cp -r "$sub" /tmp/ai-set/; fi; done
             fi
             rm -rf "$S" && mkdir -p "$(dirname "$S")" && cp -r /tmp/ai-set "$S"
             git add -A "$S"
