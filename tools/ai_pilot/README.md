@@ -45,3 +45,13 @@ decisions and the same texts. Run the workflow with `set` = `ai-pilot` or `ai-ch
 named after the codebook version, for example `reliability/ai-check-coded/stages-v1.3/`, so the
 earlier answers stay as they were. `summary.md` there compares agreement in the earlier run and the
 new one, on the same decisions. Machine checks, not human verification; nothing in `data/` changes.
+
+## Third set: is the written law applied? (approved 17 December 2026)
+
+A random sample of decisions nobody has read yet, from eight pools of Philippine, Taiwanese and Hong Kong
+decisions (one pool per written protection, such as unpaid wages or the right to change employer).
+`select_law_applied.py` writes `reliability/law-applied/sample.csv` (up to 60 per pool, seed 20261217; human
+second-coding items left out). Run the workflow by hand with `set` = `law-applied`. The machines only sort the
+queue: a person reads and codes every decision before any figure is used. Philippine E-Library judgments block
+GitHub's machines, so those texts are fetched on IMR's own computer (`AI_CHECK_SET=law-applied bash
+tools/ai_pilot/pack_local_texts.sh`). Nothing in `data/` changes.

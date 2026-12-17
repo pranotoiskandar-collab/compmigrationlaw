@@ -7,10 +7,10 @@ on:
   workflow_dispatch:
     inputs:
       set:
-        description: "Which decisions: ai-pilot (100-decision pilot) or ai-check-coded (decisions that already carry codes)"
+        description: "Which decisions: ai-pilot (100-decision pilot), ai-check-coded (decisions that already carry codes) or law-applied (random sample of unread decisions, written-law pilot)"
         default: ai-pilot
         type: choice
-        options: [ai-pilot, ai-check-coded]
+        options: [ai-pilot, ai-check-coded, law-applied]
       only:
         description: "Ask only about one variable again, under the newest codebook (answers kept in their own folder)"
         default: ""
