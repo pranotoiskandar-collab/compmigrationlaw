@@ -13,6 +13,9 @@ ROOT = pathlib.Path(__file__).resolve().parents[2]
 # carry coded values; approved 16 December 2026). Each set keeps its own folder under reliability/.
 SET = os.environ.get("AI_CHECK_SET", "ai-pilot")
 PILOT = ROOT / "reliability" / SET
+# AI_ONLY=stages: ask only about stages (section 4.8 of the newest codebook), on the same decisions and texts.
+# Those answers go to a subfolder named after the codebook version, so earlier answers are kept.
+ONLY = os.environ.get("AI_ONLY", "").strip()
 FIELDS = ["branch", "outcome", "stages", "migrant_side", "operative_quote", "confidence", "reason"]
 BRANCH = {"criminal", "private", "administrative", "constitutional", "unclear"}
 OUTCOME = {"won", "lost", "advisory", "unclear"}
@@ -30,8 +33,18 @@ def codebook_rules():
     return books[-1].name, "\n\n".join(out)
 
 
+def codebook_version():
+    books = sorted((ROOT / "docs" / "codebook").glob("codebook-v*.md"))
+    return books[-1].stem.replace("codebook-", "")
+
+
+OUT = PILOT / f"{ONLY}-{codebook_version()}" if ONLY else PILOT
+
+
 def instructions():
     name, rules = codebook_rules()
+    if ONLY == "stages":
+        return stages_instructions()
     return f"""You are coding one court decision for a research database on migrant workers' rights.
 Read the judgment text below and code three things, following these rules from the IMR Codebook ({name}) exactly.
 
@@ -48,6 +61,23 @@ Answer with one JSON object and nothing else, with these keys:
 """
 
 
+def stages_instructions():
+    books = sorted((ROOT / "docs" / "codebook").glob("codebook-v*.md"))
+    text = books[-1].read_text(encoding="utf-8")
+    i = text.find("### 4.8 ")
+    rules = text[i:text.find("\n### ", i + 5)].strip()
+    return f"""You are coding one court decision for a research database on migrant workers' rights.
+Read the judgment text below and code one thing, the stages of the migrant journey, following these rules from the IMR Codebook ({books[-1].name}) exactly.
+
+{rules}
+
+Answer with one JSON object and nothing else, with these keys:
+- "stages": the stage numbers 1-5 separated by semicolons, for example "3;4", or "" if rule 12 applies
+- "confidence": high, medium or low
+- "reason": one or two plain sentences naming, for each stage you give, the disputed event it is based on
+"""
+
+
 def parse_answer(raw):
     m = re.search(r"\{.*\}", raw or "", re.S)
     if not m:
@@ -57,6 +87,10 @@ def parse_answer(raw):
     except ValueError:
         return None
     d = {k: (d.get(k) if isinstance(d.get(k), str) else "" if d.get(k) is None else str(d.get(k))) for k in FIELDS}
+    if ONLY:  # only stages were asked
+        d["branch"] = d["outcome"] = ""
+        d["stages"] = ";".join(sorted(set(re.findall(r"[1-5]", d["stages"]))))
+        return d
     d["branch"] = d["branch"].strip().lower()
     d["outcome"] = d["outcome"].strip().lower()
     if d["branch"] not in BRANCH:

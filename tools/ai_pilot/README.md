@@ -7,7 +7,7 @@ each code the same court decisions from the full official judgment text. Neither
 IMR's own codes. Both get the same instructions, taken word for word from the IMR Codebook (branch, outcome,
 stages: sections 4.5, 4.6 and 4.8).
 
-- Where both give the same branch, outcome and stages, the decision is labelled **machine double-checked**.
+- Where both give the same branch, outcome and stages, the decision is labelled **machine pre-check**.
   That means two machines agree. It does not mean a person has checked it.
 - Where they differ, or either cannot tell, the decision goes on a short list for a person to read.
 - **Nothing in `data/` is changed** by the pilot. Results stay in `reliability/ai-pilot/`.
@@ -36,3 +36,12 @@ secret `ANTHROPIC_API_KEY`, Message Batches at half price) and Gemini runs on a 
 `compare.py` also checks the outcome against IMR's own code, which neither AI ever sees: decisions where both AIs
 agree with each other but not with IMR are listed in `both-ais-differ-from-imr.csv`, for a person to read first.
 Still machine checks only: nothing in `data/` changes, and none of this counts as human second coding.
+
+## Asking only about stages again (after a codebook change)
+
+When the rules for one variable change, both AIs can be asked about that variable alone, on the same
+decisions and the same texts. Run the workflow with `set` = `ai-pilot` or `ai-check-coded` and
+`only` = `stages`. The AIs read only section 4.8 of the newest codebook. The answers go to a folder
+named after the codebook version, for example `reliability/ai-check-coded/stages-v1.3/`, so the
+earlier answers stay as they were. `summary.md` there compares agreement in the earlier run and the
+new one, on the same decisions. Machine checks, not human verification; nothing in `data/` changes.

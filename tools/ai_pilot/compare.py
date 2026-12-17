@@ -2,7 +2,7 @@
 
 Reads reliability/ai-pilot/claude-codes.csv and gemini-codes.csv. Writes:
   agreements.csv     decisions where both AIs gave the same branch, outcome and stages
-                     ("machine double-checked": two machines agree; still NOT human verification)
+                     ("machine pre-check": two machines agree; still NOT human verification)
   disagreements.csv  decisions where they differ, for a person to read against the judgment
   summary.md         agreement rates and Cohen's kappa between the two machines, per variable
 The kappa here measures agreement between two AIs only. It is not the human second coding and
@@ -11,7 +11,7 @@ must never be reported as such. Nothing in data/ is changed.
 import collections
 import csv
 
-from common import PILOT, ROOT, SET
+from common import ONLY, OUT, PILOT, ROOT, SET, codebook_version
 
 
 def kappa(a, b):
@@ -24,9 +24,46 @@ def kappa(a, b):
     return 1.0 if pe == 1 else (po - pe) / (1 - pe)
 
 
-def read(name):
-    with open(PILOT / name, encoding="utf-8") as f:
+def read(name, folder=PILOT):
+    p = folder / name
+    if not p.exists():
+        return {}
+    with open(p, encoding="utf-8") as f:
         return {r["id"]: r for r in csv.DictReader(f)}
+
+
+def stages_only():
+    """Stages asked again under the newest codebook, on the same decisions: how far do the two AIs agree now,
+    and how does that compare with the earlier run (same decisions, earlier codebook)?"""
+    c, g = read("claude-codes.csv", OUT), read("gemini-codes.csv", OUT)
+    c0, g0 = read("claude-codes.csv"), read("gemini-codes.csv")
+    sample = read("sample.csv")
+    ids = sorted(set(c) & set(g))
+    old = [i for i in ids if i in c0 and i in g0]
+    differ = [i for i in ids if c[i]["stages"] != g[i]["stages"]]
+    with open(OUT / "stages-disagreements.csv", "w", encoding="utf-8", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(["id", "url", "claude_stages", "gemini_stages", "claude_reason", "gemini_reason"])
+        for i in differ:
+            w.writerow([i, sample.get(i, {}).get("url", ""), c[i]["stages"], g[i]["stages"], c[i]["reason"], g[i]["reason"]])
+
+    def line(label, a, b):
+        same = sum(x == y for x, y in zip(a, b))
+        return f"| {label} | {same} of {len(a)} | {same / len(a):.0%} | {kappa(a, b):.2f} |" if a else f"| {label} | 0 | - | - |"
+
+    ver = codebook_version()
+    L = [f"# Stages asked again under Codebook {ver}: {SET}", "",
+         "**Machine checks, not human verification.** Claude and Google Gemini each coded only `stages` again, from "
+         f"the same judgment texts, following section 4.8 of Codebook {ver}. Neither saw the other's answers or "
+         "IMR's codes. Nothing in the data was changed. Kappa here is between two machines, not people.", "",
+         "| Run | Same answer | Agreement | Cohen's kappa (machine vs machine) |", "|---|---|---|---|",
+         line(f"Earlier run (same decisions, earlier codebook)", [c0[i]["stages"] for i in old], [g0[i]["stages"] for i in old]),
+         line(f"This run (Codebook {ver})", [c[i]["stages"] for i in old], [g[i]["stages"] for i in old])]
+    if len(old) != len(ids):
+        L.append(line(f"This run, all {len(ids)} decisions", [c[i]["stages"] for i in ids], [g[i]["stages"] for i in ids]))
+    L += ["", f"Decisions where the two AIs still give different stages: {len(differ)} (stages-disagreements.csv)."]
+    (OUT / "summary.md").write_text("\n".join(L) + "\n", encoding="utf-8")
+    print("\n".join(L))
 
 
 def imr_codes():
@@ -39,6 +76,8 @@ def imr_codes():
 
 
 def main():
+    if ONLY == "stages":
+        return stages_only()
     c, g = read("claude-codes.csv"), read("gemini-codes.csv")
     imr = imr_codes()
     sample = read("sample.csv")
@@ -56,7 +95,7 @@ def main():
             row["differs_on"] = ";".join(diffs + (["an AI could not tell the outcome"] if unclear else []))
             differ.append(row)
         else:
-            row["label"] = "machine double-checked (two AIs agree; not human verification)"
+            row["label"] = "machine pre-check (two AIs agree; not human verification)"
             agree.append(row)
     for name, rows in (("agreements.csv", agree), ("disagreements.csv", differ)):
         with open(PILOT / name, "w", encoding="utf-8", newline="") as f:
