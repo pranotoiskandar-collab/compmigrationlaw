@@ -18,7 +18,7 @@ For every column, it says:
 
 It is written for everyone who uses or checks the data. That includes researchers, journal reviewers, students, volunteers and readers with no legal training.
 
-It is written so that a careful reader without legal training can apply it. Many IMR coders are not lawyers. What we ask of every coder is careful, close reading of the source, not legal credentials: reading every relevant page, checking each code against the words of the decision or the law, and saying plainly when the text does not settle the answer. Every rule and every special word is spelled out, so you do not need to know legal terms beforehand. If careful readers without legal training can follow the rules and still agree with each other, that is a sign that the rules are clear.
+It is written so that a careful reader without legal training can apply it. Many IMR coders are not lawyers, or not yet. What we ask of every coder is careful, close reading of the source, not legal credentials: reading every relevant page, checking each code against the words of the decision or the law, and saying plainly when the text does not settle the answer. Every rule and every special word is spelled out, so you do not need to know legal terms beforehand. If careful readers without legal training can follow the rules and still agree with each other, that is a sign that the rules are clear.
 
 IMR chooses coders who are self-motivated, read carefully and are passionate about the ideals IMR stands for: that migration should be more humane for people who must find their way in unfamiliar places and among unfamiliar ways of thinking. For a small institute, shared values are what keep the work going.
 
