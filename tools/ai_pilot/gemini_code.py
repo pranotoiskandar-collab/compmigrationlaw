@@ -116,7 +116,7 @@ def main():
         with lock:
             with open(out, "a", encoding="utf-8", newline="") as f:
                 csv.DictWriter(f, fieldnames=fields).writerow({"id": t.stem, "coder": f"Gemini ({model})", **d})
-            print(f"{t.stem}: {d['branch']}, {d['outcome']}, stages {d['stages']}")
+            print(f"{t.stem}: " + ", ".join(f"{k} {d.get(k, '')}" for k in FIELDS[:3]))
         time.sleep(pause)  # free tier: stay under the per-minute limits
 
     with concurrent.futures.ThreadPoolExecutor(max_workers=workers) as pool:
