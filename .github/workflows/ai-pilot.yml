@@ -134,6 +134,10 @@ jobs:
           for i in 1 2 3; do
             git fetch origin reliability-checks
             git checkout -f -B reliability-checks origin/reliability-checks
+            # A full run keeps the answers of earlier stages-only runs (subfolders such as stages-v1.3).
+            if [ -z "$AI_ONLY" ]; then
+              for sub in "$S"/*-v*/; do [ -d "$sub" ] && [ ! -e "/tmp/ai-set/$(basename "$sub")" ] && cp -r "$sub" /tmp/ai-set/; done
+            fi
             rm -rf "$S" && mkdir -p "$(dirname "$S")" && cp -r /tmp/ai-set "$S"
             git add -A "$S"
             if git diff --cached --quiet; then echo "Nothing changed."; exit 0; fi
