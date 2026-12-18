@@ -194,7 +194,6 @@ MATERIALS = [
     # (source under /mnt/project-files, file name on the site, unused). The main flyer is layout B, Puncak green (site look).
     ("flyer/alt-layouts/alt-b-puncak-green.pdf", "imr-flyer-en.pdf", "flyer/preview/imr-flyer-en-p1.png"),
     ("flyer/alt-layouts/alt-b-puncak-green-id.pdf", "imr-flyer-id.pdf", "flyer/preview/imr-flyer-id-p1.png"),
-    ("sundanese-main-flyer/imr-flyer-su.pdf", "imr-flyer-su.pdf", "sundanese-main-flyer/preview-p1.png"),
     ("volunteer-brief/imr-volunteer-brief-us.pdf", "imr-volunteer-brief-en.pdf", "volunteer-brief/preview/imr-volunteer-brief-us-p1.png"),
     ("volunteer-brief/imr-relawan-mahasiswa-hukum-id.pdf", "imr-relawan-mahasiswa-hukum-id.pdf", "volunteer-brief/preview/imr-relawan-mahasiswa-hukum-id-p1.png"),
 ]
@@ -289,8 +288,7 @@ def materials():
 <div class="gp">
 <section class="gp-sec" id="flyers"><p class="gp-num">I</p><h2>{tr("About IMR: two-page flyer", "Tentang IMR: selebaran dua halaman")}</h2>
 <div class="gp-grid">{card("imr-flyer-en.pdf", tr("IMR flyer (English)", "Selebaran IMR (bahasa Inggris)"), tr("What IMR does, the databases and the Legal Clinic, on two A4 pages.", "Apa yang dikerjakan IMR, basis data dan Klinik Hukum, dalam dua halaman A4."), "English")}
-{card("imr-flyer-id.pdf", tr("IMR flyer (Indonesian)", "Selebaran IMR (bahasa Indonesia)"), tr("The same flyer in Indonesian.", "Selebaran yang sama dalam bahasa Indonesia."), "Bahasa Indonesia")}
-{card("imr-flyer-su.pdf", tr("IMR flyer (Sundanese)", "Selebaran IMR (bahasa Sunda)"), tr("The same flyer in Sundanese (basa Sunda), for families in West Java. Translated by IMR volunteer Bella Aulia Putri.", "Selebaran yang sama dalam bahasa Sunda, untuk keluarga di Jawa Barat. Diterjemahkan oleh relawan IMR Bella Aulia Putri."), "Basa Sunda")}</div></section>
+{card("imr-flyer-id.pdf", tr("IMR flyer (Indonesian)", "Selebaran IMR (bahasa Indonesia)"), tr("The same flyer in Indonesian.", "Selebaran yang sama dalam bahasa Indonesia."), "Bahasa Indonesia")}</div></section>
 <section class="gp-sec" id="country-sheets"><p class="gp-num">II</p><h2>{tr("Country sheets", "Lembar negara")}</h2>
 <p>{tr("One page for each of eight countries of origin, in English and Indonesian, as a PDF to print and as an image for phones.", "Satu halaman untuk masing-masing dari delapan negara asal, dalam bahasa Inggris dan Indonesia, sebagai PDF untuk dicetak dan sebagai gambar untuk ponsel.")}</p>
 <!-- country-sheets-link --></section>
@@ -310,7 +308,7 @@ def materials():
 <p>{tr("Put an IMR country box on your own site, or take the data directly as CSV or JSON. The badge comes with it.", "Pasang kotak negara IMR di situs anda sendiri, atau ambil datanya langsung dalam format CSV atau JSON. Lencananya sudah termasuk.")}</p>
 <p><a class="gp-btn" href="/partners/#widget">{tr("Embed a country box", "Sematkan kotak negara")}</a><a class="gp-btn ghost" href="/partners/#connect">{tr("Open data files", "Berkas data terbuka")}</a><a class="gp-btn ghost" href="/partners/#terms">{tr("Terms of reuse", "Ketentuan penggunaan ulang")}</a></p></section>
 </div>"""
-    page("materials", "Materials", "Free IMR materials to download and share: flyers in English, Indonesian and Sundanese, country sheets, volunteer briefs, teaching packs and the partner badge.", m)
+    page("materials", "Materials", "Free IMR materials to download and share: flyers in English and Indonesian, country sheets, volunteer briefs, teaching packs and the partner badge.", m)
 
 
 def main():
