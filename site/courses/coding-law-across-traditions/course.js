@@ -26,7 +26,9 @@
       st: { P: 'checked against the judgment', S: 'coded from summaries, not yet checked against the judgment', C: 'candidate, not yet coded' },
       printBy: 'Adapted from Coding Law across Traditions, a draft syllabus by Pranoto Iskandar (Institute for Migrant Rights), CC BY 4.0. Decisions from: ',
       tradNone: 'No added readings', countries: 'Countries', courts: 'Regional and international courts',
-      dwCourt: 'IMR scores the rules on domestic work country by country. Choose a country for this exercise.'
+      dwCourt: 'IMR scores the rules on domestic work country by country. Choose a country for this exercise.',
+      noPrint: 'If no print window opened, the app you are reading this in may block printing. Some phone and tablet apps do. You can download your version as a file with the button beside this one, or open this page in Safari or Chrome and print or save it from there.',
+      fileName: 'coding-law-across-traditions.html'
     },
     id: {
       leave: 'Lewati', back: 'Pakai lagi', remove: 'Hapus', added: 'ditambahkan', yours: 'bacaan anda',
@@ -45,7 +47,9 @@
       st: { P: 'sudah dicocokkan dengan naskah putusan', S: 'dikodekan dari ringkasan, belum dicocokkan dengan naskah putusan', C: 'kandidat, belum dikodekan' },
       printBy: 'Diadaptasi dari Coding Law across Traditions, draf silabus oleh Pranoto Iskandar (Institute for Migrant Rights), CC BY 4.0. Putusan dari: ',
       tradNone: 'Tanpa bacaan tambahan', countries: 'Negara', courts: 'Pengadilan regional dan internasional',
-      dwCourt: 'IMR menilai aturan pekerjaan rumah tangga per negara. Pilih sebuah negara untuk latihan ini.'
+      dwCourt: 'IMR menilai aturan pekerjaan rumah tangga per negara. Pilih sebuah negara untuk latihan ini.',
+      noPrint: 'Jika jendela cetak tidak terbuka, aplikasi yang anda pakai untuk membaca halaman ini mungkin memblokir pencetakan. Beberapa aplikasi di ponsel dan tablet memang begitu. Anda dapat mengunduh versi anda sebagai berkas dengan tombol di sebelahnya, atau membuka halaman ini di Safari atau Chrome lalu mencetak atau menyimpannya dari sana.',
+      fileName: 'mengodekan-hukum-lintas-tradisi.html'
     }
   };
   function lang() { return /^id/.test(document.documentElement.lang || '') ? 'id' : 'en'; }
@@ -191,7 +195,52 @@
   selC.addEventListener('change', function () { st.country = selC.value; save(); render(); });
   selT.addEventListener('change', function () { st.trad = selT.value; save(); render(); });
   school.addEventListener('input', function () { st.school = school.value.slice(0, 160); save(); renderPrintHead(); });
-  document.getElementById('cr-print').addEventListener('click', function () { renderPrintHead(); window.print(); });
+  // Printing. Some in-app browsers on phones ignore window.print(), so if no print
+  // dialog opens we say so and offer the same version as a file to download.
+  var printNote = document.getElementById('cr-printnote');
+  var printOpened = false;
+  window.addEventListener('beforeprint', function () { printOpened = true; renderPrintHead(); });
+  if (window.matchMedia) {
+    var pm = window.matchMedia('print');
+    var onPm = function (m) { if (m.matches) printOpened = true; };
+    if (pm.addEventListener) pm.addEventListener('change', onPm); else if (pm.addListener) pm.addListener(onPm);
+  }
+  document.getElementById('cr-print').addEventListener('click', function () {
+    renderPrintHead();
+    printOpened = false;
+    if (printNote) printNote.hidden = true;
+    try { window.print(); } catch (e) {}
+    setTimeout(function () {
+      if (!printOpened && printNote) { printNote.textContent = t().noPrint; printNote.hidden = false; }
+    }, 1500);
+  });
+
+  function syllabusFile() {
+    renderPrintHead();
+    var main = document.querySelector('main').cloneNode(true);
+    [].slice.call(main.querySelectorAll('.gp-noprint,.cr-r.off,.cr-x,.cr-more,.gp-btn,#comments,script,style,button,form,details,img,picture,video,iframe')).forEach(function (n) {
+      if (n.parentNode) n.parentNode.removeChild(n);
+    });
+    [].slice.call(main.querySelectorAll('a[href]')).forEach(function (a) { a.setAttribute('href', a.href); });
+    var ph = main.querySelector('#cr-printhead');
+    if (ph) ph.removeAttribute('class');
+    var css = 'body{font-family:Georgia,"Times New Roman",serif;max-width:46em;margin:2em auto;padding:0 1em;color:#172D24;line-height:1.55}' +
+      'h1{font-size:1.7em;line-height:1.2}h2{font-size:1.3em;margin:1.6em 0 .3em}h3{font-size:1.05em;margin:1.1em 0 .3em}' +
+      'a{color:#1E6B4A}.gp-num{font-size:.8em;letter-spacing:.04em;text-transform:uppercase;color:#3D5A4D;margin:2em 0 0}' +
+      'ul{padding-left:1.3em}li{margin:.3em 0}@media print{a{color:#172D24;text-decoration:none}section{break-inside:auto}}';
+    var html = '<!DOCTYPE html>\n<html lang="' + lang() + '"><head><meta charset="utf-8">' +
+      '<meta name="viewport" content="width=device-width,initial-scale=1"><title>' + esc(document.title) + '</title>' +
+      '<style>' + css + '</style></head><body>' + main.innerHTML + '</body></html>\n';
+    return new Blob([html], { type: 'text/html;charset=utf-8' });
+  }
+  var saveBtn = document.getElementById('cr-save');
+  if (saveBtn) saveBtn.addEventListener('click', function () {
+    var url = URL.createObjectURL(syllabusFile());
+    var a = document.createElement('a');
+    a.href = url; a.download = t().fileName; a.rel = 'noopener';
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(url); }, 60000);
+  });
   document.getElementById('cr-reset').addEventListener('click', function () {
     st = { off: {}, added: {} }; save();
     selC.value = ''; selT.value = ''; school.value = '';

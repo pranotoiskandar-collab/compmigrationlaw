@@ -215,9 +215,10 @@ main.append(f"""<section class="gp-sec gp-noprint" id="adjust"><p class="gp-num"
 <label>{tr("Legal tradition", "Tradisi hukum")}<select id="cr-trad"><option value="">{tr("No added readings", "Tanpa bacaan tambahan")}</option>{"".join(f'<option value="{esc(t["key"])}">{esc(tr(t["en"], t["id"]))}</option>' for t in TRADS)}</select></label>
 <label>{tr("Your course and school (for printing)", "Nama mata kuliah dan kampus anda (untuk dicetak)")}<input id="cr-school" type="text" maxlength="160" placeholder="{tr("For example: Hukum dan Data, Universitas …", "Contoh: Hukum dan Data, Universitas …")}"></label>
 </div>
-<p><button type="button" class="gp-copy" id="cr-print">{tr("Print or save as PDF", "Cetak atau simpan sebagai PDF")}</button> <button type="button" class="gp-copy cr-ghost" id="cr-reset">{tr("Back to the original syllabus", "Kembali ke silabus asli")}</button></p>
+<p><button type="button" class="gp-copy" id="cr-print">{tr("Print or save as PDF", "Cetak atau simpan sebagai PDF")}</button> <button type="button" class="gp-copy cr-ghost" id="cr-save">{tr("Download as a file", "Unduh sebagai berkas")}</button> <button type="button" class="gp-copy cr-ghost" id="cr-reset">{tr("Back to the original syllabus", "Kembali ke silabus asli")}</button></p>
 <p class="gp-note">{tr("Your choices stay in this browser only. Nothing is sent to IMR.", "Pilihan anda hanya tersimpan di peramban ini. Tidak ada yang dikirim ke IMR.")}</p>
 </section>
+<p class="cr-small" id="cr-printnote" role="status" hidden data-noi18n></p>
 <div class="cr-printhead" id="cr-printhead" data-noi18n></div>""")
 
 for s in SESS:
