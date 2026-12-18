@@ -63,6 +63,7 @@ STAGES = [
         'Save the KP2MI numbers in your phone: 0800 1000 in Indonesia, +62 21 2924 4800 from abroad, WhatsApp 0811 8080 141.',
     ]),
     ('Working abroad', [
+        '<a href="/legal-clinic/problems/">Common problems: what to do</a>: someone keeps your passport, your wages are not paid, you want to go home, and more.',
         '<a href="/legal-help/">Find free legal help</a> in the country where you work, with phone and WhatsApp buttons.',
         '<a href="/legal-clinic/trafficking-check/">Could this be trafficking? Self-check</a>: a few questions, and what to do next.',
         'Keep your payslips and messages from your employer. Write down dates.',

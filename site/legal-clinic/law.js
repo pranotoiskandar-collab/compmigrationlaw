@@ -63,6 +63,7 @@
   var BY_ISSUE = {
     work: ['ICESCR', 'ICRMW', 'C97', 'C143', 'C189', 'C188', 'MLC 2006', 'C181', 'C190', 'C87', 'C98'],
     forced: ['C29', 'P29', 'C105', 'Palermo Protocol', 'ICCPR', 'ICRMW', 'C181'],
+    passport: ['ICRMW', 'C189', 'C29', 'P29', 'ICCPR', 'C181'],
     detention: ['ICCPR', 'ICRMW', 'CAT'], 'return': ['CAT', 'ICCPR', 'ICRMW'], refugee: ['ICCPR', 'CAT'], torture: ['CAT', 'ICCPR'],
     discrim: ['CERD', 'ICCPR', 'ICESCR', 'C143', 'ICRMW'], women: ['CEDAW', 'C189', 'C190'], child: ['CRC'],
     civil: ['ICCPR', 'C87'], esc: ['ICESCR', 'CRC']
@@ -72,7 +73,7 @@
   // court decisions: situation tags per problem
   var SIT = {
     work: ['wages', 'injury', 'dismissed', 'employer', 'fees', 'health', 'coverage', 'housing', 'union', 'welfare', 'passport'],
-    forced: ['forced', 'passport', 'fees', 'wages'], detention: ['arrest'], 'return': ['arrest', 'residence'], refugee: ['residence'],
+    forced: ['forced', 'passport', 'fees', 'wages'], passport: ['passport', 'forced'], detention: ['arrest'], 'return': ['arrest', 'residence'], refugee: ['residence'],
     torture: ['arrest', 'forced'], discrim: ['discrimination'], women: ['discrimination', 'forced', 'wages'], child: ['welfare', 'residence'],
     civil: ['union', 'discrimination', 'residence'], esc: ['health', 'housing', 'welfare', 'injury']
   };
@@ -80,6 +81,7 @@
   var RULE = {
     work: ['minimum wage', 'wage', 'hours', 'working time', 'coverage', 'contract', 'rest'],
     forced: ['identity and travel documents', 'changing employer', 'recruitment fees', 'agency', 'recruiters', 'abuse'],
+    passport: ['identity and travel documents', 'changing employer'],
     women: ['abuse', 'maternity', 'domestic workers', 'departure without', 'exit without'],
     detention: ['route to long-term', 'changing employer'], 'return': ['return', 'redress at home'], esc: ['social', 'welfare', 'living arrangements'],
     discrim: ['coverage', 'freedom of association'], civil: ['freedom of association', 'family may accompany'], child: ['family may accompany']

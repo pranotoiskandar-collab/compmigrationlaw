@@ -2,6 +2,8 @@
    and the Get help page. Loaded before /assets/lang.js (same merge pattern as lang-support.js). */
 (function () {
   var A = {
+"Common problems: what to do": "Masalah yang sering terjadi: apa yang harus dilakukan",
+": someone keeps your passport, your wages are not paid, you want to go home, and more.": ": paspor anda ditahan orang lain, upah anda tidak dibayar, anda ingin pulang, dan lainnya.",
 ": a few questions, and what to do next.": ": beberapa pertanyaan, dan apa yang perlu dilakukan selanjutnya.",
 ": a one-page checklist for your country and your job, to print or keep on your phone.": ": daftar periksa satu halaman untuk negara dan pekerjaan anda, untuk dicetak atau disimpan di ponsel.",
 ": the main rules of the country where you will work.": ": aturan utama di negara tempat anda akan bekerja.",
