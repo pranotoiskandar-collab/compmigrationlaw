@@ -192,7 +192,7 @@ main.append(f"""<div class="gp cr">
 <h1 data-noi18n>{esc(SYL["title_en"])}</h1>
 <p class="cr-sub" lang="id" data-noi18n>{esc(SYL["title_id"])}</p>
 <p>{tr("A one-semester course on coding court decisions as a question of comparative law, built on IMR's open data. Free to teach, adapt and share.", "Mata kuliah satu semester tentang pengodean putusan pengadilan sebagai persoalan perbandingan hukum, yang dibangun di atas data terbuka IMR. Bebas diajarkan, diubah, dan dibagikan.")}</p>
-<p class="cr-by">{tr("Syllabus by", "Silabus oleh")} <span data-noi18n>{esc(SYL["author"])}</span>. {tr("Published by the Institute for Migrant Rights.", "Diterbitkan oleh Institute for Migrant Rights.")}</p>
+<p class="cr-by">{tr("Syllabus by", "Silabus oleh")} <span data-noi18n>{esc(SYL["author"])}.</span> <span>{tr("Published by the Institute for Migrant Rights.", "Diterbitkan oleh Institute for Migrant Rights.")}</span></p>
 <p><a class="gp-btn" href="files/coding-law-across-traditions-en.pdf" download>{tr("Download the syllabus (PDF, English)", "Unduh silabus (PDF, bahasa Inggris)")}</a></p>
 <p class="gp-note cr-draft">{tr("This is a draft. We are still collecting comments from colleagues, and the readings and exercises may change before the first semester it is taught.", "Ini masih draf. Kami masih mengumpulkan masukan dari rekan-rekan, dan bacaan serta latihannya masih dapat berubah sebelum mata kuliah ini pertama kali diajarkan.")} <a href="#comments">{tr("Send a comment", "Kirim masukan")}</a></p>
 </section>
@@ -236,7 +236,7 @@ for s in SESS:
     if s.get("part"):
         main.append(f'<div class="cr-part"><p>{tr(s["part"][0], s["part"][1])}</p></div>')
     main.append(f"""<section class="gp-sec cr-s" id="session-{n}" data-s="{n}">
-<p class="gp-num">{tr(f"Session {n}", f"Sesi {n}")} · {tr(s["weeks"][0], s["weeks"][1])}</p><h2>{esc(s["title_en"])}</h2>
+<p class="gp-num">{tr(f"Session {n} · {s['weeks'][0]}", f"Sesi {n} · {s['weeks'][1]}")}</p><h2>{esc(s["title_en"])}</h2>
 <p class="cr-gist">{esc(gist_en)}</p>
 <h3>{tr("Main reading", "Bacaan utama")}</h3>
 <ul class="cr-list cr-main">{reading_li(s["main"], "main", n, f"s{n}-r0")}</ul>
@@ -264,7 +264,7 @@ main.append(f"""<section class="gp-sec gp-noprint" id="comments"><p class="gp-nu
 <p>{tr("We would be glad to hear from anyone who teaches or studies this material: a reading that works better, an exercise that did not work, or a court whose decisions we are missing.", "Kami akan senang mendengar dari siapa pun yang mengajar atau mempelajari bahan ini: bacaan yang lebih cocok, latihan yang tidak berjalan baik, atau pengadilan yang putusannya belum ada dalam data kami.")}</p>
 <form name="course-comments" method="POST" action="/{SLUG}/thanks/" data-netlify="true" netlify-honeypot="website" class="cr-form">
 <input type="hidden" name="form-name" value="course-comments">
-<p hidden><label>Website <input name="website"></label></p>
+<p hidden><label data-noi18n>Website <input name="website"></label></p>
 <label>{tr("Session or part (optional)", "Sesi atau bagian (tidak wajib)")}<select name="session"><option value="">{tr("The whole course", "Seluruh mata kuliah")}</option>{"".join(f'<option value="{s["n"]}">{tr(f"Session {s['n']}", f"Sesi {s['n']}")}</option>' for s in SESS)}</select></label>
 <label>{tr("Your comment", "Masukan anda")}<textarea name="comment" required maxlength="5000" rows="6"></textarea></label>
 <label>{tr("Name (optional)", "Nama (tidak wajib)")}<input name="name" type="text" maxlength="120"></label>
@@ -335,6 +335,8 @@ DATA = {
 
 head = '\n<script src="/assets/lang-course.js" defer></script>'
 OUT.mkdir(parents=True, exist_ok=True)
+tr("Coding Law across Traditions: an open course · IMR", "Coding Law across Traditions: mata kuliah terbuka · IMR")
+tr("Coding Law across Traditions: an open course · Institute for Migrant Rights", "Coding Law across Traditions: mata kuliah terbuka · Institute for Migrant Rights")
 common.page(SLUG, "Coding Law across Traditions: an open course",
             "A draft open course on coding court decisions as a question of comparative law, with readings and exercises lecturers can adjust to their own country and legal tradition.",
             "\n".join(main), extra_head=CSS, ld_type="Course")
