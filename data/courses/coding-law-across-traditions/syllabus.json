@@ -1,0 +1,216 @@
+{
+ "title_en": "Coding Law across Traditions",
+ "title_id": "Mengodekan Hukum Lintas Tradisi",
+ "intro": [
+  [
+   "Comparative lawyers have argued for a long time about what it means to compare laws. In recent years many of them have also started to count. They read court decisions and statutes, give each one a set of codes, and compare the codes across countries. This course treats that practice as a question of jurisprudence, not only as a technique. To code a judgment, one has to decide what the court actually decided, which of its reasons mattered, and whether a word in one legal language means the same thing as a word in another. These are the old questions of comparative law, asked again in a more demanding form. We will work through them with the open materials of the Institute for Migrant Rights (IMR): more than 12,000 decisions on migrants’ rights from 126 jurisdictions, regional and UN bodies included, the codebook used to code them, and a dataset that scores the rules on domestic work in 44 countries.",
+   "Para ahli perbandingan hukum sudah lama berdebat tentang apa artinya membandingkan hukum. Dalam beberapa tahun terakhir, banyak di antara mereka juga mulai menghitung. Mereka membaca putusan pengadilan dan undang-undang, memberi setiap putusan atau undang-undang seperangkat kode, lalu membandingkan kode-kode itu antarnegara. Mata kuliah ini memandang praktik tersebut sebagai persoalan filsafat hukum (jurisprudence), bukan sekadar teknik. Untuk mengodekan (coding) sebuah putusan, kita harus menentukan apa yang sebenarnya diputus oleh pengadilan, alasan mana yang menentukan, dan apakah sebuah istilah dalam satu bahasa hukum bermakna sama dengan istilah dalam bahasa hukum lain. Inilah pertanyaan-pertanyaan lama perbandingan hukum, yang kini diajukan kembali dalam bentuk yang lebih menuntut. Kita akan membahasnya dengan bahan-bahan terbuka dari Institute for Migrant Rights (IMR). Bahan itu terdiri atas lebih dari 12.000 putusan tentang hak-hak kaum migran dari 126 yurisdiksi, yaitu wilayah kewenangan sebuah negara atau badan peradilan, termasuk badan-badan regional dan PBB; buku panduan pengodean (codebook) yang dipakai untuk mengodekan putusan-putusan itu; dan sebuah kumpulan data yang menilai aturan tentang pekerjaan rumah tangga di 44 negara."
+  ],
+  [
+   "The course has four parts. After a week of introduction, the second part looks at how coding works in other fields, in computer science, data science and statistics, where a code may be an instruction, a category or a measure. The third part turns to the history of law itself, in which codes and codification made law into ordered, written text long before anyone built a dataset. The fourth part brings coding back to law. Law today is everywhere, in statutes, regulations, contracts and the decisions of many courts, and no one can read all of it. Coding offers a way to compare across that much law. It is a partial way, because a code sees only what its categories let it see, so the course gives as much attention to what is left out as to what is found.",
+   "Mata kuliah ini terdiri atas empat bagian. Setelah satu minggu pengantar, bagian kedua melihat cara kerja pengodean di bidang lain, yaitu ilmu komputer, ilmu data, dan statistik. Di bidang-bidang itu, kode dapat berupa perintah, kategori, atau ukuran. Bagian ketiga beralih ke sejarah hukum itu sendiri. Jauh sebelum ada kumpulan data, kitab undang-undang dan kodifikasi sudah mengubah hukum menjadi teks tertulis yang tertata. Bagian keempat membawa pengodean kembali ke hukum. Saat ini hukum ada di mana-mana, dalam undang-undang, peraturan, kontrak, dan putusan banyak pengadilan, sehingga tidak ada orang yang dapat membaca semuanya. Pengodean menawarkan satu cara untuk membandingkan hukum sebanyak itu. Cara ini tidak utuh, karena sebuah kode hanya melihat apa yang diizinkan oleh kategorinya. Karena itu, mata kuliah ini memberi perhatian yang sama besar pada apa yang tertinggal seperti pada apa yang ditemukan."
+  ],
+  [
+   "Throughout, the course treats coding as an act of interpretation. When two careful coders read the same decision differently, the gap shows how a legal concept changes as it moves between places and languages. When a code does not fit, students write a short gloss on the codebook, in the way commentators in fiqh and in many other textual traditions have written commentary (sharh) on a book of law, so that the codebook grows as a tradition of its own. When coders settle a disagreement by giving reasons, they meet legal reasoning from the inside, much as judges do. Last, every exercise ends with what no category could hold, because that remainder is often where comparison begins.",
+   "Sepanjang mata kuliah, pengodean dipandang sebagai tindakan menafsirkan. Saat dua pengode yang cermat membaca putusan yang sama secara berbeda, selisih itu memperlihatkan bagaimana sebuah konsep hukum berubah ketika berpindah antartempat dan antarbahasa. Saat sebuah kode tidak cocok, mahasiswa menulis catatan singkat (gloss) pada codebook, seperti para pensyarah dalam fikih dan dalam banyak tradisi teks lain menulis syarah atas sebuah kitab hukum, sehingga codebook tumbuh menjadi tradisi tersendiri. Saat para pengode menyelesaikan perbedaan pendapat dengan memberi alasan, mereka mengalami penalaran hukum dari dalam, seperti yang dilakukan hakim. Terakhir, setiap latihan diakhiri dengan apa yang tidak dapat ditampung oleh kategori mana pun, karena sisa itulah yang sering kali menjadi titik awal perbandingan."
+  ],
+  [
+   "The course is written for students at an Indonesian law school, either in the final year of the S1 programme or in an S2 programme with an interest in research. It follows the Indonesian academic calendar, in which a semester runs for about four months. The course is divided into 7 sessions. The first session takes one week. Each of the other six takes two weeks: the first week is a seminar on the readings, and the second is a coding exercise, in which students apply what they have read to real decisions, most of them from the Mahkamah Konstitusi and the Mahkamah Agung. The fourteenth week is set aside for presentations of the final papers, and two weeks remain for the examination periods. Every session starts from one key argument made in the main reading, with a few supporting readings that place it in context. No background in statistics or programming is expected. A spreadsheet is enough.",
+   "Mata kuliah ini disusun untuk mahasiswa fakultas hukum di Indonesia, baik yang berada di tahun terakhir program S1 maupun mahasiswa program S2 yang berminat pada penelitian. Mata kuliah ini mengikuti kalender akademik Indonesia, yang satu semesternya berlangsung sekitar empat bulan. Perkuliahan dibagi menjadi 7 sesi. Sesi pertama berlangsung satu minggu. Enam sesi lainnya masing-masing berlangsung dua minggu: minggu pertama adalah seminar tentang bacaan, dan minggu kedua adalah latihan pengodean. Di situ mahasiswa menerapkan apa yang mereka baca pada putusan-putusan nyata, sebagian besar dari Mahkamah Konstitusi dan Mahkamah Agung. Minggu keempat belas disediakan untuk presentasi makalah akhir, dan masih tersisa dua minggu untuk masa ujian. Setiap sesi berangkat dari satu argumen pokok dalam bacaan utama, ditemani beberapa bacaan pendukung yang menempatkan argumen itu dalam konteksnya. Mahasiswa tidak perlu berlatar belakang statistik atau pemrograman. Lembar kerja elektronik (spreadsheet) sudah cukup."
+  ],
+  [
+   "Students keep a short coding log through the semester, noting each choice they make and the reason for it, and adding a gloss wherever a code did not fit. The final assignment is a research paper of about 6,000 words, in which each student codes a small set of decisions of their own choosing, checks the codes with a classmate, and reflects on what the codes leave out. The decisions concern real people, many of them women in domestic work, and others working on fishing boats and farms. We use only what is already public, write about the people in these cases with the same care we would want for ourselves, and do not contact anyone involved.",
+   "Sepanjang semester, mahasiswa menulis catatan pengodean singkat yang merekam setiap pilihan yang mereka ambil beserta alasannya, ditambah catatan (gloss) di setiap tempat ketika sebuah kode tidak cocok. Tugas akhirnya adalah sebuah makalah penelitian sekitar 6.000 kata. Dalam makalah itu, setiap mahasiswa mengodekan sejumlah kecil putusan pilihannya sendiri, memeriksa kode-kodenya bersama seorang teman sekelas, dan merenungkan apa yang luput dari kode-kode tersebut. Putusan-putusan ini menyangkut orang-orang nyata. Banyak di antara mereka adalah perempuan yang bekerja sebagai pekerja rumah tangga, dan sebagian lain bekerja di kapal penangkap ikan dan di lahan pertanian. Kita hanya memakai bahan yang sudah terbuka untuk umum, menulis tentang orang-orang dalam perkara ini dengan kehati-hatian yang sama seperti yang kita harapkan bagi diri sendiri, dan tidak menghubungi siapa pun yang terlibat."
+  ],
+  [
+   "Although the examples come from Indonesia, the course can be taught elsewhere with few changes. The IMR codebook is written in English, and the data already hold decisions from courts in many regions. A law school in another country can keep the readings and the structure and replace the Indonesian decisions in each coding exercise with decisions from its own courts, or from a country whose workers its students know well.",
+   "Meskipun contoh-contohnya diambil dari Indonesia, mata kuliah ini dapat diajarkan di tempat lain dengan sedikit perubahan. Codebook IMR ditulis dalam bahasa Inggris, dan datanya sudah memuat putusan dari pengadilan di berbagai kawasan. Fakultas hukum di negara lain dapat tetap memakai bacaan dan susunan perkuliahan ini, lalu mengganti putusan-putusan Indonesia dalam setiap latihan pengodean dengan putusan dari pengadilannya sendiri, atau dari negara yang pekerjanya sudah dikenal baik oleh mahasiswanya."
+  ]
+ ],
+ "sessions": [
+  {
+   "n": 1,
+   "dec": "one",
+   "title_en": "On Turning a Judgment into Data",
+   "title_id": "Tentang Mengubah Putusan Menjadi Data",
+   "gist_en": "In this first week we ask what happens when a court decision becomes a row in a table. With Hall and Wright’s piece to set the tone, we look at how lawyers have used content analysis of judicial opinions, and when it tells us more than ordinary case reading. Epstein and Martin explain the basic idea of measurement. Mackenzie, McDowell and Pittaway remind us that research about migrants and refugees carries duties to the people it describes, a point we will return to throughout the semester.",
+   "gist_id": "Pada minggu pertama ini kita bertanya apa yang terjadi ketika sebuah putusan pengadilan berubah menjadi satu baris dalam tabel. Tulisan Hall dan Wright membuka pembahasan. Dari tulisan itu kita melihat bagaimana para ahli hukum memakai analisis isi (content analysis) atas putusan pengadilan, dan kapan cara ini memberi lebih banyak daripada membaca perkara seperti biasa. Epstein dan Martin menjelaskan gagasan dasar tentang pengukuran. Mackenzie, McDowell, dan Pittaway mengingatkan kita bahwa penelitian tentang kaum migran dan pengungsi membawa kewajiban terhadap orang-orang yang ditelitinya. Kita akan kembali pada kewajiban ini sepanjang semester.",
+   "main": "Mark A. Hall & Ronald F. Wright, “Systematic Content Analysis of Judicial Opinions,” (2008) 96:1 California Law Review 63.",
+   "supporting": [
+    "Lee Epstein & Andrew D. Martin, An Introduction to Empirical Legal Research (Oxford University Press, 2014), ch 3, 41-62.",
+    "Catriona Mackenzie, Christopher McDowell & Eileen Pittaway, “Beyond ‘Do No Harm’: The Challenge of Constructing Ethical Relationships in Refugee Research,” (2007) 20:2 Journal of Refugee Studies 299."
+   ],
+   "ex_en": "Students read one decision of the Mahkamah Konstitusi on migrant workers (IMR record mk-050-2013) and write down, in their own words, the facts, the question, the answer and the reasons. They then compare their notes with the IMR record for the same decision and list what the record keeps and what it leaves out. Last, they write a few lines on something in the decision that neither their notes nor the record could hold.",
+   "ex_id": "Mahasiswa membaca satu putusan Mahkamah Konstitusi tentang pekerja migran (catatan IMR mk-050-2013), lalu menuliskan dengan kata-kata mereka sendiri fakta, pertanyaan hukum, jawaban, dan alasan-alasannya. Setelah itu, mereka membandingkan catatan mereka dengan catatan IMR untuk putusan yang sama, lalu mendaftar apa yang dipertahankan dan apa yang dihilangkan oleh catatan IMR. Terakhir, mereka menulis beberapa baris tentang sesuatu dalam putusan itu yang tidak tertampung, baik oleh catatan mereka maupun oleh catatan IMR.",
+   "links": {},
+   "weeks": [
+    "Week 1",
+    "Minggu 1"
+   ],
+   "part": [
+    "Part One: Introduction",
+    "Bagian Satu: Pengantar"
+   ]
+  },
+  {
+   "n": 2,
+   "dec": "branch",
+   "title_en": "On Codes in Other Fields",
+   "title_id": "Tentang Kode di Bidang Lain",
+   "gist_en": "Lawyers are not the only people who code. In computer science a code is an instruction that a machine follows exactly as written, with no room for interpretation. In statistics and data science a code is a value given to a case so that it can be counted, and the categories must be clear, cover every case and not overlap. In qualitative research a code is a label that a reader attaches to a passage, closer to a note in the margin. With Bowker and Star’s introduction to set the tone, we look at classification as a human practice that runs through all these fields. Lessig shows how computer code can work as law, Saldaña explains coding in qualitative research, and Adcock and Collier set out what it means for a measure to be valid. We then read the part of the IMR codebook that assigns each decision to a branch, a rule that was changed in version 1.4, and ask which of these styles of reasoning it follows.",
+   "gist_id": "Ahli hukum bukan satu-satunya orang yang mengodekan. Dalam ilmu komputer, kode adalah perintah yang dijalankan mesin persis seperti tertulis, tanpa ruang untuk menafsirkan. Dalam statistik dan ilmu data, kode adalah nilai yang diberikan pada sebuah kasus agar kasus itu dapat dihitung. Kategorinya harus jelas, mencakup semua kasus, dan tidak saling tumpang-tindih. Dalam penelitian kualitatif, kode adalah label yang dilekatkan pembaca pada sebuah bagian teks, lebih mirip catatan di pinggir halaman. Pengantar Bowker dan Star membuka pembahasan. Dari tulisan itu kita melihat klasifikasi sebagai kebiasaan manusia yang hadir di semua bidang ini. Lessig menunjukkan bagaimana kode komputer dapat bekerja seperti hukum, Saldaña menjelaskan pengodean dalam penelitian kualitatif, dan Adcock serta Collier menguraikan apa artinya sebuah ukuran itu sahih (valid). Setelah itu, kita membaca bagian codebook IMR yang menempatkan setiap putusan dalam sebuah cabang (branch). Aturan ini diubah pada versi 1.4. Kita bertanya gaya penalaran mana yang diikutinya.",
+   "main": "Geoffrey C. Bowker & Susan Leigh Star, “Introduction: To Classify Is Human,” in Sorting Things Out: Classification and Its Consequences (MIT Press, 1999), 1-32.",
+   "supporting": [
+    "Geoffrey C. Bowker & Susan Leigh Star, Sorting Things Out: Classification and Its Consequences (MIT Press, 1999), ch 1, 33-50.",
+    "Lawrence Lessig, Code: Version 2.0 (Basic Books, 2006), ch 1, “Code Is Law”.",
+    "Johnny Saldaña, The Coding Manual for Qualitative Researchers (4th ed., SAGE, 2021), ch 1, “An Introduction to Codes and Coding”.",
+    "Robert Adcock & David Collier, “Measurement Validity: A Shared Standard for Qualitative and Quantitative Research,” (2001) 95:3 American Political Science Review 529.",
+    "Institute for Migrant Rights, IMR Codebook, version 1.4 (2026), sections 4.5 and 8, https://theimr.org/codebook/."
+   ],
+   "ex_en": "Students first write the branch rule in section 4.5 of the IMR codebook as a short set of if-then steps, the way a programmer would write it for a computer. They then use their steps to code the branch for ten Indonesian decisions, and code the same decisions again as the rule before version 1.4 would have, using the notes in section 8. They discuss which decisions move, where their steps still needed a judgment that no instruction could give, and what that says about the category itself. Where a decision fits neither rule well, students write a short gloss for the codebook, as a commentator would, explaining why and suggesting how section 4.5 might read.",
+   "ex_id": "Mahasiswa lebih dulu menuliskan aturan cabang dalam bagian 4.5 codebook IMR sebagai serangkaian langkah jika-maka, seperti seorang pemrogram menulis perintah untuk komputer. Lalu mereka memakai langkah-langkah itu untuk mengodekan cabang sepuluh putusan Indonesia, dan mengodekan ulang putusan yang sama menurut aturan sebelum versi 1.4, dengan bantuan catatan dalam bagian 8. Mereka membahas putusan mana yang berpindah kategori, di mana langkah-langkah mereka masih memerlukan pertimbangan yang tidak dapat diberikan oleh perintah apa pun, dan apa artinya bagi kategori itu sendiri. Bila sebuah putusan tidak cocok dengan aturan mana pun, mahasiswa menulis catatan singkat untuk codebook, seperti seorang pensyarah, yang menjelaskan alasannya dan mengusulkan rumusan baru bagi bagian 4.5.",
+   "links": {},
+   "weeks": [
+    "Weeks 2-3",
+    "Minggu 2-3"
+   ],
+   "part": [
+    "Part Two: Coding in Other Fields",
+    "Bagian Dua: Pengodean di Bidang Lain"
+   ]
+  },
+  {
+   "n": 3,
+   "dec": "agree",
+   "title_en": "On Agreement between Readers, Human and Machine",
+   "title_id": "Tentang Kesepakatan antara Pembaca, Manusia dan Mesin",
+   "gist_en": "If two careful readers code the same decision differently, which of them is right, and what changes when one of the readers is a machine? With Krippendorff to set the tone, we look at why agreement between coders matters and how it is measured. Cohen’s short article introduced kappa, the measure most often used today, which allows for the agreement two coders would reach by chance. Grimmer and Stewart set out the promise and the limits of treating text as data, and Medvedeva, Vols and Wieling report an attempt to predict the decisions of a human rights court from the text of its judgments. Section 6 of the IMR codebook describes how a sample of the IMR data is coded a second time by a different reader. We compare three kinds of agreement: between two people, between two machines, and between a person and a machine. We read disagreement as evidence of how a legal concept shifts between readers, and we settle it the way courts settle meaning, by giving reasons.",
+   "gist_id": "Kalau dua pembaca yang sama-sama cermat mengodekan putusan yang sama secara berbeda, siapa yang benar? Dan apa yang berubah jika salah satu pembacanya adalah mesin? Tulisan Krippendorff membuka pembahasan. Dari tulisan itu kita melihat mengapa kesepakatan antarpengode penting dan bagaimana kesepakatan itu diukur. Artikel pendek Cohen memperkenalkan kappa, ukuran yang paling sering dipakai saat ini, yang memperhitungkan kesepakatan yang dapat terjadi secara kebetulan. Grimmer dan Stewart menguraikan harapan dan batas-batas memperlakukan teks sebagai data, sedangkan Medvedeva, Vols, dan Wieling melaporkan sebuah upaya meramalkan putusan sebuah pengadilan hak asasi manusia dari teks putusan-putusannya. Bagian 6 codebook IMR menjelaskan bagaimana sebagian data IMR dikodekan untuk kedua kalinya oleh pembaca lain. Kita membandingkan tiga jenis kesepakatan: antara dua orang, antara dua mesin, dan antara orang dan mesin. Kita membaca perbedaan pendapat sebagai bukti bagaimana sebuah konsep hukum bergeser antarpembaca, lalu menyelesaikannya seperti pengadilan menetapkan makna, yaitu dengan memberi alasan.",
+   "main": "Klaus Krippendorff, Content Analysis: An Introduction to Its Methodology (4th ed., SAGE, 2018), ch 12.",
+   "supporting": [
+    "Jacob Cohen, “A Coefficient of Agreement for Nominal Scales,” (1960) 20:1 Educational and Psychological Measurement 37.",
+    "Lee Epstein & Andrew D. Martin, An Introduction to Empirical Legal Research (Oxford University Press, 2014), ch 5, 95-118.",
+    "Justin Grimmer & Brandon M. Stewart, “Text as Data: The Promise and Pitfalls of Automatic Content Analysis Methods for Political Texts,” (2013) 21:3 Political Analysis 267.",
+    "Masha Medvedeva, Michel Vols & Martijn Wieling, “Using Machine Learning to Predict Decisions of the European Court of Human Rights,” (2020) 28:2 Artificial Intelligence and Law 237.",
+    "Institute for Migrant Rights, IMR Codebook, version 1.4 (2026), section 6, https://theimr.org/codebook/."
+   ],
+   "ex_en": "In pairs, students code the same eight Indonesian decisions without consulting each other, recording the outcome, the stage and two argument codes for each. They then give the same decisions and the same codebook instructions to two AI tools, and also code three decisions from IMR’s AI pilot set; IMR’s notes on the pilot are public at https://theimr.org/ai-use/. In a spreadsheet they work out Cohen’s kappa for each pairing: human against human, machine against machine, and human against machine. They talk through where each pair differed and compare all the codes with the IMR record. A disagreement is treated as a finding about the codebook, not as a mistake. For each disagreement they cannot settle, the pair writes a short reasoned ruling, as a court would, on which code should stand and why.",
+   "ex_id": "Secara berpasangan, mahasiswa mengodekan delapan putusan Indonesia yang sama tanpa saling berdiskusi. Untuk setiap putusan, mereka mencatat hasil, tahap, dan dua kode argumen. Lalu mereka memberikan putusan yang sama, beserta petunjuk dari codebook, kepada dua alat AI, dan juga mengodekan tiga putusan dari kumpulan uji coba AI IMR. Catatan IMR tentang uji coba itu terbuka untuk umum di https://theimr.org/ai-use/. Dalam lembar kerja, mereka menghitung kappa Cohen untuk setiap pasangan: manusia dengan manusia, mesin dengan mesin, serta manusia dengan mesin. Mereka membahas di mana setiap pasangan berbeda, lalu membandingkan semua kode itu dengan catatan IMR. Perbedaan dianggap sebagai temuan tentang codebook, bukan kesalahan. Untuk setiap perbedaan yang tidak dapat mereka selesaikan, pasangan itu menulis putusan singkat yang beralasan, seperti pengadilan, tentang kode mana yang dipertahankan dan mengapa.",
+   "links": {},
+   "weeks": [
+    "Weeks 4-5",
+    "Minggu 4-5"
+   ]
+  },
+  {
+   "n": 4,
+   "dec": "wonlost",
+   "title_en": "On Codes and Codification",
+   "title_id": "Tentang Kode dan Kodifikasi",
+   "gist_en": "Lawyers and programmers share a word. The code that governs a field of law and the code a researcher gives to a court decision both go back to the Latin codex, the bound book that, unlike the scroll, could be opened at any page (Kischel 2019, 445). That is why the great statute books are called codes, from the French Code civil of 1804 to the Burgerlijk Wetboek that the Dutch brought to the Indies, still applied in Indonesia as the KUHPerdata. In Indonesian a code is a kitab, a book of law. With Kischel’s chapter on the civil law to set the tone, we read codification as a desire: the desire to state the law in statutes “organized as systematically as possible” (375). Locke held that a legislature must rule “by promulgated standing laws” and not by “extemporary arbitrary decrees” (§ 136), and he had a hand in drafting the Fundamental Constitutions of Carolina for an English colony. Bentham, who coined the word “codification”, began with an attack on Blackstone. Blackstone’s Commentaries on the Laws of England (1765-69) presented the common law as the settled wisdom of the judges, found in custom and precedent. In A Fragment on Government (1776) Bentham answered that such law could not be known in advance. Judges made it after the event, he later wrote, much as a man trains his dog by punishing it for something it had no way of knowing was forbidden. His remedy was a written code, open to anyone who could read, and he offered to write one for any nation that would take it. Both drafted laws for places far from home, and the written codes and constitutions that followed around the world share their belief that law is best written down, ordered and open to anyone who can read. Lev shows what happened when that belief reached the Indies. Coding court decisions carries the same desire one step further, which is why coding sits close to the heart of the modern idea of law.",
+   "gist_id": "Ahli hukum dan pemrogram komputer memakai kata yang sama. Kode yang mengatur satu bidang hukum dan kode yang diberikan peneliti pada sebuah putusan pengadilan sama-sama berasal dari kata Latin codex, yaitu buku berjilid yang, tidak seperti gulungan, dapat dibuka di halaman mana saja (Kischel 2019, 445). Itulah sebabnya kitab-kitab besar undang-undang disebut kode, dari Code civil Prancis tahun 1804 sampai Burgerlijk Wetboek yang dibawa Belanda ke Hindia Belanda dan sampai kini masih diterapkan di Indonesia sebagai KUHPerdata. Dalam bahasa Indonesia, kode adalah kitab, sebuah buku hukum. Bab Kischel tentang tradisi hukum Eropa Kontinental (civil law) membuka pembahasan. Bersama Kischel, kita membaca kodifikasi sebagai sebuah keinginan, yaitu keinginan menyatakan hukum dalam undang-undang yang disusun “sesistematis mungkin” (375). Locke berpendapat bahwa badan pembuat undang-undang harus memerintah “dengan undang-undang tetap yang diumumkan” (promulgated standing laws), bukan dengan “keputusan sewenang-wenang yang dibuat seketika” (extemporary arbitrary decrees) (§ 136). Ia juga ikut menyusun Fundamental Constitutions of Carolina untuk sebuah koloni Inggris. Bentham, yang menciptakan kata “kodifikasi” (codification), yaitu penyusunan hukum ke dalam kitab undang-undang, memulai pemikirannya dengan menyerang Blackstone. Dalam Commentaries on the Laws of England (1765-69), Blackstone menggambarkan common law, yaitu hukum yang tumbuh dari putusan hakim, sebagai kearifan para hakim yang sudah mapan dan bersumber dari kebiasaan serta preseden. Dalam A Fragment on Government (1776), Bentham menjawab bahwa hukum semacam itu tidak dapat diketahui sebelumnya. Belakangan ia menulis bahwa hakim membuat hukum itu setelah perbuatan terjadi, seperti orang melatih anjingnya dengan memukulnya karena sesuatu yang tidak mungkin diketahui si anjing sebagai larangan. Jalan keluarnya adalah kitab undang-undang tertulis yang terbuka bagi siapa pun yang dapat membaca, dan ia menawarkan diri menulis kitab semacam itu bagi bangsa mana pun yang mau menerimanya. Keduanya menyusun hukum untuk tempat-tempat yang jauh dari negerinya sendiri, dan kitab undang-undang serta konstitusi tertulis yang kemudian lahir di berbagai penjuru dunia mewarisi keyakinan mereka: hukum paling baik bila dituliskan, ditata, dan terbuka bagi siapa pun yang dapat membaca. Lev menunjukkan apa yang terjadi ketika keyakinan itu sampai di Hindia Belanda. Pengodean putusan pengadilan membawa keinginan yang sama selangkah lebih jauh. Itulah sebabnya pengodean berada dekat dengan jantung gagasan hukum modern.",
+   "main": "Uwe Kischel, Comparative Law, translated by Andrew Hammel (Oxford University Press, 2019), ch 6, 374-385 and 444-456.",
+   "supporting": [
+    "John Locke, Second Treatise of Government (1690), ch XI, “Of the Extent of the Legislative Power”, §§ 134-142.",
+    "Jeremy Bentham, A Fragment on Government (1776), preface, read with William Blackstone, Commentaries on the Laws of England, vol 1 (1765), introduction, section 3, “Of the Laws of England”.",
+    "Jeremy Bentham, “Codification Proposal, Addressed to All Nations Professing Liberal Opinions” (1822), in Philip Schofield & Jonathan Harris (eds.), ‘Legislator of the World’: Writings on Codification, Law, and Education (Clarendon Press, 1998).",
+    "Daniel S. Lev, “Colonial Law and the Genesis of the Indonesian State,” (1985) 40 Indonesia 57."
+   ],
+   "ex_en": "Students write a short code of their own, in the form of one or two articles of a statute, that tells a reader when a decision should be coded as won by the migrant side. They apply their articles to six decisions of the Mahkamah Konstitusi, three that the applicants won (mk-083-2019, mk-020-2020, mk-127-2023) and three that they lost (mk-005-2013, mk-061-2015, mk-012-2016), reading the amar putusan alone. They note where their articles needed a gloss, for example for a result such as konstitusional bersyarat, and then compare their articles with the definition of outcome in the IMR codebook.",
+   "ex_id": "Mahasiswa menulis kode mereka sendiri dalam bentuk satu atau dua pasal undang-undang, yang memberi tahu pembaca kapan sebuah putusan dikodekan sebagai dimenangkan pihak migran. Mereka menerapkan pasal-pasal itu pada enam putusan Mahkamah Konstitusi, tiga yang dimenangkan pemohon (mk-083-2019, mk-020-2020, mk-127-2023) dan tiga yang pemohonnya kalah (mk-005-2013, mk-061-2015, mk-012-2016), hanya berdasarkan amar putusannya. Mereka mencatat di mana pasal-pasal itu memerlukan catatan (gloss), misalnya untuk putusan konstitusional bersyarat, lalu membandingkannya dengan definisi hasil putusan (outcome) dalam codebook IMR.",
+   "links": {},
+   "weeks": [
+    "Weeks 6-7",
+    "Minggu 6-7"
+   ],
+   "part": [
+    "Part Three: Codes and Codification",
+    "Bagian Tiga: Kode dan Kodifikasi"
+   ]
+  },
+  {
+   "n": 5,
+   "dec": "travel",
+   "title_en": "On Codes That Travel",
+   "title_id": "Tentang Kode yang Berpindah",
+   "gist_en": "Codes travel. The Code civil went to the Netherlands, and from there to the Indies, and it changed at each border. Before we code anything across countries, we need to ask whether the things we put side by side can really be compared. Geertz’s essay sets the tone: law, for him, is one way of imagining the real, and each legal tradition imagines it in its own way. Michaels examines the functional method, the most common answer to the problem, and its limits. Legrand doubts that legal rules can travel at all, while Ewald argues that we must first understand how lawyers in another system think. Hirschl asks how comparative scholars should choose the cases they study. Iskandar’s article brings the question home, showing how a constitutional concept changes as it moves between English and Indonesian.",
+   "gist_id": "Kode berpindah tempat. Code civil dibawa ke Belanda, lalu dari sana ke Hindia Belanda, dan berubah di setiap perbatasan. Sebelum mengodekan apa pun lintas negara, kita perlu bertanya apakah hal-hal yang kita jajarkan memang dapat dibandingkan. Esai Geertz membuka pembahasan. Bagi Geertz, hukum adalah salah satu cara membayangkan kenyataan, dan setiap tradisi hukum membayangkannya dengan caranya sendiri. Michaels menelaah metode fungsional, jawaban yang paling umum atas persoalan ini, beserta batas-batasnya. Legrand meragukan bahwa aturan hukum dapat berpindah dari satu tempat ke tempat lain, sedangkan Ewald berpendapat bahwa kita harus lebih dulu memahami cara berpikir para ahli hukum dalam sistem lain. Hirschl bertanya bagaimana peneliti perbandingan hukum sebaiknya memilih perkara yang mereka teliti. Artikel Iskandar membawa pertanyaan ini ke dalam konteks kita. Artikel itu menunjukkan bagaimana sebuah konsep ketatanegaraan berubah ketika berpindah antara bahasa Inggris dan bahasa Indonesia.",
+   "main": "Clifford Geertz, “Local Knowledge: Fact and Law in Comparative Perspective,” in Local Knowledge: Further Essays in Interpretive Anthropology (Basic Books, 1983), 167-234.",
+   "supporting": [
+    "Ralf Michaels, “The Functional Method of Comparative Law,” in Mathias Reimann & Reinhard Zimmermann (eds.), The Oxford Handbook of Comparative Law (Oxford University Press, 2006), 339-382.",
+    "Pierre Legrand, “The Impossibility of ‘Legal Transplants’,” (1997) 4:2 Maastricht Journal of European and Comparative Law 111.",
+    "William Ewald, “Comparative Jurisprudence (I): What Was It Like to Try a Rat?,” (1995) 143:6 University of Pennsylvania Law Review 1889.",
+    "Ran Hirschl, Comparative Matters: The Renaissance of Comparative Constitutional Law (Oxford University Press, 2014), ch 6.",
+    "Pranoto Iskandar, “Mistranslating Constitutional Law? Hukum Tata Negara, A Case for Doing Conceptual Analysis in the Vernacular,” (2026) 24:3 International Journal of Constitutional Law 919, https://doi.org/10.1093/icon/moag072; free version at SSRN."
+   ],
+   "ex_en": "Students choose three decisions from another country’s courts in the IMR data on a question that the Mahkamah Konstitusi has also decided, such as the recruitment or protection of migrant workers, and code the outcome and the main argument of each. They then ask whether the same codes mean the same thing in both places, how each court expresses its result in its own legal language, and what the English summary in the IMR record leaves out.",
+   "ex_id": "Mahasiswa memilih tiga putusan pengadilan negara lain dari data IMR tentang persoalan yang juga pernah diputus Mahkamah Konstitusi, misalnya perekrutan atau pelindungan pekerja migran, lalu mengodekan hasil dan argumen pokok setiap putusan. Setelah itu, mereka bertanya apakah kode yang sama bermakna sama di kedua tempat, bagaimana setiap pengadilan merumuskan hasil putusannya dalam bahasa hukumnya sendiri, dan apa yang luput dari ringkasan berbahasa Inggris dalam catatan IMR.",
+   "links": {
+    "Pranoto Iskandar, “Mistranslating Constitutional Law? Hukum Tata Negara, A Case for Doing Conceptual Analysis in the Vernacular,” (2026) 24:3 International Journal of Constitutional Law 919, https://doi.org/10.1093/icon/moag072; free version at SSRN.": [
+     [
+      "Published version",
+      "Versi terbit",
+      "https://doi.org/10.1093/icon/moag072"
+     ],
+     [
+      "Free version at SSRN",
+      "Versi gratis di SSRN",
+      "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5397079"
+     ]
+    ]
+   },
+   "weeks": [
+    "Weeks 8-9",
+    "Minggu 8-9"
+   ]
+  },
+  {
+   "n": 6,
+   "dec": "reasons",
+   "title_en": "On Coding Reasons",
+   "title_id": "Tentang Mengodekan Alasan",
+   "gist_en": "Outcomes are the easier part; reasons are harder. With Farnsworth’s toolkit to set the tone, we look at a handful of recurring patterns in legal reasoning, such as judging a rule by the incentives it creates, choosing between rules and standards, and asking which baseline a court takes for granted. The IMR codebook borrows several of these patterns as codes for how courts reason. Riles then asks what comparative law gains and loses when it becomes a matter of collecting and sorting information. Rosen shows how law sorts people and conduct in ways that make sense within a particular culture. We also ask what the reasoning codes cannot hold, such as an appeal to faith, to custom or to a sense of what is fair.",
+   "gist_id": "Hasil putusan adalah bagian yang lebih mudah, sedangkan alasannya lebih sulit. Perangkat analisis Farnsworth membuka pembahasan. Dengan perangkat itu kita melihat beberapa pola penalaran hukum yang sering muncul, misalnya menilai sebuah aturan dari dorongan yang ditimbulkannya bagi orang untuk bertindak, memilih antara aturan yang tegas dan standar yang lentur, serta bertanya titik pijak (baseline) mana yang diterima begitu saja oleh pengadilan. Codebook IMR meminjam beberapa pola ini sebagai kode untuk cara pengadilan bernalar. Riles kemudian bertanya apa yang diperoleh dan apa yang hilang dari perbandingan hukum ketika perbandingan hukum menjadi urusan mengumpulkan dan memilah informasi. Rosen menunjukkan bagaimana hukum memilah orang dan perbuatan dengan cara yang masuk akal di dalam sebuah budaya tertentu. Kita juga bertanya apa yang tidak dapat ditampung oleh kode-kode penalaran, misalnya seruan kepada iman, adat, atau rasa keadilan.",
+   "main": "Ward Farnsworth, The Legal Analyst: A Toolkit for Thinking about the Law (University of Chicago Press, 2007), chs 1, 5, 17 and 21.",
+   "supporting": [
+    "Annelise Riles, “Wigmore’s Treasure Box: Comparative Law in the Era of Information,” (1999) 40:1 Harvard International Law Journal 221.",
+    "Lawrence Rosen, Law as Culture: An Invitation (Princeton University Press, 2006), ch 1, 14-67.",
+    "Institute for Migrant Rights, IMR Codebook, version 1.4 (2026), sections 4.12 and 4.13, https://theimr.org/codebook/."
+   ],
+   "ex_en": "Students follow one argument, the freedom of migrant workers to move and to change employers, through decisions from several courts: Israel (kav-laoved-2006), Korea (kr-eps-2011 and kr-eps-2021), Hong Kong (lubiano-2020) and Kuwait (kw-dw-contract-2021), together with the two Indonesian decisions on exit bans (mk-040-2011 and mk-064-2011). Using IMR’s English summaries where a judgment is in another language, they code the arguments and reasoning tools in each decision and discuss why a similar argument succeeded before some courts and not others. They also note any reasoning that no code in the IMR list could hold.",
+   "ex_id": "Mahasiswa mengikuti satu argumen, yaitu kebebasan pekerja migran untuk berpindah dan berganti majikan, melalui putusan-putusan dari beberapa pengadilan: Israel (kav-laoved-2006), Korea (kr-eps-2011 dan kr-eps-2021), Hong Kong (lubiano-2020), dan Kuwait (kw-dw-contract-2021), ditambah dua putusan Indonesia tentang larangan bepergian ke luar negeri (mk-040-2011 dan mk-064-2011). Untuk putusan yang ditulis dalam bahasa lain, mereka memakai ringkasan IMR dalam bahasa Inggris. Mereka mengodekan argumen dan alat penalaran dalam setiap putusan, lalu membahas mengapa argumen yang serupa diterima oleh sebagian pengadilan tetapi ditolak oleh pengadilan lain. Mereka juga mencatat penalaran yang tidak dapat ditampung oleh kode mana pun dalam daftar IMR.",
+   "links": {},
+   "weeks": [
+    "Weeks 10-11",
+    "Minggu 10-11"
+   ],
+   "part": [
+    "Part Four: Back to Law, Partially",
+    "Bagian Empat: Kembali ke Hukum, Meski Tidak Utuh"
+   ]
+  },
+  {
+   "n": 7,
+   "dec": "dw",
+   "title_en": "On Counting Law, and What Coding Can Do",
+   "title_id": "Tentang Menghitung Hukum, dan Apa yang Dapat Dilakukan Pengodean",
+   "gist_en": "Once law is turned into numbers, the numbers begin to travel on their own, into rankings, reports and policy. With Merry’s opening chapter to set the tone, we ask what quantification makes visible and what it hides, especially for people whose work is already hard to see. Davis, Kingsbury and Merry describe indicators as a way of governing. Siems makes a careful case for numerical comparative law, and Spamann sets out what large-sample research designs can and cannot show. Bonilla reminds us whose legal knowledge has been treated as worth studying, a question that returns whenever we decide which courts’ decisions go into a dataset. We end the course where it began. Law today is everywhere, in statutes, regulations, contracts and the decisions of courts in every country, and no one can read all of it. Coding offers a way to compare across that much law. It is a partial way, because it sees only what its categories let it see. Used with care, though, it lets us notice patterns that no single reading could show, and it keeps a record of what it leaves out.",
+   "gist_id": "Begitu hukum diubah menjadi angka, angka-angka itu mulai bergerak sendiri, masuk ke dalam peringkat, laporan, dan kebijakan. Bab pembuka Merry membuka pembahasan. Dari bab itu kita bertanya apa yang menjadi tampak dan apa yang tersembunyi ketika sesuatu diubah menjadi angka, terutama bagi orang-orang yang pekerjaannya memang sudah sulit dilihat. Davis, Kingsbury, dan Merry menggambarkan indikator sebagai salah satu cara memerintah. Siems mengajukan pembelaan yang hati-hati bagi perbandingan hukum dengan angka, dan Spamann menguraikan apa yang dapat dan tidak dapat ditunjukkan oleh rancangan penelitian dengan sampel besar. Bonilla mengingatkan kita tentang pengetahuan hukum siapa yang selama ini dianggap layak dipelajari. Pertanyaan itu muncul kembali setiap kali kita memutuskan putusan pengadilan mana yang dimasukkan ke dalam kumpulan data. Kita menutup mata kuliah di tempat kita memulainya. Saat ini hukum ada di mana-mana, dalam undang-undang, peraturan, kontrak, dan putusan pengadilan di setiap negara, dan tidak ada orang yang dapat membaca semuanya. Pengodean menawarkan satu cara untuk membandingkan hukum sebanyak itu. Cara ini tidak utuh, karena hanya melihat apa yang diizinkan oleh kategorinya. Namun, bila dipakai dengan hati-hati, pengodean membantu kita melihat pola yang tidak tampak dari satu bacaan saja, sekaligus mencatat apa yang ditinggalkannya.",
+   "main": "Sally Engle Merry, The Seductions of Quantification: Measuring Human Rights, Gender Violence, and Sex Trafficking (University of Chicago Press, 2016), ch 1.",
+   "supporting": [
+    "Kevin E. Davis, Benedict Kingsbury & Sally Engle Merry, “Indicators as a Technology of Global Governance,” (2012) 46:1 Law & Society Review 71.",
+    "Mathias Siems, “Numerical Comparative Law: Do We Need Statistical Evidence in Law in Order to Reduce Complexity?,” (2005) 13 Cardozo Journal of International and Comparative Law 521.",
+    "Holger Spamann, “Large-Sample, Quantitative Research Designs for Comparative Law?,” (2009) 57:4 American Journal of Comparative Law 797.",
+    "Daniel Bonilla Maldonado, Legal Barbarians: Identity, Modern Comparative Law and the Global South (Cambridge University Press, 2021)."
+   ],
+   "ex_en": "Using the IMR scale for domestic work, which scores each feature of the law as 2, 1 or 0, students score three features of the rules that apply to domestic workers in Indonesia. They then compare their scores with IMR’s scores for countries where many Indonesian domestic workers are employed, and write a short note on one thing the scale captures well and one thing it misses about the lives of the women and men it describes. Last, each student reads back through their coding log and glosses from the whole semester and writes one page on what coding let them compare and what it could not hold.",
+   "ex_id": "Dengan skala IMR untuk pekerjaan rumah tangga, yang memberi nilai 2, 1, atau 0 pada setiap unsur hukum, mahasiswa menilai tiga unsur aturan yang berlaku bagi pekerja rumah tangga di Indonesia. Mereka lalu membandingkan nilai mereka dengan nilai IMR untuk negara-negara tempat banyak pekerja rumah tangga Indonesia bekerja. Terakhir, mereka menulis catatan singkat tentang satu hal yang ditangkap dengan baik oleh skala itu dan satu hal yang luput darinya tentang kehidupan para perempuan dan laki-laki yang diukurnya. Terakhir, setiap mahasiswa membaca kembali catatan pengodean dan catatan (gloss) mereka selama satu semester, lalu menulis satu halaman tentang apa yang dapat mereka bandingkan berkat pengodean dan apa yang tidak dapat ditampungnya.",
+   "links": {},
+   "weeks": [
+    "Weeks 12-13",
+    "Minggu 12-13"
+   ]
+  }
+ ],
+ "author": "Pranoto Iskandar"
+}
