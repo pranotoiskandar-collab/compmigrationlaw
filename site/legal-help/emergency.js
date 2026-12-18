@@ -1,7 +1,7 @@
 /* Emergency numbers (police, ambulance, fire) in countries where many migrant workers live.
    Each number was read on the official page named in `src` (for AE and KW, its text as a search engine shows it), on the date in `checked`.
-   A country is listed only when an official page confirmed its number. Saudi Arabia and Qatar are not listed yet:
-   no official Saudi or Qatari page with the numbers could be opened. Used by /legal-help/, the corridor and country
+   A country is listed only when an official page confirmed its number. Saudi Arabia is not listed yet:
+   no official Saudi page with the numbers could be opened. Used by /legal-help/, the corridor and country
    pages (build/search-pages/helpbox.py) and the rights checklist (build/feature-pages/rights_checklist_data.py). */
 window.IMR_EMERGENCY = {
   SG: { n: [["999", "Police", "Polisi"], ["70999", "SMS to police, if it is not safe to talk", "SMS ke polisi, jika tidak aman untuk bicara", "sms"], ["995", "Ambulance and fire", "Ambulans dan pemadam kebakaran"], ["70995", "SMS for ambulance or fire", "SMS untuk ambulans atau pemadam kebakaran", "sms"]],
@@ -25,5 +25,7 @@ window.IMR_EMERGENCY = {
   BH: { n: [["999", "Police, ambulance and fire (free call)", "Polisi, ambulans dan pemadam kebakaran (gratis)"]],
     src: "bahrain.bh, Emergency Call Centre", checked: "2026-12-15" },
   OM: { n: [["9999", "Police, ambulance and fire", "Polisi, ambulans dan pemadam kebakaran"]],
-    src: "gov.om, Emergency numbers", checked: "2026-12-15" }
+    src: "gov.om, Emergency numbers", checked: "2026-12-15" },
+  QA: { n: [["999", "Police, ambulance and fire", "Polisi, ambulans dan pemadam kebakaran"], ["112", "Worldwide emergency number (also works from mobile phones)", "Nomor darurat internasional (juga bisa dari ponsel)"]],
+    src: "hukoomi.gov.qa (Qatar Government Portal), Useful numbers", checked: "2026-12-18" }
 };
