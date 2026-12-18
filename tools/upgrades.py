@@ -292,7 +292,7 @@ START = """<section class="imr-start" aria-labelledby="imr-start-h">
 <h2 id="imr-start-h">Start here</h2>
 <div class="imr-doors">
 <div class="imr-door"><h3>I work abroad, or my family does</h3><p>Find free help near you, check your rights before you go, and read the laws in simple words.</p>
-<ul><li><a href="/legal-help/">Find free legal help</a></li><li><a href="/rights-checklist/">Know your rights before you go</a></li><li><a href="/laws/">Laws in plain words</a></li></ul></div>
+<ul><li><a href="/legal-help/">Find free legal assistance</a></li><li><a href="/rights-checklist/">Know your rights before you go</a></li><li><a href="/laws/">Laws in plain words</a></li></ul></div>
 <div class="imr-door"><h3>I help migrant workers</h3><p>For lawyers, unions, NGOs and paralegals: arguments that worked in court, and where to take a case.</p>
 <ul><li><a href="/legal-clinic/">Prepare a rights communication</a></li><li><a href="/legal-clinic/what-works/">What works where</a></li><li><a href="/court-decisions/#argument">Arguments courts accepted or rejected</a></li></ul></div>
 <div class="imr-door"><h3>I do research</h3><p>Open data on court decisions, laws and treaties, with sources, methods and citations.</p>

@@ -9,8 +9,8 @@ q3 = ''.join(f'<a href="{h}"><span class="q">{q}</span><span class="n">{n}</span
 oc = g('oc'); NDEC = g('NDEC')
 body = f'''<main class="w"><section class="hero split">
 <div><span class="kick">Institute for Migrant Rights · Cianjur, West Java</span><h1 style="font-size:clamp(32px,4vw,52px)">Migration law, collected, coded and explained.</h1>
-<p>An initiative trying to be of some use to people who cross borders to work: free legal help for workers and families, open data for researchers.</p>
-<p style="margin-top:18px;display:flex;flex-wrap:wrap;gap:10px"><a class="btn" href="/legal-clinic/" style="background:#1E6B4A">Get legal help →</a><a class="btn" href="/databases/">Explore the data →</a></p></div>
+<p>An initiative trying to be of some use to people who cross borders to work: free legal assistance for workers and families, open data for researchers.</p>
+<p style="margin-top:18px;display:flex;flex-wrap:wrap;gap:10px"><a class="btn" href="/legal-clinic/" style="background:#1E6B4A">Get legal assistance →</a><a class="btn" href="/databases/">Explore the data →</a></p></div>
 <figure style="margin:0"><figcaption style="margin:0 0 10px;font:700 17px/1.3 var(--sans)">{NDEC} court decisions on migrant workers. Each square is one.</figcaption>
 <div class="units" role="img" aria-label="{NDEC} squares, one per decision">{g('units')}</div>
 <div class="legend"><span style="--c:#1E6B4A">Worker side won ({oc["won"]})</span><span style="--c:#9CC9B2">Advisory ({oc["advisory"]})</span><span style="--c:#172D24">Worker side lost ({oc["lost"]})</span><span style="--c:transparent;--b:1">To be checked ({oc["unknown"]})</span></div>

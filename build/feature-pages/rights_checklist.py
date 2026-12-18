@@ -65,7 +65,7 @@ MAIN = r"""<main id="rights-checklist">
 <p class="ft-eye">Legal Clinic · Before you go</p>
 <h1 class="ft-h1">Know your rights before you go</h1>
 <p class="ft-lede">Choose the country and the job. You get a one-page checklist in Indonesian, built from our databases: what to do before leaving Indonesia, what the destination's law says about your work, and who to call if something goes wrong. Print it, save it as PDF, or send it by WhatsApp.</p>
-<div class="ft-warn">This is legal information, not legal advice. Laws change, and your contract may give you more. For help with your own case, use the <a href="/legal-clinic/">Legal Clinic</a> or <a href="/legal-help/">find free legal help</a>.</div>
+<div class="ft-warn">This is legal information, not legal advice. Laws change, and your contract may give you more. For help with your own case, use the <a href="/legal-clinic/">Legal Clinic</a> or <a href="/legal-help/">find free legal assistance</a>.</div>
 </div></section>
 <section><div class="ft-narrow" id="rc-app">
 <p class="rc-step"><b>1</b>Where are you going?</p>
@@ -93,7 +93,7 @@ I18N = {
     "Choose the country and the job. You get a one-page checklist in Indonesian, built from our databases: what to do before leaving Indonesia, what the destination's law says about your work, and who to call if something goes wrong. Print it, save it as PDF, or send it by WhatsApp.":
         "Pilih negara dan pekerjaan. Anda akan mendapat daftar periksa satu halaman dalam bahasa Indonesia yang kami susun dari basis data kami, yakni apa yang perlu dilakukan sebelum meninggalkan Indonesia, apa kata hukum negara tujuan tentang pekerjaan anda, dan siapa yang dapat dihubungi bila terjadi masalah. Anda dapat mencetaknya, menyimpannya sebagai PDF, atau mengirimkannya melalui WhatsApp.",
     "This is legal information, not legal advice. Laws change, and your contract may give you more. For help with your own case, use the ": "Ini merupakan informasi hukum, bukan nasihat hukum. Hukum dapat berubah, dan kontrak anda mungkin memberi hak lebih. Untuk bantuan atas kasus anda sendiri, gunakan ",
-    "Legal Clinic": "Klinik Hukum", " or ": " atau ", "find free legal help": "cari bantuan hukum gratis",
+    "Legal Clinic": "Klinik Hukum", " or ": " atau ", "find free legal assistance": "cari bantuan hukum gratis",
     "Where are you going?": "Ke mana anda akan pergi?",
     "What work will you do?": "Pekerjaan apa yang akan anda lakukan?",
     "Sheet language": "Bahasa lembar",

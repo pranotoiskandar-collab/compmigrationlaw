@@ -404,7 +404,7 @@ def main():
                                        | ({"farm"} if "atlas" in path else set()))))
     standards = {r["code"]: dict(en=r["short_en"], id=r["short_id"], u=r["url"]) for r in optional("international-standards/standards.csv")}
 
-    # 4. Free legal help (verified phone numbers only, as on /legal-help/)
+    # 4. Free legal assistance (verified phone numbers only, as on /legal-help/)
     places_js = str(ROOT / "site" / "legal-help" / "places.js")
     script = ("global.window={};global.document={addEventListener(){},querySelector(){return null}};"
               "try{require(process.argv[1])}catch(e){};process.stdout.write(JSON.stringify(window.LEGAL_HELP))")

@@ -63,7 +63,7 @@ def site_nav(current):
 <a class="brand" href="/">Institute for Migrant Rights</a>
 <nav aria-label="Main">
 <a href="/legal-clinic/">Legal Clinic</a>
-<a href="/legal-help/">Find legal help</a>
+<a href="/legal-help/">Find legal assistance</a>
 <details>
 <summary>Projects</summary>
 <div class="menu">

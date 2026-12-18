@@ -64,7 +64,7 @@ ID = {
     "Law or policy": "Peraturan atau kebijakan", "Year": "Tahun", "Type": "Jenis", "Subject": "Pokok", "Source": "Sumber",
     "Unverified": "Belum diverifikasi", "Download the table (CSV)": "Unduh tabel (CSV)", "Codebook (CSV)": "Buku kode (CSV)",
     "How to read this table": "Cara membaca tabel ini", "Jump to": "Langsung ke",
-    "Find free legal help": "Cari bantuan hukum gratis", "How we use AI": "Cara kami memakai AI",
+    "Find free legal assistance": "Cari bantuan hukum gratis", "How we use AI": "Cara kami memakai AI",
     "Court decisions from these countries": "Putusan pengadilan dari negara-negara ini",
     "This page is for research and advocacy. It is not legal advice.": "Halaman ini disusun untuk penelitian dan advokasi, dan bukan merupakan nasihat hukum.",
 }
@@ -164,7 +164,7 @@ for k, (en, _) in REG.items():
         body.append(table(by[k][c]))
 body.append("</div>")
 body.append('<p class="g-note">This page is for research and advocacy. It is not legal advice.</p>')
-body.append('<p><a href="/legal-help/">Find free legal help</a> · <a href="/court-decisions/all/">Court decisions from these countries</a> · '
+body.append('<p><a href="/legal-help/">Find free legal assistance</a> · <a href="/court-decisions/all/">Court decisions from these countries</a> · '
             '<a href="/ai-use/">How we use AI</a></p>')
 main = '<main class="nl-main" id="national-laws"><div class="g-wrap">' + "\n".join(body) + "</div></main>"
 out = os.path.join(SITE, PATH.strip("/"), "index.html")

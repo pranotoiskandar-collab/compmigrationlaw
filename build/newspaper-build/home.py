@@ -111,7 +111,7 @@ body = f'''<body>
 <div class="ed-page">
 {bentham}<header class="ed-mast">
 <div class="ed-in">
-<div class="ed-strap"><span class="ed-loc">Cianjur, West Java · Indonesia</span><span>Free legal help · Open research · Since 2007</span><a class="ed-cta cta-clinic" href="/legal-clinic/">Submit a rights communication</a></div>
+<div class="ed-strap"><span class="ed-loc">Cianjur, West Java · Indonesia</span><span>Free legal assistance · Open research · Since 2007</span><a class="ed-cta cta-clinic" href="/legal-clinic/">Submit a rights communication</a></div>
 <a class="ed-plate" href="/">Institute for Migrant Rights<small>Migration Jurisprudence from the South</small></a>
 <div class="ed-rules"></div>
 <div class="ed-navrow">

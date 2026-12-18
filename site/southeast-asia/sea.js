@@ -121,7 +121,7 @@
     if (A.avenues) adv += '<h4 class="g-h4">' + t("Avenues", "Jalur") + "</h4><ul>" + A.avenues.map(function (x) { return "<li>" + esc(t(x[0], x[1])) + "</li>"; }).join("") + "</ul>";
     $("g-profile").innerHTML = '<div class="g-card" id="profile-' + s.k + '"><h3>' + esc(t(s.n, s.n_id)) + '</h3><dl class="g-dl">' + rows.map(function (r) { return "<dt>" + r[0] + "</dt><dd>" + r[1] + "</dd>"; }).join("") + "</dl>" +
       (adv ? '<div class="g-adv">' + adv + "</div>" : "") +
-      '<div class="g-acts"><a href="/legal-help/?country=' + s.k + '">' + t("Free legal help in ", "Bantuan hukum gratis di ") + esc(t(s.n, s.n_id)) + '</a><a href="/legal-clinic/?country=' + s.iso3 + '">' + t("Draft a rights communication", "Susun pengaduan hak") + '</a><a href="#" id="g-print">' + t("Print a one-page brief", "Cetak ringkasan satu halaman") + "</a></div>" +
+      '<div class="g-acts"><a href="/legal-help/?country=' + s.k + '">' + t("Free legal assistance in ", "Bantuan hukum gratis di ") + esc(t(s.n, s.n_id)) + '</a><a href="/legal-clinic/?country=' + s.iso3 + '">' + t("Draft a rights communication", "Susun pengaduan hak") + '</a><a href="#" id="g-print">' + t("Print a one-page brief", "Cetak ringkasan satu halaman") + "</a></div>" +
       '<p class="g-note">' + vline() + "</p></div>";
     var a = $("g-profile").querySelector("[data-fs]"); if (a) a.onclick = function () { AF.s = s.k; AF.level = ""; AF.nature = ""; agreements(); };
     $("g-print").onclick = function (e) { e.preventDefault(); window.print(); };

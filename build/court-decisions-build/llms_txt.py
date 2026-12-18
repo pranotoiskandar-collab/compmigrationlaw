@@ -16,7 +16,7 @@ t='''# Institute for Migrant Rights (IMR)
 
 ## Help for migrant workers
 - [Legal Clinic](https://theimr.org/legal-clinic/): submit a rights communication
-- [Find legal help](https://theimr.org/legal-help/): map and directory of free legal help
+- [Find legal assistance](https://theimr.org/legal-help/): map and directory of free legal assistance
 
 ## About
 - [People](https://theimr.org/people.html)

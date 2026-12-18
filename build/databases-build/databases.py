@@ -34,7 +34,7 @@ P = [
  ('h', t('For NGOs and legal aid institutes', 'Bagi LSM dan lembaga bantuan hukum')),
  ('p', t('IMR’s online International Legal Clinic guides workers, or those assisting them, to the UN body or regional mechanism that may be able to receive their case, and then drafts a complaint that is reviewed with IMR advocates. It is an additional route, not a substitute, for litigation and mediation already under way.',
          'Klinik Hukum Internasional daring IMR menuntun pekerja atau pendampingnya menemukan badan PBB atau mekanisme regional yang mungkin dapat menerima perkaranya, lalu menyusun draf pengaduan yang ditinjau bersama advokat IMR. Ini jalur tambahan, bukan pengganti, bagi litigasi dan mediasi yang sudah berjalan.')),
- ('p', t('The Migration Jurisprudence from the South database holds nearly 500 decisions from Asia, Africa, the Middle East and Latin America, searchable by the arguments judges accepted or rejected. An advocate suing a placement agency, for example, can see how Philippine courts have held agencies jointly liable with employers abroad. The directory of free legal help helps refer victims to organizations in the country where they work, and the ratification and comparison data can be cited in shadow reports to the UN Committee on Migrant Workers.',
+ ('p', t('The Migration Jurisprudence from the South database holds nearly 500 decisions from Asia, Africa, the Middle East and Latin America, searchable by the arguments judges accepted or rejected. An advocate suing a placement agency, for example, can see how Philippine courts have held agencies jointly liable with employers abroad. The directory of free legal assistance helps refer victims to organizations in the country where they work, and the ratification and comparison data can be cited in shadow reports to the UN Committee on Migrant Workers.',
          'Basis data “Yurisprudensi Migrasi dari Selatan” memuat hampir 500 putusan dari Asia, Afrika, Timur Tengah, dan Amerika Latin, yang dapat dicari menurut argumen yang diterima atau ditolak hakim. Advokat yang menggugat perusahaan penempatan, misalnya, dapat melihat bagaimana pengadilan Filipina membebankan tanggung jawab bersama kepada agen dan majikan di luar negeri. Direktori bantuan hukum gratis membantu merujuk korban ke organisasi di negara tempatnya bekerja, dan data ratifikasi serta perbandingan dapat dikutip dalam laporan bayangan kepada Komite Pekerja Migran PBB.')),
  ('h', t('For central and local government', 'Bagi pemerintah pusat dan daerah')),
  ('p', t('The Countries of Origin page sets Indonesia beside the Philippines, Vietnam, Nepal, Bangladesh, India, Sri Lanka and Pakistan on nine questions, from the licensing of placement agencies and fees to restrictions on departure and reintegration. Ministries can use it when drafting implementing regulations or considering a revision of Law No. 18 of 2017. The pages on countries of destination, from domestic workers in Hong Kong and fishing crews in Taiwan to the legal frameworks of the Gulf states, can serve as starting material for bilateral negotiations.',
@@ -73,7 +73,7 @@ for k, v in [('Databases', 'Basis data'), ('All databases', 'Semua basis data'),
              ('Country-by-country comparisons of laws and court decisions.', 'Perbandingan hukum dan putusan pengadilan antarnegara.'),
              ('Open →', 'Buka →'),
              ('Need help with a case?', 'Perlu bantuan untuk suatu perkara?'),
-             ('Legal Clinic', 'Klinik Hukum'), ('Find legal help', 'Cari bantuan hukum'),
+             ('Legal Clinic', 'Klinik Hukum'), ('Find legal assistance', 'Cari bantuan hukum'),
              ('How we use AI', 'Cara kami menggunakan AI')]:
     T.setdefault(k, v)
 
@@ -135,7 +135,7 @@ main = '\n'.join([
  '<p style="margin: 8px 0 0; color: #2E493D">Atlases of international, regional and national norms, and IMR’s research projects.</p>' + cards(G1) + '</div>',
  '<div id="comparisons" style="margin-top: 56px; scroll-margin-top: 12px"><p class="db-eye">II</p><h2 style="margin: 6px 0 0; font-weight: 500; font-size: 30px">Migration and Labor Laws in Comparison</h2>',
  '<p style="margin: 8px 0 0; color: #2E493D">Country-by-country comparisons of laws and court decisions.</p>' + cards(G2) + '</div>',
- '<p style="margin: 48px 0 0; font-size: 16px"><b>Need help with a case?</b> <a href="/legal-clinic/">Legal Clinic</a> · <a href="/legal-help/">Find legal help</a> · <a href="/ai-use/">How we use AI</a></p>',
+ '<p style="margin: 48px 0 0; font-size: 16px"><b>Need help with a case?</b> <a href="/legal-clinic/">Legal Clinic</a> · <a href="/legal-help/">Find legal assistance</a> · <a href="/ai-use/">How we use AI</a></p>',
  '</div></section>',
  '</main>', ''])
 os.makedirs(SITE + '/databases', exist_ok=True)
