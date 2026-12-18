@@ -330,8 +330,8 @@ body.easy #step legend{font-size:clamp(24px,5vw,32px)}
 <figure class="imr-band imr-hills" aria-hidden="true" style="margin:0;position:relative;line-height:0;background:#EEF4F0"><img src="/images/puncak/hills-3.svg" alt="" decoding="async" width="2400" height="340" style="display:block;width:100%;height:clamp(96px,13vw,190px);object-fit:cover;object-position:right bottom"></figure><section class="lc-hero">
 <p class="kick">International Legal Clinic</p>
 <h1>Prepare a human rights communication</h1>
-<p class="lede">Find out which international bodies can hear your case. Then draft your rights communication step by step, and an IMR lawyer reviews it with you before anything is filed.</p>
-<ul class="trust"><li>Free of charge</li><li>About 15 minutes</li><li>Reviewed by an IMR lawyer</li><li>Nothing is filed without your agreement</li></ul>
+<p class="lede">Find out which international bodies can hear your case. Then draft your rights communication step by step, and the IMR team checks it with you before anything is filed. IMR is not your lawyer.</p>
+<ul class="trust"><li>Free of charge</li><li>About 15 minutes</li><li>Checked with you by the IMR team</li><li>Nothing is filed without your agreement</li></ul>
 <div class="langs" role="group" aria-label="Language" id="langs" data-noi18n>
 <button type="button" data-lang="en" lang="en">English</button><button type="button" data-lang="id" lang="id">Bahasa Indonesia</button><button type="button" data-lang="ar" lang="ar" dir="rtl">العربية</button><button type="button" data-lang="fa" lang="fa" dir="rtl">دری / فارسی</button><button type="button" data-lang="bn" lang="bn">বাংলা</button><button type="button" data-lang="ne" lang="ne">नेपाली</button><button type="button" data-lang="tl" lang="tl">Tagalog</button><button type="button" data-lang="vi" lang="vi">Tiếng Việt</button>
 </div>
@@ -607,7 +607,7 @@ if(!o){b.setAttribute("aria-expanded","true");r.querySelector('.jy-p[data-j="'+b
 <button type="button" class="b2 noprint" id="printdraft" hidden>Print</button>
 <button type="button" class="b1 noprint" id="dldraft" hidden>Download the draft (.doc)</button>
 <button type="button" class="b1" id="dnext">Next</button>
-<button type="submit" class="b3" id="dsend" hidden>Send to an IMR lawyer</button>
+<button type="submit" class="b3" id="dsend" hidden>Send to the IMR team</button>
 </span>
 </div>
 </form>
@@ -1071,13 +1071,13 @@ if(!o){b.setAttribute("aria-expanded","true");r.querySelector('.jy-p[data-j="'+b
     var fd = new FormData(this); fd.delete('voice_message');
     if (VOICE) fd.append('voice_message', new File([VOICE], (REF || 'imr') + '-voice.' + ((VOICE.type.split('/')[1] || 'webm').split(';')[0]), {type: VOICE.type}));
     // No connection: keep the draft on this phone and send it later (outbox.js).
-    function keep() { btn.disabled = false; btn.textContent = 'Send to an IMR lawyer'; window.IMROutbox.queue(REF, fd).catch(function () { fallback('The draft could not be sent just now.'); }); }
+    function keep() { btn.disabled = false; btn.textContent = 'Send to the IMR team'; window.IMROutbox.queue(REF, fd).catch(function () { fallback('The draft could not be sent just now.'); }); }
     if (navigator.onLine === false && window.IMROutbox) { keep(); return; }
     fetch('/', {method: 'POST', body: fd})
       .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); location.href = '/legal-clinic/thanks.html?ref=' + encodeURIComponent(REF); })
       .catch(function (err) {
         if (window.IMROutbox && !/^HTTP /.test(err && err.message)) { keep(); return; }
-        btn.disabled = false; btn.textContent = 'Send to an IMR lawyer'; fallback('The draft could not be sent just now.');
+        btn.disabled = false; btn.textContent = 'Send to the IMR team'; fallback('The draft could not be sent just now.');
       });
   });
   preCountry();
