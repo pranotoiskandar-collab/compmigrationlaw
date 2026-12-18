@@ -2,7 +2,8 @@
 
 oto approved this on 18 December 2026 (memo "Keeping IMR's board clear of legal-advice liability",
 section "Information, not advice"). The notice goes just under the page title of each tool in TOOLS,
-and at the end of the field handbook (a printed guide). It says the page is general legal information,
+and at the end of the field handbook (a printed guide). On pages that list organisations (REFERRALS)
+a referral note follows it: the organisations are independent of IMR, unpaid for, and chosen by the reader. It says the page is general legal information,
 that it may not fit the reader's situation, and where to find help with their own case, with links to
 /legal-help/ and /terms/. Indonesian is in site/assets/lang.js.
 
@@ -24,6 +25,11 @@ TOOLS = [
     'help/index.html',
     'laws/index.html',
 ]
+# Pages that list organisations to contact: the referral note follows the notice.
+REFERRALS = [
+    'legal-help/index.html',
+    'help/index.html',
+]
 # Printed guides: the notice goes at the end of the main text.
 GUIDES = [
     'field-guide/index.html',
@@ -36,6 +42,11 @@ NOTICE = (
     '<span>This is general legal information, not legal advice. It may not fit your situation, and laws change. '
     'For help with your own case, contact a lawyer or a free legal aid group.</span> '
     '<a href="/legal-help/">Find free legal help</a> · <a href="/terms/">Terms of use</a></p>'
+)
+REFERRAL = (
+    '<p class="imr-referral-note" style="max-width:760px;margin:8px 0 0;font-family:\'Figtree\',system-ui,sans-serif;'
+    'font-size:15px;line-height:1.5;text-align:left;color:#2E2116">'
+    'These organisations may be able to help with your case. They are independent of IMR. We do not choose your lawyer, we are not paid for this list, and we cannot promise what they will do. Contact them yourself, or ask us to pass on your details only if you agree.</p>'
 )
 
 
@@ -60,7 +71,8 @@ def add(path, where):
         if i < 0:
             print('legal_notice: no end of text in', path)
             return False
-    f.write_text(html[:i] + NOTICE + html[i:], encoding='utf-8')
+    extra = REFERRAL if path in REFERRALS else ''
+    f.write_text(html[:i] + NOTICE + extra + html[i:], encoding='utf-8')
     return True
 
 
