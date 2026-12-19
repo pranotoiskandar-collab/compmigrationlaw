@@ -212,7 +212,9 @@
       var have = {};
       (st.added[n] || []).forEach(function (r) { have[r.c] = 1; });
       sec.querySelectorAll('.cr-pool li').forEach(function (li) {
-        var c = li.querySelector('.cr-cite').textContent, used = !!have[c], b = li.querySelector('[data-act="add"]');
+        var ce = li.querySelector('.cr-cite');
+        if (!ce) return; // the reading's own list of links, not a pool reading
+        var c = ce.textContent, used = !!have[c], b = li.querySelector('[data-act="add"]');
         li.classList.toggle('used', used);
         if (b) { b.disabled = used; b.setAttribute('data-noi18n', ''); b.textContent = used ? L.used : (lang() === 'id' ? 'Tambahkan' : 'Add'); }
       });
