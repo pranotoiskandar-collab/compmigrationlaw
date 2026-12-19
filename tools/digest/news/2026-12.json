@@ -1,0 +1,63 @@
+{
+ "editor_note": "First wider issue, drafted 19 Dec 2026. Before it goes out on 1 Jan: replace the visits lines with the whole of December from GoatCounter; check that the Oman numbers are live on /help/; check that the Sundanese flyer is still waiting or now online, and change that sentence to match. This key is never shown to readers.",
+ "intro": {
+  "en": "This month our email grows a little wider. Next to the new court decisions and laws, it now carries short news from the team, the finished work of our interns and volunteers, and a plain account of how the site was used.",
+  "id": "Mulai bulan ini, email kami sedikit lebih luas. Selain putusan pengadilan dan undang-undang baru, email ini kini memuat kabar singkat dari tim, hasil kerja para pemagang dan relawan yang sudah selesai, serta catatan sederhana tentang cara situs ini digunakan."
+ },
+ "news": [
+  {
+   "en": "In mid-December we released a new version of the data, archived on Zenodo with its own DOI. Court Decisions now holds more than 12,600 decisions from 122 countries, and each new row stays marked as unverified until a person has read its source.",
+   "id": "Pada pertengahan Desember, kami merilis versi baru data yang diarsipkan di Zenodo dengan DOI tersendiri. Basis data Putusan Pengadilan kini memuat lebih dari 12.600 putusan dari 122 negara. Setiap baris baru tetap kami tandai belum diverifikasi sampai seseorang membaca sumbernya.",
+   "link": "https://doi.org/10.5281/zenodo.25265148"
+  },
+  {
+   "en": "Our annual report for 2026 can now be read in English and in Indonesian. It describes what the databases hold and how the work was done this year.",
+   "id": "Laporan tahunan kami untuk 2026 kini dapat dibaca dalam bahasa Inggris dan bahasa Indonesia. Laporan ini menguraikan isi basis data dan cara kami bekerja tahun ini.",
+   "link": "https://theimr.org/materials/"
+  },
+  {
+   "en": "Workers in Qatar and Oman can now find official emergency and hotline numbers on our help pages. Each number was checked against a government source before it went online.",
+   "id": "Pekerja di Qatar dan Oman kini dapat menemukan nomor darurat dan layanan pengaduan resmi di halaman bantuan kami. Setiap nomor kami cocokkan dengan sumber pemerintah sebelum dipasang di situs.",
+   "link": "https://theimr.org/help/"
+  },
+  {
+   "en": "Our first online internship begins on 18 January and runs for twelve weeks, until 9 April 2027. Students can apply until 3 January by writing to secretariat@theimr.org, and selection is by a short written task.",
+   "id": "Program magang daring kami yang pertama dimulai pada 18 Januari dan berlangsung dua belas minggu, sampai 9 April 2027. Mahasiswa dapat mendaftar sampai 3 Januari dengan menulis ke secretariat@theimr.org. Seleksinya berupa sebuah tugas tertulis singkat.",
+   "link": "https://theimr.org/materials/flyers/students/"
+  }
+ ],
+ "people": [
+  {
+   "name": "Bella Aulia Putri",
+   "role": "intern",
+   "en": "Bella Aulia Putri, a law student at Universitas Islam Bandung, translated one of our flyers into Sundanese, all 101 lines of it. Many families in West Java, where IMR is based, speak Sundanese at home, so the flyer can now reach them in their own language once its last lines have been read again.",
+   "id": "Bella Aulia Putri, mahasiswa hukum Universitas Islam Bandung, menerjemahkan salah satu selebaran kami ke dalam bahasa Sunda, seluruhnya 101 baris. Banyak keluarga di Jawa Barat, tempat IMR berada, berbahasa Sunda di rumah. Karena itu, selebaran ini akan dapat menjangkau mereka dalam bahasa mereka sendiri setelah baris-baris terakhirnya diperiksa ulang."
+  },
+  {
+   "role": "volunteer",
+   "en": "One of our volunteers, who reads Arabic, found the official numbers for Qatar and Oman, including police, labour ministry, anti-trafficking and mental health lines. That work is what now stands on our help pages for workers in both countries.",
+   "id": "Salah satu relawan kami yang membaca bahasa Arab menemukan nomor-nomor resmi untuk Qatar dan Oman, termasuk nomor polisi, kementerian ketenagakerjaan, layanan antiperdagangan orang, dan layanan kesehatan jiwa. Hasil kerja inilah yang kini tersedia di halaman bantuan kami bagi pekerja di kedua negara itu."
+  }
+ ],
+ "people_call": {
+  "en": "We would also welcome people who read Javanese, Madurese, Minang, Bugis, Banjar, Sasak or Acehnese and would like to help translate. The volunteer page explains how to start.",
+  "id": "Kami juga dengan senang hati menyambut anda yang membaca bahasa Jawa, Madura, Minang, Bugis, Banjar, Sasak, atau Aceh dan ingin membantu menerjemahkan. Halaman relawan menjelaskan cara memulainya.",
+  "link": "https://theimr.org/support/volunteer/"
+ },
+ "visits": {
+  "covers": {
+   "en": "Counted with GoatCounter, which uses no cookies, for 12 to 18 December 2026. Visits by the team and known spam are left out, and some automated visits may remain.",
+   "id": "Dihitung dengan GoatCounter, yang tidak memakai cookie, untuk 12 sampai 18 Desember 2026. Kunjungan tim dan spam yang sudah dikenali tidak kami hitung, tetapi sebagian kunjungan otomatis mungkin masih terhitung."
+  },
+  "lines": [
+   {"en": "About 430 pages were read, around 15% more than the week before.",
+    "id": "Sekitar 430 halaman dibaca, kira-kira 15% lebih banyak daripada minggu sebelumnya."},
+   {"en": "About half of the readers came through Google search, and most of them were in Indonesia, the United States, Australia, Japan and Taiwan.",
+    "id": "Sekitar separuh pembaca datang melalui pencarian Google. Sebagian besar dari mereka berada di Indonesia, Amerika Serikat, Australia, Jepang, dan Taiwan."},
+   {"en": "The pages read most were People, the home page, Court Decisions and Open data, and views of Open data were three times those of the week before.",
+    "id": "Halaman yang paling banyak dibaca adalah Tim, beranda, Putusan Pengadilan, dan Data Terbuka. Halaman Data Terbuka dibuka tiga kali lebih sering daripada minggu sebelumnya."},
+   {"en": "Readers downloaded the country sheets for Bangladesh and Indonesia and a migration law document for Bangladesh and Saudi Arabia, and some took records for the United Kingdom and Hong Kong straight from the open data service.",
+    "id": "Pembaca mengunduh lembar negara untuk Bangladesh dan Indonesia serta sebuah dokumen hukum migrasi untuk Bangladesh dan Arab Saudi. Sebagian pembaca juga mengambil data Inggris dan Hong Kong langsung dari layanan data terbuka."}
+  ]
+ }
+}

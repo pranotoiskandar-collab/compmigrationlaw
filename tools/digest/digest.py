@@ -19,8 +19,13 @@ Nothing is sent. The monthly GitHub Action runs this script and opens a pull
 request; once an editor merges it, a second Action can place the email in
 Buttondown as a draft for one person to send (see README.md in this folder).
 
-No staff writing is needed. An editor may add a short note for an issue in
-tools/digest/notes/<YYYY-MM>.json ({"en": "...", "id": "..."}); it appears at the top.
+The data part needs no staff writing. An editor may add a short note for an issue in
+tools/digest/notes/<YYYY-MM>.json ({"en": "...", "id": "..."}); it appears in the data summary.
+
+Since December 2026 the email is wider than the data: an editor may also write
+tools/digest/news/<YYYY-MM>.json with IMR news, the finished work of interns and
+volunteers, and how the site was used (see README.md for the format and the rules
+on names and figures). Those sections come first; the data sections follow.
 """
 import argparse
 import csv
@@ -79,6 +84,16 @@ COUNTRIES = {
     "ZM": ("Zambia", "Zambia"), "ZW": ("Zimbabwe", "Zimbabwe"),
     "XA": ("Inter-American system", "Sistem Inter-Amerika"), "XM": ("Inter-American system", "Sistem Inter-Amerika"),
     "XF": ("African system", "Sistem Afrika"), "XI": ("International", "Internasional"),
+    "AS": ("American Samoa", "Samoa Amerika"), "BJ": ("Benin", "Benin"), "CK": ("Cook Islands", "Kepulauan Cook"),
+    "CM": ("Cameroon", "Kamerun"), "ET": ("Ethiopia", "Etiopia"), "FJ": ("Fiji", "Fiji"),
+    "FM": ("Micronesia", "Mikronesia"), "GM": ("Gambia", "Gambia"), "HN": ("Honduras", "Honduras"),
+    "IQ": ("Iraq", "Irak"), "IR": ("Iran", "Iran"), "KI": ("Kiribati", "Kiribati"), "LR": ("Liberia", "Liberia"),
+    "LY": ("Libya", "Libia"), "MH": ("Marshall Islands", "Kepulauan Marshall"), "MV": ("Maldives", "Maladewa"),
+    "MZ": ("Mozambique", "Mozambik"), "NR": ("Nauru", "Nauru"), "PW": ("Palau", "Palau"),
+    "SB": ("Solomon Islands", "Kepulauan Solomon"), "SC": ("Seychelles", "Seychelles"), "SD": ("Sudan", "Sudan"),
+    "SL": ("Sierra Leone", "Sierra Leone"), "SN": ("Senegal", "Senegal"), "SZ": ("Eswatini", "Eswatini"),
+    "TO": ("Tonga", "Tonga"), "TR": ("Türkiye", "Turki"), "TV": ("Tuvalu", "Tuvalu"), "UZ": ("Uzbekistan", "Uzbekistan"),
+    "VU": ("Vanuatu", "Vanuatu"), "WS": ("Samoa", "Samoa"),
 }
 
 # The published tables the digest watches, with how to tell one row from another.
@@ -252,10 +267,14 @@ def sections(data, month_label, lang, note):
         brief.append(f"<p>{esc(note)}</p>")
     items = []
     if dn:
-        items.append(T(f"<b>{num(len(dn), lang)}</b> court decisions added to Court Decisions"
-                       f" ({num(len(full), lang)} full entries with a summary, {num(len(cands), lang)} unchecked candidates).",
-                       f"<b>{num(len(dn), lang)}</b> putusan pengadilan ditambahkan ke basis data Putusan Pengadilan"
-                       f" ({num(len(full), lang)} entri lengkap dengan ringkasan, {num(len(cands), lang)} kandidat belum diperiksa)."))
+        if full:
+            items.append(T(f"<b>{num(len(dn), lang)}</b> court decisions added to Court Decisions"
+                           f" ({num(len(full), lang)} full entries with a summary, {num(len(cands), lang)} unchecked candidates).",
+                           f"<b>{num(len(dn), lang)}</b> putusan pengadilan ditambahkan ke basis data Putusan Pengadilan"
+                           f" ({num(len(full), lang)} entri lengkap dengan ringkasan, {num(len(cands), lang)} kandidat belum diperiksa)."))
+        else:
+            items.append(T(f"<b>{num(len(dn), lang)}</b> court decisions added to Court Decisions, all of them unchecked candidates.",
+                           f"<b>{num(len(dn), lang)}</b> putusan pengadilan ditambahkan ke basis data Putusan Pengadilan, semuanya kandidat yang belum diperiksa."))
     if dc:
         items.append(T(f"<b>{num(len(dc), lang)}</b> earlier {'entry' if len(dc) == 1 else 'entries'} moved up a step in checking.",
                        f"<b>{num(len(dc), lang)}</b> entri lama naik satu tahap pemeriksaan."))
@@ -274,7 +293,7 @@ def sections(data, month_label, lang, note):
     brief.append("<ul>" + "".join(f"<li>{i}</li>" for i in items) + "</ul>")
     brief.append(T(f"<p>Court Decisions now holds <b>{num(data['totals']['decisions'], lang)}</b> decisions in all.</p>",
                    f"<p>Basis data Putusan Pengadilan kini memuat <b>{num(data['totals']['decisions'], lang)}</b> putusan.</p>"))
-    out.append((T(f"In brief: {month_label}", f"Ringkasan: {month_label}"), brief))
+    out.append((T(f"New in the databases: {month_label}", f"Baru di basis data: {month_label}"), brief))
 
     # 2. Full entries with a plain-language summary
     if full:
@@ -375,6 +394,69 @@ def sections(data, month_label, lang, note):
     return out
 
 
+# ---------------------------------------------------------------- IMR news, people and visits
+ROLES = {"intern": ("intern", "pemagang"), "volunteer": ("volunteer", "relawan"), "staff": ("team", "tim")}
+
+
+def load_extras(month):
+    """Read tools/digest/news/<YYYY-MM>.json, written by an editor, and check the rules on names and figures."""
+    path = HERE / "news" / f"{month}.json"
+    if not path.exists():
+        return {}
+    x = json.loads(path.read_text(encoding="utf-8"))
+    problems = []
+    for key in ("news", "people"):
+        for i, item in enumerate(x.get(key, [])):
+            if not item.get("en") or not item.get("id"):
+                problems.append(f"{key}[{i}]: needs both 'en' and 'id' text")
+    for i, item in enumerate(x.get("people", [])):
+        role = item.get("role")
+        if role not in ROLES:
+            problems.append(f"people[{i}]: 'role' must be one of {', '.join(ROLES)}")
+        # Interns may be named to promote their work. Anyone else is named only if they said yes to a credit.
+        if item.get("name") and role != "intern" and item.get("credit") is not True:
+            problems.append(f"people[{i}]: {item['name']!r} is not an intern, so set \"credit\": true only once they have agreed to be named")
+        if item.get("name") and item["name"] not in item["en"]:
+            problems.append(f"people[{i}]: the English text should use the name exactly as {item['name']!r}")
+    v = x.get("visits") or {}
+    if v.get("lines") and not (v.get("covers") or {}).get("en"):
+        problems.append("visits: say what the figures cover in 'covers' (period, source, what was left out)")
+    if problems:
+        raise SystemExit("tools/digest/news/" + month + ".json:\n- " + "\n- ".join(problems))
+    return x
+
+
+def extra_sections(x, lang):
+    """IMR news, people's work and site use, as (heading, [html blocks]) in one language."""
+    en = lang == "en"
+    T = lambda e, i: e if en else i
+    more = T("Read more", "Selengkapnya")
+
+    def para(item):
+        link = item.get("link")
+        tail = f' <a href="{esc(link)}">{more}</a>' if link else ""
+        return f"<p>{esc(item[lang])}{tail}</p>"
+
+    out = []
+    news = x.get("news", [])
+    if news or x.get("intro"):
+        blocks = [f"<p>{esc(x['intro'][lang])}</p>"] if x.get("intro") else []
+        blocks += [para(i) for i in news]
+        out.append((T("From IMR", "Kabar dari IMR"), blocks))
+    people = x.get("people", [])
+    if people:
+        blocks = [para(i) for i in people]
+        if x.get("people_call"):
+            blocks.append(para(x["people_call"]))
+        out.append((T("Work by our interns and volunteers", "Hasil kerja pemagang dan relawan"), blocks))
+    v = x.get("visits") or {}
+    if v.get("lines"):
+        blocks = ["<ul>" + "".join(f"<li>{esc(l[lang])}</li>" for l in v["lines"]) + "</ul>",
+                  f'<p class="m">{esc(v["covers"][lang])}</p>']
+        out.append((T("How the site was used", "Bagaimana situs digunakan"), blocks))
+    return out
+
+
 # ---------------------------------------------------------------- site page pieces
 def site_chrome():
     """Masthead and footer copied from a current page, so the digest always matches the site's look."""
@@ -382,33 +464,45 @@ def site_chrome():
     head_css = re.search(r"(<style>\s*\.nav details.*?</style>)", page, re.S)
     mast = re.search(r'(<nav class="imr-bentham".*?</header>)', page, re.S)
     foot = re.search(r'(<div class="imr-ridge".*?</footer>)', page, re.S)
-    return (head_css.group(1) if head_css else "", mast.group(1) if mast else "", foot.group(1) if foot else "")
+    mast_html = mast.group(1) if mast else ""
+    # The page we copy from marks its own menu item as current; on the updates pages no item is current.
+    mast_html = re.sub(r'aria-current="page" style="color: #1E6B4A; text-decoration: underline; text-underline-offset: 6px; padding: 10px 0"',
+                       'style="color: #172D24; text-decoration: none; padding: 10px 0"', mast_html)
+    return (head_css.group(1) if head_css else "", mast_html, foot.group(1) if foot else "")
 
 
 PAGE_CSS = """
 body{margin:0;font-variant-numeric:tabular-nums}
-a{color:var(--nb-red,#8F5E12)}
+a{color:var(--nb-red,#1E6B4A)}
 .dg{max-width:760px;margin:0 auto;padding:0 24px}
 .dg h1{margin:16px 0 0;font-weight:400;font-size:clamp(34px,6vw,52px);line-height:1.1}
-.dg .eyebrow{margin:0;font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--nb-red,#8F5E12)}
-.dg .lede{margin:18px 0 0;color:var(--nb-soft,#4A3B2D)}
-.dg section.s{padding:28px 0;border-top:1px solid var(--nb-rule,#C8BCB1)}
+.dg .eyebrow{margin:0;font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--nb-red,#1E6B4A)}
+.dg .lede{margin:18px 0 0;color:var(--nb-soft,#2E493D)}
+.dg section.s{padding:28px 0;border-top:1px solid var(--nb-rule,#B2C7BC)}
 .dg h2{margin:0 0 10px;font-weight:500;font-size:26px;line-height:1.2}
 .dg .item{margin:0 0 18px}.dg .item p{margin:0}.dg .item .t{font-weight:600}
-.dg .item .m,.dg .sub{font-size:15px;color:var(--nb-mute,#5B4A3C)}.dg .sub{margin:14px 0 4px;font-weight:600}
+.dg .item .m,.dg .sub{font-size:15px;color:var(--nb-mute,#3D5A4D)}.dg .sub{margin:14px 0 4px;font-weight:600}
 .dg table{border-collapse:collapse;width:100%;max-width:420px;font-size:16px}
-.dg th,.dg td{text-align:left;padding:4px 8px 4px 0;border-bottom:1px solid var(--nb-rule,#C8BCB1)}
+.dg th,.dg td{text-align:left;padding:4px 8px 4px 0;border-bottom:1px solid var(--nb-rule,#B2C7BC)}
 .dg .n{text-align:right}
 .dg ul{padding-left:20px}.dg li{margin:4px 0}
-.dg .signup{margin:28px 0;padding:22px;border:1px solid var(--nb-rule,#C8BCB1);background:rgba(255,255,255,.35)}
+.dg .signup{margin:28px 0;padding:22px;border:1px solid var(--nb-rule,#B2C7BC);background:rgba(255,255,255,.35)}
 .dg .signup h2{font-size:22px}
 .dg .signup form{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-.dg .signup input[type=email],.dg .signup select{font:inherit;font-size:16px;padding:9px 10px;border:1px solid var(--nb-rule,#C8BCB1);background:#fff;min-width:0;flex:1 1 220px}
-.dg .signup button{font:inherit;font-size:16px;font-weight:600;padding:9px 18px;border:0;background:var(--nb-ink,#2E2116);color:#fff;cursor:pointer}
-.dg .fine{font-size:14px;color:var(--nb-mute,#5B4A3C)}
+.dg .signup input[type=email],.dg .signup select{font:inherit;font-size:16px;padding:9px 10px;border:1px solid var(--nb-rule,#B2C7BC);background:#fff;min-width:0;flex:1 1 220px}
+.dg .signup button{font:inherit;font-size:16px;font-weight:600;padding:9px 18px;border:0;background:var(--nb-ink,#172D24);color:#fff;cursor:pointer}
+.dg .fine{font-size:14px;color:var(--nb-mute,#3D5A4D)}
 html[lang=id] .dg [lang=en]{display:none}
 html:not([lang=id]) .dg [lang=id]{display:none}
 """
+
+
+SIGNUP_EN = ("Once a month: news from IMR, the work of our interns and volunteers, how the site is being used, "
+             "and new court decisions and laws in the databases. In English and Indonesian. "
+             "Free, no other mail, and you can unsubscribe at any time.")
+SIGNUP_ID = ("Sebulan sekali: kabar dari IMR, hasil kerja para pemagang dan relawan kami, cara situs ini digunakan, "
+             "serta putusan pengadilan dan undang-undang baru dalam basis data. Dalam bahasa Inggris dan Indonesia. "
+             "Gratis, tanpa surat lain, dan anda dapat berhenti berlangganan kapan saja.")
 
 
 def signup_form(lang):
@@ -435,9 +529,9 @@ def signup_form(lang):
                 f'<input type="hidden" name="form-name" value="{name}"><p hidden><label>Leave this empty <input name="bot-field"></label></p>'
                 f'<input type="email" name="email" required autocomplete="email" placeholder="{T("Your email address", "Alamat email anda")}" aria-label="{T("Your email address", "Alamat email anda")}">'
                 f'{who}<button type="submit">{T("Sign up", "Daftar")}</button></form>')
-    return (f'<div class="signup" lang="{lang}"><h2>{T("Get this update by email", "Dapatkan kabar ini lewat email")}</h2>'
-            f'<p>{T("Once a month: new court decisions and laws in the databases, in English and Indonesian. Free, no other mail, unsubscribe at any time.", "Sebulan sekali: putusan pengadilan dan undang-undang baru dalam basis data, dalam bahasa Inggris dan Indonesia. Gratis, tanpa surat lain, dan dapat berhenti kapan saja.")}</p>'
-            f'{form}<p class="fine">{T("We use your address only to send this update.", "Kami hanya memakai alamat anda untuk mengirim kabar ini.")}</p></div>')
+    return (f'<div class="signup" lang="{lang}"><h2>{T("Get the monthly email", "Dapatkan email bulanan")}</h2>'
+            f'<p>{T(SIGNUP_EN, SIGNUP_ID)}</p>'
+            f'{form}<p class="fine">{T("We use your address only to send this email.", "Kami hanya memakai alamat anda untuk mengirim email ini.")}</p></div>')
 
 
 def page(title, desc, canonical, body, extra_head=""):
@@ -471,7 +565,7 @@ def page(title, desc, canonical, body, extra_head=""):
 {extra_head}
 </head>
 <body>
-<div style="background: var(--nb-paper,#EEE9E5); color: var(--nb-ink,#2E2116); font-family: 'Figtree', system-ui, sans-serif; font-size: 19px; line-height: 1.65">
+<div style="background: var(--nb-paper,#E5EEE8); color: var(--nb-ink,#172D24); font-family: 'Figtree', system-ui, sans-serif; font-size: 19px; line-height: 1.65">
 {mast}
 <main class="dg" data-noi18n style="padding:72px 24px 24px">
 {body}
@@ -539,7 +633,7 @@ def email_html(month, labels, secs, url):
 <p style="margin:0;color:{c['soft']}">{esc(labels['h1_id'])} · <a style="color:{c['accent']}" href="#id">Baca dalam bahasa Indonesia</a></p>
 {''.join(parts)}
 <p style="margin:32px 0 0;font-size:13px;color:{c['mute']}">Institute for Migrant Rights, Jl. Amalia Rubini 35, Sayang, Cianjur, Jawa Barat 43213, Indonesia, and 8F, No. 105, Sec. 2, Roosevelt Rd., Da'an Dist., Taipei 106, Taiwan.
-You receive this because you signed up at theimr.org/updates/. / Anda menerima email ini karena mendaftar di theimr.org/updates/.</p>
+You receive this because you signed up at theimr.org. / Anda menerima email ini karena mendaftar di theimr.org.</p>
 </div></body></html>
 """
 
@@ -574,13 +668,15 @@ def write_index():
     for m in issues:
         s = json.loads((OUT_SITE / m / "summary.json").read_text(encoding="utf-8"))
         y, mo = int(m[:4]), int(m[5:])
-        rows["en"].append(f'<li><a href="/updates/{m}/">{MONTHS_EN[mo-1]} {y}</a>: {num(s["decisions_new"], "en")} decisions, {num(s["laws_new"], "en")} laws and instruments</li>')
-        rows["id"].append(f'<li><a href="/updates/{m}/">{MONTHS_ID[mo-1]} {y}</a>: {num(s["decisions_new"], "id")} putusan, {num(s["laws_new"], "id")} undang-undang dan instrumen</li>')
+        wide_en = ", and IMR news" if s.get("wide") else ""
+        wide_id = ", serta kabar IMR" if s.get("wide") else ""
+        rows["en"].append(f'<li><a href="/updates/{m}/">{MONTHS_EN[mo-1]} {y}</a>: {num(s["decisions_new"], "en")} decisions, {num(s["laws_new"], "en")} laws and instruments{wide_en}</li>')
+        rows["id"].append(f'<li><a href="/updates/{m}/">{MONTHS_ID[mo-1]} {y}</a>: {num(s["decisions_new"], "id")} putusan, {num(s["laws_new"], "id")} undang-undang dan instrumen{wide_id}</li>')
     body = (
         '<p class="eyebrow">Migration Jurisprudence from the South</p>'
-        '<h1 lang="en">What’s new in the databases</h1><h1 lang="id">Kabar terbaru basis data</h1>'
-        '<p class="lede" lang="en">A short monthly update on the court decisions, laws and instruments added to the IMR databases. It is put together automatically from the public record of changes on GitHub, so every number can be traced to the files themselves.</p>'
-        '<p class="lede" lang="id">Kabar bulanan singkat tentang putusan pengadilan, undang-undang dan instrumen yang ditambahkan ke basis data IMR. Kabar ini disusun secara otomatis dari catatan perubahan yang terbuka di GitHub, sehingga setiap angka dapat ditelusuri ke berkasnya.</p>'
+        '<h1 lang="en">Monthly news from IMR</h1><h1 lang="id">Kabar bulanan IMR</h1>'
+        '<p class="lede" lang="en">Once a month we write about what IMR has done, the work of our interns and volunteers, how the site is being used, and the court decisions and laws added to the databases. The data part is put together from the public record of changes on GitHub, so every number in it can be traced to the files themselves.</p>'
+        '<p class="lede" lang="id">Sebulan sekali kami menulis tentang kegiatan IMR, hasil kerja para pemagang dan relawan kami, cara situs ini digunakan, serta putusan pengadilan dan undang-undang yang ditambahkan ke basis data. Bagian data disusun dari catatan perubahan yang terbuka di GitHub, sehingga setiap angka di dalamnya dapat ditelusuri ke berkasnya.</p>'
         + signup_form("en") + signup_form("id")
         + '<section class="s"><h2 lang="en">Issues</h2><h2 lang="id">Edisi</h2>'
         f'<ul lang="en">{"".join(rows["en"]) or "<li>The first issue appears at the start of next month.</li>"}</ul>'
@@ -588,8 +684,8 @@ def write_index():
         '<p class="fine" lang="en">Also available as an <a href="/updates/feed.xml">RSS feed</a>.</p>'
         '<p class="fine" lang="id">Tersedia juga sebagai <a href="/updates/feed.xml">umpan RSS</a>.</p></section>')
     (OUT_SITE / "index.html").write_text(page(
-        "What’s new in the databases",
-        "Monthly update on new court decisions and laws in the Institute for Migrant Rights databases, in English and Indonesian.",
+        "Monthly news from IMR",
+        "Monthly email from the Institute for Migrant Rights: IMR news, the work of interns and volunteers, and new court decisions and laws in the databases, in English and Indonesian.",
         f"{BASE_URL}/updates/", body), encoding="utf-8")
 
     items = []
@@ -601,17 +697,17 @@ def write_index():
                      f"<description>{esc(s['brief_en'])}</description></item>")
     (OUT_SITE / "feed.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel>\n'
-        "<title>Institute for Migrant Rights: what’s new in the databases</title>\n"
+        "<title>Institute for Migrant Rights: monthly news</title>\n"
         f"<link>{BASE_URL}/updates/</link>\n"
-        "<description>Monthly update on new court decisions and laws in the IMR databases.</description>\n"
+        "<description>IMR news, the work of interns and volunteers, and new court decisions and laws in the IMR databases.</description>\n"
         "<language>en</language>\n" + "\n".join(items) + "\n</channel></rss>\n", encoding="utf-8")
 
     thanks = OUT_SITE / "thanks" / "index.html"
     thanks.parent.mkdir(parents=True, exist_ok=True)
     thanks.write_text(page("Thank you", "Thank you for signing up.", f"{BASE_URL}/updates/thanks/",
         '<p class="eyebrow">Updates</p><h1 lang="en">Thank you for signing up</h1><h1 lang="id">Terima kasih telah mendaftar</h1>'
-        '<p class="lede" lang="en">You will receive the monthly update on new court decisions and laws. You can unsubscribe at any time with the link in each email.</p>'
-        '<p class="lede" lang="id">Anda akan menerima kabar bulanan tentang putusan pengadilan dan undang-undang baru. Anda dapat berhenti berlangganan kapan saja melalui tautan di setiap email.</p>'
+        '<p class="lede" lang="en">You will receive our monthly email: IMR news, the work of our interns and volunteers, and new court decisions and laws. You can unsubscribe at any time with the link in each email.</p>'
+        '<p class="lede" lang="id">Anda akan menerima email bulanan kami: kabar IMR, hasil kerja para pemagang dan relawan, serta putusan pengadilan dan undang-undang baru. Anda dapat berhenti berlangganan kapan saja melalui tautan di setiap email.</p>'
         '<p><a href="/updates/">← Updates</a> · <a href="/databases/">Databases</a></p>',
         '<meta name="robots" content="noindex">'), encoding="utf-8")
 
@@ -648,16 +744,16 @@ def signup_strip():
             open_form = (f'<form name="{name}" method="POST" action="/updates/thanks/" data-netlify="true" netlify-honeypot="bot-field">'
                          f'<input type="hidden" name="form-name" value="{name}"><p hidden><label>Leave this empty <input name="bot-field"></label></p>')
         return (f'<div class="iu-{lang}" lang="{lang}"><p class="iu-t"><b>{T("Monthly email", "Email bulanan")}</b>: '
-                f'{T("new court decisions and laws in the databases, in English and Indonesian.", "putusan pengadilan dan undang-undang baru dalam basis data, dalam bahasa Inggris dan Indonesia.")} '
+                f'{T("what IMR has been doing, the work of our interns and volunteers, and new court decisions and laws in the databases, in English and Indonesian.", "kegiatan IMR, hasil kerja para pemagang dan relawan kami, serta putusan pengadilan dan undang-undang baru dalam basis data, dalam bahasa Inggris dan Indonesia.")} '
                 f'<a href="/updates/">{T("See past issues", "Lihat edisi sebelumnya")}</a></p>'
                 f'{open_form}<input type="email" name="email" required autocomplete="email" placeholder="{ph}" aria-label="{ph}">'
                 f'<button type="submit">{T("Sign up", "Daftar")}</button></form></div>')
-    css = ("<style>.imr-updates{background:var(--nb-paper,#EEE9E5);border-top:1px solid var(--nb-rule,#C8BCB1);padding:22px 0;font-family:'Figtree',system-ui,sans-serif;font-size:16px;line-height:1.5;color:var(--nb-ink,#2E2116)}"
+    css = ("<style>.imr-updates{background:var(--nb-paper,#E5EEE8);border-top:1px solid var(--nb-rule,#B2C7BC);padding:22px 0;font-family:'Figtree',system-ui,sans-serif;font-size:16px;line-height:1.5;color:var(--nb-ink,#172D24)}"
            ".imr-updates .iu-in{max-width:1120px;margin:0 auto;padding:0 24px}.imr-updates .iu-t{margin:0 0 10px}"
-           ".imr-updates a{color:var(--nb-red,#8F5E12)}"
+           ".imr-updates a{color:var(--nb-red,#1E6B4A)}"
            ".imr-updates form{display:flex;flex-wrap:wrap;gap:8px;max-width:560px}"
-           ".imr-updates input[type=email]{flex:1 1 220px;min-width:0;font:inherit;padding:8px 10px;border:1px solid var(--nb-rule,#C8BCB1);background:#fff}"
-           ".imr-updates button{font:inherit;font-weight:600;padding:8px 16px;border:0;background:var(--nb-ink,#2E2116);color:#fff;cursor:pointer}"
+           ".imr-updates input[type=email]{flex:1 1 220px;min-width:0;font:inherit;padding:8px 10px;border:1px solid var(--nb-rule,#B2C7BC);background:#fff}"
+           ".imr-updates button{font:inherit;font-weight:600;padding:8px 16px;border:0;background:var(--nb-ink,#172D24);color:#fff;cursor:pointer}"
            "html[lang=id] .imr-updates .iu-en{display:none}html:not([lang=id]) .imr-updates .iu-id{display:none}</style>")
     return (f'{STRIP_START}\n<aside class="imr-updates" aria-label="Monthly updates by email" data-noi18n>{css}'
             f'<div class="iu-in">{one("en")}{one("id")}</div></aside>\n{STRIP_END}')
@@ -665,7 +761,9 @@ def signup_strip():
 
 def add_signup_strips():
     strip = signup_strip()
-    for rel in SIGNUP_PAGES:
+    carrying = [p.relative_to(SITE).as_posix() for p in SITE.rglob("*.html")
+                if STRIP_START in p.read_text(encoding="utf-8", errors="ignore")]
+    for rel in sorted(set(SIGNUP_PAGES) | set(carrying)):
         path = SITE / rel
         if not path.exists():
             continue
@@ -687,6 +785,9 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--month", help="YYYY-MM; default: last month")
     ap.add_argument("--ref", default="HEAD", help="branch or commit to read history from")
+    ap.add_argument("--preview", action="store_true",
+                    help="write only newsletter/drafts/<YYYY-MM>/ (email and page), for reading before the month ends; "
+                         "nothing on the site changes")
     args = ap.parse_args()
     today = dt.date.today()
     if args.month:
@@ -714,13 +815,19 @@ def main():
     if since_note and not notes:
         notes = {"en": f"This first issue covers everything added since the databases moved to GitHub on {nice_date(since_note, 'en')}.",
                  "id": f"Edisi pertama ini mencakup semua yang ditambahkan sejak basis data pindah ke GitHub pada {nice_date(since_note, 'id')}."}
-    secs = {lang: sections(data, labels[lang], lang, notes.get(lang)) for lang in ("en", "id")}
+    extras = load_extras(month)
+    data_secs = {lang: sections(data, labels[lang], lang, notes.get(lang)) for lang in ("en", "id")}
+    secs = {lang: extra_sections(extras, lang) + data_secs[lang] for lang in ("en", "id")}
     url = f"{BASE_URL}/updates/{month}/"
-    title_en = f"What’s new in the databases: {labels['en']}"
-    title_id = f"Kabar terbaru basis data: {labels['id']}"
+    if extras:
+        title_en = f"IMR monthly news: {labels['en']}"
+        title_id = f"Kabar bulanan IMR: {labels['id']}"
+    else:
+        title_en = f"What’s new in the databases: {labels['en']}"
+        title_id = f"Kabar terbaru basis data: {labels['id']}"
 
     # web page
-    body = [f'<p class="eyebrow"><a href="/updates/" style="color:inherit;text-decoration:none"><span lang="en">Monthly updates</span><span lang="id">Kabar bulanan</span></a></p>',
+    body = [f'<p class="eyebrow"><a href="/updates/" style="color:inherit;text-decoration:none"><span lang="en">Monthly news</span><span lang="id">Kabar bulanan</span></a></p>',
             f'<h1 lang="en">{esc(title_en)}</h1><h1 lang="id">{esc(title_id)}</h1>']
     for lang in ("en", "id"):
         body.append(f'<div lang="{lang}">')
@@ -728,9 +835,11 @@ def main():
             body.append(f'<section class="s"><h2>{esc(head)}</h2>{"".join(blocks)}</section>')
         body.append("</div>")
     body.append(signup_form("en") + signup_form("id"))
-    out = OUT_SITE / month
+    out = (ROOT / "newsletter" / "drafts" / month) if args.preview else (OUT_SITE / month)
     out.mkdir(parents=True, exist_ok=True)
-    brief_en = re.sub(r"<[^>]+>", "", " ".join(secs["en"][0][1][1:2]))
+    brief_blocks = data_secs["en"][0][1]
+    brief_en = re.sub(r"<[^>]+>", " ", next((b for b in brief_blocks if b.startswith("<ul>")), brief_blocks[-1]))
+    brief_en = re.sub(r"\s+", " ", brief_en).strip()
     (out / "index.html").write_text(page(title_en, html.unescape(brief_en)[:300], url, "\n".join(body)), encoding="utf-8")
 
     summary = {"month": month, "base_commit": base, "end_commit": end,
@@ -738,20 +847,25 @@ def main():
                "brief_en": html.unescape(brief_en),
                "decisions_new": len(data["decisions_new"]), "decisions_checked": len(data["decisions_checked"]),
                "laws_new": sum(len(t["rows"]) for t in data["laws"]),
-               "developments_new": len(data["developments"]), "incoming_new": data["incoming"]}
+               "developments_new": len(data["developments"]), "incoming_new": data["incoming"], "wide": bool(extras)}
     (out / "summary.json").write_text(json.dumps(summary, indent=1, ensure_ascii=False), encoding="utf-8")
 
     # email
-    mail = OUT_MAIL / month
+    mail = out if args.preview else OUT_MAIL / month
     mail.mkdir(parents=True, exist_ok=True)
-    elabels = {"subject": f"IMR databases: what’s new, {labels['en']} / Kabar terbaru, {labels['id']}",
+    subject = (f"IMR monthly news, {labels['en']} / Kabar bulanan IMR, {labels['id']}" if extras
+               else f"IMR databases: what’s new, {labels['en']} / Kabar terbaru, {labels['id']}")
+    elabels = {"subject": subject,
                "h1_en": title_en, "h1_id": title_id}
     (mail / "email.html").write_text(email_html(month, elabels, secs, url), encoding="utf-8")
     (mail / "email.txt").write_text(email_text(elabels, secs, url), encoding="utf-8")
     (mail / "subject.txt").write_text(elabels["subject"] + "\n", encoding="utf-8")
 
-    write_index()
-    add_signup_strips()
+    if args.preview:
+        print(f"Preview only, nothing on the site changed: {out.relative_to(ROOT)}/")
+    else:
+        write_index()
+        add_signup_strips()
     print(f"{month}: base {base[:7]} -> end {end[:7]}; {summary['decisions_new']} decisions, "
           f"{summary['laws_new']} laws, {summary['developments_new']} timeline entries")
 
