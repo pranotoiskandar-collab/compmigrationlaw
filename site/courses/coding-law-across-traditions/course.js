@@ -28,7 +28,8 @@
       tradNone: 'No added readings', countries: 'Countries', courts: 'Regional and international courts',
       dwCourt: 'IMR scores the rules on domestic work country by country. Choose a country for this exercise.',
       noPrint: 'If no print window opened, the app you are reading this in may block printing. Some phone and tablet apps do. You can download your version as a file with the button beside this one, or open this page in Safari or Chrome and print or save it from there.',
-      fileName: 'coding-law-across-traditions.html'
+      fileName: 'coding-law-across-traditions.html',
+      lk: { pub: 'Published version', oa: 'Open access', free: 'Free copy', pd: 'Full text, free of copyright' }
     },
     id: {
       leave: 'Lewati', back: 'Pakai lagi', remove: 'Hapus', added: 'ditambahkan', yours: 'bacaan anda',
@@ -49,7 +50,8 @@
       tradNone: 'Tanpa bacaan tambahan', countries: 'Negara', courts: 'Pengadilan regional dan internasional',
       dwCourt: 'IMR menilai aturan pekerjaan rumah tangga per negara. Pilih sebuah negara untuk latihan ini.',
       noPrint: 'Jika jendela cetak tidak terbuka, aplikasi yang anda pakai untuk membaca halaman ini mungkin memblokir pencetakan. Beberapa aplikasi di ponsel dan tablet memang begitu. Anda dapat mengunduh versi anda sebagai berkas dengan tombol di sebelahnya, atau membuka halaman ini di Safari atau Chrome lalu mencetak atau menyimpannya dari sana.',
-      fileName: 'mengodekan-hukum-lintas-tradisi.html'
+      fileName: 'mengodekan-hukum-lintas-tradisi.html',
+      lk: { pub: 'Versi terbit', oa: 'Akses terbuka', free: 'Salinan gratis', pd: 'Teks lengkap, bebas hak cipta' }
     }
   };
   function lang() { return /^id/.test(document.documentElement.lang || '') ? 'id' : 'en'; }
@@ -111,7 +113,7 @@
       box.setAttribute('data-noi18n', '');
       if (!code || !D.sug[code]) { box.innerHTML = ''; return; }
       var n = box.getAttribute('data-ex'), s = D.sug[code], fill = s.fill || {}, c = cname(code), h = '', notes = [];
-      var KEY = { one: '1', branch: '3', agree: '4', reasons: '5', travel: 't' };
+      var KEY = { one: '1', branch: '3', agree: '4', machine: '4', reasons: '5', travel: 't' };
       if (n === 'wonlost') {
         if ((s['2w'] || []).length || (s['2l'] || []).length) {
           h = '<p class="cr-meta">' + esc(L.won) + '</p>' + list(s['2w']) + '<p class="cr-meta">' + esc(L.lost) + '</p>' + list(s['2l']);
@@ -131,7 +133,7 @@
           if (fill[k]) notes.push(L.fill(fill[k], c));
           if (n === 'reasons') notes.push(L.mob);
         }
-        if (n === 'agree' && (s['7'] || []).length) {
+        if (n === 'machine' && (s['7'] || []).length) {
           h += '<p class="cr-meta">' + esc(L.pilot) + '</p>' + list(s['7']);
           if (fill['7']) notes.push(L.fill(fill['7'], c));
         }
@@ -147,13 +149,21 @@
     var x = TRAD[st.trad];
     if (!x) return [];
     var out = [];
-    if (n === '5' && x.glenn) out.push({ c: x.glenn, f: '' });
+    if (n === '8' && x.glenn) out.push({ c: x.glenn, f: '' });
     (x['s' + n] || []).forEach(function (r) { out.push({ c: r.cite, f: r.course }); });
     return out;
   }
+  function linksHtml(c) {
+    var ls = (D.links || {})[c];
+    if (!ls || !ls.length) return '';
+    return '<ul class="cr-links">' + ls.map(function (l) {
+      return '<li><a href="' + esc(l[2]) + '" class="cr-lk cr-lk-' + esc(l[0]) + '" rel="noopener">' + esc(t().lk[l[0]] || '') +
+        '</a> <span class="cr-host">' + esc(l[1]) + '</span></li>';
+    }).join('') + '</ul>';
+  }
   function addedLi(r, rid, tag, removable) {
-    return '<li class="cr-r' + (st.off[rid] ? ' off' : '') + '" data-rid="' + esc(rid) + '"><span class="cr-cite">' + esc(r.c) +
-      ' <span class="cr-tag">' + esc(tag) + '</span></span> ' +
+    return '<li class="cr-r' + (st.off[rid] ? ' off' : '') + '" data-rid="' + esc(rid) + '"><span class="cr-body"><span class="cr-cite">' + esc(r.c) +
+      ' <span class="cr-tag">' + esc(tag) + '</span></span>' + linksHtml(r.c) + '</span> ' +
       (removable ? '<button type="button" class="cr-x gp-noprint" data-act="remove">' + esc(t().remove) + '</button>'
                  : '<button type="button" class="cr-x gp-noprint" data-act="drop" aria-pressed="' + (st.off[rid] ? 'true' : 'false') + '">' + esc(st.off[rid] ? t().back : t().leave) + '</button>') + '</li>';
   }

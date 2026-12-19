@@ -160,22 +160,35 @@ URL_RE = re.compile(r"https?://[^\s,;]+[^\s,;.]")
 SOURCE_COURSE = RES["courses"]
 
 
-def cite_html(c, links=None):
-    """A citation with any web address in it made into a link, and published/free links after it."""
+LINKS = json.loads((SRC / "links.json").read_text(encoding="utf-8"))
+LINK_LABEL = {"pub": ("Published version", "Versi terbit"), "oa": ("Open access", "Akses terbuka"),
+              "free": ("Free copy", "Salinan gratis"), "pd": ("Full text, free of copyright", "Teks lengkap, bebas hak cipta")}
+
+
+def cite_html(c):
+    """A citation with any web address in it made into a link."""
     out, last = [], 0
     for m in URL_RE.finditer(c):
         out.append(esc(c[last:m.start()]))
         out.append(f'<a href="{esc(m.group(0))}">{esc(m.group(0))}</a>')
         last = m.end()
     out.append(esc(c[last:]))
-    h = "".join(out)
-    for en, _idn, url in links or []:
-        h += f' <a class="cr-link" href="{esc(url)}">{esc(tr(en, _idn))}</a>'
-    return h
+    return "".join(out)
 
 
-def reading_li(c, kind, sid, rid, links=None):
-    return (f'<li class="cr-r" data-rid="{rid}" data-kind="{kind}"><span class="cr-cite" data-noi18n>{cite_html(c, links)}</span>'
+def links_html(c):
+    """Where to read it: the published version, and a free copy where one exists."""
+    ls = LINKS.get(c) or []
+    if not ls:
+        return ""
+    items = "".join(
+        f'<li><a href="{esc(u)}" class="cr-lk cr-lk-{k}" rel="noopener">{esc(tr(*LINK_LABEL[k]))}</a>'
+        f' <span class="cr-host" data-noi18n>{esc(h)}</span></li>' for k, h, u in ls)
+    return f'<ul class="cr-links">{items}</ul>'
+
+
+def reading_li(c, kind, sid, rid):
+    return (f'<li class="cr-r" data-rid="{rid}" data-kind="{kind}"><span class="cr-body"><span class="cr-cite" data-noi18n>{cite_html(c)}</span>{links_html(c)}</span>'
             f' <button type="button" class="cr-x gp-noprint" data-act="drop" aria-pressed="false">{tr("Leave out", "Lewati")}</button></li>')
 
 
@@ -202,14 +215,22 @@ main.append(f"""<section class="gp-sec" id="about"><p class="gp-num">{tr("About 
 {"".join(f"<p>{esc(p)}</p>" for p in INTRO_EN)}
 </section>""")
 
+OUTCOMES = SYL["outcomes"]
+main.append(f"""<section class="gp-sec" id="outcomes"><p class="gp-num">{tr("Learning outcomes", "Capaian pembelajaran")}</p><h2>{tr("What students will be able to do", "Yang akan dapat dilakukan mahasiswa")}</h2>
+<p>{tr("By the end of the course, students should be able to:", "Pada akhir mata kuliah, mahasiswa diharapkan dapat:")}</p>
+<ol class="cr-outcomes">{"".join(f"<li>{esc(tr(en, idn))}</li>" for en, idn in OUTCOMES)}</ol>
+</section>""")
+
 TRADS = RES["traditions"]
 # resources.json is keyed by the sessions of the first draft; map them to the current sessions.
-POOL_FROM = {"1": [("1", None)], "2": [("3", None)], "3": [("7", None), ("4", [0, 1])], "4": [("4", [2, 3])],
-             "5": [("2", None)], "6": [("5", None)], "7": [("6", None)]}
+# new week -> (session of the Law beyond the West pool, which readings; None = all)
+POOL_FROM = {"1": [("1", None)], "2": [("3", [1, 2])], "3": [("3", [0, 3, 4])], "4": [("4", [0, 1])], "5": [("7", None)],
+             "6": [("4", [2])], "7": [("4", [3])], "8": [("2", [1, 2, 3])], "9": [("2", [0, 4])],
+             "10": [("5", [2, 5, 1])], "11": [("5", [0, 3, 4])], "12": [("6", [2, 3, 4])], "13": [("6", [0, 1])]}
 POOL = {k: [p for old, idx in v for i, p in enumerate(RES["pool"].get(old, [])) if idx is None or i in idx] for k, v in POOL_FROM.items()}
-TRAD_DATA = [{**{k: v for k, v in t.items() if k not in ("s2", "s5")}, "s5": t.get("s2", []), "s6": t.get("s5", [])} for t in TRADS]
+TRAD_DATA = [{**{k: v for k, v in t.items() if k not in ("s2", "s5")}, "s8": t.get("s2", []), "s11": t.get("s5", [])} for t in TRADS]
 main.append(f"""<section class="gp-sec gp-noprint" id="adjust"><p class="gp-num">{tr("Make it yours", "Sesuaikan")}</p><h2>{tr("Adjust the course to where you teach", "Sesuaikan mata kuliah dengan tempat anda mengajar")}</h2>
-<p>{tr("The syllabus was written for Indonesian students. Choose another country and each coding exercise suggests decisions from its courts in the IMR data. Choose a legal tradition and Sessions 5 and 6 offer readings on it. You can also leave out readings, add readings from the Law beyond the West course series or your own, and print the result.", "Silabus ini ditulis untuk mahasiswa Indonesia. Pilih negara lain, dan setiap latihan pengodean akan menyarankan putusan dari pengadilan negara itu dalam data IMR. Pilih sebuah tradisi hukum, dan Sesi 5 serta Sesi 6 akan menawarkan bacaan tentang tradisi itu. Anda juga dapat melewati bacaan, menambah bacaan dari rangkaian mata kuliah Law beyond the West atau bacaan anda sendiri, lalu mencetak hasilnya.")}</p>
+<p>{tr("The syllabus was written for Indonesian students. Choose another country and each coding exercise suggests decisions from its courts in the IMR data. Choose a legal tradition and Weeks 8 and 11 offer readings on it. You can also leave out readings, add readings from the Law beyond the West course series or your own, and print the result.", "Silabus ini ditulis untuk mahasiswa Indonesia. Pilih negara lain, dan setiap latihan pengodean akan menyarankan putusan dari pengadilan negara itu dalam data IMR. Pilih sebuah tradisi hukum, dan Minggu 8 serta Minggu 11 akan menawarkan bacaan tentang tradisi itu. Anda juga dapat melewati bacaan, menambah bacaan dari rangkaian mata kuliah Law beyond the West atau bacaan anda sendiri, lalu mencetak hasilnya.")}</p>
 <div class="gp-form">
 <label>{tr("Decisions from", "Putusan dari")}<select id="cr-country"><option value="">{tr("Indonesia, as written", "Indonesia, sesuai silabus")}</option></select></label>
 <label>{tr("Legal tradition", "Tradisi hukum")}<select id="cr-trad"><option value="">{tr("No added readings", "Tanpa bacaan tambahan")}</option>{"".join(f'<option value="{esc(t["key"])}">{esc(tr(t["en"], t["id"]))}</option>' for t in TRADS)}</select></label>
@@ -221,37 +242,45 @@ main.append(f"""<section class="gp-sec gp-noprint" id="adjust"><p class="gp-num"
 <p class="cr-small" id="cr-printnote" role="status" hidden data-noi18n></p>
 <div class="cr-printhead" id="cr-printhead" data-noi18n></div>""")
 
+AB = SYL["abroad"]
+main.append(f"""<section class="gp-sec" id="abroad"><p class="gp-num">{tr("Outside Indonesia", "Di luar Indonesia")}</p><h2>{tr("Teaching it outside Indonesia", "Mengajarkannya di luar Indonesia")}</h2>
+<p>{esc(tr(*AB["lead"]))}</p>
+<ol class="cr-steps">{"".join(f"<li><b>{esc(tr(*h))}</b>: <span>{esc(tr(*b))}</span></li>" for h, b in AB["steps"])}</ol>
+<p>{esc(tr(*AB["close"]))}</p>
+</section>""")
+
 for s in SESS:
     n = s["n"]
     tr(s["title_en"], s["title_id"])
     gist_en, gist_id = s["gist_en"].strip().strip("[]").strip(), s["gist_id"].strip().strip("[]").strip()
     tr(gist_en, gist_id)
     tr(s["ex_en"], s["ex_id"])
-    sup = "".join(reading_li(r, "sup", n, f"s{n}-r{i + 1}", s.get("links", {}).get(r)) for i, r in enumerate(s["supporting"]))
+    sup = "".join(reading_li(r, "sup", n, f"s{n}-r{i + 1}") for i, r in enumerate(s["supporting"]))
     pool = POOL.get(str(n), [])
     pool_html = "".join(
-        f'<li data-pid="s{n}-p{i + 1}"><span class="cr-cite" data-noi18n>{esc(p["cite"])}</span>'
+        f'<li data-pid="s{n}-p{i + 1}"><span class="cr-cite" data-noi18n>{esc(p["cite"])}</span>{links_html(p["cite"])}'
         f' <span class="cr-from">{esc(tr("From " + SOURCE_COURSE[p["course"]]["en"], "Dari " + SOURCE_COURSE[p["course"]]["id"]))}</span>'
         f' <button type="button" class="cr-add" data-act="add">{tr("Add", "Tambahkan")}</button></li>'
         for i, p in enumerate(pool))
-    if s.get("part"):
-        main.append(f'<div class="cr-part"><p>{tr(s["part"][0], s["part"][1])}</p></div>')
-    main.append(f"""<section class="gp-sec cr-s" id="session-{n}" data-s="{n}">
-<p class="gp-num">{tr(f"Session {n} · {s['weeks'][0]}", f"Sesi {n} · {s['weeks'][1]}")}</p><h2>{esc(s["title_en"])}</h2>
-<p class="cr-gist">{esc(gist_en)}</p>
-<h3>{tr("Main reading", "Bacaan utama")}</h3>
+    readings = "" if not s["main"] else f"""<h3>{tr("Main reading", "Bacaan utama")}</h3>
 <ul class="cr-list cr-main">{reading_li(s["main"], "main", n, f"s{n}-r0")}</ul>
 <h3>{tr("Supporting readings", "Bacaan pendukung")}</h3>
 <ul class="cr-list cr-sup">{sup}</ul>
-<ul class="cr-list cr-added" aria-live="polite"></ul>
 <details class="cr-more gp-noprint"><summary>{tr("Add a reading", "Tambah bacaan")}</summary>
 <p class="cr-small">{tr("From the Law beyond the West course series, which shares this course's interest in legal thinking outside the West:", "Dari rangkaian mata kuliah Law beyond the West, yang sama-sama menaruh perhatian pada pemikiran hukum di luar Barat:")}</p>
 <ul class="cr-pool">{pool_html}</ul>
 <form class="cr-own" data-act="own"><label>{tr("Or add your own", "Atau tambahkan bacaan anda sendiri")}<input type="text" maxlength="400" placeholder="{tr("Author, title, publisher, year, pages", "Penulis, judul, penerbit, tahun, halaman")}"></label><button type="submit" class="cr-add">{tr("Add", "Tambahkan")}</button></form>
-</details>
-<h3>{tr("Coding exercise", "Latihan pengodean")}</h3>
+</details>"""
+    if s.get("part"):
+        main.append(f'<div class="cr-part"><p>{tr(s["part"][0], s["part"][1])}</p></div>')
+    main.append(f"""<section class="gp-sec cr-s" id="session-{n}" data-s="{n}">
+<p class="gp-num">{tr(s['weeks'][0], s['weeks'][1])}</p><h2>{esc(s["title_en"])}</h2>
+<p class="cr-gist">{esc(gist_en)}</p>
+{readings}
+<ul class="cr-list cr-added" aria-live="polite"></ul>
+<h3>{tr("Coding exercise", "Latihan pengodean") if s["main"] else tr("In class", "Di kelas")}</h3>
 <p class="cr-ex">{esc(s["ex_en"])}</p>
-<div class="cr-dec" data-ex="{s["dec"]}"></div>
+{f'<div class="cr-dec" data-ex="{s["dec"]}"></div>' if s["dec"] else ""}
 </section>""")
 
 main.append(f"""<section class="gp-sec" id="reuse"><p class="gp-num">{tr("Reuse", "Penggunaan ulang")}</p><h2>{tr("Teach it, change it, share it", "Ajarkan, ubah, dan bagikan")}</h2>
@@ -266,7 +295,7 @@ main.append(f"""<section class="gp-sec gp-noprint" id="comments"><p class="gp-nu
 <form name="course-comments" method="POST" action="/{SLUG}/thanks/" data-netlify="true" netlify-honeypot="website" class="cr-form">
 <input type="hidden" name="form-name" value="course-comments">
 <p hidden><label data-noi18n>Website <input name="website"></label></p>
-<label>{tr("Session or part (optional)", "Sesi atau bagian (tidak wajib)")}<select name="session"><option value="">{tr("The whole course", "Seluruh mata kuliah")}</option>{"".join(f'<option value="{s["n"]}">{tr(f"Session {s['n']}", f"Sesi {s['n']}")}</option>' for s in SESS)}</select></label>
+<label>{tr("Week or part (optional)", "Minggu atau bagian (tidak wajib)")}<select name="session"><option value="">{tr("The whole course", "Seluruh mata kuliah")}</option>{"".join(f'<option value="{s["n"]}">{tr(f"Week {s['n']}", f"Minggu {s['n']}")}</option>' for s in SESS)}</select></label>
 <label>{tr("Your comment", "Masukan anda")}<textarea name="comment" required maxlength="5000" rows="6"></textarea></label>
 <label>{tr("Name (optional)", "Nama (tidak wajib)")}<input name="name" type="text" maxlength="120"></label>
 <label>{tr("Email, if you would like a reply (optional)", "Email, jika anda ingin dibalas (tidak wajib)")}<input name="email" type="email" maxlength="160"></label>
@@ -283,12 +312,20 @@ CSS = """
 .cr-draft{max-width:720px;margin-left:auto!important;margin-right:auto!important;text-align:left}
 .cr-list{list-style:none;margin:6px 0 0;padding:0}
 .cr-r{display:flex;gap:10px;align-items:flex-start;justify-content:space-between;padding:8px 0;border-bottom:1px dotted #B2C7BC;line-height:1.5}
-.cr-r .cr-cite{flex:1;overflow-wrap:anywhere}
+.cr-r .cr-body{flex:1;min-width:0}
+.cr-cite{overflow-wrap:anywhere}
 .cr-r.off .cr-cite{text-decoration:line-through;color:#7F9A8C}
+.cr-r.off .cr-links{display:none}
+.cr-links{list-style:none;display:flex;flex-wrap:wrap;gap:2px 16px;margin:5px 0 0;padding:0;font-size:13.5px;line-height:1.4}
+.cr-links li{margin:0;padding:0}
+.cr-lk{font-weight:600;color:#1E6B4A;text-decoration:none;border-bottom:1px solid #B2C7BC}
+.cr-lk:hover,.cr-lk:focus{border-bottom-color:#1E6B4A}
+.cr-lk-oa::before{content:"";display:inline-block;width:7px;height:7px;margin-right:6px;border-radius:50%;background:#1E6B4A;vertical-align:1px}
+.cr-host{color:#3D5A4D;font-size:12.5px}
+.cr-pool .cr-links{margin-bottom:2px}
 .cr-r .cr-tag{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:999px;background:#E5EEE8;color:#1E6B4A;font-size:12.5px;font-weight:600;text-decoration:none}
 .cr-x,.cr-add{font:inherit;font-size:13.5px;font-weight:600;padding:4px 10px;border:1px solid #1E6B4A;border-radius:6px;background:#FFFFFF;color:#1E6B4A;cursor:pointer;white-space:nowrap}
 .cr-x[aria-pressed="true"]{background:#1E6B4A;color:#FFFFFF}
-.cr-link{font-size:14px;margin-left:4px}
 .cr-more{margin:12px 0 0;padding:10px 12px;background:#F6FAF7;border:1px solid #D5E2DA;border-radius:6px}
 .cr-more summary{cursor:pointer;font-weight:600;color:#1E6B4A}
 .cr-part{margin:40px 0 0;padding:14px 0 0;border-top:2px solid #172D24}
@@ -313,12 +350,16 @@ CSS = """
 .cr-form{display:grid;gap:12px;max-width:640px;margin-top:12px}
 .cr-form label{display:flex;flex-direction:column;gap:4px;font-size:14.5px;color:#3D5A4D}
 .cr-cite-as{overflow-wrap:anywhere}
+.cr-outcomes,.cr-steps{padding-left:22px}
+.cr-outcomes li,.cr-steps li{margin:6px 0;line-height:1.5}
 .cr-printhead{display:none}
 @media print{
  .cr-r.off,.cr-x,.cr-more,.cr-draft .gp-btn,.gp-hero .gp-btn,#comments{display:none!important}
  .cr-printhead:not(:empty){display:block;margin:0 0 12px;font-size:15px}
  .cr-s{break-inside:auto}
  a{color:#172D24;text-decoration:none}
+ .cr-lk{border:0}
+ .cr-lk::after{content:" " attr(href);font-weight:400;font-size:11px;overflow-wrap:anywhere}
 }
 </style>
 """
@@ -332,6 +373,9 @@ DATA = {
     "pool": POOL,
     "trad": TRAD_DATA,
     "srcCourse": SOURCE_COURSE,
+    "links": {c: v for c, v in LINKS.items()
+              if any(c == p["cite"] for ps in POOL.values() for p in ps)
+              or any(c == t.get("glenn") or any(c == r["cite"] for k in ("s2", "s5") for r in t.get(k, [])) for t in TRADS)},
 }
 
 head = '\n<script src="/assets/lang-course.js" defer></script>'
