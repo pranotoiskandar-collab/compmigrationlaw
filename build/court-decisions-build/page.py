@@ -152,7 +152,7 @@ body=f'''<main style="padding: 64px 0 88px" id="court-decisions">
 <div class="g-btns" id="cd-dls" data-noi18n></div>
 <p class="g-note">Cite as: Institute for Migrant Rights (2026), Migration Jurisprudence from the South, version 0.1, https://theimr.org/court-decisions/. The summaries are ours and the judgments belong to their courts. Links point to official or public copies.</p>
 <p class="g-note">This page summarizes court decisions for research and advocacy. It is not legal advice. If you know a decision that should be here, or you find a mistake, write to <a href="mailto:secretariat@theimr.org">secretariat@theimr.org</a>.</p>
-<div class="g-acts"><a href="/legal-clinic/">Open the Legal Clinic</a><a href="/legal-help/">Find free legal help</a></div>
+<div class="g-acts"><a href="/legal-clinic/">Open the Legal Clinic</a><a href="/legal-help/">Find free legal assistance</a></div>
 </section>
 </div>
 </main>'''

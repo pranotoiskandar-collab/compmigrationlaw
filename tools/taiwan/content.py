@@ -289,7 +289,7 @@ TOPICS = [
         "short": {
             "zh": "被打、被關、被監控、證件被扣、被不合理的債務綁住，或工作和報酬顯不相當，都可能是人口販運。被認定為人口販運被害人，可以得到安置保護、通譯與法律協助，並可申請一年的居留許可和工作許可。因被販運而觸犯的其他違法行為，可以減輕或免除責任。",
             "id": "Dipukul, dikurung, diawasi terus, dokumen ditahan, diikat utang yang tidak masuk akal, atau upah jauh tidak sebanding dengan pekerjaan bisa merupakan perdagangan orang. Orang yang diakui sebagai korban perdagangan orang bisa mendapat tempat tinggal aman, penerjemah, dan bantuan hukum, serta bisa meminta izin tinggal satu tahun dan izin kerja. Pelanggaran lain yang terjadi karena diperdagangkan dapat dikurangi atau dibebaskan dari hukuman.",
-            "en": "Being hit, locked in, watched, having your documents held, being bound by an unreasonable debt, or doing work for pay far below what the work is worth can all be trafficking. A person identified as a trafficking victim can get shelter, an interpreter and legal help, and can apply for a one-year residence permit and a work permit. Offences committed because of being trafficked can be reduced or excused.",
+            "en": "Being hit, locked in, watched, having your documents held, being bound by an unreasonable debt, or doing work for pay far below what the work is worth can all be trafficking. A person identified as a trafficking victim can get shelter, an interpreter and legal assistance, and can apply for a one-year residence permit and a work permit. Offences committed because of being trafficked can be reduced or excused.",
         },
         "law": {
             "zh": ["《人口販運防制法》第2條：不法手段包括強暴、脅迫、拘禁、監控、詐術、隱瞞重要資訊、不當債務約束、扣留重要文件，或利用他人難以求助的處境；強迫勞動或「勞動與報酬顯不相當」都屬人口販運。",
@@ -304,7 +304,7 @@ TOPICS = [
                    "KUHP Taiwan Pasal 302 (perampasan kemerdekaan); UU Pencegahan Pelecehan Seksual."],
             "en": ["Human Trafficking Prevention Act Art. 2: unlawful means include violence, threats, confinement, monitoring, deception, hiding key information, unreasonable debt bondage, holding important documents, or exploiting someone who finds it hard to seek help. Forced labor, or work paid \"clearly out of proportion\" to the labor, counts as trafficking.",
                    "Art. 14: a person identified as a victim may apply for a one-year residence permit (renewable) and apply directly for a work permit.",
-                   "Art. 15: protection, medical care, interpreting, legal help, counselling, support during questioning, rent subsidy, and shelter.",
+                   "Art. 15: protection, medical care, interpreting, legal assistance, counselling, support during questioning, rent subsidy, and shelter.",
                    "Art. 27: criminal or administrative offences a victim committed because of being trafficked may be reduced or excused.",
                    "Criminal Code Art. 302 (unlawful confinement); Sexual Harassment Prevention Act."],
         },
@@ -742,7 +742,7 @@ QA = [
      "q": {"zh": "這是人口販運嗎？", "id": "Apakah ini perdagangan orang?", "en": "Is this trafficking?"},
      "a": {"zh": "被拘禁、監控、證件被扣、被不合理債務綁住、工作與報酬顯不相當，都可能是人口販運。被害人可得到安置、通譯、法律協助，以及一年居留和工作許可。危險時打 110。",
            "id": "Dikurung, diawasi, dokumen ditahan, diikat utang tidak wajar, atau upah jauh tidak sebanding dengan pekerjaan bisa merupakan perdagangan orang. Korban bisa mendapat tempat tinggal aman, penerjemah, bantuan hukum, serta izin tinggal dan izin kerja satu tahun. Dalam bahaya, telepon 110.",
-           "en": "Confinement, being watched, documents held, unreasonable debt, or pay far below the work can all be trafficking. Victims can get shelter, an interpreter, legal help, and a one-year residence and work permit. In danger, call 110."},
+           "en": "Confinement, being watched, documents held, unreasonable debt, or pay far below the work can all be trafficking. Victims can get shelter, an interpreter, legal assistance, and a one-year residence and work permit. In danger, call 110."},
      "link": "rights/abuse-trafficking/"},
     {"k": "injury 受傷 職災 生病 sakit cedera kecelakaan kerja insurance 保險 健保 asuransi",
      "q": {"zh": "工作受傷怎麼辦？", "id": "Saya cedera saat bekerja. Apa yang harus saya lakukan?", "en": "I was hurt at work. What now?"},

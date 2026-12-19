@@ -100,7 +100,7 @@ def svg(k):
 
 # Links used under the problems: (href, English, Indonesian)
 L = {
-    'help': ('/legal-help/', 'Find free legal help', 'Cari bantuan hukum gratis'),
+    'help': ('/legal-help/', 'Find free legal assistance', 'Cari bantuan hukum gratis'),
     'now': ('/help/#danger', 'Emergency numbers', 'Nomor darurat'),
     'tc': ('/legal-clinic/trafficking-check/', 'Could this be trafficking? Self-check', 'Apakah ini perdagangan orang? Periksa sendiri'),
     'ask': ('/legal-clinic/#ask-imr', 'Ask IMR', 'Tanya IMR'),
@@ -109,7 +109,7 @@ L = {
     'sheets': ('/country-sheets/', 'Country sheets', 'Lembar negara'),
     'check': ('/rights-checklist/', 'Know your rights before you go', 'Kenali hak anda sebelum berangkat'),
     'wiz': ('/legal-clinic/#wiz', 'Prepare a rights communication', 'Siapkan komunikasi hak'),
-    'helpid': ('/legal-help/?country=ID', 'Free legal help in Indonesia', 'Bantuan hukum gratis di Indonesia'),
+    'helpid': ('/legal-help/?country=ID', 'Free legal assistance in Indonesia', 'Bantuan hukum gratis di Indonesia'),
 }
 for _h, en, id_ in L.values():
     t(en, id_)
@@ -179,7 +179,7 @@ P = [
        'Simpan foto paspor anda dan catat nomornya. Kirimkan salinannya kepada keluarga anda.'),
       ('Contact the Indonesian embassy (KBRI) or consulate (KJRI). They can contact your employer or agency. If your passport cannot be recovered, they can give you a travel document to go home (Surat Perjalanan Laksana Paspor, SPLP).',
        'Hubungi Kedutaan Besar Republik Indonesia (KBRI) atau Konsulat Jenderal Republik Indonesia (KJRI). Mereka dapat menghubungi majikan atau agensi anda. Bila paspor anda tidak dapat diambil kembali, mereka dapat memberikan dokumen perjalanan agar anda bisa pulang (Surat Perjalanan Laksana Paspor, SPLP).'),
-      ('Report it to the labour office or the police in the country where you work. Free legal help can go with you.',
+      ('Report it to the labour office or the police in the country where you work. Free legal assistance can go with you.',
        'Laporkan kepada kantor ketenagakerjaan atau polisi di negara tempat anda bekerja. Layanan bantuan hukum gratis dapat mendampingi anda.'),
       ('If your employer also does not pay you, threatens you or does not let you leave, this may be forced labour or trafficking. Do the self-check.',
        'Bila majikan anda juga tidak membayar upah, mengancam anda, atau tidak membiarkan anda pergi, hal ini mungkin merupakan kerja paksa atau perdagangan orang. Lakukan pemeriksaan sendiri.')],
@@ -191,7 +191,7 @@ P = [
        'Catat setiap hari anda bekerja, jam kerja anda, dan berapa yang dibayarkan. Simpan slip gaji, bukti transfer bank, dan pesan-pesan.'),
       ('Ask your employer for the missing pay in writing, if it is safe.',
        'Bila aman, mintalah kekurangan upah kepada majikan secara tertulis.'),
-      ('Go to the labour office or labour court of the country where you work, with free legal help. Do not wait: many countries set a time limit for claims.',
+      ('Go to the labour office or labour court of the country where you work, with free legal assistance. Do not wait: many countries set a time limit for claims.',
        'Datangi kantor ketenagakerjaan atau pengadilan perburuhan di negara tempat anda bekerja, bersama layanan bantuan hukum gratis. Jangan menunda: banyak negara menetapkan batas waktu untuk mengajukan tuntutan.'),
       ('Tell the Indonesian embassy (KBRI) or consulate (KJRI) before you go home.',
        'Laporkan kepada KBRI atau KJRI sebelum anda pulang.')],
@@ -215,7 +215,7 @@ P = [
        'Bandingkan pekerjaan anda dengan perjanjian kerja yang anda tandatangani di Indonesia. Simpan kedua perjanjian bila anda diberi perjanjian baru di luar negeri.'),
       ('Report it to the Indonesian placement agency (P3MI) that sent you and to KP2MI. The agency has duties to you under Indonesian law.',
        'Laporkan kepada perusahaan penempatan (P3MI) yang memberangkatkan anda dan kepada KP2MI. Perusahaan penempatan memiliki kewajiban kepada anda menurut hukum Indonesia.'),
-      ('Get free legal help in the country where you work before you sign anything new.',
+      ('Get free legal assistance in the country where you work before you sign anything new.',
        'Mintalah bantuan hukum gratis di negara tempat anda bekerja sebelum menandatangani apa pun yang baru.')],
      ['help', 'sheets', 'ask']),
     ('fees', 'fees', 'I paid too much to the agency, or I am in debt', 'Saya membayar terlalu mahal kepada agensi, atau saya terjerat utang',
@@ -235,7 +235,7 @@ P = [
        'Periksakan diri ke dokter dan simpan setiap surat keterangan medis dan kuitansi.'),
       ('Tell your employer in writing that you are sick or were hurt at work, and when it happened.',
        'Beri tahu majikan secara tertulis bahwa anda sakit atau cedera di tempat kerja, dan kapan hal itu terjadi.'),
-      ('For BPJS Ketenagakerjaan claims, call 175. Ask the embassy or free legal help about the insurance in the country where you work.',
+      ('For BPJS Ketenagakerjaan claims, call 175. Ask the embassy or free legal assistance about the insurance in the country where you work.',
        'Untuk klaim BPJS Ketenagakerjaan, hubungi 175. Tanyakan kepada KBRI atau layanan bantuan hukum gratis tentang asuransi di negara tempat anda bekerja.')],
      ['help', 'after']),
     ('status', 'status', 'I left my employer, or my visa has expired', 'Saya meninggalkan majikan, atau visa saya sudah habis',
@@ -243,7 +243,7 @@ P = [
      'Anda tetap memiliki hak, termasuk atas upah yang sudah anda peroleh. Namun anda mungkin berisiko ditangkap, jadi mintalah nasihat lebih dahulu.',
      [('Contact the Indonesian embassy (KBRI) or consulate (KJRI). They can help with documents and going home.',
        'Hubungi KBRI atau KJRI. Mereka dapat membantu urusan dokumen dan kepulangan.'),
-      ('Ask free legal help before you go to the immigration office. Some countries have programmes that let workers fix their status or leave without a penalty.',
+      ('Ask free legal assistance before you go to the immigration office. Some countries have programmes that let workers fix their status or leave without a penalty.',
        'Mintalah bantuan hukum gratis sebelum mendatangi kantor imigrasi. Beberapa negara memiliki program yang memungkinkan pekerja memperbaiki statusnya atau pulang tanpa sanksi.'),
       ('Keep your proof of work and pay. You can still claim unpaid wages.',
        'Simpan bukti pekerjaan dan upah anda. Anda tetap dapat menuntut upah yang belum dibayar.')],
@@ -285,7 +285,7 @@ P = [
        'Simpan kuitansi, bukti transfer, pesan-pesan, dan nama orang-orang yang berurusan dengan anda.'),
       ('Report to KP2MI on 0800 1000 and to the manpower office (Dinas Tenaga Kerja) in your regency or city.',
        'Laporkan kepada KP2MI di 0800 1000 dan kepada Dinas Tenaga Kerja di kabupaten atau kota anda.'),
-      ('If you were deceived, you can also report it to the police. Free legal help can go with you.',
+      ('If you were deceived, you can also report it to the police. Free legal assistance can go with you.',
        'Bila anda ditipu, anda juga dapat melaporkannya kepada polisi. Layanan bantuan hukum gratis dapat mendampingi anda.')],
      ['helpid', 'ask']),
 ]
@@ -307,9 +307,9 @@ TXT = {
     'dw': t('from IMR\'s Domestic Workers database', 'dari basis data Pekerja Rumah Tangga IMR'),
     'help': t('Where to get help', 'Tempat meminta bantuan'),
     'none': t('Not on this list?', 'Tidak ada dalam daftar ini?'),
-    'none2': t('Ask IMR in your own words, or find free legal help. If the authorities did nothing, the Legal Clinic can help you take the case to a UN or regional human rights body.',
+    'none2': t('Ask IMR in your own words, or find free legal assistance. If the authorities did nothing, the Legal Clinic can help you take the case to a UN or regional human rights body.',
                'Tanyakan kepada Tanya IMR dengan kata-kata anda sendiri, atau carilah bantuan hukum gratis. Bila pihak berwenang tidak bertindak, Klinik Hukum dapat membantu anda membawa kasus ke badan hak asasi manusia PBB atau regional.'),
-    'disc': t('This page gives general information, not legal advice. Laws change; check with free legal help before you act.',
+    'disc': t('This page gives general information, not legal advice. Laws change; check with free legal assistance before you act.',
               'Halaman ini berisi informasi umum, bukan nasihat hukum. Hukum dapat berubah; tanyakan kepada layanan bantuan hukum gratis sebelum bertindak.'),
 }
 

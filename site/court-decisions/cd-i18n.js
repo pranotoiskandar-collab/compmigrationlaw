@@ -41,7 +41,7 @@
 "Cite as: Institute for Migrant Rights (2026), Migration Jurisprudence from the South: Court Decisions, version 0.2, https://theimr.org/court-decisions/. The summaries are ours and the judgments belong to their courts. Links point to official or public copies.": "Kutip sebagai: Institute for Migrant Rights (2026), Pandangan Hukum Migrasi dari Dunia Berkembang: Putusan Pengadilan, versi 0.2, https://theimr.org/court-decisions/. Ringkasan adalah karya kami dan putusan milik pengadilannya. Tautan mengarah ke salinan resmi atau publik.",
 "This page summarizes court decisions for research and advocacy. It is not legal advice. If you know a decision that should be here, or you find a mistake, write to": "Halaman ini merangkum putusan pengadilan untuk penelitian dan advokasi, bukan nasihat hukum. Jika anda tahu putusan yang seharusnya ada di sini, atau menemukan kesalahan, tulis ke",
 "Open the Legal Clinic": "Buka Klinik Hukum",
-"Find free legal help": "Cari bantuan hukum gratis",
+"Find free legal assistance": "Cari bantuan hukum gratis",
 "Railway line at Cianjur station, c. 1890": "Jalur kereta di stasiun Cianjur, sekitar 1890",
 "Court Decisions": "Putusan Pengadilan",
 "About this collection: focus and comparators": "Tentang koleksi ini: fokus dan pembanding",

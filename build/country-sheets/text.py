@@ -55,11 +55,11 @@ FEATURES = [
         0: ('We found no official help line.',
             'Kami tidak menemukan saluran bantuan resmi.')}),
     ('legalaid', 'scale', ('A lawyer abroad', 'Pengacara di luar negeri'), {
-        2: ('By law, the government pays for legal help abroad, also in court.',
+        2: ('By law, the government pays for legal assistance abroad, also in court.',
             'Menurut undang-undang, pemerintah membiayai bantuan hukum di luar negeri, termasuk di pengadilan.'),
-        1: ('The government may pay for legal help abroad, case by case.',
+        1: ('The government may pay for legal assistance abroad, case by case.',
             'Pemerintah dapat membiayai bantuan hukum di luar negeri, kasus demi kasus.'),
-        0: ('We found no legal help paid by the government.',
+        0: ('We found no legal assistance paid by the government.',
             'Kami tidak menemukan bantuan hukum yang dibiayai pemerintah.')}),
     ('shelter', 'house', ('Safe place to stay', 'Tempat penampungan'), {
         2: ('By law, embassies in the main countries must have a safe place to stay.',

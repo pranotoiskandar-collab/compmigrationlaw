@@ -129,9 +129,9 @@ main += '\n<section class="g-sec" id="methods">\n<p class="g-eye">%s</p>\n<h2>%s
      "Setiap perbandingan berbobot bergantung pada bobot yang dipilih; uji stabilitas menunjukkan seberapa sering tiap negara mendapat skor tertinggi pada 10.000 pembobotan acak.")]),
   t("How to cite", "Cara mengutip"))
 main += sec("help", R[11], "FROM RESEARCH TO PRACTICE", ("From research to practice", "Dari riset ke praktik"),
-  ("Free legal help and a way to bring a complaint, for domestic workers and the people who support them.", "Bantuan hukum gratis dan cara mengajukan pengaduan, bagi pekerja rumah tangga dan orang-orang yang mendampingi mereka."),
+  ("Free legal assistance and a way to bring a complaint, for domestic workers and the people who support them.", "Bantuan hukum gratis dan cara mengajukan pengaduan, bagi pekerja rumah tangga dan orang-orang yang mendampingi mereka."),
   '<div class="g-grid2">\n<div class="g-card"><h3>%s</h3><p>%s</p><div class="g-acts"><a href="/legal-help/?country=ID">Indonesia</a><a href="/legal-help/?country=PH">%s</a><a href="/legal-help/">%s</a></div></div>\n<div class="g-card"><h3>%s</h3><p>%s</p><div class="g-acts"><a href="/legal-clinic/">%s</a><a href="/court-decisions/">%s</a></div></div>\n</div>' % (
-    t("Free legal help", "Bantuan hukum gratis"), t("Organizations in countries of origin and destination, with phone numbers we have checked.", "Organisasi di negara asal dan tujuan, dengan nomor telepon yang sudah kami periksa."),
+    t("Free legal assistance", "Bantuan hukum gratis"), t("Organizations in countries of origin and destination, with phone numbers we have checked.", "Organisasi di negara asal dan tujuan, dengan nomor telepon yang sudah kami periksa."),
     t("Philippines", "Filipina"), t("All countries", "Semua negara"), t("Courts and complaints", "Pengadilan dan pengaduan"),
     t("Bring a complaint to a human rights body through our Legal Clinic, or read how courts have decided cases about migrant workers.", "Ajukan pengaduan ke badan hak asasi manusia melalui Klinik Hukum kami, atau baca bagaimana pengadilan memutus perkara tentang pekerja migran."),
     t("Open the Legal Clinic", "Buka Klinik Hukum"), t("Court decisions", "Putusan pengadilan")))

@@ -3,7 +3,7 @@
 oto approved this on 15 December 2026 (the "Get help" page and the menu split from the self-help tools audit).
 On every page of the build copy:
 - the header button "Submit a rights communication" becomes "Get help now" and opens /help/;
-- the Legal Clinic menu starts with "Get help now", then "For workers and families" (free legal help,
+- the Legal Clinic menu starts with "Get help now", then "For workers and families" (free legal assistance,
   rights checklist, trafficking self-check, after you return, Ask IMR, offline app), then
   "For helpers and lawyers" (rights communication, how the Clinic works, and the sections that were
   already there: arguments that work, where to take a case, from research to practice);
@@ -24,7 +24,7 @@ BASE = 'https://theimr.org'
 HEAD = ('<span style="display:block;padding:12px 16px 2px;font:500 11px \'Figtree\',monospace;letter-spacing:.12em;'
         'text-transform:uppercase;color:#3D5A4D">%s</span>')
 WORKER = [  # (href, label): links for workers and families, in this order
-    ('/legal-help/', 'Find free legal help'),
+    ('/legal-help/', 'Find free legal assistance'),
     ('/rights-checklist/', 'Know your rights before you go'),
     ('/legal-clinic/problems/', 'Common problems: what to do'),
     ('/legal-clinic/trafficking-check/', 'Could this be trafficking? Self-check'),
