@@ -1,4 +1,4 @@
-name: Monthly database update
+name: Monthly email (IMR news and database update)
 # On the 1st of each month, write last month's "What's new in the databases" issue
 # (web page in site/updates/, email in newsletter/) and open a pull request for an editor.
 # Nothing is emailed here.
@@ -42,6 +42,7 @@ jobs:
             - Web page: `site/updates/${{ steps.write.outputs.month }}/index.html`
             - Email: `newsletter/${{ steps.write.outputs.month }}/email.html`
 
-            Optional: add a short editor's note in `tools/digest/notes/${{ steps.write.outputs.month }}.json` and re-run this workflow.
+            Before merging: write the IMR news, the interns' and volunteers' finished work, and the site's visits and downloads in `tools/digest/news/${{ steps.write.outputs.month }}.json` (see tools/digest/README.md), then re-run this workflow. Without that file the issue carries only the data.
+            Optional: add a short note to the data part in `tools/digest/notes/${{ steps.write.outputs.month }}.json`.
             Merging publishes the page. If Buttondown is connected, the email then appears there as a draft for one person to send.
           assignees: pranotoiskandar-collab
