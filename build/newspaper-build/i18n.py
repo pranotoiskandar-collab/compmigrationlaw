@@ -9,8 +9,8 @@ J = lambda x: json.dumps(x, ensure_ascii=False)
 HOME = {
  "Institute for Migrant Rights · Cianjur, West Java": "Institute for Migrant Rights · Cianjur, Jawa Barat",
  "Migration law, collected, coded and explained.": "Hukum migrasi, dihimpun, dikodekan, dan dijelaskan.",
- "An initiative trying to be of some use to people who cross borders to work: free legal help for workers and families, open data for researchers.": "Sebuah prakarsa yang berusaha sedikit berguna bagi mereka yang melintasi batas negara untuk bekerja: bantuan hukum gratis bagi pekerja dan keluarganya, data terbuka bagi peneliti.",
- "Get legal help →": "Cari bantuan hukum →",
+ "An initiative trying to be of some use to people who cross borders to work: free legal assistance for workers and families, open data for researchers.": "Sebuah prakarsa yang berusaha sedikit berguna bagi mereka yang melintasi batas negara untuk bekerja: bantuan hukum gratis bagi pekerja dan keluarganya, data terbuka bagi peneliti.",
+ "Get legal assistance →": "Cari bantuan hukum →",
  "Explore the data →": "Jelajahi data →",
  "Source: IMR Court Decisions database.": "Sumber: basis data Putusan Pengadilan IMR.",
  "Explore the decisions →": "Jelajahi putusan →",
@@ -26,7 +26,7 @@ HOME = {
  "Changing employer, dismissal": "Pindah majikan, pemecatan",
  "Return and after": "Pulang dan sesudahnya",
  "Claims from home, residence": "Tuntutan dari rumah, izin tinggal",
- "Find free legal help →": "Cari bantuan hukum gratis →",
+ "Find free legal assistance →": "Cari bantuan hukum gratis →",
  "What works where →": "Apa yang berhasil, dan di mana →",
  "Prepare a rights communication →": "Siapkan pengaduan hak →",
  "Questions people ask us": "Pertanyaan yang sering diajukan kepada kami",
@@ -101,7 +101,7 @@ CLINIC = {
  "In many cases you can still make a claim after you come home. Keep your documents. The Clinic can help you take the case to an international body.": "Dalam banyak kasus, Anda masih bisa menuntut setelah pulang. Simpan dokumen Anda. Klinik bisa membantu membawa kasus ke badan internasional.",
  "Could this be trafficking? Self-check →": "Apakah ini perdagangan orang? Periksa sendiri →",
  "What your government promises →": "Apa yang dijanjikan pemerintah Anda →",
- "Find free legal help →": "Cari bantuan hukum gratis →",
+ "Find free legal assistance →": "Cari bantuan hukum gratis →",
  "What works where →": "Apa yang berhasil, dan di mana →",
  "Prepare a rights communication →": "Siapkan pengaduan hak →",
 }

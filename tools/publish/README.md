@@ -9,7 +9,7 @@ pages free of generated additions, so page rebuilds never clash with them.
 |---|---|
 | `10_duplicates.py` | Removes pages of merged duplicate decisions (`data/court-decisions/duplicates.csv`) and redirects their addresses to the kept record |
 | `14_origin_courts.py` | Recounts "Courts at home" (section XII of /countries-of-origin/) from the published decisions |
-| `15_live_counts.py` | Rewrites every count stated in page text (decisions, candidates, coded, countries, laws, Atlas norms and instruments, rules, legal help contacts) on /databases/, /court-decisions/, /data-quality/, /impact/, /domestic-workers/ and llms.txt, EN and ID together; the build log lists any sentence it no longer finds |
+| `15_live_counts.py` | Rewrites every count stated in page text (decisions, candidates, coded, countries, laws, Atlas norms and instruments, rules, legal assistance contacts) on /databases/, /court-decisions/, /data-quality/, /impact/, /domestic-workers/ and llms.txt, EN and ID together; the build log lists any sentence it no longer finds |
 | `18_support_page.py` | Rebuilds the "Why we need you" page (`/support/`) and its homepage band from the decisions table (`build/support-page/support.py`, Indonesian in `lang-support.js`), adds "Support us" to the main menu, sitemap and llms.txt |
 | `19_next_steps.py` | Adds a "Where next?" band (Ask IMR / Legal Clinic, the databases, volunteering) before the footer on /people.html, the homepage, every /corridors/ page and every /id/koridor/ page (Indonesian there; elsewhere via `id-extra.json`) |
 | `20_open_api.py` | `/api/v1/` static JSON + CSV per database and per country, and the `/open-data/` page (EN/ID) |

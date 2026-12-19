@@ -12,8 +12,8 @@ for f in SITE.rglob("*.html"):
     s = f.read_text(encoding="utf-8")
     if "/ratifications/" in s and "Case of the month" in s:
         continue
-    t = s.replace('<a href="/legal-help/">Find free legal help</a>\n',
-                  '<a href="/legal-help/">Find free legal help</a>\n<a href="/rights-checklist/">Know your rights before you go</a>\n', 1)
+    t = s.replace('<a href="/legal-help/">Find free legal assistance</a>\n',
+                  '<a href="/legal-help/">Find free legal assistance</a>\n<a href="/rights-checklist/">Know your rights before you go</a>\n', 1)
     m = SEC.search(t)
     if m:
         t = t.replace('<a href="/court-decisions/">Court Decisions</a>\n',

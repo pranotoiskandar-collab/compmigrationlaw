@@ -4,7 +4,7 @@ from shell import page
 MAIN = """<main id="app"><section style="padding:56px 0 24px"><div class="ft-narrow">
 <p class="ft-eye">For phones</p>
 <h1 class="ft-h1">Use IMR on your phone, even without signal</h1>
-<p class="ft-lede">Put IMR on your home screen like an app. Then save the Legal Clinic, the rights checklists and the list of free legal help on your phone, so they open at sea, in a dormitory or anywhere the signal is weak.</p>
+<p class="ft-lede">Put IMR on your home screen like an app. Then save the Legal Clinic, the rights checklists and the list of free legal assistance on your phone, so they open at sea, in a dormitory or anywhere the signal is weak.</p>
 
 <h2 class="ft-h2">1. Install</h2>
 <div class="ft-row" id="ap-install-row" hidden><button type="button" class="ft-btn" id="ap-install">Install the IMR app</button></div>
@@ -15,7 +15,7 @@ MAIN = """<main id="app"><section style="padding:56px 0 24px"><div class="ft-nar
 </div>
 
 <h2 class="ft-h2">2. Save for use without signal</h2>
-<p class="ft-note">Saves about 1 MB: the Legal Clinic, the rights checklists for all countries, the free legal help directory and the trafficking self-check. Do this once on Wi-Fi. Pages you open later are saved too.</p>
+<p class="ft-note">Saves about 1 MB: the Legal Clinic, the rights checklists for all countries, the free legal assistance directory and the trafficking self-check. Do this once on Wi-Fi. Pages you open later are saved too.</p>
 <div class="ft-row"><button type="button" class="ft-btn" id="ap-save">Save now</button></div>
 <p class="ft-note" id="ap-status" role="status" data-noi18n></p>
 
@@ -45,7 +45,7 @@ if('serviceWorker' in navigator)navigator.serviceWorker.addEventListener('messag
 I18N = {
     "For phones": "Untuk ponsel",
     "Use IMR on your phone, even without signal": "Pakai IMR di ponsel, bahkan tanpa sinyal",
-    "Put IMR on your home screen like an app. Then save the Legal Clinic, the rights checklists and the list of free legal help on your phone, so they open at sea, in a dormitory or anywhere the signal is weak.":
+    "Put IMR on your home screen like an app. Then save the Legal Clinic, the rights checklists and the list of free legal assistance on your phone, so they open at sea, in a dormitory or anywhere the signal is weak.":
         "Pasang IMR di layar utama ponsel seperti aplikasi. Lalu simpan Klinik Hukum, daftar periksa hak, dan daftar bantuan hukum gratis di ponsel anda, sehingga semuanya tetap bisa dibuka di laut, di asrama, atau di mana pun sinyalnya lemah.",
     "1. Install": "1. Pasang", "Install the IMR app": "Pasang aplikasi IMR",
     "Android (Chrome):": "Android (Chrome):", " open the menu (three dots), then choose ": " buka menu (tiga titik), lalu pilih ",
@@ -53,7 +53,7 @@ I18N = {
     "iPhone (Safari):": "iPhone (Safari):", " press the ": " tekan tombol ", "Share": "Bagikan", " button, then ": ", lalu ",
     "Add to Home Screen": "Tambahkan ke Layar Utama",
     "2. Save for use without signal": "2. Simpan untuk dipakai tanpa sinyal",
-    "Saves about 1 MB: the Legal Clinic, the rights checklists for all countries, the free legal help directory and the trafficking self-check. Do this once on Wi-Fi. Pages you open later are saved too.":
+    "Saves about 1 MB: the Legal Clinic, the rights checklists for all countries, the free legal assistance directory and the trafficking self-check. Do this once on Wi-Fi. Pages you open later are saved too.":
         "Menyimpan sekitar 1 MB, yakni Klinik Hukum, daftar periksa hak untuk semua negara, direktori bantuan hukum gratis, dan cek mandiri perdagangan orang. Lakukan sekali saat tersambung Wi-Fi. Halaman yang anda buka kemudian juga akan tersimpan.",
     "Save now": "Simpan sekarang",
     "Saved pages stay only on your phone. A rights communication written in the Legal Clinic without signal waits on the phone and is sent when the phone is online again. Nothing is sent anywhere else.":
@@ -61,6 +61,6 @@ I18N = {
 }
 
 page("/app/", "Use IMR on your phone",
-     "Install theimr.org as an app on Android or iPhone and save the Legal Clinic, rights checklists and free legal help directory for use without signal.",
+     "Install theimr.org as an app on Android or iPhone and save the Legal Clinic, rights checklists and free legal assistance directory for use without signal.",
      MAIN, head='<link rel="stylesheet" href="/assets/features.css">', scripts='<script src="/assets/features.js" defer></script>\n' + JS, i18n=I18N)
 print("ok")

@@ -1,4 +1,4 @@
-"""Update the "Free legal help" box on country pages (/countries/ and /id/negara/) in place.
+"""Update the "Free legal assistance" box on country pages (/countries/ and /id/negara/) in place.
 
 Country pages are not rebuilt casually (a full build.py run wipes boxes that other steps add), so this
 script swaps only the help box for the one helpbox.py makes now: emergency numbers first, then places
@@ -23,7 +23,7 @@ for code, c in LH['countries'].items():
     NAME[('id', c['id'])] = code
 
 # The help box runs from its heading to the end of the note that closes it.
-BOX = re.compile(r'(<h2[^>]*>(?:Free legal help in|Bantuan hukum gratis di) ([^<]+)</h2>\n?)(.*?)'
+BOX = re.compile(r'(<h2[^>]*>(?:Free legal assistance in|Bantuan hukum gratis di) ([^<]+)</h2>\n?)(.*?)'
                  r'(?:<p class="g-note">(?:Checked against the named source|Diperiksa terhadap sumber yang disebutkan)[^\n]*?</p>)', re.S)
 
 changed = 0

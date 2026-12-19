@@ -120,14 +120,14 @@ print('menu updated on', n, 'pages')
 
 # ---------- 6b. Legal Clinic menu: the practical parts of the site (Pranoto, 2026-11-13) ----------
 def ex(u): return os.path.exists(SITE + u.split('#')[0] + ('index.html' if u.split('#')[0].endswith('/') else ''))
-CLIN = [(None, [('/legal-clinic/', 'Prepare a rights communication'), ('/legal-clinic/trafficking-check/', 'Could this be trafficking? Self-check'), ('/legal-clinic/how-we-work/', 'How the Clinic works'), ('/legal-help/', 'Find free legal help')]),
+CLIN = [(None, [('/legal-clinic/', 'Prepare a rights communication'), ('/legal-clinic/trafficking-check/', 'Could this be trafficking? Self-check'), ('/legal-clinic/how-we-work/', 'How the Clinic works'), ('/legal-help/', 'Find free legal assistance')]),
         ('Arguments that work', [('/legal-clinic/what-works/', 'What works where'), ('/court-decisions/#argument', 'Arguments courts accepted or rejected'), ('/court-decisions/#compare', 'Compare courts and countries')]),
         ('Where to take a case', [('/gcc/mechanisms/', 'Gulf States'), ('/east-asia/mechanisms/', 'East Asia'), ('/southeast-asia/mechanisms/', 'Southeast Asia')]),
         ('From research to practice', [('/gcc/#help', 'Gulf States'), ('/east-asia/#help', 'East Asia'), ('/southeast-asia/#help', 'Southeast Asia'),
                                        ('/countries-of-origin/#help', 'Countries of Origin'), ('/domestic-workers/#help', 'Migrant Domestic Workers'),
                                        (ELEC + '#help', 'Elections and non-citizens'), ('/government-hate-speech/#report', 'Report official hate speech')])]
 ID.update({'Legal Clinic': 'Klinik Hukum', 'Prepare a rights communication': 'Siapkan pengaduan hak', 'How the Clinic works': 'Cara kerja Klinik',
-           'Find free legal help': 'Cari bantuan hukum gratis', 'Could this be trafficking? Self-check': 'Apakah ini perdagangan orang? Periksa sendiri', 'What works where': 'Apa yang berhasil, dan di mana', 'Arguments that work': 'Argumen yang berhasil',
+           'Find free legal assistance': 'Cari bantuan hukum gratis', 'Could this be trafficking? Self-check': 'Apakah ini perdagangan orang? Periksa sendiri', 'What works where': 'Apa yang berhasil, dan di mana', 'Arguments that work': 'Argumen yang berhasil',
            'Arguments courts accepted or rejected': 'Argumen yang diterima atau ditolak pengadilan', 'Compare courts and countries': 'Bandingkan pengadilan dan negara',
            'Where to take a case': 'Ke mana membawa perkara', 'From research to practice': 'Dari riset ke praktik',
            'Elections and non-citizens': 'Pemilu dan orang yang bukan warga negara', 'Report official hate speech': 'Laporkan ucapan kebencian pejabat'})
@@ -146,7 +146,7 @@ def ccur(p):
     for u in ['/legal-clinic/how-we-work/', '/legal-clinic/what-works/', '/legal-clinic/trafficking-check/', '/legal-help/', '/gcc/mechanisms/', '/east-asia/mechanisms/', '/southeast-asia/mechanisms/', '/legal-clinic/']:
         if r.startswith(u): return u
     return None
-COLD = re.compile(r'<a href="/?legal-clinic/"[^>]*>Legal Clinic</a>\s*<a href="/?legal-help/"[^>]*>Find legal help</a>')
+COLD = re.compile(r'<a href="/?legal-clinic/"[^>]*>Legal Clinic</a>\s*<a href="/?legal-help/"[^>]*>Find legal assistance</a>')
 CNEW = re.compile(r'<details data-imr-nav="clinic">.*?</details>', re.S)
 n = 0
 for p in files('.html'):

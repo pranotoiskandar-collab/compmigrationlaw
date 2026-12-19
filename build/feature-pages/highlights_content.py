@@ -68,7 +68,7 @@ HIGHLIGHTS = [
         "links": [
             ("/court-decisions/d/my-fice-2022/", "The decision in our database", "Putusan ini dalam basis data kami"),
             ("/domestic-workers/", "Domestic workers: how Malaysia's law covers them", "Pekerja rumah tangga: cakupan hukum Malaysia"),
-            ("/legal-help/", "Free legal help near you, including Malaysia", "Bantuan hukum gratis di dekat anda, termasuk di Malaysia"),
+            ("/legal-help/", "Free legal assistance near you, including Malaysia", "Bantuan hukum gratis di dekat anda, termasuk di Malaysia"),
         ],
         "post_en": "Case of the month: unpaid for five years, an Indonesian domestic worker in Malaysia was told she could not "
                    "claim because she had no permit. The courts disagreed: the Labour Court must hear her wage claim. "
