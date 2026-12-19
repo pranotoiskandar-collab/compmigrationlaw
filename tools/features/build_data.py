@@ -32,7 +32,7 @@ DATASETS = {
     'migration-law': ('Migration Law Atlas', 'Atlas Hukum Migrasi', '/migration-law/'),
     'national-laws': ('National laws: other regions', 'Undang-undang nasional: kawasan lain', '/migration-law/national-laws/'),
     'court-decisions': ('Court Decisions', 'Putusan Pengadilan', '/court-decisions/'),
-    'legal-help': ('Find free legal help', 'Cari bantuan hukum gratis', '/legal-help/'),
+    'legal-help': ('Find free legal assistance', 'Cari bantuan hukum gratis', '/legal-help/'),
 }
 
 SITUATIONS = {
@@ -60,7 +60,7 @@ LAYERS = [  # key, EN, ID
     ('treaties', 'Treaty status (ILO and UN)', 'Status perjanjian internasional (ILO dan PBB)'),
     ('decisions', 'Court decisions', 'Putusan pengadilan'),
     ('changes', 'Dated law changes', 'Perubahan hukum bertanggal'),
-    ('help', 'Free legal help (checked)', 'Bantuan hukum gratis (sudah dicek)'),
+    ('help', 'Free legal assistance (checked)', 'Bantuan hukum gratis (sudah dicek)'),
 ]
 
 TREATY_NAMES = {
@@ -288,7 +288,7 @@ def main():
                 C[s]['changes'].append({'ds': ds, 'd': r['date'], 'en': clean(r['change']),
                                         'id': clean(r.get(idcol, '')) if idcol else '', 'k': r.get('kind', '')})
 
-    # Free legal help (only entries with a checked date)
+    # Free legal assistance (only entries with a checked date)
     p = os.path.join(ROOT, 'site', 'legal-help', 'places.js')
     if os.path.exists(p):
         for m in re.finditer(r'\{\s*c:\s*"([A-Z]{2})"[^{}]*?checked:\s*"\d{4}', open(p, encoding='utf-8').read()):

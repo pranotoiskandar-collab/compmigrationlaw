@@ -98,7 +98,7 @@ BODY = CSS + """
 </fieldset>
 <button type="submit">Send</button>
 </form>
-<p class="vnote">Need legal help yourself? Volunteers cannot give legal advice. Please use the <a href="/legal-clinic/">Legal Clinic</a> or <a href="/legal-help/">find free legal help</a> near you.</p>
+<p class="vnote">Need legal assistance yourself? Volunteers cannot give legal advice. Please use the <a href="/legal-clinic/">Legal Clinic</a> or <a href="/legal-help/">find free legal assistance</a> near you.</p>
 <p style="margin-top:28px;font-size:16px;color:#4A3B2D">Already working with us? The starter kit, task packs and translation glossary are on <a href="https://github.com/pranotoiskandar-collab/compmigrationlaw/tree/main/volunteers">GitHub</a>. Questions: <a href="mailto:secretariat@theimr.org?subject=Volunteer">secretariat@theimr.org</a>.</p>
 </div>
 </section>

@@ -132,7 +132,7 @@ for r in rcsv('countries-of-origin/corridors.csv'):
         CORR[(o, d)] = dict(n=int(r['workers']), en='workers leaving %s for %s in %s, as recorded by the country of origin (%s%% of its departures)' % (cn(o), cn(d), r['period'], r['share']),
                             id='pekerja yang berangkat dari %s ke %s pada %s menurut catatan negara asal (%s%% dari seluruh keberangkatan)' % (cn(o, 'id'), cn(d, 'id'), r['period'], r['share']), db='countries-of-origin')
 
-# legal help places and emergency numbers (shared with patch_help.py)
+# legal assistance places and emergency numbers (shared with patch_help.py)
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import helpbox
 PLACES, EMER = helpbox.load(SITE)
@@ -426,7 +426,7 @@ for c in COUNTRIES:
             b.append('<h2>%s</h2>' % ('Migration corridors' if L == 'en' else 'Koridor migrasi'))
             b.append('<ul class="sp-chips">' + ''.join('<li><a href="%s">%s → %s</a></li>' % (u_corr(o, d_, L), E(cn(o, L)), E(cn(d_, L))) for o, d_ in corr) + '</ul>')
         if PLACES.get(c) or EMER.get(c):
-            b.append('<h2>%s</h2>' % ('Free legal help in %s' % C if L == 'en' else 'Bantuan hukum gratis di %s' % C))
+            b.append('<h2>%s</h2>' % ('Free legal assistance in %s' % C if L == 'en' else 'Bantuan hukum gratis di %s' % C))
             b.append(help_list(c, L))
         b.append(foot_notes(L, path)); b.append(research_box(L, KW_EN if L == 'en' else KW_ID))
         crumbs = [(tr(L, 'home'), '/' if L == 'en' else '/?lang=id'), (tr(L, 'countries'), IDX['countries'][0 if L == 'en' else 1]), (C, path)]
@@ -626,7 +626,7 @@ def glance(o, d_, m, ag, num, L):
     return '<ul class="sp-facts">%s</ul>' % ''.join('<li><b>%s</b>%s</li>' % (E(a), E(b)) for a, b in facts)
 def jump_links(L, have):
     names = [('questions', 'Common questions', 'Pertanyaan umum'), ('decisions', 'Court decisions', 'Putusan pengadilan'), ('domestic', 'Domestic workers', 'Pekerja rumah tangga'),
-             ('changes', 'Recent changes', 'Perubahan terbaru'), ('help', 'Free legal help', 'Bantuan hukum gratis'), ('related', 'Related corridors', 'Koridor terkait')]
+             ('changes', 'Recent changes', 'Perubahan terbaru'), ('help', 'Free legal assistance', 'Bantuan hukum gratis'), ('related', 'Related corridors', 'Koridor terkait')]
     return '<p class="sp-jump">%s %s</p>' % ('On this page:' if L == 'en' else 'Di halaman ini:', ' · '.join('<a href="#%s">%s</a>' % (k, en if L == 'en' else idn) for k, en, idn in names if k in have))
 def related(o, d_, L):
     same_o = [k for k in CORRS if k[0] == o and k != (o, d_)]; same_d = [k for k in CORRS if k[1] == d_ and k != (o, d_)]
@@ -646,8 +646,8 @@ for o, d_ in CORRS:
     for L in ('en', 'id'):
         O, Dn = cn(o, L), cn(d_, L); path = u_corr(o, d_, L); alt = u_corr(o, d_, 'id' if L == 'en' else 'en')
         if L == 'en':
-            title = '%s migrant workers in %s: law, court decisions and legal help' % (ORIGINS[o]['dem'], Dn)
-            lede = 'What the law says for workers who migrate from %s to %s: agreements between the two states, the labor and migration law of each side, court decisions from both, the treaties each has joined, and where to find free legal help.' % (O, Dn)
+            title = '%s migrant workers in %s: law, court decisions and legal assistance' % (ORIGINS[o]['dem'], Dn)
+            lede = 'What the law says for workers who migrate from %s to %s: agreements between the two states, the labor and migration law of each side, court decisions from both, the treaties each has joined, and where to find free legal assistance.' % (O, Dn)
             if num: lede += ' Size of the corridor: %s %s.' % (format(num['n'], ','), num['en'])
         else:
             title = 'Pekerja migran %s di %s: hukum, putusan pengadilan, dan bantuan hukum' % (O, Dn)
@@ -701,7 +701,7 @@ for o, d_ in CORRS:
         first = True
         for c in (d_, o):
             if PLACES.get(c) or EMER.get(c):
-                b.append('<h2%s>%s</h2>' % (' id="help"' if first else '', 'Free legal help in %s' % cn(c, L) if L == 'en' else 'Bantuan hukum gratis di %s' % cn(c, L))); first = False
+                b.append('<h2%s>%s</h2>' % (' id="help"' if first else '', 'Free legal assistance in %s' % cn(c, L) if L == 'en' else 'Bantuan hukum gratis di %s' % cn(c, L))); first = False
                 b.append(help_list(c, L))
         b.append('<p><a href="/legal-clinic/">%s →</a></p>' % ('IMR Legal Clinic: prepare a rights communication' if L == 'en' else 'Klinik Hukum IMR: siapkan pengaduan hak'))
         if rel: b.append(rel)
@@ -716,7 +716,7 @@ for L in ('en', 'id'):
     o_ = 0 if L == 'en' else 1; other = 1 - o_
     # countries
     title = 'Migrant workers’ rights by country' if L == 'en' else 'Hak pekerja migran menurut negara'
-    lede = ('One page per country, with court decisions, laws and policies, treaty status, migration corridors and free legal help, drawn from the IMR open databases.' if L == 'en'
+    lede = ('One page per country, with court decisions, laws and policies, treaty status, migration corridors and free legal assistance, drawn from the IMR open databases.' if L == 'en'
             else 'Satu halaman untuk setiap negara, berisi putusan pengadilan, peraturan dan kebijakan, status perjanjian internasional, koridor migrasi, dan bantuan hukum gratis, yang kami susun dari basis data terbuka IMR.')
     groups = [('Countries of origin', 'Negara asal', [c for c in COUNTRIES if c in ORIGINS]),
               ('Destinations in Asia and the Gulf', 'Negara tujuan di Asia dan Teluk', [c for c in COUNTRIES if c in DESTS and c not in ORIGINS]),
@@ -737,7 +737,7 @@ for L in ('en', 'id'):
     page(IDX['topics'][o_], L, title, lede, '\n'.join(b), IDX['topics'][other], {"@type": "CollectionPage"}, [(tr(L, 'home'), '/'), (tr(L, 'topics'), IDX['topics'][o_])])
     # corridors
     title = 'Migration corridors: law for migrant workers from origin to destination' if L == 'en' else 'Koridor migrasi: hukum bagi pekerja migran dari negara asal ke negara tujuan'
-    lede = ('One page per origin–destination pair, with the agreements between the two states, the law on each side, court decisions and free legal help.' if L == 'en'
+    lede = ('One page per origin–destination pair, with the agreements between the two states, the law on each side, court decisions and free legal assistance.' if L == 'en'
             else 'Satu halaman untuk setiap pasangan negara asal dan tujuan, berisi perjanjian antara kedua negara, hukum di masing-masing pihak, putusan pengadilan, dan bantuan hukum gratis.')
     b = ['<h1 class="g-h1">%s</h1>' % E(title), '<p class="sp-lede">%s</p>' % E(lede)]
     byo = defaultdict(list)
@@ -767,7 +767,7 @@ if ONLY == 'corridors':
             if h2 + '\n<ul class="sp-chips">' in t:
                 t = re.sub(re.escape(h2) + r'\n<ul class="sp-chips">.*?</ul>', lambda m: h2 + '\n' + chips, t, count=1, flags=re.S)
             else:
-                anchor = re.search(r'<h2>(?:Free legal help in|Bantuan hukum gratis di|About this page|Tentang halaman ini)', t)
+                anchor = re.search(r'<h2>(?:Free legal assistance in|Bantuan hukum gratis di|About this page|Tentang halaman ini)', t)
                 if not anchor: continue
                 t = t[:anchor.start()] + h2 + '\n' + chips + '\n' + t[anchor.start():]
             lab = 'corridor pages' if L == 'en' else 'halaman koridor'
@@ -784,7 +784,7 @@ if ONLY == 'corridors':
     print('corridors only | corridors', len(CORRS), '| pages written', len(URLS)); sys.exit(0)
 s = re.sub(r'\n## Browse by country, topic and corridor\n.*?(?=\n## |\Z)', '', s, flags=re.S)
 sec = ['\n## Browse by country, topic and corridor',
-       '- [Countries](%s/countries/): one page per country (%d) with court decisions, laws, treaty status, corridors and free legal help. Indonesian: %s/id/negara/' % (BASE, len(COUNTRIES), BASE),
+       '- [Countries](%s/countries/): one page per country (%d) with court decisions, laws, treaty status, corridors and free legal assistance. Indonesian: %s/id/negara/' % (BASE, len(COUNTRIES), BASE),
        '- [Topics](%s/topics/): court decisions by problem (%d topics), e.g. unpaid wages, recruitment fees, passport confiscation, detention and deportation. Indonesian: %s/id/topik/' % (BASE, len(TOPICS), BASE),
        '- [Migration corridors](%s/corridors/): %d origin–destination pages, e.g. [Indonesian workers in Malaysia](%s%s). Indonesian: %s/id/koridor/' % (BASE, len(CORRS), BASE, u_corr('ID', 'MY', 'en') if ('ID', 'MY') in CORRS else '/corridors/', BASE)]
 sec += ['- [%s](%s%s)' % (t['en'], BASE, u_topic(t['k'], 'en')) for t in TOPICS]

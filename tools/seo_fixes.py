@@ -52,7 +52,7 @@ FAMILIES = [
      ["{t}: court decisions in {x}", "{t}: cases in {x}", "{t} in {x}", "{x}: {t}"]),
     (r"^(?P<t>.+): court decisions and law on migrant workers$",
      ["{t}: court decisions and law", "{t}: cases and law", "{t}"]),
-    (r"^(?P<n>.+) migrant workers in (?P<x>.+): law, court decisions and legal help$",
+    (r"^(?P<n>.+) migrant workers in (?P<x>.+): law, court decisions and legal assistance$",
      ["{n} migrant workers in {x}: law and help", "{n} migrant workers in {x}", "{n} workers in {x}"]),
     (r"^Migration corridors: law for migrant workers from origin to destination$",
      ["Migration corridors: law from origin to destination"]),

@@ -9,7 +9,7 @@
   var TOPIC = (P.get('topic') || '').replace(/[^a-z]/g, '');
   document.documentElement.lang = L;
   var T = {
-    en: {title: 'Migrant worker law in', rules: 'What the law says', laws: 'Laws', decisions: 'Court decisions', help: 'Free legal help',
+    en: {title: 'Migrant worker law in', rules: 'What the law says', laws: 'Laws', decisions: 'Court decisions', help: 'Free legal assistance',
       more: 'More on theimr.org', ask: 'Ask IMR a question', note: 'Legal information, not legal advice. Check the official source.',
       checked: 'checked against the official text', notChecked: 'not yet checked against the official text', official: 'Official text', call: 'Call',
       won: 'Worker won', lost: 'Worker lost', counts: function (n) { return n[0] + ' coded rules · ' + n[1] + ' laws · ' + n[2] + ' court decisions'; },

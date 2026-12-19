@@ -49,7 +49,7 @@ nl = list(csv.DictReader(open(os.path.join(REPO, 'data/migration-law/national-la
 NL, NL_STATES = len(nl), len(set(r['s'] for r in nl))
 # countries of origin compared on the nine questions (codings.csv: one row per country and feature)
 ORIGIN = len(set(r['country'] for r in csv.DictReader(open(os.path.join(REPO, 'data/countries-of-origin/codings.csv'), encoding='utf-8'))))
-# free legal help directory: entries and countries in site/legal-help/places.js
+# free legal assistance directory: entries and countries in site/legal-help/places.js
 _lh = open(os.path.join(REPO, 'site/legal-help/places.js'), encoding='utf-8').read()
 _places = _lh[_lh.index('places:'):]
 _codes = re.findall(r'\{\s*c:\s*"([A-Z]{2})"', _places)
@@ -137,9 +137,9 @@ def update(path, lang):
         t = sub(r'Checked line by line against the judgment</td><td>[^<]*<', f'Checked line by line against the judgment</td><td>{f(status["P"])}<', t)
         t = sub(r'a comparison of [a-z ]+ countries of origin', f'a comparison of {w} countries of origin', t)
         t = sub(rf'<td>{num} countries of origin compared', f'<td>{ORIGIN} countries of origin compared', t)
-        t = sub(rf'<b>{num}</b><span>free legal help organisations in {num} countries', f'<b>{HELP}</b><span>free legal help organisations in {HELP_C} countries', t)
+        t = sub(rf'<b>{num}</b><span>free legal assistance organisations in {num} countries', f'<b>{HELP}</b><span>free legal assistance organisations in {HELP_C} countries', t)
         t = sub(rf'<td>{num} organisations in {num} countries;', f'<td>{HELP} organisations in {HELP_C} countries;', t)
-        t = sub(rf'directory of free legal help in {num} countries', f'directory of free legal help in {HELP_C} countries', t)
+        t = sub(rf'directory of free legal assistance in {num} countries', f'directory of free legal assistance in {HELP_C} countries', t)
     else:
         t = sub(rf'\({num} global, {num} kawasan, {num} nasional, ditambah {num} laporan utama\)',
                 f'({NT["G"]} global, {NT["R"]} kawasan, {NT["N"]} nasional, ditambah {NT["P"]} laporan utama)', t)
@@ -157,4 +157,4 @@ def update(path, lang):
 update(os.path.join(HERE, 'report.html'), 'en')
 update(os.path.join(HERE, 'report-id.html'), 'id')
 print(f'decisions {N}, countries {COUNTRIES}, norms {NORMS}, national laws {NL} from {NL_STATES} states, '
-      f'origin countries {ORIGIN}, legal help {HELP} in {HELP_C} countries')
+      f'origin countries {ORIGIN}, legal assistance {HELP} in {HELP_C} countries')
