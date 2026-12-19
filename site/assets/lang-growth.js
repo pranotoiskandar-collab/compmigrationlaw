@@ -2,6 +2,9 @@
    Built by build/growth-pages/build_pages.py. Loaded just before /assets/lang.js. */
 (function () {
   var A = {
+"Open course: Coding Law across Traditions (draft)": "Mata kuliah terbuka: Coding Law across Traditions (draf)",
+"A one-semester course on coding court decisions as a question of comparative law. Lecturers can adjust the readings and the decisions to their own country and legal tradition.": "Mata kuliah satu semester tentang pengodean putusan pengadilan sebagai persoalan perbandingan hukum. Dosen dapat menyesuaikan bacaan dan putusannya dengan negara dan tradisi hukum mereka sendiri.",
+"Open the course": "Buka mata kuliah",
 "Who uses it (15 November to 14 December 2026)": "Siapa yang memakainya (15 November sampai 14 Desember 2026)",
 "15 November to 14 December 2026": "15 November sampai 14 Desember 2026",
 "pages opened by visitors": "halaman yang dibuka pengunjung",

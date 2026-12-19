@@ -249,6 +249,14 @@ def size(name):
     return f"PDF, {p.stat().st_size / 1e6:.1f} MB" if p.exists() else "PDF"
 
 
+
+def COURSE_CARD():
+    """The open course page, built by build/course-pages/build_course.py."""
+    return (f'<div class="gp-card"><h3>{tr("Open course: Coding Law across Traditions (draft)", "Mata kuliah terbuka: Coding Law across Traditions (draf)")}</h3><p>{tr("A one-semester course on coding court decisions as a question of comparative law. Lecturers can adjust the readings and the decisions to their own country and legal tradition.", "Mata kuliah satu semester tentang pengodean putusan pengadilan sebagai persoalan perbandingan hukum. Dosen dapat menyesuaikan bacaan dan putusannya dengan negara dan tradisi hukum mereka sendiri.")}</p>'
+            '<p class="gp-meta" data-noi18n>English · Bahasa Indonesia · CC BY 4.0</p>'
+            f'<a class="gp-btn" href="/courses/coding-law-across-traditions/">{tr("Open the course", "Buka mata kuliah")}</a></div>')
+
+
 def materials():
     teaching = SITE / "materials" / "files" / "teaching"
     packs = [t for t in TEACHING if (teaching / (t[0] + ".pdf")).exists()]
@@ -267,7 +275,7 @@ def materials():
                          f'<p class="gp-meta"><span>{tr("Cite as:", "Kutip sebagai:")}</span> <span data-noi18n>{esc(cite)}</span></p>'
                          f'<a class="gp-btn" href="/materials/files/teaching/{pdf.name}" download>PDF</a>{word}</div>')
         packs_html = (f'<p>{tr("Ready-made case studies for law faculties, built on court decisions in the IMR databases, with questions for class. Lecturers may copy and adapt them.", "Studi kasus siap pakai bagi fakultas hukum, yang disusun dari putusan pengadilan dalam basis data IMR, lengkap dengan pertanyaan untuk diskusi kelas. Para dosen boleh menyalin dan menyesuaikannya.")}</p>'
-                      '<div class="gp-grid">' + "".join(cards) + "</div>")
+                      '<div class="gp-grid">' + "".join(cards) + COURSE_CARD() + "</div>")
     else:
         packs_html = f'<p class="gp-note">{tr("Teaching packs for law faculties are being prepared: case studies built on IMR court decisions and laws, with questions for class. They will appear here for download.", "Bahan ajar untuk fakultas hukum sedang disiapkan, berupa studi kasus yang disusun dari putusan pengadilan dan undang-undang dalam basis data IMR, lengkap dengan pertanyaan untuk diskusi kelas. Bahan tersebut akan tersedia untuk diunduh di sini.")}</p>'
 
