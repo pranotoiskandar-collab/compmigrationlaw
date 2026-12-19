@@ -9,7 +9,7 @@ no personal contact line (oto, 10 Dec 2026).
   thumbnails to `site/materials/flyers/files/`, the list page `/materials/flyers/` and one
   read-online page per sector `/materials/flyers/<sector>/`. `--pages` rebuilds the web pages only.
 - Publish: `publish.py` (netlify.toml) adds a download box with the right flyers to related pages
-  (Legal Clinic, legal help, rights checklist, field guide, volunteer, partners, databases, compare,
+  (Legal Clinic, legal assistance, rights checklist, field guide, volunteer, partners, databases, compare,
   international standards) and to `/materials/`. Mapping in `PAGES`.
 - Web pages carry both languages; CSS shows the one matching `<html lang>`, which the site switch sets.
 - Chinese (zh-TW) flyers are not published here: they wait for Wallace's check.

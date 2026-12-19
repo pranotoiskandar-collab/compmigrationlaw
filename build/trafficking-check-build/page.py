@@ -153,9 +153,9 @@ LL('Could this be human trafficking?', 'Apakah ini perdagangan orang?'),
 LL('A private check for migrant workers and their families. Answer short questions, one at a time, and get a result sheet you can print or save: what the law looks for, which laws apply in Indonesia and abroad, what could follow in law, and similar court decisions.',
    'Pemeriksaan rahasia untuk pekerja migran dan keluarganya. Jawab pertanyaan singkat satu per satu, lalu dapatkan lembar hasil yang bisa dicetak atau disimpan: apa yang dicari hukum, hukum mana yang berlaku di Indonesia dan di luar negeri, apa akibat hukumnya, dan putusan pengadilan yang serupa.'),
 LL('Leave this page quickly', 'Tinggalkan halaman ini'),
-LL('This check needs JavaScript. You can still <a href="/legal-help/">find free legal help</a>.', 'Pemeriksaan ini memerlukan JavaScript. Anda tetap bisa <a href="/legal-help/">mencari bantuan hukum gratis</a>.'),
+LL('This check needs JavaScript. You can still <a href="/legal-help/">find free legal assistance</a>.', 'Pemeriksaan ini memerlukan JavaScript. Anda tetap bisa <a href="/legal-help/">mencari bantuan hukum gratis</a>.'),
 METHOD,
-LL('Find free legal help', 'Cari bantuan hukum gratis'), LL('Prepare a rights communication', 'Siapkan pengaduan hak'), LL('Court Decisions', 'Putusan Pengadilan'))
+LL('Find free legal assistance', 'Cari bantuan hukum gratis'), LL('Prepare a rights communication', 'Siapkan pengaduan hak'), LL('Court Decisions', 'Putusan Pengadilan'))
 
 s = SRC
 s = re.sub(r'<title>.*?</title>', '<title>%s</title>' % TITLE, s, count=1)

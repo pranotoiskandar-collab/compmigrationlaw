@@ -64,7 +64,7 @@
 "Each jurisdiction profile above lists the arguments the law opens and the avenues for using them, with a printable one-page brief. Our overview of": "Setiap profil yurisdiksi di atas mencantumkan argumen yang dibuka oleh hukum dan jalur untuk memakainya, dengan ringkasan satu halaman yang bisa dicetak. Tinjauan kami tentang",
 "legal mechanisms in East Asia": "mekanisme hukum di Asia Timur",
 "explains labor dispute systems, human rights bodies, home-country channels and international and trade routes.": "menjelaskan sistem sengketa ketenagakerjaan, lembaga HAM, saluran negara asal serta jalur internasional dan perdagangan.",
-"Free legal help near you": "Bantuan hukum gratis di dekat Anda",
+"Free legal assistance near you": "Bantuan hukum gratis di dekat Anda",
 "Hotlines and organizations in each jurisdiction, with phone numbers we have checked.": "Saluran bantuan dan organisasi di setiap yurisdiksi, dengan nomor telepon yang telah kami periksa.",
 "Taiwan": "Taiwan",
 "South Korea": "Korea Selatan",

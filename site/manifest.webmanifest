@@ -1,7 +1,7 @@
 {
   "name": "Institute for Migrant Rights",
   "short_name": "IMR",
-  "description": "Free legal help and open legal data for migrant workers: Legal Clinic, rights checklists, help contacts and the Migration Jurisprudence from the South databases.",
+  "description": "Free legal assistance and open legal data for migrant workers: Legal Clinic, rights checklists, help contacts and the Migration Jurisprudence from the South databases.",
   "id": "/",
   "start_url": "/?source=app",
   "scope": "/",
@@ -19,6 +19,6 @@
   "shortcuts": [
     {"name": "Legal Clinic / Klinik Hukum", "url": "/legal-clinic/", "icons": [{"src": "/assets/app/icon-192.png?v=seal1", "sizes": "192x192"}]},
     {"name": "Know your rights before you go / Kenali hak anda", "url": "/rights-checklist/", "icons": [{"src": "/assets/app/icon-192.png?v=seal1", "sizes": "192x192"}]},
-    {"name": "Find free legal help / Cari bantuan hukum", "url": "/legal-help/", "icons": [{"src": "/assets/app/icon-192.png?v=seal1", "sizes": "192x192"}]}
+    {"name": "Find free legal assistance / Cari bantuan hukum", "url": "/legal-help/", "icons": [{"src": "/assets/app/icon-192.png?v=seal1", "sizes": "192x192"}]}
   ]
 }
