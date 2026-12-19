@@ -101,6 +101,11 @@ the forms then post to Buttondown, which handles confirmation and unsubscribing.
 
 Only people who sign up themselves receive the email. Do not add scraped addresses.
 
+WhatsApp Channel: once IMR's Channel exists, put its link (it starts with
+`https://whatsapp.com/channel/`) in `whatsapp_channel_url` in `config.json` and run
+`python3 tools/digest/digest.py --month <latest>`. A short "follow IMR on WhatsApp" line
+then appears under the sign-up band. While the value is empty, nothing is shown.
+
 The volunteer form (`/support/volunteer/`) also has an unticked box, "Send me the monthly
 email from IMR". Addresses from that form that have the box ticked (`monthly_email = yes`)
 may be added to the list; no other volunteer address may.

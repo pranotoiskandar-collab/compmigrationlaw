@@ -743,11 +743,15 @@ def signup_strip():
             name = "database-updates" if en else "database-updates-id"
             open_form = (f'<form name="{name}" method="POST" action="/updates/thanks/" data-netlify="true" netlify-honeypot="bot-field">'
                          f'<input type="hidden" name="form-name" value="{name}"><p hidden><label>Leave this empty <input name="bot-field"></label></p>')
+        wa = CONFIG.get("whatsapp_channel_url", "").strip()
+        follow = (f' <a class="iu-wa" href="{esc(wa)}" rel="noopener">{T("Short notes in Indonesian: follow IMR on WhatsApp", "Kabar singkat dalam bahasa Indonesia: ikuti IMR di WhatsApp")}</a>'
+                  if wa.startswith("https://whatsapp.com/channel/") else "")
         return (f'<div class="iu-{lang}" lang="{lang}"><p class="iu-t"><b>{T("Monthly email", "Email bulanan")}</b>: '
                 f'{T("what IMR has been doing, the work of our interns and volunteers, and new court decisions and laws in the databases, in English and Indonesian.", "kegiatan IMR, hasil kerja para pemagang dan relawan kami, serta putusan pengadilan dan undang-undang baru dalam basis data, dalam bahasa Inggris dan Indonesia.")} '
                 f'<a href="/updates/">{T("See past issues", "Lihat edisi sebelumnya")}</a></p>'
                 f'{open_form}<input type="email" name="email" required autocomplete="email" placeholder="{ph}" aria-label="{ph}">'
-                f'<button type="submit">{T("Sign up", "Daftar")}</button></form></div>')
+                f'<button type="submit">{T("Sign up", "Daftar")}</button></form>'
+                + (f'<p class="iu-t" style="margin:10px 0 0">{follow.strip()}</p>' if follow else "") + '</div>')
     css = ("<style>.imr-updates{background:var(--nb-paper,#E5EEE8);border-top:1px solid var(--nb-rule,#B2C7BC);padding:22px 0;font-family:'Figtree',system-ui,sans-serif;font-size:16px;line-height:1.5;color:var(--nb-ink,#172D24)}"
            ".imr-updates .iu-in{max-width:1120px;margin:0 auto;padding:0 24px}.imr-updates .iu-t{margin:0 0 10px}"
            ".imr-updates a{color:var(--nb-red,#1E6B4A)}"
