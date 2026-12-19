@@ -118,7 +118,7 @@
       '</div><div><p class="rc-sub">' + esc(t.home) + '</p><ul class="rc-list">' + home.map(function (p) { return contact(p, l); }).join('') +
       '<li><b>' + esc(t.clinic) + '</b></li></ul></div></div>';
     var url = 'theimr.org/rights-checklist/?c=' + c.iso2 + '&g=' + g.k + (l === 'en' ? '&l=en' : '');
-    h += '<p class="rc-foot">' + esc(t.foot(dmy(coded, l), (l === 'id' ? 'basis data ' : '') + DBNAME[g.db][li] + (l === 'en' ? ' database' : '') + ', ' + (l === 'id' ? 'pelacak ratifikasi, dan direktori bantuan hukum' : 'ratification tracker and legal help directory'))) +
+    h += '<p class="rc-foot">' + esc(t.foot(dmy(coded, l), (l === 'id' ? 'basis data ' : '') + DBNAME[g.db][li] + (l === 'en' ? ' database' : '') + ', ' + (l === 'id' ? 'pelacak ratifikasi, dan direktori bantuan hukum' : 'ratification tracker and legal assistance directory'))) +
       '<br>' + esc(t.link) + '<b>' + esc(url) + '</b></p>';
     $s.innerHTML = h;
     $s.setAttribute('lang', l);

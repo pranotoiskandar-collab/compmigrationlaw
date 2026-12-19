@@ -66,7 +66,7 @@ def partners():
 </section>
 
 <section class="gp-sec" id="widget"><p class="gp-num">II</p><h2>{tr("Put a country box on your site", "Pasang kotak negara di situs anda")}</h2>
-<p>{tr("The country box shows what IMR has for one country: the main rules, laws with links to the official texts, court decisions and free legal help. It updates itself whenever IMR updates its data. The badge is built into the box.", "Kotak negara menampilkan apa yang dimiliki IMR untuk satu negara, yakni aturan pokok, undang-undang dengan tautan ke teks resminya, putusan pengadilan, dan bantuan hukum gratis. Kotak ini diperbarui dengan sendirinya setiap kali IMR memperbarui datanya. Lencananya sudah terpasang di dalam kotak tersebut.")}</p>
+<p>{tr("The country box shows what IMR has for one country: the main rules, laws with links to the official texts, court decisions and free legal assistance. It updates itself whenever IMR updates its data. The badge is built into the box.", "Kotak negara menampilkan apa yang dimiliki IMR untuk satu negara, yakni aturan pokok, undang-undang dengan tautan ke teks resminya, putusan pengadilan, dan bantuan hukum gratis. Kotak ini diperbarui dengan sendirinya setiap kali IMR memperbarui datanya. Lencananya sudah terpasang di dalam kotak tersebut.")}</p>
 <form class="gp-form gp-noprint" id="wform" onsubmit="return false">
 <label>{tr("Country", "Negara")}<select id="wc">{opts}</select></label>
 <label>{tr("Language", "Bahasa")}<select id="wl" data-noi18n><option value="id">Bahasa Indonesia</option><option value="en">English</option></select></label>
@@ -146,7 +146,7 @@ def impact(n):
         stat(n["laws"], tr("national laws and regulations with source links", "undang-undang dan peraturan nasional dengan tautan sumber"), tr("Gulf States, East Asia, Southeast Asia, countries of origin and other regions.", "Negara Teluk, Asia Timur, Asia Tenggara, negara asal, dan kawasan lain.")),
         stat(n["rules"], tr("coded rules, country by country", "aturan terkode, per negara"), tr("Wages, hours, fees, changing employer and more.", "Upah, jam kerja, biaya, pindah majikan dan lainnya.")),
         stat(n["norms"], tr("global, regional and national norms in the Atlas", "norma global, kawasan dan nasional dalam Atlas"), tr("With ratifications by country.", "Beserta ratifikasinya per negara.")),
-        stat(n["help"], tr("free legal help contacts", "kontak bantuan hukum gratis"), tr("Phone numbers only where checked.", "Nomor telepon hanya yang sudah diperiksa.")),
+        stat(n["help"], tr("free legal assistance contacts", "kontak bantuan hukum gratis"), tr("Phone numbers only where checked.", "Nomor telepon hanya yang sudah diperiksa.")),
     ])
 
     def items(lst, render, empty):

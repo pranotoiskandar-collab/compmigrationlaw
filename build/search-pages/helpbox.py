@@ -1,4 +1,4 @@
-"""The "Free legal help" box on country and corridor pages: emergency numbers first, then places,
+"""The "Free legal assistance" box on country and corridor pages: emergency numbers first, then places,
 with phone and WhatsApp numbers as buttons a person can tap on a phone.
 
 Used by build.py (when it writes the pages) and by patch_help.py (which updates the help box on
@@ -82,6 +82,6 @@ def help_list(c, name, places, emer, L):
             (' · <a href="%s" rel="noopener">%s</a>' % (E(p['web']), 'website' if L == 'en' else 'situs web')) if p.get('web') else '',
             ('<br>' + btn) if btn else '')
     s += '</ul><p class="g-note">%s</p>' % (
-        'Checked against the named source; phone numbers only where two sources agree or the organization itself gives them. Map and more places: <a href="/legal-help/">Find free legal help</a>.' if L == 'en'
+        'Checked against the named source; phone numbers only where two sources agree or the organization itself gives them. Map and more places: <a href="/legal-help/">Find free legal assistance</a>.' if L == 'en'
         else 'Diperiksa terhadap sumber yang disebutkan; nomor telepon hanya dicantumkan bila dua sumber sesuai atau organisasinya sendiri yang mencantumkannya. Peta dan tempat lain: <a href="/legal-help/">Cari bantuan hukum gratis</a>.')
     return s
