@@ -64,7 +64,7 @@ ne|QA|health|-|कतारमा बिरामी भएँ, कम्पन�
 hi|SA|health|-|सऊदी में काम करते समय चोट लगी
 zh|TW|health|-|看護工在台灣生病了 健保
 ar|QA|health|-|تعرضت لإصابة في العمل في قطر
-# Complaints / legal help
+# Complaints / legal assistance
 tl|SA|complain|-|saan ako pwedeng magreklamo sa Saudi
 vi|TW|complain|-|tôi muốn khiếu nại ở Đài Loan
 ne|AE|complain|-|दुबईमा उजुरी कहाँ गर्ने

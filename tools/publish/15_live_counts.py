@@ -49,7 +49,7 @@ atlas_countries = len({r["country"] for r in rows("atlas/ratifications.csv") if 
 dw_instruments = len(rows("domestic-workers/instruments.csv"))
 dw_jurisdictions = len({r["country"] for r in rows("domestic-workers/codings.csv") if r.get("country")})
 
-# coded rules and legal help contacts come from the Ask IMR index; rebuild it first so it is current
+# coded rules and legal assistance contacts come from the Ask IMR index; rebuild it first so it is current
 subprocess.run([sys.executable, str(ROOT / "build" / "growth-pages" / "build_ask_index.py")],
                check=True, stdout=subprocess.DEVNULL)
 _idx = json.loads((SITE / "legal-clinic" / "ask" / "ask-index.json").read_text(encoding="utf-8"))
@@ -111,7 +111,7 @@ EDITS = {
                           (rf"(<b>){N}(</b><span>national laws and regulations with source links</span>)", en(laws)),
                           (rf"(<b>){N}(</b><span>coded rules, country by country</span>)", en(rules)),
                           (rf"(<b>){N}(</b><span>global, regional and national norms in the Atlas</span>)", en(norms)),
-                          (rf"(<b>){N}(</b><span>free legal help contacts</span>)", en(help_n))],
+                          (rf"(<b>){N}(</b><span>free legal assistance contacts</span>)", en(help_n))],
     "assets/lang-growth.js": [(rf"(From courts in ){N}( countries, and from regional)", str(dec_countries)),
                               (rf"(Dari pengadilan di ){NI}( negara, serta)", str(dec_countries))],
 }

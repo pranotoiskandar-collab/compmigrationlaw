@@ -11,7 +11,7 @@ page = SITE / "legal-clinic" / "index.html"
 html = page.read_text(encoding="utf-8")
 
 BLOCK = ('<!-- ask-imr -->\n<section id="ask-imr" data-noi18n aria-labelledby="ai-h2"><noscript><p>Ask IMR needs JavaScript. '
-         'You can still <a href="/legal-help/">find free legal help</a> or browse the <a href="/databases/">databases</a>.</p></noscript></section>\n'
+         'You can still <a href="/legal-help/">find free legal assistance</a> or browse the <a href="/databases/">databases</a>.</p></noscript></section>\n'
          '<script src="/assets/ask-imr.js" defer></script>\n<!-- /ask-imr -->\n')
 CSS = '<link rel="stylesheet" href="/assets/ask-imr.css">\n'
 

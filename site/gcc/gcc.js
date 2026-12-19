@@ -108,7 +108,7 @@
     var av = avenues(s);
     rows.push([t("Arguments and avenues", "Argumen dan jalur"), "<ol style=\"margin:0;padding-left:20px\">" + av.map(function (a) { return "<li>" + a + "</li>"; }).join("") + "</ol>"]);
     $("g-profile").innerHTML = '<div class="g-card" id="profile-' + s.k + '"><h3>' + esc(t(s.n, s.n_id)) + '</h3><dl class="g-dl">' + rows.map(function (r) { return "<dt>" + r[0] + "</dt><dd>" + r[1] + "</dd>"; }).join("") + "</dl>" +
-      '<div class="g-acts"><a href="/legal-help/?country=' + s.k + '">' + t("Free legal help in ", "Bantuan hukum gratis di ") + esc(t(s.n, s.n_id)) + '</a><a href="/legal-clinic/?country=' + ISO3[s.k] + '">' + t("Draft a rights communication", "Susun pengaduan hak") + '</a><a href="#" id="g-print">' + t("Print this country brief", "Cetak ringkasan negara ini") + "</a></div>" +
+      '<div class="g-acts"><a href="/legal-help/?country=' + s.k + '">' + t("Free legal assistance in ", "Bantuan hukum gratis di ") + esc(t(s.n, s.n_id)) + '</a><a href="/legal-clinic/?country=' + ISO3[s.k] + '">' + t("Draft a rights communication", "Susun pengaduan hak") + '</a><a href="#" id="g-print">' + t("Print this country brief", "Cetak ringkasan negara ini") + "</a></div>" +
       (s.checked ? "" : '<p class="g-note">' + t("Based on secondary sources; the official text has not yet been checked.", "Berdasarkan sumber sekunder; teks resmi belum diperiksa.") + "</p>") + "</div>";
     var pb = $("g-print"); if (pb) pb.onclick = function (e) { e.preventDefault(); window.print(); };
     var a = $("g-profile").querySelector("[data-fs]"); if (a) a.onclick = function () { AF.s = s.k; AF.level = ""; AF.nature = ""; agreements(); };
