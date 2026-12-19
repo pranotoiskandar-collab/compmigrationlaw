@@ -54,6 +54,33 @@
       lk: { pub: 'Versi terbit', oa: 'Akses terbuka', free: 'Salinan gratis', pd: 'Teks lengkap, bebas hak cipta' }
     }
   };
+  // Indonesian names for the domestic-work factors scored in the IMR data.
+  var DWID = {
+      "Coverage by labor law": "Cakupan hukum ketenagakerjaan",
+      "Written contract in a language understood": "Kontrak tertulis dalam bahasa yang dipahami",
+      "Minimum wage": "Upah minimum",
+      "Wage payment protection": "Perlindungan pembayaran upah",
+      "Hours of work": "Jam kerja",
+      "Weekly rest": "Istirahat mingguan",
+      "Paid annual leave": "Cuti tahunan berbayar",
+      "Keeping own identity and travel documents": "Menyimpan sendiri dokumen identitas dan perjalanan",
+      "Living arrangements and privacy": "Tempat tinggal dan privasi",
+      "Changing employer": "Berganti pemberi kerja",
+      "Agency licensing and liability": "Izin dan tanggung jawab agen penyalur",
+      "Labor inspection": "Pengawasan ketenagakerjaan",
+      "Dispute resolution": "Penyelesaian sengketa",
+      "Social security and maternity": "Jaminan sosial dan cuti melahirkan",
+      "Protection from abuse, harassment and violence": "Perlindungan dari penganiayaan, pelecehan, dan kekerasan",
+      "Freedom of association": "Kebebasan berserikat",
+      "Departure without sex, age or destination bans": "Keberangkatan tanpa larangan berdasarkan jenis kelamin, usia, atau negara tujuan",
+      "Contract checked before departure": "Kontrak diperiksa sebelum keberangkatan",
+      "No recruitment fees for domestic workers": "Tanpa biaya perekrutan bagi pekerja rumah tangga",
+      "Pre-departure orientation": "Pembekalan sebelum keberangkatan",
+      "Welfare fund or insurance": "Dana kesejahteraan atau asuransi",
+      "Labor attachés and shelters abroad": "Atase ketenagakerjaan dan rumah singgah di luar negeri",
+      "Domestic workers at home protected by labor law": "Pekerja rumah tangga di dalam negeri dilindungi hukum ketenagakerjaan",
+      "Bilateral instruments on domestic work": "Perjanjian antarnegara tentang pekerjaan rumah tangga"
+  };
   function lang() { return /^id/.test(document.documentElement.lang || '') ? 'id' : 'en'; }
   function t() { return T[lang()]; }
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
@@ -121,7 +148,7 @@
         }
       } else if (n === 'dw') {
         var dw = D.dw[code];
-        h = COUNTRY[code][4] ? '<p>' + esc(L.dwCourt) + '</p>' : dw ? '<p>' + esc(L.dwHas(c)) + '</p><ul>' + dw.f.map(function (f) { return '<li>' + esc(f[0]) + ': <b>' + esc(f[1]) + '</b></li>'; }).join('') + '</ul>'
+        h = COUNTRY[code][4] ? '<p>' + esc(L.dwCourt) + '</p>' : dw ? '<p>' + esc(L.dwHas(c)) + '</p><ul>' + dw.f.map(function (f) { return '<li>' + esc(lang() === 'id' && DWID[f[0]] || f[0]) + ': <b>' + esc(f[1]) + '</b></li>'; }).join('') + '</ul>'
                : '<p>' + esc(L.dwNone(c)) + '</p>';
         h += '<p class="cr-meta"><a href="/domestic-workers/">' + esc(L.dwLink) + '</a></p>';
         box.innerHTML = '<div class="cr-box"><h4>' + esc(L.sugFrom(c)) + '</h4>' + h + '</div>';
