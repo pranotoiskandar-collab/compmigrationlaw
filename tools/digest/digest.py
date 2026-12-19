@@ -744,7 +744,7 @@ def signup_strip():
             open_form = (f'<form name="{name}" method="POST" action="/updates/thanks/" data-netlify="true" netlify-honeypot="bot-field">'
                          f'<input type="hidden" name="form-name" value="{name}"><p hidden><label>Leave this empty <input name="bot-field"></label></p>')
         wa = CONFIG.get("whatsapp_channel_url", "").strip()
-        follow = (f' <a class="iu-wa" href="{esc(wa)}" rel="noopener">{T("Short notes in Indonesian: follow IMR on WhatsApp", "Kabar singkat dalam bahasa Indonesia: ikuti IMR di WhatsApp")}</a>'
+        follow = (f' <a class="iu-wa" href="{esc(wa)}" rel="noopener">{T("Short notes in Indonesian and English: follow IMR on WhatsApp", "Kabar singkat dalam bahasa Indonesia dan Inggris: ikuti IMR di WhatsApp")}</a>'
                   if wa.startswith("https://whatsapp.com/channel/") else "")
         return (f'<div class="iu-{lang}" lang="{lang}"><p class="iu-t"><b>{T("Monthly email", "Email bulanan")}</b>: '
                 f'{T("what IMR has been doing, the work of our interns and volunteers, and new court decisions and laws in the databases, in English and Indonesian.", "kegiatan IMR, hasil kerja para pemagang dan relawan kami, serta putusan pengadilan dan undang-undang baru dalam basis data, dalam bahasa Inggris dan Indonesia.")} '
