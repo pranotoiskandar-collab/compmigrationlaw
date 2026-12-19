@@ -41,7 +41,7 @@ NOTICE = (
     'text-align:left;color:#2E2116">'
     '<span>This is general legal information, not legal advice. It may not fit your situation, and laws change. '
     'For help with your own case, contact a lawyer or a free legal aid group.</span> '
-    '<a href="/legal-help/">Find free legal help</a> · <a href="/terms/">Terms of use</a></p>'
+    '<a href="/legal-help/">Find free legal assistance</a> · <a href="/terms/">Terms of use</a></p>'
 )
 REFERRAL = (
     '<p class="imr-referral-note" style="max-width:760px;margin:8px 0 0;font-family:\'Figtree\',system-ui,sans-serif;'

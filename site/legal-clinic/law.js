@@ -63,6 +63,7 @@
   var BY_ISSUE = {
     work: ['ICESCR', 'ICRMW', 'C97', 'C143', 'C189', 'C188', 'MLC 2006', 'C181', 'C190', 'C87', 'C98'],
     forced: ['C29', 'P29', 'C105', 'Palermo Protocol', 'ICCPR', 'ICRMW', 'C181'],
+    passport: ['ICRMW', 'C189', 'C29', 'P29', 'ICCPR', 'C181'],
     detention: ['ICCPR', 'ICRMW', 'CAT'], 'return': ['CAT', 'ICCPR', 'ICRMW'], refugee: ['ICCPR', 'CAT'], torture: ['CAT', 'ICCPR'],
     discrim: ['CERD', 'ICCPR', 'ICESCR', 'C143', 'ICRMW'], women: ['CEDAW', 'C189', 'C190'], child: ['CRC'],
     civil: ['ICCPR', 'C87'], esc: ['ICESCR', 'CRC']
@@ -72,7 +73,7 @@
   // court decisions: situation tags per problem
   var SIT = {
     work: ['wages', 'injury', 'dismissed', 'employer', 'fees', 'health', 'coverage', 'housing', 'union', 'welfare', 'passport'],
-    forced: ['forced', 'passport', 'fees', 'wages'], detention: ['arrest'], 'return': ['arrest', 'residence'], refugee: ['residence'],
+    forced: ['forced', 'passport', 'fees', 'wages'], passport: ['passport', 'forced'], detention: ['arrest'], 'return': ['arrest', 'residence'], refugee: ['residence'],
     torture: ['arrest', 'forced'], discrim: ['discrimination'], women: ['discrimination', 'forced', 'wages'], child: ['welfare', 'residence'],
     civil: ['union', 'discrimination', 'residence'], esc: ['health', 'housing', 'welfare', 'injury']
   };
@@ -80,6 +81,7 @@
   var RULE = {
     work: ['minimum wage', 'wage', 'hours', 'working time', 'coverage', 'contract', 'rest'],
     forced: ['identity and travel documents', 'changing employer', 'recruitment fees', 'agency', 'recruiters', 'abuse'],
+    passport: ['identity and travel documents', 'changing employer'],
     women: ['abuse', 'maternity', 'domestic workers', 'departure without', 'exit without'],
     detention: ['route to long-term', 'changing employer'], 'return': ['return', 'redress at home'], esc: ['social', 'welfare', 'living arrangements'],
     discrim: ['coverage', 'freedom of association'], civil: ['freedom of association', 'family may accompany'], child: ['family may accompany']
@@ -212,7 +214,7 @@
       h += '<p class="small">' + H('Cases like yours, chosen from IMR\'s collection. Each was decided on its own facts; it shows how courts have reasoned, not how your case will end.', 'Kasus yang mirip dengan kasus anda, dipilih dari koleksi IMR. Setiap kasus diputus berdasarkan faktanya sendiri; kasus ini menunjukkan cara pengadilan bernalar, bukan bagaimana kasus anda akan berakhir.') + '</p><ul class="lw-list">' +
         D.map(function (d) { var o = outcome(d.o); return '<li>' + (o[0] ? '<span class="tag ' + o[0] + '">' + o[1] + '</span> ' : '') + '<b lang="en">' + esc(d.n) + '</b> <span class="lw-g">' + esc(d.ct) + ', ' + esc(String(d.d || '').slice(0, 4)) + '</span><br><span>' + esc(ID() && d.pi ? d.pi : d.pe) + '</span> <a href="/court-decisions/d/' + encodeURIComponent(d.id) + '/">' + H('Read more →', 'Baca selengkapnya →') + '</a></li>'; }).join('') + '</ul>';
     } else h += '<p class="small">' + H('IMR has no plain-language summary yet of a decision from ' + n + ' on these problems.', 'IMR belum memiliki ringkasan sederhana tentang putusan dari ' + n + ' untuk masalah ini.') + '</p>';
-    h += '<p class="small"><a href="/court-decisions/">' + H('Search all court decisions →', 'Cari semua putusan pengadilan →') + '</a> · <a href="/legal-help/?country=' + esc(CC) + '">' + H('Free legal help for ' + n + ' →', 'Bantuan hukum gratis untuk ' + n + ' →') + '</a></p></details>';
+    h += '<p class="small"><a href="/court-decisions/">' + H('Search all court decisions →', 'Cari semua putusan pengadilan →') + '</a> · <a href="/legal-help/?country=' + esc(CC) + '">' + H('Free legal assistance for ' + n + ' →', 'Bantuan hukum gratis untuk ' + n + ' →') + '</a></p></details>';
     h += '<p class="small lw-foot">' + H('A guide, not legal advice. The Clinic officer checks the law for your case before anything is sent.', 'Ini panduan, bukan nasihat hukum. Petugas Klinik memeriksa hukumnya untuk kasus anda sebelum apa pun dikirim.') + ' <button type="button" class="linkbtn" id="lwprint">' + H('Print or save this page', 'Cetak atau simpan halaman ini') + '</button></p>';
     box.innerHTML = h;
   }
@@ -235,7 +237,7 @@
       '<label>' + H('Are you the person this happened to?', 'Apakah anda orang yang mengalami kejadian ini?') + ' <select id="sw-who"><option value="self">' + H('Yes', 'Ya') + '</option><option value="other">' + H('No, I am helping them (family, friend, field staff)', 'Bukan, saya membantunya (keluarga, teman, pendamping lapangan)') + '</option></select></label>' +
       (canRec ? '<div class="voice"><p><b>' + H('Speak instead of writing.', 'Anda dapat berbicara, tidak perlu menulis.') + '</b> ' + H('Press the button and tell us what happened, in your own language. Up to 5 minutes.', 'Tekan tombolnya dan ceritakan apa yang terjadi, dalam bahasa anda sendiri. Paling lama 5 menit.') + '</p><div class="vrow"><button type="button" class="rec" id="sw-rec"><span class="dot" aria-hidden="true"></span><span id="sw-rectext">' + (VOICE ? H('Record again', 'Rekam ulang') : H('Record my story', 'Rekam cerita saya')) + '</span></button><span id="sw-time"></span></div>' + (VOICE ? '<p class="small" id="sw-have">' + H('Your recording is ready to send.', 'Rekaman anda siap dikirim.') + '</p>' : '') + '</div>' : '') +
       '<label>' + H('What happened? Short is fine: when, where, who, and what you want now.', 'Apa yang terjadi? Singkat saja cukup: kapan, di mana, siapa, dan apa yang anda inginkan sekarang.') + ' <textarea id="sw-story" rows="5"></textarea></label>' +
-      '<p class="small">' + H('Keep your documents (passport copy, contract, payslips, messages, any decision). If you are in danger now, call the police or your embassy first; this form is not an emergency service. ', 'Simpan dokumen anda (salinan paspor, kontrak, slip gaji, pesan, putusan apa pun). Jika anda dalam bahaya sekarang, hubungi polisi atau kedutaan lebih dulu; formulir ini bukan layanan darurat. ') + ' <a href="/legal-help/' + (CC ? '?country=' + esc(CC) : '') + '">' + H('Find free legal help →', 'Cari bantuan hukum gratis →') + '</a></p>' +
+      '<p class="small">' + H('Keep your documents (passport copy, contract, payslips, messages, any decision). If you are in danger now, call the police or your embassy first; this form is not an emergency service. ', 'Simpan dokumen anda (salinan paspor, kontrak, slip gaji, pesan, putusan apa pun). Jika anda dalam bahaya sekarang, hubungi polisi atau kedutaan lebih dulu; formulir ini bukan layanan darurat. ') + ' <a href="/legal-help/' + (CC ? '?country=' + esc(CC) : '') + '">' + H('Find free legal assistance →', 'Cari bantuan hukum gratis →') + '</a></p>' +
       '<label class="chk"><input type="checkbox" id="sw-ok"> ' + H('Send this to the IMR Legal Clinic. The Clinic may keep it to assess the case and will not share it without my permission.', 'Kirim ini ke Klinik Hukum IMR. Klinik boleh menyimpannya untuk menilai kasus ini dan tidak akan membagikannya tanpa izin saya.') + '</label>' +
       '<p class="sendfail" id="sw-err" hidden></p>' +
       '<div class="navrow"><button type="submit" class="b1" id="sw-send">' + H('Send to the Clinic', 'Kirim ke Klinik') + '</button></div></form>';
@@ -279,7 +281,7 @@
     function again() { btn.disabled = false; btn.textContent = H('Send to the Clinic', 'Kirim ke Klinik'); }
     function keep() { again(); if (window.IMROutbox) window.IMROutbox.queue(REF, fd).catch(function () { fail(); }); else fail(); }
     function fail() { again(); err(H('It could not be sent just now. Please try again, or email your story to secretariat@theimr.org with the reference ' + REF + '.', 'Belum dapat dikirim. Silakan coba lagi, atau kirim cerita anda lewat email ke secretariat@theimr.org dengan nomor referensi ' + REF + '.')); }
-    function done(ref) { VOICE = null; var f = $('#sw-form'); f.innerHTML = '<p><b>' + H('Sent. Thank you.', 'Terkirim. Terima kasih.') + '</b> ' + H('Your reference: ', 'Nomor referensi anda: ') + '<b>' + esc(ref) + '</b>.</p><p>' + H('IMR reads every case when it can. We cannot promise a reply. If you want to take the case further yourself, use "Write the full draft yourself" above, or contact a legal help organisation.', 'IMR membaca setiap kasus jika sempat. Kami tidak dapat menjanjikan balasan. Jika anda ingin membawa kasus ini lebih jauh sendiri, pakai "Tulis sendiri draf lengkapnya" di atas, atau hubungi organisasi bantuan hukum.') + ' <a href="/legal-help/">' + H('Find free legal help →', 'Cari bantuan hukum gratis →') + '</a></p>'; f.scrollIntoView({block: 'center'}); }
+    function done(ref) { VOICE = null; var f = $('#sw-form'); f.innerHTML = '<p><b>' + H('Sent. Thank you.', 'Terkirim. Terima kasih.') + '</b> ' + H('Your reference: ', 'Nomor referensi anda: ') + '<b>' + esc(ref) + '</b>.</p><p>' + H('IMR reads every case when it can. We cannot promise a reply. If you want to take the case further yourself, use "Write the full draft yourself" above, or contact a legal assistance organisation.', 'IMR membaca setiap kasus jika sempat. Kami tidak dapat menjanjikan balasan. Jika anda ingin membawa kasus ini lebih jauh sendiri, pakai "Tulis sendiri draf lengkapnya" di atas, atau hubungi organisasi bantuan hukum.') + ' <a href="/legal-help/">' + H('Find free legal assistance →', 'Cari bantuan hukum gratis →') + '</a></p>'; f.scrollIntoView({block: 'center'}); }
     if (navigator.onLine === false) { keep(); return; }
     fetch('/', {method: 'POST', body: fd})
       .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); done(REF); })

@@ -60,9 +60,9 @@ EXTRA = '''
 # ---------- D: Along the journey ----------
 STAGES = [
  (1, 'Recruitment at home', 'Fees, agencies, false promises',
-  [('/countries-of-origin/', 'Countries of Origin'), ('/legal-clinic/trafficking-check/', 'Could this be trafficking? Self-check')], ('/legal-help/', 'Find free legal help')),
+  [('/countries-of-origin/', 'Countries of Origin'), ('/legal-clinic/trafficking-check/', 'Could this be trafficking? Self-check')], ('/legal-help/', 'Find free legal assistance')),
  (2, 'Leaving the country', 'Exit rules, visas, documents',
-  [('/countries-of-origin/', 'Countries of Origin'), ('/migration-law/', 'Migration Law Atlas')], ('/legal-help/', 'Find free legal help')),
+  [('/countries-of-origin/', 'Countries of Origin'), ('/migration-law/', 'Migration Law Atlas')], ('/legal-help/', 'Find free legal assistance')),
  (3, 'Working abroad', 'Wages, hours, passport, abuse, unions',
   [('/gcc/', 'Gulf States'), ('/east-asia/', 'East Asia'), ('/southeast-asia/', 'Southeast Asia'), ('/domestic-workers/', 'Migrant Domestic Workers')], ('/legal-clinic/what-works/', 'What works where')),
  (4, 'Changing or losing the job', 'Changing employer, dismissal',
@@ -105,7 +105,7 @@ Q = [('/court-decisions/', 'Can my employer keep my passport?', npass, 'court de
      ('/court-decisions/#argument', 'Do I have rights if my papers are not in order?', nstat, 'decisions accepted that labor rights apply whatever a worker’s immigration status.', 'Arguments that work'),
      ('/migration-law/', 'Has my country joined the Migrant Workers Convention?', lines['ICRMW'][-1][1], 'states are parties so far. Check any country in the Atlas.', 'Open the Atlas'),
      ('/legal-clinic/trafficking-check/', 'Could this be trafficking?', 'Private', 'A free self-check: answer short questions and get a result sheet you can keep.', 'Start the self-check'),
-     ('/legal-help/', 'Where can I find free legal help?', 10, 'countries covered, with checked phone numbers and addresses.', 'Find help near you'),
+     ('/legal-help/', 'Where can I find free legal assistance?', 10, 'countries covered, with checked phone numbers and addresses.', 'Find help near you'),
      ('/legal-clinic/', 'Can I take my case to the UN?', 'Free', 'The Clinic drafts a rights communication with you, and an IMR lawyer reviews it.', 'Prepare a communication')]
 qhtml = ''.join(f'<a href="{h}"><span class="q">{q}</span><span class="n">{n}</span><span class="ans">{a}</span><span class="lk">{l} →</span></a>' for h, q, n, a, l in Q)
 bodyE = f'''<main class="w"><section class="hero split">

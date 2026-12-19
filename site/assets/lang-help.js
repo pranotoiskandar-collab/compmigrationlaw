@@ -2,6 +2,8 @@
    and the Get help page. Loaded before /assets/lang.js (same merge pattern as lang-support.js). */
 (function () {
   var A = {
+"Common problems: what to do": "Masalah yang sering terjadi: apa yang harus dilakukan",
+": someone keeps your passport, your wages are not paid, you want to go home, and more.": ": paspor anda ditahan orang lain, upah anda tidak dibayar, anda ingin pulang, dan lainnya.",
 ": a few questions, and what to do next.": ": beberapa pertanyaan, dan apa yang perlu dilakukan selanjutnya.",
 ": a one-page checklist for your country and your job, to print or keep on your phone.": ": daftar periksa satu halaman untuk negara dan pekerjaan anda, untuk dicetak atau disimpan di ponsel.",
 ": the main rules of the country where you will work.": ": aturan utama di negara tempat anda akan bekerja.",
@@ -18,8 +20,8 @@
 "Changing or losing your job": "Pindah kerja atau kehilangan pekerjaan",
 "Could this be trafficking? Self-check": "Apakah ini perdagangan orang? Cek sendiri",
 "Country sheets": "Lembar negara",
-"Find free legal help": "Cari bantuan hukum gratis",
-"Find free legal help in Indonesia": "Cari bantuan hukum gratis di Indonesia",
+"Find free legal assistance": "Cari bantuan hukum gratis",
+"Find free legal assistance in Indonesia": "Cari bantuan hukum gratis di Indonesia",
 "For helpers and lawyers": "Untuk pendamping dan pengacara",
 "For migrant workers and their families. Start with your safety, then find what fits your situation.": "Untuk pekerja migran dan keluarganya. Utamakan keselamatan anda, lalu cari bantuan yang sesuai dengan keadaan anda.",
 "For workers and families": "Untuk pekerja dan keluarga",

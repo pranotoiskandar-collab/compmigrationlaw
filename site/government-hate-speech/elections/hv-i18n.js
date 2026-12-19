@@ -64,7 +64,7 @@
 "VIII · FROM RESEARCH TO PRACTICE": "VIII · DARI RISET KE PRAKTIK",
 "Using the comparison": "Memakai perbandingan ini",
 "The coding shows, for each country, which legal provision a migrant targeted by hate speech or discrimination can rely on, and whether that provision names them. Advocates can use the gaps it identifies in submissions to national human rights institutions and to the UN treaty bodies, which regularly ask states to protect non-citizens expressly.": "Pengodean menunjukkan, untuk setiap negara, ketentuan hukum mana yang bisa diandalkan migran yang menjadi sasaran ucapan kebencian atau diskriminasi, dan apakah ketentuan itu menyebut mereka. Advokat bisa memakai celah yang teridentifikasi dalam pengajuan kepada lembaga HAM nasional dan badan traktat PBB, yang secara rutin meminta negara melindungi orang yang bukan warga negara secara tegas.",
-"Find free legal help": "Cari bantuan hukum gratis",
+"Find free legal assistance": "Cari bantuan hukum gratis",
 "IX · SOURCES AND DOWNLOADS": "IX · SUMBER DAN UNDUHAN",
 "Country data": "Data negara",
 "Legal codings with notes and sources": "Kode hukum dengan catatan dan sumber",

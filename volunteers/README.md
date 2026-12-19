@@ -14,7 +14,7 @@ Welcome, and thank you. IMR (the Institute for Migrant Rights) is a small team, 
 ## Ground rules
 
 - **You will never see Legal Clinic submissions**, or any personal information about people who ask IMR for help. No volunteer gets access to the Clinic inbox, the Netlify form dashboard or the secretariat mailbox. If you come across personal information by accident, stop, close it, and tell us.
-- **No legal advice.** If someone asks you for help with their own case, point them to [the Legal Clinic](https://theimr.org/legal-clinic/) or [free legal help near them](https://theimr.org/legal-help/).
+- **No legal advice.** If someone asks you for help with their own case, point them to [the Legal Clinic](https://theimr.org/legal-clinic/) or [free legal assistance near them](https://theimr.org/legal-help/).
 - **Official sources first.** Every law or judgment needs a link to the official text (court, legislature, ministry, ILO, UN). A news report or NGO page can lead you there, but on its own it counts as *secondary*, and you must say so.
 - **Say what you checked.** Write the date you opened the source, and mark anything you are unsure of. "I could not find it" is a useful answer.
 - **Credit.** With your permission, contributors are named on the website and in the change log when their work is published.

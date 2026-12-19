@@ -44,9 +44,9 @@ PAGES = {
         "Institute for Migrant Rights (IMR), Indonesia: free databases of court decisions and laws "
         "on migrant workers from more than 100 countries, a legal clinic, and IMR Press."),
     "legal-clinic/how-we-work/index.html": (
-        "IMR Legal Clinic: free legal help for migrants, Indonesia",
+        "IMR Legal Clinic, Indonesia: free legal assistance",
         "The International Legal Clinic of the Institute for Migrant Rights (IMR), West Java, "
-        "gives free legal help to non-citizens seeking international human rights remedies."),
+        "gives free legal assistance to non-citizens seeking international human rights remedies."),
     "publications.html": (
         "Publications: IJICL journal and IMR Press books · IMR",
         "Publications of the Institute for Migrant Rights (IMR): the Indonesian Journal of "

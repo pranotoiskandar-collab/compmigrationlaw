@@ -20,7 +20,7 @@ foot = rest[rest.index('<div class="imr-ridge"') if '<div class="imr-ridge"' in 
 
 TITLE = 'Get help now · Institute for Migrant Rights'
 DESC = ('Help first for migrant workers in trouble: emergency numbers, the government office for migrant workers (KP2MI), '
-        'free legal help, and what to do at each stage of working abroad.')
+        'free legal assistance, and what to do at each stage of working abroad.')
 head = re.sub(r'<title>.*?</title>', '<title>%s</title>' % TITLE, head, count=1)
 head = re.sub(r'(<meta name="description" content=")[^"]*', r'\g<1>' + DESC, head, count=1)
 head = re.sub(r'(<meta property="og:title" content=")[^"]*', r'\g<1>' + TITLE, head, count=1)
@@ -63,12 +63,13 @@ STAGES = [
         'Save the KP2MI numbers in your phone: 0800 1000 in Indonesia, +62 21 2924 4800 from abroad, WhatsApp 0811 8080 141.',
     ]),
     ('Working abroad', [
-        '<a href="/legal-help/">Find free legal help</a> in the country where you work, with phone and WhatsApp buttons.',
+        '<a href="/legal-clinic/problems/">Common problems: what to do</a>: someone keeps your passport, your wages are not paid, you want to go home, and more.',
+        '<a href="/legal-help/">Find free legal assistance</a> in the country where you work, with phone and WhatsApp buttons.',
         '<a href="/legal-clinic/trafficking-check/">Could this be trafficking? Self-check</a>: a few questions, and what to do next.',
         'Keep your payslips and messages from your employer. Write down dates.',
     ]),
     ('Changing or losing your job', [
-        '<a href="/legal-help/">Find free legal help</a> before you sign anything or leave your employer.',
+        '<a href="/legal-help/">Find free legal assistance</a> before you sign anything or leave your employer.',
         '<a href="/legal-clinic/#ask-imr">Ask IMR</a> about your situation. It answers from our data, with official sources.',
         'Tell the Indonesian embassy (KBRI) or consulate (KJRI) about unpaid wages before you go home.',
     ]),

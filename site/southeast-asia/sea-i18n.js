@@ -24,7 +24,7 @@
 "Reliability and replication": "Keandalan dan replikasi",
 "Any weighted comparison depends on the weights chosen. The stability check under the comparison shows how often each group scores highest across 10,000 random weightings.": "Perbandingan tertimbang mana pun bergantung pada bobot yang dipilih. Pemeriksaan stabilitas di bawah perbandingan menunjukkan seberapa sering setiap kelompok mendapat skor tertinggi dalam 10.000 pembobotan acak.",
 "How to cite": "Cara mengutip",
-"Free legal help near you": "Bantuan hukum gratis di dekat Anda",
+"Free legal assistance near you": "Bantuan hukum gratis di dekat Anda",
 "Take your case to a human rights body": "Bawa kasus Anda ke lembaga HAM",
 "Open the Legal Clinic": "Buka Klinik Hukum",
 "Static CSV files:": "Berkas CSV statis:",
