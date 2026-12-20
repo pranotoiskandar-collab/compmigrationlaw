@@ -4,7 +4,7 @@
   var A = {
 "From Cianjur, West Java, since 2007": "Dari Cianjur, Jawa Barat, sejak 2007",
 "Working abroad should never mean losing your rights.": "Bekerja di luar negeri tidak boleh berarti kehilangan hak.",
-"We are a small team of lawyers, researchers and students. We help migrant workers and their families understand the law and use it, free of charge, and we share every court decision and law we gather so others can check our work.": "Kami merupakan tim kecil yang terdiri atas ahli hukum, peneliti dan mahasiswa. Kami membantu pekerja migran dan keluarganya memahami serta memakai hukum tanpa biaya, dan kami membagikan setiap putusan pengadilan dan peraturan yang kami himpun agar pihak lain dapat memeriksa kerja kami.",
+"We are a small team of lawyers, researchers and students. We assist migrant workers and their families to understand the law and use it, free of charge, and we share every court decision and law we gather so others can check our work.": "Kami merupakan tim kecil yang terdiri atas ahli hukum, peneliti dan mahasiswa. Kami membantu pekerja migran dan keluarganya memahami serta memakai hukum tanpa biaya, dan kami membagikan setiap putusan pengadilan dan peraturan yang kami himpun agar pihak lain dapat memeriksa kerja kami.",
 "Get free legal assistance →": "Cari bantuan hukum gratis →",
 "A story from the courts · Case of the month": "Kisah dari pengadilan · Putusan bulan ini",
 "“She worked for five years without pay. When she asked for her wages, she was told she had no work permit.”": "“Ia bekerja selama lima tahun tanpa upah. Ketika ia menuntut upahnya, ia diberi tahu bahwa ia tidak memiliki izin kerja.”",

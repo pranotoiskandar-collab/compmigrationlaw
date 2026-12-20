@@ -168,7 +168,7 @@ STORIES = [
 HERO_OLD = re.compile(r'<section class="hero split">\s*<div>.*?</div>\s*(<!-- imr-home-cases:start -->.*?<!-- imr-home-cases:end -->)\s*</section>', re.S)
 HERO_NEW = """<section class="hero split wm-hero">
 <div><span class="kick">From Cianjur, West Java, since 2007</span><h1>Working abroad should never mean losing your rights.</h1>
-<p>We are a small team of lawyers, researchers and students. We help migrant workers and their families understand the law and use it, free of charge, and we share every court decision and law we gather so others can check our work.</p>
+<p>We are a small team of lawyers, researchers and students. We assist migrant workers and their families to understand the law and use it, free of charge, and we share every court decision and law we gather so others can check our work.</p>
 <p class="wm-act"><a class="btn" href="/legal-clinic/">Get free legal assistance →</a><a class="wm-link" href="/databases/">Explore the data →</a></p></div>
 <figure class="wm-ill"><img src="/images/borobudur/ship-relief-1899.jpg" srcset="/images/borobudur/ship-relief-1899-640.jpg 640w, /images/borobudur/ship-relief-1899.jpg 1200w" sizes="(max-width:760px) 100vw, 560px" alt="Stone relief of an outrigger sailing ship at Borobudur, Central Java" width="1200" height="770" decoding="async" fetchpriority="high">
 <figcaption>Ship relief at Borobudur, 9th century. Boats like this are thought to have carried people from the archipelago as far as Madagascar. Print, 1899. <a href="https://commons.wikimedia.org/wiki/File:%27Fragment_van_een_bas-relief_aan_den_Boroboedoer%27_(foto),_NG-1972-28-20-125.jpg" rel="noopener">Rijksmuseum, CC0</a></figcaption></figure>
