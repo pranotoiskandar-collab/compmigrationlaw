@@ -2,7 +2,7 @@
 
    1. Asks the site's service worker (/sw.js) to save the Clinic's files on this phone,
       so the Clinic opens and works later with no connection.
-   2. If "Send to an IMR lawyer" is pressed with no connection, the draft is kept ONLY on
+   2. If "Send to the IMR team" is pressed with no connection, the draft is kept ONLY on
       this phone (IndexedDB 'imr-clinic', store 'outbox'), and is sent to the Clinic's
       usual form address by itself when the phone is online again: by the service worker
       (Background Sync where the browser has it) or by this page on its next visit.

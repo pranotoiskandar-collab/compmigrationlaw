@@ -24,7 +24,9 @@ PAGE = os.path.join(ROOT, "site", "publications.html")
 LANG = os.path.join(ROOT, "site", "assets", "lang.js")
 
 MEMBERS = ["Abdullahi Ahmed An-Na’im", "Jagdish Bhagwati", "Hilary Charlesworth", "Tom Ginsburg",
-           "Rhoda E. Howard-Hassmann", "Beth Lyon", "Nicola Piper"]
+           "Rhoda E. Howard-Hassmann", "Beth Lyon"]
+# Nicola Piper left the board in Dec 2026 (now under former members on the People page);
+# her rows stay in works.csv and members.csv but are not shown.
 ORDER = {"free": 0, "free-author": 1, "imr": 2, "library": 3}
 BADGE = {
     "free": ("Free to read", "background: #1E6B4A; color: #FFFFFF"),
