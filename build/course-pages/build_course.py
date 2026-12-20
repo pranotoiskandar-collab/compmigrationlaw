@@ -206,7 +206,7 @@ main.append(f"""<div class="gp cr">
 <p class="cr-sub" lang="id" data-noi18n>{esc(SYL["title_id"])}</p>
 <p>{tr("A one-semester course on coding court decisions as a question of comparative law, built on IMR's open data. Free to teach, adapt and share.", "Mata kuliah satu semester tentang pengodean putusan pengadilan sebagai persoalan perbandingan hukum, yang dibangun di atas data terbuka IMR. Bebas diajarkan, diubah, dan dibagikan.")}</p>
 <p class="cr-by">{tr("Syllabus by", "Silabus oleh")} <span data-noi18n>{esc(SYL["author"])}.</span> <span>{tr("Published by the Institute for Migrant Rights.", "Diterbitkan oleh Institute for Migrant Rights.")}</span></p>
-<p class="cr-small">{tr("The course grew out of Understanding Law Beyond the West, an earlier course by the same author.", "Mata kuliah ini tumbuh dari Understanding Law Beyond the West, mata kuliah terdahulu dari penulis yang sama.")}</p>
+<p class="cr-small">{tr("Every decision in IMR's Court Decisions database was read and coded by someone, and this course teaches that work. It grew out of Understanding Law beyond the West, five background courses by the same author for anyone curious about where it comes from.", "Setiap putusan dalam basis data Putusan Pengadilan IMR dibaca dan dikodekan oleh seseorang, dan mata kuliah ini mengajarkan kerja itu. Mata kuliah ini tumbuh dari Memahami Hukum di Luar Barat, lima mata kuliah latar belakang dari penulis yang sama, bagi siapa pun yang ingin tahu dari mana mata kuliah ini berasal.")} <a href="#background">{tr("The background courses", "Mata kuliah latar belakang")}</a></p>
 <p class="cr-small">{tr("With thanks to Beth Lyon, whose comments on an early version gave the course its learning outcomes and its sixteen weekly sessions, to Thomas Skouteris, whose suggestions shaped the exercises in Weeks 4, 7, 10 and 11, and to René Provost, whose comments brought in the use of AI, the line from Bentham to law and economics, and the decolonial critique.", "Terima kasih kepada Beth Lyon, yang masukannya atas versi awal memberi mata kuliah ini capaian pembelajaran dan enam belas pertemuan mingguannya, kepada Thomas Skouteris, yang usulannya membentuk latihan pada Minggu 4, 7, 10, dan 11, serta kepada René Provost, yang masukannya menambahkan pembahasan tentang pemakaian AI, garis dari Bentham ke law and economics, dan kritik dekolonial.")}</p>
 <p><a class="gp-btn" href="files/coding-law-across-traditions-en.pdf" download>{tr("Download the syllabus (PDF, English)", "Unduh silabus (PDF, bahasa Inggris)")}</a></p>
 <p><a class="gp-btn ghost" href="files/coding-law-across-traditions-brochure-en.pdf">{tr("Brochure (PDF, English)", "Brosur (PDF, bahasa Inggris)")}</a> <a class="gp-btn ghost" href="files/coding-law-across-traditions-brochure-id.pdf">{tr("Brochure (PDF, Indonesian)", "Brosur (PDF, bahasa Indonesia)")}</a></p>
@@ -284,6 +284,15 @@ for s in SESS:
 <h3>{tr("Coding exercise", "Latihan pengodean") if s["main"] else tr("In class", "Di kelas")}</h3>
 <p class="cr-ex">{esc(s["ex_en"])}</p>
 {f'<div class="cr-dec" data-ex="{s["dec"]}"></div>' if s["dec"] else ""}
+</section>""")
+
+_UL = json.loads((ROOT / "data" / "courses" / "understanding-law-beyond-the-west" / "syllabus.json").read_text(encoding="utf-8"))
+_SE = json.loads((ROOT / "data" / "courses" / "understanding-law-beyond-the-west" / "series.json").read_text(encoding="utf-8"))
+_bg = [("/courses/understanding-law-beyond-the-west/first-course/", _UL["title_en"], _UL["title_id"])] + \
+      [(f"/courses/understanding-law-beyond-the-west/{c['slug']}/", c["title_en"], c["title_id"]) for c in _SE["courses"]]
+main.append(f"""<section class="gp-sec" id="background"><p class="gp-num">{tr("Background", "Latar belakang")}</p><h2>{tr("Where the course comes from", "Dari mana mata kuliah ini berasal")}</h2>
+<p>{tr("For anyone curious, five open courses give the background to this one. They ask how law is made, reasoned with, lived and remembered beyond the West, and each can also be taught on its own.", "Bagi siapa pun yang ingin tahu, lima mata kuliah terbuka memberi latar belakang bagi mata kuliah ini. Kelimanya bertanya bagaimana hukum dibuat, dinalar, dijalani, dan diingat di luar Barat, dan masing-masing juga dapat diajarkan secara tersendiri.")}</p>
+<ol>{"".join(f'<li><a href="{h}">{esc(tr(e, i))}</a></li>' for h, e, i in _bg)}</ol>
 </section>""")
 
 main.append(f"""<section class="gp-sec" id="reuse"><p class="gp-num">{tr("Reuse", "Penggunaan ulang")}</p><h2>{tr("Teach it, change it, share it", "Ajarkan, ubah, dan bagikan")}</h2>
