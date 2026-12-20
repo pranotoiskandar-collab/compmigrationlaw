@@ -165,25 +165,27 @@ m = [f"""<div class="gp"><section class="gp-hero"><p class="gp-eb">{tr("Teaching
 <h1>{tr("Open courses", "Mata kuliah terbuka")}</h1>
 <p>{tr("Course outlines for law schools, free to teach, translate and adapt under CC BY 4.0. They are drafts, and we welcome comments from anyone who teaches them.", "Garis besar mata kuliah untuk fakultas hukum, bebas diajarkan, diterjemahkan, dan disesuaikan dengan lisensi CC BY 4.0. Semuanya masih draf, dan kami menyambut masukan dari siapa pun yang mengajarkannya.")}</p>
 </section>
-<section class="gp-sec" id="beyond-the-west"><p class="gp-num">{tr("A series of five courses", "Seri lima mata kuliah")}</p><h2>{tr(SERIES_EN, SERIES_ID)}</h2>
-<p>{tr("A series on how law is made, reasoned with, lived and remembered beyond the West, written for Indonesian law schools and meant to travel. Each course runs for seven sessions and has its own question.", "Seri tentang cara hukum dibuat, dinalar, dijalani, dan diingat di luar Barat, yang ditulis untuk fakultas hukum di Indonesia tetapi dapat dipakai di tempat lain. Setiap mata kuliah berlangsung tujuh sesi dan memiliki pertanyaannya sendiri.")}</p>
+<section class="gp-sec" id="coding"><p class="gp-num">{tr("The core course", "Mata kuliah inti")}</p><h2>{esc(CODING["title_en"])}</h2>
+<p>{tr("This is where the teaching meets IMR's own work. Students read and code the decisions in IMR's Court Decisions database, test what the codes can show, and learn to see coding as an act of interpretation.", "Di sinilah pengajaran bertemu dengan kerja IMR sendiri. Mahasiswa membaca dan mengodekan putusan dalam basis data Putusan Pengadilan IMR, menguji apa yang dapat ditunjukkan oleh kode-kode itu, dan belajar memandang pengodean sebagai kerja penafsiran.")}</p>
+<p><a href="/court-decisions/">{tr("Open the Court Decisions database", "Buka basis data Putusan Pengadilan")}</a></p>
 <div class="gp-grid">"""]
+m.append(card("/courses/coding-law-across-traditions/", CODING["title_en"], CODING["title_id"],
+              "Sixteen weekly sessions on coding court decisions as an act of interpretation, built on IMR's open data and adjustable to any country or legal tradition.",
+              "Enam belas pertemuan mingguan tentang pengodean putusan pengadilan sebagai kerja penafsiran, yang dibangun di atas data terbuka IMR dan dapat disesuaikan dengan negara atau tradisi hukum mana pun.",
+              "The core course", "Mata kuliah inti"))
+m.append(f"""</div></section>
+<section class="gp-sec" id="beyond-the-west"><p class="gp-num">{tr("The series it grew out of", "Seri yang melahirkannya")}</p><h2>{tr(SERIES_EN, SERIES_ID)}</h2>
+<p>{tr("The coding course grew out of this series on how law is made, reasoned with, lived and remembered beyond the West. The series was written for Indonesian law schools and is meant to travel. Each course runs for seven sessions and has its own question.", "Mata kuliah pengodean tumbuh dari seri ini, yang membahas cara hukum dibuat, dinalar, dijalani, dan diingat di luar Barat. Seri ini ditulis untuk fakultas hukum di Indonesia tetapi dapat dipakai di tempat lain. Setiap mata kuliah berlangsung tujuh sesi dan memiliki pertanyaannya sendiri.")}</p>
+<div class="gp-grid">""")
 m.append(card(f"/{FIRST_SLUG}/", FIRST["title_en"] + ": the first course", SERIES_ID + ": mata kuliah pertama",
               "How law is engaged beyond the West, from legal origins and transplants to the humanities and the social sciences.",
               "Cara berhukum di luar Barat, dari asal-usul hukum dan pencangkokan hukum hingga ilmu humaniora dan ilmu-ilmu sosial.",
               "The first course", "Mata kuliah pertama"))
 for c in SERIES["courses"]:
     m.append(card(f"/{BASE}/{c['slug']}/", c["title_en"], c["title_id"], c["asks_en"], c["asks_id"]))
-m.append(f"""</div></section>
-<section class="gp-sec" id="coding"><p class="gp-num">{tr("Grown out of the series", "Tumbuh dari seri ini")}</p><h2>{esc(CODING["title_en"])}</h2>
-<div class="gp-grid">""")
-m.append(card("/courses/coding-law-across-traditions/", CODING["title_en"], CODING["title_id"],
-              "Sixteen weekly sessions on coding court decisions as an act of interpretation, built on IMR's open data and adjustable to any country or legal tradition.",
-              "Enam belas pertemuan mingguan tentang pengodean putusan pengadilan sebagai kerja penafsiran, yang dibangun di atas data terbuka IMR dan dapat disesuaikan dengan negara atau tradisi hukum mana pun.",
-              "Open course", "Mata kuliah terbuka"))
 m.append("</div></section></div>")
 common.page("courses", titled("Open courses", "Mata kuliah terbuka"),
-            "Open course outlines from IMR for law schools: the Understanding Law beyond the West series and Coding Law across Traditions, free to teach and adapt.",
+            "Open course outlines from IMR for law schools: Coding Law across Traditions, built on IMR's Court Decisions database, and the Understanding Law beyond the West series it grew out of, free to teach and adapt.",
             "\n".join(m), extra_head=CSS, ld_type="CollectionPage")
 finish("courses")
 

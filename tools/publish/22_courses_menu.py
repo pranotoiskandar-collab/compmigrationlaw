@@ -3,7 +3,8 @@
 The pages are built by build/course-pages/build_course.py and build/course-pages/build_series.py.
 In the "Migration Jurisprudence from the South" menu of every page, a "Teaching" section is added at
 the end, with Open courses and the two course groups under it. On the homepage, an "Open courses"
-card is added to the end of the "Migration Jurisprudence from the South" grid. Indonesian for the menu
+card is added to the end of the "Migration Jurisprudence from the South" grid, and the Court Decisions
+page links the coding course, the core course, which is built on that database. Indonesian for the menu
 and the card is in id-extra.json. Safe to run more than once. The HTML in the repository is not changed.
 """
 import re
@@ -21,8 +22,8 @@ END = re.compile(r'\n</div>\n</details>\n(?=<a href="/?publications\.html")')
 def links(span):
     return ("\n" + span + "Teaching</span>\n"
             '<a href="/courses/">Open courses</a>\n'
-            '<a href="/courses/#beyond-the-west" style="padding-left:28px">Understanding Law beyond the West</a>\n'
-            '<a href="/courses/coding-law-across-traditions/" style="padding-left:28px">Coding Law across Traditions</a>')
+            '<a href="/courses/coding-law-across-traditions/" style="padding-left:28px">Coding Law across Traditions</a>\n'
+            '<a href="/courses/#beyond-the-west" style="padding-left:28px">Understanding Law beyond the West</a>')
 
 
 n = 0
@@ -45,8 +46,7 @@ for p in SITE.rglob("*.html"):
 print(f"  open courses: menu section added to {n} pages")
 
 home = SITE / "index.html"
-CARD = ('<a href="/courses/"><b>Open courses</b><span>A series of five courses and a course on coding court decisions, '
-        'free to teach and adapt.</span></a>')
+CARD = ('<a href="/courses/"><b>Open courses</b><span>A course on coding the decisions in our Court Decisions database, with the series it grew out of.</span></a>')
 if home.exists():
     s = home.read_text(encoding="utf-8")
     i = s.find(">Migration Jurisprudence from the South</h2>")
@@ -57,6 +57,18 @@ if home.exists():
             s = s[:e] + CARD + s[e:]
             home.write_text(s, encoding="utf-8")
             print("  open courses: homepage card added")
+
+# the Court Decisions page: point teachers to the course built on it
+cd = SITE / "court-decisions" / "index.html"
+TEACH = '<a href="/courses/coding-law-across-traditions/">A course built on these decisions</a>'
+if cd.exists():
+    s = cd.read_text(encoding="utf-8")
+    k = s.find('<div class="g-acts">')
+    if k >= 0 and TEACH not in s:
+        e = s.find("</div>", k)
+        s = s[:e] + TEACH + s[e:]
+        cd.write_text(s, encoding="utf-8")
+        print("  open courses: Court Decisions page links the coding course")
 
 sm = SITE / "sitemap.xml"
 if sm.exists():
@@ -76,5 +88,6 @@ llms = SITE / "llms.txt"
 if llms.exists() and "theimr.org/courses/" not in llms.read_text(encoding="utf-8"):
     with llms.open("a", encoding="utf-8") as f:
         f.write("\n## Open courses\n- [Open courses](https://theimr.org/courses/): course outlines for law schools, free to teach "
-                "and adapt under CC BY 4.0: the five-course series Understanding Law beyond the West, and Coding Law across "
-                "Traditions, on coding court decisions as an act of interpretation\n")
+                "and adapt under CC BY 4.0. The core course is Coding Law across Traditions, in which students code the "
+                "decisions in IMR's Court Decisions database as an act of interpretation; it grew out of the five-course "
+                "series Understanding Law beyond the West\n")
