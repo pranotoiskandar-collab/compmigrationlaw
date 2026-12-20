@@ -35,12 +35,12 @@ src = open(os.path.join(SITE, 'legal-clinic', 'after-return.html'), encoding='ut
 head, rest = src.split('<section style="padding: 88px 0 96px">', 1)
 foot = rest[rest.index('<div class="imr-ridge"') if '<div class="imr-ridge"' in rest else rest.index('<footer'):]
 
-TITLE = 'Common problems: what to do · Institute for Migrant Rights'
-DESC = t('More than 350 common problems of migrant workers and their families, from recruitment to return: a held passport, '
+TITLE = '1001 common problems: what to do · Institute for Migrant Rights'
+DESC = t('1001 common problems of migrant workers and their families, from recruitment to return and in 14 countries where Indonesians work: a held passport, '
          'unpaid wages, wanting to go home, arrest, scams, and problems on farms, fishing boats and in homes, each with plain steps and where to get help.',
-         'Lebih dari 350 masalah yang sering dialami pekerja migran dan keluarganya, sejak perekrutan sampai kepulangan: paspor ditahan, '
+         '1001 masalah yang sering dialami pekerja migran dan keluarganya, sejak perekrutan sampai kepulangan dan di 14 negara tempat orang Indonesia bekerja: paspor ditahan, '
          'upah tidak dibayar, ingin pulang, ditangkap, penipuan, serta masalah di perkebunan, kapal ikan, dan rumah tangga, masing-masing dengan langkah sederhana dan tempat meminta bantuan.')
-t('Common problems: what to do · Institute for Migrant Rights', 'Masalah yang sering terjadi: apa yang harus dilakukan · Institute for Migrant Rights')
+t('1001 common problems: what to do · Institute for Migrant Rights', '1001 masalah yang sering terjadi: apa yang harus dilakukan · Institute for Migrant Rights')
 head = re.sub(r'<title>.*?</title>', '<title>%s</title>' % TITLE, head, count=1)
 head = re.sub(r'(<meta name="description" content=")[^"]*', r'\g<1>' + DESC, head, count=1)
 head = re.sub(r'(<meta property="og:title" content=")[^"]*', r'\g<1>' + TITLE, head, count=1)
@@ -208,9 +208,14 @@ for _g in GROUPS:
         P.append(PASSPORT_P)
     P += [x for x in PROBLEMS if x[1] == _g[0]]
 
+import countries as CTRY  # noqa: E402
+RULES, PLACES, EMERG = CTRY.load(SITE)
+CP = {cc: [x for x in P if CTRY.matches(RULES[cc], x[0])] for cc, *_ in CTRY.COUNTRIES}  # country pages
+N_ALL = len(P) + sum(len(v) for v in CP.values())
+
 TXT = {
     'kicker': t('Legal Clinic · Get help', 'Klinik Hukum · Cari bantuan'),
-    'h1': t('Common problems: what to do', 'Masalah yang sering terjadi: apa yang harus dilakukan'),
+    'h1': t('1001 common problems: what to do', '1001 masalah yang sering terjadi: apa yang harus dilakukan'),
     'sos': t('In danger now?', 'Dalam bahaya sekarang?'),
     'sos2': t('Call the emergency number of the country you are in.', 'Hubungi nomor darurat negara tempat anda berada.'),
     'sosl': t('Emergency numbers →', 'Nomor darurat →'),
@@ -252,8 +257,9 @@ WORDS = [  # terms used on the page, explained once (oto's rule: never assume th
     ('SPLP', 'a travel document the embassy can give you to go home when you have no passport (Surat Perjalanan Laksana Paspor).',
      'dokumen perjalanan yang dapat diberikan KBRI atau KJRI agar anda bisa pulang bila tidak memegang paspor (Surat Perjalanan Laksana Paspor).'),
 ]
-TXT['lede'] = t('For migrant workers and their families: %d common problems, from before you leave to after you return. Search, or tap a stage or type of work, then tap your problem to see plain steps and where to get help.' % len(P),
-                'Untuk pekerja migran dan keluarganya: %d masalah yang sering terjadi, sejak sebelum berangkat sampai setelah pulang. Cari, atau ketuk sebuah tahap atau jenis pekerjaan, lalu ketuk masalah anda untuk melihat langkah-langkah sederhana dan tempat meminta bantuan.' % len(P))
+TXT['lede'] = t('For migrant workers and their families: %d common problems on this page, from before you leave to after you return, and %d more on the pages for 14 countries where Indonesians work, %d in all. Search, or tap a stage, a type of work or a country, then tap your problem to see plain steps and where to get help.' % (len(P), N_ALL - len(P), N_ALL),
+                'Untuk pekerja migran dan keluarganya: %d masalah yang sering terjadi di halaman ini, sejak sebelum berangkat sampai setelah pulang, dan %d lagi di halaman untuk 14 negara tempat orang Indonesia bekerja, seluruhnya %d. Cari, atau ketuk sebuah tahap, jenis pekerjaan, atau negara, lalu ketuk masalah anda untuk melihat langkah-langkah sederhana dan tempat meminta bantuan.' % (len(P), N_ALL - len(P), N_ALL))
+TXT['ctry'] = t('In the country where you work', 'Di negara tempat anda bekerja')
 TXT['find'] = t('Find your problem', 'Cari masalah anda')
 TXT['most'] = t('Asked most often', 'Paling sering ditanyakan')
 TXT['stages'] = t('By stage', 'Menurut tahap')
@@ -277,6 +283,8 @@ body = ['<section class="cp" data-pn-skip>',
             '<li><a href="#g-%s">%s <span class="n" data-noi18n>%d</span></a></li>' % (g, t(en, id_), sum(1 for x in P if x[1] == g)) for g, en, id_ in GROUPS if g not in MORE)),
         '<h2 class="cp-sub">%s</h2><ul class="cp-jump">%s</ul>' % (TXT['types'], ''.join(
             '<li><a href="#g-%s">%s <span class="n" data-noi18n>%d</span></a></li>' % (g, t(en, id_), sum(1 for x in P if x[1] == g)) for g, en, id_ in GROUPS if g in MORE)),
+        '<h2 class="cp-sub">%s</h2><ul class="cp-jump">%s</ul>' % (TXT['ctry'], ''.join(
+            '<li><a href="/legal-clinic/problems/%s/">%s <span class="n" data-noi18n>%d</span></a></li>' % (cc.lower(), t(en, id_), len(CP[cc])) for cc, en, id_, *_ in CTRY.COUNTRIES)),
         '<details class="cp-words"><summary>%s</summary><dl>%s</dl></details></div>' % (TXT['words'], ''.join(
             '<dt data-noi18n>%s</dt><dd>%s</dd>' % (w, t(en, id_)) for w, en, id_ in WORDS))]
 for g, gen, gid in GROUPS:
@@ -342,6 +350,84 @@ if 'lang-problems.js' not in foot:
 page = head.replace('</head>', CSS + '</head>', 1) + '\n'.join(body) + '\n' + foot.replace('</body>', SCRIPT + '</body>', 1)
 os.makedirs(os.path.join(SITE, 'legal-clinic', 'problems'), exist_ok=True)
 open(os.path.join(SITE, 'legal-clinic', 'problems', 'index.html'), 'w', encoding='utf-8').write(page)
+
+# ---------------- Country pages: /legal-clinic/problems/<cc>/ ----------------
+CT = {
+    'back': t('All common problems', 'Semua masalah yang sering terjadi'),
+    'rule': t('What IMR\'s databases record for this country', 'Yang dicatat basis data IMR untuk negara ini'),
+    'local': t('Where to get help', 'Tempat meminta bantuan'),
+    'emb': t('The Indonesian embassy or consulate', 'Perwakilan Republik Indonesia'),
+    'more': t('More free legal assistance in this country', 'Bantuan hukum gratis lainnya di negara ini'),
+    'gen': t('This problem in general', 'Masalah ini secara umum'),
+    'lh': t('Local help', 'Bantuan setempat'),
+    'em': t('Emergency numbers:', 'Nomor darurat:'),
+    'note': t('The rules shown come from IMR\'s databases. They say what the law says, not what always happens, and laws change. Check with the embassy or free legal assistance before you act.',
+              'Aturan yang ditampilkan berasal dari basis data IMR. Aturan itu menyatakan apa kata hukum, bukan apa yang selalu terjadi, dan hukum dapat berubah. Tanyakan kepada perwakilan RI atau layanan bantuan hukum gratis sebelum bertindak.'),
+    'others': t('Other countries', 'Negara lain'),
+}
+for cc, cen, cid, rep_en, rep_id in CTRY.COUNTRIES:
+    t(cen, cid)
+    probs = CP[cc]
+    ctitle = t('Common problems in %s: what to do' % cen, 'Masalah yang sering terjadi di %s: apa yang harus dilakukan' % cid)
+    cdesc = t('%d common problems of Indonesian migrant workers in %s, each with the rule there as IMR\'s databases record it, plain steps, and where to get help.' % (len(probs), cen),
+              '%d masalah yang sering dialami pekerja migran Indonesia di %s, masing-masing dengan aturan di sana menurut basis data IMR, langkah sederhana, dan tempat meminta bantuan.' % (len(probs), cid))
+    url = 'https://theimr.org/legal-clinic/problems/%s/' % cc.lower()
+    h = re.sub(r'<title>.*?</title>', '<title>%s · Institute for Migrant Rights</title>' % ctitle, head, count=1)
+    t('%s · Institute for Migrant Rights' % ctitle, '%s · Institute for Migrant Rights' % ID[ctitle])
+    h = re.sub(r'(<meta name="description" content=")[^"]*', r'\g<1>' + cdesc.replace('\\', ''), h, count=1)
+    h = re.sub(r'(<meta property="og:description" content=")[^"]*', r'\g<1>' + cdesc, h, count=1)
+    h = re.sub(r'(<meta property="og:title" content=")[^"]*', r'\g<1>' + ctitle, h, count=1)
+    h = h.replace('https://theimr.org/legal-clinic/problems/"', url + '"')
+    em = EMERG.get(cc)
+    sos = ('<p class="cp-sos"><b>%s</b> %s %s</p>' % (TXT['sos'], CT['em'], ', '.join(
+        '<a href="%s:%s" data-noi18n>%s</a> (<span>%s</span>)' % ('sms' if x[3:] == ['sms'] else 'tel', x[0], x[0], t(x[1], x[2])) for x in em['n'] if x[3:] != ['info'])) if em else
+           '<p class="cp-sos"><b>%s</b> %s <a href="/help/#danger">%s</a></p>' % (TXT['sos'], TXT['sos2'], TXT['sosl']))
+    lh = ['<div class="cp-law" id="local-help"><h2>%s</h2>' % CT['local'],
+          '<h3>%s</h3><p style="margin:0">%s</p>' % (CT['emb'], t('Contact %s.' % rep_en, 'Hubungi %s.' % rep_id))]
+    for p in PLACES.get(cc, []):
+        tel = ''.join('<a href="tel:%s" data-noi18n>%s</a> ' % (x.replace(' ', ''), x) for x in p.get('tel', []))
+        wa = ''.join('<a href="https://wa.me/%s" data-noi18n>WhatsApp %s</a> ' % (re.sub(r'\D', '', x), x) for x in p.get('wa', []))
+        web = ('<a href="%s" data-noi18n>%s</a>' % (p['web'], re.sub(r'^https?://(www\.)?', '', p['web']).rstrip('/'))) if p.get('web') else ''
+        lh.append('<h3 data-noi18n>%s</h3><p style="margin:0">%s</p><p class="cp-small" style="margin:4px 0 0">%s%s%s</p>' % (
+            p['n'], t(p['d'], p['d_id']), tel, wa, web))
+    lh.append(links(['help', 'now']).replace('/legal-help/"', '/legal-help/?country=%s"' % cc) + '</div>')
+    cb = ['<section class="cp" data-pn-skip>',
+          '<p class="cp-small" style="margin:0;letter-spacing:.14em;text-transform:uppercase"><a href="/legal-clinic/problems/">%s</a></p>' % CT['back'],
+          '<h1>%s</h1>' % ctitle, '<p class="lede">%s</p>' % cdesc, sos,
+          '<p class="cp-small">%s</p>' % CT['note'],
+          '<label class="cp-find" for="cp-q">%s</label><input id="cp-q" type="search" autocomplete="off" data-ph-en="%s" data-ph-id="%s" placeholder="%s">' % (
+              TXT['find'], TXT['ph'], ID[TXT['ph']], TXT['ph']),
+          '<p id="cp-none" hidden>%s</p>' % TXT['nores'],
+          '<div id="cp-nav"><ul class="cp-jump"><li><a href="#local-help">%s</a></li>%s</ul>' % (CT['lh'], ''.join(
+              '<li><a href="#g-%s">%s <span class="n" data-noi18n>%d</span></a></li>' % (g, en, sum(1 for x in probs if x[1] == g))
+              for g, en, id_ in GROUPS if any(x[1] == g for x in probs))),
+          ''.join(lh), '</div>']
+    for g, gen, gid in GROUPS:
+        gp = [x for x in probs if x[1] == g]
+        if not gp:
+            continue
+        cb.append('<h2 class="cp-g" id="g-%s">%s</h2>' % (g, gen))
+        for pid, grp, en, id_, intro, intro_id, steps, ks in gp:
+            rr = []
+            for r in CTRY.matches(RULES[cc], pid):
+                gi_ = (r.get('gi') if r.get('gi') and r.get('gi') != r['g'] else CTRY.GI.get(r['g'], r['g']))
+                if gi_.startswith(cen + ' '):
+                    gi_ = cid + gi_[len(cen):]
+                gl = t(r['g'], gi_)
+                rr.append('<li><b>%s</b> <span class="cp-small">(<span>%s</span>)</span>: <span>%s</span> <span class="cp-src" data-noi18n>%s</span></li>' % (
+                    t(r['f'], r['fi']), gl, t(r['v'], r['vi']), CTRY.SRC_FIX.get((cc, r['f']), r['s'])))
+            cb.append(''.join([
+                '<details class="cp-p" id="%s" data-g="%s"><summary><span class="i">%s</span><span>%s</span></summary><div class="b">' % (pid, g, svg(GICON[g] if pid != 'passport' else 'passport'), en),
+                '<div class="cp-law"><h3 style="margin-top:0">%s</h3><ul style="margin:0;padding-left:20px">%s</ul></div>' % (CT['rule'], ''.join(rr)),
+                '<h3>%s</h3><ol>%s</ol>' % (TXT['what'], ''.join('<li>%s</li>' % t(a, b) for a, b in steps)),
+                '<div class="cp-btns"><a href="#local-help">%s</a><a href="/legal-clinic/problems/#%s">%s</a></div></div></details>' % (CT['lh'], pid, CT['gen'])]))
+    cb += ['<div class="cp-law" style="margin-top:24px"><h2>%s</h2><ul class="cp-jump">%s</ul></div>' % (CT['others'], ''.join(
+               '<li><a href="/legal-clinic/problems/%s/">%s</a></li>' % (c2.lower(), e2) for c2, e2, *_ in CTRY.COUNTRIES if c2 != cc)),
+           '<p class="cp-small" style="margin-top:24px">%s</p>' % TXT['disc'], '</section>']
+    cpage = h.replace('</head>', CSS + '</head>', 1) + '\n'.join(cb) + '\n' + foot.replace('</body>', SCRIPT + '</body>', 1)
+    os.makedirs(os.path.join(SITE, 'legal-clinic', 'problems', cc.lower()), exist_ok=True)
+    open(os.path.join(SITE, 'legal-clinic', 'problems', cc.lower(), 'index.html'), 'w', encoding='utf-8').write(cpage)
+print('wrote %d country pages; %d problems in all' % (len(CTRY.COUNTRIES), N_ALL))
 
 js = ['/* Indonesian for /legal-clinic/problems/ ("Common problems: what to do"). Written by build/problems-page/build.py;',
       '   edit the text there, not here. Loaded before /assets/lang.js (same merge pattern as lang-help.js). */',
