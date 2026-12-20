@@ -28,7 +28,11 @@ def links(span):
 n = 0
 for p in SITE.rglob("*.html"):
     s = p.read_text(encoding="utf-8")
-    nav = s.split("</nav>", 1)[0]
+    m = s.find('<nav aria-label="Main"')
+    if m < 0:
+        continue
+    nav_end = s.find("</nav>", m)
+    nav = s[:nav_end]
     if 'href="/courses/">Open courses</a>' in nav:
         continue
     h = HEAD.search(nav)
