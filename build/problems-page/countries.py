@@ -94,12 +94,6 @@ def load(site):
     return rules, places, d['e']
 
 
-# Sources corrected after a check on the official text. The Domestic Workers database cites Taiwan's
-# Employment Service Act "art. 54" for passports; the article that bars keeping a worker's passport is 57(8),
-# fined under art. 67 (law.moj.gov.tw, checked 18 December 2026). Fix the database too, then remove this.
-SRC_FIX = {('TW', 'Keeping own identity and travel documents'): 'Employment Service Act arts. 57(8) and 67 (law.moj.gov.tw, checked 18 Dec 2026)'}
-
-
 def matches(rules, pid):
     fields = MAP.get(pid, [])
     return [r for r in rules if r['f'] in fields]

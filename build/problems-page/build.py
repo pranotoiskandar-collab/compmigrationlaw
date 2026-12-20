@@ -415,7 +415,7 @@ for cc, cen, cid, rep_en, rep_id in CTRY.COUNTRIES:
                     gi_ = cid + gi_[len(cen):]
                 gl = t(r['g'], gi_)
                 rr.append('<li><b>%s</b> <span class="cp-small">(<span>%s</span>)</span>: <span>%s</span> <span class="cp-src" data-noi18n>%s</span></li>' % (
-                    t(r['f'], r['fi']), gl, t(r['v'], r['vi']), CTRY.SRC_FIX.get((cc, r['f']), r['s'])))
+                    t(r['f'], r['fi']), gl, t(r['v'], r['vi']), r['s']))
             cb.append(''.join([
                 '<details class="cp-p" id="%s" data-g="%s"><summary><span class="i">%s</span><span>%s</span></summary><div class="b">' % (pid, g, svg(GICON[g] if pid != 'passport' else 'passport'), en),
                 '<div class="cp-law"><h3 style="margin-top:0">%s</h3><ul style="margin:0;padding-left:20px">%s</ul></div>' % (CT['rule'], ''.join(rr)),
