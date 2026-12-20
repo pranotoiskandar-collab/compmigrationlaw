@@ -297,7 +297,7 @@ FOOT_NEW = """<div class="wm-foot">
 <div class="wm-foot-cols">
 <div><p class="wm-foot-h">Get help</p><ul><li><a href="/legal-clinic/">Prepare a rights communication</a></li><li><a href="/legal-help/">Find free legal assistance</a></li><li><a href="/rights-checklist/">Know your rights before you go</a></li></ul></div>
 <div><p class="wm-foot-h">Research and data</p><ul><li><a href="/databases/">All databases</a></li><li><a href="/court-decisions/">Court Decisions</a></li><li><a href="/migration-law/">Migration Law Atlas</a></li><li><a href="/publications.html">Publications</a></li></ul></div>
-<div><p class="wm-foot-h">About IMR</p><ul><li><a href="/people.html">People</a></li><li><a href="/support/">Support us</a></li><li><a href="/support/volunteer/">Volunteer</a></li><li><a href="/impact/">Our impact</a></li></ul></div>
+<div><p class="wm-foot-h">About IMR</p><ul><li><a href="/people.html">People</a></li><li><a href="/support/">Support us</a></li><li><a href="/support/volunteer/">Join us</a></li><li><a href="/impact/">Our impact</a></li><li><a href="/terms/">Terms of use</a></li></ul></div>
 <div><p class="wm-foot-h">Contact</p><p data-noi18n>Jl. Amalia Rubini 35, Sayang<br>Cianjur, Jawa Barat 43213<br>Indonesia</p><p data-noi18n>8F, No. 105, Sec. 2, Roosevelt Rd.<br>Da'an Dist., Taipei 106<br>Taiwan</p><p><a href="mailto:secretariat@theimr.org" data-noi18n>secretariat@theimr.org</a></p>@@SOCIAL@@</div>
 </div>
 </div>
@@ -589,6 +589,8 @@ LANG_WAIT = (
 )
 
 
+JOIN_US = re.compile(r'(<a href="(?:/support)?/volunteer/"[^>]*>)Volunteer</a>')
+
 def main():
     n = {"pages": 0, "css": 0, "svg": 0, "js": 0, "home": 0}
     for path in sorted(SITE.rglob("*")):
@@ -606,6 +608,7 @@ def main():
                 n["home"] += 1
             text = warm_footer(text)
             text = warm_banner(text)
+            text = JOIN_US.sub(r"\1Join us</a>", text)  # menu item renamed (Pranoto, 20 Dec 2026)
             head = text.find("</head>")
             if head >= 0:
                 dark = dark_css() if re.search(r"prefers-color-scheme:\s*dark", text) else ""

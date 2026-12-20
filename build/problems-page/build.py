@@ -1,12 +1,11 @@
 """Build site/legal-clinic/problems/index.html, "Common problems: what to do", and its Indonesian text.
 
 Why: a volunteer (Sejal) noticed that the Legal Clinic had nothing for a worker whose passport is held
-by the employer or agency, and oto asked (18 December 2026) to cover the other common problems too.
-The page puts the passport problem first, with the rule in each main destination country, then the
-problems Indonesian migrant workers and their families raise most often: unpaid wages, wanting to go
-home, a job that is not what was promised, fees and debt, sickness and injury, losing legal status,
-arrest, violence, a family member who cannot be reached, and an agency that took money but never sent
-the worker. Each problem has plain steps and links to the site's existing tools.
+by the employer or agency, and oto asked (18 December 2026) to cover the other common problems too, then
+for about a hundred. The problems are in problems_data.py, grouped by stage of the journey (before you
+leave to after you return, plus families and scams); the passport problem, with the rule in each main
+destination country, is here. The page has a search box, quick links to the problems asked about most,
+and a box that explains the terms it uses. Each problem has plain steps and links to the site's tools.
 
 Every string is written here in English and Indonesian side by side. The script writes the page and
 site/assets/lang-problems.js (Indonesian, merged into lang.js like lang-help.js). Steps contain no
@@ -37,10 +36,10 @@ head, rest = src.split('<section style="padding: 88px 0 96px">', 1)
 foot = rest[rest.index('<div class="imr-ridge"') if '<div class="imr-ridge"' in rest else rest.index('<footer'):]
 
 TITLE = 'Common problems: what to do · Institute for Migrant Rights'
-DESC = t('What to do when an employer or agency keeps your passport, your wages are not paid, you want to go home, '
-         'or you face another common problem as a migrant worker: plain steps, the rules where you work, and where to get help.',
-         'Apa yang harus dilakukan bila majikan atau agensi menahan paspor anda, upah anda tidak dibayar, anda ingin pulang, '
-         'atau anda menghadapi masalah lain yang sering dialami pekerja migran: langkah sederhana, aturan di negara tempat anda bekerja, dan tempat meminta bantuan.')
+DESC = t('More than 100 common problems of migrant workers and their families, from recruitment to return: a held passport, '
+         'unpaid wages, wanting to go home, arrest, scams and more, each with plain steps and where to get help.',
+         'Lebih dari 100 masalah yang sering dialami pekerja migran dan keluarganya, sejak perekrutan sampai kepulangan: paspor ditahan, '
+         'upah tidak dibayar, ingin pulang, ditangkap, penipuan, dan lainnya, masing-masing dengan langkah sederhana dan tempat meminta bantuan.')
 t('Common problems: what to do · Institute for Migrant Rights', 'Masalah yang sering terjadi: apa yang harus dilakukan · Institute for Migrant Rights')
 head = re.sub(r'<title>.*?</title>', '<title>%s</title>' % TITLE, head, count=1)
 head = re.sub(r'(<meta name="description" content=")[^"]*', r'\g<1>' + DESC, head, count=1)
@@ -74,6 +73,15 @@ CSS = '''<style>
 .cp-c summary{cursor:pointer;padding:10px 0;min-height:44px;display:flex;align-items:center;font-weight:600;font-size:17px}
 .cp-c p{margin:0 0 6px}
 .cp-src{font-size:13px!important;color:#3D5A4D}
+.cp-find{display:block;margin:22px 0 6px;font-weight:600;font-size:17px}
+#cp-q{width:100%;box-sizing:border-box;min-height:50px;font-size:17px;padding:0 14px;border:1px solid #8FA99B;border-radius:10px;background:#fff}
+#cp-none{margin:12px 0 0}
+.cp-sub{margin:20px 0 0!important;font-size:16px!important;color:#3D5A4D}
+.cp-jump .n{display:inline-block;margin-left:6px;padding:0 7px;border-radius:10px;background:#DCE8E1;font-size:13px}
+.cp-g{margin:34px 0 0!important;padding-top:8px;border-top:2px solid #172D24;scroll-margin-top:12px}
+.cp-words{margin:18px 0 0;padding:10px 14px;border:1px solid #C7D8CE;border-radius:10px;background:#fff}
+.cp-words summary{cursor:pointer;font-weight:600;min-height:32px}
+.cp-words dt{font-weight:700;margin-top:8px}.cp-words dd{margin:2px 0 0;font-size:16px;line-height:1.5}
 @media (max-width:700px){figure.imr-slides{display:none!important}}
 </style>
 '''
@@ -166,9 +174,12 @@ PASSPORT = [
      'Ministerial Decision 574/2025, Regulation art. 5', False),
 ]
 
-# The problems: (id, icon, title EN, title ID, intro EN, intro ID, [steps (EN, ID)], [link keys])
-P = [
-    ('passport', 'passport', 'Someone is keeping my passport', 'Paspor saya ditahan orang lain',
+import sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from problems_data import GROUPS, P as PROBLEMS  # noqa: E402
+
+# The passport problem, with its country rules (PASSPORT above), opens the 'docs' group.
+PASSPORT_P = ('passport', 'docs', 'Someone is keeping my passport', 'Paspor saya ditahan orang lain',
      'Your passport belongs to you and to the government that issued it. In most countries where Indonesians work, an employer or agency may not keep it against your will. The UN Migrant Workers Convention, which Indonesia has ratified, says that only an official authorised by law may take a migrant worker\'s passport (Article 21). The ILO counts keeping a worker\'s passport as a sign of forced labour.',
      'Paspor adalah milik anda dan milik pemerintah yang menerbitkannya. Di sebagian besar negara tempat orang Indonesia bekerja, majikan atau agensi tidak boleh menahannya di luar kehendak anda. Konvensi PBB tentang Pekerja Migran (Konvensi Internasional tentang Perlindungan Hak-Hak Seluruh Pekerja Migran dan Anggota Keluarganya), yang telah diratifikasi Indonesia, menyatakan bahwa hanya pejabat yang diberi wewenang oleh undang-undang yang boleh mengambil paspor pekerja migran (Pasal 21). ILO menggolongkan penahanan paspor pekerja sebagai salah satu tanda kerja paksa.',
      [('If it is safe, ask for your passport back. Ask in a text or WhatsApp message, so there is a record, and keep the reply.',
@@ -183,118 +194,16 @@ P = [
        'Laporkan kepada kantor ketenagakerjaan atau polisi di negara tempat anda bekerja. Layanan bantuan hukum gratis dapat mendampingi anda.'),
       ('If your employer also does not pay you, threatens you or does not let you leave, this may be forced labour or trafficking. Do the self-check.',
        'Bila majikan anda juga tidak membayar upah, mengancam anda, atau tidak membiarkan anda pergi, hal ini mungkin merupakan kerja paksa atau perdagangan orang. Lakukan pemeriksaan sendiri.')],
-     ['help', 'tc', 'ask', 'wiz']),
-    ('wages', 'wages', 'My wages are not paid, or are cut', 'Upah saya tidak dibayar, atau dipotong',
-     'Unpaid or cut wages are among the problems migrant workers report most. You can claim them while you are abroad, and in many cases also after you come home.',
-     'Upah yang tidak dibayar atau dipotong termasuk masalah yang paling sering dilaporkan pekerja migran. Anda dapat menuntutnya selama di luar negeri, dan dalam banyak kasus juga setelah pulang.',
-     [('Write down every day you worked, your hours, and what you were paid. Keep payslips, bank transfers and messages.',
-       'Catat setiap hari anda bekerja, jam kerja anda, dan berapa yang dibayarkan. Simpan slip gaji, bukti transfer bank, dan pesan-pesan.'),
-      ('Ask your employer for the missing pay in writing, if it is safe.',
-       'Bila aman, mintalah kekurangan upah kepada majikan secara tertulis.'),
-      ('Go to the labour office or labour court of the country where you work, with free legal assistance. Do not wait: many countries set a time limit for claims.',
-       'Datangi kantor ketenagakerjaan atau pengadilan perburuhan di negara tempat anda bekerja, bersama layanan bantuan hukum gratis. Jangan menunda: banyak negara menetapkan batas waktu untuk mengajukan tuntutan.'),
-      ('Tell the Indonesian embassy (KBRI) or consulate (KJRI) before you go home.',
-       'Laporkan kepada KBRI atau KJRI sebelum anda pulang.')],
-     ['help', 'works', 'after', 'ask']),
-    ('home', 'home', 'I want to go home, but I am not allowed to', 'Saya ingin pulang, tetapi tidak diizinkan',
-     'Asking to be sent home is one of the most common complaints Indonesian migrant workers make to the government. Your contract should say when it ends and who pays for the journey home.',
-     'Permintaan untuk dipulangkan merupakan salah satu pengaduan yang paling sering disampaikan pekerja migran Indonesia kepada pemerintah. Perjanjian kerja anda seharusnya menyebutkan kapan kontrak berakhir dan siapa yang menanggung biaya kepulangan.',
-     [('Look at your contract: when does it end, and who pays for the ticket home?',
-       'Periksa perjanjian kerja anda: kapan kontrak berakhir, dan siapa yang membayar tiket pulang?'),
-      ('Contact the Indonesian embassy (KBRI) or consulate (KJRI), and KP2MI: WhatsApp 0811 8080 141, or +62 21 2924 4800 from abroad.',
-       'Hubungi KBRI atau KJRI, serta KP2MI: WhatsApp 0811 8080 141, atau +62 21 2924 4800 dari luar negeri.'),
-      ('In some countries, leaving your employer without permission can cost you your visa. Ask for help before you leave, unless you are in danger.',
-       'Di beberapa negara, meninggalkan majikan tanpa izin dapat membuat visa anda dicabut. Mintalah bantuan sebelum pergi, kecuali bila anda dalam bahaya.'),
-      ('If you are in danger, leave and call the emergency number of the country you are in.',
-       'Bila anda dalam bahaya, segera pergi dan hubungi nomor darurat negara tempat anda berada.')],
-     ['now', 'help', 'ask']),
-    ('job', 'job', 'The job is not what I was promised', 'Pekerjaan saya tidak sesuai dengan yang dijanjikan',
-     'Different work, a different employer, lower pay or longer hours than in the contract you signed in Indonesia.',
-     'Pekerjaan berbeda, majikan berbeda, upah lebih rendah, atau jam kerja lebih panjang daripada perjanjian kerja yang anda tandatangani di Indonesia.',
-     [('Compare your work with the contract you signed in Indonesia. Keep both contracts if you were given a new one abroad.',
-       'Bandingkan pekerjaan anda dengan perjanjian kerja yang anda tandatangani di Indonesia. Simpan kedua perjanjian bila anda diberi perjanjian baru di luar negeri.'),
-      ('Report it to the Indonesian placement agency (P3MI) that sent you and to KP2MI. The agency has duties to you under Indonesian law.',
-       'Laporkan kepada perusahaan penempatan (P3MI) yang memberangkatkan anda dan kepada KP2MI. Perusahaan penempatan memiliki kewajiban kepada anda menurut hukum Indonesia.'),
-      ('Get free legal assistance in the country where you work before you sign anything new.',
-       'Mintalah bantuan hukum gratis di negara tempat anda bekerja sebelum menandatangani apa pun yang baru.')],
-     ['help', 'sheets', 'ask']),
-    ('fees', 'fees', 'I paid too much to the agency, or I am in debt', 'Saya membayar terlalu mahal kepada agensi, atau saya terjerat utang',
-     'Under Indonesian rules the employer pays the placement costs, with some exceptions. A debt that you cannot leave until it is paid can be debt bondage.',
-     'Menurut aturan Indonesia, biaya penempatan ditanggung pemberi kerja, dengan beberapa pengecualian. Utang yang membuat anda tidak bisa pergi sebelum melunasinya dapat merupakan jeratan utang.',
-     [('Keep every receipt, transfer and message about money you paid or owe.',
-       'Simpan setiap kuitansi, bukti transfer, dan pesan tentang uang yang anda bayar atau utang anda.'),
-      ('Ask KP2MI whether the charge was allowed: 0800 1000 in Indonesia, WhatsApp 0811 8080 141.',
-       'Tanyakan kepada KP2MI apakah pungutan itu dibolehkan: 0800 1000 di Indonesia, WhatsApp 0811 8080 141.'),
-      ('If wages are cut to pay a debt, or you are told you cannot leave until it is paid, do the self-check.',
-       'Bila upah anda dipotong untuk membayar utang, atau anda diberi tahu tidak boleh pergi sebelum melunasinya, lakukan pemeriksaan sendiri.')],
-     ['tc', 'check', 'after']),
-    ('sick', 'sick', 'I am sick or injured', 'Saya sakit atau cedera',
-     'Get treatment first. Indonesian migrant workers must be covered by BPJS Ketenagakerjaan, and many destination countries also require insurance.',
-     'Dapatkan perawatan lebih dahulu. Pekerja migran Indonesia wajib terdaftar dalam BPJS Ketenagakerjaan, dan banyak negara tujuan juga mewajibkan asuransi.',
-     [('See a doctor and keep every medical paper and receipt.',
-       'Periksakan diri ke dokter dan simpan setiap surat keterangan medis dan kuitansi.'),
-      ('Tell your employer in writing that you are sick or were hurt at work, and when it happened.',
-       'Beri tahu majikan secara tertulis bahwa anda sakit atau cedera di tempat kerja, dan kapan hal itu terjadi.'),
-      ('For BPJS Ketenagakerjaan claims, call 175. Ask the embassy or free legal assistance about the insurance in the country where you work.',
-       'Untuk klaim BPJS Ketenagakerjaan, hubungi 175. Tanyakan kepada KBRI atau layanan bantuan hukum gratis tentang asuransi di negara tempat anda bekerja.')],
-     ['help', 'after']),
-    ('status', 'status', 'I left my employer, or my visa has expired', 'Saya meninggalkan majikan, atau visa saya sudah habis',
-     'You still have rights, including to wages you earned. But you may be at risk of arrest, so get advice first.',
-     'Anda tetap memiliki hak, termasuk atas upah yang sudah anda peroleh. Namun anda mungkin berisiko ditangkap, jadi mintalah nasihat lebih dahulu.',
-     [('Contact the Indonesian embassy (KBRI) or consulate (KJRI). They can help with documents and going home.',
-       'Hubungi KBRI atau KJRI. Mereka dapat membantu urusan dokumen dan kepulangan.'),
-      ('Ask free legal assistance before you go to the immigration office. Some countries have programmes that let workers fix their status or leave without a penalty.',
-       'Mintalah bantuan hukum gratis sebelum mendatangi kantor imigrasi. Beberapa negara memiliki program yang memungkinkan pekerja memperbaiki statusnya atau pulang tanpa sanksi.'),
-      ('Keep your proof of work and pay. You can still claim unpaid wages.',
-       'Simpan bukti pekerjaan dan upah anda. Anda tetap dapat menuntut upah yang belum dibayar.')],
-     ['help', 'ask']),
-    ('arrest', 'arrest', 'I was arrested, or I am in detention', 'Saya ditangkap, atau saya ditahan',
-     'You have the right to ask that the Indonesian embassy or consulate be told, and to contact it.',
-     'Anda berhak meminta agar KBRI atau KJRI diberi tahu, dan berhak menghubunginya.',
-     [('Ask the officers to tell the Indonesian embassy or consulate, and ask to speak to it.',
-       'Mintalah petugas untuk memberi tahu KBRI atau KJRI, dan mintalah untuk berbicara dengan mereka.'),
-      ('Ask for an interpreter. Do not sign papers you do not understand.',
-       'Mintalah penerjemah. Jangan menandatangani surat yang tidak anda pahami.'),
-      ('Your family in Indonesia can report your case to KP2MI on 0800 1000.',
-       'Keluarga anda di Indonesia dapat melaporkan kasus anda kepada KP2MI di 0800 1000.')],
-     ['help', 'wiz']),
-    ('abuse', 'abuse', 'Someone hits, threatens or sexually abuses me', 'Saya dipukul, diancam, atau dilecehkan secara seksual',
-     'Your safety comes first. This is a crime in every country, whatever your visa.',
-     'Keselamatan anda yang utama. Perbuatan ini merupakan tindak pidana di setiap negara, apa pun visa anda.',
-     [('If you are in danger now, call the emergency number of the country you are in.',
-       'Bila anda dalam bahaya sekarang, hubungi nomor darurat negara tempat anda berada.'),
-      ('Contact the Indonesian embassy (KBRI) or consulate (KJRI). Many have a shelter.',
-       'Hubungi KBRI atau KJRI. Banyak di antaranya memiliki tempat penampungan.'),
-      ('When you are safe, keep photos of injuries, messages and the names of witnesses.',
-       'Setelah anda aman, simpan foto luka, pesan-pesan, dan nama saksi.')],
-     ['now', 'help', 'tc']),
-    ('family', 'family', 'My family member abroad cannot be reached', 'Anggota keluarga saya di luar negeri tidak bisa dihubungi',
-     'For families in Indonesia. Gather what you know before you report.',
-     'Untuk keluarga di Indonesia. Kumpulkan informasi yang anda ketahui sebelum melapor.',
-     [('Write down the worker\'s full name, passport number, country, employer, address and the agency that sent them.',
-       'Catat nama lengkap pekerja, nomor paspor, negara, majikan, alamat, dan perusahaan penempatan yang memberangkatkannya.'),
-      ('Report to KP2MI on 0800 1000, and to the agency that sent them.',
-       'Laporkan kepada KP2MI di 0800 1000, dan kepada perusahaan penempatan yang memberangkatkannya.'),
-      ('Migrant workers\' organisations in your area can go with you to government offices.',
-       'Organisasi pekerja migran di daerah anda dapat mendampingi anda ke kantor pemerintah.')],
-     ['helpid', 'ask']),
-    ('agency', 'agency', 'The agency took my money, but I never left', 'Agensi mengambil uang saya, tetapi saya tidak pernah berangkat',
-     'Paying an agency that never sends you is a common fraud. Act quickly, and keep all proof.',
-     'Membayar agensi yang tidak pernah memberangkatkan anda merupakan penipuan yang sering terjadi. Bertindaklah segera, dan simpan semua bukti.',
-     [('Keep receipts, transfers, messages and the names of the people you dealt with.',
-       'Simpan kuitansi, bukti transfer, pesan-pesan, dan nama orang-orang yang berurusan dengan anda.'),
-      ('Report to KP2MI on 0800 1000 and to the manpower office (Dinas Tenaga Kerja) in your regency or city.',
-       'Laporkan kepada KP2MI di 0800 1000 dan kepada Dinas Tenaga Kerja di kabupaten atau kota anda.'),
-      ('If you were deceived, you can also report it to the police. Free legal assistance can go with you.',
-       'Bila anda ditipu, anda juga dapat melaporkannya kepada polisi. Layanan bantuan hukum gratis dapat mendampingi anda.')],
-     ['helpid', 'ask']),
-]
+     ['help', 'tc', 'ask', 'wiz'])
+P = []
+for _g in GROUPS:
+    if _g[0] == 'docs':
+        P.append(PASSPORT_P)
+    P += [x for x in PROBLEMS if x[1] == _g[0]]
 
 TXT = {
     'kicker': t('Legal Clinic · Get help', 'Klinik Hukum · Cari bantuan'),
     'h1': t('Common problems: what to do', 'Masalah yang sering terjadi: apa yang harus dilakukan'),
-    'lede': t('For migrant workers and their families. Tap your problem to see plain steps and where to get help.',
-              'Untuk pekerja migran dan keluarganya. Ketuk masalah anda untuk melihat langkah-langkah sederhana dan tempat meminta bantuan.'),
     'sos': t('In danger now?', 'Dalam bahaya sekarang?'),
     'sos2': t('Call the emergency number of the country you are in.', 'Hubungi nomor darurat negara tempat anda berada.'),
     'sosl': t('Emergency numbers →', 'Nomor darurat →'),
@@ -318,34 +227,71 @@ def links(keys):
     return '<div class="cp-btns">%s</div>' % ''.join('<a href="%s">%s</a>' % (L[k][0], L[k][1]) for k in keys)
 
 
+GICON = {'before': 'home', 'leaving': 'agency', 'pay': 'wages', 'work': 'job', 'docs': 'passport', 'health': 'sick',
+         'job': 'status', 'law': 'arrest', 'home': 'home', 'after': 'family', 'family': 'family', 'scam': 'abuse'}
+TOP = ['passport', 'wages', 'home', 'abuse', 'sick', 'status']  # quick links: the problems asked about most
+WORDS = [  # terms used on the page, explained once (oto's rule: never assume the reader knows a term)
+    ('KBRI, KJRI', 'the Indonesian embassy (Kedutaan Besar) and consulate (Konsulat Jenderal) in the country where you are.',
+     'Kedutaan Besar dan Konsulat Jenderal Republik Indonesia di negara tempat anda berada.'),
+    ('KP2MI', 'the Indonesian government ministry for the protection of migrant workers. Call 0800 1000 in Indonesia, +62 21 2924 4800 from abroad, or WhatsApp 0811 8080 141.',
+     'Kementerian Pelindungan Pekerja Migran Indonesia. Hubungi 0800 1000 di Indonesia, +62 21 2924 4800 dari luar negeri, atau WhatsApp 0811 8080 141.'),
+    ('P3MI', 'the licensed Indonesian placement agency that recruits and sends workers abroad.',
+     'Perusahaan Penempatan Pekerja Migran Indonesia, agensi berizin yang merekrut dan memberangkatkan pekerja ke luar negeri.'),
+    ('Dinas Tenaga Kerja (Disnaker)', 'the manpower office of your regency or city in Indonesia.', 'kantor ketenagakerjaan di kabupaten atau kota anda di Indonesia.'),
+    ('BPJS Ketenagakerjaan', 'the Indonesian social security office that pays benefits after work accidents and death. Call 175.',
+     'badan jaminan sosial ketenagakerjaan Indonesia yang membayar santunan bila terjadi kecelakaan kerja dan kematian. Hubungi 175.'),
+    ('SPLP', 'a travel document the embassy can give you to go home when you have no passport (Surat Perjalanan Laksana Paspor).',
+     'dokumen perjalanan yang dapat diberikan KBRI atau KJRI agar anda bisa pulang bila tidak memegang paspor (Surat Perjalanan Laksana Paspor).'),
+]
+TXT['lede'] = t('For migrant workers and their families: %d common problems, from before you leave to after you return. Search, or tap a stage, then tap your problem to see plain steps and where to get help.' % len(P),
+                'Untuk pekerja migran dan keluarganya: %d masalah yang sering terjadi, sejak sebelum berangkat sampai setelah pulang. Cari, atau ketuk sebuah tahap, lalu ketuk masalah anda untuk melihat langkah-langkah sederhana dan tempat meminta bantuan.' % len(P))
+TXT['find'] = t('Find your problem', 'Cari masalah anda')
+TXT['most'] = t('Asked most often', 'Paling sering ditanyakan')
+TXT['stages'] = t('By stage', 'Menurut tahap')
+TXT['words'] = t('Words used on this page', 'Istilah yang dipakai di halaman ini')
+TXT['nores'] = t('Nothing found. Try another word, or ask IMR in your own words.', 'Tidak ditemukan. Coba kata lain, atau tanyakan kepada Tanya IMR dengan kata-kata anda sendiri.')
+TXT['ph'] = t('For example: passport, salary, visa', 'Contoh: paspor, gaji, visa')
+PTITLE = {x[0]: x[2] for x in P}
+
 body = ['<section class="cp" data-pn-skip>',
         '<p class="cp-small" style="margin:0;letter-spacing:.14em;text-transform:uppercase">%s</p>' % TXT['kicker'],
         '<h1>%s</h1>' % TXT['h1'],
         '<p class="lede">%s</p>' % TXT['lede'],
         '<p class="cp-sos"><b>%s</b> %s <a href="/help/#danger">%s</a></p>' % (TXT['sos'], TXT['sos2'], TXT['sosl']),
-        '<ul class="cp-jump">%s</ul>' % ''.join('<li><a href="#%s">%s</a></li>' % (p[0], t(p[2], p[3])) for p in P)]
-for pid, ic, en, id_, intro, intro_id, steps, ks in P:
-    t(intro, intro_id)
-    b = ['<details class="cp-p" id="%s"><summary><span class="i">%s</span><span>%s</span></summary><div class="b">' % (pid, svg(ic), en),
-         '<p style="margin:0">%s</p>' % intro,
-         '<h3>%s</h3><ol>%s</ol>' % (TXT['what'], ''.join('<li>%s</li>' % t(s, si) for s, si in steps))]
-    if pid == 'passport':
-        b.append('<div class="cp-law"><h3 style="margin-top:0">%s</h3><p class="cp-small">%s</p>' % (TXT['law'], TXT['lawn']))
-        for code, n, ni, r, ri, s, checked in PASSPORT:
-            t(n, ni)
-            t(r, ri)
-            b.append('<details class="cp-c" id="passport-%s"><summary>%s</summary><p>%s</p><p class="cp-src">%s <span data-noi18n>%s</span> · %s</p></details>' % (
-                code.lower(), n, r, TXT['src'], s, TXT['chk'] if checked else TXT['dw']))
-        b.append('</div>')
-    b.append('<h3>%s</h3>%s</div></details>' % (TXT['help'], links(ks)))
-    body.append(''.join(b))
+        '<label class="cp-find" for="cp-q">%s</label><input id="cp-q" type="search" autocomplete="off" data-ph-en="%s" data-ph-id="%s" placeholder="%s">' % (
+            TXT['find'], TXT['ph'], ID[TXT['ph']], TXT['ph']),
+        '<p id="cp-none" hidden>%s</p>' % TXT['nores'],
+        '<div id="cp-nav"><h2 class="cp-sub">%s</h2><ul class="cp-jump">%s</ul>' % (TXT['most'], ''.join('<li><a href="#%s">%s</a></li>' % (k, PTITLE[k]) for k in TOP)),
+        '<h2 class="cp-sub">%s</h2><ul class="cp-jump">%s</ul>' % (TXT['stages'], ''.join(
+            '<li><a href="#g-%s">%s <span class="n" data-noi18n>%d</span></a></li>' % (g, t(en, id_), sum(1 for x in P if x[1] == g)) for g, en, id_ in GROUPS)),
+        '<details class="cp-words"><summary>%s</summary><dl>%s</dl></details></div>' % (TXT['words'], ''.join(
+            '<dt data-noi18n>%s</dt><dd>%s</dd>' % (w, t(en, id_)) for w, en, id_ in WORDS))]
+for g, gen, gid in GROUPS:
+    body.append('<h2 class="cp-g" id="g-%s">%s</h2>' % (g, gen))
+    for pid, grp, en, id_, intro, intro_id, steps, ks in [x for x in P if x[1] == g]:
+        t(en, id_)
+        if intro:
+            t(intro, intro_id)
+        b = ['<details class="cp-p" id="%s" data-g="%s"><summary><span class="i">%s</span><span>%s</span></summary><div class="b">' % (pid, g, svg(GICON[g] if pid != 'passport' else 'passport'), en),
+             '<p style="margin:0">%s</p>' % intro if intro else '',
+             '<h3>%s</h3><ol>%s</ol>' % (TXT['what'], ''.join('<li>%s</li>' % t(s, si) for s, si in steps))]
+        if pid == 'passport':
+            b.append('<div class="cp-law"><h3 style="margin-top:0">%s</h3><p class="cp-small">%s</p>' % (TXT['law'], TXT['lawn']))
+            for code, n, ni, r, ri, s, checked in PASSPORT:
+                t(n, ni)
+                t(r, ri)
+                b.append('<details class="cp-c" id="passport-%s"><summary>%s</summary><p>%s</p><p class="cp-src">%s <span data-noi18n>%s</span> · %s</p></details>' % (
+                    code.lower(), n, r, TXT['src'], s, TXT['chk'] if checked else TXT['dw']))
+            b.append('</div>')
+        b.append('<h3>%s</h3>%s</div></details>' % (TXT['help'], links(ks)))
+        body.append(''.join(b))
 body += ['<div class="cp-law" style="margin-top:24px"><h2>%s</h2><p style="margin:8px 0 0">%s</p>%s</div>' % (TXT['none'], TXT['none2'], links(['ask', 'help', 'wiz'])),
          '<p class="cp-small" style="margin-top:24px">%s</p>' % TXT['disc'],
          '</section>']
 
 SCRIPT = '''<script>
 (function () {
-  // Open the problem named in the address (#passport, #wages ...), and keep the open one in the address.
+  // Open the problem named in the address (#passport, #wages ...).
   function open() {
     var h = (location.hash || "").slice(1), el = h && document.getElementById(h);
     if (!el) return;
@@ -354,6 +300,23 @@ SCRIPT = '''<script>
   }
   window.addEventListener("hashchange", open);
   open();
+  // Search: matches the words shown (English or Indonesian), the steps included, ignoring accents and case.
+  var q = document.getElementById("cp-q"), none = document.getElementById("cp-none"), nav = document.getElementById("cp-nav");
+  var items = [].slice.call(document.querySelectorAll(".cp-p")), heads = [].slice.call(document.querySelectorAll(".cp-g"));
+  function norm(s) { return (s || "").toLowerCase().normalize("NFD").replace(/[\\u0300-\\u036f]/g, ""); }
+  function run() {
+    var words = norm(q.value).split(/\\s+/).filter(Boolean), shown = 0;
+    items.forEach(function (d) {
+      var txt = norm(d.textContent), ok = words.every(function (w) { return txt.indexOf(w) >= 0; });
+      d.hidden = !ok; if (ok) shown++;
+    });
+    heads.forEach(function (h) { var g = h.id.slice(2); h.hidden = !items.some(function (d) { return d.getAttribute("data-g") === g && !d.hidden; }); });
+    none.hidden = shown > 0; nav.hidden = words.length > 0;
+  }
+  q.addEventListener("input", run);
+  function ph() { q.placeholder = q.getAttribute(document.documentElement.lang === "id" ? "data-ph-id" : "data-ph-en"); }
+  new MutationObserver(ph).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+  ph();
 })();
 </script>
 '''
