@@ -127,7 +127,7 @@ if llms.exists() and 'theimr.org/help/' not in llms.read_text(encoding='utf-8'):
                 'each stage of working abroad, from before you go to after you return\n')
 if llms.exists() and 'theimr.org/legal-clinic/problems/' not in llms.read_text(encoding='utf-8'):
     with llms.open('a', encoding='utf-8') as f:
-        f.write('- [Common problems: what to do](https://theimr.org/legal-clinic/problems/): more than 100 problems with plain steps, from recruitment to return, starting with workers whose '
+        f.write('- [Common problems: what to do](https://theimr.org/legal-clinic/problems/): more than 350 problems with plain steps, from recruitment to return and by type of work, starting with workers whose '
                 'passport is held by an employer or agency (with the rule in each main destination country), unpaid wages, '
                 'wanting to go home, contract changes, fees and debt, injury, losing legal status, arrest, abuse, a family member '
                 'who cannot be reached, and agency fraud\n')

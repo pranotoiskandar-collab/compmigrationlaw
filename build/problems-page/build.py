@@ -36,10 +36,10 @@ head, rest = src.split('<section style="padding: 88px 0 96px">', 1)
 foot = rest[rest.index('<div class="imr-ridge"') if '<div class="imr-ridge"' in rest else rest.index('<footer'):]
 
 TITLE = 'Common problems: what to do · Institute for Migrant Rights'
-DESC = t('More than 100 common problems of migrant workers and their families, from recruitment to return: a held passport, '
-         'unpaid wages, wanting to go home, arrest, scams and more, each with plain steps and where to get help.',
-         'Lebih dari 100 masalah yang sering dialami pekerja migran dan keluarganya, sejak perekrutan sampai kepulangan: paspor ditahan, '
-         'upah tidak dibayar, ingin pulang, ditangkap, penipuan, dan lainnya, masing-masing dengan langkah sederhana dan tempat meminta bantuan.')
+DESC = t('More than 350 common problems of migrant workers and their families, from recruitment to return: a held passport, '
+         'unpaid wages, wanting to go home, arrest, scams, and problems on farms, fishing boats and in homes, each with plain steps and where to get help.',
+         'Lebih dari 350 masalah yang sering dialami pekerja migran dan keluarganya, sejak perekrutan sampai kepulangan: paspor ditahan, '
+         'upah tidak dibayar, ingin pulang, ditangkap, penipuan, serta masalah di perkebunan, kapal ikan, dan rumah tangga, masing-masing dengan langkah sederhana dan tempat meminta bantuan.')
 t('Common problems: what to do · Institute for Migrant Rights', 'Masalah yang sering terjadi: apa yang harus dilakukan · Institute for Migrant Rights')
 head = re.sub(r'<title>.*?</title>', '<title>%s</title>' % TITLE, head, count=1)
 head = re.sub(r'(<meta name="description" content=")[^"]*', r'\g<1>' + DESC, head, count=1)
@@ -176,7 +176,14 @@ PASSPORT = [
 
 import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from problems_data import GROUPS, P as PROBLEMS  # noqa: E402
+from problems_data import GROUPS as STAGES, P as PROBLEMS  # noqa: E402
+from problems_more1 import P1  # noqa: E402
+from problems_more2 import P2  # noqa: E402
+from problems_more3 import GROUPS_MORE, P3  # noqa: E402
+
+# Journey stages first (scams last), then groups by type of work and situation (oto, 20 December 2026).
+GROUPS = [g for g in STAGES if g[0] != 'scam'] + GROUPS_MORE + [g for g in STAGES if g[0] == 'scam']
+PROBLEMS = PROBLEMS + P1 + P2 + P3
 
 # The passport problem, with its country rules (PASSPORT above), opens the 'docs' group.
 PASSPORT_P = ('passport', 'docs', 'Someone is keeping my passport', 'Paspor saya ditahan orang lain',
@@ -228,7 +235,9 @@ def links(keys):
 
 
 GICON = {'before': 'home', 'leaving': 'agency', 'pay': 'wages', 'work': 'job', 'docs': 'passport', 'health': 'sick',
-         'job': 'status', 'law': 'arrest', 'home': 'home', 'after': 'family', 'family': 'family', 'scam': 'abuse'}
+         'job': 'status', 'law': 'arrest', 'home': 'home', 'after': 'family', 'family': 'family', 'scam': 'abuse',
+         'domestic': 'home', 'care': 'sick', 'farm': 'job', 'sea': 'agency', 'factory': 'job', 'trainee': 'agency',
+         'women': 'family', 'undoc': 'status'}
 TOP = ['passport', 'wages', 'home', 'abuse', 'sick', 'status']  # quick links: the problems asked about most
 WORDS = [  # terms used on the page, explained once (oto's rule: never assume the reader knows a term)
     ('KBRI, KJRI', 'the Indonesian embassy (Kedutaan Besar) and consulate (Konsulat Jenderal) in the country where you are.',
@@ -243,15 +252,17 @@ WORDS = [  # terms used on the page, explained once (oto's rule: never assume th
     ('SPLP', 'a travel document the embassy can give you to go home when you have no passport (Surat Perjalanan Laksana Paspor).',
      'dokumen perjalanan yang dapat diberikan KBRI atau KJRI agar anda bisa pulang bila tidak memegang paspor (Surat Perjalanan Laksana Paspor).'),
 ]
-TXT['lede'] = t('For migrant workers and their families: %d common problems, from before you leave to after you return. Search, or tap a stage, then tap your problem to see plain steps and where to get help.' % len(P),
-                'Untuk pekerja migran dan keluarganya: %d masalah yang sering terjadi, sejak sebelum berangkat sampai setelah pulang. Cari, atau ketuk sebuah tahap, lalu ketuk masalah anda untuk melihat langkah-langkah sederhana dan tempat meminta bantuan.' % len(P))
+TXT['lede'] = t('For migrant workers and their families: %d common problems, from before you leave to after you return. Search, or tap a stage or type of work, then tap your problem to see plain steps and where to get help.' % len(P),
+                'Untuk pekerja migran dan keluarganya: %d masalah yang sering terjadi, sejak sebelum berangkat sampai setelah pulang. Cari, atau ketuk sebuah tahap atau jenis pekerjaan, lalu ketuk masalah anda untuk melihat langkah-langkah sederhana dan tempat meminta bantuan.' % len(P))
 TXT['find'] = t('Find your problem', 'Cari masalah anda')
 TXT['most'] = t('Asked most often', 'Paling sering ditanyakan')
 TXT['stages'] = t('By stage', 'Menurut tahap')
+TXT['types'] = t('By type of work and situation', 'Menurut jenis pekerjaan dan keadaan')
 TXT['words'] = t('Words used on this page', 'Istilah yang dipakai di halaman ini')
 TXT['nores'] = t('Nothing found. Try another word, or ask IMR in your own words.', 'Tidak ditemukan. Coba kata lain, atau tanyakan kepada Tanya IMR dengan kata-kata anda sendiri.')
 TXT['ph'] = t('For example: passport, salary, visa', 'Contoh: paspor, gaji, visa')
 PTITLE = {x[0]: x[2] for x in P}
+MORE = {g[0] for g in GROUPS_MORE}
 
 body = ['<section class="cp" data-pn-skip>',
         '<p class="cp-small" style="margin:0;letter-spacing:.14em;text-transform:uppercase">%s</p>' % TXT['kicker'],
@@ -263,7 +274,9 @@ body = ['<section class="cp" data-pn-skip>',
         '<p id="cp-none" hidden>%s</p>' % TXT['nores'],
         '<div id="cp-nav"><h2 class="cp-sub">%s</h2><ul class="cp-jump">%s</ul>' % (TXT['most'], ''.join('<li><a href="#%s">%s</a></li>' % (k, PTITLE[k]) for k in TOP)),
         '<h2 class="cp-sub">%s</h2><ul class="cp-jump">%s</ul>' % (TXT['stages'], ''.join(
-            '<li><a href="#g-%s">%s <span class="n" data-noi18n>%d</span></a></li>' % (g, t(en, id_), sum(1 for x in P if x[1] == g)) for g, en, id_ in GROUPS)),
+            '<li><a href="#g-%s">%s <span class="n" data-noi18n>%d</span></a></li>' % (g, t(en, id_), sum(1 for x in P if x[1] == g)) for g, en, id_ in GROUPS if g not in MORE)),
+        '<h2 class="cp-sub">%s</h2><ul class="cp-jump">%s</ul>' % (TXT['types'], ''.join(
+            '<li><a href="#g-%s">%s <span class="n" data-noi18n>%d</span></a></li>' % (g, t(en, id_), sum(1 for x in P if x[1] == g)) for g, en, id_ in GROUPS if g in MORE)),
         '<details class="cp-words"><summary>%s</summary><dl>%s</dl></details></div>' % (TXT['words'], ''.join(
             '<dt data-noi18n>%s</dt><dd>%s</dd>' % (w, t(en, id_)) for w, en, id_ in WORDS))]
 for g, gen, gid in GROUPS:
