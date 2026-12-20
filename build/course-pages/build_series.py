@@ -13,6 +13,7 @@ Writes:
 Usage from the repository root: python3 build/course-pages/build_series.py
 """
 import json
+import shutil
 import pathlib
 import re
 import sys
@@ -95,11 +96,26 @@ SERIES_ID = "Memahami Hukum di Luar Barat"
 tr(SERIES_EN, SERIES_ID)
 FIRST_SLUG = BASE + "/first-course"
 
+
+def brochure(name):
+    """Links to the course's two-page brochure, English and Indonesian (copied from data/.../files/)."""
+    return (f'<p><a class="gp-btn ghost" href="/courses/understanding-law-beyond-the-west/files/{name}-brochure-en.pdf">'
+            f'{tr("Brochure (PDF, English)", "Brosur (PDF, bahasa Inggris)")}</a> '
+            f'<a class="gp-btn ghost" href="/courses/understanding-law-beyond-the-west/files/{name}-brochure-id.pdf">'
+            f'{tr("Brochure (PDF, Indonesian)", "Brosur (PDF, bahasa Indonesia)")}</a></p>')
+
+
+_out = ROOT / "site" / "courses" / "understanding-law-beyond-the-west" / "files"
+_out.mkdir(parents=True, exist_ok=True)
+for _f in (SRC / "files").glob("*.pdf"):
+    shutil.copyfile(_f, _out / _f.name)
+
 # ---------------------------------------------------------------- the first course
 m = [f"""<div class="gp"><section class="gp-hero"><p class="gp-eb">{tr("Open course · The first course in the series", "Mata kuliah terbuka · Mata kuliah pertama dalam seri")}</p>
 <h1>{esc(FIRST["title_en"])}</h1>
 <p>{tr("The course that started the series: seven sessions of about two weeks each, on how law is engaged beyond the West, written for Indonesian law schools.", "Mata kuliah yang mengawali seri ini: tujuh sesi yang masing-masing berlangsung kira-kira dua minggu, tentang cara berhukum di luar Barat, yang ditulis untuk fakultas hukum di Indonesia.")}</p>
 {credit()}
+{brochure("understanding-law-beyond-the-west")}
 <p><a class="gp-btn ghost" href="/courses/">{tr("All open courses", "Semua mata kuliah terbuka")}</a></p>
 </section>
 <section class="gp-sec"><p class="gp-num">{tr("About the course", "Tentang mata kuliah")}</p>"""]
@@ -117,7 +133,7 @@ for i, s in enumerate(FIRST["sessions"], 1):
     m.append("</ul></div></section>")
 m.append("</div>")
 common.page(FIRST_SLUG, titled(FIRST["title_en"] + ": the first course in the series", SERIES_ID + ": mata kuliah pertama dalam seri"),
-            "An open course in seven sessions on how law is engaged beyond the West, written for Indonesian law schools and free to adapt.",
+            "An open course in seven sessions on how law is engaged beyond the West, written for Indonesian law schools and free to adapt, in English and in Indonesian as " + SERIES_ID + ".",
             "\n".join(m), extra_head=CSS, ld_type="Course")
 finish(FIRST_SLUG)
 
@@ -129,6 +145,7 @@ for c in SERIES["courses"]:
 <h1>{esc(c["title_en"])}</h1>
 <p>{esc(tr(c["asks_en"], c["asks_id"]))}</p>
 {credit()}
+{brochure(c["slug"])}
 <p><a class="gp-btn ghost" href="/courses/">{tr("All open courses", "Semua mata kuliah terbuka")}</a></p>
 </section>
 <section class="gp-sec"><p class="gp-num">{tr("Sessions", "Sesi")}</p><ol class="oc-toc">"""]
@@ -151,7 +168,9 @@ for c in SERIES["courses"]:
             m.append("</ul>")
         m.append("</div></section>")
     m.append("</div>")
-    common.page(slug, titled(c["title_en"] + ": an open course", c["title_id"] + ": mata kuliah terbuka"), c["asks_en"], "\n".join(m), extra_head=CSS, ld_type="Course")
+    sep = ", " if ":" in c["title_en"] else ": "
+    common.page(slug, titled(c["title_en"] + sep + "an open course", c["title_id"] + (", " if ":" in c["title_id"] else ": ") + "mata kuliah terbuka"),
+                c["asks_en"].replace("'", "’") + " An open course for law schools, in English and in Indonesian as " + c["title_id"] + ".", "\n".join(m), extra_head=CSS, ld_type="Course")
     finish(slug)
 
 # ---------------------------------------------------------------- /courses/
@@ -185,7 +204,7 @@ for c in SERIES["courses"]:
     m.append(card(f"/{BASE}/{c['slug']}/", c["title_en"], c["title_id"], c["asks_en"], c["asks_id"]))
 m.append("</div></section></div>")
 common.page("courses", titled("Open courses", "Mata kuliah terbuka"),
-            "Open course outlines from IMR for law schools: Coding Law across Traditions, built on IMR's Court Decisions database, and the Understanding Law beyond the West series it grew out of, free to teach and adapt.",
+            "Open course outlines from IMR for law schools: Coding Law across Traditions, built on IMR's Court Decisions database, and the Understanding Law beyond the West series it grew out of, free to teach and adapt, in English and Indonesian (mata kuliah terbuka).",
             "\n".join(m), extra_head=CSS, ld_type="CollectionPage")
 finish("courses")
 

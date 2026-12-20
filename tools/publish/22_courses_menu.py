@@ -82,6 +82,11 @@ if sm.exists():
                  "courses/coding-law-across-traditions/"):
         if (SITE / path / "index.html").exists() and f"<loc>{BASE}/{path}</loc>" not in xml:
             add += f"<url><loc>{BASE}/{path}</loc></url>\n"
+    # the course syllabus and brochures (PDF), so search engines list them too
+    for pdf in sorted((SITE / "courses").glob("*/files/*.pdf")) + sorted((SITE / "courses").glob("*/*/files/*.pdf")):
+        rel = pdf.relative_to(SITE).as_posix()
+        if f"<loc>{BASE}/{rel}</loc>" not in xml:
+            add += f"<url><loc>{BASE}/{rel}</loc></url>\n"
     if add:
         sm.write_text(xml.replace("</urlset>", add + "</urlset>"), encoding="utf-8")
 llms = SITE / "llms.txt"

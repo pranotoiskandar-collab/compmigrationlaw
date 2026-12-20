@@ -209,6 +209,7 @@ main.append(f"""<div class="gp cr">
 <p class="cr-small">{tr("The course grew out of Understanding Law Beyond the West, an earlier course by the same author.", "Mata kuliah ini tumbuh dari Understanding Law Beyond the West, mata kuliah terdahulu dari penulis yang sama.")}</p>
 <p class="cr-small">{tr("With thanks to Beth Lyon, whose comments on an early version gave the course its learning outcomes and its sixteen weekly sessions, to Thomas Skouteris, whose suggestions shaped the exercises in Weeks 4, 7, 10 and 11, and to René Provost, whose comments brought in the use of AI, the line from Bentham to law and economics, and the decolonial critique.", "Terima kasih kepada Beth Lyon, yang masukannya atas versi awal memberi mata kuliah ini capaian pembelajaran dan enam belas pertemuan mingguannya, kepada Thomas Skouteris, yang usulannya membentuk latihan pada Minggu 4, 7, 10, dan 11, serta kepada René Provost, yang masukannya menambahkan pembahasan tentang pemakaian AI, garis dari Bentham ke law and economics, dan kritik dekolonial.")}</p>
 <p><a class="gp-btn" href="files/coding-law-across-traditions-en.pdf" download>{tr("Download the syllabus (PDF, English)", "Unduh silabus (PDF, bahasa Inggris)")}</a></p>
+<p><a class="gp-btn ghost" href="files/coding-law-across-traditions-brochure-en.pdf">{tr("Brochure (PDF, English)", "Brosur (PDF, bahasa Inggris)")}</a> <a class="gp-btn ghost" href="files/coding-law-across-traditions-brochure-id.pdf">{tr("Brochure (PDF, Indonesian)", "Brosur (PDF, bahasa Indonesia)")}</a></p>
 <p class="gp-note cr-draft">{tr("This is a draft. We are still collecting comments from colleagues, and the readings and exercises may change before the first semester it is taught.", "Ini masih draf. Kami masih mengumpulkan masukan dari rekan-rekan, dan bacaan serta latihannya masih dapat berubah sebelum mata kuliah ini pertama kali diajarkan.")} <a href="#comments">{tr("Send a comment", "Kirim masukan")}</a></p>
 </section>
 """)
@@ -385,7 +386,7 @@ OUT.mkdir(parents=True, exist_ok=True)
 tr("Coding Law across Traditions: an open course · IMR", "Coding Law across Traditions: mata kuliah terbuka · IMR")
 tr("Coding Law across Traditions: an open course · Institute for Migrant Rights", "Coding Law across Traditions: mata kuliah terbuka · Institute for Migrant Rights")
 common.page(SLUG, "Coding Law across Traditions: an open course",
-            "A draft open course on coding court decisions as a question of comparative law, with readings and exercises lecturers can adjust to their own country and legal tradition.",
+            "A draft open course on coding court decisions as a question of comparative law, built on IMR’s Court Decisions database, with readings and exercises lecturers can adjust to their own country and legal tradition. In English and in Indonesian as " + SYL["title_id"] + ".",
             "\n".join(main), extra_head=CSS, ld_type="Course")
 p = OUT / "index.html"
 html = p.read_text(encoding="utf-8")
