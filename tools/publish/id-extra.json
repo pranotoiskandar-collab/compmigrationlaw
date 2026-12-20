@@ -471,6 +471,8 @@
  "Open courses": "Mata kuliah terbuka",
  "Understanding Law beyond the West": "Memahami Hukum di Luar Barat",
  "Coding Law across Traditions": "Mengodekan Hukum Lintas Tradisi",
- "A course on coding the decisions in our Court Decisions database, with the series it grew out of.": "Mata kuliah tentang pengodean putusan dalam basis data Putusan Pengadilan kami, bersama seri yang melahirkannya.",
- "A course built on these decisions": "Mata kuliah yang dibangun di atas putusan-putusan ini"
+ "A course built on these decisions": "Mata kuliah yang dibangun di atas putusan-putusan ini",
+ "An open course on coding the decisions in our Court Decisions database, with five background courses.": "Mata kuliah terbuka tentang pengodean putusan dalam basis data Putusan Pengadilan kami, dengan lima mata kuliah latar belakang.",
+ "Background courses": "Mata kuliah latar belakang",
+ "All open courses": "Semua mata kuliah terbuka"
 }

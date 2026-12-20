@@ -1,11 +1,13 @@
 """Open courses (/courses/): link them from the main menu, the homepage, the sitemap and llms.txt.
 
 The pages are built by build/course-pages/build_course.py and build/course-pages/build_series.py.
-In the "Migration Jurisprudence from the South" menu of every page, a "Teaching" section is added at
-the end, with Open courses and the two course groups under it. On the homepage, an "Open courses"
-card is added to the end of the "Migration Jurisprudence from the South" grid, and the Court Decisions
-page links the coding course, the core course, which is built on that database. Indonesian for the menu
-and the card is in id-extra.json. Safe to run more than once. The HTML in the repository is not changed.
+Coding Law across Traditions is the centre of the open courses, and the five courses of
+Understanding Law beyond the West are its background. In the "Migration Jurisprudence from the South"
+menu of every page, a "Teaching" section is added at the end: the coding course, then the background
+courses and all open courses under it. On the homepage, a card for the coding course is added to the
+end of the same section's grid, and the Court Decisions page links the coding course. Indonesian for
+the menu and the card is in id-extra.json. Safe to run more than once. The HTML in the repository is
+not changed.
 """
 import re
 import sys
@@ -21,10 +23,9 @@ END = re.compile(r'\n</div>\n</details>\n(?=<a href="/?publications\.html")')
 
 def links(span):
     return ("\n" + span + "Teaching</span>\n"
-            '<a href="/courses/">Open courses</a>\n'
-            '<a href="/courses/coding-law-across-traditions/" style="padding-left:28px">Coding Law across Traditions</a>\n'
-            '<a href="/courses/#beyond-the-west" style="padding-left:28px">Understanding Law beyond the West</a>')
-
+            '<a href="/courses/coding-law-across-traditions/">Coding Law across Traditions</a>\n'
+            '<a href="/courses/#beyond-the-west" style="padding-left:28px">Background courses</a>\n'
+            '<a href="/courses/" style="padding-left:28px">All open courses</a>')
 
 n = 0
 for p in SITE.rglob("*.html"):
@@ -34,7 +35,7 @@ for p in SITE.rglob("*.html"):
         continue
     nav_end = s.find("</nav>", m)
     nav = s[:nav_end]
-    if 'href="/courses/">Open courses</a>' in nav:
+    if 'Coding Law across Traditions</a>\n<a href="/courses/#beyond-the-west"' in nav:
         continue
     h = HEAD.search(nav)
     e = END.search(nav)
@@ -46,11 +47,12 @@ for p in SITE.rglob("*.html"):
 print(f"  open courses: menu section added to {n} pages")
 
 home = SITE / "index.html"
-CARD = ('<a href="/courses/"><b>Open courses</b><span>A course on coding the decisions in our Court Decisions database, with the series it grew out of.</span></a>')
+CARD = ('<a href="/courses/coding-law-across-traditions/"><b>Coding Law across Traditions</b><span>An open course on coding the decisions '
+        'in our Court Decisions database, with five background courses.</span></a>')
 if home.exists():
     s = home.read_text(encoding="utf-8")
     i = s.find(">Migration Jurisprudence from the South</h2>")
-    if i >= 0 and 'href="/courses/"><b>Open courses</b>' not in s:
+    if i >= 0 and '<b>Coding Law across Traditions</b>' not in s:
         g = s.find('<div class="dbgrid">', i)
         e = s.find("</div></section>", g)
         if g >= 0 and e >= 0:
