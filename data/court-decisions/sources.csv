@@ -19,9 +19,9 @@ law.go.kr (National Law Information Center),,www.law.go.kr,official,170,https://
 "Poder Judicial de Chile, Compendio Extranjería (search Rol 195237-2023)",,juris.pjud.cl,official,162,https://juris.pjud.cl/
 eLitigation,Supreme Court of Singapore,elitigation.sg,official,159,https://www.elitigation.sg/
 "Supreme Court of Israel, judgments database (official, Hebrew)",,supremedecisions.court.gov.il,official,157,https://supremedecisions.court.gov.il/
+"Supreme Judicial Council of Bahrain, Court of Cassation rulings (official, Arabic)",,ahkam.sjc.bh,official,147,https://ahkam.sjc.bh/
 "Nepal Kanoon Patrika, Supreme Court of Nepal (nkp.gov.np)",,nkp.gov.np,official,145,https://nkp.gov.np/
 LII (judiciary partnership),,zimlii.org,official,143,https://zimlii.org/
-"Supreme Judicial Council of Bahrain, Court of Cassation rulings (official, Arabic)",,ahkam.sjc.bh,official,141,https://ahkam.sjc.bh/
 TanzLII (Tanzania),Laws.Africa with the judiciary,tanzlii.org,legaldb,137,https://tanzlii.org/
 "Constitutional Court of Türkiye, decisions database (official, Turkish)",,kararlarbilgibankasi.anayasa.gov.tr,official,115,https://kararlarbilgibankasi.anayasa.gov.tr/
 Nepal Kanoon Patrika (nkp.gov.np),,nkp.gov.np,official,110,https://nkp.gov.np/
@@ -45,12 +45,13 @@ HKLII,Hong Kong Legal Information Institute,hklii.hk,legaldb,35,https://www.hkli
 SAFLII,Southern African Legal Information Institute,saflii.org,legaldb,34,https://www.saflii.org/
 Supreme Federal Court jurisprudence search (jurisprudencia.stf.jus.br),,jurisprudencia.stf.jus.br,official,34,https://jurisprudencia.stf.jus.br/
 "Peshawar High Court, reported judgments (peshawarhighcourt.gov.pk)",,www.peshawarhighcourt.gov.pk,official,34,https://www.peshawarhighcourt.gov.pk/
+"Supreme Constitutional Court of Egypt, rulings database (official, Arabic)",,www.sccourt.gov.eg,official,34,https://www.sccourt.gov.eg/
 OHCHR jurisprudence database,UN Human Rights Office,juris.ohchr.org,official,31,https://juris.ohchr.org/
 Corte Constitucional,"Constitutional Court, Colombia",corteconstitucional.gov.co,official,30,https://www.corteconstitucional.gov.co/
-"Supreme Constitutional Court of Egypt, rulings database (official, Arabic)",,www.sccourt.gov.eg,official,30,https://www.sccourt.gov.eg/
 ULII (Uganda),,ulii.org,official,29,https://ulii.org/
 "Judiciary of Brunei Darussalam, judgments (judiciary.gov.bn)",,www.judiciary.gov.bn,official,28,https://www.judiciary.gov.bn/
 Indian Kanoon,Indian Kanoon,indiankanoon.org,legaldb,25,https://indiankanoon.org/
+"Al Meezan, Qatar Legal Portal, Ministry of Justice, rulings (official, Arabic)",,almeezan.qa,official,24,https://almeezan.qa/
 africanlii.org,,africanlii.org,report,23,https://africanlii.org/
 Inter-American Court of Human Rights,Inter-American Court of Human Rights,corteidh.or.cr,official,22,https://www.corteidh.or.cr/
 "Constitutional Court of Guatemala, jurisprudence search (consultajur.cc.gob.gt)",,jurisprudencia.cc.gob.gt,official,21,https://jurisprudencia.cc.gob.gt/
@@ -62,7 +63,6 @@ Supreme Court of Canada judgments,Supreme Court of Canada / Lexum,scc-csc.lexum.
 Superior Labour Court case search (tst.jus.br),,consultaprocessual.tst.jus.br,official,17,https://consultaprocessual.tst.jus.br/
 Supreme Court of Mauritius (official site),,supremecourt.govmu.org,official,16,https://supremecourt.govmu.org/
 "Federal Supreme Court of Iraq (official, Arabic)",,www.iraqfsc.iq,official,16,https://www.iraqfsc.iq/
-"Al Meezan, Qatar Legal Portal, Ministry of Justice, rulings (official, Arabic)",,almeezan.qa,official,16,https://almeezan.qa/
 UN Official Document System,United Nations,docs.un.org,official,13,https://docs.un.org/
 "Court of Appeal of Sri Lanka, judgments by year (courtofappeal.lk)",,courtofappeal.lk,official,13,https://courtofappeal.lk/
 ICJ,International Court of Justice,icj-cij.org,official,12,https://www.icj-cij.org/

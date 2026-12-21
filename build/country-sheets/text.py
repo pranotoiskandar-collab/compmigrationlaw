@@ -117,7 +117,7 @@ T = {
     'qr_updates': ('New court decisions and laws, once a month, free',
                    'Putusan dan undang-undang baru, sebulan sekali, gratis'),
     'qr_more': ('More detail and sources', 'Rincian dan sumber'),
-    'disclaimer': ('General information, not legal advice.', 'Informasi umum, bukan nasihat hukum.'),
+    'disclaimer': ('General information, not legal advice. For your own case, contact a lawyer or free legal aid.', 'Informasi umum, bukan nasihat hukum. Untuk kasus anda sendiri, hubungi pengacara atau bantuan hukum gratis.'),
     'made': ('Made on {d} from our open data; the counts grow every week. Free to copy and share (CC BY 4.0).',
              'Dibuat pada {d} dari data terbuka kami; jumlahnya bertambah setiap pekan. Bebas disalin dan dibagikan (CC BY 4.0).'),
     'level_word': ('Protection', 'Perlindungan'),

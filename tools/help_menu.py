@@ -57,8 +57,10 @@ def menu(inner):
     return '\n' + '\n'.join(out) + '\n'
 
 
+PROBLEM_COUNTRIES = ['my', 'sg', 'hk', 'tw', 'jp', 'kr', 'sa', 'ae', 'qa', 'kw', 'bh', 'om', 'bn', 'jo']  # build/problems-page/countries.py
 TOOLS = ['legal-help/index.html', 'rights-checklist/index.html', 'legal-clinic/index.html',
          'legal-clinic/after-return.html', 'legal-clinic/how-we-work/index.html', 'legal-clinic/trafficking-check/index.html', 'legal-clinic/problems/index.html',
+         *['legal-clinic/problems/%s/index.html' % c for c in PROBLEM_COUNTRIES],
          'country-sheets/index.html']
 STRIP_CSS = ('<style id="imr-sos-css">.imr-sos-strip{background:#FFF6F4;border-bottom:2px solid #B3261E;padding:8px 16px;'
              "font:15px/1.4 'Figtree',system-ui,sans-serif;color:#5A1712;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}"
@@ -115,7 +117,7 @@ print(f'  help menu: Legal Clinic menu split on {n_menu} pages, header button on
 sm = SITE / 'sitemap.xml'
 if sm.exists():
     xml = sm.read_text(encoding='utf-8')
-    for path in ('/help/', '/legal-clinic/problems/'):
+    for path in ('/help/', '/legal-clinic/problems/', *['/legal-clinic/problems/%s/' % c for c in PROBLEM_COUNTRIES]):
         if f'<loc>{BASE}{path}</loc>' not in xml:
             xml = xml.replace('</urlset>', f'<url><loc>{BASE}{path}</loc></url>\n</urlset>')
     sm.write_text(xml, encoding='utf-8')
@@ -127,7 +129,7 @@ if llms.exists() and 'theimr.org/help/' not in llms.read_text(encoding='utf-8'):
                 'each stage of working abroad, from before you go to after you return\n')
 if llms.exists() and 'theimr.org/legal-clinic/problems/' not in llms.read_text(encoding='utf-8'):
     with llms.open('a', encoding='utf-8') as f:
-        f.write('- [Common problems: what to do](https://theimr.org/legal-clinic/problems/): more than 100 problems with plain steps, from recruitment to return, starting with workers whose '
+        f.write('- [Common problems: what to do](https://theimr.org/legal-clinic/problems/): 1001 common problems with plain steps, from recruitment to return, by type of work, and with a page for each of 14 destination countries showing the rule there, starting with workers whose '
                 'passport is held by an employer or agency (with the rule in each main destination country), unpaid wages, '
                 'wanting to go home, contract changes, fees and debt, injury, losing legal status, arrest, abuse, a family member '
                 'who cannot be reached, and agency fraud\n')

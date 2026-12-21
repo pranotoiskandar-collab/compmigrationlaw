@@ -593,8 +593,9 @@ if(!o){b.setAttribute("aria-expanded","true");r.querySelector('.jy-p[data-j="'+b
 <p class="refbox" style="margin-top:14px">Your reference: <b id="refshow"></b>. Keep it in case you need to contact the Clinic.</p>
 <p class="privacy"><b>Privacy.</b> What you type stays on this phone or computer. Nothing is saved on our website. Download the draft to keep it; closing the page erases it.</p>
 <div class="sendbox">
-<p class="sub" style="margin-top:6px">Want a lawyer to check it?</p>
+<p class="sub" style="margin-top:6px">Want the IMR team to check it with you?</p>
 <label class="chk"><input type="checkbox" name="consent" value="yes" id="consent"> Send the draft to the IMR International Legal Clinic. I agree that the Clinic may keep it to assess the case and will not share it without my permission.</label>
+<label class="chk"><input type="checkbox" name="understood" value="yes" id="understood"> I understand that IMR gives general information and help to prepare this draft. IMR is not my lawyer and does not take my case to court.</label>
 <p class="privacy">If you send it, the form is stored by our web host, Netlify, whose servers are mostly in the United States, and is then read only by Clinic staff. If that is a risk for you, download the draft instead and email it to <a href="mailto:secretariat@theimr.org">secretariat@theimr.org</a>.</p>
 </div>
 <div id="sendfail" class="sendfail" hidden></div>
@@ -1066,6 +1067,7 @@ if(!o){b.setAttribute("aria-expanded","true");r.querySelector('.jy-p[data-j="'+b
   $('#intake').addEventListener('submit', function (e) {
     e.preventDefault();
     if (!$('#consent').checked) { $('#consent').required = true; $('#consent').reportValidity(); return; }
+    if (!$('#understood').checked) { $('#understood').required = true; $('#understood').reportValidity(); return; }
     var REF = DR ? DR.ref() : ''; if (DR) DR.text();
     var btn = $('#dsend'); btn.disabled = true; btn.textContent = 'Sending…';
     var fd = new FormData(this); fd.delete('voice_message');
