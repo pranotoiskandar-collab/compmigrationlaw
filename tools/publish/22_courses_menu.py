@@ -68,7 +68,7 @@ TEACH_CSS = ("<style>.imr-teach-g{display:grid;grid-template-columns:minmax(0,2f
 BAND = ('<section class="band" id="teaching">' + TEACH_CSS +
         '<div class="shead"><h2>Teaching</h2><a href="/courses/">All open courses</a></div><div class="imr-teach-g">'
         '<a class="imr-teach-main" href="/courses/coding-law-across-traditions/"><span class="imr-teach-k">Open course</span>'
-        '<b>Coding Law across Traditions</b><span class="t">Every decision in our Court Decisions database was read and coded by someone. '
+        '<b>Coding Law across Traditions</b><span class="t">Each decision in our Court Decisions database has to be read and coded by a person, and most are still waiting. '
         'This course teaches that work as an act of interpretation, over sixteen weeks, and it can be adjusted to any country or legal tradition.</span>'
         '<span class="go">Go to the course</span></a>'
         '<div class="imr-teach-bg"><span class="imr-teach-k">Background, for the curious</span>'
