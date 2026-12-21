@@ -11,7 +11,7 @@ ROWS = [
  "current", "trafficking; victim protection; prosecution; international cooperation",
  "https://www.unodc.org/romena/en/press/2024/November/press-release_-launching-the-national-strategy-to-combat-trafficking-in-persons-in-jordan-20242027.html",
  "io", F + " (UNODC Middle East and North Africa press release, read in the browser)",
- "Jordan's national plan against human trafficking for 2024-2027, built on four pillars: prevention, protection and reintegration of victims, investigation and prosecution, and partnership with other countries and bodies. The launch also recalled the 2021 amendments to the Anti-Human Trafficking Law, Regulation 46 of 2023 on shelters, the victims' assistance fund under Regulation 6 of 2023, and an agreement with the Jordanian Bar Association for free legal help to victims.",
+ "Jordan's national plan against human trafficking for 2024-2027, built on four pillars: prevention, protection and reintegration of victims, investigation and prosecution, and partnership with other countries and bodies. The launch also recalled the 2021 amendments to the Anti-Human Trafficking Law, Regulation 46 of 2023 on shelters, the victims' assistance fund under Regulation 6 of 2023, and an agreement with the Jordanian Bar Association for free legal assistance to victims.",
  "The strategy text itself was not found online; the Ministry of Justice site (moj.gov.jo) did not load. Summary from the UNODC release on the launch."),
 ("IQ", "mideast", "National Plan to Promote Safe, Orderly and Regular Migration 2025-2030", "",
  "Ministry of Migration and Displaced", "action-plan", "2025-2030", "2025",
