@@ -249,6 +249,14 @@ def size(name):
     return f"PDF, {p.stat().st_size / 1e6:.1f} MB" if p.exists() else "PDF"
 
 
+
+def COURSE_CARD():
+    """The open course page, built by build/course-pages/build_course.py."""
+    return (f'<div class="gp-card"><h3>{tr("Open course: Coding Law across Traditions (draft)", "Mata kuliah terbuka: Coding Law across Traditions (draf)")}</h3><p>{tr("A one-semester course on coding court decisions as a question of comparative law. Lecturers can adjust the readings and the decisions to their own country and legal tradition.", "Mata kuliah satu semester tentang pengodean putusan pengadilan sebagai persoalan perbandingan hukum. Dosen dapat menyesuaikan bacaan dan putusannya dengan negara dan tradisi hukum mereka sendiri.")}</p>'
+            '<p class="gp-meta" data-noi18n>English · Bahasa Indonesia · CC BY 4.0</p>'
+            f'<a class="gp-btn" href="/courses/coding-law-across-traditions/">{tr("Open the course", "Buka mata kuliah")}</a></div>')
+
+
 def materials():
     teaching = SITE / "materials" / "files" / "teaching"
     packs = [t for t in TEACHING if (teaching / (t[0] + ".pdf")).exists()]
@@ -267,7 +275,7 @@ def materials():
                          f'<p class="gp-meta"><span>{tr("Cite as:", "Kutip sebagai:")}</span> <span data-noi18n>{esc(cite)}</span></p>'
                          f'<a class="gp-btn" href="/materials/files/teaching/{pdf.name}" download>PDF</a>{word}</div>')
         packs_html = (f'<p>{tr("Ready-made case studies for law faculties, built on court decisions in the IMR databases, with questions for class. Lecturers may copy and adapt them.", "Studi kasus siap pakai bagi fakultas hukum, yang disusun dari putusan pengadilan dalam basis data IMR, lengkap dengan pertanyaan untuk diskusi kelas. Para dosen boleh menyalin dan menyesuaikannya.")}</p>'
-                      '<div class="gp-grid">' + "".join(cards) + "</div>")
+                      '<div class="gp-grid">' + "".join(cards) + COURSE_CARD() + "</div>")
     else:
         packs_html = f'<p class="gp-note">{tr("Teaching packs for law faculties are being prepared: case studies built on IMR court decisions and laws, with questions for class. They will appear here for download.", "Bahan ajar untuk fakultas hukum sedang disiapkan, berupa studi kasus yang disusun dari putusan pengadilan dan undang-undang dalam basis data IMR, lengkap dengan pertanyaan untuk diskusi kelas. Bahan tersebut akan tersedia untuk diunduh di sini.")}</p>'
 
@@ -284,7 +292,7 @@ def materials():
     m = f"""
 <section class="gp gp-hero"><p class="gp-eb">{tr("Materials", "Bahan")}</p>
 <h1>{tr("Materials to download and share", "Bahan untuk diunduh dan dibagikan")}</h1>
-<p>{tr("Flyers, country sheets, volunteer briefs and teaching packs. Print them, send them on WhatsApp or put them on your notice board. Everything here is free to share under CC BY 4.0.", "Selebaran, lembar negara, panduan relawan dan bahan ajar. Cetaklah, kirimkan lewat WhatsApp, atau tempelkan di papan pengumuman anda. Semua bahan di sini bebas dibagikan di bawah lisensi CC BY 4.0.")}</p></section>
+<p>{tr("Flyers, country sheets, briefs for assistants and interns, and teaching packs. Print them, send them on WhatsApp or put them on your notice board. Everything here is free to share under CC BY 4.0.", "Selebaran, lembar negara, panduan bagi asisten dan peserta magang, serta bahan ajar. Cetaklah, kirimkan lewat WhatsApp, atau tempelkan di papan pengumuman anda. Semua bahan di sini bebas dibagikan di bawah lisensi CC BY 4.0.")}</p></section>
 <div class="gp">
 <section class="gp-sec" id="flyers"><p class="gp-num">I</p><h2>{tr("About IMR: two-page flyer", "Tentang IMR: selebaran dua halaman")}</h2>
 <div class="gp-grid">{card("imr-flyer-en.pdf", tr("IMR flyer (English)", "Selebaran IMR (bahasa Inggris)"), tr("What IMR does, the databases and the Legal Clinic, on two A4 pages.", "Apa yang dikerjakan IMR, basis data dan Klinik Hukum, dalam dua halaman A4."), "English")}
@@ -292,9 +300,9 @@ def materials():
 <section class="gp-sec" id="country-sheets"><p class="gp-num">II</p><h2>{tr("Country sheets", "Lembar negara")}</h2>
 <p>{tr("One page for each of eight countries of origin, in English and Indonesian, as a PDF to print and as an image for phones.", "Satu halaman untuk masing-masing dari delapan negara asal, dalam bahasa Inggris dan Indonesia, sebagai PDF untuk dicetak dan sebagai gambar untuk ponsel.")}</p>
 <!-- country-sheets-link --></section>
-<section class="gp-sec" id="volunteers"><p class="gp-num">III</p><h2>{tr("Volunteer briefs", "Panduan relawan")}</h2>
-<div class="gp-grid">{card("imr-volunteer-brief-en.pdf", tr("Volunteer with IMR (English)", "Menjadi relawan IMR (bahasa Inggris)"), tr("Tasks from sharing and translating to research, data and code.", "Tugas mulai dari menyebarkan dan menerjemahkan hingga penelitian, data dan pemrograman."), "English")}
-{card("imr-relawan-mahasiswa-hukum-id.pdf", tr("Volunteer brief for law students (Indonesian)", "Panduan relawan untuk mahasiswa hukum (bahasa Indonesia)"), tr("Tasks for Indonesian law students and campus legal clinics.", "Tugas bagi mahasiswa hukum Indonesia dan klinik hukum kampus."), "Bahasa Indonesia")}</div></section>
+<section class="gp-sec" id="volunteers"><p class="gp-num">III</p><h2>{tr("Join IMR: assistants and interns", "Bergabung dengan IMR: asisten dan peserta magang")}</h2>
+<div class="gp-grid">{card("imr-volunteer-brief-en.pdf", tr("Join IMR (English)", "Bergabung dengan IMR (bahasa Inggris)"), tr("Assistant roles and internships, with tasks from sharing and translating to research, data and code.", "Peran asisten dan magang, dengan tugas mulai dari menyebarkan dan menerjemahkan hingga penelitian, data, dan pemrograman."), "English")}
+{card("imr-relawan-mahasiswa-hukum-id.pdf", tr("Assistant roles and internships for law students (Indonesian)", "Peran asisten dan magang bagi mahasiswa hukum (bahasa Indonesia)"), tr("Assistant roles and internships for Indonesian law students and campus legal clinics.", "Peran asisten dan magang bagi mahasiswa hukum Indonesia dan klinik hukum kampus."), "Bahasa Indonesia")}</div></section>
 <section class="gp-sec" id="field-staff"><p class="gp-num">IV</p><h2>{tr("Handbook for field staff", "Buku saku untuk pendamping lapangan")}</h2>
 <p>{tr("A step-by-step handbook for people who meet migrant workers and their families face to face and are not lawyers: how to use the IMR databases to find help, explain the law in plain words and refer people on, with five worked cases. A5, to print as a booklet or read on a phone.", "Panduan langkah demi langkah bagi orang yang bertemu langsung dengan pekerja migran dan keluarganya dan bukan ahli hukum: cara memakai basis data IMR untuk mencari bantuan, menjelaskan hukum dengan bahasa sederhana, dan merujuk orang, dengan lima contoh kasus. Ukuran A5, untuk dicetak sebagai buklet atau dibaca di ponsel.")}</p>
 <div class="gp-grid">{card("imr-buku-saku-pendamping-lapangan.pdf", tr("Field staff handbook (Indonesian)", "Buku saku pendamping lapangan (bahasa Indonesia)"), tr("Buku saku pendamping lapangan: 27 pages, A5.", "27 halaman, A5."), "Bahasa Indonesia").replace("</div>", "<a class=\"gp-btn ghost\" href=\"/field-guide/id/\">" + tr("Read on the web", "Baca di web") + "</a></div>")}
@@ -308,7 +316,7 @@ def materials():
 <p>{tr("Put an IMR country box on your own site, or take the data directly as CSV or JSON. The badge comes with it.", "Pasang kotak negara IMR di situs anda sendiri, atau ambil datanya langsung dalam format CSV atau JSON. Lencananya sudah termasuk.")}</p>
 <p><a class="gp-btn" href="/partners/#widget">{tr("Embed a country box", "Sematkan kotak negara")}</a><a class="gp-btn ghost" href="/partners/#connect">{tr("Open data files", "Berkas data terbuka")}</a><a class="gp-btn ghost" href="/partners/#terms">{tr("Terms of reuse", "Ketentuan penggunaan ulang")}</a></p></section>
 </div>"""
-    page("materials", "Materials", "Free IMR materials to download and share: flyers in English and Indonesian, country sheets, volunteer briefs, teaching packs and the partner badge.", m)
+    page("materials", "Materials", "Free IMR materials to download and share: flyers in English and Indonesian, country sheets, briefs for assistants and interns, teaching packs and the partner badge.", m)
 
 
 def main():
