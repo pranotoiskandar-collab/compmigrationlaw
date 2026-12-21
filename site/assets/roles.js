@@ -1,13 +1,12 @@
-/* "Who are you visiting as?" — the site put in order for each kind of visitor.
+/* "What brings you here?" — the site put in order for each kind of visitor.
 
    What it does, in plain words:
-   - The homepage "Start here" box asks the visitor who they are: a worker or family member,
-     a lawyer or NGO, a lecturer or researcher, a student, someone in government or an
-     international organisation, a journalist, or a supporter.
+   - The homepage "Start here" box asks the visitor what brings them here: help with work
+     abroad, casework, teaching or research, study, policy work, reporting, or supporting IMR.
    - After they choose, the homepage shows a short "desk" for that visitor (the three places
      most useful to them first, then more), and moves the homepage sections that matter most
      to them nearer the top. Nothing is hidden: every section and every page stays.
-   - On every page, a small "Visiting as" switch sits in the main menu, the menu links meant
+   - On every page, a small "Here for" switch sits in the main menu, the menu links meant
      for them get a small mark, and a "Next, for you" band before the footer suggests three
      more pages. On a few kinds of page a one-line note helps (for example, a worker reading a
      research page is pointed to free help).
@@ -33,6 +32,7 @@
   function load(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function lang() { return (root.getAttribute('lang') || 'en').slice(0, 2) === 'id' ? 'id' : 'en'; }
   function t(x) { return typeof x === 'string' ? x : (x[lang()] || x.en); }
+  function low(s) { return s.charAt(0).toLowerCase() + s.slice(1); }
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return {'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]; }); }
   function count(path, title) {
     try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({path: path, title: title, event: true}); } catch (e) {}
@@ -46,8 +46,8 @@
   var L = function (en, id) { return {en: en, id: id}; };
   var ROLES = [
     {key: 'worker', mark: 'I',
-      label: L('A migrant worker or family member', 'Pekerja migran atau keluarganya'),
-      short: L('Workers and families', 'Pekerja dan keluarga'),
+      label: L('I need help with work abroad, for me or my family', 'Saya mencari bantuan untuk bekerja di luar negeri, bagi saya atau keluarga'),
+      short: L('Help with work abroad', 'Bantuan kerja di luar negeri'),
       title: L('Help with work abroad, free of charge', 'Bantuan untuk bekerja di luar negeri, tanpa biaya'),
       why: L('Most problems abroad start small: a passport kept, wages late, a contract changed. Knowing your rights early, and knowing who to call, can stop them growing.',
         'Sebagian besar masalah di luar negeri berawal kecil: paspor ditahan, gaji terlambat, kontrak diubah. Mengetahui hak anda sejak awal, dan tahu siapa yang dapat dihubungi, dapat mencegah masalah itu membesar.'),
@@ -67,8 +67,8 @@
         L('This page is written mainly for researchers. For help with your own situation, start here:', 'Halaman ini terutama ditulis untuk peneliti. Untuk bantuan atas situasi anda sendiri, mulailah dari sini:'),
         '/help/', L('Get help now', 'Dapatkan bantuan sekarang')]]},
     {key: 'helper', mark: 'II',
-      label: L('A lawyer, paralegal, union or NGO worker', 'Advokat, paralegal, serikat pekerja, atau LSM'),
-      short: L('Lawyers and NGOs', 'Advokat dan LSM'),
+      label: L('I help migrant workers with their cases', 'Saya mendampingi pekerja migran dalam perkara mereka'),
+      short: L('Casework', 'Pendampingan perkara'),
       title: L('Arguments, forums and tools for your cases', 'Argumen, forum, dan alat untuk perkara anda'),
       why: L('A court somewhere has probably met your client\u2019s problem before. Seeing what it accepted, and where else a case can go, saves weeks of searching.',
         'Kemungkinan besar sebuah pengadilan di suatu tempat pernah menghadapi masalah klien anda. Melihat apa yang diterimanya, dan ke mana lagi sebuah perkara dapat dibawa, menghemat waktu pencarian berminggu-minggu.'),
@@ -88,8 +88,8 @@
         L('Building a case? See how courts treated the same argument elsewhere:', 'Sedang menyusun perkara? Lihat bagaimana pengadilan lain menanggapi argumen yang sama:'),
         '/court-decisions/#argument', L('Arguments courts accepted or rejected', 'Argumen yang diterima atau ditolak pengadilan')]]},
     {key: 'academic', mark: 'III',
-      label: L('A lecturer or researcher', 'Dosen atau peneliti'),
-      short: L('Lecturers and researchers', 'Dosen dan peneliti'),
+      label: L('I teach or do research', 'Saya mengajar atau meneliti'),
+      short: L('Teaching and research', 'Pengajaran dan penelitian'),
       title: L('Open data, methods and courses', 'Data terbuka, metode, dan mata kuliah'),
       why: L('Most comparative work on migration law still looks at a handful of Western courts. Here every figure traces back to a source you can check: cite it, teach with it, or question it.',
         'Sebagian besar kajian perbandingan hukum migrasi masih bertumpu pada segelintir pengadilan Barat. Di sini setiap angka dapat ditelusuri ke sumber yang dapat anda periksa: kutip, ajarkan, atau pertanyakan.'),
@@ -112,8 +112,8 @@
           L('Using this in teaching or research? Our open data shows how these problems end in court:', 'Menggunakan ini untuk pengajaran atau penelitian? Data terbuka kami menunjukkan bagaimana masalah ini berakhir di pengadilan:'),
           '/open-data/', L('Open data', 'Data terbuka')]]},
     {key: 'student', mark: 'IV',
-      label: L('A student', 'Mahasiswa'),
-      short: L('Students', 'Mahasiswa'),
+      label: L('I am studying law or migration', 'Saya mempelajari hukum atau migrasi'),
+      short: L('Study', 'Belajar'),
       title: L('Learn the law from real cases', 'Belajar hukum dari perkara nyata'),
       why: L('Textbooks tell you what the law says. Court decisions show what happens to people when it is used. Reading them closely is how a good lawyer, or a good researcher, starts.',
         'Buku teks menjelaskan apa bunyi hukum. Putusan pengadilan menunjukkan apa yang terjadi pada manusia ketika hukum itu dipakai. Membacanya dengan cermat adalah awal seorang ahli hukum, atau peneliti, yang baik.'),
@@ -133,8 +133,8 @@
         L('Writing a paper on this? The reading list and saved searches keep your sources in one place:', 'Sedang menulis makalah tentang ini? Daftar bacaan dan pencarian tersimpan menyimpan sumber anda di satu tempat:'),
         '/research/', L('Reading list', 'Daftar bacaan')]]},
     {key: 'policy', mark: 'V',
-      label: L('In government or an international organisation', 'Pemerintah atau organisasi internasional'),
-      short: L('Government and international organisations', 'Pemerintah dan organisasi internasional'),
+      label: L('I work on policy, in government or an international organisation', 'Saya menangani kebijakan, di pemerintahan atau organisasi internasional'),
+      short: L('Policy work', 'Kebijakan'),
       title: L('The law across countries, side by side', 'Hukum lintas negara, berdampingan'),
       why: L('Policy is easier to get right when you can see how other countries wrote the same rule, and what their courts later made of it.',
         'Kebijakan lebih mudah dirumuskan dengan tepat bila anda dapat melihat bagaimana negara lain menulis aturan yang sama, dan bagaimana pengadilannya kemudian menafsirkannya.'),
@@ -154,8 +154,8 @@
         L('Comparing with another country? Put any two side by side:', 'Membandingkan dengan negara lain? Sandingkan dua negara mana pun:'),
         '/compare/', L('Compare two countries', 'Bandingkan dua negara')]]},
     {key: 'press', mark: 'VI',
-      label: L('A journalist or writer', 'Jurnalis atau penulis'),
-      short: L('Journalists and writers', 'Jurnalis dan penulis'),
+      label: L('I am writing a story or report', 'Saya sedang menulis berita atau laporan'),
+      short: L('Reporting', 'Peliputan'),
       title: L('Stories behind the news, with sources', 'Kisah di balik berita, dengan sumbernya'),
       why: L('A raid, a death or a new rule makes one day of news. The court record shows whether it was a one-off or a pattern, and every entry here links to the official source.',
         'Sebuah razia, kematian, atau aturan baru menjadi berita sehari. Catatan pengadilan menunjukkan apakah itu kejadian tunggal atau sebuah pola, dan setiap entri di sini ditautkan ke sumber resminya.'),
@@ -175,8 +175,8 @@
         L('Quoting a figure from this page? Please read what it can and cannot show:', 'Mengutip angka dari halaman ini? Mohon baca apa yang dapat dan tidak dapat ditunjukkannya:'),
         '/data-quality/', L('How we check our data', 'Cara kami memeriksa data')]]},
     {key: 'supporter', mark: 'VII',
-      label: L('A supporter, donor or volunteer', 'Pendukung, donor, atau relawan'),
-      short: L('Supporters and volunteers', 'Pendukung dan relawan'),
+      label: L('I want to support IMR or volunteer', 'Saya ingin mendukung IMR atau menjadi relawan'),
+      short: L('Supporting IMR', 'Mendukung IMR'),
       title: L('Where your time or support goes', 'Ke mana waktu atau dukungan anda mengalir'),
       why: L('Thousands of decisions are still unread, and each one is a person\u2019s story. A few hours, or a small grant, turns them into help someone can use.',
         'Ribuan putusan masih belum terbaca, dan setiap putusan adalah kisah seseorang. Beberapa jam, atau hibah kecil, mengubahnya menjadi bantuan yang dapat dipakai orang.'),
@@ -204,15 +204,15 @@
 
   var UI = {
     start: L('Start here', 'Mulai dari sini'),
-    ask: L('Who are you visiting as?', 'Anda berkunjung sebagai siapa?'),
+    ask: L('What brings you here?', 'Apa yang membawa anda ke sini?'),
     askSub: L('Choose one, and we will put what you need first. Every page stays open to everyone, and you can change this at any time.',
       'Pilih salah satu, dan kami akan menaruh apa yang anda perlukan di depan. Setiap halaman tetap terbuka untuk semua orang, dan pilihan ini dapat anda ubah kapan saja.'),
     privacy: L('Your choice is saved only in this browser. We count, without names, how many visitors choose each option.',
       'Pilihan anda hanya disimpan di peramban ini. Kami menghitung, tanpa nama, berapa pengunjung yang memilih setiap pilihan.'),
-    browsing: L('Just browsing', 'Sekadar melihat-lihat'),
+    browsing: L('Just looking around', 'Sekadar melihat-lihat'),
     browsingWhat: L('The site as it is, the same for everyone', 'Situs apa adanya, sama untuk semua orang'),
-    everyone: L('Just browsing: show the site for everyone', 'Sekadar melihat-lihat: tampilkan situs untuk semua orang'),
-    visiting: L('Visiting as', 'Berkunjung sebagai'),
+    everyone: L('Just looking around: the same site for everyone', 'Sekadar melihat-lihat: situs yang sama untuk semua orang'),
+    visiting: L('Here for', 'Di sini untuk'),
     change: L('Change', 'Ubah'),
     reset: L('Show the site for everyone', 'Tampilkan situs untuk semua orang'),
     alsoFor: L('Also for you', 'Juga untuk anda'),
@@ -221,11 +221,11 @@
     forYou: L('Suggested for you', 'Disarankan untuk anda'),
     done: L('The site is now arranged for: ', 'Situs kini disusun untuk: '),
     undone: L('The site is now the same for everyone.', 'Situs kini sama untuk semua orang.'),
-    hintPre: L('Visiting as ', 'Berkunjung sebagai '),
+    hintPre: L('Here for ', 'Di sini untuk '),
     yes: L('Yes, arrange the site', 'Ya, susun situsnya'),
     no: L('No, thank you', 'Tidak, terima kasih'),
-    sugUni: L('You came from a university website. Are you a lecturer or researcher?', 'Anda datang dari situs universitas. Apakah anda dosen atau peneliti?'),
-    sugGov: L('You came from a government website. Would you like the site arranged for government and international organisations?', 'Anda datang dari situs pemerintah. Ingin situs ini disusun untuk pemerintah dan organisasi internasional?'),
+    sugUni: L('You came from a university website. Are you here for teaching or research?', 'Anda datang dari situs universitas. Apakah anda di sini untuk mengajar atau meneliti?'),
+    sugGov: L('You came from a government website. Are you here for policy work?', 'Anda datang dari situs pemerintah. Apakah anda di sini untuk urusan kebijakan?'),
     sugRead: L('You have been reading several pages like this. Would you like the site arranged for: ', 'Anda telah membaca beberapa halaman seperti ini. Ingin situs ini disusun untuk: ')
   };
 
@@ -433,7 +433,7 @@
     var h1 = main.querySelector('h1');
     note = doc.createElement('p');
     note.className = 'imr-r-note'; note.setAttribute('data-noi18n', '');
-    note.innerHTML = '<span class="imr-r-note-k">' + esc(t(UI.hintPre)) + esc(t(r.short).toLowerCase()) + '</span> ' + esc(t(n[1])) + ' <a href="' + n[2] + '">' + esc(t(n[3])) + ' \u2192</a>';
+    note.innerHTML = '<span class="imr-r-note-k">' + esc(t(UI.hintPre)) + esc(low(t(r.short))) + '</span> ' + esc(t(n[1])) + ' <a href="' + n[2] + '">' + esc(t(n[3])) + ' \u2192</a>';
     if (h1 && h1.parentNode) h1.parentNode.insertBefore(note, h1.nextSibling); else main.insertBefore(note, main.firstChild);
   }
 
@@ -466,7 +466,7 @@
     var r = BY[key];
     var box = doc.createElement('div');
     box.className = 'imr-r-sug'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', t(UI.tailor)); box.setAttribute('data-noi18n', '');
-    box.innerHTML = '<p>' + esc(msg ? t(msg) : t(UI.sugRead) + t(r.short).toLowerCase() + '?') + '</p>' +
+    box.innerHTML = '<p>' + esc(msg ? t(msg) : t(UI.sugRead) + low(t(r.short)) + '?') + '</p>' +
       '<div><button type="button" class="imr-r-yes">' + esc(t(UI.yes)) + '</button><button type="button" class="imr-r-no">' + esc(t(UI.no)) + '</button></div>';
     doc.body.appendChild(box);
     count('event/role-suggest/' + key, 'Role suggested: ' + key);

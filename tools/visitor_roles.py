@@ -1,4 +1,4 @@
-"""Publish step: "Who are you visiting as?" on every page (oto, 21 December 2026).
+"""Publish step: "What brings you here?" on every page (oto, 21 December 2026).
 
 Adds one <script> tag for /assets/roles.js to every page that has the site language switch
 (/assets/lang.js). That script puts the homepage "Start here" box, the main menu and a
