@@ -3,14 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Find free legal help · Institute for Migrant Rights</title>
+<title>Find free legal assistance · Institute for Migrant Rights</title>
 <meta name="keywords" content="legal aid, access to justice, legal services, legal needs, empirical legal studies, empirical legal scholarship, quantitative legal research, statistical analysis in law, law and economics, law and economics of migration, comparative law, socio-legal studies, legal pluralism, migration law, labor migration, migrant workers’ rights, human rights law, access to justice, Global South, Asia, Africa, Middle East, Latin America, Indonesia, open data, replication data">
-<meta name="description" content="A map and directory of free legal help for migrant workers in Indonesia and in major origin and destination countries worldwide.">
+<meta name="description" content="A map and directory of free legal assistance for migrant workers in Indonesia and in major origin and destination countries worldwide, with checked official hotlines in the Gulf for labor complaints, trafficking and mental health.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&amp;display=swap">
 <style>
 body{margin:0}
 a{color:#1E6B4A}a:hover{color:#134A33}
+.lh-sos{margin:14px 0 4px;padding:14px 16px;border:2px solid #B3261E;border-radius:12px;background:#FFF6F4}
+.lh-sos h2{font-size:18px;margin:0 0 8px;color:#8C1D18}
+.lh-sos a.lh-call{display:inline-flex;align-items:center;min-height:48px;padding:0 14px;margin:6px 8px 0 0;background:#B3261E;color:#fff;text-decoration:none;font-weight:600;font-size:16px;border-radius:8px}
+.lh-sos small{display:block;margin-top:6px;color:#5A3A36;font-size:12px}
 </style>
 <link rel="canonical" href="https://theimr.org/legal-help/">
 <link rel="icon" href="/favicon.ico" sizes="any">
@@ -18,8 +22,8 @@ a{color:#1E6B4A}a:hover{color:#134A33}
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Institute for Migrant Rights">
-<meta property="og:title" content="Find free legal help · Institute for Migrant Rights">
-<meta property="og:description" content="A map and directory of free legal help for migrant workers in Indonesia and in major origin and destination countries worldwide.">
+<meta property="og:title" content="Find free legal assistance · Institute for Migrant Rights">
+<meta property="og:description" content="A map and directory of free legal assistance for migrant workers in Indonesia and in major origin and destination countries worldwide, with checked official hotlines in the Gulf for labor complaints, trafficking and mental health.">
 <meta property="og:url" content="https://theimr.org/legal-help/">
 <meta property="og:image" content="https://theimr.org/images/rice-fields-cianjur-1975.jpg">
 <style>
@@ -89,7 +93,7 @@ a{color:#1E6B4A}a:hover{color:#134A33}
 <a href="/legal-clinic/" style="font-weight:600">Prepare a rights communication</a>
 <a href="/legal-clinic/trafficking-check/">Could this be trafficking? Self-check</a>
 <a href="/legal-clinic/how-we-work/">How the Clinic works</a>
-<a href="/legal-help/" aria-current="page">Find free legal help</a>
+<a href="/legal-help/" aria-current="page">Find free legal assistance</a>
 <span style="display:block;padding:12px 16px 2px;font:500 11px 'Figtree',monospace;letter-spacing:.12em;text-transform:uppercase;color:#3D5A4D">Arguments that work</span>
 <a href="/legal-clinic/what-works/">What works where</a>
 <a href="/court-decisions/#argument">Arguments courts accepted or rejected</a>
@@ -146,11 +150,12 @@ a{color:#1E6B4A}a:hover{color:#134A33}
 
 <section style="padding: 64px 0 80px">
 <div class="lh-wrap">
-<p class="lh-eye">FREE LEGAL HELP</p>
-<h1 class="lh-h1">Find free legal help near you</h1>
+<p class="lh-eye">FREE LEGAL ASSISTANCE</p>
+<h1 class="lh-h1">Find free legal assistance near you</h1>
 <p class="lh-sheets" style="margin:6px 0 0;font-size:15px"><a href="/country-sheets/">One-page country sheets to print or send on WhatsApp →</a></p>
 <p class="lh-lede">Organizations that give free legal advice or help migrant workers with their cases, in Indonesia, in the countries where many Indonesians work, and in other major countries of origin and destination around the world. Search by country or by the kind of help you need.</p>
 <p class="lh-warn"><b>If you are in danger now,</b> call the local emergency number or your embassy first. This list is a guide, not legal advice. Call before you visit, because opening hours change.</p>
+<div id="lh-sos" data-noi18n></div>
 
 <div class="lh-tools">
 <div><label for="lh-q">Search</label><input id="lh-q" type="search" placeholder="City, organization or problem" autocomplete="off"></div>
@@ -188,6 +193,7 @@ document.addEventListener('click', function (e) {
 </script>
 <script src="/assets/leaflet/leaflet.js"></script>
 <script src="/legal-help/places.js"></script>
+<script src="/legal-help/emergency.js"></script>
 <script>
 (function () {
   var D = window.LEGAL_HELP, P = D.places, C = D.countries;
@@ -254,8 +260,19 @@ document.addEventListener('click', function (e) {
     h += '<div class="lh-src">' + t.src + ": " + esc(p.src) + " · " + t.chk + " " + esc(p.checked) + '</div></li>';
     return h;
   }
+  function sos(L_) {
+    var E = window.IMR_EMERGENCY || {}, e = st.c && E[st.c];
+    if (!e) return "";
+    var h = '<div class="lh-sos"><h2>' + (L_ === "id" ? "Keadaan darurat di " : "Emergency in ") + esc(C[st.c][L_]) + '</h2><div>';
+    e.n.forEach(function (x) {
+      var href = x[3] === "sms" ? "sms:" + x[0] : "tel:" + x[0];
+      h += '<a class="lh-call" href="' + href + '">' + (x[3] === "sms" ? "SMS" : T[L_].call) + " " + esc(x[0]) + " · " + esc(L_ === "id" ? x[2] : x[1]) + '</a>';
+    });
+    return h + '</div><small>' + T[L_].src + ": " + esc(e.src) + " · " + T[L_].chk + " " + esc(e.checked) + '</small></div>';
+  }
   function draw() {
     var L_ = lang(), t = T[L_];
+    $("lh-sos").innerHTML = sos(L_);
     var rows = P.filter(match);
     if (st.here) { rows.forEach(function (p) { p._km = p.lat != null && p.c !== "XB" ? dist(st.here, p) : null; }); rows.sort(function (a, b) { return (a._km == null ? 1e9 : a._km) - (b._km == null ? 1e9 : b._km); }); }
     else P.forEach(function (p) { p._km = null; });

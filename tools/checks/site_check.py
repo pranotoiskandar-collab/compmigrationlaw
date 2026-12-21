@@ -184,6 +184,8 @@ class Page(HTMLParser):
         for tag, attrs in self.stack:
             if tag in SKIP_TEXT or "data-noi18n" in attrs:
                 return True
+            if attrs.get("data-id"):  # translated in place from data-id by /features/ft.js
+                return True
             lang = attrs.get("lang")
             if lang and not lang.startswith("en") and tag != "html":
                 return True
@@ -473,9 +475,20 @@ def check_i18n(root, pages):
     first = lang_js.read_text(encoding="utf-8").split("\n", 1)[0]
     m = re.match(r"\s*window\.SITE_I18N\s*=\s*(\{.*\})\s*;?\s*$", first)
     out = []
+    # After the build, tools/upgrades.py moves the dictionary out of lang.js into /assets/lang-id.js
+    # (loaded only for Indonesian). Read it from there, or the whole English/Indonesian check is skipped.
+    lang_id = site / "assets" / "lang-id.js"
+    dict_code = first
+    if not m and lang_id.is_file():
+        for line in lang_id.read_text(encoding="utf-8").split("\n"):
+            m = re.match(r"\s*window\.SITE_I18N\s*=\s*(\{.*\})\s*;?\s*$", line)
+            if m:
+                first = line
+                dict_code = lang_id.read_text(encoding="utf-8")  # every word list, merged as in the browser
+                break
     if not m:
         return [problem("i18n", "error", "lang.js-format", "site/assets/lang.js:1",
-                        "The first line of lang.js must be window.SITE_I18N={...}; (the checks read the dictionary from it).")]
+                        "The first line of lang.js (or a line of lang-id.js after the build) must be window.SITE_I18N={...}; (the checks read the dictionary from it).")]
     try:
         pairs = json.loads(m.group(1), object_pairs_hook=lambda kv: kv)
     except json.JSONDecodeError as e:
@@ -517,7 +530,12 @@ def check_i18n(root, pages):
         key = hashlib.sha1("\0".join(codes).encode()).hexdigest()
         groups[key].append((path, p, codes))
     keys = list(groups)
-    jobs = [groups[k][0][2] + [first] for k in keys]
+    if dict_code is first:
+        jobs = [groups[k][0][2] + [first] for k in keys]
+    else:
+        # Built site: lang-id.js runs before the pages' own word lists (it is loaded first, eagerly or by
+        # the language switch), as in the browser.
+        jobs = [[dict_code] + [c for c in groups[k][0][2] if c != dict_code] for k in keys]
     dicts = {}
     try:
         res = subprocess.run(["node", str(HERE / "i18n_dicts.js")], input=json.dumps({"base": base, "jobs": jobs}),

@@ -8,6 +8,37 @@ The databases keep their own version numbers. Each release lists them, so a
 reader can match a citation such as "Court Decisions, version 0.1" to the
 archived files.
 
+## v2026.12.1 (16 December 2026; counts of 15 December 2026)
+
+Zenodo: https://doi.org/10.5281/zenodo.25265148 (this release); https://doi.org/10.5281/zenodo.24389324 (all versions).
+
+| Database | Page | Version | Last updated |
+|---|---|---|---|
+| Migration Law Atlas (with farmworker view) | /migration-law/ | version of 20 November 2026 | 2026-12-02 |
+| National migration laws (part of the Atlas) | /migration-law/national-laws/ | version of 20 November 2026 | 2026-12-13 |
+| Court Decisions | /court-decisions/ | 0.2 | rows added up to 2026-12-14 |
+| Migrant Workers in the Gulf States | /gcc/ | 1.4 | rows added up to 2026-12-14 |
+| Migrant Workers in East Asia | /east-asia/ | 1.5 | rows added up to 2026-12-14 |
+| Migrant Workers in Southeast Asia | /southeast-asia/ | 1.0 | rows added up to 2026-12-14 |
+| Countries of Origin | /countries-of-origin/ | 1.3 | rows added up to 2026-12-14 |
+| Migrant Domestic Workers | /domestic-workers/ | 1.3 | 2026-11-11 |
+| Migration policies (new) | /migration-policies/ | first release | 2026-12 |
+| International standards tags (new) | data/international-standards/ | first release | 2026-12 |
+| Government Hate Speech: country data | /government-hate-speech/ | version of 31 October 2026 | 2026-10-31 |
+| Hate Speech, Voting and the Legal Protection of Non-Citizens | /government-hate-speech/elections/ | 1.0 | 2026-10-31 |
+
+Counts are taken from main at commit 01643f2e (14 December 2026). New rows were published on the site as they came in, in the batched merges of 2 to 14 December 2026. Every new row is marked Unverified until a person has read the source.
+
+- Court Decisions: 2,578 -> 12,580 decisions (10,002 new), 97 -> 122 countries (29 new). The largest additions: Taiwan 3,662, Hong Kong 812, Japan 503, Brazil 468, Kenya 419, Thailand 390, Republic of Korea 300, Pakistan 266, South Africa 259, Macao 234, Malaysia 217, Bahrain 216, Maldives 190, Lebanon 176, Israel 157. Status: 225 fully coded from secondary sources (S), 32 checked against the judgment (P, Supreme Court of the Philippines), 12,323 candidates (C). A separate file, hk-cfi-nonrefoulement.csv, lists 3,577 Hong Kong Court of First Instance non-refoulement rulings.
+- National laws table: 254 -> 966 laws, 36 -> 59 states (Africa 290, Middle East 270, Asia 235, Pacific 104, Americas 67), including lower-level regulations.
+- Migration Law Atlas: 111 -> 122 norms (31 global, 62 regional, 25 national, 4 key reports).
+- Countries of Origin: national laws and policies 173 -> 1,030 (now including Laos, Cambodia, Myanmar and Timor-Leste); bilateral and other instruments 68 -> 85. Coded countries stay at 8.
+- Gulf States: domestic laws 150 -> 677. East Asia: 35 -> 419. Southeast Asia: 41 -> 325.
+- New: Migration policies (109 policies, kept apart from the law files) and International standards tags (73 standards; tags on decisions and laws).
+- Unchanged: farmworker view 106 norms; Migrant Domestic Workers 115 instruments in 44 jurisdictions; ratifications 895 records for 17 instruments in 187 countries.
+- Documents refreshed to these counts on 15 December 2026: annual report (EN/ID), data paper figures and texts, outreach materials.
+- Added in the 15 December 15:00 batch (PR #229), after the documents were refreshed: 80 decisions (12,660 in all, still 122 countries), 219 national laws (1,185 from 84 states), 19 Gulf domestic laws (696), 1 migration policy (110). The release archive holds these rows; the documents quote the 01643f2e counts until the 1 January 2027 refresh.
+
 ## v2026.12 (2 December 2026)
 
 Zenodo: https://doi.org/10.5281/zenodo.24737675 (this release); https://doi.org/10.5281/zenodo.24389324 (all versions).

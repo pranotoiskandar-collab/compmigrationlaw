@@ -18,6 +18,9 @@ sys.path.insert(0, __file__.rsplit("/", 1)[0])
 from common import BASE, BY_ISO2, DATA, SITE, iso2, name, read_csv, write_json  # noqa: E402
 from pagekit import make_page  # noqa: E402
 
+sys.path.insert(0, __file__.rsplit("/", 2)[0])
+import data_use_form  # noqa: E402  (tools/data_use_form.py)
+
 TODAY = datetime.date.today().isoformat()
 LICENSE = "https://creativecommons.org/licenses/by/4.0/"
 CITE = "Institute for Migrant Rights (2026). Migration Jurisprudence from the South [Data set]. https://theimr.org/databases/"
@@ -162,6 +165,7 @@ body = f"""
 <p class="g-note"><a href="/databases/">Migration Jurisprudence from the South</a> › <span>Open data</span></p>
 <h1>Open data and API</h1>
 <p>Every database on this site is free to download and reuse under the CC BY 4.0 licence. You can take the data for one country, for one database, or read it from a simple web address in your own software.</p>
+{data_use_form.block("/open-data/", "od")}
 <h2>Data for one country</h2>
 <p>Each file brings together every row from every database that concerns the country: its laws, its agreements, its court decisions, coded features and treaty status. JSON keeps the rows grouped by database; the CSV download is a zip with one spreadsheet per database.</p>
 <p><label for="od-q">Find a country</label><br><input id="od-q" type="search" placeholder="Type a country name or code" style="font:inherit;padding:8px 10px;width:100%;max-width:360px;box-sizing:border-box;border:1px solid #C8BCB1;border-radius:6px"></p>
@@ -211,7 +215,15 @@ ld = {"@context": "https://schema.org", "@type": "DataCatalog", "name": "Migrati
                    "distribution": [{"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": c["json"]},
                                     {"@type": "DataDownload", "encodingFormat": "application/zip", "contentUrl": c["zip"]}]}
                   for c in country_index if c["records"] >= 20]}
+OPEN_DATA_DESC = ("Download IMR data on migration law and court decisions per country or database, as CSV or JSON, "
+                  "or through a free API. CC BY 4.0. No sign-up; you may tell us how you use it.")
 make_page("open-data", f"{BASE}/open-data/", "Open data and API",
-          "Download the IMR databases on migration law and court decisions per country or per database, as CSV or JSON, or read them through a free static API. CC BY 4.0.",
-          body, ld)
+          OPEN_DATA_DESC, body, ld)
+
+# Where the "Tell us how you use the data" form goes when the browser has no JavaScript.
+make_page("open-data/thanks", f"{BASE}/open-data/thanks/", "Thank you",
+          "Thank you for telling the Institute for Migrant Rights how you use its open data.",
+          '<h1>Thank you</h1><p>We have received your answers. They help us improve the databases.</p>'
+          '<p><a href="/open-data/">Back to the open data</a></p>',
+          extra_head='<meta name="robots" content="noindex">')
 print(f"  API: {len(datasets)} databases, {len(country_index)} countries, {total} country rows; /open-data/ written")

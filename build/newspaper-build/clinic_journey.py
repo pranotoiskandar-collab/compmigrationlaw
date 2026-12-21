@@ -18,19 +18,19 @@ ICONS = [
 STEPS = [
     ('Before you leave', 'An agent, fees or a promise of a job',
      'Keep every receipt and message from the agent. Ask for your contract in your own language before you pay anything.',
-     [('/legal-clinic/trafficking-check/', 'Could this be trafficking? Self-check'), ('/countries-of-origin/', 'What your government promises'), ('/legal-help/', 'Find free legal help')]),
+     [('/legal-clinic/trafficking-check/', 'Could this be trafficking? Self-check'), ('/countries-of-origin/', 'What your government promises'), ('/legal-help/', 'Find free legal assistance')]),
     ('Leaving the country', 'Papers, visa, exit rules',
      'Keep a copy of your passport, visa and contract with your family. Note the phone number of your embassy.',
-     [('/countries-of-origin/', 'What your government promises'), ('/legal-help/', 'Find free legal help')]),
+     [('/countries-of-origin/', 'What your government promises'), ('/legal-help/', 'Find free legal assistance')]),
     ('Working abroad', 'Pay, hours, passport, abuse',
      'In most countries an employer may not keep your passport. Write down unpaid wages, dates and hours. Courts have ruled for workers in cases like these.',
-     [('/legal-clinic/what-works/', 'What works where'), ('/legal-help/', 'Find free legal help'), ('#wiz', 'Prepare a rights communication')]),
+     [('/legal-clinic/what-works/', 'What works where'), ('/legal-help/', 'Find free legal assistance'), ('#wiz', 'Prepare a rights communication')]),
     ('Losing or changing the job', 'Sent away, arrested, cannot change employer',
      'Ask for a letter that says why the job ended. If you are detained, ask to contact your embassy.',
      [('/legal-clinic/what-works/', 'What works where'), ('#wiz', 'Prepare a rights communication')]),
     ('Back home', 'Claims after you return',
      'In many cases you can still make a claim after you come home. Keep your documents. The Clinic can help you take the case to an international body.',
-     [('#wiz', 'Prepare a rights communication'), ('/legal-help/', 'Find free legal help')]),
+     [('#wiz', 'Prepare a rights communication'), ('/legal-help/', 'Find free legal assistance')]),
 ]
 btns = ''.join(f'<button type="button" class="jy-b" data-j="{i}" aria-expanded="false"><span class="jy-n">{i+1}</span>{ICONS[i]}<b>{t}</b><span class="jy-d">{d}</span></button>' for i, (t, d, _, _) in enumerate(STEPS))
 panels = ''.join(f'<div class="jy-p" data-j="{i}" hidden><p>{tip}</p><p class="jy-l">{"".join(f"<a href=\"{h}\">{l} →</a>" for h, l in links)}</p></div>' for i, (_, _, tip, links) in enumerate(STEPS))

@@ -17,6 +17,7 @@ CSS = r"""<link rel="stylesheet" href="/assets/features.css">
 .rc-job{margin:4px 0 0;font-size:19px}
 .rc-badge{display:inline-block;margin:10px 0 0;padding:4px 10px;background:#FFF6E0;border:1px solid #D9B25C;font-size:14px;font-weight:600}
 .rc-sec{margin:24px 0 8px;font-size:21px;font-weight:600;border-bottom:1px solid #DCE8E1;padding-bottom:4px}
+.rc-sos{margin:0 0 10px;padding:8px 12px;border:2px solid #B3261E;border-radius:8px;background:#FFF6F4;font-size:17px}.rc-sos a{color:#8C1D18;font-weight:700}
 .rc-boxes,.rc-rules,.rc-list{list-style:none;margin:0;padding:0}
 .rc-boxes li{display:flex;gap:12px;align-items:flex-start;margin:8px 0}
 .rc-box{flex:0 0 22px;height:22px;border:2px solid #172D24;border-radius:3px;margin-top:2px;text-align:center;font-weight:700;line-height:20px}
@@ -36,22 +37,23 @@ CSS = r"""<link rel="stylesheet" href="/assets/features.css">
 .rc-foot{margin:22px 0 0;padding-top:10px;border-top:1px solid #B2C7BC;font-size:13px;color:#4A5A52}
 @media (max-width:640px){#rc-sheet{padding:18px 16px}.rc-h{font-size:28px}}
 @media print{
-  @page{size:A4;margin:12mm}
+  @page{size:A4;margin:10mm 12mm 12mm}
   body,body>div{background:#FFF!important}
   .imr-bentham,header.ed-mast,.imr-ridge,footer,#rc-intro,#rc-app>.rc-step,#rc-app>.rc-picks,#rc-step2,#rc-tools,.imr-lang,.rc-more,.imr-skip,[data-imr-skip]{display:none!important}
   main section{padding:0!important}
   .ft-wrap,.ft-narrow{max-width:none;padding:0}
-  #rc-sheet{margin:0;border:0;padding:0;font-size:9pt;line-height:1.28}
+  #rc-sheet{margin:0;border:0;padding:0;font-size:9pt;line-height:1.24}
   #rc-app>.ft-note{display:none!important}
-  .rc-h{font-size:20pt}.rc-job{font-size:11pt}.rc-sec{margin:9pt 0 4pt;font-size:12pt}
-  .rc-boxes li{margin:3pt 0}.rc-box{flex-basis:12pt;height:12pt;line-height:11pt}
+  .rc-h{font-size:20pt}.rc-job{font-size:11pt}.rc-sec{margin:6pt 0 3pt;font-size:11pt}
+  .rc-sos{margin:0 0 4pt;padding:3pt 6pt;font-size:9.5pt;border-width:1.5pt}
+  .rc-boxes li{margin:2pt 0}.rc-box{flex-basis:12pt;height:12pt;line-height:11pt}
   .rc-rules{columns:2;column-gap:7mm}
-  .rc-rules li{display:flex;padding:3pt 0;break-inside:avoid;page-break-inside:avoid}
+  .rc-rules li{display:flex;padding:1.5pt 0;break-inside:avoid;page-break-inside:avoid}
   .rc-ic{flex:0 0 18pt;height:18pt;font-size:11pt}
   .rc-small{font-size:7.6pt}
   .rc-list .rc-small{display:none}
-  .rc-list li{margin:2pt 0}
-  .rc-foot{font-size:7.6pt;margin-top:8pt}
+  .rc-list li{margin:1pt 0}
+  .rc-foot{font-size:7pt;line-height:1.2;margin-top:4pt}
   .rc-ic{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   .rc-badge,.rc-warn{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   a{color:#172D24;text-decoration:none}
@@ -63,7 +65,7 @@ MAIN = r"""<main id="rights-checklist">
 <p class="ft-eye">Legal Clinic · Before you go</p>
 <h1 class="ft-h1">Know your rights before you go</h1>
 <p class="ft-lede">Choose the country and the job. You get a one-page checklist in Indonesian, built from our databases: what to do before leaving Indonesia, what the destination's law says about your work, and who to call if something goes wrong. Print it, save it as PDF, or send it by WhatsApp.</p>
-<div class="ft-warn">This is legal information, not legal advice. Laws change, and your contract may give you more. For help with your own case, use the <a href="/legal-clinic/">Legal Clinic</a> or <a href="/legal-help/">find free legal help</a>.</div>
+<div class="ft-warn">This is legal information, not legal advice. Laws change, and your contract may give you more. For help with your own case, use the <a href="/legal-clinic/">Legal Clinic</a> or <a href="/legal-help/">find free legal assistance</a>.</div>
 </div></section>
 <section><div class="ft-narrow" id="rc-app">
 <p class="rc-step"><b>1</b>Where are you going?</p>
@@ -91,7 +93,7 @@ I18N = {
     "Choose the country and the job. You get a one-page checklist in Indonesian, built from our databases: what to do before leaving Indonesia, what the destination's law says about your work, and who to call if something goes wrong. Print it, save it as PDF, or send it by WhatsApp.":
         "Pilih negara dan pekerjaan. Anda akan mendapat daftar periksa satu halaman dalam bahasa Indonesia yang kami susun dari basis data kami, yakni apa yang perlu dilakukan sebelum meninggalkan Indonesia, apa kata hukum negara tujuan tentang pekerjaan anda, dan siapa yang dapat dihubungi bila terjadi masalah. Anda dapat mencetaknya, menyimpannya sebagai PDF, atau mengirimkannya melalui WhatsApp.",
     "This is legal information, not legal advice. Laws change, and your contract may give you more. For help with your own case, use the ": "Ini merupakan informasi hukum, bukan nasihat hukum. Hukum dapat berubah, dan kontrak anda mungkin memberi hak lebih. Untuk bantuan atas kasus anda sendiri, gunakan ",
-    "Legal Clinic": "Klinik Hukum", " or ": " atau ", "find free legal help": "cari bantuan hukum gratis",
+    "Legal Clinic": "Klinik Hukum", " or ": " atau ", "find free legal assistance": "cari bantuan hukum gratis",
     "Where are you going?": "Ke mana anda akan pergi?",
     "What work will you do?": "Pekerjaan apa yang akan anda lakukan?",
     "Sheet language": "Bahasa lembar",

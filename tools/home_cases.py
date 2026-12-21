@@ -162,7 +162,9 @@ def build():
            f'<title id="hc-t">World map: court decisions in the database by country</title>'
            f'<path class="hc-land" d="{d}"/><g class="hc-dots">{"".join(circles)}</g>'
            f'<g class="hc-lab" data-noi18n>{lab_svg}</g></svg>')
-    countries = len(by_c)
+    # Regional and international bodies have codes starting with X (XA, XM ...): not countries.
+    # Same rule as tools/publish/15_live_counts.py, so every page gives the same number.
+    countries = len([c for c in by_c if len(c) == 2 and not c.startswith('X')])
     coded = out['won'] + out['lost'] + out['advisory']
     T = {  # English -> Indonesian; numbers are filled in for both
         'cap': (f'{fmt(n, "en")} court decisions on migrant workers, from {countries} countries',
@@ -194,7 +196,7 @@ def build():
         f'<div class="hc-tiers"><div><b>{fmt(tiers["national"], "en")}</b><span>{t["nat"]}</span></div>'
         f'<div><b>{fmt(tiers["regional"], "en")}</b><span>{t["reg"]}</span></div>'
         f'<div><b>{fmt(tiers["international"], "en")}</b><span>{t["int"]}</span></div></div>'
-        f'<div class="hc-bar" aria-hidden="true">{bar}</div>'
+        f'<div class="hc-bar" aria-hidden="true" data-noi18n>{bar}</div>'
         f'<p class="hc-legend"><span>{E(t["coded"])}</span> '
         f'<span style="--c:#1E6B4A">{t["won"]}</span> <b data-noi18n>{out["won"]}</b> · '
         f'<span style="--c:#172D24">{t["lost"]}</span> <b data-noi18n>{out["lost"]}</b> · '

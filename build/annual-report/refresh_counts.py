@@ -3,7 +3,12 @@
 
 Counts come straight from the repository data, so every biweekly refresh can rerun this.
 Usage: python3 refresh_counts.py /path/to/compmigrationlaw "1 December 2026" "1 Desember 2026" 2026.12
-Then print report.html and report-id.html to PDF (A4, backgrounds on).
+Then print report.html and report-id.html to PDF (A4, backgrounds on) as
+imr-annual-report-2026.pdf and imr-laporan-tahunan-2026.pdf, and put the IMR seal
+and watermark on them (same mark as every download on theimr.org):
+    python3 refresh_counts.py --mark /path/to/compmigrationlaw
+The site build marks any unmarked PDF anyway; this step marks the copies that go
+to Drive and email too. Copy the marked PDFs to site/materials/files/.
 """
 import collections
 import csv
@@ -11,12 +16,18 @@ import os
 import re
 import sys
 
-REPO, DATE_EN, DATE_ID, NEXT = sys.argv[1:5]
 HERE = os.path.dirname(os.path.abspath(__file__))
+if len(sys.argv) == 3 and sys.argv[1] == '--mark':
+    import subprocess
+    pdfs = [os.path.join(HERE, f) for f in ('imr-annual-report-2026.pdf', 'imr-laporan-tahunan-2026.pdf')]
+    subprocess.run([sys.executable, os.path.join(sys.argv[2], 'tools/imr_mark/mark.py')] + [p for p in pdfs if os.path.exists(p)], check=True)
+    sys.exit(0)
+REPO, DATE_EN, DATE_ID, NEXT = sys.argv[1:5]
 
 dec = list(csv.DictReader(open(os.path.join(REPO, 'data/court-decisions/decisions.csv'), encoding='utf-8')))
 N = len(dec)
-COUNTRIES = len(set(d['country'] for d in dec))
+# countries only: X* codes are regional and international bodies (same rule as the website)
+COUNTRIES = len(set(d['country'] for d in dec if len(d['country']) == 2 and not d['country'].startswith('X')))
 tier = collections.Counter(d['tier'] for d in dec)
 status = collections.Counter(d['status'] for d in dec)
 forum = collections.Counter(d['forum'] for d in dec if d['tier'] == 'national')
@@ -33,8 +44,18 @@ REGIONS = [  # key, EN, ID, count
 REGIONS.sort(key=lambda r: -r[3])
 norms = list(csv.DictReader(open(os.path.join(REPO, 'data/migration-law/migration-norms.csv'), encoding='utf-8')))
 NORMS = len(norms)
+NT = collections.Counter(r['tier'] for r in norms)  # G global, R regional, N national, P key reports
 nl = list(csv.DictReader(open(os.path.join(REPO, 'data/migration-law/national-laws.csv'), encoding='utf-8')))
 NL, NL_STATES = len(nl), len(set(r['s'] for r in nl))
+# countries of origin compared on the nine questions (codings.csv: one row per country and feature)
+ORIGIN = len(set(r['country'] for r in csv.DictReader(open(os.path.join(REPO, 'data/countries-of-origin/codings.csv'), encoding='utf-8'))))
+# free legal assistance directory: entries and countries in site/legal-help/places.js
+_lh = open(os.path.join(REPO, 'site/legal-help/places.js'), encoding='utf-8').read()
+_places = _lh[_lh.index('places:'):]
+_codes = re.findall(r'\{\s*c:\s*"([A-Z]{2})"', _places)
+HELP, HELP_C = len(_codes), len(set(c for c in _codes if not c.startswith('X')))  # XB = cross-border entries
+WORDS_EN = {8: 'eight', 9: 'nine', 10: 'ten', 11: 'eleven', 12: 'twelve'}
+WORDS_ID = {8: 'delapan', 9: 'sembilan', 10: 'sepuluh', 11: 'sebelas', 12: 'dua belas'}
 
 
 def en(n):
@@ -109,6 +130,25 @@ def update(path, lang):
                 f'<p class="note">Angka dihitung dari data yang diterbitkan per {DATE_ID} dan akan diarsipkan dalam rilis data {NEXT}.</p>', t)
         t = sub(r'<h3><span class="num">4</span>[^<]*</h3><p>[^<]*</p>',
                 '<h3><span class="num">4</span>Menerbitkan makalah data</h3><p>Rilis berversi kami telah diarsipkan di Zenodo dengan pengenal permanen (DOI). Langkah berikutnya adalah menerbitkan dua makalah yang menjelaskan himpunan data tersebut.</p>', t)
+    w = (WORDS_EN if lang == 'en' else WORDS_ID)[ORIGIN]
+    if lang == 'en':
+        t = sub(rf'\({num} global, {num} regional, {num} national, plus {num} key reports\)',
+                f'({NT["G"]} global, {NT["R"]} regional, {NT["N"]} national, plus {NT["P"]} key reports)', t)
+        t = sub(r'Checked line by line against the judgment</td><td>[^<]*<', f'Checked line by line against the judgment</td><td>{f(status["P"])}<', t)
+        t = sub(r'a comparison of [a-z ]+ countries of origin', f'a comparison of {w} countries of origin', t)
+        t = sub(rf'<td>{num} countries of origin compared', f'<td>{ORIGIN} countries of origin compared', t)
+        t = sub(rf'<b>{num}</b><span>free legal assistance organisations in {num} countries', f'<b>{HELP}</b><span>free legal assistance organisations in {HELP_C} countries', t)
+        t = sub(rf'<td>{num} organisations in {num} countries;', f'<td>{HELP} organisations in {HELP_C} countries;', t)
+        t = sub(rf'directory of free legal assistance in {num} countries', f'directory of free legal assistance in {HELP_C} countries', t)
+    else:
+        t = sub(rf'\({num} global, {num} kawasan, {num} nasional, ditambah {num} laporan utama\)',
+                f'({NT["G"]} global, {NT["R"]} kawasan, {NT["N"]} nasional, ditambah {NT["P"]} laporan utama)', t)
+        t = sub(r'Diperiksa baris demi baris terhadap putusan</td><td>[^<]*<', f'Diperiksa baris demi baris terhadap putusan</td><td>{f(status["P"])}<', t)
+        t = sub(r'perbandingan [a-z ]+ negara asal', f'perbandingan {w} negara asal', t)
+        t = sub(rf'<td>{num} negara asal dibandingkan', f'<td>{ORIGIN} negara asal dibandingkan', t)
+        t = sub(rf'<b>{num}</b><span>lembaga bantuan hukum gratis di {num} negara', f'<b>{HELP}</b><span>lembaga bantuan hukum gratis di {HELP_C} negara', t)
+        t = sub(rf'<td>{num} lembaga di {num} negara;', f'<td>{HELP} lembaga di {HELP_C} negara;', t)
+        t = sub(rf'direktori bantuan hukum gratis di {num} negara', f'direktori bantuan hukum gratis di {HELP_C} negara', t)
     t = sub(r'(?s)<p class="cite">.*?</p>',
             '<p class="cite">Institute for Migrant Rights (2026). <i>Migration Jurisprudence from the South: databases of migration and labor law</i> [Data set]. Zenodo. https://doi.org/10.5281/zenodo.24389324</p>', t)
     open(path, 'w', encoding='utf-8').write(t)
@@ -116,4 +156,5 @@ def update(path, lang):
 
 update(os.path.join(HERE, 'report.html'), 'en')
 update(os.path.join(HERE, 'report-id.html'), 'id')
-print(f'decisions {N}, countries {COUNTRIES}, norms {NORMS}, national laws {NL} from {NL_STATES} states')
+print(f'decisions {N}, countries {COUNTRIES}, norms {NORMS}, national laws {NL} from {NL_STATES} states, '
+      f'origin countries {ORIGIN}, legal assistance {HELP} in {HELP_C} countries')

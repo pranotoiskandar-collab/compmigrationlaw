@@ -55,6 +55,22 @@ fieldset{border:0;margin:0;padding:0;min-width:0}
 /* results */
 .res-head{max-width:860px;margin:34px auto 0;padding:0 24px}
 .res-head h2{margin:8px 0 0;font-weight:400;font-size:clamp(28px,4vw,38px);line-height:1.15}
+.lawbox{max-width:860px;margin:34px auto 0;padding:0 24px}
+.lw-h{margin:0 0 6px;font-weight:500;font-size:22px}.lw-lead{margin:0 0 14px;font-size:16px;color:var(--soft)}
+.lw-ideas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:14px}
+.lw-idea{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px}.lw-idea b{display:block;font-size:16px;margin:4px 0}.lw-idea p{margin:0;font-size:15px;line-height:1.45}
+.lw-n{display:inline-flex;width:26px;height:26px;border:1.5px solid var(--ink);border-radius:50%;align-items:center;justify-content:center;font-size:14px}
+.lw-sec{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 18px;margin-top:10px}.lw-sec>summary{cursor:pointer;font-size:17px;font-weight:600;padding:4px 0}
+.lw-c{display:inline-block;min-width:22px;padding:0 7px;border-radius:12px;background:var(--sand);font-size:13px;font-weight:600;text-align:center;margin-left:4px}
+.lw-list{list-style:none;padding:0;margin:8px 0}.lw-list li{padding:9px 0;border-top:1px solid var(--line);font-size:15.5px;line-height:1.45}.lw-list li:first-child{border-top:0}
+.lw-g{font-size:13px;color:var(--soft)}.lw-more summary{font-size:13px;cursor:pointer;color:var(--brown)}.lw-more p{font-size:14px;margin:6px 0}
+.lw-foot{margin-top:12px}.linkbtn{background:none;border:0;padding:0;color:var(--brown);text-decoration:underline;cursor:pointer;font:inherit}
+.sw-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.sw-opt{text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:16px 18px;cursor:pointer;font:inherit;color:var(--ink)}
+.sw-opt:hover,.sw-opt:focus-visible{border-color:var(--brown)}.sw-opt b{display:block;font-size:18px;margin-bottom:4px}.sw-opt span{font-size:15px;color:var(--soft);line-height:1.45}
+.sw-form{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-top:12px}.sw-form label{display:block;margin:10px 0;font-size:16px}.sw-form input,.sw-form select,.sw-form textarea{display:block;width:100%;margin-top:4px;font:inherit;padding:10px;border:1px solid #CDBFA6;border-radius:10px;box-sizing:border-box}
+.sw-form label.chk{display:flex;gap:8px;align-items:flex-start}.sw-form label.chk input{width:auto;margin-top:4px}
+@media (max-width:700px){.lw-ideas,.sw-row{grid-template-columns:1fr}.lawbox{padding:0 12px}}
+@media print{#sendways,.navrow,#lc-journey,#ask-imr,.lc-song{display:none!important}.lw-sec{break-inside:avoid}}
 .group{max-width:860px;margin:30px auto 0;padding:0 24px}
 .group>h3{margin:0 0 4px;font-family:var(--sans);font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--soft);display:flex;align-items:center;gap:10px}
 .group>h3::after{content:"";flex:1;height:1px;background:var(--line)}
@@ -257,7 +273,7 @@ body.easy #step legend{font-size:clamp(24px,5vw,32px)}
 <a href="/legal-clinic/" aria-current="page" style="font-weight:600">Prepare a rights communication</a>
 <a href="/legal-clinic/trafficking-check/">Could this be trafficking? Self-check</a>
 <a href="/legal-clinic/how-we-work/">How the Clinic works</a>
-<a href="/legal-help/">Find free legal help</a>
+<a href="/legal-help/">Find free legal assistance</a>
 <a href="/rights-checklist/">Know your rights before you go</a>
 <span style="display:block;padding:12px 16px 2px;font:500 11px 'Figtree',monospace;letter-spacing:.12em;text-transform:uppercase;color:#3D5A4D">Arguments that work</span>
 <a href="/legal-clinic/what-works/">What works where</a>
@@ -314,8 +330,8 @@ body.easy #step legend{font-size:clamp(24px,5vw,32px)}
 <figure class="imr-band imr-hills" aria-hidden="true" style="margin:0;position:relative;line-height:0;background:#EEF4F0"><img src="/images/puncak/hills-3.svg" alt="" decoding="async" width="2400" height="340" style="display:block;width:100%;height:clamp(96px,13vw,190px);object-fit:cover;object-position:right bottom"></figure><section class="lc-hero">
 <p class="kick">International Legal Clinic</p>
 <h1>Prepare a human rights communication</h1>
-<p class="lede">Find out which international bodies can hear your case. Then draft your rights communication step by step, and an IMR lawyer reviews it with you before anything is filed.</p>
-<ul class="trust"><li>Free of charge</li><li>About 15 minutes</li><li>Reviewed by an IMR lawyer</li><li>Nothing is filed without your agreement</li></ul>
+<p class="lede">Find out which international bodies can hear your case. Then draft your rights communication step by step, and the IMR team checks it with you before anything is filed. IMR is not your lawyer.</p>
+<ul class="trust"><li>Free of charge</li><li>About 15 minutes</li><li>Checked with you by the IMR team</li><li>Nothing is filed without your agreement</li></ul>
 <div class="langs" role="group" aria-label="Language" id="langs" data-noi18n>
 <button type="button" data-lang="en" lang="en">English</button><button type="button" data-lang="id" lang="id">Bahasa Indonesia</button><button type="button" data-lang="ar" lang="ar" dir="rtl">العربية</button><button type="button" data-lang="fa" lang="fa" dir="rtl">دری / فارسی</button><button type="button" data-lang="bn" lang="bn">বাংলা</button><button type="button" data-lang="ne" lang="ne">नेपाली</button><button type="button" data-lang="tl" lang="tl">Tagalog</button><button type="button" data-lang="vi" lang="vi">Tiếng Việt</button>
 </div>
@@ -342,11 +358,11 @@ body.easy #step legend{font-size:clamp(24px,5vw,32px)}
 @media (max-width:760px){.jy-row{grid-template-columns:1fr}.jy-row::before{left:42px;right:auto;top:20px;bottom:20px;border-top:0;border-left:3px dashed #9AB3A6}
  .jy-b{display:grid;grid-template-columns:56px 1fr;grid-template-rows:auto auto;column-gap:14px;row-gap:2px;text-align:left;align-items:start;padding:10px 8px}.jy-b svg{width:56px;height:56px;grid-row:1/3;grid-column:1}
  .jy-b b{grid-column:2;align-self:end}.jy-b .jy-d{grid-column:2;align-self:start}.jy-b .jy-n{display:none}}
-</style><section id="lc-journey" aria-labelledby="jy-h"><h2 id="jy-h">Where are you now?</h2><p class="jy-sub">Tap the step that fits you. You will see what to do and where to get help.</p><div class="jy-row"><button type="button" class="jy-b" data-j="0" aria-expanded="false"><span class="jy-n">1</span><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 22 24 9l16 13"/><path d="M12 19v20h24V19"/><path d="M20 39V28h8v11"/></svg><b>Before you leave</b><span class="jy-d">An agent, fees or a promise of a job</span></button><button type="button" class="jy-b" data-j="1" aria-expanded="false"><span class="jy-n">2</span><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 30l36-14-6 18-10-4-6 8v-10"/><path d="M26 30 42 16"/></svg><b>Leaving the country</b><span class="jy-d">Papers, visa, exit rules</span></button><button type="button" class="jy-b" data-j="2" aria-expanded="false"><span class="jy-n">3</span><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="16" width="34" height="22" rx="2"/><path d="M18 16v-5h12v5"/><path d="M7 26h34"/></svg><b>Working abroad</b><span class="jy-d">Pay, hours, passport, abuse</span></button><button type="button" class="jy-b" data-j="3" aria-expanded="false"><span class="jy-n">4</span><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 8H9v32h11"/><path d="M27 16l8 8-8 8"/><path d="M35 24H17"/></svg><b>Losing or changing the job</b><span class="jy-d">Sent away, arrested, cannot change employer</span></button><button type="button" class="jy-b" data-j="4" aria-expanded="false"><span class="jy-n">5</span><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M40 24a16 16 0 1 1-5-11.6"/><path d="M40 8v8h-8"/></svg><b>Back home</b><span class="jy-d">Claims after you return</span></button></div><div class="jy-p" data-j="0" hidden><p>Keep every receipt and message from the agent. Ask for your contract in your own language before you pay anything.</p><p class="jy-l"><a href="/legal-clinic/trafficking-check/">Could this be trafficking? Self-check →</a><a href="/countries-of-origin/">What your government promises →</a><a href="/legal-help/">Find free legal help →</a></p></div><div class="jy-p" data-j="1" hidden><p>Keep a copy of your passport, visa and contract with your family. Note the phone number of your embassy.</p><p class="jy-l"><a href="/countries-of-origin/">What your government promises →</a><a href="/legal-help/">Find free legal help →</a></p></div><div class="jy-p" data-j="2" hidden><p>In most countries an employer may not keep your passport. Write down unpaid wages, dates and hours. Courts have ruled for workers in cases like these.</p><p class="jy-l"><a href="/legal-clinic/what-works/">What works where →</a><a href="/legal-help/">Find free legal help →</a><a href="#wiz">Prepare a rights communication →</a></p></div><div class="jy-p" data-j="3" hidden><p>Ask for a letter that says why the job ended. If you are detained, ask to contact your embassy.</p><p class="jy-l"><a href="/legal-clinic/what-works/">What works where →</a><a href="#wiz">Prepare a rights communication →</a></p></div><div class="jy-p" data-j="4" hidden><p>In many cases you can still make a claim after you come home. Keep your documents. The Clinic can help you take the case to an international body.</p><p class="jy-l"><a href="#wiz">Prepare a rights communication →</a><a href="/legal-help/">Find free legal help →</a></p></div></section><script>(function(){var r=document.getElementById("lc-journey");if(!r)return;r.addEventListener("click",function(e){var b=e.target.closest(".jy-b");if(!b)return;var o=b.getAttribute("aria-expanded")==="true";
+</style><section id="lc-journey" aria-labelledby="jy-h"><h2 id="jy-h">Where are you now?</h2><p class="jy-sub">Tap the step that fits you. You will see what to do and where to get help.</p><div class="jy-row"><button type="button" class="jy-b" data-j="0" aria-expanded="false"><span class="jy-n">1</span><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 22 24 9l16 13"/><path d="M12 19v20h24V19"/><path d="M20 39V28h8v11"/></svg><b>Before you leave</b><span class="jy-d">An agent, fees or a promise of a job</span></button><button type="button" class="jy-b" data-j="1" aria-expanded="false"><span class="jy-n">2</span><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 30l36-14-6 18-10-4-6 8v-10"/><path d="M26 30 42 16"/></svg><b>Leaving the country</b><span class="jy-d">Papers, visa, exit rules</span></button><button type="button" class="jy-b" data-j="2" aria-expanded="false"><span class="jy-n">3</span><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="16" width="34" height="22" rx="2"/><path d="M18 16v-5h12v5"/><path d="M7 26h34"/></svg><b>Working abroad</b><span class="jy-d">Pay, hours, passport, abuse</span></button><button type="button" class="jy-b" data-j="3" aria-expanded="false"><span class="jy-n">4</span><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 8H9v32h11"/><path d="M27 16l8 8-8 8"/><path d="M35 24H17"/></svg><b>Losing or changing the job</b><span class="jy-d">Sent away, arrested, cannot change employer</span></button><button type="button" class="jy-b" data-j="4" aria-expanded="false"><span class="jy-n">5</span><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M40 24a16 16 0 1 1-5-11.6"/><path d="M40 8v8h-8"/></svg><b>Back home</b><span class="jy-d">Claims after you return</span></button></div><div class="jy-p" data-j="0" hidden><p>Keep every receipt and message from the agent. Ask for your contract in your own language before you pay anything.</p><p class="jy-l"><a href="/legal-clinic/trafficking-check/">Could this be trafficking? Self-check →</a><a href="/countries-of-origin/">What your government promises →</a><a href="/legal-help/">Find free legal assistance →</a></p></div><div class="jy-p" data-j="1" hidden><p>Keep a copy of your passport, visa and contract with your family. Note the phone number of your embassy.</p><p class="jy-l"><a href="/countries-of-origin/">What your government promises →</a><a href="/legal-help/">Find free legal assistance →</a></p></div><div class="jy-p" data-j="2" hidden><p>In most countries an employer may not keep your passport. Write down unpaid wages, dates and hours. Courts have ruled for workers in cases like these.</p><p class="jy-l"><a href="/legal-clinic/problems/#passport">Someone is keeping my passport →</a><a href="/legal-clinic/problems/">Common problems: what to do →</a><a href="/legal-clinic/what-works/">What works where →</a><a href="/legal-help/">Find free legal assistance →</a><a href="#wiz">Prepare a rights communication →</a></p></div><div class="jy-p" data-j="3" hidden><p>Ask for a letter that says why the job ended. If you are detained, ask to contact your embassy.</p><p class="jy-l"><a href="/legal-clinic/what-works/">What works where →</a><a href="#wiz">Prepare a rights communication →</a></p></div><div class="jy-p" data-j="4" hidden><p>In many cases you can still make a claim after you come home. Keep your documents. The Clinic can help you take the case to an international body.</p><p class="jy-l"><a href="#wiz">Prepare a rights communication →</a><a href="/legal-help/">Find free legal assistance →</a></p></div></section><script>(function(){var r=document.getElementById("lc-journey");if(!r)return;r.addEventListener("click",function(e){var b=e.target.closest(".jy-b");if(!b)return;var o=b.getAttribute("aria-expanded")==="true";
 r.querySelectorAll(".jy-b").forEach(function(x){x.setAttribute("aria-expanded","false")});r.querySelectorAll(".jy-p").forEach(function(p){p.hidden=true});
 if(!o){b.setAttribute("aria-expanded","true");r.querySelector('.jy-p[data-j="'+b.dataset.j+'"]').hidden=false;}});})();</script>
 <!-- ask-imr -->
-<section id="ask-imr" data-noi18n aria-labelledby="ai-h2"><noscript><p>Ask IMR needs JavaScript. You can still <a href="/legal-help/">find free legal help</a> or browse the <a href="/databases/">databases</a>.</p></noscript></section>
+<section id="ask-imr" data-noi18n aria-labelledby="ai-h2"><noscript><p>Ask IMR needs JavaScript. You can still <a href="/legal-help/">find free legal assistance</a> or browse the <a href="/databases/">databases</a>.</p></noscript></section>
 <script src="/assets/ask-imr.js" defer></script>
 <!-- /ask-imr -->
 
@@ -379,10 +395,13 @@ if(!o){b.setAttribute("aria-expanded","true");r.querySelector('.jy-p[data-j="'+b
 <p class="kick">Your result</p>
 <h2 tabindex="-1">Where this case could go</h2>
 <p class="small" id="summaryline"></p>
+<p class="small"><a href="#lawbox">The law that applies to your case ↓</a> · <a href="#sendways">Two ways to send your case ↓</a></p>
 <p class="small">New to these bodies? The <a href="https://academy.ishr.ch/learn/treaty-bodies/submitting-an-individual-communication" target="_blank" rel="noopener">ISHR guide to UN complaints</a> explains how they work. Back home and owed wages? See <a href="/legal-clinic/after-return.html">Getting your rights after you return</a>.</p>
 </div>
 <div id="urgent"></div>
 <div id="cards"></div>
+<section id="lawbox" class="lawbox" data-noi18n aria-live="polite"></section>
+<section id="sendways" class="lawbox" data-noi18n></section>
 <div class="guide"><h3 style="margin:0;font-weight:500;font-size:21px">Guides and model forms</h3>
 <ul>
 <li><a href="https://www.bayefsky.com/complain.php" target="_blank" rel="noopener">Bayefsky.com: how to complain to the UN human rights treaty system</a>, with each committee's admissibility rules and its past decisions by country and topic.</li>
@@ -588,7 +607,7 @@ if(!o){b.setAttribute("aria-expanded","true");r.querySelector('.jy-p[data-j="'+b
 <button type="button" class="b2 noprint" id="printdraft" hidden>Print</button>
 <button type="button" class="b1 noprint" id="dldraft" hidden>Download the draft (.doc)</button>
 <button type="button" class="b1" id="dnext">Next</button>
-<button type="submit" class="b3" id="dsend" hidden>Send to an IMR lawyer</button>
+<button type="submit" class="b3" id="dsend" hidden>Send to the IMR team</button>
 </span>
 </div>
 </form>
@@ -615,6 +634,7 @@ if(!o){b.setAttribute("aria-expanded","true");r.querySelector('.jy-p[data-j="'+b
 <script src="drafter-i18n.js"></script>
 <script src="drafter.js"></script>
 <script src="outbox.js" defer></script>
+<script src="law.js"></script>
 <style>/* accessibility: readable stage names, visible focus on form fields */
 .rail li b{color:var(--ink)}
 .intake input:focus-visible,.intake textarea:focus-visible,.intake select:focus-visible,.csel:focus-visible{box-shadow:0 0 0 3px var(--ink)}
@@ -629,7 +649,7 @@ if(!o){b.setAttribute("aria-expanded","true");r.querySelector('.jy-p[data-j="'+b
     {id: 'country', dyn: true, when: function (a) { return a.where && a.where !== 'id'; }, q: 'Which country?', help: 'This lets us check which UN communication procedures that country has accepted.',
       opts: [['unsure', "I'm not sure"]]},
     {id: 'issue', multi: true, q: 'What happened? Choose all that apply.',
-      opts: [['torture', 'Torture, beatings or other ill-treatment'], ['detention', 'Detention, including immigration detention'], ['return', 'Deportation or return to a country where the person is in danger'], ['refugee', 'Seeking asylum or refugee protection'], ['forced', 'Forced labor, trafficking or debt bondage'], ['work', 'Unpaid wages, unsafe work or other abuse at work'], ['discrim', 'Discrimination because of race, nationality or religion'], ['women', 'Violence or discrimination against a woman or girl'], ['child', 'A child was affected'], ['civil', 'Freedom of expression, religion, family life or a fair trial'], ['esc', 'Health care, housing or education']]},
+      opts: [['torture', 'Torture, beatings or other ill-treatment'], ['detention', 'Detention, including immigration detention'], ['return', 'Deportation or return to a country where the person is in danger'], ['refugee', 'Seeking asylum or refugee protection'], ['forced', 'Forced labor, trafficking or debt bondage'], ['work', 'Unpaid wages, unsafe work or other abuse at work'], ['passport', 'Someone is keeping my passport or ID papers'], ['discrim', 'Discrimination because of race, nationality or religion'], ['women', 'Violence or discrimination against a woman or girl'], ['child', 'A child was affected'], ['civil', 'Freedom of expression, religion, family life or a fair trial'], ['esc', 'Health care, housing or education']]},
     {id: 'urgent', q: 'Is someone at immediate risk?', help: 'For example, a deportation in the next days, serious illness in detention, or threats to life.',
       opts: [['yes', 'Yes'], ['no', 'No']]},
     {id: 'domestic', q: 'What has happened in the national courts or authorities?', help: 'Most international bodies only hear a case after national remedies have been used.',
@@ -711,7 +731,7 @@ if(!o){b.setAttribute("aria-expanded","true");r.querySelector('.jy-p[data-j="'+b
     people: '<circle cx="9" cy="8" r="3.5"/><circle cx="17" cy="9" r="2.5"/><path d="M2 20a7 7 0 0 1 14 0M15 14a5 5 0 0 1 7 5"/>',
     org: '<path d="M4 21V5l8-3 8 3v16M9 21v-4h6v4M8 8h2M14 8h2M8 12h2M14 12h2"/>'
   };
-  var IC = {where: {id: 'pin', other: 'q', _: 'globe'}, issue: {torture: 'hand', detention: 'bars', 'return': 'plane', refugee: 'tent', forced: 'chain', work: 'tools', discrim: 'scale', women: 'woman', child: 'child', civil: 'speech', esc: 'house'},
+  var IC = {where: {id: 'pin', other: 'q', _: 'globe'}, issue: {torture: 'hand', detention: 'bars', 'return': 'plane', refugee: 'tent', forced: 'chain', work: 'tools', passport: 'lock', discrim: 'scale', women: 'woman', child: 'child', civil: 'speech', esc: 'house'},
     urgent: {yes: 'alert', no: 'ok'}, domestic: {done: 'gavel', ongoing: 'hourglass', none: 'no', blocked: 'lock'}, time: {_: 'clock'},
     elsewhere: {no: 'no', pending: 'hourglass', decided: 'ok'}, accepted: {yes: 'ok', no: 'no', unknown: 'q'}, who: {self: 'person', rep: 'people', org: 'org'}};
   function svg(n) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (P[n] || P.q) + '</svg>'; }
@@ -847,7 +867,7 @@ if(!o){b.setAttribute("aria-expanded","true");r.querySelector('.jy-p[data-j="'+b
     // Special Procedures
     var mandates = [];
     if (has('torture') || has('return')) mandates.push('Special Rapporteur on torture');
-    if (has('return') || has('refugee') || has('detention') || has('work') || w) mandates.push('Special Rapporteur on the human rights of migrants');
+    if (has('return') || has('refugee') || has('detention') || has('work') || has('passport') || w) mandates.push('Special Rapporteur on the human rights of migrants');
     if (has('forced')) mandates.push('Special Rapporteur on trafficking in persons', 'Special Rapporteur on contemporary forms of slavery');
     if (has('discrim')) mandates.push('Special Rapporteur on contemporary forms of racism');
     if (has('women')) mandates.push('Special Rapporteur on violence against women and girls');
@@ -867,7 +887,7 @@ if(!o){b.setAttribute("aria-expanded","true");r.querySelector('.jy-p[data-j="'+b
     var tb = [], tbk = [];
     function tbAdd(n, k) { tb.push(n); tbk.push(k); }
     if (has('torture') || has('return')) tbAdd('Committee against Torture (CAT)', 'cat');
-    if (has('torture') || has('detention') || has('return') || has('civil') || has('forced') || has('discrim')) tbAdd('Human Rights Committee (ICCPR)', 'ccpr');
+    if (has('torture') || has('detention') || has('return') || has('civil') || has('forced') || has('passport') || has('discrim')) tbAdd('Human Rights Committee (ICCPR)', 'ccpr');
     if (has('women')) tbAdd('CEDAW Committee', 'cedaw');
     if (has('child')) tbAdd('Committee on the Rights of the Child', 'crc');
     if (has('discrim')) tbAdd('Committee on the Elimination of Racial Discrimination (CERD)', 'cerd');
@@ -962,7 +982,7 @@ if(!o){b.setAttribute("aria-expanded","true");r.querySelector('.jy-p[data-j="'+b
     }
 
     // ILO supervisory system
-    if (has('forced') || has('work')) out.push(mech('ILO supervisory system: representation under Article 24', A.who === 'org' ? 'possible' : 'check',
+    if (has('forced') || has('work') || has('passport')) out.push(mech('ILO supervisory system: representation under Article 24', A.who === 'org' ? 'possible' : 'check',
       'Individuals cannot submit communications to the ILO. A workers\' or employers\' organization can file a representation that a state is not applying an ILO convention it has ratified, such as the Forced Labour Convention. ' + (A.who === 'org' ? 'Your organization may be able to file.' : 'The Clinic can work with a trade union to do this.'),
       'Representation to the ILO Governing Body through a workers\' organization.', 'https://www.ilo.org/international-labor-standards/representations'));
 
@@ -1002,6 +1022,7 @@ if(!o){b.setAttribute("aria-expanded","true");r.querySelector('.jy-p[data-j="'+b
     $('#answers').value = ans;
     $('#suggested').value = res.map(function (m) { return ST[m.status][0] + ': ' + m.name; }).join('\n');
     setupDraft(res);
+    if (window.ClinicLaw) window.ClinicLaw.show(A);
     $('#rail').scrollIntoView(); $('#result h2').focus({preventScroll: true});
   }
 
@@ -1040,7 +1061,7 @@ if(!o){b.setAttribute("aria-expanded","true");r.querySelector('.jy-p[data-j="'+b
   $('#cards').addEventListener('click', function (e) { var b = e.target.closest('[data-draft]'); if (b) openDraft(+b.dataset.draft); });
   function fallback(msg) {
     var f = $('#sendfail'), REF = DR ? DR.ref() : ''; f.hidden = false;
-    f.innerHTML = '<b>' + msg + '</b> Your draft is safe on this page. Please download it and email it to <a href="mailto:secretariat@theimr.org?subject=' + encodeURIComponent('Legal Clinic draft ' + REF) + '">secretariat@theimr.org</a>, quoting reference ' + REF + '.';
+    f.innerHTML = '<b>' + msg + '</b> <span>Your draft is safe on this page. Please download it and email it to</span> <a href="mailto:secretariat@theimr.org?subject=' + encodeURIComponent('Legal Clinic draft ' + REF) + '">secretariat@theimr.org</a>. <span>Your reference:</span> <b data-noi18n>' + REF + '</b>';
   }
   $('#intake').addEventListener('submit', function (e) {
     e.preventDefault();
@@ -1050,13 +1071,13 @@ if(!o){b.setAttribute("aria-expanded","true");r.querySelector('.jy-p[data-j="'+b
     var fd = new FormData(this); fd.delete('voice_message');
     if (VOICE) fd.append('voice_message', new File([VOICE], (REF || 'imr') + '-voice.' + ((VOICE.type.split('/')[1] || 'webm').split(';')[0]), {type: VOICE.type}));
     // No connection: keep the draft on this phone and send it later (outbox.js).
-    function keep() { btn.disabled = false; btn.textContent = 'Send to an IMR lawyer'; window.IMROutbox.queue(REF, fd).catch(function () { fallback('The draft could not be sent just now.'); }); }
+    function keep() { btn.disabled = false; btn.textContent = 'Send to the IMR team'; window.IMROutbox.queue(REF, fd).catch(function () { fallback('The draft could not be sent just now.'); }); }
     if (navigator.onLine === false && window.IMROutbox) { keep(); return; }
     fetch('/', {method: 'POST', body: fd})
       .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); location.href = '/legal-clinic/thanks.html?ref=' + encodeURIComponent(REF); })
       .catch(function (err) {
         if (window.IMROutbox && !/^HTTP /.test(err && err.message)) { keep(); return; }
-        btn.disabled = false; btn.textContent = 'Send to an IMR lawyer'; fallback('The draft could not be sent just now.');
+        btn.disabled = false; btn.textContent = 'Send to the IMR team'; fallback('The draft could not be sent just now.');
       });
   });
   preCountry();

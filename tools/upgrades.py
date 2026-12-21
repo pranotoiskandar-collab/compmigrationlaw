@@ -36,7 +36,37 @@ KEY_PAGES = ["/", "/legal-help/", "/laws/", "/legal-clinic/", "/legal-clinic/how
              "/legal-clinic/trafficking-check/", "/legal-clinic/what-works/", "/rights-checklist/",
              "/databases/", "/court-decisions/", "/countries-of-origin/", "/southeast-asia/", "/gcc/",
              "/east-asia/", "/domestic-workers/", "/government-hate-speech/", "/support/volunteer/", "/open-data/",
-             "/search/", "/people.html", "/contact.html", "/countries/", "/topics/"]
+             "/search/", "/people.html", "/contact.html", "/countries/", "/topics/",
+             # Added 16 Dec 2026 (Pranoto): every other main page, each with an Indonesian description
+             # (not /codebook/, whose text is English only; /field-guide/ has its own /field-guide/id/).
+             "/ai-use/", "/app/", "/compare/", "/country-sheets/", "/coverage/", "/data-quality/",
+             "/east-asia/mechanisms/", "/follow/", "/gcc/mechanisms/", "/government-hate-speech/elections/",
+             "/impact/", "/international-standards/", "/legal-clinic/after-return.html", "/materials/",
+             "/materials/flyers/", "/materials/flyers/governments/", "/materials/flyers/international-organisations/",
+             "/materials/flyers/ngos/", "/materials/flyers/students/", "/materials/flyers/universities/",
+             "/materials/flyers/workers-and-families/", "/migration-law/", "/migration-law/national-laws/",
+             "/migration-policies/", "/partners/", "/publications.html", "/ratifications/", "/support/",
+             "/timeline/", "/updates/"]
+
+# Indonesian page descriptions (meta description and og:description of the /id/ copies), by English address.
+# {0}, {1}, ... stand for the 1st, 2nd, ... number in the English description, so counts stay current.
+# Standing rule (Pranoto, 16 Dec 2026): when a page's content changes, update its description here too.
+ID_DESC = json.loads((ROOT / "tools" / "publish" / "id-descriptions.json").read_text(encoding="utf-8"))
+NUM_RE = re.compile(r"(?<![\w.])\d[\d,]*(?:\.\d+)?(?![\w])")
+
+
+def id_desc(path, en):
+    t = ID_DESC.get(path)
+    if not t:
+        return None
+    if "{" in t:
+        nums = [n.replace(",", ".") for n in NUM_RE.findall(en)]
+        try:
+            t = re.sub(r"\{(\d+)\}", lambda m: nums[int(m.group(1))], t)
+        except IndexError:
+            print("upgrades: description numbers changed for", path)
+            return None
+    return t
 
 MON = {"en": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
        "id": ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"]}
@@ -177,7 +207,8 @@ def make_id_copies(D):
         for attr in ('name="description"', 'property="og:description"'):
             dm = re.search(r'<meta %s content="([^"]*)">' % attr, s)
             if dm:
-                t = D.get(H.unescape(dm.group(1)).strip())
+                en_d = H.unescape(dm.group(1)).strip()
+                t = id_desc(path, en_d) or D.get(en_d)
                 if t:
                     s = s[: dm.start()] + '<meta %s content="%s">' % (attr, H.escape(t)) + s[dm.end():]
         # Before any other script: this page is Indonesian, unless the visitor asked for English with ?lang=en.
@@ -261,7 +292,7 @@ START = """<section class="imr-start" aria-labelledby="imr-start-h">
 <h2 id="imr-start-h">Start here</h2>
 <div class="imr-doors">
 <div class="imr-door"><h3>I work abroad, or my family does</h3><p>Find free help near you, check your rights before you go, and read the laws in simple words.</p>
-<ul><li><a href="/legal-help/">Find free legal help</a></li><li><a href="/rights-checklist/">Know your rights before you go</a></li><li><a href="/laws/">Laws in plain words</a></li></ul></div>
+<ul><li><a href="/legal-help/">Find free legal assistance</a></li><li><a href="/rights-checklist/">Know your rights before you go</a></li><li><a href="/laws/">Laws in plain words</a></li></ul></div>
 <div class="imr-door"><h3>I help migrant workers</h3><p>For lawyers, unions, NGOs and paralegals: arguments that worked in court, and where to take a case.</p>
 <ul><li><a href="/legal-clinic/">Prepare a rights communication</a></li><li><a href="/legal-clinic/what-works/">What works where</a></li><li><a href="/court-decisions/#argument">Arguments courts accepted or rejected</a></li></ul></div>
 <div class="imr-door"><h3>I do research</h3><p>Open data on court decisions, laws and treaties, with sources, methods and citations.</p>

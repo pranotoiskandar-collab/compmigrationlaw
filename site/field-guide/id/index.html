@@ -79,13 +79,13 @@ h2{font-size:2rem;margin-top:2.4rem} .num{font-size:2.6rem;margin-top:2.6rem}
 .topbar a{color:var(--ink)}
 table.form td{height:2.2rem} table.form tr.tall td{height:7rem}
 .ui{font-size:.82em}
-</style></head><body data-noi18n data-imr-lang-fixed="id"><main data-pagefind-body lang="id"><div class="topbar" data-noi18n><a href="/">Beranda IMR</a><a href="/field-guide/" hreflang="en" lang="en">English</a></div><section class="cover">
+</style><script>(function(){var L="id",O="en",K="imr-lang";function go(l){try{localStorage.setItem(K,l)}catch(e){}if(l!==L)location.replace(l==="id"?"/field-guide/id/":"/field-guide/")}var q=new URLSearchParams(location.search).get("lang"),s=null;try{s=localStorage.getItem(K)}catch(e){}if(q==="en"||q==="id"){if(q!==L)go(q)}else if(L==="en"&&s==="id")location.replace("/field-guide/id/");document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-sl]");if(b&&(b.dataset.sl==="en"||b.dataset.sl==="id")){e.preventDefault();e.stopPropagation();go(b.dataset.sl);return}var a=e.target.closest&&e.target.closest("a[hreflang]");if(a&&a.getAttribute("hreflang")===O){try{localStorage.setItem(K,O)}catch(x){}}},true)})();</script></head><body data-noi18n data-imr-lang-fixed="id"><main data-pagefind-body lang="id"><div class="topbar" data-noi18n><a href="/">Beranda IMR</a><a href="/field-guide/" hreflang="en" lang="en">English</a></div><section class="cover">
   <div class="cv-top"><svg class="boat" width="42" height="42" viewBox="0 0 64 64" aria-hidden="true"><clipPath id="boatr"><rect width="64" height="64" rx="14"/></clipPath><g clip-path="url(#boatr)"><rect width="64" height="64" fill="#F2EADB"/><path d="M10 41 Q32 50 54 41 L51 46 Q32 54 13 46 Z" fill="#2E2116"/><path d="M30 40 L24 12 L39 37 Z" fill="#2E2116"/><path d="M34 40 L42 18 L47 38 Z" fill="#2E2116"/><path d="M7 49 H57" stroke="#2E2116" stroke-width="1.6"/><path d="M4 56 Q12 52 20 56 T36 56 T52 56 T68 56" stroke="#1E6B4A" stroke-width="2.2" fill="none"/></g></svg><span class="cv-org">Institute for Migrant Rights</span></div>
   <p class="cv-eb">Buku saku pendamping lapangan</p>
   <h1 class="cv-title" aria-label="Membantu pekerja migran dan keluarganya dengan basis data IMR">Membantu pekerja migran dan keluarganya dengan basis data IMR</h1>
   <p class="cv-sub">Langkah demi langkah, dengan contoh kasus, untuk pendamping yang bukan ahli hukum</p>
   <figure class="cv-fig"><img loading="lazy" src="/field-guide/assets/ship-relief-1899.jpg" alt="Relief kapal di Borobudur"><figcaption>Relief kapal di Borobudur, abad ke-9. Cetakan, 1899 · Rijksmuseum, CC0</figcaption></figure>
-  <div class="dl"><a class="btn" href="/materials/files/imr-buku-saku-pendamping-lapangan.pdf" download>Unduh PDF (A5, bisa dicetak)</a><a class="btn ghost" href="/field-guide/" hreflang="en" lang="en">English</a><a class="btn ghost" href="/materials/">Semua bahan unduhan</a></div><p class="small">Untuk mencetak sebagai buklet, pilih "Buklet" di pengaturan printer.</p><p class="cv-foot">theimr.org · Versi 1.0 · Desember 2026</p>
+  <div class="dl"><a class="btn" href="/materials/files/imr-buku-saku-pendamping-lapangan.pdf" download>Unduh PDF (A5, bisa dicetak)</a><a class="btn ghost" href="/field-guide/" hreflang="en" lang="en">English</a><a class="btn ghost" href="/materials/">Semua bahan unduhan</a></div><p class="small">Untuk mencetak sebagai buklet, pilih "Buklet" di pengaturan printer.</p><p class="cv-foot">theimr.org · Versi 1.1 · 15 Desember 2026</p>
 </section>
 
 <section class="pg" id="tentang">
@@ -137,7 +137,7 @@ table.form td{height:2.2rem} table.form tr.tall td{height:7rem}
     </div>
   </div>
   <h3>Yang perlu anda ketahui tentang IMR</h3>
-  <p>IMR merupakan lembaga kecil di Cianjur. Semua layanan kami gratis. Namun, kami <b>tidak memiliki layanan telepon 24 jam, layanan darurat, atau petugas yang siap membalas pesan setiap saat</b>. Formulir Klinik Hukum dibaca oleh petugas Klinik, lalu petugas tersebut menghubungi pengirimnya. Proses ini memerlukan waktu. Oleh karena itu, untuk keadaan darurat, selalu hubungi polisi setempat atau KBRI/KJRI terlebih dahulu (lihat <a href="#rujuk">bagian 8</a>).</p>
+  <p>IMR merupakan lembaga kecil di Cianjur. Semua layanan kami gratis. Namun, kami <b>tidak memiliki layanan telepon 24 jam, layanan darurat, atau petugas yang siap membalas pesan setiap saat</b>. Kasus yang dikirim melalui Klinik Hukum kami baca jika kami sempat, tetapi kami <b>tidak dapat menjanjikan akan menghubungi pengirimnya atau menyusun draf</b>. Oleh karena itu, untuk keadaan darurat, selalu hubungi polisi setempat atau KBRI/KJRI terlebih dahulu (lihat <a href="#rujuk">bagian 8</a>).</p>
   <p>Situs kami berisi <b>informasi hukum, bukan nasihat hukum</b>. Informasi tersebut membantu orang memahami keadaannya, tetapi keputusan tentang perkara seseorang tetap memerlukan pengacara atau lembaga bantuan hukum.</p>
 </section>
 
@@ -167,7 +167,12 @@ table.form td{height:2.2rem} table.form tr.tall td{height:7rem}
     </ol>
     <figure class="shot"><img loading="lazy" src="/field-guide/assets/id-lang.jpg" alt="Tombol EN | ID di bagian atas halaman"><figcaption>Tombol bahasa di bagian atas setiap halaman.</figcaption></figure>
   </div>
-  <p class="small">Tip: nama putusan pengadilan dan sebagian judul sumber sering tetap dalam bahasa Inggris, walaupun bahasa situs sudah ID. Bukalah entrinya untuk membaca ringkasan dalam bahasa Indonesia, jika tersedia.</p>
+  <h3>Mencari jalan: menu situs</h3>
+  <p>Menu di atas setiap halaman (di ponsel: <span class="ui">Menu</span>) punya dua bagian:</p>
+  <ul>
+    <li><b><span class="ui">Klinik Hukum</span></b>: alat-alat praktis. Misalnya cek mandiri perdagangan orang dan Cari bantuan hukum gratis.</li>
+    <li><b><span class="ui">Pandangan Hukum Migrasi dari Dunia Berkembang</span></b>: basis data, yaitu kumpulan undang-undang dan putusan pengadilan yang menjadi dasar alat-alat tersebut.</li>
+  </ul>
   <p class="small">Untuk mencari apa pun di seluruh situs, pakai <span class="url">/search/</span> lalu ketik satu atau dua kata, misalnya <i>gaji Malaysia</i> atau <i>paspor ditahan</i>.</p>
 </section>
 
@@ -185,9 +190,10 @@ table.form td{height:2.2rem} table.form tr.tall td{height:7rem}
       <tr><td>"Apa yang dijanjikan pemerintah Indonesia kepada pekerja?"</td><td><b>Negara Asal</b> dan <b>Lembar negara</b><br><span class="url">/countries-of-origin/ · /country-sheets/</span></td></tr>
       <tr><td>"Pernahkah ada orang yang menang dalam kasus seperti ini?"</td><td><b>Putusan Pengadilan</b><br><span class="url">/court-decisions/</span></td></tr>
       <tr><td>"Apakah ini perdagangan orang?"</td><td><b>Cek mandiri perdagangan orang</b><br><span class="url">/legal-clinic/trafficking-check/</span></td></tr>
-      <tr><td>"Ke mana mengadu kalau semua jalan buntu?"</td><td><b>Klinik Hukum</b><br><span class="url">/legal-clinic/</span></td></tr>
+      <tr><td>"Saya ingin bertanya dengan kata-kata saya sendiri."</td><td><b>Tanya IMR</b> (kotak di halaman Klinik Hukum)<br><span class="url">/legal-clinic/</span></td></tr>
+      <tr><td>"Semua tentang bekerja di Taiwan, di satu tempat"</td><td><b>Koridor migrasi</b><br><span class="url">/id/koridor/</span></td></tr>
+      <tr><td>"Hukum apa yang berlaku? Ke mana mengadu kalau semua jalan buntu?"</td><td><b>Klinik Hukum</b><br><span class="url">/legal-clinic/</span></td></tr>
       <tr><td>"Saya sudah pulang, tapi gaji belum dibayar."</td><td><b>Mendapatkan hak anda setelah pulang</b><br><span class="url">/legal-clinic/after-return.html</span></td></tr>
-      <tr><td>"Aturan internasional apa yang berlaku?"</td><td><b>Standar internasional</b><br><span class="url">/international-standards/</span></td></tr>
     </tbody>
   </table>
 </section>
@@ -222,7 +228,7 @@ table.form td{height:2.2rem} table.form tr.tall td{height:7rem}
   <h3 class="tool">6.1 Cari bantuan hukum gratis <span class="url">/legal-help/</span></h3>
   <div class="withshot">
     <div>
-      <p>Direktori lebih dari 90 organisasi di 37 negara yang memberi nasihat hukum gratis atau mendampingi pekerja migran: kantor LBH, serikat pekerja, organisasi pendamping, layanan resmi pemerintah, serta KBRI dan KJRI.</p>
+      <p>Direktori lebih dari 90 organisasi di 38 negara yang memberi nasihat hukum gratis atau mendampingi pekerja migran: kantor LBH, serikat pekerja, organisasi pendamping, layanan resmi pemerintah, serta KBRI dan KJRI.</p>
       <ol class="steps">
         <li>Pilih <span class="ui">Negara</span>, yakni negara tempat orang tersebut berada sekarang.</li>
         <li>Pilih jenis bantuan: <span class="ui">Bantuan hukum gratis</span>, <span class="ui">Organisasi pendamping</span>, <span class="ui">Serikat pekerja</span> atau <span class="ui">Layanan resmi pemerintah</span>.</li>
@@ -232,7 +238,7 @@ table.form td{height:2.2rem} table.form tr.tall td{height:7rem}
     </div>
     <figure class="shot"><img loading="lazy" src="/field-guide/assets/id-lh.jpg" alt="Pilihan jenis bantuan dan peta di halaman Cari bantuan hukum gratis"><figcaption>Pilih jenis bantuan, lalu lihat petanya.</figcaption></figure>
   </div>
-  <p class="small">Kami hanya mencantumkan nomor telepon yang sudah kami periksa. Jika sebuah entri tidak memiliki nomor, pakailah situs organisasi tersebut.</p>
+  <p class="small">Kami hanya mencantumkan nomor telepon yang sudah kami periksa. Jika sebuah entri tidak memiliki nomor, pakailah situs organisasi tersebut. Untuk Indonesia, direktori kini mencantumkan call center KP2MI (lihat bagian 8).</p>
 </section>
 
 <section class="pg">
@@ -257,7 +263,7 @@ table.form td{height:2.2rem} table.form tr.tall td{height:7rem}
   <h3 class="tool">6.4 Hukum dalam bahasa sederhana <span class="url">/laws/</span></h3>
   <div class="withshot">
     <div>
-      <p>Daftar lebih dari 1.300 undang-undang dan instrumen. Masing-masing memiliki ringkasan dua baris dalam bahasa Indonesia sederhana.</p>
+      <p>Daftar lebih dari 3.800 undang-undang dan instrumen, dengan tautan ke teks resminya. Sekitar 450 di antaranya memiliki ringkasan dua baris dalam bahasa Indonesia sederhana.</p>
       <ol class="steps">
         <li>Pilih <span class="ui">Negara atau kelompok</span>, misalnya <span class="ui">Indonesia</span> atau <span class="ui">Malaysia</span>.</li>
         <li>Baca ringkasannya, lalu buka tautan ke teks resminya.</li>
@@ -269,10 +275,12 @@ table.form td{height:2.2rem} table.form tr.tall td{height:7rem}
   <h3 class="tool">6.5 Negara Asal <span class="url">/countries-of-origin/</span></h3>
   <p>Membandingkan cara Indonesia dan tujuh negara asal lain mengatur perekrutan dan pengiriman pekerja: perizinan agen, biaya yang boleh dibebankan, kontrak sebelum berangkat, dana kesejahteraan atau asuransi, atase tenaga kerja di luar negeri, dan cara menuntut di dalam negeri. Tabel <span class="ui">Pandangan sekilas</span> memakai tiga tingkat: <span class="ui">Penuh</span>, <span class="ui">Sebagian</span> dan <span class="ui">Tidak ada</span>.</p>
   <p>Gunakan halaman ini untuk menjelaskan kewajiban pemerintah Indonesia dan perusahaan penempatan (P3MI) terhadap pekerja.</p>
+  <h3 class="tool">6.6 Koridor migrasi <span class="url">/id/koridor/</span></h3>
+  <p><b>Koridor</b> adalah jalur dari satu negara ke negara lain. Halaman koridor mengumpulkan jawaban singkat (dengan sumber hukumnya), perjanjian, putusan, dan bantuan hukum untuk jalur itu. Ada 11 koridor dari Indonesia, misalnya <span class="url">/id/koridor/indonesia-ke-taiwan/</span>.</p>
 </section>
 
 <section class="pg">
-  <h3 class="tool">6.6 Negara tujuan: Teluk, Asia Timur, Asia Tenggara, pekerja rumah tangga</h3>
+  <h3 class="tool">6.7 Negara tujuan: Teluk, Asia Timur, Asia Tenggara, pekerja rumah tangga</h3>
   <p class="url-line"><span class="url">/gcc/ · /east-asia/ · /southeast-asia/ · /domestic-workers/</span></p>
   <div class="withshot">
     <div>
@@ -289,10 +297,10 @@ table.form td{height:2.2rem} table.form tr.tall td{height:7rem}
 </section>
 
 <section class="pg">
-  <h3 class="tool">6.7 Putusan Pengadilan <span class="url">/court-decisions/</span></h3>
+  <h3 class="tool">6.8 Putusan Pengadilan <span class="url">/court-decisions/</span></h3>
   <div class="withshot">
     <div>
-      <p>Kumpulan lebih dari 5.800 putusan pengadilan tentang pekerja migran dari lebih dari 110 negara. Jumlahnya terus bertambah; angka terbaru tertera di beranda.</p>
+      <p>Kumpulan lebih dari 12.000 putusan pengadilan tentang pekerja migran dari lebih dari 120 negara. Jumlahnya terus bertambah; angka terbaru tertera di beranda.</p>
       <ol class="steps">
         <li>Pakai tampilan <span class="ui">Menurut situasi</span>, lalu pilih situasi yang paling mirip, misalnya <span class="ui">Upah tidak dibayar</span>, <span class="ui">Paspor ditahan majikan</span> atau <span class="ui">Tidak bisa pindah majikan</span>.</li>
         <li>Pilih <span class="ui">Negara tujuan</span> untuk menyaring menurut negara.</li>
@@ -309,7 +317,7 @@ table.form td{height:2.2rem} table.form tr.tall td{height:7rem}
 </section>
 
 <section class="pg">
-  <h3 class="tool">6.8 Apakah ini perdagangan orang? <span class="url">/legal-clinic/trafficking-check/</span></h3>
+  <h3 class="tool">6.9 Apakah ini perdagangan orang? <span class="url">/legal-clinic/trafficking-check/</span></h3>
   <div class="withshot">
     <div>
       <p>Pemeriksaan rahasia dengan paling banyak 13 pertanyaan singkat (sekitar 5 menit). Di akhir, orang tersebut mendapat lembar hasil yang menjelaskan apakah keadaannya <i>mungkin</i> merupakan perdagangan orang atau kerja paksa, hukum mana yang berlaku di Indonesia dan di negara tujuan, dan putusan yang serupa.</p>
@@ -321,34 +329,71 @@ table.form td{height:2.2rem} table.form tr.tall td{height:7rem}
     </div>
     <figure class="shot"><img loading="lazy" src="/field-guide/assets/id-tc.jpg" alt="Halaman awal cek mandiri perdagangan orang"><figcaption>Jawaban tetap di ponsel dan hilang saat halaman ditutup.</figcaption></figure>
   </div>
-  <p>Jawaban tidak disimpan atau dikirim ke mana pun. Tombol <span class="ui">Tinggalkan halaman ini</span> menutup halaman dengan cepat jika ada orang lain yang datang. Hasilnya <b>bukan</b> keputusan hukum; hasil tersebut menunjukkan apa yang dicari hukum, agar orang tersebut bisa berbicara dengan pengacara atau pendamping hukum.</p>
+  <p><b>Bantuan dulu.</b> Kotak <span class="ui">Dalam bahaya sekarang?</span> di bagian atas memiliki tombol untuk menelepon <b>SAPA 129</b>, layanan pemerintah bagi perempuan dan anak yang mengalami kekerasan atau perdagangan orang. Jika jawaban menunjukkan bahaya (kekerasan, ancaman, dikurung, korbannya anak, atau tanda perdagangan orang), lembar hasil dibuka dengan bagian <span class="ui">Bantuan dulu</span>: nomor telepon di negara tersebut dari direktori bantuan hukum, KBRI, dan SAPA 129.</p>
+  <p><b>Gaji yang tidak dibayar saja</b> tidak dihitung sebagai kerja paksa dalam cek mandiri ini. Gaji itu baru dihitung jika ada tanda paksaan lain, misalnya ancaman, atau jika orang tersebut tidak dapat berhenti tanpa kehilangan banyak hal.</p>
+  <p>Cek mandiri ini mengikuti KUHP baru yang berlaku sejak 2 Januari 2026 (lihat 6.14). Jawaban tidak disimpan atau dikirim ke mana pun. Tombol <span class="ui">Tinggalkan halaman ini</span> menutup halaman dengan cepat jika ada orang lain yang datang. Hasilnya <b>bukan</b> keputusan hukum; hasil tersebut menunjukkan apa yang dicari hukum, agar orang tersebut bisa berbicara dengan pengacara atau pendamping hukum.</p>
 </section>
 
 <section class="pg">
-  <h3 class="tool">6.9 Klinik Hukum <span class="url">/legal-clinic/</span></h3>
+  <h3 class="tool">6.10 Klinik Hukum <span class="url">/legal-clinic/</span></h3>
   <div class="withshot">
     <div>
       <p>Klinik membantu orang menyusun <b>pengaduan hak</b> (<i>rights communication</i>) kepada badan hak asasi manusia internasional, misalnya komite PBB, ketika jalur di dalam negeri tidak berhasil. Formulirnya dibuat untuk orang yang tidak terbiasa membaca: satu pertanyaan per layar, gambar besar, pertanyaan bisa dibacakan (<span class="ui">Mode mudah</span>), dan jawaban bisa direkam sebagai pesan suara.</p>
       <ol class="steps">
         <li>Ketuk tahap yang sesuai (1 sampai 5).</li>
-        <li>Jawab pertanyaannya bersama orang tersebut, dengan kata-katanya sendiri.</li>
-        <li>Kirim hanya jika orang tersebut setuju. Petugas Klinik IMR akan membacanya lalu menghubunginya. Tidak ada yang diajukan tanpa persetujuannya.</li>
+        <li>Jawab delapan pertanyaan singkat bersama orang tersebut.</li>
+        <li>Baca halaman hasilnya bersama dia (lihat di bawah).</li>
+        <li>Kirim kasusnya hanya jika orang tersebut setuju. Tidak ada yang diajukan ke mana pun tanpa persetujuannya.</li>
       </ol>
     </div>
     <figure class="shot"><img loading="lazy" src="/field-guide/assets/id-cl.jpg" alt="Lima tahap di halaman Klinik Hukum"><figcaption>Mulai dari tahap migrasi orang tersebut.</figcaption></figure>
   </div>
   <p><b>Harapan yang wajar.</b> Komite PBB sering memerlukan tiga sampai lima tahun untuk memutus sebuah kasus. Klinik bukan jalan pintas untuk menagih gaji; Klinik merupakan jalan ketika jalur lain buntu. Untuk menagih gaji, mulailah dari bantuan hukum, KBRI atau KJRI, dan kementerian ketenagakerjaan setempat.</p>
-  <p><b>Tanya IMR.</b> Di halaman Klinik ada kotak <span class="ui">Tanyakan hak anda</span>. Jawabannya dibuat otomatis dari basis data kami dengan tautan ke sumbernya, bukan ditulis oleh seorang petugas. Gunakan untuk mencari arah, lalu periksa sumbernya.</p>
 </section>
 
 <section class="pg">
-  <h3 class="tool">6.10 Standar internasional <span class="url">/international-standards/</span></h3>
+  <h3 class="tool">Halaman hasil</h3>
+  <p>Setelah pertanyaan selesai, halaman menunjukkan <b>ke mana kasus dapat dibawa</b> (badan internasional mana yang dapat menerimanya, dan alasannya), ditambah dua bagian baru.</p>
+  <p><b><span class="ui">Hukum yang berlaku untuk kasus anda</span></b>, dalam bahasa sederhana, untuk negara dan masalah yang dipilih:</p>
+  <ul>
+    <li><b>Tiga gagasan yang menentukan sebagian besar kasus</b>: negara mana yang bertanggung jawab (badan PBB memeriksa apa yang dilakukan atau dilalaikan pemerintah, bukan majikan); tempuh dulu upaya di dalam negeri (pengadilan, kantor ketenagakerjaan, polisi); dan batas waktu, yang dihitung sejak putusan terakhir di dalam negeri.</li>
+    <li><b>Janji yang telah dibuat negara itu</b>: perjanjian internasional yang diikutinya, masing-masing dengan satu baris tentang artinya.</li>
+    <li><b>Apa kata aturan negara itu sendiri</b>, dengan sumber hukumnya, dan ke mana dapat mengadu di negara tersebut.</li>
+    <li><b>Undang-undangnya</b> dalam koleksi kami, dan <b>putusan pengadilan yang mirip</b> beserta ringkasan singkatnya.</li>
+  </ul>
+  <p>Tekan <span class="ui">Cetak atau simpan halaman ini</span> untuk menyimpannya, atau untuk dibawa ke pengacara.</p>
+  <p><b><span class="ui">Dua cara mengirim kasus anda</span></b>:</p>
+  <ul>
+    <li><b><span class="ui">Cara sederhana</span></b> (sekitar 5 menit): nama, kontak jika orang tersebut mau, dan ceritanya <b>dengan suara</b> atau tulisan. Jika anda mengisinya untuk orang lain, pilih <span class="ui">Bukan, saya membantunya (keluarga, teman, pendamping lapangan)</span>. Jika tidak ada sinyal, ponsel menyimpannya dan mengirimnya nanti.</li>
+    <li><b><span class="ui">Tulis sendiri draf lengkapnya</span></b> (sekitar 30 menit): untuk pengacara atau organisasi yang ingin menyiapkan seluruh pengaduan. Drafnya dapat diunduh, atau dikirim ke IMR untuk diperiksa.</li>
+  </ul>
+  <div class="box warn"><p><b>Sampaikan dengan jujur kepada orang tersebut.</b> IMR adalah tim kecil. Kami membaca setiap kasus jika kami sempat, dan setiap kasus membantu kami memahami apa yang dihadapi pekerja. Namun, kami <b>tidak dapat menjanjikan akan membalas atau menyusun draf</b>. Cara sederhana bukan layanan darurat. Tetap urus kasusnya bersama bantuan hukum, KP2MI dan KBRI pada saat yang sama.</p></div>
+  <h3 class="tool">6.11 Tanya IMR <span class="url">/legal-clinic/</span></h3>
+  <p>Kotak di halaman Klinik Hukum, <span class="ui">Tanyakan hak anda</span>. Ketik pertanyaan dengan kata-kata sendiri, misalnya <i>gaji saya belum dibayar di Malaysia</i>. Jawabannya berisi apa yang ada di basis data kami untuk negara dan topik tersebut: apa kata hukum, undang-undang dan peraturan, putusan pengadilan, bantuan hukum gratis, dan langkah berikutnya, masing-masing dengan tautan ke sumbernya.</p>
+  <p class="small">Jawaban dibuat oleh program komputer yang mencocokkan pertanyaan dengan catatan kami. <b>Tidak ada orang yang memeriksanya</b>, sehingga jawaban dapat keliru atau kurang lengkap. Gunakan untuk mencari arah, lalu buka sumber resminya. Pertanyaannya sendiri tidak disimpan.</p>
+</section>
+
+<section class="pg">
+  <h3 class="tool">6.12 Standar internasional <span class="url">/international-standards/</span></h3>
   <p>Setiap putusan dan undang-undang di basis data kami diberi tanda standar internasional yang berkaitan, misalnya Konvensi ILO tentang Pekerja Rumah Tangga (K189), Konvensi Pekerja Migran PBB (1990), atau Kesepakatan Global untuk Migrasi (2018). Halaman ini berguna saat anda membantu menulis surat kepada instansi pemerintah atau ketika pengacara meminta rujukan standar internasional.</p>
   <p class="small">Tanda tersebut hanya berarti bahwa standar itu berkaitan dengan pokok perkaranya. Tanda tersebut tidak berarti bahwa negara yang bersangkutan terikat olehnya atau bahwa pengadilan mengutipnya.</p>
-  <h3 class="tool">6.11 Mendapatkan hak anda setelah pulang <span class="url">/legal-clinic/after-return.html</span></h3>
-  <p>Panduan untuk purna pekerja migran yang pulang dengan gaji belum dibayar, cedera, atau utang kepada agen. Isinya mencakup dokumen yang perlu dikumpulkan, cara melapor ke Kementerian Pelindungan Pekerja Migran Indonesia (KP2MI, dahulu BP2MI) dan Dinas Tenaga Kerja, tanggung jawab perusahaan penempatan menurut UU 18/2017, klaim BPJS Ketenagakerjaan, serta organisasi seperti SBMI dan Migrant CARE.</p>
-  <h3 class="tool">6.12 Bahan untuk dibagikan <span class="url">/materials/</span></h3>
+  <h3 class="tool">6.13 Mendapatkan hak anda setelah pulang <span class="url">/legal-clinic/after-return.html</span></h3>
+  <p>Panduan untuk purna pekerja migran yang pulang dengan gaji belum dibayar, cedera, atau utang kepada agen. Isinya mencakup dokumen yang perlu dikumpulkan, cara melapor ke Kementerian Pelindungan Pekerja Migran Indonesia (KP2MI, dahulu BP2MI) dan Dinas Tenaga Kerja, tanggung jawab perusahaan penempatan menurut UU 18/2017, klaim BPJS Ketenagakerjaan, serta organisasi seperti SBMI dan Migrant CARE. Aturan jaminan sosial bagi pekerja migran berubah pada November 2026 (lihat 6.14), jadi periksa aturan terbaru ke BPJS Ketenagakerjaan atau KP2MI sebelum mengajukan klaim.</p>
+  <h3 class="tool">Bahan untuk dibagikan <span class="url">/materials/</span></h3>
   <p>Selebaran IMR, lembar negara, dan buku saku ini dapat diunduh dan dicetak tanpa biaya.</p>
+</section>
+
+<section class="pg" id="perubahan">
+  <h3 class="tool">6.14 Hukum Indonesia yang berubah (2025 dan 2026)</h3>
+  <p>Beberapa aturan yang masih diingat orang sudah tidak berlaku. "Dicabut" berarti sebuah aturan dibatalkan dan tidak berlaku lagi. Periksa teks resminya sebelum menjelaskan.</p>
+  <dl class="gloss">
+    <dt>Biaya penempatan</dt><dd>Menurut undang-undang, pekerja tidak boleh dibebani biaya penempatan (Pasal 30 UU 18/2017). Aturan lama yang membebaskan biaya untuk 10 jabatan (Peraturan BP2MI 9/2020) dicabut oleh <b>Peraturan KP2MI 17/2025</b>, yang berlaku sejak 26 Agustus 2025. Kini biaya penempatan untuk semua jabatan pada dasarnya <b>ditanggung pemberi kerja</b>, dengan beberapa pengecualian yang disebutkan dalam peraturan itu. Minta rincian biaya tertulis dan kuitansi; jika diminta membayar, tanyakan dulu ke KP2MI.</dd>
+    <dt>Orientasi Pra Pemberangkatan (OPP)</dt><dd>Wajib diikuti sebelum berangkat (PP 59/2021). Pekerja tidak boleh dimintai biaya untuk OPP.</dd>
+    <dt>Pekerja rumah tangga ke Timur Tengah</dt><dd>Penempatan pekerja rumah tangga pada majikan perseorangan di 19 negara Timur Tengah dihentikan sejak 2015 (Keputusan Menteri Ketenagakerjaan 260/2015, masih berlaku). Jalur uji coba ke Arab Saudi dicabut pada Januari 2026 (Keputusan Menteri 8/2026). Tawaran kerja rumah tangga ke sana berisiko tinggi; tanyakan ke KP2MI.</dd>
+    <dt>Pekerja rumah tangga di Indonesia</dt><dd><b>UU 2/2026 tentang Pelindungan Pekerja Rumah Tangga</b> (UU PPRT) berlaku sejak 30 April 2026.</dd>
+    <dt>Perdagangan orang</dt><dd>Sejak 2 Januari 2026, tindak pidana pokok perdagangan orang diatur dalam Kitab Undang-Undang Hukum Pidana (KUHP) baru (<b>UU 1/2023</b>), <b>Pasal 455</b>. Pasal ini menggantikan Pasal 2 UU 21/2007. Ancaman pidananya paling lama 15 tahun penjara atau denda paling banyak Rp 5 miliar (sebagaimana diubah oleh UU 1/2026). UU 1/2026 juga menghapus ancaman pidana minimum khusus dalam undang-undang di luar KUHP, dengan beberapa pengecualian. Bagian lain UU 21/2007 tetap berlaku, misalnya hak korban atas restitusi (ganti rugi dari pelaku yang diperintahkan pengadilan).</dd>
+    <dt>Jaminan sosial (BPJS)</dt><dd>Permenaker 4/2023 tentang jaminan sosial pekerja migran dicabut oleh Permenaker 17/2026 (berlaku 17 November 2026). Kini aturannya ada dalam Peraturan KP2MI 9/2026.</dd>
+  </dl>
 </section>
 
 <section class="pg" id="contoh">
@@ -359,7 +404,7 @@ table.form td{height:2.2rem} table.form tr.tall td{height:7rem}
     <h3><span class="cn">A</span> Bekerja di Malaysia, gaji tidak dibayar berbulan-bulan</h3>
     <p class="who">Ibu Ani datang ke rumah anda. Adiknya bekerja sebagai pekerja rumah tangga di Selangor. Sudah delapan bulan gajinya tidak dibayar, dan majikan berkata bahwa izin kerjanya bermasalah.</p>
     <ol class="steps">
-      <li><b>Keselamatan.</b> Tanyakan apakah adiknya aman, bisa keluar rumah, dan memegang paspornya sendiri. Jika tidak, buka cek perdagangan orang (6.8) bersama Ibu Ani.</li>
+      <li><b>Keselamatan.</b> Tanyakan apakah adiknya aman, bisa keluar rumah, dan memegang paspornya sendiri. Jika tidak, buka cek perdagangan orang (6.9) bersama Ibu Ani.</li>
       <li><b>Bantuan di Malaysia.</b> Buka <span class="url">/legal-help/</span> dan pilih <span class="ui">Malaysia</span>. Di sana tercantum Tenaganita, organisasi yang membantu pekerja rumah tangga dengan pengaduan dan rujukan hukum. Pilih juga <span class="ui">Lintas negara</span> untuk entri KBRI dan KJRI; nomor darurat setiap perwakilan ada di aplikasi Safe Travel dari Kementerian Luar Negeri. Bantu Ibu Ani mengirim nomor-nomor tersebut kepada adiknya.</li>
       <li><b>Hukumnya.</b> Buka <span class="url">/southeast-asia/</span> dan cari baris <i>Malaysia · pekerja rumah tangga migran</i>. Bacakan kotak <span class="ui">Dalam bahasa sederhana</span>.</li>
       <li><b>Putusan serupa.</b> Buka <span class="url">/court-decisions/</span>, pilih <span class="ui">Upah tidak dibayar</span> dan negara Malaysia. Putusan <i>Fice Fransina Nenobais v. Lee Hee Chooi</i> (Pengadilan Banding Malaysia, 2022) menyatakan bahwa izin kerja merupakan kewajiban majikan, sehingga majikan tidak bisa memakai alasan izin untuk menolak membayar gaji. Jelaskan bahwa putusan ini memberi harapan, tetapi tidak menjamin hasil yang sama.</li>
@@ -375,7 +420,8 @@ table.form td{height:2.2rem} table.form tr.tall td{height:7rem}
     <p class="who">Pak Dedi bercerita bahwa istrinya bekerja sebagai pekerja rumah tangga di Arab Saudi. Sudah tiga minggu ponselnya tidak aktif. Terakhir kali ia berkata bahwa paspornya dipegang majikan.</p>
     <ol class="steps">
       <li><b>Kedutaan lebih dahulu.</b> Bantu Pak Dedi menghubungi KBRI Riyadh atau KJRI Jeddah. Nomornya ada di aplikasi Safe Travel dari Kementerian Luar Negeri (di <span class="url">/legal-help/</span>, pilih <span class="ui">Lintas negara</span>). Siapkan nama lengkap, nomor paspor, alamat majikan dan nama agen jika ada.</li>
-      <li><b>Perusahaan penempatan.</b> Jika istrinya berangkat melalui P3MI, perusahaan tersebut ikut bertanggung jawab. Catat nama perusahaannya. Laporkan juga ke KP2MI atau kantornya di provinsi.</li>
+      <li><b>Perusahaan penempatan.</b> Jika istrinya berangkat melalui P3MI, perusahaan tersebut ikut bertanggung jawab. Catat nama perusahaannya. Laporkan juga ke KP2MI: call center 0800 1000 (gratis, dari dalam Indonesia) atau WhatsApp 0811 8080 141.</li>
+      <li><b>Bagaimana ia berangkat?</b> Penempatan pekerja rumah tangga pada majikan perseorangan di Arab Saudi dihentikan sejak 2015, dan jalur uji cobanya dicabut pada Januari 2026 (lihat 6.14). Jika ia berangkat di luar jalur resmi, haknya tetap ada, tetapi risikonya lebih besar. Sampaikan kepada KP2MI dan KBRI bagaimana ia berangkat.</li>
       <li><b>Jalur di Arab Saudi.</b> Buka <span class="url">/gcc/mechanisms/</span>. Di sana tertulis bahwa pengaduan dimulai di Kementerian Sumber Daya Manusia dan Pembangunan Sosial, dan bahwa pekerja rumah tangga juga memakai Musaned (layanan daring resmi pemerintah Arab Saudi untuk perekrutan dan kontrak pekerja rumah tangga). Di <span class="url">/legal-help/</span>, pilihan <span class="ui">Arab Saudi</span> mencantumkan saluran pengaduan kementerian tersebut (19911). Langkah ini biasanya dilakukan oleh pekerja sendiri, KBRI atau pendamping di sana, bukan oleh keluarga.</li>
       <li><b>Cek perdagangan orang.</b> Penahanan paspor dan putusnya komunikasi bisa menjadi tanda. Kerjakan cek mandiri bersama Pak Dedi, dengan menjawab untuk istrinya.</li>
       <li><b>Yang tidak dilakukan.</b> Jangan menghubungi majikan sendiri dan jangan mengunggah cerita ini ke media sosial. Tindakan tersebut bisa membahayakan istrinya.</li>
@@ -389,7 +435,7 @@ table.form td{height:2.2rem} table.form tr.tall td{height:7rem}
     <p class="who">Rina, 22 tahun, akan berangkat ke Taiwan untuk merawat orang lanjut usia di sebuah rumah tangga. Seorang sponsor di desa memintanya membayar Rp 35 juta dan menyerahkan ijazah sebagai jaminan.</p>
     <ol class="steps">
       <li><b>Daftar periksa hak.</b> Buka <span class="url">/rights-checklist/</span>, pilih <span class="ui">Taiwan</span>, lalu kirim lembarnya kepada Rina lewat WhatsApp.</li>
-      <li><b>Hukum Indonesia.</b> Buka <span class="url">/laws/</span> dan pilih <span class="ui">Indonesia</span>. Cari UU 18/2017 tentang Pelindungan Pekerja Migran Indonesia (di daftar tertulis dalam bahasa Inggris: <i>Law No. 18 of 2017 on the Protection of Indonesian Migrant Workers</i>) dan bacakan ringkasannya. Undang-undang ini mengatur biaya penempatan dan tanggung jawab perusahaan penempatan. Periksa bunyi pasalnya di teks resmi melalui tautan sumbernya.</li>
+      <li><b>Hukum Indonesia.</b> Buka <span class="url">/laws/</span> dan pilih <span class="ui">Indonesia</span>. Cari UU 18/2017 tentang Pelindungan Pekerja Migran Indonesia (di daftar tertulis dalam bahasa Inggris: <i>Law No. 18 of 2017 on the Protection of Indonesian Migrant Workers</i>) Menurut Pasal 30, pekerja tidak boleh dibebani biaya penempatan. Sejak 26 Agustus 2025 biaya itu ditanggung pemberi kerja, dengan beberapa pengecualian (Peraturan KP2MI 17/2025; lihat 6.14). Permintaan Rp 35 juta dan ijazah adalah tanda bahaya. Periksa bunyi pasalnya di teks resmi melalui tautan sumbernya.</li>
       <li><b>Aturan di Taiwan.</b> Pekerja perawat di rumah tangga termasuk pekerja rumah tangga. Buka <span class="url">/domestic-workers/</span> dan lihat baris Taiwan, misalnya apakah undang-undang ketenagakerjaan berlaku dan apakah pekerja boleh pindah majikan. Di Taiwan, pekerja asing juga bisa mendapat konsultasi dan mediasi gratis di pusat layanan konsultasi pekerja asing pada dinas tenaga kerja setempat (tercantum di <span class="url">/legal-help/</span>).</li>
       <li><b>Agennya resmi atau tidak?</b> Sarankan Rina menanyakan ke Dinas Tenaga Kerja kabupaten atau KP2MI apakah perusahaan tersebut terdaftar. Sponsor perorangan di desa bukan perusahaan penempatan resmi.</li>
       <li><b>Putusan.</b> Di <span class="url">/court-decisions/</span>, situasi <span class="ui">Perekrutan dan agen</span> berisi putusan tentang biaya dan agen yang ilegal.</li>
@@ -405,7 +451,7 @@ table.form td{height:2.2rem} table.form tr.tall td{height:7rem}
     <ol class="steps">
       <li><b>Panduan setelah pulang.</b> Buka <span class="url">/legal-clinic/after-return.html</span> dan baca langkah-langkahnya bersama Sari.</li>
       <li><b>Kumpulkan dokumen</b>: kontrak, slip gaji atau catatan transfer, surat pemutusan kontrak, paspor, dan pesan dengan majikan atau agen.</li>
-      <li><b>Lapor</b> ke KP2MI atau kantornya di provinsi, serta ke perusahaan penempatan yang memberangkatkannya.</li>
+      <li><b>Lapor</b> ke KP2MI (call center 0800 1000, atau WhatsApp 0811 8080 141) atau kantornya di provinsi, serta ke perusahaan penempatan yang memberangkatkannya.</li>
       <li><b>Hong Kong.</b> Buka <span class="url">/east-asia/mechanisms/</span> untuk melihat jalur pengaduan di Hong Kong. Banyak tuntutan lebih mudah diurus selagi masih berada di sana; jika sudah pulang, organisasi di Hong Kong yang tercantum di <span class="url">/legal-help/</span> mungkin masih bisa membantu.</li>
       <li><b>Waktu itu penting.</b> Tuntutan gaji biasanya memiliki batas waktu. Rujuklah segera ke LBH atau organisasi bantuan hukum, jangan menunggu.</li>
     </ol>
@@ -415,7 +461,7 @@ table.form td{height:2.2rem} table.form tr.tall td{height:7rem}
     <p class="who">Ibu Yati menerima pesan suara dari anaknya, awak kapal ikan jarak jauh berbendera Taiwan. Ia berkata tidak boleh turun kapal, sering dipukul, dan gajinya dipotong untuk "utang".</p>
     <ol class="steps">
       <li><b>Bahaya.</b> Ini bisa menjadi keadaan darurat. Bantu Ibu Yati melapor ke KBRI atau KJRI terkait dan ke polisi (lihat bagian 8). Simpan pesan suaranya.</li>
-      <li><b>Cek perdagangan orang</b> bersama Ibu Yati, dengan menjawab untuk anaknya. Cetak lembar hasilnya.</li>
+      <li><b>Cek perdagangan orang</b> bersama Ibu Yati, dengan menjawab untuk anaknya. Karena jawabannya menunjukkan bahaya, hasilnya dibuka dengan <span class="ui">Bantuan dulu</span>. Cetak lembar hasilnya.</li>
       <li><b>Hukumnya.</b> Di <span class="url">/east-asia/</span>, baris <i>Taiwan · awak kapal ikan jarak jauh</i> menunjukkan bahwa undang-undang ketenagakerjaan Taiwan tidak berlaku bagi kelompok ini; mereka diatur dengan aturan tersendiri.</li>
       <li><b>Rujuk</b> ke LBH, SBMI, atau organisasi pendamping nelayan. Catat nama kapal, nama agen dan pelabuhan terakhir. Jika kapal bersandar di Taiwan, anaknya bisa mendatangi dinas tenaga kerja setempat atau organisasi pendamping nelayan di sana.</li>
     </ol>
@@ -429,9 +475,11 @@ table.form td{height:2.2rem} table.form tr.tall td{height:7rem}
     <h3>Keadaan darurat: hubungi sekarang</h3>
     <p>Seseorang terluka, dikurung, diancam, hilang, atau sedang dibawa pergi.</p>
     <ul>
-      <li>Di Indonesia: <b>polisi, 110</b>.</li>
+      <li>Di Indonesia: <b>polisi, 110</b> (gratis, 24 jam).</li>
+      <li>Kekerasan terhadap perempuan atau anak, atau perdagangan orang: <b>SAPA 129</b> (Kementerian Pemberdayaan Perempuan dan Perlindungan Anak): telepon 129 atau WhatsApp 08-111-129-129.</li>
       <li>Di luar negeri: <b>KBRI atau KJRI terdekat</b> (nomor tersedia di <span class="url">/legal-help/</span> dan di aplikasi Safe Travel dari Kementerian Luar Negeri), serta polisi setempat.</li>
     </ul>
+    <p>Untuk masalah dengan perusahaan penempatan atau pekerja di luar negeri: <b>KP2MI</b>, call center 0800 1000 (gratis, dari dalam Indonesia), +62 21 2924 4800 (dari luar negeri), WhatsApp 0811 8080 141.</p>
     <p>IMR tidak memiliki layanan darurat. Jangan menunggu balasan dari kami.</p>
   </div>
   <h3>Rujuk kepada pengacara atau LBH jika:</h3>
@@ -494,12 +542,12 @@ table.form td{height:2.2rem} table.form tr.tall td{height:7rem}
   <div class="cv-top"><svg class="boat" width="42" height="42" viewBox="0 0 64 64" aria-hidden="true"><clipPath id="boatr"><rect width="64" height="64" rx="14"/></clipPath><g clip-path="url(#boatr)"><rect width="64" height="64" fill="#F2EADB"/><path d="M10 41 Q32 50 54 41 L51 46 Q32 54 13 46 Z" fill="#2E2116"/><path d="M30 40 L24 12 L39 37 Z" fill="#2E2116"/><path d="M34 40 L42 18 L47 38 Z" fill="#2E2116"/><path d="M7 49 H57" stroke="#2E2116" stroke-width="1.6"/><path d="M4 56 Q12 52 20 56 T36 56 T52 56 T68 56" stroke="#1E6B4A" stroke-width="2.2" fill="none"/></g></svg><span class="cv-org">Institute for Migrant Rights</span></div>
   <h2>Hubungi kami</h2>
   <p>Email: <b>secretariat@theimr.org</b><br>Jl. Amalia Rubini 35, Sayang, Kec. Cianjur, Kabupaten Cianjur, Jawa Barat 43213<br>Lantai 8, No. 105, Sec. 2, Roosevelt Rd., Da'an Dist., Taipei 106, Taiwan</p>
-  <p class="small">Telepon kantor bukan layanan darurat dan tidak dijawab 24 jam.</p>
+  <p class="small">IMR tidak memiliki saluran telepon atau layanan darurat. Silakan menulis lewat email.</p>
   <h3>Mengapa buku ini ada</h3>
   <p>Sejak 2007 kami mengumpulkan putusan pengadilan dan undang-undang tentang pekerja migran, lalu membagikannya secara terbuka agar setiap orang dapat memakai hukum untuk dirinya sendiri. Buku ini membawa basis data tersebut ke desa, ke tangan orang-orang yang paling membutuhkannya.</p>
   <h3>Hak cipta dan kutipan</h3>
-  <p class="small">Bebas disalin, dicetak dan dibagikan dengan lisensi CC BY 4.0. Kutip sebagai: Institute for Migrant Rights (2026). <i>Buku Saku Pendamping Lapangan: Membantu pekerja migran dan keluarganya dengan basis data IMR</i>, versi 1.0. theimr.org/materials/</p>
-  <p class="small">Angka dalam buku ini dihitung pada Desember 2026. Isi situs terus bertambah; angka terbaru tertera di theimr.org. Untuk mengusulkan koreksi, tulis ke secretariat@theimr.org.</p>
+  <p class="small">Bebas disalin, dicetak dan dibagikan dengan lisensi CC BY 4.0. Kutip sebagai: Institute for Migrant Rights (2026). <i>Buku Saku Pendamping Lapangan: Membantu pekerja migran dan keluarganya dengan basis data IMR</i>, versi 1.1. theimr.org/field-guide/id/</p>
+  <p class="small"><b>Versi 1.1</b> (15 Desember 2026) menambahkan alat-alat baru di situs dan perubahan terbaru hukum Indonesia (bagian 6.14). Angka dalam buku ini dihitung pada 15 Desember 2026. Isi situs terus bertambah; angka terbaru tertera di theimr.org. Untuk mengusulkan koreksi, tulis ke secretariat@theimr.org.</p>
   <p class="small">Gambar sampul: relief kapal di Borobudur, abad ke-9. Cetakan, 1899 · Rijksmuseum, CC0.</p>
   <p class="eng">Baca di ponsel: theimr.org/field-guide/id/ · English version: theimr.org/field-guide/</p>
 </section>

@@ -142,10 +142,10 @@ def world_svg():
 # ---------- pages ---------------------------------------------------------------------------------------------
 NOTE_SUM = ('<p class="ft-flag">' + T('The plain summaries are written in simple Indonesian with the help of AI from the notes in the '
             'database, not from a fresh reading of the legal text. They are not legal advice. Read the official text, and ask for free '
-            'legal help with your own problem.', 'Ringkasan dalam bahasa sederhana ini kami tulis dengan bantuan AI dari catatan di basis data, '
+            'legal assistance with your own problem.', 'Ringkasan dalam bahasa sederhana ini kami tulis dengan bantuan AI dari catatan di basis data, '
             'bukan dari membaca ulang teks hukumnya. Ringkasan ini bukan nasihat hukum. Bacalah teks resminya, dan mintalah bantuan '
             'hukum gratis untuk masalah anda.') + ' <a href="/ai-use/">' + T('How we use AI', 'Cara kami memakai AI') + '</a> · '
-            '<a href="/legal-help/">' + T('Find free legal help', 'Cari bantuan hukum gratis') + '</a></p>')
+            '<a href="/legal-help/">' + T('Find free legal assistance', 'Cari bantuan hukum gratis') + '</a></p>')
 
 
 def build():
@@ -214,7 +214,7 @@ def build():
                'yang dapat anda bantu.', 'p') +
              '<p><a class="ft-btn" href="mailto:secretariat@theimr.org?subject=Help%20with%20data%20coverage">secretariat@theimr.org</a></p></div>'
              '<p class="ft-note">' + T('The seven kinds: national laws listed; coded legal features; bilateral and regional agreements; '
-                                       'treaty status (ILO and UN); court decisions; dated law changes; checked free legal help. A count says '
+                                       'treaty status (ILO and UN); court decisions; dated law changes; checked free legal assistance. A count says '
                                        'that something is recorded, not that it is complete or checked; the panel shows how many entries an '
                                        'editor has checked.',
                                        'Tujuh jenis data tersebut adalah undang-undang nasional, fitur hukum yang dikodekan, perjanjian '

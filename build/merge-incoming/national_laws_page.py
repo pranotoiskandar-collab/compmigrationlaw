@@ -30,11 +30,23 @@ NAMES = {"ZA": "South Africa", "KE": "Kenya", "UG": "Uganda", "GH": "Ghana", "NG
          "SV": "El Salvador", "NI": "Nicaragua", "CR": "Costa Rica", "PA": "Panama", "DO": "Dominican Republic", "HT": "Haiti",
          "JM": "Jamaica", "TT": "Trinidad and Tobago", "BZ": "Belize", "GY": "Guyana", "CU": "Cuba",
          # South Asia, 2026-12-04
-         "BT": "Bhutan", "MV": "Maldives"}
+         "BT": "Bhutan", "MV": "Maldives", "AF": "Afghanistan",
+         # Middle East, 2026-12-13
+         "PS": "Palestine", "SY": "Syria", "YE": "Yemen",
+         # Africa: countries listed earlier without a name, and the ILO NATLEX round of 2026-12-15
+         "BW": "Botswana", "ET": "Ethiopia", "LR": "Liberia", "ML": "Mali", "MU": "Mauritius", "RW": "Rwanda",
+         "SC": "Seychelles", "SL": "Sierra Leone", "SN": "Senegal", "CI": "Côte d'Ivoire", "BJ": "Benin",
+         "BF": "Burkina Faso", "CM": "Cameroon", "NE": "Niger", "TG": "Togo", "GA": "Gabon", "CG": "Republic of the Congo",
+         "CD": "Democratic Republic of the Congo", "MG": "Madagascar", "TD": "Chad", "GN": "Guinea", "MR": "Mauritania",
+         "DJ": "Djibouti", "BI": "Burundi", "KM": "Comoros", "MZ": "Mozambique", "AO": "Angola", "CV": "Cabo Verde",
+         "ER": "Eritrea", "SO": "Somalia", "SS": "South Sudan", "SD": "Sudan", "GM": "Gambia",
+         # Background comparator only (oto 2026-12-16): not a focus country
+         "US": "United States"}
 REG = OrderedDict([("africa", ("Africa", "Afrika")), ("mideast", ("Middle East and North Africa (outside the Gulf States)", "Timur Tengah dan Afrika Utara (di luar Negara-Negara Teluk)")),
                    ("asia", ("Asia (outside the East Asia and Southeast Asia pages)", "Asia (di luar halaman Asia Timur dan Asia Tenggara)")),
                    ("pacific", ("Pacific, with Australia and New Zealand", "Pasifik, dengan Australia dan Selandia Baru")),
-                   ("americas", ("Americas (outside the United States)", "Amerika (di luar Amerika Serikat)"))])
+                   ("americas", ("Americas (outside the United States)", "Amerika (di luar Amerika Serikat)")),
+                   ("comparator", ("United States: background comparator only, not a focus country", "Amerika Serikat: hanya pembanding latar, bukan negara fokus"))])
 # The regions this page covers, as they appear in its description, the Atlas link and the databases card.
 REGIONS = "Africa, the Middle East, other parts of Asia, the Pacific and the Americas"
 REGIONS_ID = "Afrika, Timur Tengah, bagian lain Asia, Pasifik, dan Amerika"
@@ -52,7 +64,7 @@ ID = {
     "Law or policy": "Peraturan atau kebijakan", "Year": "Tahun", "Type": "Jenis", "Subject": "Pokok", "Source": "Sumber",
     "Unverified": "Belum diverifikasi", "Download the table (CSV)": "Unduh tabel (CSV)", "Codebook (CSV)": "Buku kode (CSV)",
     "How to read this table": "Cara membaca tabel ini", "Jump to": "Langsung ke",
-    "Find free legal help": "Cari bantuan hukum gratis", "How we use AI": "Cara kami memakai AI",
+    "Find free legal assistance": "Cari bantuan hukum gratis", "How we use AI": "Cara kami memakai AI",
     "Court decisions from these countries": "Putusan pengadilan dari negara-negara ini",
     "This page is for research and advocacy. It is not legal advice.": "Halaman ini disusun untuk penelitian dan advokasi, dan bukan merupakan nasihat hukum.",
 }
@@ -80,7 +92,8 @@ if 'href="/court-decisions/highlights/"' not in HEAD:
 title = "National laws: other regions"
 n_c = len({r["s"] for r in R})
 desc = (f"{len(R)} national migration, labour and trafficking laws from {n_c} states in Africa, the Middle East outside the Gulf, "
-        "other parts of Asia, the Pacific and the Americas (outside the United States), each with a link to its source. Gathered with AI help from official portals; not yet read by a person.")
+        "other parts of Asia, the Pacific and the Americas (outside the United States), with a few US federal laws as background comparators, "
+        "each with a link to its source. Gathered with AI help from official portals; not yet read by a person.")
 h = re.sub(r"<title>.*?</title>", f"<title>{E(title)} · Institute for Migrant Rights</title>", HEAD, count=1, flags=re.S)
 h = re.sub(r'<meta name="description" content="[^"]*">', f'<meta name="description" content="{E(desc)}">', h, count=1)
 h = re.sub(r'<link rel="canonical" href="[^"]*">', f'<link rel="canonical" href="https://theimr.org{PATH}">', h, count=1)
@@ -151,7 +164,7 @@ for k, (en, _) in REG.items():
         body.append(table(by[k][c]))
 body.append("</div>")
 body.append('<p class="g-note">This page is for research and advocacy. It is not legal advice.</p>')
-body.append('<p><a href="/legal-help/">Find free legal help</a> · <a href="/court-decisions/all/">Court decisions from these countries</a> · '
+body.append('<p><a href="/legal-help/">Find free legal assistance</a> · <a href="/court-decisions/all/">Court decisions from these countries</a> · '
             '<a href="/ai-use/">How we use AI</a></p>')
 main = '<main class="nl-main" id="national-laws"><div class="g-wrap">' + "\n".join(body) + "</div></main>"
 out = os.path.join(SITE, PATH.strip("/"), "index.html")

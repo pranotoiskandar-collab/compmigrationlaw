@@ -133,15 +133,15 @@ EA_ID = {
 ORIGIN = {
     "ocon": ("Tanda tangani perjanjian kerja sebelum berangkat, di depan petugas. Baca isinya dan minta salinannya.",
              "Sign the employment contract before you leave, in front of an official. Read it and ask for a copy."),
-    "ofee": ("Untuk 10 jabatan, termasuk pekerja rumah tangga, anda tidak boleh dibebani biaya penempatan. Tanyakan apakah pekerjaan anda termasuk.",
-             "For 10 occupations, including domestic work, you must not be charged placement costs. Ask whether your job is one of them."),
-    "pdo": ("Ikuti Orientasi Pra Pemberangkatan (OPP). Ini wajib dan gratis.", "Attend the pre-departure orientation. It is compulsory and free."),
+    "ofee": ("Menurut undang-undang, anda tidak boleh dibebani biaya penempatan. Sejak Agustus 2025 biaya itu pada dasarnya ditanggung pemberi kerja, dengan beberapa pengecualian. Minta rincian biaya tertulis dan kuitansi. Jika diminta membayar, tanyakan dulu ke KP2MI.",
+             "By law you must not be charged placement costs. Since August 2025 these costs are in principle paid by the employer, with some exceptions. Ask for the costs in writing and a receipt for every payment. If you are asked to pay, check with KP2MI first."),
+    "pdo": ("Ikuti Orientasi Pra Pemberangkatan (OPP). Ini wajib, dan anda tidak boleh dimintai biaya untuk OPP.", "Attend the pre-departure orientation (OPP). It is compulsory, and you must not be charged for it."),
     "wel": ("Pastikan anda terdaftar di BPJS Ketenagakerjaan sebelum berangkat, dan simpan nomor kartunya.",
             "Make sure you are registered with BPJS Ketenagakerjaan before you leave, and keep the card number."),
     "att": ("Catat alamat KBRI atau KJRI di negara tujuan. Nomor resminya ada di aplikasi Safe Travel Kementerian Luar Negeri.",
             "Write down the address of the Indonesian embassy or consulate. Its official numbers are in the Foreign Ministry's Safe Travel app."),
-    "exit": ("Penempatan PRT pada majikan perseorangan di 19 negara Timur Tengah dihentikan sejak 2015, kecuali jalur resmi uji coba ke Arab Saudi. Tawaran di luar jalur resmi berisiko tinggi.",
-             "Placement of domestic workers with private employers in 19 Middle East countries has been suspended since 2015, except a pilot official channel to Saudi Arabia. Offers outside official channels are high-risk."),
+    "exit": ("Penempatan PRT pada majikan perseorangan di 19 negara Timur Tengah dihentikan sejak 2015. Jalur uji coba ke Arab Saudi dicabut pada Januari 2026. Sebelum menerima tawaran kerja rumah tangga ke Timur Tengah, tanyakan ke KP2MI apakah jalurnya resmi.",
+             "Placement of domestic workers with private employers in 19 Middle East countries has been halted since 2015. The pilot channel to Saudi Arabia was revoked in January 2026. Before you accept a domestic work offer in the Middle East, ask KP2MI whether the route is official."),
 }
 ALWAYS = [
     ("Berangkat lewat jalur resmi. Periksa izin perusahaan penempatan (P3MI) di situs KP2MI (dulu BP2MI) sebelum menyerahkan dokumen atau uang.",
@@ -158,8 +158,14 @@ def help_places():
     for p in places:
         if not p.get("tel") and not p.get("web"):
             continue
-        out.setdefault(p["c"], []).append({k: p.get(k) for k in ("t", "n", "city", "city_id", "tel", "web", "d", "d_id", "hours", "hours_id", "checked") if p.get(k)})
+        out.setdefault(p["c"], []).append({k: p.get(k) for k in ("t", "n", "city", "city_id", "tel", "wa", "web", "d", "d_id", "hours", "hours_id", "checked") if p.get(k)})
     return out
+
+
+def emergency_numbers():
+    """Emergency numbers per country, from site/legal-help/emergency.js (checked on official pages)."""
+    js = "global.window={};require(%r);process.stdout.write(JSON.stringify(window.IMR_EMERGENCY));" % os.path.join(ROOT, "site", "legal-help", "emergency.js")
+    return json.loads(subprocess.check_output(["node", "-e", js]))
 
 
 def main():
@@ -169,6 +175,7 @@ def main():
     ea = rows("east-asia/codings.csv") + rows("southeast-asia/codings.csv")
     rat = rows("ratifications/ratifications.csv")
     places = help_places()
+    sos = emergency_numbers()
 
     def item(feat, value, lab_id, lab_en, note, source, evidence, coded, checked=""):
         q = FEATURES[feat]
@@ -178,7 +185,7 @@ def main():
 
     out = {"built": "", "countries": []}
     for iso, name_id, name_en, groups in COUNTRIES:
-        c = {"iso2": iso, "id": name_id, "en": name_en, "groups": [], "treaties": {}, "help": places.get(iso, [])}
+        c = {"iso2": iso, "id": name_id, "en": name_en, "groups": [], "treaties": {}, "help": places.get(iso, []), "sos": sos.get(iso)}
         for g in groups:
             items = []
             if g == "PRT":

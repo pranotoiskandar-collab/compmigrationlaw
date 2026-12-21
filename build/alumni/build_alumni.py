@@ -2,7 +2,8 @@
 Re-runnable: replaces the block between the alumni:start/end comments.
 
 Run from the repo root:  python3 build/alumni/build_alumni.py
-alumni.csv columns: group (staff|students|volunteers), name, role, affiliation, years, link
+alumni.csv columns: group (board|staff|students|volunteers), name, role, affiliation, years, link, bio, bio_id, photo
+(bio_id = the Indonesian text of bio; photo = file name in site/images/people/; all optional)
 Only names Pranoto has approved go in alumni.csv. Indonesian strings for the page
 are added to site/assets/lang.js (roles and affiliations stay as written unless an
 ID translation is given in ROLE_ID below).
@@ -14,6 +15,7 @@ SITE = os.path.join(ROOT, "site")
 HERE = os.path.dirname(os.path.abspath(__file__))
 
 GROUPS = [
+    ("board", "Former advisory board members", "Mantan anggota Dewan Penasihat"),
     ("staff", "Former staff", "Mantan staf"),
     ("students", "Interns and visiting students", "Peserta magang dan mahasiswa tamu"),
     ("volunteers", "Volunteers", "Relawan"),
@@ -30,8 +32,8 @@ ROLE_ID = {
 }
 STRINGS = {
     "Alumni": "Alumni",
-    "People who have worked with IMR since 2007: former staff, interns and visiting students from law schools, and volunteers. We thank them all.":
-        "Mereka yang pernah bekerja bersama IMR sejak 2007: mantan staf, peserta magang dan mahasiswa tamu dari berbagai fakultas hukum, serta para relawan. Kami berterima kasih kepada mereka semua.",
+    "People who have worked with IMR since 2007: former advisory board members, former staff, interns and visiting students from law schools, and volunteers. We thank them all.":
+        "Mereka yang pernah bekerja bersama IMR sejak 2007: mantan anggota Dewan Penasihat, mantan staf, peserta magang dan mahasiswa tamu dari berbagai fakultas hukum, serta para relawan. Kami berterima kasih kepada mereka semua.",
     "Listed below are some of those who have worked or interned with us. Others include law students from Cornell, Duke and Oxford.":
         "Berikut sebagian dari mereka yang pernah bekerja atau magang bersama kami. Selain mereka, ada pula mahasiswa hukum dari Cornell, Duke, dan Oxford.",
     "This list is not complete yet. If you worked, studied or volunteered with us and would like to be listed, or would like a correction, write to":
@@ -46,7 +48,7 @@ for _, en, idn in GROUPS:
 STRINGS.update(ROLE_ID)
 
 H2 = ('<h2 style="margin: 0; padding-bottom: 12px; border-bottom: 1px solid #B2C7BC; '
-      "font-family: 'Figtree', sans-serif; font-size: 13px; font-weight: 600; letter-spacing: 0.14em; "
+      "font-family: 'Figtree', sans-serif; font-size: 19px; font-weight: 600; letter-spacing: 0.1em; "
       'text-transform: uppercase; color: #1E6B4A">{}</h2>')
 SMALL = "margin: 6px 0 0; font-family: 'Figtree', sans-serif; font-size: 15px"
 
@@ -56,13 +58,18 @@ def e(s):
 
 
 def card(r):
-    out = ['<div>', f'<h3 style="margin: 0; font-weight: 500; font-size: 22px">{e(r["name"])}</h3>']
+    out = ['<div>']
+    if r.get("photo"):
+        out.append(f'<img src="/images/people/{html.escape(r["photo"])}" alt="{html.escape(r["name"])}" title="{html.escape(r["name"])}" width="96" height="96" loading="lazy" decoding="async" style="display: block; width: 96px; height: 96px; border-radius: 50%; object-fit: cover; margin: 0 0 14px; background: #E8E1D3">')
+    out += [f'<h3 style="margin: 0; font-weight: 500; font-size: 22px">{e(r["name"])}</h3>']
     if r.get("role"):
         out.append(f'<p style="margin: 2px 0 0; font-style: italic; color: #2E493D">{e(r["role"])}</p>')
     if r.get("affiliation"):
         out.append(f'<p style="margin: 8px 0 0">{e(r["affiliation"])}</p>')
     if r.get("years"):
         out.append(f'<p style="{SMALL}">{e(r["years"])}</p>')
+    if r.get("bio"):
+        out.append(f'<p style="margin: 8px 0 0; font-size: 16px">{e(r["bio"])}</p>')
     if r.get("link"):
         out.append(f'<p style="{SMALL}"><a href="{html.escape(r["link"])}" rel="noopener" style="color: #1E6B4A">Profile</a></p>')
     out.append('</div>')
@@ -74,6 +81,10 @@ def main():
     with open(path, encoding="utf-8") as f:
         rows = [r for r in csv.DictReader(f) if (r.get("name") or "").strip()]
 
+    for r in rows:
+        if r.get("bio") and r.get("bio_id"):
+            STRINGS[r["bio"]] = r["bio_id"]
+
     pp = os.path.join(SITE, "people.html")
     people = open(pp, encoding="utf-8").read()
     people = re.sub(r"\n?<!-- alumni:start -->.*?<!-- alumni:end -->\n?", "\n", people, flags=re.S)
@@ -82,7 +93,7 @@ def main():
             '<section id="alumni" style="padding: 72px 0 24px">',
             '<div style="max-width: 1120px; margin: 0 auto; padding: 0 24px">',
             H2.format("Alumni"),
-            '<p style="margin: 20px 0 0; max-width: 760px; font-size: 18px; color: #2E493D">People who have worked with IMR since 2007: former staff, interns and visiting students from law schools, and volunteers. We thank them all.</p>',
+            '<p style="margin: 20px 0 0; max-width: 760px; font-size: 18px; color: #2E493D">People who have worked with IMR since 2007: former advisory board members, former staff, interns and visiting students from law schools, and volunteers. We thank them all.</p>',
             '<p style="margin: 10px 0 0; max-width: 760px; font-size: 17px; color: #2E493D">Listed below are some of those who have worked or interned with us. Others include law students from Cornell, Duke and Oxford.</p>']
     for key, label, _ in GROUPS:
         group = [r for r in rows if r["group"].strip() == key]

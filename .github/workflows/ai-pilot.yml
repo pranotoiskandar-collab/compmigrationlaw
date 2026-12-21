@@ -1,0 +1,148 @@
+# Two-AI coding pilot (approved by Pranoto, 16 December 2026): machine checks, not human verification.
+# Fetches the full judgment text for the decisions in reliability/ai-pilot/sample.csv, codes them with
+# Google Gemini (secret GEMINI_API_KEY), and compares with Claude's separate coding when it is there.
+# Results go to the branch reliability-checks (texts encrypted). Nothing in data/ is changed. See tools/ai_pilot/README.md.
+name: Two-AI coding pilot
+on:
+  workflow_dispatch:
+    inputs:
+      set:
+        description: "Which decisions: ai-pilot (100-decision pilot) or ai-check-coded (decisions that already carry codes)"
+        default: ai-pilot
+        type: choice
+        options: [ai-pilot, ai-check-coded]
+      only:
+        description: "Ask only about one variable again, under the newest codebook (answers kept in their own folder)"
+        default: ""
+        type: choice
+        options: ["", stages]
+  pull_request:
+    paths:
+      - tools/ai_pilot/**
+      - reliability/ai-pilot/sample.csv
+      - reliability/ai-pilot/claude-codes.csv
+      - reliability/ai-check-coded/sample.csv
+      - .github/workflows/ai-pilot.yml
+concurrency:
+  group: ai-pilot-${{ github.ref }}-${{ inputs.set || 'ai-pilot' }}-${{ inputs.only }}
+  cancel-in-progress: false
+permissions:
+  contents: write
+jobs:
+  pilot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      AI_CHECK_SET: ${{ inputs.set || 'ai-pilot' }}
+      D: reliability/${{ inputs.set || 'ai-pilot' }}
+      AI_ONLY: ${{ inputs.only }}
+      # Paid Gemini key from 16 December 2026: several questions at once for the larger set.
+      GEMINI_WORKERS: ${{ ((inputs.set || 'ai-pilot') == 'ai-pilot' && inputs.only == '') && '1' || '8' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests "pypdf>=4.0,<7" anthropic
+      - name: Restore earlier answers (each run carries on where the last one stopped)
+        run: |
+          mkdir -p "$D"
+          if [ -n "$AI_ONLY" ]; then
+            O="$D/$(python3 -c 'import sys; sys.path.insert(0, "tools/ai_pilot"); import common; print(common.OUT.name)')"
+            echo "O=$O" >> "$GITHUB_ENV"
+            mkdir -p "$O"
+          fi
+          git fetch --depth 1 origin reliability-checks || exit 0
+          files="gemini-codes.csv"
+          # The pilot's Claude codes are in the repository; for other sets they come from the API runs.
+          if [ "$AI_CHECK_SET" != ai-pilot ]; then files="$files claude-codes.csv claude-batch.txt"; fi
+          if [ -n "$AI_ONLY" ]; then
+            # Earlier answers stay where they are (read only, for comparison); the new ones have their own folder.
+            for f in gemini-codes.csv claude-codes.csv; do
+              git show "origin/reliability-checks:$D/$f" > /tmp/prev 2>/dev/null && mv /tmp/prev "$D/$f" || true
+            done
+            files="gemini-codes.csv claude-codes.csv claude-batch.txt"
+            for f in $files; do
+              git show "origin/reliability-checks:$O/$f" > "$O/$f" 2>/dev/null || rm -f "$O/$f"
+            done
+            exit 0
+          fi
+          for f in $files; do
+            git show "origin/reliability-checks:$D/$f" > "$D/$f" 2>/dev/null || rm -f "$D/$f"
+          done
+      - name: Check the Gemini key
+        run: python3 tools/ai_pilot/gemini_code.py --test
+      - name: Check the Claude key
+        if: env.AI_CHECK_SET != 'ai-pilot' || env.AI_ONLY != ''
+        run: python3 tools/ai_pilot/claude_code.py --test
+      - name: Unpack texts fetched on IMR's own computer (sites that block GitHub)
+        # Fetched on Pranoto's iMac, encrypted there with a passphrase that only exists as the secret
+        # AI_TEXTS_PASSPHRASE, and kept on the branch ai-texts-imac. Never stored unencrypted.
+        env:
+          PASS: ${{ secrets.AI_TEXTS_PASSPHRASE }}
+        run: |
+          test -n "$PASS" || exit 0
+          git fetch --depth 1 origin ai-texts-imac 2>/dev/null || exit 0
+          git show "origin/ai-texts-imac:$AI_CHECK_SET.tgz.enc" > /tmp/imac.enc 2>/dev/null || exit 0
+          printf %s "$PASS" > /tmp/pass && openssl enc -d -aes-256-cbc -pbkdf2 -in /tmp/imac.enc -out /tmp/imac.tgz -pass file:/tmp/pass
+          rm -f /tmp/pass /tmp/imac.enc
+          tar xzf /tmp/imac.tgz -C "$D" && rm /tmp/imac.tgz
+          ls "$D/texts" | wc -l
+      - name: Fetch the judgments
+        run: test -f "$D/sample.csv" && python3 tools/ai_pilot/fetch_texts.py
+      - name: Claude codes them (sent as one batch; Gemini works meanwhile)
+        if: env.AI_CHECK_SET != 'ai-pilot' || env.AI_ONLY != ''
+        run: python3 tools/ai_pilot/claude_code.py --wait-minutes 1
+      - name: Gemini codes them
+        run: python3 tools/ai_pilot/gemini_code.py
+      - name: Collect Claude's answers
+        if: always() && (env.AI_CHECK_SET != 'ai-pilot' || env.AI_ONLY != '')
+        run: python3 tools/ai_pilot/claude_code.py --wait-minutes 150
+      - name: Compare the two AIs
+        if: always()
+        run: |
+          R="${O:-$D}"
+          test -s "$R/claude-codes.csv" && test -s "$R/gemini-codes.csv" || exit 0
+          python3 tools/ai_pilot/compare.py
+          cat "$R/summary.md" >> "$GITHUB_STEP_SUMMARY"
+      - name: Lock the judgment texts
+        # The full texts stay private (Codebook 3.6): they are encrypted with IMR's public key
+        # before anything is saved, and only the matching private key (kept off GitHub) opens them.
+        if: always()
+        run: |
+          # A stages-only run saves no texts: the earlier run's locked copy is kept unchanged.
+          if [ -n "$AI_ONLY" ]; then rm -rf "$D/texts"; exit 0; fi
+          test -f "$D/texts-manifest.csv" || exit 0
+          cd "$D"
+          tar czf /tmp/texts.tgz texts
+          openssl rand -out /tmp/k.bin 32
+          openssl enc -aes-256-cbc -pbkdf2 -salt -in /tmp/texts.tgz -out texts.tgz.enc -pass file:/tmp/k.bin
+          openssl pkeyutl -encrypt -pubin -inkey ../../tools/ai_pilot/texts-public-key.pem -pkeyopt rsa_padding_mode:oaep -in /tmp/k.bin -out texts-key.enc
+          rm -rf texts /tmp/k.bin /tmp/texts.tgz
+      - name: Save results on the branch reliability-checks (this set's folder only)
+        if: always()
+        run: |
+          test -f "$D/sample.csv" || exit 0
+          # A stages-only run saves only its own folder; everything else on the branch stays as it is.
+          S="${O:-$D}"
+          rm -rf /tmp/ai-set && cp -r "$S" /tmp/ai-set
+          git config user.name "IMR reliability checks"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          rm -rf reliability  # copied to /tmp above; untracked copies would block the checkout
+          for i in 1 2 3; do
+            git fetch origin reliability-checks
+            git checkout -f -B reliability-checks origin/reliability-checks
+            # A full run keeps the answers of earlier stages-only runs (subfolders such as stages-v1.3).
+            if [ -z "$AI_ONLY" ]; then
+              for sub in "$S"/*-v*/; do if [ -d "$sub" ] && [ ! -e "/tmp/ai-set/$(basename "$sub")" ]; then cp -r "$sub" /tmp/ai-set/; fi; done
+            fi
+            rm -rf "$S" && mkdir -p "$(dirname "$S")" && cp -r /tmp/ai-set "$S"
+            git add -A "$S"
+            if git diff --cached --quiet; then echo "Nothing changed."; exit 0; fi
+            git commit -q -m "$AI_CHECK_SET${AI_ONLY:+ $AI_ONLY only} $(date -u +%F)"
+            git push origin reliability-checks && exit 0
+            sleep 10
+          done
+          exit 1

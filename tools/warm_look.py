@@ -168,8 +168,8 @@ STORIES = [
 HERO_OLD = re.compile(r'<section class="hero split">\s*<div>.*?</div>\s*(<!-- imr-home-cases:start -->.*?<!-- imr-home-cases:end -->)\s*</section>', re.S)
 HERO_NEW = """<section class="hero split wm-hero">
 <div><span class="kick">From Cianjur, West Java, since 2007</span><h1>Working abroad should never mean losing your rights.</h1>
-<p>We are a small team of lawyers, researchers and students. We help migrant workers and their families understand the law and use it, free of charge, and we share every court decision and law we gather so others can check our work.</p>
-<p class="wm-act"><a class="btn" href="/legal-clinic/">Get free legal help →</a><a class="wm-link" href="/databases/">Explore the data →</a></p></div>
+<p>We are a small team of lawyers, researchers and students. We assist migrant workers and their families to understand the law and use it, free of charge, and we share every court decision and law we gather so others can check our work.</p>
+<p class="wm-act"><a class="btn" href="/legal-clinic/">Get free legal assistance →</a><a class="wm-link" href="/databases/">Explore the data →</a></p></div>
 <figure class="wm-ill"><img src="/images/borobudur/ship-relief-1899.jpg" srcset="/images/borobudur/ship-relief-1899-640.jpg 640w, /images/borobudur/ship-relief-1899.jpg 1200w" sizes="(max-width:760px) 100vw, 560px" alt="Stone relief of an outrigger sailing ship at Borobudur, Central Java" width="1200" height="770" decoding="async" fetchpriority="high">
 <figcaption>Ship relief at Borobudur, 9th century. Boats like this are thought to have carried people from the archipelago as far as Madagascar. Print, 1899. <a href="https://commons.wikimedia.org/wiki/File:%27Fragment_van_een_bas-relief_aan_den_Boroboedoer%27_(foto),_NG-1972-28-20-125.jpg" rel="noopener">Rijksmuseum, CC0</a></figcaption></figure>
 </section>"""
@@ -295,9 +295,9 @@ FOOT_GRID = re.compile(r'<div style="max-width: 1120px; margin: 0 auto; padding:
 FOOT_NEW = """<div class="wm-foot">
 <div class="wm-foot-top"><p class="wm-foot-name">Institute for Migrant Rights</p><p class="wm-foot-sub"><span>and IMR Press</span> · <span>Founded in Cianjur in 2007</span></p></div>
 <div class="wm-foot-cols">
-<div><p class="wm-foot-h">Get help</p><ul><li><a href="/legal-clinic/">Prepare a rights communication</a></li><li><a href="/legal-help/">Find free legal help</a></li><li><a href="/rights-checklist/">Know your rights before you go</a></li></ul></div>
+<div><p class="wm-foot-h">Get help</p><ul><li><a href="/legal-clinic/">Prepare a rights communication</a></li><li><a href="/legal-help/">Find free legal assistance</a></li><li><a href="/rights-checklist/">Know your rights before you go</a></li></ul></div>
 <div><p class="wm-foot-h">Research and data</p><ul><li><a href="/databases/">All databases</a></li><li><a href="/court-decisions/">Court Decisions</a></li><li><a href="/migration-law/">Migration Law Atlas</a></li><li><a href="/publications.html">Publications</a></li></ul></div>
-<div><p class="wm-foot-h">About IMR</p><ul><li><a href="/people.html">People</a></li><li><a href="/support/">Support us</a></li><li><a href="/support/volunteer/">Volunteer</a></li><li><a href="/impact/">Our impact</a></li></ul></div>
+<div><p class="wm-foot-h">About IMR</p><ul><li><a href="/people.html">People</a></li><li><a href="/support/">Support us</a></li><li><a href="/support/volunteer/">Join us</a></li><li><a href="/impact/">Our impact</a></li><li><a href="/terms/">Terms of use</a></li></ul></div>
 <div><p class="wm-foot-h">Contact</p><p data-noi18n>Jl. Amalia Rubini 35, Sayang<br>Cianjur, Jawa Barat 43213<br>Indonesia</p><p data-noi18n>8F, No. 105, Sec. 2, Roosevelt Rd.<br>Da'an Dist., Taipei 106<br>Taiwan</p><p><a href="mailto:secretariat@theimr.org" data-noi18n>secretariat@theimr.org</a></p>@@SOCIAL@@</div>
 </div>
 </div>
@@ -589,6 +589,8 @@ LANG_WAIT = (
 )
 
 
+JOIN_US = re.compile(r'(<a href="(?:/support)?/volunteer/"[^>]*>)Volunteer</a>')
+
 def main():
     n = {"pages": 0, "css": 0, "svg": 0, "js": 0, "home": 0}
     for path in sorted(SITE.rglob("*")):
@@ -606,6 +608,7 @@ def main():
                 n["home"] += 1
             text = warm_footer(text)
             text = warm_banner(text)
+            text = JOIN_US.sub(r"\1Join us</a>", text)  # menu item renamed (Pranoto, 20 Dec 2026)
             head = text.find("</head>")
             if head >= 0:
                 dark = dark_css() if re.search(r"prefers-color-scheme:\s*dark", text) else ""

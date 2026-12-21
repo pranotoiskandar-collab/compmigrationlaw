@@ -422,7 +422,7 @@ def index_page(done, today):
 <ul class="cs-grid">{"".join(cards)}</ul>
 <div class="cs-how">
 <h2>Where the content comes from</h2>
-<p>The sheets are made automatically from our open data: the <a href="/countries-of-origin/">Countries of Origin</a> database (law), the <a href="/legal-help/">Find legal help</a> directory (help, with phone numbers only where checked), and <a href="/court-decisions/">Court Decisions</a> (summaries). The short answers restate the database codes in everyday words; the database pages give the legal sources. This is general information, not legal advice.</p>
+<p>The sheets are made automatically from our open data: the <a href="/countries-of-origin/">Countries of Origin</a> database (law), the <a href="/legal-help/">Find legal assistance</a> directory (help, with phone numbers only where checked), and <a href="/court-decisions/">Court Decisions</a> (summaries). The short answers restate the database codes in everyday words; the database pages give the legal sources. This is general information, not legal advice.</p>
 <p>Last made on: <span data-noi18n>{today.isoformat()}</span></p>
 <p>Free to copy, print and share under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. To suggest a correction, <a href="/contact.html">write to us</a>.</p>
 </div>
@@ -478,7 +478,7 @@ def patch_lang():
 
 
 def patch_links(today, done=()):
-    # Lists the page in the sitemap and llms.txt and links it from Find legal help. Idempotent.
+    # Lists the page in the sitemap and llms.txt and links it from Find legal assistance. Idempotent.
     url = 'https://theimr.org/country-sheets/'
     p = os.path.join(ROOT, 'site', 'sitemap.xml'); x = open(p, encoding='utf-8').read()
     line = f'  <url><loc>{url}</loc><lastmod>{today.isoformat()}</lastmod></url>'
@@ -489,13 +489,13 @@ def patch_links(today, done=()):
     open(p, 'w', encoding='utf-8').write(x.replace('</urlset>', line + '\n</urlset>'))
     p = os.path.join(ROOT, 'site', 'llms.txt'); x = open(p, encoding='utf-8').read()
     if url not in x:
-        anchor = '- [Find legal help](https://theimr.org/legal-help/)'
+        anchor = '- [Find legal assistance](https://theimr.org/legal-help/)'
         i = x.index(anchor); j = x.index('\n', i) + 1
         x = x[:j] + f'- [Country sheets]({url}): one-page sheets (PDF and image, English and Indonesian) for workers from origin countries: what their law says, free help with checked phone numbers, court decisions\n' + x[j:]
         open(p, 'w', encoding='utf-8').write(x)
     p = os.path.join(ROOT, 'site', 'legal-help', 'index.html'); x = open(p, encoding='utf-8').read()
     if '/country-sheets/' not in x:
-        h = '<h1 class="lh-h1">Find free legal help near you</h1>'
+        h = '<h1 class="lh-h1">Find free legal assistance near you</h1>'
         x = x.replace(h, h + '\n<p class="lh-sheets" style="margin:6px 0 0;font-size:15px"><a href="/country-sheets/">One-page country sheets to print or send on WhatsApp →</a></p>', 1)
         open(p, 'w', encoding='utf-8').write(x)
 

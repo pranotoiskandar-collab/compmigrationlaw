@@ -46,7 +46,7 @@ def year(r):
 
 
 N = len(DEC)
-COUNTRIES = len({r["country"] for r in DEC if r["country"]})
+COUNTRIES = len({r["country"] for r in DEC if len(r["country"]) == 2 and not r["country"].startswith("X")})  # X..: regional/international bodies
 COURTS = len({r["court"] for r in DEC if r["court"]})
 STATUS = collections.Counter(r["status"] for r in DEC)
 UNCHECKED, SECONDARY, CHECKED = STATUS["C"], STATUS["S"], STATUS["P"]

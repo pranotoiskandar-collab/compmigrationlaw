@@ -17,25 +17,25 @@
       sub: 'Write in your own words, for example the country where you work and what happened. The answer comes from the IMR databases, with links to the sources.',
       ph: 'Example: my salary has not been paid in Malaysia', ask: 'Ask', tryq: 'Try:',
       examples: ['What are my rights in Malaysia?', 'My wages are not paid in Hong Kong', 'My employer keeps my passport in Saudi Arabia', 'Can I change employer in Taiwan?', 'Agency fees for work in South Korea'],
-      note: 'This is general legal information from our databases, not legal advice. Laws change: check the official source. For your own case, contact free legal help below or prepare a rights communication.',
+      note: 'This is general legal information from our databases, not legal advice. Laws change: check the official source. For your own case, contact free legal assistance below or prepare a rights communication.',
       which: 'Which country do you mean? Tap one:', more: 'More countries', understood: 'Your question is about', anyTopic: 'all topics',
       changeTopic: 'Narrow it down:', loading: 'Looking in the databases…', failed: 'The databases could not be loaded. Check your connection and try again.',
-      rules: 'What the law says', laws: 'Laws and regulations', decisions: 'Court decisions', help: 'Free legal help', next: 'What you can do next',
+      rules: 'What the law says', laws: 'Laws and regulations', decisions: 'Court decisions', help: 'Free legal assistance', next: 'What you can do next',
       showAll: 'Show all', details: 'Details (in English)', source: 'Source', official: 'Official text', page: 'See the database page',
       checked: 'Checked against the official text', notChecked: 'Not yet checked against the official text',
       won: 'The worker won', lost: 'The worker lost', advisory: 'Advisory opinion', unknown: 'Outcome not yet coded',
       unverified: 'Summary not yet verified', readDecision: 'Read the decision summary',
       none: 'We have no records on this topic for this country yet. Here is what we have for the country in general.',
-      noneAtAll: 'We do not have records for this country yet. Free legal help that works across borders:',
-      wiz: 'Prepare a rights communication with the Clinic', finder: 'All free legal help on the map', works: 'What works where (arguments courts accepted)',
+      noneAtAll: 'We do not have records for this country yet. Free legal assistance that works across borders:',
+      wiz: 'Prepare a rights communication with the Clinic', finder: 'All free legal assistance on the map', works: 'What works where (arguments courts accepted)',
       call: 'Call', site: 'Website', origin: 'country of origin',
       treaties: 'International treaties', joined: 'joined', signedOnly: 'signed, not yet ratified', notJoined: 'not joined', notYet: 'not yet binding',
       impl: 'How treaties are put into practice', dev: 'Recent changes in the law', intl: 'International rules on this',
       stds: 'International standards:', searchAll: 'Search the whole IMR site for your question', guide: 'Field guide for people helping migrant workers',
       stdPage: 'International standards and our records', ratPage: 'Who has joined which treaty', checklist: 'Rights checklist before you go',
       noRank: 'IMR does not rank countries as best or worst: a country can protect workers well on one point and badly on another, and our data does not cover everything. Below you can see, point by point, what the law in each country says, so you can compare what matters to you.',
-      chances: 'Nobody can tell your chances from these numbers. Every case depends on its own facts and evidence. The counts below only show what happened in the decisions we have collected. For your own case, talk to free legal help.',
-      notFound: 'We could not find this in our databases. Ask IMR answers questions about laws, court decisions, treaties and free legal help for migrant workers. Try naming a country and what happened, or contact free legal help.',
+      chances: 'Nobody can tell your chances from these numbers. Every case depends on its own facts and evidence. The counts below only show what happened in the decisions we have collected. For your own case, talk to free legal assistance.',
+      notFound: 'We could not find this in our databases. Ask IMR answers questions about laws, court decisions, treaties and free legal assistance for migrant workers. Try naming a country and what happened, or contact free legal assistance.',
       about: 'Ask IMR is a free tool of the Institute for Migrant Rights. It looks up your question in our databases of laws, court decisions and treaties, and shows the records with their sources. It does not use artificial intelligence and does not keep your question. It gives legal information, not legal advice.',
       personal: 'Tell us which country you work in (or want to go to), so we can show what the law there says. If you need help now, these organisations work across borders:',
       urgent: 'If you are in danger now, call the local emergency number (police or ambulance) or one of the hotlines below. Your safety comes first; the law can wait.',
@@ -58,7 +58,7 @@
         P029: 'ILO Forced Labour Protocol (P29)', ICESCR: 'UN Covenant on Economic, Social and Cultural Rights'},
       topics: {wage: 'Wages', hours: 'Hours and rest', passport: 'Passport and documents', fees: 'Recruitment and fees', employer: 'Changing or losing a job',
         violence: 'Violence and abuse', trafficking: 'Trafficking and forced labor', status: 'Visa, arrest and deportation', union: 'Unions', health: 'Injury, sickness and insurance',
-        complain: 'Complaints and legal help', family: 'Family', housing: 'Housing', domestic: 'Domestic work', farm: 'Farm and plantation work', fishing: 'Fishing and sea work',
+        complain: 'Complaints and legal assistance', family: 'Family', housing: 'Housing', domestic: 'Domestic work', farm: 'Farm and plantation work', fishing: 'Fishing and sea work',
         'return': 'Going home', equality: 'Equal treatment', coverage: 'Coverage by labor law', asylum: 'Refugees and asylum', citizen: 'Citizenship and birth registration', criminal: 'Criminal charges and courts', disability: 'Disability', death: 'Death abroad'}
     },
     id: {
@@ -864,7 +864,7 @@
     return found;
   }
   // Questions that sound urgent: help comes first, before any law.
-  var URGENT = /\b(?:tolong|darurat|urgent|emergency|help me|sos|dipukul|disiksa|dianiaya|diperkosa|dikurung|dikunci|disekap|locked|trapped|terjebak|beaten|raped|kabur|lari|melarikan|escape|run away|ran away|danger|bahaya|takut|afraid|scared|polisi|police|ambulance|ambulans|bunuh diri|suicide|sakit parah|tidak dikasih makan|tidak diberi makan|not given food|no food|lapar|hungry|detained|arrested|ditangkap|death penalty|hukuman mati|cannot leave|can't leave|tidak bisa keluar|scam compound|dipaksa)\b/;
+  var URGENT = /\b(?:tolong|darurat|urgent|emergency|help me|sos|dipukul|disiksa|dianiaya|diperkosa|dikurung|dikunci|disekap|locked|trapped|terjebak|beaten|raped|kabur|lari|melarikan|escape|run away|ran away|danger|bahaya|takut|afraid|scared|polisi|police|ambulance|ambulans|bunuh diri|suicide|sakit parah|tidak dikasih makan|tidak diberi makan|not given food|no food|lapar|hungry|detained|arrested|ditangkap|death penalty|hukuman mati|cannot leave|can't leave|tidak bisa keluar|scam compound|dipaksa|beat|beats|beating|beat me|hit me|hits me|hitting me|hurt me|hurts me|hurting me|slap|slapped|slaps|kick|kicked|kicks|punch|punched|abuse|abused|abuses|abusing|rape|sexual|sexually|harass|harassed|harassment|molest|molested|touch me|touched me|threat|threats|threaten|threatens|threatened|kill|killed|kills|kill myself|want to die|wanna die|end my life|self harm|hurt myself|injured|injury|bleeding|knife|weapon|please help|need help|help|memukul|pukul|dipukuli|menampar|menendang|menyiksa|siksa|kekerasan|diancam|mengancam|ancam|ancaman|dilecehkan|pelecehan|melecehkan|diraba|perkosa|memperkosa|bunuh|dibunuh|membunuh|ingin mati|mau mati|pengen mati|pingin mati|akhiri hidup|menyakiti diri|luka|terluka|berdarah|pisau|disakiti|menyakiti)\b/;
   var RANKQ = /\b(?:best|worst|safest|safer|most dangerous|dangerous|better|worse|rank|ranking|ranked|terbaik|terburuk|paling aman|lebih aman|paling bahaya|berbahaya|lebih baik|peringkat|ranking)\b/;
   var CHANCEQ = /\b(?:chance|chances|likely|will i win|can i win|odds|peluang|kemungkinan|bisa menang|akan menang)\b/;
   var NUMBERS = /\b(?:how many|how often|number of|numbers|statistic|statistics|figures|percent|percentage|proportion|share of|success rate|win rate|rate of|trend|trends|most|most often|which topics|which countries|how many countries|terbanyak|paling banyak|negara mana saja|compare|comparison|compared|versus|vs|average|total|most common|berapa banyak|berapa jumlah|berapa orang|berapa putusan|berapa kasus|berapa perkara|berapa negara|berapa pekerja|berapa persen|seberapa sering|jumlah|statistik|angka|persen|persentase|tren|banding|bandingkan|dibandingkan|rata rata|paling sering|data on|population|penduduk|remittances?|remitansi|deaths|kematian)\b/;

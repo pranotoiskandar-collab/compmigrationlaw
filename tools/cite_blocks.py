@@ -21,6 +21,9 @@ import pathlib
 import re
 import sys
 
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import data_use_form  # noqa: E402
+
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE = ROOT / "site"
 CFG = json.loads((ROOT / "tools" / "citation.json").read_text(encoding="utf-8"))
@@ -150,7 +153,9 @@ def block(page, meta, collection_meta):
         out += ['<p class="imr-cite-lab">The whole collection</p>', f'<p class="imr-cite-txt" data-noi18n>{chtm}</p>']
     out.append('<p class="imr-cite-note">License: CC BY 4.0. You may reuse and adapt the data if you give credit. '
                f'Reference managers can read the citation file <a href="{CFG["github"]}/blob/main/CITATION.cff" data-noi18n>CITATION.cff</a> on GitHub.</p>')
-    out += ["</section>", SCRIPT, END]
+    # The optional "Tell us how you use the data" form (tools/data_use_form.py).
+    out.append(data_use_form.form_html("/" + page["path"] + "/", pid))
+    out += ["</section>", SCRIPT, data_use_form.CSS, data_use_form.SCRIPT, END]
     return "".join(out)
 
 

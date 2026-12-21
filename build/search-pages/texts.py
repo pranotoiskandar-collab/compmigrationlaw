@@ -143,12 +143,18 @@ ORIGINS = {
     'PK': dict(dem='Pakistani', rx=r'\bPakistan(i|is)?\b'),
     'VN': dict(dem='Vietnamese', rx=r'\bVietnam(ese)?\b|\bViet Nam\b'),
     'MM': dict(dem='Myanmar', rx=r'\bMyanmar\b|\bBurm(a|ese)\b'),
+    # added 2026-12-13: origins with corridor numbers in the Gulf and East Asia data and a country page on the site
+    'EG': dict(dem='Egyptian', rx=r'\bEgypt(ian)?s?\b'),
+    'JO': dict(dem='Jordanian', rx=r'\bJordan(ian)?s?\b'),
+    'TH': dict(dem='Thai', rx=r'\bThai(land)?s?\b'),
+    'CN': dict(dem='Chinese', rx=r'\bChinese\b|\bChina\b|\bPRC\b'),
 }
 DESTS = {
     'MY': r'\bMalaysian?\b', 'SG': r'\bSingapore\b', 'TH': r'\bThailand\b', 'BN': r'\bBrunei\b',
     'HK': r'Hong Kong', 'TW': r'\bTaiwan\b', 'KR': r'\bKorea\b', 'JP': r'\bJapan(ese)?\b', 'MO': r'\bMaca[uo]\b',
     'SA': r'\bSaudi\b|\bRiyadh\b|\bJeddah\b', 'AE': r'\bUAE\b|United Arab Emirates|\bDubai\b|Abu Dhabi',
     'QA': r'\bQatar\b', 'KW': r'\bKuwait\b', 'OM': r'\bOman\b', 'BH': r'\bBahrain\b',
+    'IL': r'\bIsrael\b',
 }
 GCC = {'SA', 'AE', 'QA', 'KW', 'OM', 'BH'}
 

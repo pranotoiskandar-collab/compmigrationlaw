@@ -1,0 +1,59 @@
+court_pattern,from,to,what_the_dates_mean
+"^Court of Final Appeal, Hong Kong$",1997-07-01,,Created on 1 July 1997 (Hong Kong Court of Final Appeal Ordinance); before that final appeals went to the Privy Council.
+"^Court of First Instance, Hong Kong$",1997-07-01,,This name dates from 1 July 1997; before that the court was the High Court of Justice of the Supreme Court.
+"^Court of (Final Appeal|Second Instance), Macau$",1999-12-20,,Macau SAR courts began on 20 December 1999.
+^Constitutional Court of Korea,1988-09-01,,Opened 1 September 1988 under the 1987 Constitution.
+^Seoul Administrative Court,1998-03-01,,Opened 1 March 1998.
+^Seoul Central District Court,2004-02-09,,This name dates from February 2004 (renamed from Seoul District Court).
+"^Seoul District Court($|,)",,2004-02-08,Renamed Seoul Central District Court in February 2004.
+^Constitutional Court of Indonesia$,2003-08-13,,Formed on 13 August 2003.
+^Constitutional Court of South Africa$,1994-04-27,,Created by the interim Constitution in force from 27 April 1994.
+"^Supreme Court of Appeal(,| of) South Africa$",1997-02-04,,This name dates from 4 February 1997; before that it was the Appellate Division of the Supreme Court.
+^Labour (Appeal )?Court of South Africa,1996-11-11,,Created by the Labour Relations Act 1995 (in force 11 November 1996).
+^Constitutional Court of Türkiye \((First|Second) Section\)$,2012-09-23,,"The Sections hear individual applications, possible from 23 September 2012."
+^Constitutional Court of Zimbabwe$,2013-01-01,,Created by the 2013 Constitution.
+^Constitutional Court of Zambia$,2016-01-01,,Created by the 2016 constitutional amendment.
+^Supreme Court of Kenya$,2010-08-27,,Created by the Constitution of 27 August 2010.
+^Employment and Labour Relations Court of Kenya$,2011-01-01,,Created by the Industrial Court Act 2011 (renamed 2014).
+^(Supreme Court of the United Kingdom|UK Supreme Court)$,2009-10-01,,Opened 1 October 2009.
+^Islamabad High Court$,2007-01-01,,First created in 2007 (re-established 2010).
+"^(Taipei|Taichung|Kaohsiung) High Administrative Court, Taiwan$",2000-07-01,,High administrative courts opened 1 July 2000.
+"^(Taipei|Taichung|Kaohsiung) High Administrative Court \(district division\), Taiwan$",2023-08-15,,District divisions opened 15 August 2023.
+"^(TPTA|TCTA), Taiwan$",2023-08-15,,District divisions of the high administrative courts opened 15 August 2023.
+"^Supreme Administrative Court, Taiwan$",2000-07-01,,This name dates from 1 July 2000; before that the court was the Administrative Court (行政法院).
+"^Ciaotou District Court, Taiwan$",2016-01-01,,Opened 1 January 2016.
+"^(Supreme Administrative Court of Thailand|.* Administrative Court, Thailand)$",2001-03-09,,Thai administrative courts opened 9 March 2001.
+^Constitutional Court of Thailand$,1998-01-01,,Created by the 1997 Constitution.
+^Constitutional Court of Colombia$,1991-07-07,,Created by the 1991 Constitution.
+^Constitutional Tribunal of Peru$,1996-01-01,,Installed in 1996 under the 1993 Constitution.
+^Plurinational Constitutional Tribunal of Bolivia$,2011-01-01,,Created under the 2009 Constitution; installed 2012.
+^Constitutional Court of Ecuador$,2008-10-20,,Created by the 2008 Constitution.
+^Federal Supreme Court of Iraq$,2005-01-01,,Created by Law No. 30 of 2005.
+^(Nauru Court of Appeal|Court of Appeal of Nauru)$,2018-01-01,,Created in 2018 (Nauru Court of Appeal Act 2018).
+^Employment Tribunal of the Maldives$,2008-01-01,,Created by the Employment Act 2008.
+^Supreme Court of the Maldives$,2008-08-07,,Created by the 2008 Constitution.
+^Employment Relations Authority of New Zealand,2000-10-02,,Created by the Employment Relations Act 2000.
+^Supreme Court of New Zealand$,2004-01-01,,Created by the Supreme Court Act 2003.
+"^Court of Appeal(,| of) Malaysia$",1994-06-24,,Opened 24 June 1994.
+^Federal Circuit and Family Court of Australia,2021-09-01,,Opened 1 September 2021.
+^Federal Circuit Court of Australia$,2013-04-12,2021-08-31,Name used from April 2013 to August 2021.
+^Federal Court of Canada$,1971-06-01,,Created by the Federal Court Act 1971.
+^African Court on Human and Peoples,2004-01-25,,Protocol in force 25 January 2004.
+^African Commission on Human and Peoples,1987-11-02,,Inaugurated 2 November 1987.
+^African Committee of Experts on the Rights and Welfare of the Child$,2001-01-01,,Established 2001.
+^ECOWAS Community Court of Justice$,2001-01-01,,Began work in 2001.
+^East African Court of Justice,2001-11-30,,Inaugurated 30 November 2001.
+^Inter-American Court of Human Rights$,1979-09-03,,Installed 3 September 1979.
+^European Court of Human Rights,1959-01-01,,First sat in 1959.
+^(UN )?Committee against Torture$,1987-06-26,,Convention against Torture in force 26 June 1987.
+^(UN )?Human Rights Committee$,1976-03-23,,ICCPR in force 23 March 1976.
+^Supreme Court of Japan$,1947-05-03,,Created by the 1947 Constitution.
+^Supreme Court of India$,1950-01-28,,Inaugurated 28 January 1950.
+^Supreme Court of Israel,1948-05-14,,
+^Supreme Constitutional Court of Egypt$,1979-08-29,,Created by Law No. 48 of 1979.
+^Constitutional Court of Uganda$,1995-10-08,,Created by the 1995 Constitution.
+^Superior Labour Court of Brazil,1946-09-09,,Part of the judiciary since the 1946 Constitution.
+^International Court of Justice$,1946-04-18,,First sat 18 April 1946.
+^Permanent Court of International Justice$,1922-01-30,1946-04-18,Dissolved 18 April 1946.
+^High Court of Northern Rhodesia$,,1964-10-24,Northern Rhodesia became Zambia on 24 October 1964.
+^Supreme Court of the Union \(Myanmar\)$,1948-01-04,,Existed 1948-1962 and again from 2011 (the gap is checked in rules.py).
