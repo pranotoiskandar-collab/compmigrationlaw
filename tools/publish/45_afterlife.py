@@ -589,7 +589,7 @@ function lab(t,x,y,f,w,force){cx.font=f;var tw=cx.measureText(t).width,h=+f.matc
 function nl(i,force){var n=N[i];if(!on(i))return;var x=sx(n[7]),y=sy(n[8]);if(x<-80||x>Wd+80||y<0||y>Hd+20)return;var t=n[12]||((n[1].length>34?n[1].slice(0,32)+'…':n[1])+' ('+n[3]+')');
 cx.globalAlpha=(sel?!nb[i]:(hits&&!hits[i]))?.35:1;lab(t,x,y+rpx(n)+13,(n[10]===0?'700 12px ':'500 11px ')+'Figtree,system-ui,sans-serif',null,force);cx.globalAlpha=1}
 if(sel)nl(cur,true);
-if(z<2.2)D.rl.forEach(function(l){if(!offR[l[2]])lab(T(D.rg[l[2]][1],D.rg[l[2]][2]).replace(' (comparison)','').replace(' (pembanding)','')+' · '+l[3].toLocaleString(),sx(l[0]),sy(l[1]),'700 15px Figtree,system-ui,sans-serif')});
+if(z<2.2)D.rl.forEach(function(l){if(!offR[l[2]])lab(T(D.rg[l[2]][1],D.rg[l[2]][2]).replace(' (comparison)','').replace(' (pembanding)','')+' · '+l[3].toLocaleString(ID()?'id-ID':'en-US'),sx(l[0]),sy(l[1]),'700 15px Figtree,system-ui,sans-serif')});
 if(sel)adj[cur].forEach(function(k){var e=E[k];nl(e[0]===cur?e[1]:e[0])});
 SO.forEach(function(i){if(i!==cur)nl(i)});
 if(z>=1.8)D.g.forEach(function(g){var rr=g[5]*V.s;if(rr<34||offR[g[2]])return;var x=sx(g[0]),y=sy(g[1])-rr-3;if(x<0||x>Wd||y<0||y>Hd)return;lab(g[3]+' · '+g[4],x,y,'600 12px Figtree,system-ui,sans-serif','#6F6357')});
@@ -615,7 +615,7 @@ row(T('What came after','Apa yang terjadi sesudahnya'),function(d){return d.p.le
 '</tbody></table></div><p style="display:flex;gap:8px;flex-wrap:wrap"><a class="g-btn" href="/court-decisions/#compare/'+pick.map(function(k){return N[k][0]}).join(',')+'">'+T('Open the full comparison in the collection (arguments, coded variables) →','Buka perbandingan lengkap di koleksi (argumen, variabel kode) →')+'</a><button type="button" class="g-btn" data-clear>'+T('Clear','Kosongkan')+'</button></p>'}
 function search(q){var h=document.getElementById('al-hits');q=(q||'').toLowerCase().trim();if(q.length<2){hits=null;h.innerHTML='';h.hidden=true;req();return}hits={};var list=[];
 for(var i=0;i<N.length;i++){var n=N[i];if((n[1]+' '+n[2]+' '+n[3]+' '+n[0]).toLowerCase().indexOf(q)>=0){hits[i]=1;list.push(i)}}
-list.sort(function(a,b){return N[a][10]-N[b][10]||N[b][3]-N[a][3]});h.hidden=false;h.innerHTML='<p class="al-note" style="margin:4px 0">'+T(list.length.toLocaleString()+' decisions match; the best are listed, all are lit on the map.',list.length.toLocaleString()+' putusan cocok; yang terbaik dicantumkan, semuanya disorot di peta.')+'</p>'+list.slice(0,8).map(function(i){var n=N[i];return '<button type="button" class="al-chip" data-go="'+i+'">'+esc(n[1].length>60?n[1].slice(0,58)+'…':n[1])+' ('+esc(n[2])+', '+esc(n[3])+')</button>'}).join(' ');req()}
+list.sort(function(a,b){return N[a][10]-N[b][10]||N[b][3]-N[a][3]});h.hidden=false;h.innerHTML='<p class="al-note" style="margin:4px 0">'+T(list.length.toLocaleString(ID()?'id-ID':'en-US')+' decisions match; the best are listed, all are lit on the map.',list.length.toLocaleString(ID()?'id-ID':'en-US')+' putusan cocok; yang terbaik dicantumkan, semuanya disorot di peta.')+'</p>'+list.slice(0,8).map(function(i){var n=N[i];return '<button type="button" class="al-chip" data-go="'+i+'">'+esc(n[1].length>60?n[1].slice(0,58)+'…':n[1])+' ('+esc(n[2])+', '+esc(n[3])+')</button>'}).join(' ');req()}
 function init(d){D=d;N=D.n;E=D.e;SO=N.map(function(n,i){return i}).filter(function(i){return N[i][10]===0}).sort(function(a,b){return N[b][9]-N[a][9]});adj=N.map(function(){return []});E.forEach(function(e,k){adj[e[0]].push(k);adj[e[1]].push(k)});N.forEach(function(n,i){idx[n[0]]=i;var key=Math.floor(n[7]/CELL)+','+Math.floor(n[8]/CELL);(grid[key]=grid[key]||[]).push(i)});
 document.getElementById('al-load').hidden=true;size();fit();var h=decodeURIComponent(location.hash.slice(1));if(h&&idx[h]!=null)focus(idx[h],true);else req()}
 fetch('/court-decisions/web-data.json').then(function(r){return r.json()}).then(init);
@@ -677,7 +677,7 @@ foot = rest[rest.index("</main>") + 7:]
 head = re.sub(r"<title>.*?</title>", "<title>Web of decisions · Migration Jurisprudence from the South · Institute for Migrant Rights</title>", head, count=1, flags=re.S)
 head = re.sub(r'<link rel="canonical" href="[^"]*">', '<link rel="canonical" href="%s/court-decisions/web/">' % BASE, head)
 WEB_DESC = ("A map of all %s court decisions on migrant workers in IMR's collection and how they link across countries: what followed, "
-            "what contradicted, what shares the same issue, coloured by region or by outcome. Landmark decisions told as stories, key ones profiled from IMR's data." % "{:,}".format(len(nodes)).replace(",", "."))
+            "what contradicted, what shares the same issue, coloured by region or by outcome. Landmark decisions told as stories, key ones profiled from IMR's data." % "{:,}".format(len(nodes)))
 head = re.sub(r'<meta name="description" content="[^"]*">', lambda m: '<meta name="description" content="%s">' % html.escape(WEB_DESC), head)
 head = re.sub(r'(<meta (?:property="og:description"|name="twitter:description") content=")[^"]*(")', lambda m: m.group(1) + html.escape(WEB_DESC) + m.group(2), head)
 head = re.sub(r'(<meta (?:property="og:title"|name="twitter:title") content=")[^"]*(")', lambda m: m.group(1) + "Web of decisions · Institute for Migrant Rights" + m.group(2), head)
@@ -694,7 +694,7 @@ MAPBLOCK = (('<div class="al-tools"><input id="al-q" type="search" placeholder="
         '<div class="al-zoom" data-noi18n><button type="button" data-zoom="+" aria-label="Zoom in" data-noi18n>+</button><button type="button" data-zoom="-" aria-label="Zoom out" data-noi18n>−</button><button type="button" data-zoom="0" aria-label="Show all" data-noi18n style="font-size:13px">⤢</button></div>'
         '<noscript><p>%s</p></noscript>' % (
             "Web of decisions: %d decisions and %d links, grouped by region and main issue" % (len(nodes), len(edges)),
-            bi("Loading %s decisions…" % "{:,}".format(len(nodes)).replace(",", "."), "Memuat %s putusan…" % "{:,}".format(len(nodes)).replace(",", ".")),
+            bi("Loading %s decisions…" % "{:,}".format(len(nodes)), "Memuat %s putusan…" % "{:,}".format(len(nodes)).replace(",", ".")),
             "The web of decisions needs JavaScript. Every decision is also listed in the collection: /court-decisions/"),
         "".join('<button type="button" class="al-chip" data-fl="%s" aria-pressed="true"><svg width="24" height="8" aria-hidden="true"><line x1="0" y1="4" x2="24" y2="4" stroke="%s" stroke-width="3"%s/></svg>%s</button>'
                 % (k, v[2], ' stroke-dasharray="%s"' % v[3] if v[3] else "", bi(e(v[0]), e(v[1]))) for k, v in REL.items())))
@@ -705,12 +705,12 @@ main = ('<main style="padding:24px 0 72px" id="court-decisions-web"><div style="
         '<h1>%s</h1><p class="al-hook">%s</p>%s<p class="al-note">%s</p><h2>%s</h2><p>%s</p>'
         '<h2>%s</h2><ol class="al-kin">%s</ol><p class="al-note">%s</p>%s</div></main>') % (
     bi("Web of decisions", "Jaring putusan"),
-    bi("No court decides alone. Each ruling answers an older one, is answered by a newer one, or meets its twin in another country. Here are all %s decisions in the collection, each one a dot." % "{:,}".format(len(nodes)).replace(",", "."),
+    bi("No court decides alone. Each ruling answers an older one, is answered by a newer one, or meets its twin in another country. Here are all %s decisions in the collection, each one a dot." % "{:,}".format(len(nodes)),
        "Tidak ada pengadilan yang memutus sendirian. Setiap putusan menjawab putusan yang lebih tua, dijawab oleh putusan yang lebih baru, atau bertemu kembarannya di negara lain. Di sini ada seluruh %s putusan dalam koleksi, masing-masing sebagai satu titik." % "{:,}".format(len(nodes)).replace(",", ".")),
     MAPBLOCK,
     USAGE,
     bi("How to read the map", "Cara membaca peta"),
-    bi("All %s decisions in the collection are here, and every one is linked to at least one other: there are no loose ends. Each dot is a decision. Decisions sit with others from the same region on the same main issue, so each cluster is one question in one part of the world. Big dots with a name have a full story, and their size shows IMR's importance rating. Coloured lines are links IMR has read and named (what came next, same question elsewhere, a different answer). Thin dotted lines join decisions that share an issue in IMR's coding, within a cluster and across regions, so you can follow one question from Manila to Pretoria, San José or Tokyo." % "{:,}".format(len(nodes)).replace(",", "."),
+    bi("All %s decisions in the collection are here, and every one is linked to at least one other: there are no loose ends. Each dot is a decision. Decisions sit with others from the same region on the same main issue, so each cluster is one question in one part of the world. Big dots with a name have a full story, and their size shows IMR's importance rating. Coloured lines are links IMR has read and named (what came next, same question elsewhere, a different answer). Thin dotted lines join decisions that share an issue in IMR's coding, within a cluster and across regions, so you can follow one question from Manila to Pretoria, San José or Tokyo." % "{:,}".format(len(nodes)),
        "Seluruh %s putusan dalam koleksi ada di sini, dan setiap putusan terkait dengan paling sedikit satu putusan lain: tidak ada yang terlepas. Setiap titik adalah satu putusan. Putusan berkumpul dengan putusan lain dari kawasan yang sama tentang isu utama yang sama, sehingga setiap gugus adalah satu pertanyaan di satu bagian dunia. Titik besar bernama memiliki kisah lengkap, dan ukurannya menunjukkan penilaian kepentingan dari IMR. Garis berwarna adalah kaitan yang telah dibaca dan dinamai IMR (apa yang terjadi berikutnya, pertanyaan yang sama di tempat lain, jawaban yang berbeda). Garis titik-titik tipis menghubungkan putusan yang berbagi isu dalam pengodean IMR, di dalam gugus dan antarkawasan, sehingga anda dapat menelusuri satu pertanyaan dari Manila ke Pretoria, San José, atau Tokyo." % "{:,}".format(len(nodes)).replace(",", ".")),
     bi("Decisions with a story", "Putusan dengan kisah"), "".join(cards),
     bi("We add stories in batches, starting with the most important decisions. Stars: one point each for reach, force, afterlife, place in the debate and public attention.",
@@ -737,7 +737,7 @@ if ci.is_file():
     if 'id="al-way"' not in t:
         way = ('<p id="al-way" class="al-note" style="font-size:1rem;margin:10px 0 0"><a href="/court-decisions/web/"><b>%s</b></a> %s</p>' % (
             bi("See the web of decisions", "Lihat jaring putusan"),
-            bi("All %s decisions on one map, linked across countries. The most important ones have a story or a profile built from IMR's data." % "{:,}".format(len(nodes)).replace(",", "."),
+            bi("All %s decisions on one map, linked across countries. The most important ones have a story or a profile built from IMR's data." % "{:,}".format(len(nodes)),
                "Seluruh %s putusan dalam satu peta, saling terkait antarnegara. Putusan yang paling penting memiliki kisah atau profil yang disusun dari data IMR." % "{:,}".format(len(nodes)).replace(",", "."))))
         t = re.sub(r'(<p class="g-lede">.*?</p>)', lambda m: m.group(1) + way, t, count=1, flags=re.S)
         if 'html[lang="id"] .al-en' not in t:
