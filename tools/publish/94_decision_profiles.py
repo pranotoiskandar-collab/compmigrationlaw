@@ -1,14 +1,14 @@
 """Data profiles for the most important decisions that do not have a researched story yet.
 
 oto, 22 Dec 2026: "can you add to up 2500 decisions?", then chose "Data-built profiles now, research
-after": 2,500 decision pages get a profile built from IMR's own coding, labelled as such, while the
+after"; later the same day: "Add another 5000 more decisions", so 7,500 in all. The decision pages get a profile built from IMR's own coding, labelled as such, while the
 researched stories (45_afterlife.py) keep growing in batches of about 30.
 
-The 30 decisions with a story count towards the 2,500; the other 2,470 are picked here:
+The 30 decisions with a story count towards the 7,500; the other 7,470 are picked here:
 first every decision with a written summary (status S or P), then the unchecked candidates with the
 highest data score (court level, whether the court's holding is known, outcome known, links in the
 web, few decisions from that country, the earliest on its issue in its country), at most 25 candidates
-from one country on one main issue.
+from one country on one main issue in a first pass; any room left is then filled by data score alone.
 
 Each profile says, in English and Indonesian:
 - what the decision is, in one paragraph written from the coded fields;
@@ -31,7 +31,7 @@ from collections import Counter, defaultdict
 sys.path.insert(0, __file__.rsplit("/", 1)[0])
 from common import DATA, SITE  # noqa: E402
 
-TOTAL = 2500
+TOTAL = 7500
 CD = SITE / "court-decisions"
 DEC = {r["id"]: r for r in csv.DictReader(open(DATA / "court-decisions" / "decisions.csv", encoding="utf-8"))}
 AL_SRC = DATA / "court-decisions" / "afterlife.json"
@@ -211,6 +211,11 @@ for i in pool:
     CHOSEN.append(i)
     if len(CHOSEN) >= TOTAL - len(STORIED):
         break
+# When the cap leaves room (oto, 22 Dec 2026: "Add another 5000 more decisions", so 7,500 in all),
+# fill the rest by data score without the cap.
+if len(CHOSEN) < TOTAL - len(STORIED):
+    have = set(CHOSEN)
+    CHOSEN += [i for i in pool if i not in have][:TOTAL - len(STORIED) - len(CHOSEN)]
 
 
 def stars(pts):
