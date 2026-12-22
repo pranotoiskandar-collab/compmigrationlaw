@@ -108,7 +108,7 @@ html[lang="id"] .al-en{display:none}html:not([lang="id"]) .al-id{display:none}
 .al-form textarea,.al-form select{display:block;width:100%;max-width:520px;box-sizing:border-box;margin-top:4px;padding:8px 10px;font:inherit;border:1px solid #C8BCB1;border-radius:6px;background:#fff}
 .al-form label.b{display:block;margin:12px 0 0;font-weight:500}
 .al-form button{margin-top:14px;font:600 15px 'Figtree',system-ui,sans-serif;padding:8px 18px;border-radius:999px;border:1px solid currentColor;background:transparent;color:inherit;cursor:pointer}
-.al-note{font-size:.9rem;opacity:.9}
+.al-note{font-size:.9rem;color:#2E2A26}
 .al-gap{border:2px dashed #B8612A;border-radius:10px;padding:12px 16px;margin:18px 0;background:#FFF8F0}
 </style>"""
 
@@ -166,7 +166,7 @@ def mini_web(a):
     """A small star: this decision in the middle, linked decisions around it."""
     K = a["kin"]
     W, H, cx, cy, R = 760, 330, 380, 165, 125
-    out = ['<svg class="al-svg" viewBox="0 0 %d %d" role="img" aria-labelledby="al-webt-%s"><title id="al-webt-%s">%s</title>' % (W, H, e(a["id"]), e(a["id"]),
+    out = ['<svg class="al-svg" viewBox="0 0 %d %d" role="group" aria-labelledby="al-webt-%s"><title id="al-webt-%s">%s</title>' % (W, H, e(a["id"]), e(a["id"]),
            e("Linked decisions: " + "; ".join(DEC[k["id"]]["name"] for k in K))),
            '<rect width="%d" height="%d" rx="14" fill="%s"/>' % (W, H, CREAM)]
     pts = []
@@ -366,7 +366,7 @@ def related(d):
 
 LITE_CSS = """<style id="imr-al">html[lang="id"] .al-en{display:none}html:not([lang="id"]) .al-id{display:none}
 .al{margin:40px 0 0;padding:24px 0 0;border-top:2px solid #172D24}.al h3{margin:22px 0 8px;font-size:1.1rem}.al-kin li{margin:0 0 6px}
-.al-gap{border:2px dashed #B8612A;border-radius:10px;padding:12px 16px;margin:14px 0;background:#FFF8F0}.al-note{font-size:.9rem;opacity:.9}
+.al-gap{border:2px dashed #B8612A;border-radius:10px;padding:12px 16px;margin:14px 0;background:#FFF8F0}.al-note{font-size:.9rem;color:#2E2A26}
 .al-form{margin:18px 0 0;padding:14px 18px;border:1px solid rgba(120,110,100,.45);border-radius:10px;background:rgba(255,255,255,.45)}.al-form summary{cursor:pointer;font-weight:600}
 .al-form fieldset{border:0;padding:0;margin:10px 0 0}.al-form .al-rate{display:flex;flex-wrap:wrap;gap:8px}.al-form .al-rate label{border:1px solid #C8BCB1;border-radius:999px;padding:4px 12px;cursor:pointer;background:#fff}
 .al-form textarea,.al-form select{display:block;width:100%;max-width:520px;box-sizing:border-box;margin-top:4px;padding:8px 10px;font:inherit;border:1px solid #C8BCB1;border-radius:6px;background:#fff}
@@ -534,7 +534,7 @@ for a in AL:
 WEB_H = max(820, 15 * len(nodes))
 P = layout(nodes, [(x, y) for x, y, _ in edges])
 W, H = WEB_W, WEB_H
-svg = ['<svg class="al-svg" id="al-web" viewBox="0 0 %d %d" role="img" aria-labelledby="al-web-t"><title id="al-web-t">%s</title><rect width="%d" height="%d" rx="16" fill="%s"/>'
+svg = ['<svg class="al-svg" id="al-web" viewBox="0 0 %d %d" role="group" aria-labelledby="al-web-t"><title id="al-web-t">%s</title><rect width="%d" height="%d" rx="16" fill="%s"/>'
        % (W, H, "Web of decisions: %d decisions and the links between them, grouped by region" % len(nodes), W, H, CREAM)]
 for x, y, r in edges:
     _, _, col, dash = REL[r]
