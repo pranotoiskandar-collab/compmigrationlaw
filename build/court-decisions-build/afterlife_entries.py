@@ -17,7 +17,10 @@
 #   reading) are reviewed by IMR. An accepted alternative reading goes in
 #   "readings": [dict(by=, affiliation=, en=, id=, refs=[...])]; everyone whose
 #   contribution is used AND who ticked "credit me" goes in
-#   "contributors": [dict(name=, affiliation=, what_en=, what_id=, date=)]. Never credit
+#   "contributors": [dict(name=, affiliation=, kind=rating|correction|reading|gap, what_en=, what_id=, date=)].
+#   Readers who help this way are a third kind of helper, beside staff and volunteers:
+#   they are credited on the decision page and under "Readers who helped" on /court-decisions/web/.
+# - "gaps": what we searched for and could not find; shown with an invitation to help. Never credit
 #   someone who did not tick the box; never publish an email address.
 # - Indonesian (_id) follows the site's translation rules: "kami" voice, lowercase
 #   "anda", law titles translated with English in brackets.
@@ -584,8 +587,63 @@ X = {
         debate_id="Inilah putusan kawasan utama bahwa kewarganegaraan anak tidak boleh bergantung pada status migrasi orang tuanya. Putusan ini dibaca bersama putusan kewarganegaraan Jepang 2008 dan keputusan komite anak Afrika tentang anak-anak Nubia di Kenya.",
         kin=[("do-tc-168-2013", "contrast"), ("expelled-dominicans-2014", "sequel"), ("jp-nationality-2008", "same"), ("acerwc-nubian-2011", "same")]),
 }
+# What we looked for and found after a first search (22 Dec 2026), added to the entries.
+def _add(i, path=None, refs=None):
+    e = next(x for x in E if x["id"] == i)
+    base = len(e["refs"])
+    for r in refs or []:
+        e["refs"].append(r)
+    for p in path or []:
+        p["refs"] = [base + n for n in p["refs"]]
+        e["path"].append(p)
+
+
+_add("do-tc-168-2013",
+     path=[dict(d="2015-02", kind="unenforced", en="When the deadline passed, only 8,755 of the roughly 110,000 people in 'Group B' (births never registered) had applied for the naturalisation route.",
+                id="Ketika batas waktu berakhir, hanya 8.755 dari sekitar 110.000 orang di 'Kelompok B' (kelahiran yang tidak pernah dicatat) yang mendaftar untuk jalur naturalisasi.", refs=[1])],
+     refs=[dict(t="Amnesty International, 'Without papers, I am no one': stateless people in the Dominican Republic (AMR 27/2755/2015)", u="https://www.amnesty.org/ar/wp-content/uploads/2021/05/AMR2719882015ENGLISH.pdf", kind="secondary")])
+_add("za-mahlangu-2020",
+     path=[dict(d="2023-11", kind="unenforced", en="Three years on, fewer than 20 domestic workers' claims have been submitted, a legal aid group reports; Maria Mahlangu's own family's claim was held up because her former employers would not fill in the forms.",
+                id="Tiga tahun kemudian, menurut sebuah lembaga bantuan hukum, kurang dari 20 klaim pekerja rumah tangga yang diajukan; klaim keluarga Maria Mahlangu sendiri tertahan karena mantan majikannya tidak mau mengisi formulir.", refs=[1, 2])],
+     refs=[dict(t="allAfrica (Daily Maverick), 'Three years after the landmark ConCourt ruling, very little has changed with their access to compensation', 28 November 2023", u="https://allafrica.com/stories/202311280019.html", kind="news"),
+           dict(t="The Citizen, 'Domestic workers need more time to lodge compensation claims, say unions'", u="https://www.citizen.co.za/news/domestic-workers-need-more-time-to-lodge-compensation-claims-say-unions", kind="news")])
+_add("afct-anudo-2018",
+     path=[dict(d="2018-04", kind="people", en="His lawyers say the ruling means he can come back from the border zone; whether Tanzania has carried it out is not yet reported.",
+                id="Para pengacaranya menyatakan putusan ini berarti ia dapat kembali dari zona perbatasan; apakah Tanzania telah menjalankannya belum dilaporkan.", refs=[1])],
+     refs=[dict(t="Asylum Access, 'A man unlawfully deported can return from no man's land on border with Kenya; Tanzania must improve immigration laws', 2018", u="https://asylumaccess.org/?p=5160", kind="secondary")])
+
+# Knowledge gaps: what we looked for and could not find. Shown with an invitation to help.
+GAPS = {
+    "serrano-2009": ("Have the struck-down words ever been removed from the printed law? A 2014 bill tried. We could not confirm whether any later law, such as the 2021 law that created the Department of Migrant Workers, did so.",
+                     "Apakah kata-kata yang dibatalkan itu pernah dihapus dari teks undang-undang? Sebuah RUU 2014 mencobanya. Kami belum dapat memastikan apakah undang-undang berikutnya, seperti undang-undang 2021 yang membentuk Departemen Pekerja Migran, telah menghapusnya."),
+    "vallejos-2013": ("What happened to Evangeline Vallejos after 2013? Did she stay in Hong Kong?",
+                      "Apa yang terjadi pada Evangeline Vallejos setelah 2013? Apakah ia tetap di Hong Kong?"),
+    "brasil-verde-2016": ("Has the criminal conviction of the ranch owner and manager become final, and have all the workers been paid?",
+                          "Apakah putusan pidana terhadap pemilik dan pengelola peternakan sudah berkekuatan tetap, dan apakah semua pekerja sudah dibayar?"),
+    "za-mahlangu-2020": ("How many domestic workers' claims has the Compensation Fund paid since 2023? Was the Mahlangu family's own claim finally paid?",
+                         "Berapa banyak klaim pekerja rumah tangga yang telah dibayar Dana Kompensasi sejak 2023? Apakah klaim keluarga Mahlangu sendiri akhirnya dibayar?"),
+    "sg-parti-liyani-2020": ("What changed in how police and prosecutors handle employers' complaints against domestic workers after this case?",
+                             "Apa yang berubah dalam cara polisi dan penuntut umum menangani pengaduan majikan terhadap pekerja rumah tangga setelah perkara ini?"),
+    "hk-erwiana-2015": ("Was the HK$809,430 award actually paid in full?", "Apakah ganti rugi HK$809.430 itu benar-benar dibayar penuh?"),
+    "th-andy-hall-2016": ("How exactly did the 10 million baht civil case end? Some reports say the company withdrew it in October 2020; others describe a Supreme Court ruling in 2021.",
+                          "Bagaimana tepatnya perkara perdata 10 juta baht itu berakhir? Sebagian laporan menyebut perusahaan mencabutnya pada Oktober 2020; laporan lain menyebut putusan Mahkamah Agung pada 2021."),
+    "do-tc-168-2013": ("How many people lost their documents because of the ruling, and how many have them back? No official count has been published.",
+                       "Berapa banyak orang yang kehilangan dokumen karena putusan ini, dan berapa yang sudah memperolehnya kembali? Belum ada angka resmi yang dipublikasikan."),
+    "pk-darshan-masih-1990": ("On what date was the judgment delivered? It is reported in the 1990 volume, but some accounts date it to 1989.",
+                              "Pada tanggal berapa putusan ini dibacakan? Putusan ini dimuat dalam jilid 1990, tetapi sebagian sumber menyebut 1989."),
+    "oc-18-2003": ("Has a court in Asia, Africa or the Middle East relied on this opinion? We have not yet found one.",
+                   "Apakah ada pengadilan di Asia, Afrika, atau Timur Tengah yang bersandar pada pendapat ini? Kami belum menemukannya."),
+    "il-adam-2013": ("Where did the people held at Holot go after it closed in 2018?", "Ke mana orang-orang yang ditahan di Holot pergi setelah fasilitas itu ditutup pada 2018?"),
+    "afct-anudo-2018": ("Has Tanzania restored Anudo's nationality and changed its law, as the Court ordered?", "Apakah Tanzania telah memulihkan kewarganegaraan Anudo dan mengubah undang-undangnya, sebagaimana diperintahkan Mahkamah?"),
+    "jp-mclean-1978": ("Is the Supreme Court's own English translation of the judgment online? We could not find a stable link.",
+                       "Apakah terjemahan bahasa Inggris resmi dari Mahkamah Agung untuk putusan ini tersedia daring? Kami belum menemukan tautan yang tetap."),
+    "in-asiad-1982": ("Did the Asiad workers receive the wages owed to them after the judgment?", "Apakah para pekerja Asiad menerima upah yang menjadi hak mereka setelah putusan?"),
+    "yean-bosico-2005": ("Did the Dominican Republic pay the compensation and give the two girls their documents?", "Apakah Republik Dominika membayar ganti rugi dan memberikan dokumen kepada kedua anak itu?"),
+}
+
 for e in E:
     e.update(X[e["id"]])
+    e["gaps"] = [dict(en=GAPS[e["id"]][0], id=GAPS[e["id"]][1])]
     e["kin"] = [dict(id=k, rel=r) for k, r in e["kin"]]
     e["stars"] = max(1, sum(e["rate"].values()))
 

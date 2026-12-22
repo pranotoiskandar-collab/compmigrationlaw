@@ -36,6 +36,7 @@ if not SRC.is_file():
 AL = json.loads(SRC.read_text(encoding="utf-8"))["entries"]
 DEC = {r["id"]: r for r in csv.DictReader(open(DATA / "court-decisions" / "decisions.csv", encoding="utf-8"))}
 CD = SITE / "court-decisions"
+storied_ids = [a["id"] for a in AL]
 e = lambda s: html.escape(str(s or ""), quote=True)
 
 INK, GREEN, ORANGE, GREY, CREAM = "#172D24", "#1E6B4A", "#B8612A", "#8A8178", "#FBF7EF"
@@ -68,6 +69,8 @@ TESTS = [
     ("debate", "Debate: it is a reference point in comparative or international debate", "Perdebatan: menjadi titik rujukan dalam perdebatan komparatif atau internasional"),
     ("attention", "Attention: it drew wide public or media attention", "Perhatian: menarik perhatian luas publik atau media"),
 ]
+HELP = {"rating": ("rated it", "menilai"), "correction": ("corrected it", "mengoreksi"), "reading": ("offered another reading", "menawarkan cara membaca lain"),
+        "gap": ("filled a gap", "mengisi kekosongan")}
 REFKIND = {"official": ("official text", "teks resmi"), "scholarly": ("scholarly", "ilmiah"), "news": ("news report, secondary", "berita, sumber sekunder"),
            "secondary": ("secondary source", "sumber sekunder"), "imr": ("in this collection", "dalam koleksi ini")}
 REGION_EN = {"asia": "Asia", "africa": "Africa", "latam": "Latin America", "americas": "Americas (comparison)", "europe": "Europe (comparison)",
@@ -106,9 +109,10 @@ html[lang="id"] .al-en{display:none}html:not([lang="id"]) .al-id{display:none}
 .al-form label.b{display:block;margin:12px 0 0;font-weight:500}
 .al-form button{margin-top:14px;font:600 15px 'Figtree',system-ui,sans-serif;padding:8px 18px;border-radius:999px;border:1px solid currentColor;background:transparent;color:inherit;cursor:pointer}
 .al-note{font-size:.9rem;opacity:.9}
+.al-gap{border:2px dashed #B8612A;border-radius:10px;padding:12px 16px;margin:18px 0;background:#FFF8F0}
 </style>"""
 
-FORM_JS = """<script>document.addEventListener('submit',function(e){var f=e.target;if(!f.matches||!f.matches('form[name="decision-rating"]')||!window.fetch)return;e.preventDefault();var l=f.querySelector('[name=language]');if(l)l.value=document.documentElement.lang||'en';fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(f)).toString()}).then(function(r){if(!r.ok)throw 0;var p=document.createElement('p');p.setAttribute('role','status');p.style.fontWeight='600';p.textContent=document.documentElement.lang==='id'?'Terima kasih. Masukan anda sudah kami terima.':'Thank you. We have received your contribution.';f.replaceWith(p);}).catch(function(){f.submit();});});</script>"""
+FORM_JS = """<script>document.addEventListener('click',function(e){var b=e.target.closest('[data-algap]');if(!b)return;var d=document.getElementById('contribute');if(!d)return;d.open=true;var r=d.querySelector('input[name=contribution][value=gap]');if(r)r.checked=true;});</script><script>document.addEventListener('submit',function(e){var f=e.target;if(!f.matches||!f.matches('form[name="decision-rating"]')||!window.fetch)return;e.preventDefault();var l=f.querySelector('[name=language]');if(l)l.value=document.documentElement.lang||'en';fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(f)).toString()}).then(function(r){if(!r.ok)throw 0;var p=document.createElement('p');p.setAttribute('role','status');p.style.fontWeight='600';p.textContent=document.documentElement.lang==='id'?'Terima kasih. Masukan anda sudah kami terima.':'Thank you. We have received your contribution.';f.replaceWith(p);}).catch(function(){f.submit();});});</script>"""
 
 
 def bi(en, id_, tag="span"):
@@ -234,6 +238,13 @@ def section(a):
     if a["trivia"]:
         rows.append('<div class="al-trivia"><h3 style="margin-top:4px">%s</h3>%s</div>' % (bi("Did you know?", "Tahukah anda?"),
                     "".join("<p>%s%s</p>" % (bi(cite(t["en"], s), cite(t["id"], s)), "") for t in a["trivia"])))
+    if a.get("gaps"):
+        rows.append('<div class="al-gap"><h3 style="margin-top:4px">%s</h3><p>%s</p><ul>%s</ul><p><a class="g-btn" href="#contribute" data-algap>%s</a></p></div>' % (
+            bi("Can you help? What we still don't know", "Bisakah anda membantu? Yang belum kami ketahui"),
+            bi("We searched official records, court sites, scholarship and the press, and could not find the answer to this:",
+               "Kami sudah menelusuri catatan resmi, situs pengadilan, karya ilmiah, dan pers, tetapi belum menemukan jawaban untuk hal ini:"),
+            "".join("<li>%s</li>" % bi(e(g["en"]), e(g["id"])) for g in a["gaps"]),
+            bi("I know something about this", "Saya tahu sesuatu tentang ini")))
     if a.get("readings"):
         rows.append("<h3>%s</h3>" % bi("Other readings", "Cara membaca lain"))
         rows.append("".join('<blockquote class="al-why" style="border-left-color:#B8612A">%s<footer>— %s%s</footer></blockquote>' % (
@@ -245,8 +256,9 @@ def section(a):
                                                  "Terakhir diperiksa %s. Tahu lebih banyak tentang kelanjutan putusan ini? Tulis ke secretariat@theimr.org beserta sumbernya." % e(a["checked"])))
     if a.get("contributors"):
         rows.append("<h3>%s</h3>" % bi("Contributors", "Kontributor"))
-        rows.append('<ul class="al-kin">%s</ul>' % "".join("<li><b>%s</b>%s: %s (%s)</li>" % (
-            e(c["name"]), (", " + e(c["affiliation"])) if c.get("affiliation") else "", bi(e(c["what_en"]), e(c.get("what_id") or c["what_en"])), e(c["date"])) for c in a["contributors"]))
+        rows.append('<ul class="al-kin">%s</ul>' % "".join("<li><b>%s</b>%s · <i>%s</i>: %s (%s)</li>" % (
+            e(c["name"]), (", " + e(c["affiliation"])) if c.get("affiliation") else "", bi(*HELP[c.get("kind", "gap")]),
+            bi(e(c["what_en"]), e(c.get("what_id") or c["what_en"])), e(c["date"])) for c in a["contributors"]))
     rows.append(rating_form(s))
     rows.append("</section>")
     return "".join(rows)
@@ -257,7 +269,8 @@ def rating_form(s):
     opts = "".join('<label><input type="radio" name="stars" value="%d"> %s</label>' % (n, "★" * n) for n in range(1, 6))
     kinds = [("rating", "Rate how important it is", "Menilai seberapa penting"),
              ("correction", "Correct something in this entry", "Mengoreksi sesuatu dalam entri ini"),
-             ("reading", "Propose another reading of the decision", "Mengusulkan cara membaca lain atas putusan ini")]
+             ("reading", "Propose another reading of the decision", "Mengusulkan cara membaca lain atas putusan ini"),
+             ("gap", "Fill a gap: tell us what happened", "Mengisi kekosongan: ceritakan apa yang terjadi")]
     kr = "".join('<label><input type="radio" name="contribution" value="%s"%s> %s</label>' % (v, " checked" if i == 0 else "", bi(e(en), e(id_))) for i, (v, en, id_) in enumerate(kinds))
     return ('<details class="al-form" id="contribute"><summary>%s</summary><form name="decision-rating" method="POST" action="/court-decisions/web/" data-netlify="true" netlify-honeypot="website">'
             '<input type="hidden" name="form-name" value="decision-rating"><input type="hidden" name="decision" value="%s"><input type="hidden" name="language" value="en">'
@@ -274,7 +287,7 @@ def rating_form(s):
             '<label class="b" style="display:flex;gap:8px;font-weight:400"><input type="checkbox" name="credit_ok" value="yes"> <span>%s</span></label>'
             '<label class="b" for="al-mail-%s">%s</label><input type="email" id="al-mail-%s" name="email" autocomplete="email" style="display:block;width:100%%;max-width:520px;box-sizing:border-box;margin-top:4px;padding:8px 10px;font:inherit;border:1px solid #C8BCB1;border-radius:6px;background:#fff">'
             '<p class="al-note">%s</p><button type="submit">%s</button></form></details>') % (
-        bi("Rate it, correct it, or offer another reading", "Nilai, koreksi, atau tawarkan cara membaca lain"), e(s),
+        bi("Help with this entry: rate it, correct it, fill a gap or offer another reading", "Bantu entri ini: nilai, koreksi, isi kekosongan, atau tawarkan cara membaca lain"), e(s),
         bi("What would you like to do?", "Apa yang ingin anda lakukan?"), kr,
         bi("Your rating (for a rating; optional otherwise)", "Penilaian anda (untuk menilai; selain itu tidak wajib)"), opts,
         e(s), bi("Your rating reason, correction, or reading of the decision", "Alasan penilaian, koreksi, atau cara anda membaca putusan ini"), e(s),
@@ -312,6 +325,104 @@ for a in AL:
                % (bi("Read the story behind it, and what came after ↓", "Baca kisah di baliknya, dan apa yang terjadi sesudahnya ↓"), "★" * a["stars"] + "☆" * (5 - a["stars"])), h, count=1)
     page.write_text(h, encoding="utf-8")
     done += 1
+
+
+# 1b. Every other decision page: what we do not know yet, related decisions, and the help form.
+# (oto, 22 Dec 2026: "build all this for each decision".) The researched story comes later,
+# batch by batch; until then the page says plainly what is missing and invites help.
+linked_from = {}
+for a in AL:
+    for k in a["kin"]:
+        linked_from.setdefault(k["id"], []).append((a["id"], k["rel"]))
+by_issue = {}
+for d in DEC.values():
+    if d["status"] in ("S", "P"):
+        for iss in filter(None, d["issues"].split(";")):
+            by_issue.setdefault(iss, []).append(d)
+for v in by_issue.values():
+    v.sort(key=lambda d: (d["id"] not in storied_ids, -int((d["date"] or "0")[:4] or 0)))
+
+
+def related(d):
+    out, seen = [], {d["id"]}
+    for i, rel in linked_from.get(d["id"], []):
+        out.append((i, {"sequel": "sequel", "same": "same", "contrast": "contrast", "builds": "builds", "compare": "compare"}[rel])); seen.add(i)
+    issues = [x for x in d["issues"].split(";") if x]
+    for iss in issues:
+        for o in by_issue.get(iss, []):
+            if len(out) >= 3:
+                break
+            if o["id"] not in seen and o["country"] == d["country"]:
+                out.append((o["id"], "same")); seen.add(o["id"])
+    for iss in issues:
+        for o in by_issue.get(iss, []):
+            if len(out) >= 6:
+                break
+            if o["id"] not in seen and o["region"] != d["region"]:
+                out.append((o["id"], "compare")); seen.add(o["id"])
+    return out[:6]
+
+
+LITE_CSS = """<style id="imr-al">html[lang="id"] .al-en{display:none}html:not([lang="id"]) .al-id{display:none}
+.al{margin:40px 0 0;padding:24px 0 0;border-top:2px solid #172D24}.al h3{margin:22px 0 8px;font-size:1.1rem}.al-kin li{margin:0 0 6px}
+.al-gap{border:2px dashed #B8612A;border-radius:10px;padding:12px 16px;margin:14px 0;background:#FFF8F0}.al-note{font-size:.9rem;opacity:.9}
+.al-form{margin:18px 0 0;padding:14px 18px;border:1px solid rgba(120,110,100,.45);border-radius:10px;background:rgba(255,255,255,.45)}.al-form summary{cursor:pointer;font-weight:600}
+.al-form fieldset{border:0;padding:0;margin:10px 0 0}.al-form .al-rate{display:flex;flex-wrap:wrap;gap:8px}.al-form .al-rate label{border:1px solid #C8BCB1;border-radius:999px;padding:4px 12px;cursor:pointer;background:#fff}
+.al-form textarea,.al-form select{display:block;width:100%;max-width:520px;box-sizing:border-box;margin-top:4px;padding:8px 10px;font:inherit;border:1px solid #C8BCB1;border-radius:6px;background:#fff}
+.al-form label.b{display:block;margin:12px 0 0;font-weight:500}.al-form button{margin-top:14px;font:600 15px 'Figtree',system-ui,sans-serif;padding:8px 18px;border-radius:999px;border:1px solid currentColor;background:transparent;color:inherit;cursor:pointer}</style>"""
+
+
+def lite(d):
+    cand = d["status"] == "C"
+    q = []
+    if cand:
+        q.append(("Has anyone read this judgment? We have found it but not yet written it up.", "Apakah ada yang sudah membaca putusan ini? Kami sudah menemukannya, tetapi belum menuliskannya."))
+    q.append(("What happened after it: was it carried out, appealed, overturned or ignored?", "Apa yang terjadi sesudahnya: apakah dijalankan, dibanding, dibatalkan, atau diabaikan?"))
+    q.append(("Has another court followed it, or a book or article cited it?", "Apakah pengadilan lain mengikutinya, atau buku atau artikel mengutipnya?"))
+    q.append(("Did a law, rule or practice change because of it?", "Apakah undang-undang, aturan, atau praktik berubah karenanya?"))
+    q.append(("What happened to the people in the case?", "Apa yang terjadi pada orang-orang dalam perkara ini?"))
+    rel = related(d)
+    rows = ['<section class="al" id="story" aria-labelledby="al-h">',
+            '<h2 id="al-h">%s</h2>' % bi("What came after, and how you can help", "Apa yang terjadi sesudahnya, dan bagaimana anda dapat membantu"),
+            '<p>%s</p>' % bi("We are writing the story behind each decision and what came after it, most important decisions first. For this one, we do not know yet:",
+                             "Kami sedang menulis kisah di balik setiap putusan dan apa yang terjadi sesudahnya, dimulai dari putusan yang paling penting. Untuk putusan ini, kami belum tahu:"),
+            '<div class="al-gap"><ul>%s</ul><p><a class="g-btn" href="#contribute" data-algap>%s</a></p></div>' % (
+                "".join("<li>%s</li>" % bi(e(en), e(id_)) for en, id_ in q), bi("I know something about this", "Saya tahu sesuatu tentang ini"))]
+    if rel:
+        rows.append("<h3>%s</h3>" % bi("Related decisions", "Putusan terkait"))
+        rows.append('<ul class="al-kin">%s</ul>' % "".join('<li><a href="/court-decisions/d/%s/">%s</a> (%s, %s): %s · <a href="/court-decisions/#compare/%s,%s">%s</a></li>' % (
+            e(i), e(DEC[i]["name"]), e(DEC[i]["country"]), e(DEC[i]["date"][:4]), bi(e(REL[r][0].lower()), e(REL[r][1].lower())), e(d["id"]), e(i),
+            bi("compare side by side", "bandingkan berdampingan")) for i, r in rel))
+        rows.append('<p class="al-note">%s <a href="/court-decisions/web/">%s</a></p>' % (
+            bi("Chosen from the same topics in the same country, and in other regions.", "Dipilih dari topik yang sama di negara yang sama, dan di kawasan lain."),
+            bi("See the web of decisions", "Lihat jaring putusan")))
+    rows.append(rating_form(d["id"]))
+    rows.append("</section>")
+    return "".join(rows)
+
+
+storied_ids = set(storied_ids)
+n_lite = 0
+for d in DEC.values():
+    if d["id"] in storied_ids:
+        continue
+    page = CD / "d" / d["id"] / "index.html"
+    if not page.is_file():
+        continue
+    h = page.read_text(encoding="utf-8")
+    if 'id="story"' in h:
+        continue
+    sec = lite(d)
+    for anchor in ["<h2>Sources</h2>", '<p><a href="/court-decisions/#d/']:
+        if anchor in h:
+            h = h.replace(anchor, sec + anchor, 1)
+            break
+    else:
+        h = h.replace("</main>", sec + "</main>", 1)
+    h = h.replace("</head>", LITE_CSS + "</head>", 1).replace("</body>", FORM_JS + "</body>", 1)
+    page.write_text(h, encoding="utf-8")
+    n_lite += 1
+print("  afterlife: %d other decision pages with the help box, related decisions and form" % n_lite)
 
 
 # 2. The web of decisions
@@ -455,6 +566,18 @@ for a in sorted(AL, key=lambda a: (-a["stars"], DEC[a["id"]]["date"])):
     d = DEC[a["id"]]
     cards.append('<li><a href="/court-decisions/d/%s/#story"><b>%s</b></a> (%s, %s) <span class="al-stars" style="font-size:1rem" aria-label="%d of 5">%s</span><br>%s</li>' % (
         e(a["id"]), e(d["name"]), e(d["country"]), e(d["date"][:4]), a["stars"], "★" * a["stars"] + "☆" * (5 - a["stars"]), bi(e(a["hook_en"]), e(a["hook_id"]))))
+helpers = [(c, a["id"]) for a in AL for c in a.get("contributors", [])]
+gaps = [(a, g) for a in AL for g in a.get("gaps", [])]
+extra = '<h2>%s</h2><p>%s</p><ul class="al-kin">%s</ul>' % (
+    bi("Open questions: help us fill the gaps", "Pertanyaan terbuka: bantu kami mengisi kekosongan"),
+    bi("We looked first, in official records, court sites, scholarship and the press. These are the answers we could not find. If you know, or know where to look, tell us on the decision's page; with your permission we credit you by name.",
+       "Kami sudah menelusuri lebih dahulu, di catatan resmi, situs pengadilan, karya ilmiah, dan pers. Inilah jawaban yang belum kami temukan. Jika anda tahu, atau tahu di mana mencarinya, beri tahu kami di halaman putusan itu; dengan izin anda, nama anda kami cantumkan."),
+    "".join('<li><a href="/court-decisions/d/%s/#contribute">%s</a>: %s</li>' % (e(a["id"]), e(DEC[a["id"]]["name"]), bi(e(g["en"]), e(g["id"]))) for a, g in gaps))
+extra += '<h2>%s</h2>%s' % (bi("Readers who helped", "Pembaca yang membantu"),
+    '<ul class="al-kin">%s</ul>' % "".join("<li><b>%s</b>%s · <i>%s</i> · <a href=\"/court-decisions/d/%s/#story\">%s</a></li>" % (
+        e(c["name"]), (", " + e(c["affiliation"])) if c.get("affiliation") else "", bi(*HELP[c.get("kind", "gap")]), e(i), e(DEC[i]["name"])) for c, i in helpers)
+    if helpers else "<p>%s</p>" % bi("No one yet. Be the first: rate a decision, correct an entry, fill a gap or offer another reading, and we will credit you here and on the decision's page.",
+                                    "Belum ada. Jadilah yang pertama: nilai sebuah putusan, koreksi entri, isi kekosongan, atau tawarkan cara membaca lain, dan nama anda kami cantumkan di sini dan di halaman putusan itu."))
 shell = (CD / "d" / "index.html").read_text(encoding="utf-8")
 head, rest = shell.split("<main", 1)
 foot = rest[rest.index("</main>") + 7:]
@@ -466,7 +589,7 @@ foot = foot.replace("</body>", WEB_JS + "</body>", 1)
 main = ('<main style="padding:48px 0 72px" id="court-decisions-web"><div style="max-width:1120px;margin:0 auto;padding:0 24px">'
         '<p class="g-note"><a href="/court-decisions/">Migration Jurisprudence from the South</a> ›</p>'
         '<h1>%s</h1><p class="al-hook">%s</p><p>%s</p>%s<p class="al-note">%s</p>'
-        '<h2>%s</h2><ol class="al-kin">%s</ol><p class="al-note">%s</p></div></main>') % (
+        '<h2>%s</h2><ol class="al-kin">%s</ol><p class="al-note">%s</p>%s</div></main>') % (
     bi("Web of decisions", "Jaring putusan"),
     bi("No court decides alone. Each ruling answers an older one, is answered by a newer one, or meets its twin in another country.",
        "Tidak ada pengadilan yang memutus sendirian. Setiap putusan menjawab putusan yang lebih tua, dijawab oleh putusan yang lebih baru, atau bertemu kembarannya di negara lain."),
@@ -483,7 +606,7 @@ main = ('<main style="padding:48px 0 72px" id="court-decisions-web"><div style="
        "Ketuk atau arahkan kursor ke sebuah titik untuk menyorot kaitannya dan membaca kartunya. Ketuk kawasan atau jenis kaitan untuk menyembunyikan atau menampilkannya. Gunakan “+ Bandingkan” pada sampai tiga putusan untuk menyandingkannya."),
     bi("Decisions with a story", "Putusan dengan kisah"), "".join(cards),
     bi("We add stories in batches, starting with the most important decisions. Stars: one point each for reach, force, afterlife, place in the debate and public attention.",
-       "Kami menambahkan kisah secara bertahap, dimulai dari putusan yang paling penting. Bintang: satu poin masing-masing untuk jangkauan, kekuatan, kelanjutan, tempat dalam perdebatan, dan perhatian publik."))
+       "Kami menambahkan kisah secara bertahap, dimulai dari putusan yang paling penting. Bintang: satu poin masing-masing untuk jangkauan, kekuatan, kelanjutan, tempat dalam perdebatan, dan perhatian publik."), extra)
 (CD / "web").mkdir(exist_ok=True)
 (CD / "web" / "index.html").write_text(head + main + foot, encoding="utf-8")
 sm = SITE / "sitemap.xml"
