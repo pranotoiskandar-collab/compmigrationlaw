@@ -641,6 +641,12 @@ GAPS = {
     "yean-bosico-2005": ("Did the Dominican Republic pay the compensation and give the two girls their documents?", "Apakah Republik Dominika membayar ganti rugi dan memberikan dokumen kepada kedua anak itu?"),
 }
 
+# Batch 2 (22 Dec 2026): the next 15 decisions, kept in their own file.
+from afterlife_batch2 import E2, X2, GAPS2  # noqa: E402
+E += E2
+X.update(X2)
+GAPS.update(GAPS2)
+
 for e in E:
     e.update(X[e["id"]])
     e["gaps"] = [dict(en=GAPS[e["id"]][0], id=GAPS[e["id"]][1])]

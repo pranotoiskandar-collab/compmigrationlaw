@@ -426,6 +426,29 @@ print("  afterlife: %d other decision pages with the help box, related decisions
 
 
 # 2. The web of decisions
+# Short labels on the map; the full name is in the tooltip and the card.
+SHORT = {"kr-mtu-2015": "Migrants' Trade Union", "in-migrants-2021": "Migrant Labourers (India)", "jp-nationality-2008": "Nationality Act art. 3",
+         "kr-eps-2011": "Korea job-change limit", "mk-127-2023": "MK 127 (fishers)", "br-stf-adpf-509-2020": "Dirty list (ADPF 509)",
+         "oc-18-2003": "Advisory Opinion OC-18", "do-tc-168-2013": "TC/0168/13", "tw-jy-708-2013": "J.Y. Interpretation 708",
+         "brasil-verde-2016": "Hacienda Brasil Verde", "th-andy-hall-2016": "Andy Hall", "hk-erwiana-2015": "Erwiana",
+         "pk-darshan-masih-1990": "Darshan Masih", "in-asiad-1982": "Asiad workers", "il-adam-2013": "Adam v. Knesset",
+         "expelled-dominicans-2014": "Expelled Dominicans", "yean-bosico-2005": "Yean and Bosico", "za-larbi-odam-1997": "Larbi-Odam",
+         "za-khosa-2004": "Khosa", "za-mahlangu-2020": "Mahlangu", "afct-anudo-2018": "Anudo", "jp-mclean-1978": "McLean",
+         "hk-ga-2014": "GA (right to work)", "sg-parti-liyani-2020": "Parti Liyani", "hoffman-2002": "Hoffman Plastic",
+         "kav-laoved-2006": "Kav LaOved", "velez-loor-2010": "Vélez Loor", "sameer-2014": "Sameer", "serrano-2009": "Serrano",
+         "vallejos-2013": "Vallejos"}
+
+
+def label(n):
+    d = DEC[n]
+    if n in SHORT:
+        lab = SHORT[n]
+    else:
+        lab = d["name"].split(" v. ")[0] if " v. " in d["name"] else d["name"].split(" (")[0]
+        lab = lab if len(lab) <= 24 else lab[:22].rstrip() + "…"
+    return "%s (%s)" % (lab, d["date"][:4])
+
+
 def layout(nodes, edges, seed=7):
     """Small force layout, pulled towards a home spot for each region so continents cluster."""
     order = ["latam", "americas", "intl", "europe", "africa", "mideast", "gulf", "asia", "pacific"]
@@ -458,22 +481,37 @@ def layout(nodes, edges, seed=7):
     for n in nodes:
         P[n][0] = .07 + .86 * (P[n][0] - min(xs)) / ((max(xs) - min(xs)) or 1)
         P[n][1] = .06 + .86 * (P[n][1] - min(ys)) / ((max(ys) - min(ys)) or 1)
-    W_, H_ = 1100, 820
+    W_, H_ = WEB_W, WEB_H
     rad = lambda n: (10 + 4 * storied[n]["stars"]) if n in storied else 9
-    for _ in range(400):
+
+    def box(n):
+        """Half-width, top and bottom of a dot plus its label, in pixels around the dot's centre."""
+        r = rad(n)
+        if n not in storied:
+            return r + 6, r + 6, r + 6
+        return max(r, 3.9 * len(label(n)) + 4) + 8, r + 6, r + 26
+    for _ in range(600):
         moved = False
         for i, a in enumerate(nodes):
+            ba = box(a)
             for b in nodes[i + 1:]:
+                bb = box(b)
                 dx, dy = (P[a][0] - P[b][0]) * W_, (P[a][1] - P[b][1]) * H_
-                d = math.hypot(dx, dy) or 1e-3
-                gap = rad(a) + rad(b) + (46 if a in storied and b in storied else 16)
-                if d < gap:
-                    push = (gap - d) / 2
-                    P[a][0] += dx / d * push / W_; P[a][1] += dy / d * push / H_
-                    P[b][0] -= dx / d * push / W_; P[b][1] -= dy / d * push / H_
+                ox = ba[0] + bb[0] - abs(dx)
+                oy = (ba[2] + bb[1] + dy) if dy <= 0 else (bb[2] + ba[1] - dy)
+                if ox > 0 and oy > 0:
+                    # separate along the axis that needs the smaller move
+                    if ox * H_ / W_ < oy:
+                        m = (ox / 2 + 1) / W_ * (1 if dx >= 0 else -1)
+                        P[a][0] += m; P[b][0] -= m
+                    else:
+                        m = (oy / 2 + 1) / H_ * (1 if dy >= 0 else -1)
+                        P[a][1] += m; P[b][1] -= m
                     moved = True
         for n in nodes:
-            P[n][0] = min(.95, max(.05, P[n][0])); P[n][1] = min(.93, max(.05, P[n][1]))
+            hw, top, bot = box(n)
+            P[n][0] = min(1 - hw / W_, max(hw / W_, P[n][0]))
+            P[n][1] = min(1 - bot / H_, max(top / H_, P[n][1]))
         if not moved:
             break
     return P
@@ -481,6 +519,7 @@ def layout(nodes, edges, seed=7):
 
 storied = {a["id"]: a for a in AL}
 nodes, edges = list(storied), []
+WEB_W = 1200
 for a in AL:
     for k in a["kin"]:
         if k["id"] not in nodes:
@@ -491,8 +530,9 @@ for a in AL:
             if p["link"] not in nodes:
                 nodes.append(p["link"])
             edges.append((a["id"], p["link"], "sequel"))
+WEB_H = max(820, 15 * len(nodes))
 P = layout(nodes, [(x, y) for x, y, _ in edges])
-W, H = 1100, 820
+W, H = WEB_W, WEB_H
 svg = ['<svg class="al-svg" id="al-web" viewBox="0 0 %d %d" role="img" aria-labelledby="al-web-t"><title id="al-web-t">%s</title><rect width="%d" height="%d" rx="16" fill="%s"/>'
        % (W, H, "Web of decisions: %d decisions and the links between them, grouped by region" % len(nodes), W, H, CREAM)]
 for x, y, r in edges:
@@ -504,12 +544,11 @@ for n in nodes:
     x, y = P[n][0] * W, P[n][1] * H
     st = storied.get(n)
     r = 10 + 4 * st["stars"] if st else 9
-    lab = d["name"] if len(d["name"]) <= 30 else d["name"][:28].rstrip() + "…"
     svg.append('<g class="wn" data-id="%s" data-region="%s" tabindex="0" role="button"><a href="/court-decisions/d/%s/%s"><title>%s (%s, %s)</title><circle cx="%.0f" cy="%.0f" r="%d" fill="%s" stroke="%s" stroke-width="%d"/>' % (
         e(n), e(d["region"]), e(n), "#story" if st else "", e(d["name"]), e(d["country"]), e(d["date"][:4]), x, y, r, RCOL.get(d["region"], INK), "#fff" if not st else INK, 2 if not st else 3))
     if st:
         svg.append('<text x="%.0f" y="%.0f" font-size="13" font-weight="700" text-anchor="middle" fill="%s" font-family="Figtree,system-ui,sans-serif" '
-                   'paint-order="stroke" stroke="%s" stroke-width="4">%s (%s)</text>' % (x, y + r + 16, INK, CREAM, e(lab), e(d["date"][:4])))
+                   'paint-order="stroke" stroke="%s" stroke-width="4">%s</text>' % (x, y + r + 16, INK, CREAM, e(label(n))))
     svg.append("</a></g>")
 svg.append("</svg>")
 # Data and script for the interactive web: tap or hover a decision to light up its links
