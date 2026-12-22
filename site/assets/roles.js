@@ -355,6 +355,33 @@
     orderHome(r);
   }
 
+  // The same question in the opening block, so it is on the first screen of a phone too (oto, 22 Dec 2026):
+  // short choices under the headline; picking one shows the full set of places in "Start here" below.
+  var heroAsk;
+  function renderHeroAsk(r) {
+    var hero = doc.querySelector('.wm-hero h1') || doc.querySelector('main h1');
+    if (!hero) return;
+    if (!heroAsk) {
+      heroAsk = doc.createElement('div');
+      heroAsk.className = 'imr-r-hero'; heroAsk.setAttribute('data-noi18n', '');
+      hero.parentNode.insertBefore(heroAsk, hero.nextSibling);
+      heroAsk.addEventListener('click', function (e) {
+        var b = e.target.closest('[data-role]'); if (!b) return;
+        choose(b.getAttribute('data-role'), 'hero');
+        var target = start || doc.querySelector('.imr-start');
+        if (target) setTimeout(function () {
+          target.scrollIntoView({behavior: reduced() ? 'auto' : 'smooth', block: 'start'});
+          var h2 = target.querySelector('.imr-r-h'); if (h2) { h2.setAttribute('tabindex', '-1'); h2.focus({preventScroll: true}); }
+        }, 80);
+      });
+    }
+    heroAsk.hidden = !!r;
+    if (r) return;
+    heroAsk.innerHTML = '<div class="imr-r-hero-q">' + esc(t(UI.ask)) + '</div><ul role="list">' + ROLES.map(function (x) {
+      return '<li><button type="button" data-role="' + x.key + '">' + esc(t(x.short)) + '</button></li>';
+    }).join('') + '</ul>';
+  }
+
   /* ---------- Every page: the switch in the menu, marks, the "Next, for you" band, notes ---------- */
   var sw;
   function renderSwitch(r) {
@@ -482,7 +509,7 @@
     if (busy) return; busy = true;
     var r = current();
     root.setAttribute('data-imr-role', r ? r.key : '');
-    if (HOME) renderHome(r);
+    if (HOME) { renderHeroAsk(r); renderHome(r); }
     renderSwitch(r); markMenu(r); renderNext(r); renderNote(r);
     busy = false;
   }
@@ -537,6 +564,15 @@
       '.imr-r-worker .imr-r-lead li:first-child b{color:#B3261E}',
       '@media (max-width:760px){.imr-r-lead{grid-template-columns:1fr}.imr-r-lead a,.imr-r-lead li+li a{margin:0;padding:16px 36px 16px 0;border-left:0}',
       '.imr-r-lead li+li a{margin-left:0}.imr-r-n{font-size:30px;margin-bottom:6px}.imr-r-lead i{right:4px}.imr-r-sub,.imr-r-why{font-size:16px}}',
+      // The question in the opening block.
+      '.imr-r-hero{margin:18px 0 20px;padding:14px 0 0;border-top:1px solid #DCCDB4}',
+      '.imr-r-hero-q{margin:0 0 10px;font:600 12px/1.4 ' + sans + ';letter-spacing:.14em;text-transform:uppercase;color:#8F4422}',
+      '.imr-r-hero ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}',
+      '.imr-r-hero li{margin:0}',
+      '.imr-r-hero button{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;min-height:40px;padding:8px 14px;border:1px solid #2E2116;border-radius:999px;font:600 14px/1.2 ' + sans + ';color:#2E2116;background:#FAF7F2;transition:background .2s ease,color .2s ease}',
+      '.imr-r-hero button:hover{background:#2E2116;color:#FAF7F2}',
+      '.imr-r-hero button:focus-visible{outline:2px solid #8F4422;outline-offset:2px}',
+      '.imr-r-hero[hidden]{display:none}',
       // The switch in the main menu.
       '.imr-r-sw{position:relative;display:inline-block;vertical-align:middle;margin:0 10px 0 auto;color:#2E2116}',
       '.ed-mast .imr-r-sw+.ed-search{margin-left:0}',
@@ -552,7 +588,7 @@
       '.imr-r-sw-all{border-top:1px solid #DCCDB4!important;margin-top:4px!important;color:#5B5446!important}',
       '.imr-r-sw-menu small{display:block;margin:8px 16px 0;font:12px/1.4 ' + sans + ';color:#5B5446}',
       // Phones: the masthead row is full, so the switch sits beside the Menu button.
-      '@media (max-width:700px){.ed-mast .ed-brand{order:1}.ed-mast .ed-search{order:2}.ed-mast .ed-burger{order:3}.ed-mast .imr-r-sw{order:4;margin:0 auto 0 0}.ed-mast .ed-navrow{order:5}',
+      '@media (max-width:700px){.ed-mast .ed-brand{order:1}.ed-mast .ed-search{order:2}.ed-mast .ed-burger{order:3}.ed-mast .imr-r-sw{order:4;flex-basis:100%;margin:0}.ed-mast .ed-navrow{order:5}',
       '.imr-r-sw-btn{max-width:200px;padding:9px 12px}.imr-r-sw-menu{position:fixed;left:12px;right:12px;width:auto}}',
       // Menu links meant for this visitor.
       '.nav .menu a.imr-r-mark::before{content:"";display:inline-block;width:6px;height:6px;margin:0 8px 2px -14px;border-radius:50%;background:#8F4422;vertical-align:middle}',
