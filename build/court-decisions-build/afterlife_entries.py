@@ -36,12 +36,12 @@ E.append(dict(
     why_en="It is the clearest case in Asia of a court telling a lawmaker that migrant workers cannot be paid less compensation simply because they work abroad, and of the lawmaker answering back.",
     why_id="Inilah perkara paling jelas di Asia ketika pengadilan menegaskan kepada pembentuk undang-undang bahwa pekerja migran tidak boleh menerima ganti rugi lebih kecil hanya karena bekerja di luar negeri, dan pembentuk undang-undang membalasnya.",
     story_en=[
-        "In 1998 Antonio Serrano, a Filipino seafarer, signed on as chief officer of a ship for twelve months. At the airport he was told the post was not free after all and he would sail as second officer, for less pay. After about two months on board he was sent home [1].",
+        "In 1998 Antonio Serrano, a Filipino seafarer, signed on as chief officer of a ship for twelve months, at US$1,400 a month. On the day he left, 19 March 1998, he was made to accept a lower contract as second officer, at US$1,000, on a promise that he would be made chief officer by the end of April. The promise was not kept. He refused to stay on as second officer and was sent home on 26 May 1998, after two months and seven days [1].",
         "The law said a worker fired without cause abroad could recover his salary for the rest of the contract, or three months for each year left, whichever was less. For Serrano that meant three months instead of more than nine [1]. Workers fired at home had no such ceiling.",
         "On 24 March 2009 the Supreme Court struck the clause down. It held that singling out overseas workers for a smaller remedy broke the guarantee of equal protection, and it used its strictest test to do so [1].",
     ],
     story_id=[
-        "Pada 1998 Antonio Serrano, pelaut asal Filipina, dikontrak sebagai mualim satu (chief officer) selama dua belas bulan. Di bandara ia diberi tahu bahwa jabatan itu ternyata tidak tersedia dan ia akan berlayar sebagai mualim dua, dengan gaji lebih kecil. Setelah sekitar dua bulan di kapal, ia dipulangkan [1].",
+        "Pada 1998 Antonio Serrano, pelaut asal Filipina, dikontrak sebagai mualim satu (chief officer) selama dua belas bulan, dengan gaji US$1.400 per bulan. Pada hari keberangkatannya, 19 Maret 1998, ia terpaksa menerima kontrak yang lebih rendah sebagai mualim dua, dengan gaji US$1.000, dengan janji akan diangkat menjadi mualim satu pada akhir April. Janji itu tidak ditepati. Ia menolak terus bekerja sebagai mualim dua dan dipulangkan pada 26 Mei 1998, setelah dua bulan tujuh hari [1].",
         "Undang-undang menyatakan bahwa pekerja yang diberhentikan tanpa alasan di luar negeri dapat menuntut gaji untuk sisa masa kontrak, atau tiga bulan untuk setiap tahun yang tersisa, mana yang lebih kecil. Bagi Serrano, itu berarti tiga bulan, bukan lebih dari sembilan [1]. Pekerja yang diberhentikan di dalam negeri tidak dibatasi seperti itu.",
         "Pada 24 Maret 2009 Mahkamah Agung membatalkan klausul itu. Mahkamah berpendapat bahwa memberi pekerja di luar negeri ganti rugi lebih kecil melanggar jaminan perlakuan yang sama (equal protection), dan menggunakan ujinya yang paling ketat [1].",
     ],
@@ -94,16 +94,16 @@ E.append(dict(
 
 E.append(dict(
     id="brasil-verde-2016", checked="2026-12-22",
-    hook_en="A cattle ranch in the Amazon, and the first time an international court said 'slavery'.",
-    hook_id="Sebuah peternakan sapi di Amazon, dan pertama kalinya pengadilan internasional menyebut 'perbudakan'.",
+    hook_en="A farm in the Amazon, and the first time the Inter-American Court found a country responsible for slavery.",
+    hook_id="Sebuah perkebunan di Amazon, dan pertama kalinya Mahkamah HAM Inter-Amerika menyatakan sebuah negara bertanggung jawab atas perbudakan.",
     why_en="It is the first judgment of the Inter-American Court on slavery, and it ties modern forced labour to poverty and internal migration: the workers were recruited from poorer states to work far from home.",
     why_id="Inilah putusan pertama Mahkamah HAM Inter-Amerika tentang perbudakan, dan putusan ini mengaitkan kerja paksa modern dengan kemiskinan dan migrasi di dalam negeri: para pekerja direkrut dari negara bagian yang lebih miskin untuk bekerja jauh dari rumah.",
     story_en=[
-        "Fazenda Brasil Verde is a cattle ranch in Pará, in the Brazilian Amazon. Men were brought there by labour brokers, put in debt for food and tools, and kept working under armed guard. Labour inspectors visited several times from the late 1980s. In March 2000 an inspection rescued 85 workers [1].",
+        "Fazenda Brasil Verde is a large farm in the state of Pará, in the Brazilian Amazon. A labour broker, a 'gato', recruited men from poorer states with promises of good pay, transport, food and lodging. They arrived already owing money for the journey and their tools, had their work papers taken, and worked under orders, threats and armed watch. Complaints reached the federal police from 1988, and labour inspectors visited in 1996 and 1997. On 15 March 2000 an inspection rescued 85 workers [1].",
         "Nobody was punished. Sixteen years later, on 20 October 2016, the Inter-American Court found Brazil responsible for failing to prevent slavery and to investigate it, and it said the workers were targets because they were poor: a 'structural historical discrimination' [1]. It ordered Brazil to reopen the investigation and to pay the workers [1].",
     ],
     story_id=[
-        "Fazenda Brasil Verde adalah peternakan sapi di Pará, di Amazon Brasil. Para pria dibawa ke sana oleh calo tenaga kerja, dijerat utang untuk makanan dan alat kerja, dan dipaksa bekerja di bawah penjagaan bersenjata. Pengawas ketenagakerjaan beberapa kali datang sejak akhir 1980-an. Pada Maret 2000 sebuah pemeriksaan membebaskan 85 pekerja [1].",
+        "Fazenda Brasil Verde adalah sebuah perkebunan besar di negara bagian Pará, di Amazon Brasil. Seorang calo tenaga kerja, 'gato', merekrut para pria dari negara bagian yang lebih miskin dengan janji gaji yang baik, transportasi, makan, dan tempat tinggal. Mereka tiba dalam keadaan sudah berutang untuk perjalanan dan peralatan, dokumen kerja mereka diambil, dan mereka bekerja di bawah perintah, ancaman, dan penjagaan bersenjata. Pengaduan sampai ke polisi federal sejak 1988, dan pengawas ketenagakerjaan datang pada 1996 dan 1997. Pada 15 Maret 2000 sebuah pemeriksaan membebaskan 85 pekerja [1].",
         "Tidak ada yang dihukum. Enam belas tahun kemudian, pada 20 Oktober 2016, Mahkamah Inter-Amerika menyatakan Brasil bertanggung jawab karena gagal mencegah dan menyelidiki perbudakan, dan menyatakan para pekerja menjadi sasaran karena mereka miskin: sebuah 'diskriminasi struktural historis' [1]. Mahkamah memerintahkan Brasil membuka kembali penyidikan dan membayar ganti rugi kepada para pekerja [1].",
     ],
     path=[
@@ -111,15 +111,15 @@ E.append(dict(
         dict(d="2016-10-20", kind="decision", en="Judgment: Brazil responsible for slavery and trafficking (Article 6 of the American Convention).", id="Putusan: Brasil bertanggung jawab atas perbudakan dan perdagangan orang (Pasal 6 Konvensi Amerika).", refs=[1]),
         dict(d="2017-08-22", kind="appeal", en="The Court explains its judgment at Brazil's request (interpretation judgment).", id="Mahkamah menjelaskan putusannya atas permintaan Brasil (putusan penafsiran).", refs=[2]),
         dict(d="2019-11-22", kind="enforced", en="First compliance review: some measures done, others open.", id="Pemeriksaan kepatuhan pertama: sebagian langkah dijalankan, sebagian belum.", refs=[2]),
-        dict(d="2023-10-18", kind="enforced", en="Second review: partial compliance. Many workers located and paid; the ranch owner and manager convicted, but the conviction is not yet final.", id="Pemeriksaan kedua: kepatuhan sebagian. Banyak pekerja ditemukan dan dibayar; pemilik dan pengelola peternakan dihukum, tetapi putusannya belum berkekuatan tetap.", refs=[2]),
+        dict(d="2023-10-18", kind="enforced", en="Review of the order to investigate: partial compliance. Brazil reopened the criminal investigation in 2017 and set up a Brasil Verde working group in the federal prosecution service.", id="Pemeriksaan atas perintah penyidikan: kepatuhan sebagian. Brasil membuka kembali penyidikan pidana pada 2017 dan membentuk kelompok kerja Brasil Verde di kejaksaan federal.", refs=[2]),
         dict(d="2020", kind="followed", en="At home, Brazil's Supreme Court upholds the public 'dirty list' of employers caught using slave labour.", id="Di dalam negeri, Mahkamah Agung Federal Brasil menguatkan 'daftar hitam' publik pemberi kerja yang terbukti memakai kerja perbudakan.", refs=[3], link="br-stf-adpf-509-2020"),
     ],
     trivia=[
-        dict(en="Finding and paying the victims was itself a puzzle: many had moved on, changed names on documents or had no fixed address, and the Court praised Brazil's effort to trace them [2].", id="Menemukan dan membayar para korban menjadi teka-teki tersendiri: banyak yang sudah pindah, namanya berbeda di dokumen, atau tak punya alamat tetap, dan Mahkamah memuji upaya Brasil melacak mereka [2].", refs=[2]),
+        dict(en="Brazil's prosecutors answered the judgment by setting up a team named after the farm, the Brasil Verde working group, to reopen a case that had been closed for years [2].", id="Kejaksaan Brasil menjawab putusan ini dengan membentuk tim yang dinamai sesuai perkebunan itu, kelompok kerja Brasil Verde, untuk membuka kembali perkara yang sudah bertahun-tahun ditutup [2].", refs=[2]),
     ],
     refs=[
         dict(t="Workers of the Hacienda Brasil Verde v. Brazil, Series C No. 318, judgment of 20 October 2016 (official summary, Spanish)", u="https://www.corteidh.or.cr/docs/casos/articulos/resumen_318_esp.pdf", kind="official"),
-        dict(t="Inter-American Court, resolution on compliance with the judgment, 18 October 2023 (Spanish)", u="https://www.corteidh.or.cr/docs/supervisiones/trab_fazBras_18_10_23_es.pdf", kind="official"),
+        dict(t="Inter-American Court, resolution on compliance with the order to investigate, 18 October 2023 (Spanish)", u="https://www.corteidh.or.cr/docs/supervisiones/trab_fazBras_18_10_23_es.pdf", kind="official"),
         dict(t="Brazil Supreme Federal Court, ADPF 509 (entry in this collection)", u="https://theimr.org/court-decisions/d/br-stf-adpf-509-2020/", kind="imr"),
     ],
 ))
@@ -131,12 +131,12 @@ E.append(dict(
     why_en="Domestic work is one of the main jobs migrant women do, in South Africa and abroad. This judgment shows a court ending a household-work exclusion, and making the fix reach back 26 years.",
     why_id="Pekerjaan rumah tangga adalah salah satu pekerjaan utama perempuan migran, di Afrika Selatan maupun di negara lain. Putusan ini menunjukkan pengadilan mengakhiri pengecualian pekerjaan rumah tangga, dan membuat perbaikannya berlaku surut 26 tahun.",
     story_en=[
-        "Maria Mahlangu worked for the same family in Pretoria for 22 years. In 2012 she drowned in their swimming pool while at work [1][2]. Her daughter Sylvia asked the state compensation fund for help. She was told no: the compensation law left out 'domestic employees employed as such in a private household' [2].",
-        "With domestic workers' unions behind her, Sylvia went to court. On 19 November 2020 the Constitutional Court declared the exclusion invalid. It found the rule hit Black women hardest, and it let claims go back to 27 April 1994, the day of South Africa's first democratic election [2][3].",
+        "Maria Mahlangu worked for the same family in Pretoria for 22 years. In 2012 she drowned in their swimming pool while at work [1][2]. Her daughter Sylvia asked the Department of Labour about compensation. She was told no: the compensation law left out 'domestic employees employed as such in a private household' [2][3].",
+        "With a domestic workers' union beside her, Sylvia went to court. The High Court declared the exclusion invalid in May 2019, and on 19 November 2020 the Constitutional Court confirmed it. Because most domestic workers are Black women, it found, the rule discriminated against them on grounds of race, sex and gender. It let claims go back to 27 April 1994, the day of South Africa's first democratic election [2][3][6].",
     ],
     story_id=[
-        "Maria Mahlangu bekerja pada satu keluarga yang sama di Pretoria selama 22 tahun. Pada 2012 ia tenggelam di kolam renang mereka saat bekerja [1][2]. Putrinya, Sylvia, meminta bantuan dana kompensasi negara. Permintaannya ditolak: undang-undang kompensasi mengecualikan 'pekerja domestik yang dipekerjakan di rumah tangga pribadi' [2].",
-        "Didukung serikat pekerja rumah tangga, Sylvia menggugat ke pengadilan. Pada 19 November 2020 Mahkamah Konstitusi menyatakan pengecualian itu tidak sah. Mahkamah berpendapat aturan itu paling memukul perempuan kulit hitam, dan mengizinkan klaim berlaku surut hingga 27 April 1994, hari pemilu demokratis pertama Afrika Selatan [2][3].",
+        "Maria Mahlangu bekerja pada satu keluarga yang sama di Pretoria selama 22 tahun. Pada 2012 ia tenggelam di kolam renang mereka saat bekerja [1][2]. Putrinya, Sylvia, menanyakan kompensasi kepada Departemen Tenaga Kerja. Permintaannya ditolak: undang-undang kompensasi mengecualikan 'pekerja domestik yang dipekerjakan di rumah tangga pribadi' [2].",
+        "Bersama sebuah serikat pekerja rumah tangga, Sylvia menggugat ke pengadilan. Pengadilan Tinggi menyatakan pengecualian itu tidak sah pada Mei 2019, dan pada 19 November 2020 Mahkamah Konstitusi menguatkannya. Karena sebagian besar pekerja rumah tangga adalah perempuan kulit hitam, menurut Mahkamah, aturan itu mendiskriminasi mereka atas dasar ras, jenis kelamin, dan gender. Mahkamah mengizinkan klaim berlaku surut hingga 27 April 1994, hari pemilu demokratis pertama Afrika Selatan [2][3][6].",
     ],
     path=[
         dict(d="2012", kind="people", en="Maria Mahlangu dies at work; the claim is refused.", id="Maria Mahlangu meninggal saat bekerja; klaim ditolak.", refs=[2]),
@@ -145,7 +145,7 @@ E.append(dict(
         dict(d="2022-11", kind="unenforced", en="Two years on, fewer than ten domestic workers' claims have been processed, advocates say.", id="Dua tahun kemudian, menurut para pendamping, kurang dari sepuluh klaim pekerja rumah tangga yang diproses.", refs=[5]),
     ],
     trivia=[
-        dict(en="The cut-off date the Court chose, 27 April 1994, is Freedom Day, a public holiday in South Africa [3].", id="Tanggal batas yang dipilih Mahkamah, 27 April 1994, adalah Hari Kebebasan (Freedom Day), hari libur nasional di Afrika Selatan [3].", refs=[3]),
+        dict(en="The cut-off date the Court chose, 27 April 1994, is Freedom Day, a public holiday in South Africa [3][6].", id="Tanggal batas yang dipilih Mahkamah, 27 April 1994, adalah Hari Kebebasan (Freedom Day), hari libur nasional di Afrika Selatan [3][6].", refs=[3, 6]),
     ],
     refs=[
         dict(t="Daily Maverick, 'Victory: ConCourt finally upholds domestic workers' right to compensation and dignity', 19 November 2020", u="https://www.dailymaverick.co.za/article/2020-11-19-victory-concourt-finally-upholds-domestic-workers-right-to-compensation-and-dignity", kind="news"),
@@ -153,6 +153,7 @@ E.append(dict(
         dict(t="Mahlangu and Another v. Minister of Labour and Others [2020] ZACC 24 (SAFLII)", u="https://www.saflii.org/za/cases/ZACC/2020/24.html", kind="official"),
         dict(t="Mondaq, 'Compensation for Occupational Injuries and Diseases Amendment Act 10 of 2022'", u="https://webiis08.mondaq.com/southafrica/employee-rights-labour-relations/1737092/compensation-for-occupational-injuries-and-diseases-amendment-act-10-of-2022", kind="secondary"),
         dict(t="Nelson Mandela Foundation, media statement two years after the judgment", u="https://www.nelsonmandela.org/news/entry/media-statement-two-years-after-constitutional-court-victory-domestic-workers-are-yet-to-attain-justice", kind="secondary"),
+        dict(t="South African Government, Public holidays (27 April: Freedom Day)", u="https://www.gov.za/about-sa/public-holidays", kind="official"),
     ],
 ))
 
@@ -214,7 +215,7 @@ E.append(dict(
     ],
     refs=[
         dict(t="TIME, 'Erwiana Sulistyaningsih: Hong Kong domestic helper and migrant worker'", u="https://time.com/3702548/erwiana-sulistyaningsih-domestic-helper-hong-kong-migrant-worker", kind="news"),
-        dict(t="HKSAR v. Law Wan-tung, DCCC 474/2014 (Hong Kong Judiciary legal reference system, search by case number)", u="https://legalref.judiciary.hk/", kind="official"),
+        dict(t="HKSAR v. Law Wan-tung, District Court, 2015: the judgment is not on HKLII; search the Judiciary's legal reference system by party name (case number not confirmed)", u="https://legalref.judiciary.hk/", kind="official"),
         dict(t="The Jakarta Post, 'Hong Kong woman ordered to pay abused Indonesian maid $100,000', 21 December 2017", u="https://www.thejakartapost.com/news/2017/12/21/hong-kong-woman-ordered-to-pay-abused-indonesian-maid-100000-.html", kind="news"),
         dict(t="South China Morning Post, report on the employer's appeal and the second victim's damages", u="https://www.scmp.com/print/news/hong-kong/law-crime/article/2134786/hong-kong-woman-jailed-torturing-domestic-helper-erwiana", kind="news"),
     ],
@@ -277,7 +278,7 @@ E.append(dict(
     ],
     refs=[
         dict(t="Juliana Deguis (Wikipedia overview)", u="https://en.wikipedia.org/wiki/Juliana_Deguis", kind="secondary"),
-        dict(t="Tribunal Constitucional de la República Dominicana, Sentencia TC/0168/13 (court website)", u="https://www.tribunalconstitucional.gob.do/", kind="official"),
+        dict(t="Tribunal Constitucional de la República Dominicana, Sentencia TC/0168/13 (court website; the ruling is also summarised in the Inter-American Court's judgment in Expelled Dominicans and Haitians, Series C No. 282)", u="https://www.tribunalconstitucional.gob.do/", kind="official"),
         dict(t="Expelled Dominicans and Haitians v. Dominican Republic (entry in this collection)", u="https://theimr.org/court-decisions/d/expelled-dominicans-2014/", kind="imr"),
         dict(t="Dominican Today / DR1, 'Supreme Court rejects appeal by Juliana Deguis Pierre', 22 March 2021", u="https://dr1.com/news/2021/03/22/supreme-court-rejects-appeal-by-juliana-deguis-pierre", kind="news"),
     ],

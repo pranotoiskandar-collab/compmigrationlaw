@@ -702,7 +702,7 @@ main = ('<main style="padding:48px 0 72px" id="court-decisions-web"><div style="
         '<noscript><p>%s</p></noscript>' % (
             "Web of decisions: %d decisions and %d links, grouped by region and main issue" % (len(nodes), len(edges)),
             bi("Loading %s decisions…" % "{:,}".format(len(nodes)).replace(",", "."), "Memuat %s putusan…" % "{:,}".format(len(nodes)).replace(",", ".")),
-            "The web of decisions needs JavaScript. Every decision is also listed in the collection: /court-decisions/")),
+            'The web of decisions needs JavaScript. Every decision is also listed in <a href="/court-decisions/">the collection</a>, and each one has its own page.')),
     bi("Drag to move around; pinch, use the + and − buttons, double-click or Ctrl + scroll to zoom in. Names appear as you zoom. Tap a dot to light up its links and read its card. Tap a region or a kind of link to hide or show it. Use “+ Compare” on up to three decisions to set them side by side. Each decision's page links straight to its place here.",
        "Seret untuk bergeser; cubit, gunakan tombol + dan −, klik dua kali, atau Ctrl + gulir untuk memperbesar. Nama muncul saat diperbesar. Ketuk sebuah titik untuk menyorot kaitannya dan membaca kartunya. Ketuk kawasan atau jenis kaitan untuk menyembunyikan atau menampilkannya. Gunakan “+ Bandingkan” pada sampai tiga putusan untuk menyandingkannya. Halaman setiap putusan menautkan langsung ke tempatnya di sini."),
     bi("Decisions with a story", "Putusan dengan kisah"), "".join(cards),
