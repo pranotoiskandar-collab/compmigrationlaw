@@ -116,7 +116,8 @@ FORM_JS = """<script>document.addEventListener('click',function(e){var b=e.targe
 
 
 def bi(en, id_, tag="span"):
-    return '<%s class="al-en" lang="en">%s</%s><%s class="al-id" lang="id">%s</%s>' % (tag, en, tag, tag, id_, tag)
+    # Both languages are in the page; CSS shows one. data-noi18n keeps lang.js and the checks off them.
+    return '<%s class="al-en" lang="en" data-noi18n>%s</%s><%s class="al-id" lang="id" data-noi18n>%s</%s>' % (tag, en, tag, tag, id_, tag)
 
 
 def cite(text, slug):
