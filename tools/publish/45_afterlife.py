@@ -585,7 +585,7 @@ if(sel){adj[cur].forEach(function(k){var e=E[k];if(offL[D.rel[e[2]][0]])return;v
 for(var i=0;i<N.length;i++){var n=N[i];if(!on(i))continue;var x=sx(n[7]),y=sy(n[8]),r=rpx(n);if(x<-20||x>Wd+20||y<-20||y>Hd+20)continue;var dim=sel?!nb[i]:(hits&&!hits[i]);cx.globalAlpha=dim?.15:1;cx.beginPath();cx.arc(x,y,r,0,6.2832);cx.fillStyle=D.rg[n[4]][3];cx.fill();if(n[10]===0||i===cur||(hits&&hits[i])){cx.lineWidth=i===cur?3:n[10]===0?2:1.5;cx.strokeStyle=i===cur?'#B8612A':'#172D24';cx.stroke()}}
 cx.globalAlpha=1;cx.textAlign='center';cx.lineJoin='round';var R=[];
 function free(x,y,w,h){for(var k=0;k<R.length;k++){var q=R[k];if(x<q[0]+q[2]&&x+w>q[0]&&y<q[1]+q[3]&&y+h>q[1])return false}R.push([x,y,w,h]);return true}
-function lab(t,x,y,f,w,force){cx.font=f;var tw=cx.measureText(t).width,h=+f.match(/(\d+)px/)[1];if(!free(x-tw/2-3,y-h,tw+6,h+5)&&!force)return;cx.lineWidth=4;cx.strokeStyle='#FBF7EF';cx.strokeText(t,x,y);cx.fillStyle=w||'#172D24';cx.fillText(t,x,y)}
+function lab(t,x,y,f,w,force){cx.font=f;var tw=cx.measureText(t).width,h=+f.match(/(\\d+)px/)[1];if(!free(x-tw/2-3,y-h,tw+6,h+5)&&!force)return;cx.lineWidth=4;cx.strokeStyle='#FBF7EF';cx.strokeText(t,x,y);cx.fillStyle=w||'#172D24';cx.fillText(t,x,y)}
 function nl(i,force){var n=N[i];if(!on(i))return;var x=sx(n[7]),y=sy(n[8]);if(x<-80||x>Wd+80||y<0||y>Hd+20)return;var t=n[12]||((n[1].length>34?n[1].slice(0,32)+'…':n[1])+' ('+n[3]+')');
 cx.globalAlpha=(sel?!nb[i]:(hits&&!hits[i]))?.35:1;lab(t,x,y+rpx(n)+13,(n[10]===0?'700 12px ':'500 11px ')+'Figtree,system-ui,sans-serif',null,force);cx.globalAlpha=1}
 if(sel)nl(cur,true);
@@ -697,8 +697,8 @@ main = ('<main style="padding:48px 0 72px" id="court-decisions-web"><div style="
                 % (ri, RCOL.get(r, INK), bi(e(REGION_EN.get(r, r)), e(REGION_ID.get(r, r)))) for ri, r in enumerate(RKEYS)),
         "".join('<button type="button" class="al-chip" data-fl="%s" aria-pressed="true"><svg width="24" height="8" aria-hidden="true"><line x1="0" y1="4" x2="24" y2="4" stroke="%s" stroke-width="3"%s/></svg>%s</button>'
                 % (k, v[2], ' stroke-dasharray="%s"' % v[3] if v[3] else "", bi(e(v[0]), e(v[1]))) for k, v in REL.items()),
-        '<canvas id="al-cv" tabindex="0" role="img" aria-label="%s"></canvas><p id="al-load">%s</p><div id="al-tip" hidden></div>'
-        '<div class="al-zoom"><button type="button" data-zoom="+" aria-label="Zoom in">+</button><button type="button" data-zoom="-" aria-label="Zoom out">−</button><button type="button" data-zoom="0" aria-label="Show all" style="font-size:13px">⤢</button></div>'
+        '<canvas id="al-cv" tabindex="0" role="img" aria-label="%s" data-noi18n></canvas><p id="al-load">%s</p><div id="al-tip" hidden></div>'
+        '<div class="al-zoom" data-noi18n><button type="button" data-zoom="+" aria-label="Zoom in" data-noi18n>+</button><button type="button" data-zoom="-" aria-label="Zoom out" data-noi18n>−</button><button type="button" data-zoom="0" aria-label="Show all" data-noi18n style="font-size:13px">⤢</button></div>'
         '<noscript><p>%s</p></noscript>' % (
             "Web of decisions: %d decisions and %d links, grouped by region and main issue" % (len(nodes), len(edges)),
             bi("Loading %s decisions…" % "{:,}".format(len(nodes)).replace(",", "."), "Memuat %s putusan…" % "{:,}".format(len(nodes)).replace(",", ".")),
