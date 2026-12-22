@@ -439,6 +439,7 @@
       '<h2 id="cd-dtitle">' + esc(d.name) + "</h2>" +
       '<p class="cd-court">' + esc(d.court) + " · " + esc(fdate(d.date)) + " · " + esc(d.cite) + "</p>" +
       '<p class="cd-pills">' + pill(t(OUT[d.outcome][0], OUT[d.outcome][1]), "o-" + d.outcome) + pill(t("After: ", "Sesudahnya: ") + t(FOL[d.follow][0], FOL[d.follow][1]), "f-" + d.follow) + (d.status === "P" ? pill(t("Checked against the judgment", "Diperiksa dengan teks putusan"), "s-P") : aipill(t("Unverified: summary pre-written by AI from secondary sources, being checked against the judgment", "Belum diverifikasi: ringkasan ditulis lebih dahulu oleh AI dari sumber sekunder, sedang diperiksa dengan teks putusan"), "s-" + d.status)) + mdc(d) + "</p>" +
+      (window.CD_AL && CD_AL[d.id] ? '<p class="cd-story"><a href="/court-decisions/d/' + esc(d.id) + '/#story"><b>' + esc(t("The story behind it, and what came after", "Kisah di baliknya, dan apa yang terjadi sesudahnya")) + "</b>: " + esc(t(CD_AL[d.id].en, CD_AL[d.id].id)) + "</a> " + "★★★★★".slice(0, CD_AL[d.id].s) + "☆☆☆☆☆".slice(0, 5 - CD_AL[d.id].s) + "</p>" : "") +
       '<div class="cd-plain"><h3>' + esc(t("In plain language", "Dalam bahasa sederhana")) + "</h3><p>" + esc(t(d.plain, d.plain_id)) + "</p></div>" +
       '<div class="g-grid2"><div><h3 class="g-h4">' + esc(t("Question", "Pertanyaan")) + "</h3><p>" + esc(t(d.q, d.q_id)) + '</p><h3 class="g-h4">' + esc(t("What the court decided", "Apa yang diputuskan")) + "</h3><p>" + esc(t(d.held, d.held_id)) + "</p>" +
       (ID() && d.held && !d.held_id ? '<p class="g-note">Ringkasan putusan ini dalam bahasa Inggris.</p>' : "") +
@@ -473,6 +474,7 @@
     var h = location.hash.replace(/^#/, "");
     if (h.indexOf("d/") === 0) { S.open = h.slice(2); return true; }
     S.open = null;
+    if (h.indexOf("compare/") === 0) { S.cpick = h.slice(8).split(",").filter(function (x) { return byId[x]; }).slice(0, 3); S.view = "compare"; S.cmode = "cases"; return false; }
     if (h === "situation" || h === "argument" || h === "journey" || h === "compare") S.view = h;
     return false;
   }
