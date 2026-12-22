@@ -677,7 +677,7 @@ foot = rest[rest.index("</main>") + 7:]
 head = re.sub(r"<title>.*?</title>", "<title>Web of decisions · Migration Jurisprudence from the South · Institute for Migrant Rights</title>", head, count=1, flags=re.S)
 head = re.sub(r'<link rel="canonical" href="[^"]*">', '<link rel="canonical" href="%s/court-decisions/web/">' % BASE, head)
 WEB_DESC = ("A map of all %s court decisions on migrant workers in IMR's collection and how they link across countries: what followed, "
-            "what contradicted, what shares the same issue, coloured by region or by outcome. Landmark decisions told as stories, key ones profiled from IMR's data." % "{:,}".format(len(nodes)))
+            "what contradicted, what shares the same issue, coloured by region or by outcome. Landmark decisions told as stories, every other one profiled from IMR's data." % "{:,}".format(len(nodes)))
 head = re.sub(r'<meta name="description" content="[^"]*">', lambda m: '<meta name="description" content="%s">' % html.escape(WEB_DESC), head)
 head = re.sub(r'(<meta (?:property="og:description"|name="twitter:description") content=")[^"]*(")', lambda m: m.group(1) + html.escape(WEB_DESC) + m.group(2), head)
 head = re.sub(r'(<meta (?:property="og:title"|name="twitter:title") content=")[^"]*(")', lambda m: m.group(1) + "Web of decisions · Institute for Migrant Rights" + m.group(2), head)
@@ -737,15 +737,15 @@ if ci.is_file():
     if 'id="al-way"' not in t:
         way = ('<p id="al-way" class="al-note" style="font-size:1rem;margin:10px 0 0"><a href="/court-decisions/web/"><b>%s</b></a> %s</p>' % (
             bi("See the web of decisions", "Lihat jaring putusan"),
-            bi("All %s decisions on one map, linked across countries. The most important ones have a story or a profile built from IMR's data." % "{:,}".format(len(nodes)),
-               "Seluruh %s putusan dalam satu peta, saling terkait antarnegara. Putusan yang paling penting memiliki kisah atau profil yang disusun dari data IMR." % "{:,}".format(len(nodes)).replace(",", "."))))
+            bi("All %s decisions on one map, linked across countries. Every one has a story or a profile built from IMR's data." % "{:,}".format(len(nodes)),
+               "Seluruh %s putusan dalam satu peta, saling terkait antarnegara. Setiap putusan memiliki kisah atau profil yang disusun dari data IMR." % "{:,}".format(len(nodes)).replace(",", "."))))
         t = re.sub(r'(<p class="g-lede">.*?</p>)', lambda m: m.group(1) + way, t, count=1, flags=re.S)
         if 'html[lang="id"] .al-en' not in t:
             t = t.replace("</head>", '<style>html[lang="id"] .al-en{display:none}html:not([lang="id"]) .al-id{display:none}</style></head>', 1)
         # Description rule (16 Dec 2026): the page now offers the web, stories and profiles; the
         # Indonesian description is in tools/publish/id-descriptions.json.
         CDESC = ("Court decisions on migrant workers from national, regional and international courts, led by Asia, Africa, the Middle East and Latin America: "
-                 "what was decided and why, what happened afterwards, plain-language summaries, a web of how the decisions link, and stories or data profiles of the key ones.")
+                 "what was decided and why, what happened afterwards, plain-language summaries, a web of how the decisions link, and a story or data profile for every decision.")
         t = re.sub(r'(<meta (?:name="description"|property="og:description"|name="twitter:description") content=")[^"]*(")', lambda m: m.group(1) + html.escape(CDESC) + m.group(2), t)
     ci.write_text(t, encoding="utf-8")
 print("  afterlife: %d decision pages with a story; web of decisions with %d decisions and %d links" % (done, len(nodes), len(edges)))
