@@ -22,7 +22,6 @@ import csv
 import html
 import json
 import math
-import random
 import re
 import sys
 
@@ -61,6 +60,7 @@ REL = {
     "contrast": ("Same question, other answer", "Pertanyaan sama, jawaban berbeda", ORANGE, ""),
     "builds": ("Builds on or relies on it", "Dikembangkan atau bersandar padanya", GREEN, "2 4"),
     "compare": ("Comparator", "Pembanding", GREY, "5 4"),
+    "issue": ("Shares an issue (from IMR's coding)", "Berbagi isu (dari pengodean IMR)", "#A99C8F", "1 3"),
 }
 TESTS = [
     ("reach", "Reach: it affects a large group of migrants, not only the parties", "Jangkauan: berdampak pada kelompok migran yang besar, bukan hanya para pihak"),
@@ -228,7 +228,7 @@ def section(a):
         kin.append('<li><a href="/court-decisions/d/%s/">%s</a> (%s, %s): %s · <a href="/court-decisions/#compare/%s,%s">%s</a></li>' % (
             e(k["id"]), e(d["name"]), e(d["country"]), e(d["date"][:4]), bi(e(REL[k["rel"]][0].lower()), e(REL[k["rel"]][1].lower())), e(s), e(k["id"]), bi("compare side by side", "bandingkan berdampingan")))
     rows.append('<ul class="al-kin">%s</ul>' % "".join(kin))
-    rows.append('<p><a href="/court-decisions/web/">%s</a></p>' % bi("See it in the web of decisions", "Lihat dalam jaring putusan"))
+    rows.append('<p><a href="/court-decisions/web/#%s">%s</a></p>' % (e(s), bi("See it in the web of decisions", "Lihat dalam jaring putusan")))
     rows.append("<h3>%s</h3>" % bi("How important is it?", "Seberapa penting?"))
     rows.append('<p><span class="al-stars" aria-hidden="true">%s</span> %s</p>' % (star(a["stars"]), bi("<b>%d of 5</b>, IMR's rating" % a["stars"], "<b>%d dari 5</b>, penilaian IMR" % a["stars"])))
     rows.append('<ul class="al-tests">%s</ul>' % "".join('<li><span class="%s" aria-hidden="true">%s</span> %s<span class="sr-only">%s</span></li>' % (
@@ -393,9 +393,8 @@ def lite(d):
         rows.append('<ul class="al-kin">%s</ul>' % "".join('<li><a href="/court-decisions/d/%s/">%s</a> (%s, %s): %s · <a href="/court-decisions/#compare/%s,%s">%s</a></li>' % (
             e(i), e(DEC[i]["name"]), e(DEC[i]["country"]), e(DEC[i]["date"][:4]), bi(e(REL[r][0].lower()), e(REL[r][1].lower())), e(d["id"]), e(i),
             bi("compare side by side", "bandingkan berdampingan")) for i, r in rel))
-        rows.append('<p class="al-note">%s <a href="/court-decisions/web/">%s</a></p>' % (
-            bi("Chosen from the same topics in the same country, and in other regions.", "Dipilih dari topik yang sama di negara yang sama, dan di kawasan lain."),
-            bi("See the web of decisions", "Lihat jaring putusan")))
+        rows.append('<p class="al-note">%s</p>' % bi("Chosen from the same topics in the same country, and in other regions.", "Dipilih dari topik yang sama di negara yang sama, dan di kawasan lain."))
+    rows.append('<p><a href="/court-decisions/web/#%s">%s</a></p>' % (e(d["id"]), bi("See where it sits in the web of decisions", "Lihat posisinya dalam jaring putusan")))
     rows.append(rating_form(d["id"]))
     rows.append("</section>")
     return "".join(rows)
@@ -449,77 +448,8 @@ def label(n):
     return "%s (%s)" % (lab, d["date"][:4])
 
 
-def layout(nodes, edges, seed=7):
-    """Small force layout, pulled towards a home spot for each region so continents cluster."""
-    order = ["latam", "americas", "intl", "europe", "africa", "mideast", "gulf", "asia", "pacific"]
-    home = {r: (0.5 + 0.36 * math.cos(-math.pi + 2 * math.pi * i / len(order)), 0.5 + 0.36 * math.sin(-math.pi + 2 * math.pi * i / len(order))) for i, r in enumerate(order)}
-    rnd = random.Random(seed)
-    P = {n: [home.get(DEC[n]["region"], (0.5, 0.5))[0] + rnd.uniform(-.05, .05), home.get(DEC[n]["region"], (0.5, 0.5))[1] + rnd.uniform(-.05, .05)] for n in nodes}
-    k = 0.35 / math.sqrt(len(nodes))
-    for it in range(400):
-        t = 0.05 * (1 - it / 400) + 0.002
-        F = {n: [0.0, 0.0] for n in nodes}
-        for i, a in enumerate(nodes):
-            for b in nodes[i + 1:]:
-                dx, dy = P[a][0] - P[b][0], P[a][1] - P[b][1]
-                d = math.hypot(dx, dy) or 1e-3
-                f = k * k / d
-                F[a][0] += dx / d * f; F[a][1] += dy / d * f; F[b][0] -= dx / d * f; F[b][1] -= dy / d * f
-        for a, b in edges:
-            dx, dy = P[a][0] - P[b][0], P[a][1] - P[b][1]
-            d = math.hypot(dx, dy) or 1e-3
-            f = d * d / k * 0.5
-            F[a][0] -= dx / d * f; F[a][1] -= dy / d * f; F[b][0] += dx / d * f; F[b][1] += dy / d * f
-        for n in nodes:
-            hx, hy = home.get(DEC[n]["region"], (0.5, 0.5))
-            F[n][0] += (hx - P[n][0]) * 0.8; F[n][1] += (hy - P[n][1]) * 0.8
-            d = math.hypot(*F[n]) or 1e-3
-            P[n][0] += F[n][0] / d * min(d, t)
-            P[n][1] += F[n][1] / d * min(d, t)
-    # fit the drawing into the frame, then push apart dots that still overlap
-    xs, ys = [P[n][0] for n in nodes], [P[n][1] for n in nodes]
-    for n in nodes:
-        P[n][0] = .07 + .86 * (P[n][0] - min(xs)) / ((max(xs) - min(xs)) or 1)
-        P[n][1] = .06 + .86 * (P[n][1] - min(ys)) / ((max(ys) - min(ys)) or 1)
-    W_, H_ = WEB_W, WEB_H
-    rad = lambda n: (10 + 4 * storied[n]["stars"]) if n in storied else 9
-
-    def box(n):
-        """Half-width, top and bottom of a dot plus its label, in pixels around the dot's centre."""
-        r = rad(n)
-        if n not in storied:
-            return r + 6, r + 6, r + 6
-        return max(r, 3.9 * len(label(n)) + 4) + 8, r + 6, r + 26
-    for _ in range(600):
-        moved = False
-        for i, a in enumerate(nodes):
-            ba = box(a)
-            for b in nodes[i + 1:]:
-                bb = box(b)
-                dx, dy = (P[a][0] - P[b][0]) * W_, (P[a][1] - P[b][1]) * H_
-                ox = ba[0] + bb[0] - abs(dx)
-                oy = (ba[2] + bb[1] + dy) if dy <= 0 else (bb[2] + ba[1] - dy)
-                if ox > 0 and oy > 0:
-                    # separate along the axis that needs the smaller move
-                    if ox * H_ / W_ < oy:
-                        m = (ox / 2 + 1) / W_ * (1 if dx >= 0 else -1)
-                        P[a][0] += m; P[b][0] -= m
-                    else:
-                        m = (oy / 2 + 1) / H_ * (1 if dy >= 0 else -1)
-                        P[a][1] += m; P[b][1] -= m
-                    moved = True
-        for n in nodes:
-            hw, top, bot = box(n)
-            P[n][0] = min(1 - hw / W_, max(hw / W_, P[n][0]))
-            P[n][1] = min(1 - bot / H_, max(top / H_, P[n][1]))
-        if not moved:
-            break
-    return P
-
-
 storied = {a["id"]: a for a in AL}
 nodes, edges = list(storied), []
-WEB_W = 1200
 for a in AL:
     for k in a["kin"]:
         if k["id"] not in nodes:
@@ -530,73 +460,195 @@ for a in AL:
             if p["link"] not in nodes:
                 nodes.append(p["link"])
             edges.append((a["id"], p["link"], "sequel"))
-WEB_H = max(820, 15 * len(nodes))
-P = layout(nodes, [(x, y) for x, y, _ in edges])
-W, H = WEB_W, WEB_H
-svg = ['<svg class="al-svg" id="al-web" viewBox="0 0 %d %d" role="img" aria-labelledby="al-web-t"><title id="al-web-t">%s</title><rect width="%d" height="%d" rx="16" fill="%s"/>'
-       % (W, H, "Web of decisions: %d decisions and the links between them, grouped by region" % len(nodes), W, H, CREAM)]
-for x, y, r in edges:
-    _, _, col, dash = REL[r]
-    svg.append('<line class="wl" data-a="%s" data-b="%s" data-rel="%s" x1="%.0f" y1="%.0f" x2="%.0f" y2="%.0f" stroke="%s" stroke-width="2" opacity=".75"%s/>' % (
-        e(x), e(y), r, P[x][0] * W, P[x][1] * H, P[y][0] * W, P[y][1] * H, col, ' stroke-dasharray="%s"' % dash if dash else ""))
+# Every decision with a written summary (status S or P) joins the web, linked to the decisions it
+# shares the most issues with: the closest one anywhere and the closest one in another region.
+# Then any island left is joined to the main web through its closest pair, so nothing stands alone.
+def _set(v):
+    return {x.strip() for x in (v or "").split(";") if x.strip()}
+
+
+STD = {}
+_std = DATA / "international-standards" / "decisions.csv"
+if _std.exists():
+    for r in csv.DictReader(open(_std, encoding="utf-8")):
+        STD[r["id"]] = _set(r.get("ilo")) | _set(r.get("icrmw"))
+pool = [i for i, d in DEC.items() if d["status"] in ("S", "P")]
+for n in pool:
+    if n not in nodes:
+        nodes.append(n)
+pool = [n for n in nodes if n in DEC]
+ISS = {n: _set(DEC[n]["issues"]) for n in pool}
+linked = {frozenset((x, y)) for x, y, _ in edges}
+ISSUE_OF = {}
+
+
+def score(a, b):
+    sh = ISS[a] & ISS[b]
+    return (len(sh) * 3 + min(2, len(STD.get(a, set()) & STD.get(b, set()))), -abs(int(DEC[a]["date"][:4] or 0) - int(DEC[b]["date"][:4] or 0))), sh
+
+
+def add_issue_edge(a, b):
+    key = frozenset((a, b))
+    if key in linked:
+        return
+    linked.add(key)
+    edges.append((a, b, "issue"))
+    ISSUE_OF[key] = sorted(ISS[a] & ISS[b])
+
+
+for a in pool:
+    if a in storied:
+        continue
+    best = sorted(((score(a, b), b) for b in pool if b != a and ISS[a] & ISS[b]), key=lambda t: t[0][0], reverse=True)
+    picks = best[:1] + [t for t in best if DEC[t[1]]["region"] != DEC[a]["region"]][:1]
+    for _, b in picks:
+        add_issue_edge(a, b)
+# join islands
+parent = {n: n for n in nodes}
+
+
+def root(n):
+    while parent[n] != n:
+        parent[n] = parent[parent[n]]
+        n = parent[n]
+    return n
+
+
+for x, y, _ in edges:
+    parent[root(x)] = root(y)
+while True:
+    comps = {}
+    for n in nodes:
+        comps.setdefault(root(n), []).append(n)
+    if len(comps) < 2:
+        break
+    main = max(comps.values(), key=len)
+    small = min(comps.values(), key=len)
+    cand = [(score(a, b), a, b) for a in small for b in main if a in ISS and b in ISS]
+    if not cand:
+        cand = [(((0, 0), set()), small[0], main[0])]
+    _, a, b = max(cand, key=lambda t: t[0][0])
+    add_issue_edge(a, b)
+    parent[root(a)] = root(b)
+# The whole collection goes on the map: every decision is a dot, and every dot is linked (web_full.py).
+from web_full import build as build_web  # noqa: E402
+
+order, XY, WEDGES, GLAB = build_web(DEC, set(storied), edges)
+nodes = order
+edges = [(a, b, r) for a, b, r, _ in WEDGES]
+RKEYS = [r for r in ["asia", "pacific", "gulf", "mideast", "africa", "intl", "europe", "americas", "latam"] if any(DEC[n]["region"] == r for n in nodes)]
+RKEYS += sorted({DEC[n]["region"] or "intl" for n in nodes} - set(RKEYS))
+COURTS = sorted({DEC[n]["court"] for n in nodes})
+CI = {c: i for i, c in enumerate(COURTS)}
+NI = {n: i for i, n in enumerate(nodes)}
+RELK = list(REL)
+WD = {"rg": [[r, REGION_EN.get(r, r), REGION_ID.get(r, r), RCOL.get(r, INK)] for r in RKEYS], "ct": COURTS,
+      "rel": [[k, v[0], v[1], v[2], v[3]] for k, v in REL.items()],
+      "out": {"won": ["Decided for the migrant side", "Diputus untuk pihak migran"], "lost": ["Decided against the migrant side", "Diputus melawan pihak migran"],
+              "partly": ["Partly for the migrant side", "Sebagian untuk pihak migran"], "mixed": ["Mixed result", "Hasil campuran"],
+              "unknown": ["Outcome to be confirmed", "Hasil belum dipastikan"]},
+      "kind": {k: [v[0], v[1], v[2]] for k, v in KIND.items()},
+      "n": [], "e": [], "st": {}, "g": [], "rl": []}
 for n in nodes:
     d = DEC[n]
-    x, y = P[n][0] * W, P[n][1] * H
     st = storied.get(n)
-    r = 10 + 4 * st["stars"] if st else 9
-    svg.append('<g class="wn" data-id="%s" data-region="%s" tabindex="0" role="button"><a href="/court-decisions/d/%s/%s"><title>%s (%s, %s)</title><circle cx="%.0f" cy="%.0f" r="%d" fill="%s" stroke="%s" stroke-width="%d"/>' % (
-        e(n), e(d["region"]), e(n), "#story" if st else "", e(d["name"]), e(d["country"]), e(d["date"][:4]), x, y, r, RCOL.get(d["region"], INK), "#fff" if not st else INK, 2 if not st else 3))
+    tier = 0 if st else 1 if d["status"] in ("S", "P") else 2
+    WD["n"].append([n, d["name"][:140], d["country"], d["date"][:4], RKEYS.index(d["region"] or "intl"), CI[d["court"]], d["outcome"] or "unknown",
+                    round(XY[n][0], 1), round(XY[n][1], 1), st["stars"] if st else 0, tier, d["issues"], label(n) if st else ""])
     if st:
-        svg.append('<text x="%.0f" y="%.0f" font-size="13" font-weight="700" text-anchor="middle" fill="%s" font-family="Figtree,system-ui,sans-serif" '
-                   'paint-order="stroke" stroke="%s" stroke-width="4">%s</text>' % (x, y + r + 16, INK, CREAM, e(label(n))))
-    svg.append("</a></g>")
-svg.append("</svg>")
-# Data and script for the interactive web: tap or hover a decision to light up its links
-# and read its card; filter by region or kind of link; search by name or country.
-WD = {"n": {}, "rel": {k: [v[0], v[1]] for k, v in REL.items()}}
-for n in nodes:
-    d = DEC[n]
-    st = storied.get(n)
-    WD["n"][n] = {"name": d["name"], "cc": d["country"], "y": d["date"][:4], "court": d["court"], "o": d["outcome"],
-                  "s": st["stars"] if st else 0, "en": st["hook_en"] if st else d.get("plain_en", "")[:220], "id": st["hook_id"] if st else d.get("plain_id", "")[:220],
-                  "w": [st["why_en"], st["why_id"]] if st else None,
-                  "p": [[p["d"], p["kind"], p["en"], p["id"]] for p in st["path"]] if st else [[d["date"], "decision", d.get("holding", "")[:200], d.get("holding", "")[:200]]]}
-WD["out"] = {"won": ["Decided for the migrant side", "Diputus untuk pihak migran"], "lost": ["Decided against the migrant side", "Diputus melawan pihak migran"],
-             "partly": ["Partly for the migrant side", "Sebagian untuk pihak migran"], "mixed": ["Mixed result", "Hasil campuran"], "unknown": ["Outcome to be confirmed", "Hasil belum dipastikan"]}
-WD["kind"] = {k: [v[0], v[1], v[2]] for k, v in KIND.items()}
-WEB_JS = """<script>(function(){var W=%s;var svg=document.getElementById('al-web');if(!svg)return;var card=document.getElementById('al-card');
-var ID=function(){return document.documentElement.lang==='id'};var esc=function(s){return String(s||'').replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
-var L=[].slice.call(svg.querySelectorAll('.wl')),N=[].slice.call(svg.querySelectorAll('.wn'));var off={},offRel={},cur=null;
-function vis(){var q=(document.getElementById('al-q').value||'').toLowerCase();N.forEach(function(g){var d=W.n[g.dataset.id];var m=!off[g.dataset.region]&&(!q||(d.name+' '+d.cc+' '+d.y).toLowerCase().indexOf(q)>=0);g.style.display=m?'':'none';g.dataset.v=m?1:0});
-L.forEach(function(l){var a=svg.querySelector('.wn[data-id="'+l.dataset.a+'"]'),b=svg.querySelector('.wn[data-id="'+l.dataset.b+'"]');l.style.display=(offRel[l.dataset.rel]||a.dataset.v==0&&b.dataset.v==0||off[a.dataset.region]||off[b.dataset.region])?'none':''});}
-function focus(id){cur=id;var nb={};nb[id]=1;L.forEach(function(l){var on=l.dataset.a===id||l.dataset.b===id;if(on){nb[l.dataset.a]=1;nb[l.dataset.b]=1}l.style.opacity=id?(on?1:.08):.75;l.style.strokeWidth=on?4:2});
-N.forEach(function(g){g.style.opacity=!id||nb[g.dataset.id]?1:.18});if(!id){card.hidden=true;return}
-var d=W.n[id],links=L.filter(function(l){return l.dataset.a===id||l.dataset.b===id}).map(function(l){var o=l.dataset.a===id?l.dataset.b:l.dataset.a,r=W.rel[l.dataset.rel];return '<li><a href="/court-decisions/d/'+o+'/" data-go="'+o+'">'+esc(W.n[o].name)+'</a> ('+esc(W.n[o].cc)+', '+esc(W.n[o].y)+'): '+esc(ID()?r[1]:r[0]).toLowerCase()+'</li>'}).join('');
-card.innerHTML='<button type="button" class="al-x" aria-label="'+(ID()?'Tutup':'Close')+'">×</button><p style="margin:0" class="al-note">'+esc(d.court)+' · '+esc(d.y)+'</p><h3 style="margin:4px 0 6px">'+esc(d.name)+'</h3>'+(d.s?'<p class="al-stars" style="font-size:1.1rem;margin:0">'+'★★★★★'.slice(0,d.s)+'☆☆☆☆☆'.slice(0,5-d.s)+'</p>':'')+'<p>'+esc(ID()?d.id:d.en)+'</p>'+(links?'<p style="margin:8px 0 4px"><b>'+(ID()?'Terkait dengan':'Linked to')+'</b></p><ul class="al-kin">'+links+'</ul>':'')+'<p style="display:flex;gap:8px;flex-wrap:wrap"><a class="g-btn" href="/court-decisions/d/'+id+'/'+(d.s?'#story':'')+'">'+(d.s?(ID()?'Baca kisahnya':'Read the story'):(ID()?'Buka putusan':'Open the decision'))+' →</a><button type="button" class="g-btn" data-cmp="'+id+'">'+(pick.indexOf(id)>=0?(ID()?'✓ Dibandingkan':'✓ In comparison'):(ID()?'+ Bandingkan':'+ Compare'))+'</button></p>';card.hidden=false;}
-var pick=[];function tray(){var t=document.getElementById('al-cmp');if(!pick.length){t.hidden=true;return}t.hidden=false;var c=pick.map(function(k){return W.n[k]});
+        WD["st"][NI[n]] = [st["hook_en"], st["hook_id"], st["why_en"], st["why_id"], [[p["d"], p["kind"], p["en"], p["id"]] for p in st["path"]]]
+for a, b, r in edges:
+    WD["e"].append([NI[a], NI[b], RELK.index(r)])
+for x, y, r, iss, cnt, rad_ in GLAB:
+    WD["g"].append([round(x, 1), round(y, 1), RKEYS.index(r), iss, cnt, round(rad_, 1)])
+for ri, r in enumerate(RKEYS):
+    pts = [XY[n] for n in nodes if (DEC[n]["region"] or "intl") == r]
+    WD["rl"].append([round((min(p[0] for p in pts) + max(p[0] for p in pts)) / 2, 1), round(min(p[1] for p in pts) - 6, 1), ri, len(pts)])
+(CD / "web-data.json").write_text(json.dumps(WD, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+
+WEB_JS = """<script>(function(){var cv=document.getElementById('al-cv');if(!cv||!window.fetch)return;var cx=cv.getContext('2d'),card=document.getElementById('al-card'),tip=document.getElementById('al-tip'),box=cv.parentNode;
+var ID=function(){return document.documentElement.lang==='id'},esc=function(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+var D,N,E,SO=[],adj,idx={},grid={},CELL=12,offR={},offL={},cur=-1,hits=null,pick=[],V={s:1,x:0,y:0},S0=1,dpr=Math.min(2,window.devicePixelRatio||1),Wd=0,Hd=0,raf=0;
+function T(a,b){return ID()?b:a}
+function rpx(n){var z=Math.sqrt(Math.max(1,V.s/S0));return n[10]===0?(5+1.4*n[9])*Math.min(z,2.2):n[10]===1?2.4*Math.min(z,3):1.2*Math.min(z,4)}
+function on(i){var n=N[i];return !offR[n[4]]}
+function size(){Wd=box.clientWidth;Hd=Math.max(420,Math.min(780,Math.round(window.innerHeight*.72)));cv.width=Wd*dpr;cv.height=Hd*dpr;cv.style.width=Wd+'px';cv.style.height=Hd+'px'}
+function fit(){S0=Math.min(Wd,Hd)/1070;V.s=S0;V.x=(Wd-1000*S0)/2;V.y=(Hd-1000*S0)/2+12}
+function sx(x){return x*V.s+V.x}function sy(y){return y*V.s+V.y}
+function req(){if(!raf)raf=requestAnimationFrame(draw)}
+function draw(){raf=0;if(!D)return;cx.setTransform(dpr,0,0,dpr,0,0);cx.fillStyle='#FBF7EF';cx.fillRect(0,0,Wd,Hd);var z=V.s/S0,sel=cur>=0,nb={};
+if(sel){nb[cur]=1;adj[cur].forEach(function(k){nb[E[k][0]]=1;nb[E[k][1]]=1})}
+D.rel.forEach(function(rl,ri){var ki=rl[0]==='issue';cx.beginPath();var c=0;for(var k=0;k<E.length;k++){var e=E[k];if(e[2]!==ri||offL[rl[0]]||!on(e[0])||!on(e[1]))continue;var a=N[e[0]],b=N[e[1]];var x1=sx(a[7]),y1=sy(a[8]),x2=sx(b[7]),y2=sy(b[8]);if(Math.max(x1,x2)<0||Math.min(x1,x2)>Wd||Math.max(y1,y2)<0||Math.min(y1,y2)>Hd)continue;cx.moveTo(x1,y1);cx.lineTo(x2,y2);c++}
+cx.setLineDash(rl[4]?rl[4].split(' ').map(Number):[]);cx.strokeStyle=rl[3];cx.globalAlpha=sel||hits?.06:(ki?.22:.7);cx.lineWidth=ki?.7:1.6;if(c)cx.stroke()});cx.setLineDash([]);
+if(sel){adj[cur].forEach(function(k){var e=E[k];if(offL[D.rel[e[2]][0]])return;var a=N[e[0]],b=N[e[1]],rl=D.rel[e[2]];cx.beginPath();cx.setLineDash(rl[4]?rl[4].split(' ').map(Number):[]);cx.moveTo(sx(a[7]),sy(a[8]));cx.lineTo(sx(b[7]),sy(b[8]));cx.strokeStyle=rl[0]==='issue'?'#6F6357':rl[3];cx.globalAlpha=1;cx.lineWidth=2.4;cx.stroke()});cx.setLineDash([])}
+for(var i=0;i<N.length;i++){var n=N[i];if(!on(i))continue;var x=sx(n[7]),y=sy(n[8]),r=rpx(n);if(x<-20||x>Wd+20||y<-20||y>Hd+20)continue;var dim=sel?!nb[i]:(hits&&!hits[i]);cx.globalAlpha=dim?.15:1;cx.beginPath();cx.arc(x,y,r,0,6.2832);cx.fillStyle=D.rg[n[4]][3];cx.fill();if(n[10]===0||i===cur||(hits&&hits[i])){cx.lineWidth=i===cur?3:n[10]===0?2:1.5;cx.strokeStyle=i===cur?'#B8612A':'#172D24';cx.stroke()}}
+cx.globalAlpha=1;cx.textAlign='center';cx.lineJoin='round';var R=[];
+function free(x,y,w,h){for(var k=0;k<R.length;k++){var q=R[k];if(x<q[0]+q[2]&&x+w>q[0]&&y<q[1]+q[3]&&y+h>q[1])return false}R.push([x,y,w,h]);return true}
+function lab(t,x,y,f,w,force){cx.font=f;var tw=cx.measureText(t).width,h=+f.match(/(\d+)px/)[1];if(!free(x-tw/2-3,y-h,tw+6,h+5)&&!force)return;cx.lineWidth=4;cx.strokeStyle='#FBF7EF';cx.strokeText(t,x,y);cx.fillStyle=w||'#172D24';cx.fillText(t,x,y)}
+function nl(i,force){var n=N[i];if(!on(i))return;var x=sx(n[7]),y=sy(n[8]);if(x<-80||x>Wd+80||y<0||y>Hd+20)return;var t=n[12]||((n[1].length>34?n[1].slice(0,32)+'…':n[1])+' ('+n[3]+')');
+cx.globalAlpha=(sel?!nb[i]:(hits&&!hits[i]))?.35:1;lab(t,x,y+rpx(n)+13,(n[10]===0?'700 12px ':'500 11px ')+'Figtree,system-ui,sans-serif',null,force);cx.globalAlpha=1}
+if(sel)nl(cur,true);
+if(z<2.2)D.rl.forEach(function(l){if(!offR[l[2]])lab(T(D.rg[l[2]][1],D.rg[l[2]][2]).replace(' (comparison)','').replace(' (pembanding)','')+' · '+l[3].toLocaleString(),sx(l[0]),sy(l[1]),'700 15px Figtree,system-ui,sans-serif')});
+if(sel)adj[cur].forEach(function(k){var e=E[k];nl(e[0]===cur?e[1]:e[0])});
+SO.forEach(function(i){if(i!==cur)nl(i)});
+if(z>=1.8)D.g.forEach(function(g){var rr=g[5]*V.s;if(rr<34||offR[g[2]])return;var x=sx(g[0]),y=sy(g[1])-rr-3;if(x<0||x>Wd||y<0||y>Hd)return;lab(g[3]+' · '+g[4],x,y,'600 12px Figtree,system-ui,sans-serif','#6F6357')});
+if(z>=5)for(var i=0;i<N.length;i++){var n=N[i];if(n[10]===0||i===cur)continue;if(n[10]===1||z>=14){if(sel&&!nb[i])continue;if(hits&&!hits[i])continue;nl(i)}}}
+function pickAt(px,py){var wx=(px-V.x)/V.s,wy=(py-V.y)/V.s,R=14/V.s,best=-1,bd=1e9;var c0=Math.floor((wx-R)/CELL),c1=Math.floor((wx+R)/CELL),r0=Math.floor((wy-R)/CELL),r1=Math.floor((wy+R)/CELL);
+for(var a=c0;a<=c1;a++)for(var b=r0;b<=r1;b++){var L=grid[a+','+b];if(!L)continue;L.forEach(function(i){if(!on(i))return;var n=N[i],d=Math.hypot(sx(n[7])-px,sy(n[8])-py)-rpx(n)-(n[10]===0?4:0);if(d<bd){bd=d;best=i}})}return bd<10?best:-1}
+function shared(a,b){var A=(N[a][11]||'').split(';').map(function(s){return s.trim()}),B=(N[b][11]||'').split(';').map(function(s){return s.trim()});return A.filter(function(x){return x&&B.indexOf(x)>=0}).join(', ')}
+function info(i){var n=N[i],s=D.st[i],o=D.out[n[6]]||D.out.unknown;return {name:n[1],cc:n[2],y:n[3],court:D.ct[n[5]],o:n[6],s:n[9],en:s?s[0]:(n[11]?'Issues: '+n[11].split(';').join(',')+'. ':'')+o[0]+'.',id:s?s[1]:(n[11]?'Isu: '+n[11].split(';').join(',')+'. ':'')+o[1]+'.',w:s?[s[2],s[3]]:null,p:s?s[4]:[]}}
+function focus(i,zoom){cur=i;tip.hidden=true;if(i<0){card.hidden=true;req();if(history.replaceState)history.replaceState(null,'',location.pathname);return}var n=N[i],d=info(i);
+if(zoom){var s=Math.max(V.s,S0*6);V.s=s;V.x=Wd/2-n[7]*s;V.y=Hd/2-n[8]*s}
+var L=adj[i].slice().sort(function(a,b){return (D.rel[E[a][2]][0]==='issue')-(D.rel[E[b][2]][0]==='issue')});var more=L.length-12;
+var links=L.slice(0,12).map(function(k){var e=E[k],o=e[0]===i?e[1]:e[0],r=D.rel[e[2]],m=N[o],sh=r[0]==='issue'?shared(i,o):'';return '<li><a href="/court-decisions/d/'+esc(m[0])+'/" data-go="'+o+'">'+esc(m[1])+'</a> ('+esc(m[2])+', '+esc(m[3])+'): '+esc(T(r[1],r[2])).toLowerCase()+(sh?' ('+esc(sh)+')':'')+'</li>'}).join('')+(more>0?'<li>'+T('and '+more+' more','dan '+more+' lainnya')+'</li>':'');
+card.innerHTML='<button type="button" class="al-x" aria-label="'+T('Close','Tutup')+'">×</button><p style="margin:0" class="al-note">'+esc(d.court)+' · '+esc(d.y)+'</p><h3 style="margin:4px 0 6px">'+esc(d.name)+'</h3>'+(d.s?'<p class="al-stars" style="font-size:1.1rem;margin:0">'+'★★★★★'.slice(0,d.s)+'☆☆☆☆☆'.slice(0,5-d.s)+'</p>':'')+'<p>'+esc(T(d.en,d.id))+'</p>'+(links?'<p style="margin:8px 0 4px"><b>'+T('Linked to','Terkait dengan')+'</b></p><ul class="al-kin">'+links+'</ul>':'')+'<p style="display:flex;gap:8px;flex-wrap:wrap"><a class="g-btn" href="/court-decisions/d/'+esc(n[0])+'/'+(d.s?'#story':'')+'">'+(d.s?T('Read the story','Baca kisahnya'):T('Open the decision','Buka putusan'))+' →</a><button type="button" class="g-btn" data-cmp="'+i+'">'+(pick.indexOf(i)>=0?T('✓ In comparison','✓ Dibandingkan'):T('+ Compare','+ Bandingkan'))+'</button></p>';card.hidden=false;
+if(history.replaceState)history.replaceState(null,'','#'+n[0]);req()}
+function tray(){var t=document.getElementById('al-cmp');if(!pick.length){t.hidden=true;return}t.hidden=false;var c=pick.map(info),en=!ID();
 var row=function(lab,f){return '<tr><th scope="row">'+lab+'</th>'+c.map(function(d){return '<td>'+f(d)+'</td>'}).join('')+'</tr>'};
-var en=!ID();t.innerHTML='<h2 style="margin-top:0">'+(en?'Compare side by side':'Bandingkan berdampingan')+'</h2>'+(pick.length<2?'<p class="al-note">'+(en?'Pick one or two more decisions on the map with “+ Compare”.':'Pilih satu atau dua putusan lagi di peta dengan “+ Bandingkan”.')+'</p>':'')+
-'<div class="g-scroll"><table class="al-ct"><thead><tr><th></th>'+c.map(function(d,i){return '<th scope="col">'+esc(d.name)+' <button type="button" class="al-x2" data-rm="'+pick[i]+'" aria-label="'+(en?'Remove':'Hapus')+'">×</button></th>'}).join('')+'</tr></thead><tbody>'+
-row(en?'Court and year':'Pengadilan dan tahun',function(d){return esc(d.court)+', '+esc(d.y)})+row(en?'Country or system':'Negara atau sistem',function(d){return esc(d.cc)})+
-row(en?'Outcome':'Hasil',function(d){var o=W.out[d.o]||W.out.unknown;return esc(en?o[0]:o[1])})+row(en?'IMR rating':'Penilaian IMR',function(d){return d.s?'<span class="al-stars" style="font-size:1rem">'+'★★★★★'.slice(0,d.s)+'☆☆☆☆☆'.slice(0,5-d.s)+'</span>':(en?'No story yet':'Belum ada kisah')})+
-row(en?'In one line':'Dalam satu kalimat',function(d){return esc(en?d.en:d.id)})+row(en?'Why it matters':'Mengapa penting',function(d){return d.w?esc(en?d.w[0]:d.w[1]):'–'})+
-row(en?'What came after':'Apa yang terjadi sesudahnya',function(d){return '<ol style="margin:0;padding-left:18px">'+d.p.map(function(p){var k=W.kind[p[1]];return '<li><b style="color:'+k[2]+'">'+esc(String(p[0]).slice(0,4))+' · '+esc(en?k[0]:k[1])+'</b>: '+esc(en?p[2]:p[3])+'</li>'}).join('')+'</ol>'})+
-'</tbody></table></div><p style="display:flex;gap:8px;flex-wrap:wrap"><a class="g-btn" href="/court-decisions/#compare/'+pick.join(',')+'">'+(en?'Open the full comparison in the collection (arguments, coded variables) →':'Buka perbandingan lengkap di koleksi (argumen, variabel kode) →')+'</a><button type="button" class="g-btn" data-clear>'+(en?'Clear':'Kosongkan')+'</button></p>';}
-document.addEventListener('click',function(ev){var b=ev.target.closest('[data-cmp],[data-rm],[data-clear]');if(!b)return;if(b.dataset.cmp){var k=b.dataset.cmp;if(pick.indexOf(k)<0)pick=pick.concat([k]).slice(-3);focus(k);tray();if(pick.length>1)document.getElementById('al-cmp').scrollIntoView({behavior:'smooth',block:'start'})}else if(b.dataset.rm){pick=pick.filter(function(x){return x!==b.dataset.rm});tray()}else{pick=[];tray()}});
-N.forEach(function(g){g.addEventListener('click',function(ev){if(cur!==g.dataset.id){ev.preventDefault();focus(g.dataset.id)}});g.addEventListener('mouseenter',function(){if(!cur)L.forEach(function(l){var on=l.dataset.a===g.dataset.id||l.dataset.b===g.dataset.id;l.style.opacity=on?1:.25})});
-g.addEventListener('mouseleave',function(){if(!cur)L.forEach(function(l){l.style.opacity=.75})});g.addEventListener('keydown',function(ev){if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();focus(g.dataset.id)}})});
-card.addEventListener('click',function(ev){if(ev.target.closest('.al-x')){focus(null);return}var a=ev.target.closest('[data-go]');if(a&&W.n[a.dataset.go]&&ev.target.closest('#al-card')){ev.preventDefault();focus(a.dataset.go)}});
-svg.addEventListener('click',function(ev){if(ev.target.tagName==='rect')focus(null)});
-document.querySelectorAll('[data-fr]').forEach(function(b){b.addEventListener('click',function(){var r=b.dataset.fr;off[r]=!off[r];b.setAttribute('aria-pressed',String(!off[r]));vis()})});
-document.querySelectorAll('[data-fl]').forEach(function(b){b.addEventListener('click',function(){var r=b.dataset.fl;offRel[r]=!offRel[r];b.setAttribute('aria-pressed',String(!offRel[r]));vis()})});
-document.getElementById('al-q').addEventListener('input',function(){vis();var q=this.value.toLowerCase();if(q.length>2){var hit=Object.keys(W.n).filter(function(k){return (W.n[k].name+' '+W.n[k].cc).toLowerCase().indexOf(q)>=0});if(hit.length===1)focus(hit[0])}});
-document.addEventListener('keydown',function(ev){if(ev.key==='Escape')focus(null)});})();</script>""" % json.dumps(WD, ensure_ascii=False).replace("</", "<\\/")
+t.innerHTML='<h2 style="margin-top:0">'+T('Compare side by side','Bandingkan berdampingan')+'</h2>'+(pick.length<2?'<p class="al-note">'+T('Pick one or two more decisions on the map with “+ Compare”.','Pilih satu atau dua putusan lagi di peta dengan “+ Bandingkan”.')+'</p>':'')+
+'<div class="g-scroll"><table class="al-ct"><thead><tr><th></th>'+c.map(function(d,k){return '<th scope="col">'+esc(d.name)+' <button type="button" class="al-x2" data-rm="'+pick[k]+'" aria-label="'+T('Remove','Hapus')+'">×</button></th>'}).join('')+'</tr></thead><tbody>'+
+row(T('Court and year','Pengadilan dan tahun'),function(d){return esc(d.court)+', '+esc(d.y)})+row(T('Country or system','Negara atau sistem'),function(d){return esc(d.cc)})+
+row(T('Outcome','Hasil'),function(d){var o=D.out[d.o]||D.out.unknown;return esc(T(o[0],o[1]))})+row(T('IMR rating','Penilaian IMR'),function(d){return d.s?'<span class="al-stars" style="font-size:1rem">'+'★★★★★'.slice(0,d.s)+'☆☆☆☆☆'.slice(0,5-d.s)+'</span>':T('No story yet','Belum ada kisah')})+
+row(T('In one line','Dalam satu kalimat'),function(d){return esc(T(d.en,d.id))})+row(T('Why it matters','Mengapa penting'),function(d){return d.w?esc(T(d.w[0],d.w[1])):'–'})+
+row(T('What came after','Apa yang terjadi sesudahnya'),function(d){return d.p.length?'<ol style="margin:0;padding-left:18px">'+d.p.map(function(p){var k=D.kind[p[1]];return '<li><b style="color:'+k[2]+'">'+esc(String(p[0]).slice(0,4))+' · '+esc(T(k[0],k[1]))+'</b>: '+esc(T(p[2],p[3]))+'</li>'}).join('')+'</ol>':'–'})+
+'</tbody></table></div><p style="display:flex;gap:8px;flex-wrap:wrap"><a class="g-btn" href="/court-decisions/#compare/'+pick.map(function(k){return N[k][0]}).join(',')+'">'+T('Open the full comparison in the collection (arguments, coded variables) →','Buka perbandingan lengkap di koleksi (argumen, variabel kode) →')+'</a><button type="button" class="g-btn" data-clear>'+T('Clear','Kosongkan')+'</button></p>'}
+function search(q){var h=document.getElementById('al-hits');q=(q||'').toLowerCase().trim();if(q.length<2){hits=null;h.innerHTML='';h.hidden=true;req();return}hits={};var list=[];
+for(var i=0;i<N.length;i++){var n=N[i];if((n[1]+' '+n[2]+' '+n[3]+' '+n[0]).toLowerCase().indexOf(q)>=0){hits[i]=1;list.push(i)}}
+list.sort(function(a,b){return N[a][10]-N[b][10]||N[b][3]-N[a][3]});h.hidden=false;h.innerHTML='<p class="al-note" style="margin:4px 0">'+T(list.length.toLocaleString()+' decisions match; the best are listed, all are lit on the map.',list.length.toLocaleString()+' putusan cocok; yang terbaik dicantumkan, semuanya disorot di peta.')+'</p>'+list.slice(0,8).map(function(i){var n=N[i];return '<button type="button" class="al-chip" data-go="'+i+'">'+esc(n[1].length>60?n[1].slice(0,58)+'…':n[1])+' ('+esc(n[2])+', '+esc(n[3])+')</button>'}).join(' ');req()}
+function init(d){D=d;N=D.n;E=D.e;SO=N.map(function(n,i){return i}).filter(function(i){return N[i][10]===0}).sort(function(a,b){return N[b][9]-N[a][9]});adj=N.map(function(){return []});E.forEach(function(e,k){adj[e[0]].push(k);adj[e[1]].push(k)});N.forEach(function(n,i){idx[n[0]]=i;var key=Math.floor(n[7]/CELL)+','+Math.floor(n[8]/CELL);(grid[key]=grid[key]||[]).push(i)});
+document.getElementById('al-load').hidden=true;size();fit();var h=decodeURIComponent(location.hash.slice(1));if(h&&idx[h]!=null)focus(idx[h],true);else req()}
+fetch('/court-decisions/web-data.json').then(function(r){return r.json()}).then(init);
+var P={},moved=0,pinch=0;cv.addEventListener('pointerdown',function(ev){cv.setPointerCapture(ev.pointerId);P[ev.pointerId]=[ev.offsetX,ev.offsetY];moved=0;var k=Object.keys(P);if(k.length===2){var a=P[k[0]],b=P[k[1]];pinch=Math.hypot(a[0]-b[0],a[1]-b[1])}});
+cv.addEventListener('pointermove',function(ev){if(!D)return;var p=P[ev.pointerId];if(!p){var i=pickAt(ev.offsetX,ev.offsetY);cv.style.cursor=i>=0?'pointer':'grab';if(i>=0){tip.textContent=N[i][1]+' ('+N[i][2]+', '+N[i][3]+')';tip.style.left=Math.min(Wd-220,ev.offsetX+12)+'px';tip.style.top=(ev.offsetY+14)+'px';tip.hidden=false}else tip.hidden=true;return}
+var k=Object.keys(P);if(k.length===2){P[ev.pointerId]=[ev.offsetX,ev.offsetY];var a=P[k[0]],b=P[k[1]],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pinch){zoomAt((a[0]+b[0])/2,(a[1]+b[1])/2,d/pinch)}pinch=d;moved=9;return}
+var dx=ev.offsetX-p[0],dy=ev.offsetY-p[1];if(Math.abs(dx)+Math.abs(dy)>3)moved+=Math.abs(dx)+Math.abs(dy);V.x+=dx;V.y+=dy;P[ev.pointerId]=[ev.offsetX,ev.offsetY];tip.hidden=true;req()});
+function up(ev){var was=P[ev.pointerId];delete P[ev.pointerId];pinch=0;if(was&&moved<6&&D){var i=pickAt(ev.offsetX,ev.offsetY);focus(i,false)}}
+cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',function(ev){delete P[ev.pointerId];pinch=0});cv.addEventListener('pointerleave',function(){tip.hidden=true});
+function zoomAt(px,py,f){var s=Math.min(S0*60,Math.max(S0*.8,V.s*f));f=s/V.s;V.x=px-(px-V.x)*f;V.y=py-(py-V.y)*f;V.s=s;req()}
+cv.addEventListener('wheel',function(ev){if(!(ev.ctrlKey||ev.metaKey||document.activeElement===cv))return;ev.preventDefault();zoomAt(ev.offsetX,ev.offsetY,Math.exp(-ev.deltaY*.0025))},{passive:false});
+cv.addEventListener('dblclick',function(ev){zoomAt(ev.offsetX,ev.offsetY,2)});
+document.querySelectorAll('[data-zoom]').forEach(function(b){b.addEventListener('click',function(){var z=b.dataset.zoom;if(z==='0'){fit();req()}else zoomAt(Wd/2,Hd/2,z==='+'?1.6:1/1.6)})});
+document.addEventListener('click',function(ev){var b=ev.target.closest('[data-cmp],[data-rm],[data-clear],[data-go]');if(!b||!D)return;if(b.dataset.go!=null&&(b.closest('#al-card')||b.closest('#al-hits'))){ev.preventDefault();focus(+b.dataset.go,true);return}
+if(b.dataset.cmp!=null){var k=+b.dataset.cmp;if(pick.indexOf(k)<0)pick=pick.concat([k]).slice(-3);focus(k,false);tray();if(pick.length>1)document.getElementById('al-cmp').scrollIntoView({behavior:'smooth',block:'start'})}else if(b.dataset.rm!=null){pick=pick.filter(function(x){return x!==+b.dataset.rm});tray()}else if(b.dataset.clear!=null){pick=[];tray()}});
+card.addEventListener('click',function(ev){if(ev.target.closest('.al-x'))focus(-1)});
+document.querySelectorAll('[data-fr]').forEach(function(b){b.addEventListener('click',function(){var r=+b.dataset.fr;offR[r]=!offR[r];b.setAttribute('aria-pressed',String(!offR[r]));req()})});
+document.querySelectorAll('[data-fl]').forEach(function(b){b.addEventListener('click',function(){var r=b.dataset.fl;offL[r]=!offL[r];b.setAttribute('aria-pressed',String(!offL[r]));req()})});
+var qt;document.getElementById('al-q').addEventListener('input',function(){var v=this.value;clearTimeout(qt);qt=setTimeout(function(){if(D)search(v)},180)});
+document.getElementById('al-q').addEventListener('keydown',function(ev){if(ev.key==='Enter'&&hits){ev.preventDefault();var f=document.querySelector('#al-hits [data-go]');if(f)focus(+f.dataset.go,true)}});
+window.addEventListener('resize',function(){if(!D)return;var w=Wd;size();V.x+=(Wd-w)/2;req()});
+window.addEventListener('hashchange',function(){var h=decodeURIComponent(location.hash.slice(1));if(D&&idx[h]!=null&&idx[h]!==cur)focus(idx[h],true)});
+new MutationObserver(req).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+document.addEventListener('keydown',function(ev){if(ev.key==='Escape')focus(-1)})})();</script>"""
 WEB_CSS = """<style>.al-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}.al-chip{font:500 14px 'Figtree',system-ui,sans-serif;padding:5px 12px;border-radius:999px;border:1px solid #C8BCB1;background:#fff;cursor:pointer;display:inline-flex;gap:6px;align-items:center}
 .al-chip[aria-pressed=false]{opacity:.45;text-decoration:line-through}#al-q{font:inherit;padding:7px 12px;border:1px solid #C8BCB1;border-radius:999px;width:min(360px,100%)}
 .al-webwrap{position:relative}#al-card{position:absolute;right:12px;top:12px;width:min(340px,92%);max-height:92%;overflow:auto;background:#fff;border:1px solid #C8BCB1;border-radius:12px;padding:14px 16px;box-shadow:0 6px 24px rgba(0,0,0,.12)}
 #al-card .al-x{position:absolute;right:8px;top:4px;border:0;background:none;font-size:24px;cursor:pointer}.wn{cursor:pointer;transition:opacity .2s}.wl{transition:opacity .2s}
 .al-ct{border-collapse:collapse;width:100%;min-width:640px;font-size:.95rem}.al-ct th,.al-ct td{border:1px solid #D9CFC3;padding:8px 10px;vertical-align:top;text-align:left;background:#fff}.al-ct thead th{background:#F3ECDD}.al-ct tbody th{background:#FBF7EF;width:150px}.al-x2{border:0;background:none;font-size:18px;cursor:pointer}
-@media (max-width:700px){#al-card{position:relative;right:auto;top:auto;width:auto;margin-top:8px;box-shadow:none}.al-mapscroll{overflow-x:auto}.al-mapscroll svg{min-width:720px}}</style>"""
+#al-cv{display:block;width:100%;border-radius:16px;background:#FBF7EF;touch-action:none;cursor:grab}#al-cv:focus{outline:2px solid #1E6B4A}
+.al-zoom{position:absolute;left:10px;top:10px;display:flex;flex-direction:column;gap:6px}.al-zoom button{width:34px;height:34px;border-radius:8px;border:1px solid #C8BCB1;background:#fff;font:600 18px Figtree,system-ui,sans-serif;cursor:pointer}
+#al-tip{position:absolute;pointer-events:none;background:#172D24;color:#fff;font:500 12px Figtree,system-ui,sans-serif;padding:4px 8px;border-radius:6px;max-width:220px}
+#al-load{position:absolute;left:50%;top:45%;transform:translate(-50%,-50%);font:500 15px Figtree,system-ui,sans-serif}#al-hits{margin:6px 0}
+@media (max-width:700px){#al-card{position:relative;right:auto;top:auto;width:auto;margin-top:8px;box-shadow:none}}</style>"""
 regions = sorted({DEC[n]["region"] for n in nodes}, key=lambda r: REGION_EN.get(r, r))
 rleg = "".join('<span style="display:inline-flex;align-items:center;gap:6px;margin:0 14px 6px 0;font-size:.9rem"><svg width="14" height="14" aria-hidden="true"><circle cx="7" cy="7" r="6" fill="%s"/></svg>%s</span>'
                % (RCOL.get(r, INK), bi(e(REGION_EN.get(r, r)), e(REGION_ID.get(r, r)))) for r in regions)
@@ -622,7 +674,11 @@ head, rest = shell.split("<main", 1)
 foot = rest[rest.index("</main>") + 7:]
 head = re.sub(r"<title>.*?</title>", "<title>Web of decisions · Migration Jurisprudence from the South · Institute for Migrant Rights</title>", head, count=1, flags=re.S)
 head = re.sub(r'<link rel="canonical" href="[^"]*">', '<link rel="canonical" href="%s/court-decisions/web/">' % BASE, head)
-head = re.sub(r'<meta name="description" content="[^"]*">', '<meta name="description" content="A map of landmark court decisions on migrant workers and how they link across countries: what followed, what contradicted, what was built on them. Each one told as a story, with references.">', head)
+WEB_DESC = ("A map of all %s court decisions on migrant workers in IMR's collection and how they link across countries: what followed, "
+            "what contradicted, what shares the same issue. Landmark decisions told as stories, with references." % "{:,}".format(len(nodes)).replace(",", "."))
+head = re.sub(r'<meta name="description" content="[^"]*">', lambda m: '<meta name="description" content="%s">' % html.escape(WEB_DESC), head)
+head = re.sub(r'(<meta (?:property="og:description"|name="twitter:description") content=")[^"]*(")', lambda m: m.group(1) + html.escape(WEB_DESC) + m.group(2), head)
+head = re.sub(r'(<meta (?:property="og:title"|name="twitter:title") content=")[^"]*(")', lambda m: m.group(1) + "Web of decisions · Institute for Migrant Rights" + m.group(2), head)
 head = head.replace("</head>", CSS + WEB_CSS + "</head>", 1)
 foot = foot.replace("</body>", WEB_JS + "</body>", 1)
 main = ('<main style="padding:48px 0 72px" id="court-decisions-web"><div style="max-width:1120px;margin:0 auto;padding:0 24px">'
@@ -632,17 +688,22 @@ main = ('<main style="padding:48px 0 72px" id="court-decisions-web"><div style="
     bi("Web of decisions", "Jaring putusan"),
     bi("No court decides alone. Each ruling answers an older one, is answered by a newer one, or meets its twin in another country.",
        "Tidak ada pengadilan yang memutus sendirian. Setiap putusan menjawab putusan yang lebih tua, dijawab oleh putusan yang lebih baru, atau bertemu kembarannya di negara lain."),
-    bi("Each dot is a decision; big dots with a name have a full story, and their size shows IMR's importance rating. Lines show how decisions are linked. Decisions from the same region sit close together, so you can see where a ruling from Manila stands against one from Pretoria, San José or Tokyo.",
-       "Setiap titik adalah satu putusan; titik besar bernama memiliki kisah lengkap, dan ukurannya menunjukkan penilaian kepentingan dari IMR. Garis menunjukkan kaitan antarputusan. Putusan dari kawasan yang sama berdekatan, sehingga anda dapat melihat posisi putusan dari Manila dibandingkan putusan dari Pretoria, San José, atau Tokyo."),
+    bi("All %s decisions in the collection are here, and every one is linked to at least one other: there are no loose ends. Each dot is a decision. Decisions sit with others from the same region on the same main issue, so each cluster is one question in one part of the world. Big dots with a name have a full story, and their size shows IMR's importance rating. Coloured lines are links IMR has read and named (what came next, same question elsewhere, a different answer). Thin dotted lines join decisions that share an issue in IMR's coding, within a cluster and across regions, so you can follow one question from Manila to Pretoria, San José or Tokyo." % "{:,}".format(len(nodes)).replace(",", "."),
+       "Seluruh %s putusan dalam koleksi ada di sini, dan setiap putusan terkait dengan paling sedikit satu putusan lain: tidak ada yang terlepas. Setiap titik adalah satu putusan. Putusan berkumpul dengan putusan lain dari kawasan yang sama tentang isu utama yang sama, sehingga setiap gugus adalah satu pertanyaan di satu bagian dunia. Titik besar bernama memiliki kisah lengkap, dan ukurannya menunjukkan penilaian kepentingan dari IMR. Garis berwarna adalah kaitan yang telah dibaca dan dinamai IMR (apa yang terjadi berikutnya, pertanyaan yang sama di tempat lain, jawaban yang berbeda). Garis titik-titik tipis menghubungkan putusan yang berbagi isu dalam pengodean IMR, di dalam gugus dan antarkawasan, sehingga anda dapat menelusuri satu pertanyaan dari Manila ke Pretoria, San José, atau Tokyo." % "{:,}".format(len(nodes)).replace(",", ".")),
     ('<div class="al-tools"><input id="al-q" type="search" placeholder="Search / Cari: Serrano, Japan, 2013…" aria-label="Search">'
-     '</div><div class="al-tools">%s</div><div class="al-tools">%s</div><div class="al-webwrap"><div class="al-mapscroll">%s</div><div id="al-card" hidden aria-live="polite"></div></div><section id="al-cmp" hidden aria-live="polite" style="margin-top:24px"></section>') % (
-        "".join('<button type="button" class="al-chip" data-fr="%s" aria-pressed="true"><svg width="12" height="12" aria-hidden="true"><circle cx="6" cy="6" r="6" fill="%s"/></svg>%s</button>'
-                % (r, RCOL.get(r, INK), bi(e(REGION_EN.get(r, r)), e(REGION_ID.get(r, r)))) for r in regions),
+     '</div><div class="al-tools">%s</div><div class="al-tools">%s</div><div id="al-hits" hidden></div><div class="al-webwrap"><div class="al-mapscroll">%s</div><div id="al-card" hidden aria-live="polite"></div></div><section id="al-cmp" hidden aria-live="polite" style="margin-top:24px"></section>') % (
+        "".join('<button type="button" class="al-chip" data-fr="%d" aria-pressed="true"><svg width="12" height="12" aria-hidden="true"><circle cx="6" cy="6" r="6" fill="%s"/></svg>%s</button>'
+                % (ri, RCOL.get(r, INK), bi(e(REGION_EN.get(r, r)), e(REGION_ID.get(r, r)))) for ri, r in enumerate(RKEYS)),
         "".join('<button type="button" class="al-chip" data-fl="%s" aria-pressed="true"><svg width="24" height="8" aria-hidden="true"><line x1="0" y1="4" x2="24" y2="4" stroke="%s" stroke-width="3"%s/></svg>%s</button>'
                 % (k, v[2], ' stroke-dasharray="%s"' % v[3] if v[3] else "", bi(e(v[0]), e(v[1]))) for k, v in REL.items()),
-        "".join(svg)),
-    bi("Tap or hover a dot to light up its links and read its card. Tap a region or a kind of link to hide or show it. Use “+ Compare” on up to three decisions to set them side by side.",
-       "Ketuk atau arahkan kursor ke sebuah titik untuk menyorot kaitannya dan membaca kartunya. Ketuk kawasan atau jenis kaitan untuk menyembunyikan atau menampilkannya. Gunakan “+ Bandingkan” pada sampai tiga putusan untuk menyandingkannya."),
+        '<canvas id="al-cv" tabindex="0" role="img" aria-label="%s"></canvas><p id="al-load">%s</p><div id="al-tip" hidden></div>'
+        '<div class="al-zoom"><button type="button" data-zoom="+" aria-label="Zoom in">+</button><button type="button" data-zoom="-" aria-label="Zoom out">−</button><button type="button" data-zoom="0" aria-label="Show all" style="font-size:13px">⤢</button></div>'
+        '<noscript><p>%s</p></noscript>' % (
+            "Web of decisions: %d decisions and %d links, grouped by region and main issue" % (len(nodes), len(edges)),
+            bi("Loading %s decisions…" % "{:,}".format(len(nodes)).replace(",", "."), "Memuat %s putusan…" % "{:,}".format(len(nodes)).replace(",", ".")),
+            "The web of decisions needs JavaScript. Every decision is also listed in the collection: /court-decisions/")),
+    bi("Drag to move around; pinch, use the + and − buttons, double-click or Ctrl + scroll to zoom in. Names appear as you zoom. Tap a dot to light up its links and read its card. Tap a region or a kind of link to hide or show it. Use “+ Compare” on up to three decisions to set them side by side. Each decision's page links straight to its place here.",
+       "Seret untuk bergeser; cubit, gunakan tombol + dan −, klik dua kali, atau Ctrl + gulir untuk memperbesar. Nama muncul saat diperbesar. Ketuk sebuah titik untuk menyorot kaitannya dan membaca kartunya. Ketuk kawasan atau jenis kaitan untuk menyembunyikan atau menampilkannya. Gunakan “+ Bandingkan” pada sampai tiga putusan untuk menyandingkannya. Halaman setiap putusan menautkan langsung ke tempatnya di sini."),
     bi("Decisions with a story", "Putusan dengan kisah"), "".join(cards),
     bi("We add stories in batches, starting with the most important decisions. Stars: one point each for reach, force, afterlife, place in the debate and public attention.",
        "Kami menambahkan kisah secara bertahap, dimulai dari putusan yang paling penting. Bintang: satu poin masing-masing untuk jangkauan, kekuatan, kelanjutan, tempat dalam perdebatan, dan perhatian publik."), extra)
