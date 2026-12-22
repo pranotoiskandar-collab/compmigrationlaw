@@ -569,7 +569,7 @@ for ri, r in enumerate(RKEYS):
 
 WEB_JS = """<script>(function(){var cv=document.getElementById('al-cv');if(!cv||!window.fetch)return;var cx=cv.getContext('2d'),card=document.getElementById('al-card'),tip=document.getElementById('al-tip'),box=cv.parentNode;
 var ID=function(){return document.documentElement.lang==='id'},esc=function(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
-var D,N,E,SO=[],adj,idx={},grid={},CELL=12,offR={},offL={},cur=-1,hits=null,pick=[],V={s:1,x:0,y:0},S0=1,dpr=Math.min(2,window.devicePixelRatio||1),Wd=0,Hd=0,raf=0;
+var D,N,E,SO=[],adj,idx={},grid={},CELL=12,offR={},offL={},cur=-1,hits=null,pick=[],V={s:1,x:0,y:0},S0=1,dpr=Math.min(2,window.devicePixelRatio||1),Wd=0,Hd=0,raf=0,COL=0,OC={won:'#1E6B4A',lost:'#B8612A',advisory:'#2F6E8E'};
 function T(a,b){return ID()?b:a}
 function rpx(n){var z=Math.sqrt(Math.max(1,V.s/S0));return n[10]===0?(5+1.4*n[9])*Math.min(z,2.2):n[10]===1?2.4*Math.min(z,3):1.2*Math.min(z,4)}
 function on(i){var n=N[i];return !offR[n[4]]}
@@ -582,14 +582,14 @@ if(sel){nb[cur]=1;adj[cur].forEach(function(k){nb[E[k][0]]=1;nb[E[k][1]]=1})}
 D.rel.forEach(function(rl,ri){var ki=rl[0]==='issue';cx.beginPath();var c=0;for(var k=0;k<E.length;k++){var e=E[k];if(e[2]!==ri||offL[rl[0]]||!on(e[0])||!on(e[1]))continue;var a=N[e[0]],b=N[e[1]];var x1=sx(a[7]),y1=sy(a[8]),x2=sx(b[7]),y2=sy(b[8]);if(Math.max(x1,x2)<0||Math.min(x1,x2)>Wd||Math.max(y1,y2)<0||Math.min(y1,y2)>Hd)continue;cx.moveTo(x1,y1);cx.lineTo(x2,y2);c++}
 cx.setLineDash(rl[4]?rl[4].split(' ').map(Number):[]);cx.strokeStyle=rl[3];cx.globalAlpha=sel||hits?.06:(ki?.22:.7);cx.lineWidth=ki?.7:1.6;if(c)cx.stroke()});cx.setLineDash([]);
 if(sel){adj[cur].forEach(function(k){var e=E[k];if(offL[D.rel[e[2]][0]])return;var a=N[e[0]],b=N[e[1]],rl=D.rel[e[2]];cx.beginPath();cx.setLineDash(rl[4]?rl[4].split(' ').map(Number):[]);cx.moveTo(sx(a[7]),sy(a[8]));cx.lineTo(sx(b[7]),sy(b[8]));cx.strokeStyle=rl[0]==='issue'?'#6F6357':rl[3];cx.globalAlpha=1;cx.lineWidth=2.4;cx.stroke()});cx.setLineDash([])}
-for(var i=0;i<N.length;i++){var n=N[i];if(!on(i))continue;var x=sx(n[7]),y=sy(n[8]),r=rpx(n);if(x<-20||x>Wd+20||y<-20||y>Hd+20)continue;var dim=sel?!nb[i]:(hits&&!hits[i]);cx.globalAlpha=dim?.15:1;cx.beginPath();cx.arc(x,y,r,0,6.2832);cx.fillStyle=D.rg[n[4]][3];cx.fill();if(n[10]===0||i===cur||(hits&&hits[i])){cx.lineWidth=i===cur?3:n[10]===0?2:1.5;cx.strokeStyle=i===cur?'#B8612A':'#172D24';cx.stroke()}}
+for(var i=0;i<N.length;i++){var n=N[i];if(!on(i))continue;var x=sx(n[7]),y=sy(n[8]),r=rpx(n);if(x<-20||x>Wd+20||y<-20||y>Hd+20)continue;var dim=sel?!nb[i]:(hits&&!hits[i]);cx.globalAlpha=dim?.15:1;cx.beginPath();cx.arc(x,y,r,0,6.2832);cx.fillStyle=COL?(OC[n[6]]||'#D4CABE'):D.rg[n[4]][3];cx.fill();if(n[10]===0||i===cur||(hits&&hits[i])){cx.lineWidth=i===cur?3:n[10]===0?2:1.5;cx.strokeStyle=i===cur?'#B8612A':'#172D24';cx.stroke()}}
 cx.globalAlpha=1;cx.textAlign='center';cx.lineJoin='round';var R=[];
 function free(x,y,w,h){for(var k=0;k<R.length;k++){var q=R[k];if(x<q[0]+q[2]&&x+w>q[0]&&y<q[1]+q[3]&&y+h>q[1])return false}R.push([x,y,w,h]);return true}
 function lab(t,x,y,f,w,force){cx.font=f;var tw=cx.measureText(t).width,h=+f.match(/(\\d+)px/)[1];if(!free(x-tw/2-3,y-h,tw+6,h+5)&&!force)return;cx.lineWidth=4;cx.strokeStyle='#FBF7EF';cx.strokeText(t,x,y);cx.fillStyle=w||'#172D24';cx.fillText(t,x,y)}
 function nl(i,force){var n=N[i];if(!on(i))return;var x=sx(n[7]),y=sy(n[8]);if(x<-80||x>Wd+80||y<0||y>Hd+20)return;var t=n[12]||((n[1].length>34?n[1].slice(0,32)+'…':n[1])+' ('+n[3]+')');
 cx.globalAlpha=(sel?!nb[i]:(hits&&!hits[i]))?.35:1;lab(t,x,y+rpx(n)+13,(n[10]===0?'700 12px ':'500 11px ')+'Figtree,system-ui,sans-serif',null,force);cx.globalAlpha=1}
 if(sel)nl(cur,true);
-if(z<2.2)D.rl.forEach(function(l){if(!offR[l[2]])lab(T(D.rg[l[2]][1],D.rg[l[2]][2]).replace(' (comparison)','').replace(' (pembanding)','')+' · '+l[3].toLocaleString(),sx(l[0]),sy(l[1]),'700 15px Figtree,system-ui,sans-serif')});
+if(z<2.2)D.rl.forEach(function(l){if(!offR[l[2]])lab(T(D.rg[l[2]][1],D.rg[l[2]][2]).replace(' (comparison)','').replace(' (pembanding)','')+' · '+l[3].toLocaleString(ID()?'id-ID':'en-US'),sx(l[0]),sy(l[1]),'700 15px Figtree,system-ui,sans-serif')});
 if(sel)adj[cur].forEach(function(k){var e=E[k];nl(e[0]===cur?e[1]:e[0])});
 SO.forEach(function(i){if(i!==cur)nl(i)});
 if(z>=1.8)D.g.forEach(function(g){var rr=g[5]*V.s;if(rr<34||offR[g[2]])return;var x=sx(g[0]),y=sy(g[1])-rr-3;if(x<0||x>Wd||y<0||y>Hd)return;lab(g[3]+' · '+g[4],x,y,'600 12px Figtree,system-ui,sans-serif','#6F6357')});
@@ -615,7 +615,7 @@ row(T('What came after','Apa yang terjadi sesudahnya'),function(d){return d.p.le
 '</tbody></table></div><p style="display:flex;gap:8px;flex-wrap:wrap"><a class="g-btn" href="/court-decisions/#compare/'+pick.map(function(k){return N[k][0]}).join(',')+'">'+T('Open the full comparison in the collection (arguments, coded variables) →','Buka perbandingan lengkap di koleksi (argumen, variabel kode) →')+'</a><button type="button" class="g-btn" data-clear>'+T('Clear','Kosongkan')+'</button></p>'}
 function search(q){var h=document.getElementById('al-hits');q=(q||'').toLowerCase().trim();if(q.length<2){hits=null;h.innerHTML='';h.hidden=true;req();return}hits={};var list=[];
 for(var i=0;i<N.length;i++){var n=N[i];if((n[1]+' '+n[2]+' '+n[3]+' '+n[0]).toLowerCase().indexOf(q)>=0){hits[i]=1;list.push(i)}}
-list.sort(function(a,b){return N[a][10]-N[b][10]||N[b][3]-N[a][3]});h.hidden=false;h.innerHTML='<p class="al-note" style="margin:4px 0">'+T(list.length.toLocaleString()+' decisions match; the best are listed, all are lit on the map.',list.length.toLocaleString()+' putusan cocok; yang terbaik dicantumkan, semuanya disorot di peta.')+'</p>'+list.slice(0,8).map(function(i){var n=N[i];return '<button type="button" class="al-chip" data-go="'+i+'">'+esc(n[1].length>60?n[1].slice(0,58)+'…':n[1])+' ('+esc(n[2])+', '+esc(n[3])+')</button>'}).join(' ');req()}
+list.sort(function(a,b){return N[a][10]-N[b][10]||N[b][3]-N[a][3]});h.hidden=false;h.innerHTML='<p class="al-note" style="margin:4px 0">'+T(list.length.toLocaleString(ID()?'id-ID':'en-US')+' decisions match; the best are listed, all are lit on the map.',list.length.toLocaleString(ID()?'id-ID':'en-US')+' putusan cocok; yang terbaik dicantumkan, semuanya disorot di peta.')+'</p>'+list.slice(0,8).map(function(i){var n=N[i];return '<button type="button" class="al-chip" data-go="'+i+'">'+esc(n[1].length>60?n[1].slice(0,58)+'…':n[1])+' ('+esc(n[2])+', '+esc(n[3])+')</button>'}).join(' ');req()}
 function init(d){D=d;N=D.n;E=D.e;SO=N.map(function(n,i){return i}).filter(function(i){return N[i][10]===0}).sort(function(a,b){return N[b][9]-N[a][9]});adj=N.map(function(){return []});E.forEach(function(e,k){adj[e[0]].push(k);adj[e[1]].push(k)});N.forEach(function(n,i){idx[n[0]]=i;var key=Math.floor(n[7]/CELL)+','+Math.floor(n[8]/CELL);(grid[key]=grid[key]||[]).push(i)});
 document.getElementById('al-load').hidden=true;size();fit();var h=decodeURIComponent(location.hash.slice(1));if(h&&idx[h]!=null)focus(idx[h],true);else req()}
 fetch('/court-decisions/web-data.json').then(function(r){return r.json()}).then(init);
@@ -633,6 +633,7 @@ document.addEventListener('click',function(ev){var b=ev.target.closest('[data-cm
 if(b.dataset.cmp!=null){var k=+b.dataset.cmp;if(pick.indexOf(k)<0)pick=pick.concat([k]).slice(-3);focus(k,false);tray();if(pick.length>1)document.getElementById('al-cmp').scrollIntoView({behavior:'smooth',block:'start'})}else if(b.dataset.rm!=null){pick=pick.filter(function(x){return x!==+b.dataset.rm});tray()}else if(b.dataset.clear!=null){pick=[];tray()}});
 card.addEventListener('click',function(ev){if(ev.target.closest('.al-x'))focus(-1)});
 document.querySelectorAll('[data-fr]').forEach(function(b){b.addEventListener('click',function(){var r=+b.dataset.fr;offR[r]=!offR[r];b.setAttribute('aria-pressed',String(!offR[r]));req()})});
+document.querySelectorAll('[data-col]').forEach(function(b){b.addEventListener('click',function(){COL=+b.dataset.col;document.querySelectorAll('[data-col]').forEach(function(x){x.setAttribute('aria-pressed',String(+x.dataset.col===COL))});document.getElementById('al-oleg').hidden=!COL;req()})});
 document.querySelectorAll('[data-fl]').forEach(function(b){b.addEventListener('click',function(){var r=b.dataset.fl;offL[r]=!offL[r];b.setAttribute('aria-pressed',String(!offL[r]));req()})});
 var qt;document.getElementById('al-q').addEventListener('input',function(){var v=this.value;clearTimeout(qt);qt=setTimeout(function(){if(D)search(v)},180)});
 document.getElementById('al-q').addEventListener('keydown',function(ev){if(ev.key==='Enter'&&hits){ev.preventDefault();var f=document.querySelector('#al-hits [data-go]');if(f)focus(+f.dataset.go,true)}});
@@ -641,7 +642,7 @@ window.addEventListener('hashchange',function(){var h=decodeURIComponent(locatio
 new MutationObserver(req).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
 document.addEventListener('keydown',function(ev){if(ev.key==='Escape')focus(-1)})})();</script>"""
 WEB_CSS = """<style>.al-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}.al-chip{font:500 14px 'Figtree',system-ui,sans-serif;padding:5px 12px;border-radius:999px;border:1px solid #C8BCB1;background:#fff;cursor:pointer;display:inline-flex;gap:6px;align-items:center}
-.al-chip[aria-pressed=false]{opacity:.45;text-decoration:line-through}#al-q{font:inherit;padding:7px 12px;border:1px solid #C8BCB1;border-radius:999px;width:min(360px,100%)}
+.al-chip[aria-pressed=false]{opacity:.45;text-decoration:line-through}.al-chip[data-col][aria-pressed=false]{opacity:.7;text-decoration:none}.al-chip[data-col][aria-pressed=true]{border-color:#172D24;font-weight:600}#al-q{font:inherit;padding:7px 12px;border:1px solid #C8BCB1;border-radius:999px;width:min(360px,100%)}
 .al-webwrap{position:relative}#al-card{position:absolute;right:12px;top:12px;width:min(340px,92%);max-height:92%;overflow:auto;background:#fff;border:1px solid #C8BCB1;border-radius:12px;padding:14px 16px;box-shadow:0 6px 24px rgba(0,0,0,.12)}
 #al-card .al-x{position:absolute;right:8px;top:4px;border:0;background:none;font-size:24px;cursor:pointer}.wn{cursor:pointer;transition:opacity .2s}.wl{transition:opacity .2s}
 .al-ct{border-collapse:collapse;width:100%;min-width:640px;font-size:.95rem}.al-ct th,.al-ct td{border:1px solid #D9CFC3;padding:8px 10px;vertical-align:top;text-align:left;background:#fff}.al-ct thead th{background:#F3ECDD}.al-ct tbody th{background:#FBF7EF;width:150px}.al-x2{border:0;background:none;font-size:18px;cursor:pointer}
@@ -676,35 +677,41 @@ foot = rest[rest.index("</main>") + 7:]
 head = re.sub(r"<title>.*?</title>", "<title>Web of decisions · Migration Jurisprudence from the South · Institute for Migrant Rights</title>", head, count=1, flags=re.S)
 head = re.sub(r'<link rel="canonical" href="[^"]*">', '<link rel="canonical" href="%s/court-decisions/web/">' % BASE, head)
 WEB_DESC = ("A map of all %s court decisions on migrant workers in IMR's collection and how they link across countries: what followed, "
-            "what contradicted, what shares the same issue. Landmark decisions told as stories, with references." % "{:,}".format(len(nodes)).replace(",", "."))
+            "what contradicted, what shares the same issue, coloured by region or by outcome. Landmark decisions told as stories, key ones profiled from IMR's data." % "{:,}".format(len(nodes)))
 head = re.sub(r'<meta name="description" content="[^"]*">', lambda m: '<meta name="description" content="%s">' % html.escape(WEB_DESC), head)
 head = re.sub(r'(<meta (?:property="og:description"|name="twitter:description") content=")[^"]*(")', lambda m: m.group(1) + html.escape(WEB_DESC) + m.group(2), head)
 head = re.sub(r'(<meta (?:property="og:title"|name="twitter:title") content=")[^"]*(")', lambda m: m.group(1) + "Web of decisions · Institute for Migrant Rights" + m.group(2), head)
 head = head.replace("</head>", CSS + WEB_CSS + "</head>", 1)
 foot = foot.replace("</body>", WEB_JS + "</body>", 1)
-main = ('<main style="padding:48px 0 72px" id="court-decisions-web"><div style="max-width:1120px;margin:0 auto;padding:0 24px">'
-        '<p class="g-note"><a href="/court-decisions/">Migration Jurisprudence from the South</a> ›</p>'
-        '<h1>%s</h1><p class="al-hook">%s</p><p>%s</p>%s<p class="al-note">%s</p>'
-        '<h2>%s</h2><ol class="al-kin">%s</ol><p class="al-note">%s</p>%s</div></main>') % (
-    bi("Web of decisions", "Jaring putusan"),
-    bi("No court decides alone. Each ruling answers an older one, is answered by a newer one, or meets its twin in another country.",
-       "Tidak ada pengadilan yang memutus sendirian. Setiap putusan menjawab putusan yang lebih tua, dijawab oleh putusan yang lebih baru, atau bertemu kembarannya di negara lain."),
-    bi("All %s decisions in the collection are here, and every one is linked to at least one other: there are no loose ends. Each dot is a decision. Decisions sit with others from the same region on the same main issue, so each cluster is one question in one part of the world. Big dots with a name have a full story, and their size shows IMR's importance rating. Coloured lines are links IMR has read and named (what came next, same question elsewhere, a different answer). Thin dotted lines join decisions that share an issue in IMR's coding, within a cluster and across regions, so you can follow one question from Manila to Pretoria, San José or Tokyo." % "{:,}".format(len(nodes)).replace(",", "."),
-       "Seluruh %s putusan dalam koleksi ada di sini, dan setiap putusan terkait dengan paling sedikit satu putusan lain: tidak ada yang terlepas. Setiap titik adalah satu putusan. Putusan berkumpul dengan putusan lain dari kawasan yang sama tentang isu utama yang sama, sehingga setiap gugus adalah satu pertanyaan di satu bagian dunia. Titik besar bernama memiliki kisah lengkap, dan ukurannya menunjukkan penilaian kepentingan dari IMR. Garis berwarna adalah kaitan yang telah dibaca dan dinamai IMR (apa yang terjadi berikutnya, pertanyaan yang sama di tempat lain, jawaban yang berbeda). Garis titik-titik tipis menghubungkan putusan yang berbagi isu dalam pengodean IMR, di dalam gugus dan antarkawasan, sehingga anda dapat menelusuri satu pertanyaan dari Manila ke Pretoria, San José, atau Tokyo." % "{:,}".format(len(nodes)).replace(",", ".")),
-    ('<div class="al-tools"><input id="al-q" type="search" placeholder="Search / Cari: Serrano, Japan, 2013…" aria-label="Search">'
-     '</div><div class="al-tools">%s</div><div class="al-tools">%s</div><div id="al-hits" hidden></div><div class="al-webwrap"><div class="al-mapscroll">%s</div><div id="al-card" hidden aria-live="polite"></div></div><section id="al-cmp" hidden aria-live="polite" style="margin-top:24px"></section>') % (
+COLSW = ('<span class="al-note" style="margin-left:6px">%s</span><button type="button" class="al-chip" data-col="0" aria-pressed="true">%s</button><button type="button" class="al-chip" data-col="1" aria-pressed="false">%s</button>' % (bi("Colour by", "Warna menurut"), bi("region", "kawasan"), bi("outcome for the migrant side", "hasil bagi pihak migran")) +
+         '<span id="al-oleg" class="al-note" hidden>%s</span>' % " ".join('<span style="white-space:nowrap"><span style="color:%s;font-size:1.1em">●</span> %s</span>' % (c, bi(a, b)) for c, a, b in (
+             ("#1E6B4A", "won", "menang"), ("#B8612A", "lost", "kalah"), ("#2F6E8E", "advisory", "nasihat"), ("#D4CABE", "not yet confirmed (most)", "belum dipastikan (sebagian besar)"))))
+MAPBLOCK = (('<div class="al-tools"><input id="al-q" type="search" placeholder="Search / Cari: Serrano, Japan, 2013…" aria-label="Search">' + COLSW +
+     '</div><div class="al-tools">%s</div><div id="al-hits" hidden></div><div class="al-webwrap"><div class="al-mapscroll">%s</div><div id="al-card" hidden aria-live="polite"></div></div><div class="al-tools">%s</div><section id="al-cmp" hidden aria-live="polite" style="margin-top:24px"></section>') % (
         "".join('<button type="button" class="al-chip" data-fr="%d" aria-pressed="true"><svg width="12" height="12" aria-hidden="true"><circle cx="6" cy="6" r="6" fill="%s"/></svg>%s</button>'
                 % (ri, RCOL.get(r, INK), bi(e(REGION_EN.get(r, r)), e(REGION_ID.get(r, r)))) for ri, r in enumerate(RKEYS)),
-        "".join('<button type="button" class="al-chip" data-fl="%s" aria-pressed="true"><svg width="24" height="8" aria-hidden="true"><line x1="0" y1="4" x2="24" y2="4" stroke="%s" stroke-width="3"%s/></svg>%s</button>'
-                % (k, v[2], ' stroke-dasharray="%s"' % v[3] if v[3] else "", bi(e(v[0]), e(v[1]))) for k, v in REL.items()),
         '<canvas id="al-cv" tabindex="0" role="img" aria-label="%s" data-noi18n></canvas><p id="al-load">%s</p><div id="al-tip" hidden></div>'
         '<div class="al-zoom" data-noi18n><button type="button" data-zoom="+" aria-label="Zoom in" data-noi18n>+</button><button type="button" data-zoom="-" aria-label="Zoom out" data-noi18n>−</button><button type="button" data-zoom="0" aria-label="Show all" data-noi18n style="font-size:13px">⤢</button></div>'
         '<noscript><p>%s</p></noscript>' % (
             "Web of decisions: %d decisions and %d links, grouped by region and main issue" % (len(nodes), len(edges)),
-            bi("Loading %s decisions…" % "{:,}".format(len(nodes)).replace(",", "."), "Memuat %s putusan…" % "{:,}".format(len(nodes)).replace(",", ".")),
-            "The web of decisions needs JavaScript. Every decision is also listed in the collection: /court-decisions/")),
-    bi("Drag to move around; pinch, use the + and − buttons, double-click or Ctrl + scroll to zoom in. Names appear as you zoom. Tap a dot to light up its links and read its card. Tap a region or a kind of link to hide or show it. Use “+ Compare” on up to three decisions to set them side by side. Each decision's page links straight to its place here.",
-       "Seret untuk bergeser; cubit, gunakan tombol + dan −, klik dua kali, atau Ctrl + gulir untuk memperbesar. Nama muncul saat diperbesar. Ketuk sebuah titik untuk menyorot kaitannya dan membaca kartunya. Ketuk kawasan atau jenis kaitan untuk menyembunyikan atau menampilkannya. Gunakan “+ Bandingkan” pada sampai tiga putusan untuk menyandingkannya. Halaman setiap putusan menautkan langsung ke tempatnya di sini."),
+            bi("Loading %s decisions…" % "{:,}".format(len(nodes)), "Memuat %s putusan…" % "{:,}".format(len(nodes)).replace(",", ".")),
+            'The web of decisions needs JavaScript. Every decision is also listed in <a href="/court-decisions/">the collection</a>, and each one has its own page.'),
+        "".join('<button type="button" class="al-chip" data-fl="%s" aria-pressed="true"><svg width="24" height="8" aria-hidden="true"><line x1="0" y1="4" x2="24" y2="4" stroke="%s" stroke-width="3"%s/></svg>%s</button>'
+                % (k, v[2], ' stroke-dasharray="%s"' % v[3] if v[3] else "", bi(e(v[0]), e(v[1]))) for k, v in REL.items())))
+USAGE = bi("Drag to move around; pinch, use the + and − buttons, double-click or Ctrl + scroll to zoom in. Names appear as you zoom. Tap a dot to light up its links and read its card. Tap a region or a kind of link to hide or show it. Use “+ Compare” on up to three decisions to set them side by side. Each decision's page links straight to its place here.",
+       "Seret untuk bergeser; cubit, gunakan tombol + dan −, klik dua kali, atau Ctrl + gulir untuk memperbesar. Nama muncul saat diperbesar. Ketuk sebuah titik untuk menyorot kaitannya dan membaca kartunya. Ketuk kawasan atau jenis kaitan untuk menyembunyikan atau menampilkannya. Gunakan “+ Bandingkan” pada sampai tiga putusan untuk menyandingkannya. Halaman setiap putusan menautkan langsung ke tempatnya di sini.")
+main = ('<main style="padding:24px 0 72px" id="court-decisions-web"><div style="max-width:1120px;margin:0 auto;padding:0 24px">'
+        '<p class="g-note"><a href="/court-decisions/">Migration Jurisprudence from the South</a> ›</p>'
+        '<h1>%s</h1><p class="al-hook">%s</p>%s<p class="al-note">%s</p><h2>%s</h2><p>%s</p>'
+        '<h2>%s</h2><ol class="al-kin">%s</ol><p class="al-note">%s</p>%s</div></main>') % (
+    bi("Web of decisions", "Jaring putusan"),
+    bi("No court decides alone. Each ruling answers an older one, is answered by a newer one, or meets its twin in another country. Here are all %s decisions in the collection, each one a dot." % "{:,}".format(len(nodes)),
+       "Tidak ada pengadilan yang memutus sendirian. Setiap putusan menjawab putusan yang lebih tua, dijawab oleh putusan yang lebih baru, atau bertemu kembarannya di negara lain. Di sini ada seluruh %s putusan dalam koleksi, masing-masing sebagai satu titik." % "{:,}".format(len(nodes)).replace(",", ".")),
+    MAPBLOCK,
+    USAGE,
+    bi("How to read the map", "Cara membaca peta"),
+    bi("All %s decisions in the collection are here, and every one is linked to at least one other: there are no loose ends. Each dot is a decision. Decisions sit with others from the same region on the same main issue, so each cluster is one question in one part of the world. Big dots with a name have a full story, and their size shows IMR's importance rating. Coloured lines are links IMR has read and named (what came next, same question elsewhere, a different answer). Thin dotted lines join decisions that share an issue in IMR's coding, within a cluster and across regions, so you can follow one question from Manila to Pretoria, San José or Tokyo." % "{:,}".format(len(nodes)),
+       "Seluruh %s putusan dalam koleksi ada di sini, dan setiap putusan terkait dengan paling sedikit satu putusan lain: tidak ada yang terlepas. Setiap titik adalah satu putusan. Putusan berkumpul dengan putusan lain dari kawasan yang sama tentang isu utama yang sama, sehingga setiap gugus adalah satu pertanyaan di satu bagian dunia. Titik besar bernama memiliki kisah lengkap, dan ukurannya menunjukkan penilaian kepentingan dari IMR. Garis berwarna adalah kaitan yang telah dibaca dan dinamai IMR (apa yang terjadi berikutnya, pertanyaan yang sama di tempat lain, jawaban yang berbeda). Garis titik-titik tipis menghubungkan putusan yang berbagi isu dalam pengodean IMR, di dalam gugus dan antarkawasan, sehingga anda dapat menelusuri satu pertanyaan dari Manila ke Pretoria, San José, atau Tokyo." % "{:,}".format(len(nodes)).replace(",", ".")),
     bi("Decisions with a story", "Putusan dengan kisah"), "".join(cards),
     bi("We add stories in batches, starting with the most important decisions. Stars: one point each for reach, force, afterlife, place in the debate and public attention.",
        "Kami menambahkan kisah secara bertahap, dimulai dari putusan yang paling penting. Bintang: satu poin masing-masing untuk jangkauan, kekuatan, kelanjutan, tempat dalam perdebatan, dan perhatian publik."), extra)
@@ -725,5 +732,20 @@ if ci.is_file():
     t = ci.read_text(encoding="utf-8")
     if "al-index.js" not in t:
         t = t.replace('<script src="cd.js"', '<script src="al-index.js" defer></script>\n<script src="cd.js"', 1)
-        ci.write_text(t, encoding="utf-8")
+    # A way in to the web, the stories and the data profiles from the collection's front page
+    # (oto, 22 Dec 2026: "make sure the web is indexed", "can improve further the web").
+    if 'id="al-way"' not in t:
+        way = ('<p id="al-way" class="al-note" style="font-size:1rem;margin:10px 0 0"><a href="/court-decisions/web/"><b>%s</b></a> %s</p>' % (
+            bi("See the web of decisions", "Lihat jaring putusan"),
+            bi("All %s decisions on one map, linked across countries. The most important ones have a story or a profile built from IMR's data." % "{:,}".format(len(nodes)),
+               "Seluruh %s putusan dalam satu peta, saling terkait antarnegara. Putusan yang paling penting memiliki kisah atau profil yang disusun dari data IMR." % "{:,}".format(len(nodes)).replace(",", "."))))
+        t = re.sub(r'(<p class="g-lede">.*?</p>)', lambda m: m.group(1) + way, t, count=1, flags=re.S)
+        if 'html[lang="id"] .al-en' not in t:
+            t = t.replace("</head>", '<style>html[lang="id"] .al-en{display:none}html:not([lang="id"]) .al-id{display:none}</style></head>', 1)
+        # Description rule (16 Dec 2026): the page now offers the web, stories and profiles; the
+        # Indonesian description is in tools/publish/id-descriptions.json.
+        CDESC = ("Court decisions on migrant workers from national, regional and international courts, led by Asia, Africa, the Middle East and Latin America: "
+                 "what was decided and why, what happened afterwards, plain-language summaries, a web of how the decisions link, and stories or data profiles of the key ones.")
+        t = re.sub(r'(<meta (?:name="description"|property="og:description"|name="twitter:description") content=")[^"]*(")', lambda m: m.group(1) + html.escape(CDESC) + m.group(2), t)
+    ci.write_text(t, encoding="utf-8")
 print("  afterlife: %d decision pages with a story; web of decisions with %d decisions and %d links" % (done, len(nodes), len(edges)))
