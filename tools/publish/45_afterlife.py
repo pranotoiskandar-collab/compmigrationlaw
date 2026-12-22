@@ -116,7 +116,8 @@ FORM_JS = """<script>document.addEventListener('click',function(e){var b=e.targe
 
 
 def bi(en, id_, tag="span"):
-    return '<%s class="al-en" lang="en">%s</%s><%s class="al-id" lang="id">%s</%s>' % (tag, en, tag, tag, id_, tag)
+    # Both languages are in the page; CSS shows one. data-noi18n keeps lang.js and the checks off them.
+    return '<%s class="al-en" lang="en" data-noi18n>%s</%s><%s class="al-id" lang="id" data-noi18n>%s</%s>' % (tag, en, tag, tag, id_, tag)
 
 
 def cite(text, slug):
@@ -544,7 +545,7 @@ for n in nodes:
     x, y = P[n][0] * W, P[n][1] * H
     st = storied.get(n)
     r = 10 + 4 * st["stars"] if st else 9
-    svg.append('<g class="wn" data-id="%s" data-region="%s" tabindex="0" role="button"><a href="/court-decisions/d/%s/%s"><title>%s (%s, %s)</title><circle cx="%.0f" cy="%.0f" r="%d" fill="%s" stroke="%s" stroke-width="%d"/>' % (
+    svg.append('<g class="wn" data-id="%s" data-region="%s"><a href="/court-decisions/d/%s/%s"><title>%s (%s, %s)</title><circle cx="%.0f" cy="%.0f" r="%d" fill="%s" stroke="%s" stroke-width="%d"/>' % (
         e(n), e(d["region"]), e(n), "#story" if st else "", e(d["name"]), e(d["country"]), e(d["date"][:4]), x, y, r, RCOL.get(d["region"], INK), "#fff" if not st else INK, 2 if not st else 3))
     if st:
         svg.append('<text x="%.0f" y="%.0f" font-size="13" font-weight="700" text-anchor="middle" fill="%s" font-family="Figtree,system-ui,sans-serif" '
