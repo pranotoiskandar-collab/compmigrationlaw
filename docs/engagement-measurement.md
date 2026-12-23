@@ -13,7 +13,8 @@ and pages bring people who read, use the data and reach help, so the team spends
 
 - GoatCounter only: no cookies, no visitor id, nothing that says who someone is.
 - Each engagement event fires at most once per page view.
-- Never record what anyone types: no search words, no form content. Legal Clinic pages included.
+- Never send what anyone types to GoatCounter: no search words, no form content. Legal Clinic pages included. The only
+  free text is the optional page suggestion, which goes to Netlify Forms like our other forms.
 - Phone and WhatsApp taps record the page, never the number. Links out record the website name only.
 - GoatCounter's "ignore this browser" setting (localStorage `skipgc`) stops everything, as before.
 
@@ -41,7 +42,7 @@ All are sent by `site/assets/imr-events.js` unless noted. `(page)` is the page's
 | `event/help/tel(page)`, `event/help/wa(page)`, `event/help/mail(page)` | A tap on a phone number, a WhatsApp link, an email address |
 | `event/out/(website)(page)` | A click to another website, for example `event/out/laws.boe.gov.sa/gcc/` |
 | `event/search/found`, `event/search/none` | A site search ended with results or with none (at most 3 per page view, no words) |
-| `event/helpful/yes(page)`, `event/helpful/no(page)`, `event/helpful/no-(reason)(page)` | The "Did this page help you?" box; reasons `find`, `hard`, `lang`, `old` |
+| `event/helpful/yes(page)`, `event/helpful/no(page)`, `event/helpful/no-(reason)(page)`, `event/helpful/suggested(page)` | The "Did this page help you?" box; reasons `find`, `hard`, `lang`, `old`; a suggestion was sent |
 | `event/404(address)` | Someone reached the "page not found" page (marked by `<meta name="imr-page" content="404">`) |
 | `event/download(page)(file)` | A download link (unchanged) |
 | `event/tool(page)...` | Score switch, reasoning filter, view and option buttons (unchanged) |
@@ -52,7 +53,7 @@ All are sent by `site/assets/imr-events.js` unless noted. `(page)` is the page's
 
 The "Did this page help you?" box shows above the footer on help, legal assistance, rights checklist, country,
 country sheet, corridor, common problems, field guide and court decision pages (the `ASK` pattern in
-`imr-events.js`). It has no free text box.
+`imr-events.js`). After an answer it offers an optional "How could we make this page better?" box. That text goes to the Netlify form `page-suggestion` (declared, hidden, in `site/404.html`; read it under Netlify > Forms), never to GoatCounter, with a note asking people not to write names, phone or passport numbers or case details. GoatCounter only counts `event/helpful/suggested(page)`. Netlify's free plan allows 100 form answers a month across all forms.
 
 **Sources for events.** When a page is opened from a tagged link, the link's `utm_source` code goes with every
 event as its source. The dashboard can then show reading and use per post: filter `event/read/30s` and look at

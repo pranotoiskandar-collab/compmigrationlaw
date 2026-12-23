@@ -41,6 +41,7 @@ EVENTS = [
     ("Email address tapped", "event/help/mail"),
     ("\"This page helped\": yes", "event/helpful/yes"),
     ("\"This page helped\": no", "event/helpful/no"),
+    ("Suggestions sent (read them in Netlify > Forms > page-suggestion)", "event/helpful/suggested"),
     ("\"Who are you?\" chosen", "event/role/"),
     ("Page not found", "event/404"),
 ]

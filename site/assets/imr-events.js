@@ -97,8 +97,12 @@
   var ASK = /^\/(id\/)?(help|legal-help|rights-checklist|country-sheets|corridors|countries|countries-of-origin|legal-clinic\/problems|court-decisions\/d|field-guide)\//;
   var TXT = {
     en: {q: "Did this page help you?", yes: "Yes", no: "No", why: "What was wrong?", thanks: "Thank you. This helps us improve the page.",
+      sq: "How could we make this page better? (optional)", sn: "Please do not write names, phone numbers, passport numbers or details of a case. For help with your own case, use the Legal Clinic.",
+      send: "Send suggestion", sent: "Thank you. We read every suggestion.",
       r: [["find", "I could not find what I needed"], ["hard", "Too hard to read"], ["lang", "Not in my language"], ["old", "Out of date"]]},
     id: {q: "Apakah halaman ini membantu anda?", yes: "Ya", no: "Tidak", why: "Apa yang kurang?", thanks: "Terima kasih. Ini membantu kami memperbaiki halaman ini.",
+      sq: "Bagaimana halaman ini bisa lebih baik? (tidak wajib)", sn: "Mohon jangan menulis nama, nomor telepon, nomor paspor, atau rincian kasus. Untuk bantuan atas kasus anda sendiri, gunakan Klinik Hukum.",
+      send: "Kirim saran", sent: "Terima kasih. Kami membaca setiap saran.",
       r: [["find", "Saya tidak menemukan yang saya cari"], ["hard", "Terlalu sulit dibaca"], ["lang", "Tidak dalam bahasa saya"], ["old", "Sudah tidak berlaku"]]}
   };
   function helpful() {
@@ -109,11 +113,14 @@
     css.textContent = "#imr-helpful{background:#FBF6EC;border-top:1px solid #E9DECB;padding:28px 20px;text-align:center;font-family:'Figtree',system-ui,sans-serif;color:#2E2116}" +
       "#imr-helpful p{margin:0 0 14px;font-size:18px;font-weight:600}#imr-helpful .hb{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}" +
       "#imr-helpful button{min-height:48px;min-width:110px;padding:10px 22px;background:transparent;color:#2E2116;border:1.5px solid #2E2116;border-radius:2px;font:600 16px 'Figtree',system-ui,sans-serif;cursor:pointer}" +
-      "#imr-helpful button:hover,#imr-helpful button:focus-visible{background:#2E2116;color:#FBF6EC}";
+      "#imr-helpful button:hover,#imr-helpful button:focus-visible{background:#2E2116;color:#FBF6EC}" +
+      "#imr-helpful .hs{max-width:560px;margin:0 auto;text-align:left}#imr-helpful label{display:block;font-weight:600;margin:0 0 6px}" +
+      "#imr-helpful textarea{display:block;width:100%;box-sizing:border-box;padding:10px;font:16px 'Figtree',system-ui,sans-serif;border:1px solid #C9B898;border-radius:2px;background:#fff;color:#2E2116}" +
+      "#imr-helpful small{display:block;margin:6px 0 12px;font-size:14px;color:#5B5446}#imr-helpful .hp{position:absolute;left:-9999px}";
     document.head.appendChild(css);
     var box = document.createElement("section");
     box.id = "imr-helpful"; box.setAttribute("data-noi18n", ""); box.setAttribute("aria-live", "polite");
-    var state = "ask";
+    var state = "ask", answer = "", draft = "";
     function t() { return TXT[lang() === "id" ? "id" : "en"]; }
     function btn(label, fn) { var b = document.createElement("button"); b.type = "button"; b.textContent = label; b.addEventListener("click", fn); return b; }
     function draw() {
@@ -121,13 +128,36 @@
       var p = document.createElement("p"), row = document.createElement("div"); row.className = "hb";
       if (state === "ask") {
         p.textContent = x.q;
-        row.appendChild(btn(x.yes, function () { once("event/helpful/yes" + page, "Page helped (" + page + ")"); state = "done"; draw(); }));
+        row.appendChild(btn(x.yes, function () { once("event/helpful/yes" + page, "Page helped (" + page + ")"); answer = "yes"; state = "suggest"; draw(); }));
         row.appendChild(btn(x.no, function () { once("event/helpful/no" + page, "Page did not help (" + page + ")"); state = "why"; draw(); }));
       } else if (state === "why") {
         p.textContent = x.why;
-        x.r.forEach(function (r) { row.appendChild(btn(r[1], function () { once("event/helpful/no-" + r[0] + page, "Page did not help: " + r[0] + " (" + page + ")"); state = "done"; draw(); })); });
-      } else {
+        x.r.forEach(function (r) { row.appendChild(btn(r[1], function () { once("event/helpful/no-" + r[0] + page, "Page did not help: " + r[0] + " (" + page + ")"); answer = "no-" + r[0]; state = "suggest"; draw(); })); });
+      } else if (state === "suggest") {
+        /* Optional suggestion: free text goes to the Netlify form "page-suggestion" (declared in 404.html), never to
+           GoatCounter. The note asks people not to write personal details. */
         p.textContent = x.thanks;
+        var f = document.createElement("form"); f.className = "hs";
+        var lab = document.createElement("label"); lab.textContent = x.sq; lab.setAttribute("for", "imr-sug");
+        var ta = document.createElement("textarea"); ta.id = "imr-sug"; ta.name = "suggestion"; ta.rows = 3; ta.maxLength = 1000; ta.value = draft;
+        ta.addEventListener("input", function () { draft = ta.value; });
+        var note = document.createElement("small"); note.textContent = x.sn;
+        var hp = document.createElement("input"); hp.type = "text"; hp.name = "website"; hp.tabIndex = -1; hp.autocomplete = "off"; hp.className = "hp";
+        f.appendChild(lab); f.appendChild(ta); f.appendChild(note); f.appendChild(hp);
+        var go = btn(x.send, function () {}); go.type = "submit"; f.appendChild(go);
+        f.addEventListener("submit", function (ev) {
+          ev.preventDefault();
+          var text = ta.value.trim(); if (!text || hp.value) return;
+          go.disabled = true;
+          var body = new URLSearchParams({"form-name": "page-suggestion", page: page, answer: answer, language: lang(), suggestion: text, website: ""});
+          fetch("/", {method: "POST", headers: {"Content-Type": "application/x-www-form-urlencoded"}, body: body.toString()})
+            .then(function (r) { if (!r.ok) throw 0; once("event/helpful/suggested" + page, "Suggestion sent (" + page + ")"); state = "done"; draft = ""; draw(); })
+            .catch(function () { go.disabled = false; });
+        });
+        box.appendChild(p); box.appendChild(f);
+        return;
+      } else {
+        p.textContent = x.sent;
       }
       box.appendChild(p); if (row.childNodes.length) box.appendChild(row);
     }
