@@ -8,7 +8,7 @@
 "Who uses it (15 November to 14 December 2026)": "Siapa yang memakainya (15 November sampai 14 Desember 2026)",
 "15 November to 14 December 2026": "15 November sampai 14 Desember 2026",
 "pages opened by visitors": "halaman yang dibuka pengunjung",
-"Visits by real people, not bots.": "Kunjungan oleh orang sungguhan, bukan bot.",
+"Visits by real people, not bots.": "Kunjungan oleh manusia, bukan mesin.",
 "CSV, PDF and other files downloaded, not counting IMR's own downloads.": "Berkas CSV, PDF dan lainnya yang diunduh, tanpa unduhan IMR sendiri.",
 "Handbook for field staff": "Buku saku untuk pendamping lapangan",
 "A step-by-step handbook for people who meet migrant workers and their families face to face and are not lawyers: how to use the IMR databases to find help, explain the law in plain words and refer people on, with five worked cases. A5, to print as a booklet or read on a phone.": "Panduan langkah demi langkah bagi orang yang bertemu langsung dengan pekerja migran dan keluarganya dan bukan ahli hukum: cara memakai basis data IMR untuk mencari bantuan, menjelaskan hukum dengan bahasa sederhana, dan merujuk orang, dengan lima contoh kasus. Ukuran A5, untuk dicetak sebagai buklet atau dibaca di ponsel.",
