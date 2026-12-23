@@ -80,6 +80,7 @@ links on partner websites.
 ```
 python3 tools/engagement/scorecard.py              # last full week, Monday to Sunday (Dubai time)
 python3 tools/engagement/scorecard.py 2026-12-16   # the 7 days from that date
+python3 tools/engagement/visits.py 2026-12-16 2026-12-22   # whole visits: ladder per visit, sources, paths (needs the API token)
 ```
 
 It reads the public dashboard (https://theimr.goatcounter.com), so it needs no sign-in. Each count carries a
