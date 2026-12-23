@@ -1,10 +1,11 @@
 """Data profiles for the most important decisions that do not have a researched story yet.
 
 oto, 22 Dec 2026: "can you add to up 2500 decisions?", then chose "Data-built profiles now, research
-after"; later the same day: "Add another 5000 more decisions", so 7,500 in all. The decision pages get a profile built from IMR's own coding, labelled as such, while the
+after"; later the same day: "Add another 5000 more decisions" (7,500) and "can you do for the rest", so
+every decision without a story now gets a profile built from IMR's own coding, labelled as such, while the
 researched stories (45_afterlife.py) keep growing in batches of about 30.
 
-The 30 decisions with a story count towards the 7,500; the other 7,470 are picked here:
+The order below decides which decisions came first; with TOTAL = every decision, all are profiled:
 first every decision with a written summary (status S or P), then the unchecked candidates with the
 highest data score (court level, whether the court's holding is known, outcome known, links in the
 web, few decisions from that country, the earliest on its issue in its country), at most 25 candidates
@@ -31,9 +32,10 @@ from collections import Counter, defaultdict
 sys.path.insert(0, __file__.rsplit("/", 1)[0])
 from common import DATA, SITE  # noqa: E402
 
-TOTAL = 7500
 CD = SITE / "court-decisions"
 DEC = {r["id"]: r for r in csv.DictReader(open(DATA / "court-decisions" / "decisions.csv", encoding="utf-8"))}
+# oto, 22 Dec 2026, after 7,500: "can you do for the rest": every decision gets a story or a profile.
+TOTAL = len(DEC)
 AL_SRC = DATA / "court-decisions" / "afterlife.json"
 STORIED = {a["id"] for a in json.loads(AL_SRC.read_text(encoding="utf-8"))["entries"]} if AL_SRC.is_file() else set()
 e = lambda s: html.escape(str(s or ""), quote=True)
