@@ -10,6 +10,9 @@ It needs the GoatCounter API token "engagement-scorecard (read + export)" (secre
 - elsewhere, in the environment variable GOATCOUNTER_TOKEN.
 Never put the token in this repository.
 
+It also needs the GoatCounter setting "Individual pageviews" (Settings > Data collection) switched on:
+without it GoatCounter keeps only totals and every export is empty. Visits are stored from the day it is switched on.
+
     python3 tools/engagement/visits.py 2026-12-16 2026-12-22
 
 Steps and cleaning rules: docs/engagement-measurement.md.
@@ -21,6 +24,7 @@ import gzip
 import io
 import json
 import os
+import sys
 import time
 import urllib.request
 
@@ -43,9 +47,14 @@ def call(method, path, body=None):
         return r.read()
 
 
-def export_rows():
-    """Start a CSV export of every hit, wait for it, and return its rows (in memory only)."""
-    ex = json.loads(call("POST", "/export", {"format": "csv"}))
+def export_rows(export_id=None):
+    """Start a CSV export of every hit (or reuse one), wait for it, and return its rows (in memory only).
+    GoatCounter allows only a few exports in a short time (HTTP 429): reuse the id printed by an earlier run."""
+    if export_id:
+        ex = {"id": export_id}
+    else:
+        ex = json.loads(call("POST", "/export", {"format": "csv"}))
+    print(f"(GoatCounter export {ex['id']}; reuse it with --export {ex['id']})", file=sys.stderr)
     for _ in range(90):
         time.sleep(10)
         ex = json.loads(call("GET", f"/export/{ex['id']}"))
@@ -87,11 +96,15 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("start", help="first day, YYYY-MM-DD (UTC)")
     ap.add_argument("end", help="last day, YYYY-MM-DD (UTC)")
+    ap.add_argument("--export", type=int, help="reuse an earlier export by its id")
     a = ap.parse_args()
 
     visits = collections.defaultdict(list)
     removed = collections.Counter()
-    for r in export_rows():
+    rows = export_rows(a.export)
+    if not rows:
+        raise SystemExit("The export is empty: switch on Settings > Data collection > Individual pageviews in GoatCounter.")
+    for r in rows:
         day = r["Date"][:10]
         if not (a.start <= day <= a.end):
             continue
