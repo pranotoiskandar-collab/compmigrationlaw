@@ -17,6 +17,8 @@
    - If the visitor has not chosen, the site may suggest one, once: when they arrive from a
      university or government website, or after they have read several pages of one kind.
      It only asks; it never chooses for them.
+   - On a first visit to the homepage, the question opens in a window over the page and the visitor
+     answers before going on ("Just looking around" and "Get help now" count as answers). See askFirst().
    - English and Indonesian are both here; the text follows the site language switch.
    - Without JavaScript, the three original "Start here" doors stay as they were.
 
@@ -209,6 +211,8 @@
       'Pilih salah satu, dan kami akan menaruh apa yang anda perlukan di depan. Setiap halaman tetap terbuka untuk semua orang, dan pilihan ini dapat anda ubah kapan saja.'),
     privacy: L('Your choice is saved only in this browser. We count, without names, how many visitors choose each option.',
       'Pilihan anda hanya disimpan di peramban ini. Kami menghitung, tanpa nama, berapa pengunjung yang memilih setiap pilihan.'),
+    modalSub: L('Choose one, and we will put what you need first. You can change it at any time, and every page stays open to everyone.',
+      'Pilih salah satu, dan kami akan menaruh apa yang anda perlukan di depan. Pilihan ini dapat anda ubah kapan saja, dan setiap halaman tetap terbuka untuk semua orang.'),
     browsing: L('Just looking around', 'Sekadar melihat-lihat'),
     browsingWhat: L('The site as it is, the same for everyone', 'Situs apa adanya, sama untuk semua orang'),
     everyone: L('Just looking around: the same site for everyone', 'Sekadar melihat-lihat: situs yang sama untuk semua orang'),
@@ -380,6 +384,52 @@
     heroAsk.innerHTML = '<div class="imr-r-hero-q">' + esc(t(UI.ask)) + '</div><ul role="list">' + ROLES.map(function (x) {
       return '<li><button type="button" data-role="' + x.key + '">' + esc(t(x.short)) + '</button></li>';
     }).join('') + '</ul>';
+  }
+
+  /* ---------- Homepage, first visit: the question in front of the page (oto, 23 Dec 2026) ----------
+     A visitor who has not chosen is asked once, in a window over the homepage, and answers before going on.
+     "Just looking around" and "In danger now? Get help now" are answers too, so nobody is held up.
+     Not shown: when a choice is saved or was already asked, when a link chose (?for=), to visitors arriving
+     from a search engine (Google lowers pages that cover their content for searchers on phones; those
+     visitors still see the question under the headline), to robots, or in browsers without <dialog>. */
+  var SEARCH = /(^|\.)(google|bing|duckduckgo|yahoo|yandex|baidu|ecosia|naver|qwant|brave)\./i;
+  function askFirst() {
+    if (!HOME || current() || load(ASKED)) return;
+    if (/bot|crawl|spider|lighthouse|headless|slurp/i.test(navigator.userAgent || '') || navigator.webdriver) return;
+    var ref = ''; try { ref = doc.referrer ? new URL(doc.referrer).hostname : ''; } catch (e) {}
+    if (ref && SEARCH.test(ref)) return;
+    var d = doc.createElement('dialog');
+    if (typeof d.showModal !== 'function') return;
+    d.className = 'imr-r-modal'; d.setAttribute('data-noi18n', ''); d.setAttribute('aria-labelledby', 'imr-r-modal-h');
+    d.innerHTML = '<p class="imr-r-kick">' + esc(lang() === 'id' ? 'Selamat datang di IMR' : 'Welcome to IMR') + '</p>' +
+      '<h2 id="imr-r-modal-h" class="imr-r-h">' + esc(t(UI.ask)) + '</h2>' +
+      '<p class="imr-r-sub">' + esc(t(UI.modalSub)) + '</p>' +
+      '<p class="imr-r-m-urgent"><a href="/help/">' + esc(lang() === 'id' ? 'Dalam bahaya sekarang? Dapatkan bantuan sekarang \u2192' : 'In danger now? Get help now \u2192') + '</a></p>' +
+      '<ul role="list">' + ROLES.map(function (x) {
+        return '<li><button type="button" data-role="' + x.key + '"><span class="imr-r-num" aria-hidden="true">' + x.mark + '</span>' + esc(t(x.label)) + '</button></li>';
+      }).join('') + '<li><button type="button" data-role="" class="imr-r-m-all"><span class="imr-r-num" aria-hidden="true">\u2014</span>' + esc(t(UI.browsing)) + '</button></li></ul>' +
+      '<p class="imr-r-m-note">' + esc(t(UI.privacy)) + '</p>';
+    doc.body.appendChild(d);
+    var finished = false;
+    var done = function (key, how) {
+      if (finished) return; finished = true;
+      if (d.open) d.close(); d.remove(); doc.documentElement.classList.remove('imr-r-locked');
+      choose(key, how);
+      if (key) { var target = start || doc.querySelector('.imr-start'); if (target) setTimeout(function () { target.scrollIntoView({behavior: reduced() ? 'auto' : 'smooth', block: 'start'}); }, 120); }
+    };
+    d.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-role]'); if (b) done(b.getAttribute('data-role') || null, 'welcome');
+      else if (e.target.closest('.imr-r-m-urgent a')) { store(ASKED, '1'); count('event/role/welcome-help', 'Welcome window: Get help now'); }
+    });
+    // Escape counts as "Just looking around", so keyboard users are never trapped.
+    // (Browsers may close the window on Escape whatever the page says, so 'close' is handled too.)
+    d.addEventListener('cancel', function (e) { e.preventDefault(); done(null, 'welcome-escape'); });
+    d.addEventListener('close', function () { done(null, 'welcome-escape'); });
+    doc.documentElement.classList.add('imr-r-locked');
+    d.showModal();
+    // Start on the question, not on the first answer, so nothing is picked by accident.
+    var h = d.querySelector('#imr-r-modal-h'); h.setAttribute('tabindex', '-1'); h.focus();
+    count('event/role-welcome/shown', 'Welcome window shown');
   }
 
   /* ---------- Every page: the switch in the menu, marks, the "Next, for you" band, notes ---------- */
@@ -573,6 +623,21 @@
       '.imr-r-hero button:hover{background:#2E2116;color:#FAF7F2}',
       '.imr-r-hero button:focus-visible{outline:2px solid #8F4422;outline-offset:2px}',
       '.imr-r-hero[hidden]{display:none}',
+      // The welcome window on a first visit to the homepage.
+      'html.imr-r-locked{overflow:hidden}',
+      '.imr-r-modal{box-sizing:border-box;width:min(560px,calc(100vw - 32px));max-height:calc(100vh - 32px);overflow:auto;margin:auto;padding:26px 28px 20px;border:1px solid #DCCDB4;border-top:3px solid #2E2116;background:#FAF7F2;color:#2E2116;box-shadow:0 30px 80px -30px rgba(46,33,22,.6);animation:imr-r-in .35s ease both}',
+      '.imr-r-modal::backdrop{background:rgba(46,33,22,.42);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}',
+      '.imr-r-modal .imr-r-sub{font-size:16px;margin-bottom:16px}',
+      '.imr-r-modal ul{list-style:none;margin:0;padding:0;border-top:1px solid #DCCDB4}',
+      '.imr-r-modal li{margin:0;border-bottom:1px solid #DCCDB4}',
+      '.imr-r-modal li button{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:34px 1fr;align-items:baseline;width:100%;padding:12px 8px 12px 4px;font:600 15.5px/1.35 ' + sans + ';color:#2E2116;transition:background .2s ease}',
+      '.imr-r-modal li button:hover,.imr-r-modal li button:focus-visible{background:#F3ECE0;color:#8F4422}',
+      '.imr-r-modal li button:focus-visible{outline:2px solid #8F4422;outline-offset:-2px}',
+      '.imr-r-modal .imr-r-m-all{font-weight:500;color:#5B5446}',
+      '.imr-r-m-urgent{margin:0 0 14px;font:700 15px ' + sans + '}.imr-r-m-urgent a{color:#B3261E}',
+      '.imr-r-m-note{margin:12px 0 0;font:12.5px/1.45 ' + sans + ';color:#5B5446}',
+      '@media (max-width:560px){.imr-r-modal{width:100vw;max-width:100vw;max-height:92vh;margin:auto 0 0;padding:20px 18px 16px;border-left:0;border-right:0;border-bottom:0}.imr-r-modal .imr-r-h{font-size:28px}}',
+      '@media (prefers-reduced-motion:reduce){.imr-r-modal{animation:none}}',
       // The switch in the main menu.
       '.imr-r-sw{position:relative;display:inline-block;vertical-align:middle;margin:0 10px 0 auto;color:#2E2116}',
       '.ed-mast .imr-r-sw+.ed-search{margin-left:0}',
@@ -629,7 +694,7 @@
     new MutationObserver(function () { if (lang() !== last) { last = lang(); render(); } }).observe(root, {attributes: true, attributeFilter: ['lang']});
     // Another tab changed the choice.
     window.addEventListener('storage', function (e) { if (e.key === KEY) render(); });
-    setTimeout(suggest, 2500);
+    if (HOME) setTimeout(askFirst, 600); else setTimeout(suggest, 2500);
   }
   if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', init); else init();
 })();
