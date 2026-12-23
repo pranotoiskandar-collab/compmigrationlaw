@@ -53,7 +53,7 @@ All are sent by `site/assets/imr-events.js` unless noted. `(page)` is the page's
 
 The "Did this page help you?" box shows above the footer on help, legal assistance, rights checklist, country,
 country sheet, corridor, common problems, field guide and court decision pages (the `ASK` pattern in
-`imr-events.js`). After an answer it offers an optional "How could we make this page better?" box. That text goes to the Netlify form `page-suggestion` (declared, hidden, in `site/404.html`; read it under Netlify > Forms), never to GoatCounter, with a note asking people not to write names, phone or passport numbers or case details. GoatCounter only counts `event/helpful/suggested(page)`. Netlify's free plan allows 100 form answers a month across all forms.
+`imr-events.js`). After an answer it offers an optional "How could we make this page better?" box. That text goes to the Netlify form `page-suggestion` (declared, hidden, in `site/404.html`; read it under Netlify > Forms), never to GoatCounter, with a note asking people not to write names, phone or passport numbers or case details. GoatCounter only counts `event/helpful/suggested(page)`. Check in Netlify's usage page whether form answers use paid credit on our plan.
 
 **Sources for events.** When a page is opened from a tagged link, the link's `utm_source` code goes with every
 event as its source. The dashboard can then show reading and use per post: filter `event/read/30s` and look at
