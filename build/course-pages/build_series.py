@@ -2,6 +2,7 @@
 
 Reads:
   data/courses/understanding-law-beyond-the-west/syllabus.json  the first course (seven sessions), English and Indonesian
+  data/courses/understanding-law-beyond-the-west/weeks.json     the sixteen weeks of all five courses (from make_weeks.py)
   data/courses/understanding-law-beyond-the-west/series.json    the four later courses of the series, English and Indonesian
   data/courses/coding-law-across-traditions/syllabus.json       title of the coding course, for its card on /courses/
   data/courses/coding-law-across-traditions/links.json          links for readings the two courses share
@@ -50,6 +51,13 @@ CSS = """
 .oc-toc{columns:2;column-gap:28px;padding-left:20px}
 .oc-toc li{margin:4px 0;break-inside:avoid}
 .cr-small{font-size:14.5px;color:#3D5A4D}
+.oc-part{margin:34px 0 4px;font-size:24px}
+.oc-w{margin:16px 0 0;padding:4px 0 0 14px;border-left:3px solid #D5E2DA}
+.oc-w h4{margin:6px 0 4px;font-size:16px;color:#1E6B4A}
+.oc-rl{margin:8px 0 2px!important;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:#3D5A4D;font-weight:600}
+.oc-w ul{margin:0;padding-left:20px}
+.oc-w li{margin:6px 0;line-height:1.5}
+.oc-wk{font-size:13px;color:#3D5A4D;white-space:nowrap}
 @media (max-width:640px){.oc-toc{columns:1}}
 </style>
 """
@@ -110,12 +118,100 @@ _out.mkdir(parents=True, exist_ok=True)
 for _f in (SRC / "files").glob("*.pdf"):
     shutil.copyfile(_f, _out / _f.name)
 
+# ---------------------------------------------------------------- sixteen weeks for each course
+WEEKS = json.loads((SRC / "weeks.json").read_text(encoding="utf-8"))
+COMMON = WEEKS["common"]
+HERO_BG = ("One of five background courses, for anyone curious about where Coding Law across Traditions comes from: IMR's course on coding the decisions in its Court Decisions database.",
+           "Salah satu dari lima mata kuliah latar belakang, bagi siapa pun yang ingin tahu dari mana Mengodekan Hukum Lintas Tradisi berasal, yaitu mata kuliah IMR tentang pengodean putusan dalam basis data Putusan Pengadilan.")
+
+
+def cites(items):
+    """Readings as (cite, [(label, url)]). The first course keeps its links with each reading; the others use links.json."""
+    out = []
+    for r in items:
+        if isinstance(r, dict):
+            out.append((r["cite"], [(lab, u) for lab, u in r.get("links", [])]))
+        else:
+            out.append((r, links_for(r)))
+    return out
+
+
+def reading_list(main, supporting):
+    h = []
+    if main:
+        h.append(f'<p class="oc-rl">{tr("Main reading", "Bacaan utama")}</p><ul>' + "".join(reading(c, lk) for c, lk in main) + "</ul>")
+    if supporting:
+        label = tr("Supporting reading", "Bacaan pendukung") if len(supporting) == 1 else tr("Supporting readings", "Bacaan pendukung")
+        h.append(f'<p class="oc-rl">{label}</p><ul>' + "".join(reading(c, lk) for c, lk in supporting) + "</ul>")
+    return "".join(h)
+
+
+def toc(sessions, wk):
+    h = [f'<ol class="oc-toc">']
+    for i, s in enumerate(sessions, 1):
+        h.append(f'<li><a href="#s{i}">{esc(tr(s["title_en"], s["title_id"]))}</a> <span class="oc-wk"><span>{tr("Weeks", "Minggu")}</span> {2 * i - 1}–{2 * i}</span></li>')
+    for n, key in ((15, "w15"), (16, "w16")):
+        t = COMMON[key][0]
+        h.append(f'<li><a href="#w{n}">{esc(tr(t[0], t[1]))}</a> <span class="oc-wk"><span>{tr("Week", "Minggu")}</span> {n}</span></li>')
+    h.append("</ol>")
+    return "".join(h)
+
+
+def course_body(sessions, wk, main_of, question_of):
+    """Sessions with their two weeks, the part headings, the two paper weeks, AI use and teaching abroad."""
+    parts = {p[0]: (p[1], p[2]) for p in wk["parts"]}
+    h = []
+    for i, s in enumerate(sessions, 1):
+        if i in parts:
+            h.append(f'<h2 class="oc-part">{esc(tr(*parts[i]))}</h2>')
+        sup = cites(s["supporting"])
+        w = wk["sessions"][i - 1]
+        a, b = 2 * i - 1, 2 * i
+        h.append(f'<section class="oc-s" id="s{i}"><p class="oc-n"><span>{tr("Session", "Sesi")}</span> {i} · <span>{tr("Weeks", "Minggu")}</span> {a}–{b}</p>'
+                 f'<h3>{esc(tr(s["title_en"], s["title_id"]))}</h3><p>{esc(tr(s["gist_en"], s["gist_id"]))}</p>')
+        h.append(f'<div class="oc-w" id="w{a}"><h4><span>{tr("Week", "Minggu")}</span> {a}</h4>'
+                 + reading_list(main_of(s), [sup[j] for j in w["a"]["read"]])
+                 + f'<p><b>{tr("In class:", "Di kelas:")}</b> {esc(tr(w["a"]["en"], w["a"]["id"]))}</p></div>')
+        h.append(f'<div class="oc-w" id="w{b}"><h4><span>{tr("Week", "Minggu")}</span> {b}</h4>'
+                 + reading_list([], [sup[j] for j in w["b"]["read"]])
+                 + f'<p><b>{tr("In class:", "Di kelas:")}</b> {esc(tr(w["b"]["en"], w["b"]["id"]))}</p>')
+        q = question_of(s)
+        if q:
+            h.append(f'<p class="oc-q"><b>{tr("A question to work on:", "Pertanyaan untuk dikerjakan:")}</b> {esc(tr(*q))}</p>')
+        h.append("</div></section>")
+    h.append(f'<h2 class="oc-part">{tr("The Final Paper", "Makalah Akhir")}</h2>')
+    theme_en, theme_id = wk["theme"]
+    for n, key in ((15, "w15"), (16, "w16")):
+        (t_en, t_id), (x_en, x_id) = COMMON[key]
+        x_en, x_id = x_en.replace("{theme}", theme_en), x_id.replace("{theme}", theme_id)
+        h.append(f'<section class="oc-s" id="w{n}"><p class="oc-n"><span>{tr("Week", "Minggu")}</span> {n}</p><h3>{esc(tr(t_en, t_id))}</h3>'
+                 f'<p>{esc(tr(x_en, x_id))}</p></section>')
+    h.append(f'<section class="gp-sec" id="ai"><p class="gp-num">{tr("AI tools", "Perangkat AI")}</p><h2>{tr("Using AI tools", "Memakai perangkat AI")}</h2>'
+             f'<p>{esc(tr(*COMMON["ai"]))}</p></section>')
+    h.append(f'<section class="gp-sec" id="abroad"><p class="gp-num">{tr("Outside Indonesia", "Di luar Indonesia")}</p><h2>{tr("Teaching it outside Indonesia", "Mengajarkannya di luar Indonesia")}</h2>'
+             f'<p>{esc(tr(*COMMON["abroad"]))}</p></section>')
+    return "".join(h)
+
+
+def course_frame(sessions, wk, paper):
+    """How the course runs, the list of sessions and weeks, outcomes and assessment."""
+    h = [f'<section class="gp-sec" id="weeks"><p class="gp-num">{tr("Sixteen weeks", "Enam belas minggu")}</p><h2>{tr("How the course runs", "Cara mata kuliah ini berjalan")}</h2>'
+         f'<p>{esc(tr(*COMMON["how"]))}</p>{toc(sessions, wk)}</section>']
+    h.append(f'<section class="gp-sec" id="outcomes"><p class="gp-num">{tr("Learning outcomes", "Capaian pembelajaran")}</p><h2>{tr("What students will be able to do", "Yang akan dapat dilakukan mahasiswa")}</h2>'
+             f'<p>{tr("By the end of the course, students should be able to:", "Pada akhir mata kuliah, mahasiswa diharapkan dapat:")}</p><ol>'
+             + "".join(f"<li>{esc(tr(en, idn))}</li>" for en, idn in wk["outcomes"]) + "</ol></section>")
+    h.append(f'<section class="gp-sec" id="assessment"><p class="gp-num">{tr("Assessment", "Penilaian")}</p><h2>{tr("The work students do", "Tugas mahasiswa")}</h2>'
+             f'<p>{esc(tr(*paper))}</p><p>{esc(tr(*wk["journal"]))}</p></section>')
+    return "".join(h)
+
+
 # ---------------------------------------------------------------- the first course
+FW = WEEKS["first"]
 m = [f"""<div class="gp"><section class="gp-hero"><p class="gp-eb">{tr("Background course · Coding Law across Traditions", "Mata kuliah latar belakang · Mengodekan Hukum Lintas Tradisi")}</p>
 <h1>{esc(FIRST["title_en"])}</h1>
-<p>{tr("The course that started the series: seven sessions of about two weeks each, on how law is engaged beyond the West, written for Indonesian law schools.", "Mata kuliah yang mengawali seri ini: tujuh sesi yang masing-masing berlangsung kira-kira dua minggu, tentang cara berhukum di luar Barat, yang ditulis untuk fakultas hukum di Indonesia.")}</p>
+<p>{tr("The course that started the series, on how law is engaged beyond the West, written for Indonesian law schools: sixteen weeks, in seven sessions of two weeks each and two weeks for the students' own papers.", "Mata kuliah yang mengawali seri ini, tentang cara berhukum di luar Barat, yang ditulis untuk fakultas hukum di Indonesia: enam belas minggu, terdiri atas tujuh sesi yang masing-masing berlangsung dua minggu dan dua minggu untuk makalah mahasiswa sendiri.")}</p>
 {credit()}
-<p>{tr("One of five background courses, for anyone curious about where Coding Law across Traditions comes from: IMR's course on coding the decisions in its Court Decisions database.", "Salah satu dari lima mata kuliah latar belakang, bagi siapa pun yang ingin tahu dari mana Mengodekan Hukum Lintas Tradisi berasal, yaitu mata kuliah IMR tentang pengodean putusan dalam basis data Putusan Pengadilan.")} <a href="/courses/coding-law-across-traditions/">{tr("Go to the coding course", "Buka mata kuliah pengodean")}</a></p>
+<p>{tr(*HERO_BG)} <a href="/courses/coding-law-across-traditions/">{tr("Go to the coding course", "Buka mata kuliah pengodean")}</a></p>
 {brochure("understanding-law-beyond-the-west")}
 <p><a class="gp-btn ghost" href="/courses/">{tr("All open courses", "Semua mata kuliah terbuka")}</a></p>
 </section>
@@ -123,18 +219,11 @@ m = [f"""<div class="gp"><section class="gp-hero"><p class="gp-eb">{tr("Backgrou
 for en, idn in FIRST["intro"]:
     m.append(f"<p>{esc(tr(en, idn))}</p>")
 m.append("</section>")
-for i, s in enumerate(FIRST["sessions"], 1):
-    m.append(f'<section class="oc-s" id="s{i}"><p class="oc-n"><span>{tr("Session", "Sesi")}</span> {i}</p><h3>{esc(tr(s["title_en"], s["title_id"]))}</h3>'
-             f'<p>{esc(tr(s["gist_en"], s["gist_id"]))}</p><div class="oc-r"><h4>{tr("Main reading", "Bacaan utama")}</h4><ul>')
-    for r in s["main"]:
-        m.append(reading(r["cite"], [(lab, u) for lab, u in r.get("links", [])]))
-    m.append(f'</ul><h4>{tr("Supporting readings", "Bacaan pendukung")}</h4><ul>')
-    for r in s["supporting"]:
-        m.append(reading(r["cite"], [(lab, u) for lab, u in r.get("links", [])]))
-    m.append("</ul></div></section>")
+m.append(course_frame(FIRST["sessions"], FW, FW["paper"]))
+m.append(course_body(FIRST["sessions"], FW, lambda s: cites(s["main"]), lambda s: None))
 m.append("</div>")
 common.page(FIRST_SLUG, titled(FIRST["title_en"] + ": the first course in the series", SERIES_ID + ": mata kuliah pertama dalam seri"),
-            "An open course in seven sessions on how law is engaged beyond the West, written for Indonesian law schools and free to adapt, in English and in Indonesian as " + SERIES_ID + ".",
+            "An open course of sixteen weeks on how law is engaged beyond the West: seven two-week sessions, each week with a seminar and a short exercise, and a final paper. Written for Indonesian law schools and free to adapt, in English and in Indonesian as " + SERIES_ID + ".",
             "\n".join(m), extra_head=CSS, ld_type="Course")
 finish(FIRST_SLUG)
 
@@ -142,37 +231,23 @@ finish(FIRST_SLUG)
 for c in SERIES["courses"]:
     slug = BASE + "/" + c["slug"]
     tr(c["title_en"], c["title_id"])
+    wk = WEEKS[c["id"]]
     m = [f"""<div class="gp"><section class="gp-hero"><p class="gp-eb">{tr("Background course · Coding Law across Traditions", "Mata kuliah latar belakang · Mengodekan Hukum Lintas Tradisi")}</p>
 <h1>{esc(c["title_en"])}</h1>
 <p>{esc(tr(c["asks_en"], c["asks_id"]))}</p>
 {credit()}
-<p>{tr("One of five background courses, for anyone curious about where Coding Law across Traditions comes from: IMR's course on coding the decisions in its Court Decisions database.", "Salah satu dari lima mata kuliah latar belakang, bagi siapa pun yang ingin tahu dari mana Mengodekan Hukum Lintas Tradisi berasal, yaitu mata kuliah IMR tentang pengodean putusan dalam basis data Putusan Pengadilan.")} <a href="/courses/coding-law-across-traditions/">{tr("Go to the coding course", "Buka mata kuliah pengodean")}</a></p>
+<p>{tr(*HERO_BG)} <a href="/courses/coding-law-across-traditions/">{tr("Go to the coding course", "Buka mata kuliah pengodean")}</a></p>
 {brochure(c["slug"])}
 <p><a class="gp-btn ghost" href="/courses/">{tr("All open courses", "Semua mata kuliah terbuka")}</a></p>
-</section>
-<section class="gp-sec"><p class="gp-num">{tr("Sessions", "Sesi")}</p><ol class="oc-toc">"""]
-    for i, s in enumerate(c["sessions"], 1):
-        m.append(f'<li><a href="#s{i}">{esc(tr(s["title_en"], s["title_id"]))}</a></li>')
-    m.append("</ol>")
-    if c["paper_en"]:
-        m.append(f'<p class="gp-num" style="margin-top:18px">{tr("Assessment", "Penilaian")}</p><p>{esc(tr(c["paper_en"], c["paper_id"]))}</p>')
-    m.append("</section>")
-    for i, s in enumerate(c["sessions"], 1):
-        m.append(f'<section class="oc-s" id="s{i}"><p class="oc-n"><span>{tr("Session", "Sesi")}</span> {i}</p><h3>{esc(tr(s["title_en"], s["title_id"]))}</h3>'
-                 f'<p>{esc(tr(s["gist_en"], s["gist_id"]))}</p>')
-        if s["q_en"]:
-            m.append(f'<p class="oc-q"><b>{tr("A question to work on:", "Pertanyaan untuk dikerjakan:")}</b> {esc(tr(s["q_en"], s["q_id"]))}</p>')
-        m.append(f'<div class="oc-r"><h4>{tr("Main reading", "Bacaan utama")}</h4><ul>{reading(s["main"], links_for(s["main"]))}</ul>')
-        if s["supporting"]:
-            m.append(f'<h4>{tr("Supporting readings", "Bacaan pendukung")}</h4><ul>')
-            for r in s["supporting"]:
-                m.append(reading(r, links_for(r)))
-            m.append("</ul>")
-        m.append("</div></section>")
+</section>"""]
+    m.append(course_frame(c["sessions"], wk, (c["paper_en"], c["paper_id"])))
+    m.append(course_body(c["sessions"], wk, lambda s: cites([s["main"]]),
+                         lambda s: (s["q_en"], s["q_id"]) if s.get("q_en") else None))
     m.append("</div>")
     sep = ", " if ":" in c["title_en"] else ": "
     common.page(slug, titled(c["title_en"] + sep + "an open course", c["title_id"] + (", " if ":" in c["title_id"] else ": ") + "mata kuliah terbuka"),
-                c["asks_en"].replace("'", "’") + " An open course for law schools, in English and in Indonesian as " + c["title_id"] + ".", "\n".join(m), extra_head=CSS, ld_type="Course")
+                c["asks_en"].replace("'", "’") + " Sixteen weeks: seven two-week sessions, each week with a seminar and a short exercise, and a final paper. An open course for law schools, in English and in Indonesian as " + c["title_id"] + ".",
+                "\n".join(m), extra_head=CSS, ld_type="Course")
     finish(slug)
 
 # ---------------------------------------------------------------- /courses/
@@ -189,7 +264,7 @@ m = [f"""<div class="gp"><section class="gp-hero"><p class="gp-eb">{tr("Open cou
 <p><a class="gp-btn" href="/courses/coding-law-across-traditions/">{tr("Go to the course", "Buka mata kuliah")}</a> <a class="gp-btn ghost" href="/court-decisions/">{tr("Open the Court Decisions database", "Buka basis data Putusan Pengadilan")}</a></p>
 </section>
 <section class="gp-sec" id="beyond-the-west"><p class="gp-num">{tr("Background", "Latar belakang")}</p><h2>{tr("Five background courses: " + SERIES_EN, "Lima mata kuliah latar belakang: " + SERIES_ID)}</h2>
-<p>{tr("For anyone curious about where the coding course comes from, these five courses are its background. They ask how law is made, reasoned with, lived and remembered beyond the West, and the coding course grew out of them. They were written for Indonesian law schools, each runs for seven sessions with its own question, and each can also be taught on its own.", "Bagi siapa pun yang ingin tahu dari mana mata kuliah pengodean berasal, kelima mata kuliah ini adalah latar belakangnya. Kelimanya bertanya bagaimana hukum dibuat, dinalar, dijalani, dan diingat di luar Barat, dan mata kuliah pengodean tumbuh dari kelimanya. Mata kuliah ini ditulis untuk fakultas hukum di Indonesia, masing-masing berlangsung tujuh sesi dengan pertanyaannya sendiri, dan masing-masing juga dapat diajarkan secara tersendiri.")}</p>
+<p>{tr("For anyone curious about where the coding course comes from, these five courses are its background. They ask how law is made, reasoned with, lived and remembered beyond the West, and the coding course grew out of them. They were written for Indonesian law schools, each runs for sixteen weeks, in seven two-week sessions with a short exercise every week and a final paper, and each can also be taught on its own.", "Bagi siapa pun yang ingin tahu dari mana mata kuliah pengodean berasal, kelima mata kuliah ini adalah latar belakangnya. Kelimanya bertanya bagaimana hukum dibuat, dinalar, dijalani, dan diingat di luar Barat, dan mata kuliah pengodean tumbuh dari kelimanya. Mata kuliah ini ditulis untuk fakultas hukum di Indonesia, masing-masing berlangsung enam belas minggu, terdiri atas tujuh sesi dua mingguan dengan latihan singkat setiap minggu dan sebuah makalah akhir, dan masing-masing juga dapat diajarkan secara tersendiri.")}</p>
 <div class="gp-grid">"""]
 m.append(card(f"/{FIRST_SLUG}/", FIRST["title_en"] + ": the first course", SERIES_ID + ": mata kuliah pertama",
               "How law is engaged beyond the West, from legal origins and transplants to the humanities and the social sciences.",
