@@ -100,6 +100,12 @@ LVL = {"yes": ("In place", "Ada"), "partial": ("Partly", "Sebagian"), "no": ("No
 FARM = {"covered": ("Covered", "Tercakup"), "separate": ("Separate regulation", "Peraturan tersendiri"),
         "excluded": ("Excluded", "Dikecualikan"), "unclear": ("Unclear", "Belum jelas")}
 
+INST = defaultdict(list)
+if (PD / "institutions.csv").is_file():
+    for r in read_csv(PD / "institutions.csv"):
+        INST[r["iso2"]].append(r)
+FORM = "profile-suggestion"
+
 CB_SEA = {r["feature"]: r for r in read_csv(DATA / "southeast-asia" / "codebook.csv")}
 SEA = defaultdict(list)
 for p in ("southeast-asia", "east-asia"):
@@ -112,7 +118,7 @@ GROUP_ID = {"MY-PLT": "pekerja perkebunan dan pertanian", "TH-AGR": "pekerja per
             "HK-FDH": "pekerja rumah tangga asing", "JP-SSW": "pekerja berketerampilan khusus (specified skilled workers)",
             "KR-E9": "nelayan pesisir dan budi daya perikanan (E-9)", "TW-C": "nelayan pesisir dan lepas pantai",
             "BN-FW": "pekerja konstruksi dan pertanian"}
-SEA_FEATS = ["lab", "mob", "wage", "fees", "comp", "ins", "union", "res"]
+SEA_FEATS = ["lab", "mob", "wage", "hours", "fees", "comp", "ins", "union", "res", "fam"]
 
 CB_OC = {r["k"]: r for r in read_csv(DATA / "countries-of-origin" / "codebook.csv")}
 OC = defaultdict(dict)
@@ -190,7 +196,8 @@ def legal(c):
             rows.append((r["feature_name"], cb.get("id") or r["feature_name"], r["value_label"], v_id, basis(r["source"]), "/countries-of-origin/"))
     d = DW.get((c, "destination"))
     if d:
-        feats = ["cov", "doc"] if (c in GCC or g) else ["cov", "mob", "wage", "fee", "doc", "disp", "org"]
+        feats = (["cov", "con", "rest", "doc", "agen", "insp", "viol"] if (c in GCC or g) else
+                 ["cov", "con", "wage", "pay", "hrs", "rest", "leave", "doc", "live", "mob", "fee", "agen", "insp", "disp", "soc", "viol", "org"])
         for k in feats:
             r = d.get(k)
             if not r:
@@ -200,7 +207,7 @@ def legal(c):
                          r["value_label"], cb.get(r["value"] + "_id") or r["value_label"], basis(r["source"]), "/domestic-workers/"))
     d = DW.get((c, "origin"))
     if d:
-        feats = ["home"] if c in OC else ["exit", "ofee", "ocon", "wel", "att", "home"]
+        feats = ["home", "bil"] if c in OC else ["exit", "ocon", "ofee", "pdo", "wel", "att", "home", "bil"]
         for k in feats:
             r = d.get(k)
             if not r:
@@ -305,7 +312,8 @@ def box(c, row, L):
     x = CTX[c]
     emi, imm = x.get("emigrants"), x.get("immigrants")
     if emi and imm:
-        lead = T(f"{E(n)} is {role} for migrants: about {people(emi['value'], L)} of its people live abroad, and about {people(imm['value'], L)} migrants live in {E(n)} (UN DESA, mid-2024).",
+        nt = {"PH": "the Philippines", "AE": "the United Arab Emirates"}.get(c, n) if L == "en" else n
+        lead = T(f"{E(nt[0].upper() + nt[1:])} is {role} for migrants: about {people(emi['value'], L)} of its people live abroad, and about {people(imm['value'], L)} migrants live in {E(nt)} (UN DESA, mid-2024).",
                  f"{E(n)} {role} migran: sekitar {people(emi['value'], L)} warganya tinggal di luar negeri, dan sekitar {people(imm['value'], L)} migran tinggal di {E(n)} (UN DESA, pertengahan 2024).")
         h.append(f"<p>{lead}</p>")
     ppl, eco = fig_rows(c, L)
@@ -330,12 +338,53 @@ def box(c, row, L):
     else:
         h.append("<p>" + T(f"IMR has not yet coded the rules for migrant workers in {E(n)} question by question. The laws and policies we hold are listed below, with links to the official texts.",
                            f"IMR belum mengodekan aturan bagi pekerja migran di {E(n)} pertanyaan demi pertanyaan. Peraturan dan kebijakan yang kami himpun tercantum di bawah, dengan tautan ke teks resminya.") + "</p>")
+    h.append(f'<h3>{T("Government bodies that deal with migration", "Lembaga pemerintah yang menangani migrasi")}</h3>')
+    if INST.get(c):
+        body = "".join(f'<tr><th scope="row">{E(r["name"] if L == "en" else r["name_id"])}</th><td>{E(r["what_it_does"] if L == "en" else r["what_it_does_id"])}</td>'
+                       f'<td class="g-note"><a href="{E(r["url"])}" rel="noopener">{E(r["url"].split("//", 1)[1].split("/", 1)[0].replace("www.", ""))}</a></td></tr>' for r in INST[c])
+        h.append(f'<div class="g-scroll"><table class="g-t cp-t"><thead><tr><th>{T("Body", "Lembaga")}</th><th>{T("What it does for migrants", "Tugasnya bagi migran")}</th>'
+                 f'<th>{T("Official site", "Situs resmi")}</th></tr></thead><tbody>{body}</tbody></table></div>')
+        h.append('<p class="g-note">' + T("The main national bodies only, each linked to its own site (checked 24 December 2026). For hotlines in an emergency and free legal help, see the list further down this page.",
+                                          "Hanya lembaga nasional utama, masing-masing ditautkan ke situsnya sendiri (diperiksa 24 Desember 2026). Untuk hotline darurat dan bantuan hukum gratis, lihat daftar di bagian bawah halaman ini.") + "</p>")
+    else:
+        h.append("<p>" + T("Not listed yet. If you know the official body, please tell us in the box below.",
+                           "Belum dicantumkan. Bila anda mengetahui lembaga resminya, mohon beri tahu kami melalui kotak di bawah.") + "</p>")
+    h.append(form(c, n, L, page=T(f"/countries/{row['slug']}/", row.get("id_path", "/id/negara/"))))
     h.append('<p class="g-note">' + T(
         "How to read this: figures are as published by each source, with their year; IMR does not estimate or adjust them. UN DESA counts everyone living outside their country of birth (or, where only that is recorded, citizenship), so refugees and long-settled people are included, not only workers. The legal answers are IMR’s own coding of the official texts, as of the date checked in each database; they are a summary, not legal advice. Treaties are listed further down this page. ",
         "Cara membaca: angka disajikan sebagaimana diterbitkan setiap sumber, beserta tahunnya; IMR tidak memperkirakan atau menyesuaikannya. UN DESA menghitung semua orang yang tinggal di luar negara kelahirannya (atau kewarganegaraannya, bila hanya itu yang tercatat), sehingga pengungsi dan orang yang sudah lama menetap ikut terhitung, bukan hanya pekerja. Jawaban hukum adalah pengodean IMR atas teks resmi, per tanggal pemeriksaan di setiap basis data; isinya ringkasan, bukan nasihat hukum. Perjanjian internasional tercantum di bagian bawah halaman ini. ")
         + f'<a href="{T("/countries/profiles/", "/id/negara/profil/")}">{T("Compare all profiled countries →", "Bandingkan semua negara yang diprofilkan →")}</a></p>')
     h.append("</section>")
     return "".join(h)
+
+
+def form(c, n, L, page=None):
+    """A short suggestion box (Netlify form). Every field but the suggestion is optional."""
+    T = lambda en, idn: en if L == "en" else idn
+    page = page or T(f"/countries/{c.lower()}/", f"/id/negara/{c.lower()}/")
+    k = f"cp-{c.lower()}-{L}"
+    lab = 'style="display:block;margin:10px 0 2px;font-weight:500"'
+    fld = 'style="display:block;width:100%;max-width:560px;box-sizing:border-box;padding:8px 10px;font:inherit;border:1px solid #C8BCB1;border-radius:6px;background:#fff"'
+    opts = [("figures", T("A figure is wrong or out of date", "Ada angka yang salah atau usang")), ("legal", T("A legal fact is wrong or missing", "Ada fakta hukum yang salah atau kurang")),
+            ("institution", T("A government body is missing or wrong", "Ada lembaga pemerintah yang kurang atau salah")),
+            ("add", T("Something else this profile should show", "Hal lain yang perlu ditampilkan profil ini")), ("other", T("Other", "Lainnya"))]
+    return (f'<details class="cp-suggest" data-pn-skip style="margin:16px 0 6px;padding:10px 14px;border:1px solid #DCCDB4;border-radius:8px;background:#fff">'
+            f'<summary style="cursor:pointer;font-weight:600">{T("Help us improve this profile", "Bantu kami memperbaiki profil ini")} '
+            f'<span style="font-weight:400">{T("(suggestions and corrections, about one minute)", "(saran dan koreksi, sekitar satu menit)")}</span></summary>'
+            f'<form name="{FORM}" method="POST" action="{T("/countries/profiles/thanks/", "/id/negara/profil/terima-kasih/")}" data-netlify="true" netlify-honeypot="website">'
+            f'<input type="hidden" name="form-name" value="{FORM}"><input type="hidden" name="country" value="{E(n)}"><input type="hidden" name="page" value="{E(page)}"><input type="hidden" name="language" value="{L}">'
+            f'<p hidden><label>Leave this empty <input name="website" tabindex="-1" autocomplete="off"></label></p>'
+            f'<label for="{k}-about" {lab}>{T("What is it about?", "Tentang apa?")}</label><select id="{k}-about" name="about" {fld}>'
+            + "".join(f'<option value="{v}">{E(t)}</option>' for v, t in opts) + '</select>'
+            f'<label for="{k}-text" {lab}>{T("Your suggestion", "Saran anda")}</label><textarea id="{k}-text" name="suggestion" rows="4" required {fld} '
+            f'placeholder="{E(T("For example: the labour ministry has a new name; please add the welfare fund; the source for this figure is", "Misalnya: nama kementerian tenaga kerja sudah berubah; mohon tambahkan dana kesejahteraan; sumber angka ini adalah"))}"></textarea>'
+            f'<label for="{k}-src" {lab}>{T("Official source, if you have one (optional)", "Sumber resmi, bila ada (tidak wajib)")}</label><input type="text" id="{k}-src" name="source" {fld}>'
+            f'<label for="{k}-credit" {lab}>{T("Your name, if you would like to be credited when we use it (optional)", "Nama anda, bila ingin disebut saat kami memakainya (tidak wajib)")}</label><input type="text" id="{k}-credit" name="credit_name" autocomplete="name" {fld}>'
+            f'<label for="{k}-mail" {lab}>{T("Email, only if you want a reply (optional)", "Email, hanya bila anda ingin dibalas (tidak wajib)")}</label><input type="email" id="{k}-mail" name="email" autocomplete="email" {fld}>'
+            f'<p class="g-note">{T("Please do not include personal details about your own case here. For help with a problem, use the Legal Clinic.", "Mohon jangan mencantumkan data pribadi tentang kasus anda di sini. Untuk bantuan atas suatu masalah, gunakan Klinik Hukum.")} '
+            f'<a href="/legal-clinic/">{T("Legal Clinic", "Klinik Hukum")}</a></p>'
+            f'<p><button type="submit" style="margin-top:8px;padding:8px 18px;font:inherit;font-weight:600;border:1.5px solid #172D24;border-radius:999px;background:transparent;cursor:pointer">{T("Send", "Kirim")}</button></p>'
+            '</form></details>')
 
 
 DESC = {"en": "Country profile: migration figures, the economy and key legal facts. ",
@@ -369,6 +418,8 @@ for row in CTRY:
         print("  country profiles: no page for", c); continue
     m = re.search(r'hreflang="id" href="https://theimr\.org(/id/negara/[^"]+/)"', en.read_text(encoding="utf-8"))
     idp = SITE / m.group(1).strip("/") / "index.html" if m else None
+    if m:
+        row["id_path"] = m.group(1)
     if put(en, box(c, row, "en"), "en"):
         row["en_url"] = f"/countries/{row['slug']}/"
         if idp and put(idp, box(c, row, "id"), "id"):
@@ -423,6 +474,7 @@ def overview(L):
             + '<li><a href="https://hdr.undp.org/data-center/documentation-and-downloads" rel="noopener">UNDP, Human Development Report 2026 data</a></li>'
             + "<li>" + T("Legal facts: IMR’s own coding in the ", "Fakta hukum: pengodean IMR sendiri dalam ") + '<a href="/gcc/">' + T("Gulf States", "Negara Teluk") + '</a>, <a href="/southeast-asia/">' + T("Southeast Asia", "Asia Tenggara") + '</a>, <a href="/east-asia/">' + T("East Asia", "Asia Timur") + '</a>, <a href="/countries-of-origin/">' + T("Countries of Origin", "Negara Asal") + '</a> ' + T("and", "dan") + ' <a href="/domestic-workers/">' + T("Domestic Workers", "Pekerja Rumah Tangga") + "</a> " + T("databases.", "basis data.") + "</li></ul>"
             + f'<p class="g-note">' + T("The data behind this page: ", "Data di balik halaman ini: ") + '<a href="/country-profiles/data/context.csv">context.csv</a> · <a href="/country-profiles/data/corridors.csv">corridors.csv</a> · <a href="/country-profiles/data/countries.csv">countries.csv</a> (CC BY 4.0).</p>'
+            + form("all", T("all profiled countries", "semua negara yang diprofilkan"), L, page=T("/countries/profiles/", "/id/negara/profil/"))
             + "</div></main>")
     x = re.sub(r"<main.*?</main>", lambda m: body, x, count=1, flags=re.S)
     x = re.sub(r"<title>.*?</title>", f"<title>{E(title)} · Institute for Migrant Rights</title>", x, count=1, flags=re.S)
@@ -439,6 +491,16 @@ def overview(L):
     out = SITE / ("countries/profiles" if L == "en" else "id/negara/profil") / "index.html"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(x, encoding="utf-8")
+    # where the suggestion box goes after sending (not indexed)
+    back = T("/countries/profiles/", "/id/negara/profil/")
+    ty = re.sub(r"<main.*?</main>", lambda m: (f'<main class="sp-main" id="sp" data-noi18n><div class="g-wrap"><h1 class="g-h1">{T("Thank you", "Terima kasih")}</h1>'
+                f'<p class="sp-lede">{T("We have received your suggestion. We read every one and check it against official sources before we change a profile.", "Kami telah menerima saran anda. Kami membaca setiap saran dan memeriksanya dengan sumber resmi sebelum mengubah profil.")}</p>'
+                f'<p><a href="{back}">{T("Back to the country profiles", "Kembali ke profil negara")}</a></p></div></main>'), x, count=1, flags=re.S)
+    ty = re.sub(r"<title>.*?</title>", f"<title>{T('Thank you', 'Terima kasih')} · Institute for Migrant Rights</title>", ty, count=1, flags=re.S)
+    ty = ty.replace("</head>", '<meta name="robots" content="noindex">\n</head>', 1)
+    tp = out.parent / T("thanks", "terima-kasih") / "index.html"
+    tp.parent.mkdir(parents=True, exist_ok=True)
+    tp.write_text(ty, encoding="utf-8")
     # a link from the country index
     t = src.read_text(encoding="utf-8")
     link = (f'{START}<p class="cs-box" data-pn-skip style="border:1px solid #DCCDB4;background:#F2EADB;border-radius:8px;padding:12px 16px;margin:14px 0 18px">'
