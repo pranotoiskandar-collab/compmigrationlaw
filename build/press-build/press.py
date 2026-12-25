@@ -51,6 +51,9 @@ BY = {b['slug']: b for b in BOOKS}
 
 e = lambda s: html.escape(s, quote=True)
 F = "font-family: 'Figtree', sans-serif"
+# IMR Press logo (site/images/imr-press-logo.svg): large on /press/, small on each book page
+LOGO = '''<img src="/images/imr-press-logo.svg" alt="The Institute for Migrant Rights Press" width="321" height="60" style="display: block; margin: 0 auto; height: auto">'''
+LOGO_SMALL = '''<a href="/press/" style="display: inline-block"><img src="/images/imr-press-logo.svg" alt="The Institute for Migrant Rights Press" width="214" height="40" style="display: block; margin: 0 0 20px; height: auto"></a>'''
 LBL = f"margin: 0; {F}; font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase; color: #8F5E12"
 FACT_K = f"margin: 0; {F}; font-size: 12px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #8F5E12"
 
@@ -99,7 +102,7 @@ def page(title, desc, url, ld, main, lang='en'):
 
 
 PUBLISHER = {'@type': 'Organization', 'name': 'Institute for Migrant Rights Press', 'alternateName': 'IMR Press',
-             'url': 'https://theimr.org/press/',
+             'url': 'https://theimr.org/press/', 'logo': 'https://theimr.org/images/imr-press-logo.png',
              'address': {'@type': 'PostalAddress', 'addressLocality': 'Cianjur', 'addressRegion': 'Jawa Barat', 'addressCountry': 'ID'}}
 
 
@@ -160,6 +163,7 @@ def book_main(b):
     lang = ' lang="en"' if b.get('lang') == 'en' else ' lang="id"'
     return f'''<section style="padding: 72px 0 80px">
 <div style="max-width: 1120px; margin: 0 auto; padding: 0 24px">
+{LOGO_SMALL}
 <p style="{LBL}"><a href="/press/" style="color: inherit">IMR Press</a> · Books</p>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px,100%),1fr)); gap: 32px 56px; align-items: start; margin-top: 20px">
 <div style="display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 24px; align-items: start">
@@ -194,7 +198,8 @@ def press_main():
     cards = '\n'.join(card(b) for b in BOOKS)
     return f'''<section style="padding: 88px 0 40px">
 <div style="max-width: 760px; margin: 0 auto; padding: 0 24px; text-align: center">
-<p style="{LBL}">Institute for Migrant Rights</p>
+{LOGO}
+<p style="{LBL.replace("margin: 0;", "margin: 28px 0 0;", 1)}">Institute for Migrant Rights</p>
 <h1 style="margin: 16px 0 0; font-weight: 400; font-size: 54px; line-height: 1.1">IMR Press</h1>
 <p style="margin: 18px 0 0; color: #4A3B2D">IMR Press (Institute for Migrant Rights Press) is the publishing house of the Institute for Migrant Rights in Cianjur, West Java. It publishes books in contemporary legal studies, mainly international and comparative law, including Indonesian editions of Peter Singer, Jagdish Bhagwati and Abdullahi Ahmed An-Na’im, and the <a href="https://ijicl.org">Indonesian Journal of International &amp; Comparative Law</a>.</p>
 <p style="margin: 14px 0 0; color: #4A3B2D">Three series: Rangkaian Studi IMR (international and comparative law), Perspektif IMR (interdisciplinary work on pressing global questions) and Referensi IMR. Every manuscript goes through peer review.</p>
