@@ -40,6 +40,8 @@ NAMES = {"ZA": "South Africa", "KE": "Kenya", "UG": "Uganda", "GH": "Ghana", "NG
          "CD": "Democratic Republic of the Congo", "MG": "Madagascar", "TD": "Chad", "GN": "Guinea", "MR": "Mauritania",
          "DJ": "Djibouti", "BI": "Burundi", "KM": "Comoros", "MZ": "Mozambique", "AO": "Angola", "CV": "Cabo Verde",
          "ER": "Eritrea", "SO": "Somalia", "SS": "South Sudan", "SD": "Sudan", "GM": "Gambia",
+         # Central Asia, crawl of the thinnest countries 2026-12-25
+         "UZ": "Uzbekistan", "KG": "Kyrgyzstan", "KZ": "Kazakhstan", "TJ": "Tajikistan",
          # Background comparator only (oto 2026-12-16): not a focus country
          "US": "United States"}
 REG = OrderedDict([("africa", ("Africa", "Afrika")), ("mideast", ("Middle East and North Africa (outside the Gulf States)", "Timur Tengah dan Afrika Utara (di luar Negara-Negara Teluk)")),
