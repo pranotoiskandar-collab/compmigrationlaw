@@ -2,6 +2,7 @@
    Loaded just before /assets/lang.js. Style: "kami" voice, "anda" in lower case mid-sentence. */
 (function () {
   var A = {
+"See how →": "Lihat caranya →",
 "Scattered wide, now side by side.": "Dulu berserakan, kini berdampingan.",
 "Compare two countries": "Bandingkan dua negara",
 "Open courses": "Kursus terbuka",
