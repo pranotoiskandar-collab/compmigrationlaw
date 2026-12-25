@@ -63,6 +63,7 @@ ID = {
     "Official guidance": "Panduan resmi", "Agreement": "Perjanjian", "Bill": "Rancangan undang-undang",
     "Official text": "Teks resmi", "Official database": "Basis data resmi", "PacLII (secondary source)": "PacLII (sumber sekunder)",
     "UNODC SHERLOC (UN-hosted copy)": "UNODC SHERLOC (salinan di situs PBB)",
+    "ILO NATLEX (UN-hosted copy)": "ILO NATLEX (salinan di situs PBB)",
     "Law or policy": "Peraturan atau kebijakan", "Year": "Tahun", "Type": "Jenis", "Subject": "Pokok", "Source": "Sumber",
     "Unverified": "Belum diverifikasi", "Download the table (CSV)": "Unduh tabel (CSV)", "Codebook (CSV)": "Buku kode (CSV)",
     "How to read this table": "Cara membaca tabel ini", "Jump to": "Langsung ke",
@@ -121,18 +122,28 @@ for r in R:
     by[r["region"]][r["s"]].append(r)
 
 
+def label(r):
+    """Link text for a row's source. NATLEX rows share the "un" tier with SHERLOC rows, so name them by host."""
+    if r["link"] == "un" and "natlex.ilo.org" in r["url"]:
+        return "ILO NATLEX (UN-hosted copy)"
+    return LINK.get(r["link"], "Source")
+
+
+# Links open in the same tab, so they carry no rel="noopener" (it only matters with target="_blank");
+# leaving it out also keeps this long page under the 1 MB limit of tools/checks/seo_basics.py.
 def table(rs):
     s = ('<div class="g-scroll"><table class="g-t"><thead><tr><th>Law or policy</th><th>Year</th><th>Type</th><th>Subject</th>'
          "<th>Source</th></tr></thead><tbody>")
     for r in sorted(rs, key=lambda r: (r["year"] or "0"), reverse=True):
-        t = f'<span data-noi18n>{E(r["title"])}</span>'
+        # The whole first cell (title, original title, number) stays untranslated, so data-noi18n sits on the cell.
+        t = E(r["title"])
         if r["orig"]:
-            t += f'<br><span class="g-note" data-noi18n>{E(r["orig"])}</span>'
+            t += f'<br><span class="g-note">{E(r["orig"])}</span>'
         if r["no"] and r["no"] not in r["title"]:
-            t += f'<br><span class="g-note" data-noi18n>{E(r["no"])}</span>'
+            t += f'<br><span class="g-note">{E(r["no"])}</span>'
         subj = r["topic"] + (f" · {r['farm_domestic']}" if r["farm_domestic"] else "")
-        s += (f'<tr><td>{t}</td><td class="c">{E(r["year"])}</td><td>{TYPE.get(r["type"], E(r["type"]))}</td>'
-              f'<td data-noi18n>{E(subj)}</td><td><a href="{E(r["url"])}" rel="noopener">{LINK.get(r["link"], "Source")}</a>'
+        s += (f'<tr><td data-noi18n>{t}</td><td class="c">{E(r["year"])}</td><td>{TYPE.get(r["type"], E(r["type"]))}</td>'
+              f'<td data-noi18n>{E(subj)}</td><td><a href="{E(r["url"])}">{label(r)}</a>'
               f'<br><span class="g-note">{E(r["status"])}</span></td></tr>')
     return s + "</tbody></table></div>"
 
@@ -152,6 +163,8 @@ body = ['<p class="g-note"><a href="/databases/">Migration Jurisprudence from th
         'government site. Most Pacific governments publish no searchable database of their own.</li>'
         '<li><b>UNODC SHERLOC (UN-hosted copy)</b>: the text as filed with the UN Office on Drugs and Crime legislation database, '
         'not the national gazette.</li>'
+        '<li><b>ILO NATLEX (UN-hosted copy)</b>: the record, abstract or text held in the International Labour '
+        'Organization\'s NATLEX database of national labour law, not the national gazette.</li>'
         '<li><b>Official guidance</b>: a ministry or agency page that explains the law; not the legislation itself.</li></ul>',
         '<p><a href="/migration-law/data/national-laws.csv" data-goatcounter-click="event/download/national-laws-csv">Download the table (CSV)</a> · '
         '<a href="/migration-law/data/national-laws-codebook.csv">Codebook (CSV)</a></p>',
