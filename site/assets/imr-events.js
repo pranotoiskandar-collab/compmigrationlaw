@@ -36,7 +36,7 @@
     }
     var a = e.target.closest("a[href]");
     if (!a) return;
-    /* Links in the "next step" box at the top of a decision page (tools/publish/97_next_step.py). */
+    /* Links in the "next step" box at the top of a decision page (tools/publish/98_next_step.py). */
     var nx = a.getAttribute("data-imr-next");
     if (nx) once("event/next/" + nx.replace(/[^a-z-]/g, "") + page, "Next step: " + nx + " (" + page + ")");
     var href = a.getAttribute("href") || "";

@@ -133,7 +133,7 @@ def impact(n):
 
     period = fig.get("period")
     use = "".join([
-        stat(fig["visitors"]["value"], tr("pages opened by visitors", "halaman yang dibuka pengunjung"), tr("Page visits, not counting automated (bot) traffic or IMR's own visits from the United Arab Emirates.", "Kunjungan halaman, tanpa lalu lintas otomatis (bot) dan tanpa kunjungan IMR sendiri dari Uni Emirat Arab.")),
+        stat(fig["visitors"]["value"], tr("pages opened by visitors", "halaman yang dibuka pengunjung"), tr("Visits by real people, not bots.", "Kunjungan oleh manusia, bukan mesin.")),
         stat(fig["visitor_countries"]["value"], tr("countries they came from", "negara asal pengunjung"), tr("Countries with at least one visit.", "Negara dengan sedikitnya satu kunjungan.")),
         stat(fig["downloads"]["value"], tr("data downloads", "unduhan data"), tr("CSV, PDF and other files downloaded, not counting IMR's own downloads.", "Berkas CSV, PDF dan lainnya yang diunduh, tanpa unduhan IMR sendiri.")),
         stat(fig["ask_questions"]["value"], tr("questions asked to Ask IMR", "pertanyaan kepada Tanya IMR"), tr("Only the country and topic are counted, never the question.", "Hanya negara dan topiknya yang dihitung, bukan pertanyaannya.")),
