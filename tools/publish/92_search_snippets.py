@@ -41,8 +41,9 @@ DESC_RE = re.compile(r'<meta name="description" content="[^"]*">')
 PAGES = {
     "index.html": (
         "Institute for Migrant Rights (IMR) · Migrant worker law data",
-        "Institute for Migrant Rights (IMR), Indonesia: free databases of court decisions and laws "
-        "on migrant workers from more than 100 countries, a legal clinic, and IMR Press."),
+        # Line under the slogan (Pranoto, 25 Dec 2026): "make Google index use these".
+        "The law is there, scattered everywhere. IMR shows you where: free data on court decisions "
+        "and labour laws for migrant workers in 100+ countries, and a legal clinic."),
     "legal-clinic/how-we-work/index.html": (
         "IMR Legal Clinic, Indonesia: free legal assistance",
         "The International Legal Clinic of the Institute for Migrant Rights (IMR), West Java, "

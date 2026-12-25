@@ -525,7 +525,8 @@ def support_band():
     return band
 
 
-DATA_HEAD = '<section class="band wm-data"><div class="shead"><h2>What the databases hold</h2><span>Counted when this page was published</span></div>\n'
+# Heading line (Pranoto, 25 Dec 2026): the law exists but is scattered; the map shows where we found it.
+DATA_HEAD = '<section class="band wm-data"><div class="shead"><h2>Scattered wide, now side by side.</h2><span style="font-family:\'Libre Caslon Text\',Georgia,serif!important;font-size:19px!important;color:#2E2116!important">The law is there, scattered everywhere. We show you where, and how to make sense of it.</span></div>\n'
 
 COPY = [
     ("Free · International Legal Clinic", "Free help from the International Legal Clinic"),
