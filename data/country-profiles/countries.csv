@@ -1,0 +1,34 @@
+iso2,country,slug,role,emigrants_2024,immigrants_2024,why_chosen
+AR,Argentina,argentina,both,1183381,1958039,destination: no. 39 by migrants living there
+AU,Australia,australia,destination,430718,8111404,destination: no. 9 by migrants living there
+BH,Bahrain,bahrain,destination,57160,840202,added: completes the six Gulf states
+BD,Bangladesh,bangladesh,origin,8706947,2906338,origin: no. 7 by emigrants living abroad; destination: no. 25 by migrants living there
+CN,China,china,origin,11701619,1638718,origin: no. 2 by emigrants living abroad
+CO,Colombia,colombia,both,3652238,3063518,origin: no. 22 by emigrants living abroad; destination: no. 22 by migrants living there
+EG,Egypt,egypt,origin,4820002,1139820,origin: no. 12 by emigrants living abroad
+HK,Hong Kong SAR,hong-kong,destination,1240250,3063318,destination: no. 23 by migrants living there
+IN,India,india,origin,18533845,4796255,origin: no. 1 by emigrants living abroad; destination: no. 15 by migrants living there
+ID,Indonesia,indonesia,origin,3745148,445726,origin: no. 20 by emigrants living abroad
+IL,Israel,israel,destination,324804,2091569,destination: no. 36 by migrants living there
+JP,Japan,japan,destination,1008173,3409529,destination: no. 19 by migrants living there
+JO,Jordan,jordan,destination,659204,5280168,destination: no. 13 by migrants living there
+KZ,Kazakhstan,kazakhstan,both,2796572,2089797,origin: no. 28 by emigrants living abroad; destination: no. 37 by migrants living there
+KW,Kuwait,kuwait,destination,167850,3323191,destination: no. 20 by migrants living there
+MY,Malaysia,malaysia,both,2433875,3806514,destination: no. 18 by migrants living there
+MA,Morocco,morocco,origin,3627829,111069,origin: no. 23 by emigrants living abroad
+MM,Myanmar,myanmar,origin,4320462,79052,origin: no. 16 by emigrants living abroad
+NP,Nepal,nepal,origin,2637195,470719,origin: no. 29 by emigrants living abroad
+OM,Oman,oman,destination,17095,2283366,destination: no. 34 by migrants living there
+PK,Pakistan,pakistan,both,6915057,4175958,origin: no. 11 by emigrants living abroad; destination: no. 16 by migrants living there
+PH,Philippines,philippines,origin,6988383,87212,origin: no. 10 by emigrants living abroad
+QA,Qatar,qatar,destination,19821,2337000,destination: no. 32 by migrants living there
+SA,Saudi Arabia,saudi-arabia,destination,236699,13683841,destination: no. 3 by migrants living there
+SG,Singapore,singapore,destination,269613,2841665,destination: no. 27 by migrants living there
+ZA,South Africa,south-africa,destination,1005800,2631100,destination: no. 29 by migrants living there
+KR,South Korea,south-korea,both,2030473,1811507,added: major East Asian destination IMR covers
+LK,Sri Lanka,sri-lanka,origin,1492103,40698,added: major origin for Gulf domestic work
+TW,Taiwan,taiwan,both,832507,1136425,added: major East Asian destination IMR covers
+TH,Thailand,thailand,destination,1178757,3179399,destination: no. 21 by migrants living there
+UG,Uganda,uganda,destination,578034,2057759,destination: no. 38 by migrants living there
+AE,United Arab Emirates,united-arab-emirates,destination,166074,8157000,destination: no. 8 by migrants living there
+VN,Viet Nam,vietnam,origin,3693537,326418,origin: no. 21 by emigrants living abroad
