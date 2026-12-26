@@ -17,3 +17,4 @@ site/tw/
 # Built at publish by tools/publish/39_clinic_drafter.py
 site/legal-clinic/drafter-data.json
 site/legal-clinic/drafter-laws.json
+newsletter/drafts/
