@@ -16,7 +16,10 @@ This step writes, before tools/seo_fixes.py runs:
    year, case number and the summary, with the working notes left out of the snippet (the page
    itself still says what has not been read).
 2. A fixed title and description for a few key pages (home, Legal Clinic, publications, contact,
-   people, IMR Press, the migration law atlas).
+   people, IMR Press, the migration law atlas, and since 26 Dec 2026 the court decision lists, free
+   legal help and the Gulf, East Asia and Southeast Asia pages: many appearances, few clicks).
+3. Corridor pages (English and Indonesian): a description that fits in Google's snippet and says
+   what a worker finds there; pages with no recorded bilateral agreement do not promise one.
 
 The full title stays in <title data-full="…">, so tools/seo_fixes.py leaves it alone and
 /assets/lang.js still finds the Indonesian translation. Idempotent: pages that already carry
@@ -63,11 +66,54 @@ PAGES = {
         "IMR Press · Institute for Migrant Rights, Indonesia",
         "IMR Press, the publishing house of the Institute for Migrant Rights (IMR) in Cianjur, "
         "Indonesia: books in international and comparative law, and Indonesian translations."),
+    # Pages with many Google appearances and few clicks (Search Console, 28 days to 24 Dec 2026;
+    # Pranoto asked 26 Dec 2026). Each line says what the page holds, in the words people search.
+    "court-decisions/all/index.html": (
+        "Migrant worker court decisions by country: full list · IMR",
+        "Find a court case about migrant workers: more than 12,000 decisions from courts around the "
+        "world, listed by country with court and year, each linked to its own page."),
+    "court-decisions/index.html": (
+        "Court decisions on migrant workers: free database · IMR",
+        "Search more than 12,000 court decisions on migrant workers from Asia, Africa, the Middle "
+        "East and Latin America, with plain summaries and free data to download."),
+    "legal-help/index.html": (
+        "Free legal help for migrant workers: map and hotlines · IMR",
+        "Can’t pay a lawyer? Find free legal assistance for migrant workers in Indonesia and other "
+        "origin and destination countries, with checked official hotlines in the Gulf."),
+    "gcc/index.html": (
+        "Migrant worker law in the Gulf: six states compared · IMR",
+        "Compare the labor and migration laws for migrant workers in Saudi Arabia, the UAE, Qatar, "
+        "Kuwait, Oman and Bahrain: agreements, domestic work, wages and free data."),
+    "east-asia/index.html": (
+        "Migrant worker law in Taiwan, Korea, Japan, Hong Kong · IMR",
+        "Rules for migrant fishers in Taiwan and South Korea, domestic helpers in Hong Kong and "
+        "trainees in Japan: labor law and agreements compared, with free data."),
+    "southeast-asia/index.html": (
+        "Migrant worker law in Malaysia, Singapore, Thailand · IMR",
+        "Labor law for migrant workers in Malaysia, Singapore, Thailand and Brunei, and the "
+        "emigration law of Indonesia, the Philippines and their neighbours, compared."),
     "migration-law/index.html": (
         "Labour migration law atlas: compare countries · IMR",
         "Compare labour migration law across countries: global, regional and national rules on "
         "migrant workers, including farmworkers, with ratifications, country profiles and data."),
 }
+
+# (folder, heading pattern, description, description when no bilateral agreement is recorded,
+#  the page's own words for that case)
+CORRIDORS = [
+    ("corridors", re.compile(r"^(?P<n>.+) migrant workers in (?P<x>.+): law, court decisions and legal assistance$"),
+     "Rights of {n} workers in {x}: the law on both sides, agreements between the two states, "
+     "court decisions and where to get free legal help.",
+     "Rights of {n} workers in {x}: labor and migration law on both sides, the treaties each has "
+     "joined, court decisions and free legal help.",
+     "No bilateral agreement or memorandum"),
+    ("id/koridor", re.compile(r"^Pekerja migran (?P<n>.+) di (?P<x>.+): hukum, putusan pengadilan, dan bantuan hukum$"),
+     "Hak pekerja migran {n} di {x}: hukum di kedua negara, perjanjian antara kedua negara, "
+     "putusan pengadilan, dan bantuan hukum gratis.",
+     "Hak pekerja migran {n} di {x}: hukum ketenagakerjaan dan migrasi di kedua negara, perjanjian "
+     "internasional, putusan pengadilan, dan bantuan hukum gratis.",
+     "Belum ada perjanjian atau nota"),
+]
 
 # ---------------------------------------------------------------------------- decision pages
 CORP = r"(?:,?\s+(?:Inc\.?|Incorporated|Ltd\.?|Limited|LLC|Corp\.?|Corporation|Co\.|Pte\.?(?:\s+Ltd\.?)?|Sdn\.?\s+Bhd\.?|Bhd\.?|S\.A\.|N\.V\.|PLC|Pty\.?(?:\s+Ltd\.?)?))+\.?$"
@@ -245,6 +291,21 @@ def main():
             p.write_text(s2, encoding="utf-8")
             n_pages += 1
 
+    # Corridor pages (/corridors/<a>-to-<b>/ and /id/koridor/<a>-ke-<b>/): the built description
+    # ran past what Google shows and was cut mid-sentence; say plainly what a worker finds there.
+    n_corr = 0
+    for rel, rx, fmt, fmt_none, none_mark in CORRIDORS:
+        for page in (SITE / rel).glob("*/index.html"):
+            s = page.read_text(encoding="utf-8")
+            m = re.search(r"<h1[^>]*>(.*?)</h1>", s, re.S)
+            fm = rx.match(H.unescape(re.sub(r"<[^>]+>|\s+", " ", m.group(1))).strip()) if m else None
+            if not fm:
+                continue
+            s2 = set_desc(s, (fmt_none if none_mark in s else fmt).format(**fm.groupdict()))
+            if s2 != s:
+                page.write_text(s2, encoding="utf-8")
+                n_corr += 1
+
     src = DATA / "court-decisions" / "decisions.json"
     data = json.loads(src.read_text(encoding="utf-8")) if src.exists() else {}
     recs = data.get("decisions", data) if isinstance(data, dict) else data
@@ -275,7 +336,7 @@ def main():
             n_d += 1
         if s2 != s:
             page.write_text(s2, encoding="utf-8")
-    print(f"  search snippets: {n_pages} key pages, {n_t} decision titles, {n_d} decision descriptions")
+    print(f"  search snippets: {n_pages} key pages, {n_corr} corridor descriptions, {n_t} decision titles, {n_d} decision descriptions")
 
 
 if __name__ == "__main__":
