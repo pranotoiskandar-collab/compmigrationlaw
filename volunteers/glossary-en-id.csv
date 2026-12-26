@@ -1,7 +1,7 @@
 en,id,status,where,note
 Institute for Migrant Rights,Institute for Migrant Rights,open,everywhere,Name kept in English for now. "Institut Hak-Hak Migran" is under discussion; do not use it yet.
 Migration Jurisprudence from the South (databases project),Pandangan Hukum Migrasi dari Dunia Berkembang,fixed,menus; databases page,Replaces the older "Yurisprudensi Migrasi dari Selatan" everywhere.
-hate speech,ucapan kebencian,fixed,Government Hate Speech pages,"""ujaran kebencian"" is also correct Indonesian, but the site uses ""ucapan"". Use ""ucapan"" for speech in new text."
+hate speech,ucapan kebencian,fixed,Government Hate Speech pages,"The first time the term appears in the running text of a page or document, write ""ucapan atau ujaran kebencian""; after that, ""ucapan kebencian"" (oto, 25 Dec 2026). Menus, buttons and official titles keep ""ucapan kebencian"". On the website the language switch adds ""atau ujaran"" by itself, so dictionary entries stay ""ucapan kebencian""."
 Government Hate Speech,Ucapan Kebencian oleh Negara,fixed,menu; page titles,
 Hate speech and elections,Ucapan Kebencian dan Pemilu,fixed,menu,
 vote / votes,suara,fixed,elections pages,"""suara"" is reserved for election votes. Do not use it for voice or opinion. Voice message = ""pesan audio""."

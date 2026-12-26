@@ -58,11 +58,56 @@ window.SITE_I18N={"id":{"1811 national laws from Africa, the Middle East, other 
   var mo = new MutationObserver(function (ms) {
     if (LANG === 'en' || busy) return; busy = true;
     ms.forEach(function (m) {
-      if (m.type === 'characterData') { var n = m.target; if (n._s != null && n.nodeValue !== tr(n._s)) { n._s = n.nodeValue; trNode(n); } }
+      if (m.type === 'characterData') { var n = m.target; if (n._s != null && n.nodeValue !== tr(n._s) && n.nodeValue !== n._hs) { n._s = n.nodeValue; trNode(n); } }
       else m.addedNodes.forEach(walk);
     });
     busy = false;
+    firstUseSoon();
   });
+
+  // The first "ucapan kebencian" (hate speech) a reader meets in the running text of a page reads
+  // "ucapan atau ujaran kebencian"; later ones stay "ucapan kebencian" (oto, 25 Dec 2026). The menu,
+  // header, footer, buttons, form controls, tables and charts do not count, nor does hidden text.
+  // A changed node keeps its earlier text in _h0 and its new text in _hs, so it can be put back
+  // when another node comes first (for example after a section opens) or the page changes language.
+  var HS = /(ucapan)(\s+)(kebencian)/i, HS_DONE = /ucapan\s+atau\s+ujaran\s+kebencian/i;
+  var HS_SKIP = 'script,style,textarea,nav,header,footer,button,select,option,label,table,svg,[role="button"],[role="navigation"],.imr-lang,' +
+    '.kicker,.eyebrow,[class$="-eye"],[class*="-eye "],[class*="crumb"]';
+  // Link labels (cards, menus, "read more") do not count; a link inside a sentence does.
+  function hsLink(e) {
+    var a = e.closest('a'); if (!a) return false;
+    var b = a.parentElement && a.parentElement.closest('p,li,dd,blockquote,figcaption'); if (!b) return true;
+    return b.textContent.trim().length - a.textContent.trim().length < 20;   // a list of links, not a sentence
+  }
+  function hsWord(m, u, sp, k) {
+    var caps = m === m.toUpperCase();
+    return u + ' ' + (caps ? 'ATAU' : 'atau') + ' ' + (caps ? 'UJARAN' : k.charAt(0) === 'K' ? 'Ujaran' : 'ujaran') + sp + k;
+  }
+  function hsSeen(n) { var e = n.parentElement; return !!e && !e.closest(HS_SKIP) && !hsLink(e) && e.getClientRects().length > 0; }
+  function firstUse() {
+    if (CLINIC || !document.body) return;
+    var on = LANG !== 'en', done = false, n;
+    var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    while ((n = w.nextNode())) {
+      if (n._hs != null) {
+        if (n.nodeValue !== n._hs) { n._hs = n._h0 = null; }            // the page or the switch rewrote it
+        else if (on && !done && hsSeen(n)) { done = true; continue; }     // still the first use
+        else { var h0 = n._h0; n._hs = n._h0 = null; n.nodeValue = h0; continue; }
+      }
+      if (!on || done) continue;
+      var v = n.nodeValue;
+      if (!HS.test(v) && !HS_DONE.test(v)) continue;
+      if (!hsSeen(n)) continue;
+      done = true;
+      var hd = v.search(HS_DONE), hp = v.search(HS);
+      if (hp < 0 || (hd >= 0 && hd <= hp)) continue;                    // already written in full here
+      var nv = v.replace(HS, hsWord);
+      n._h0 = v; n._hs = nv; n.nodeValue = nv;
+    }
+  }
+  var hsT = 0;
+  function firstUseSoon() { clearTimeout(hsT); hsT = setTimeout(firstUse, 60); }
+  ['click', 'toggle'].forEach(function (t) { document.addEventListener(t, firstUseSoon, true); });
 
   function note() {
     if (!DATA_PAGE) return;
@@ -93,7 +138,7 @@ window.SITE_I18N={"id":{"1811 national laws from Africa, the Middle East, other 
       document.title = tt;
     }
     busy = false;
-    note(); paintSwitch();
+    note(); paintSwitch(); firstUse();
   }
   var TITLE;
   function setLang(l, fromClinic) {
