@@ -1,0 +1,383 @@
+{
+ "source": "Course outlines as of 13 November 2026, 10:00",
+ "courses": {
+  "clr": {
+   "en": "Comparative Legal Reasoning",
+   "id": "Penalaran Hukum Komparatif"
+  },
+  "cjs": {
+   "en": "Comparative Jurisprudence in the South",
+   "id": "Filsafat Hukum Komparatif di Negara-Negara Berkembang"
+  },
+  "lit": {
+   "en": "Law in Time",
+   "id": "Hukum dalam Waktu"
+  },
+  "lrt": {
+   "en": "Law and Religious Traditions",
+   "id": "Hukum dan Tradisi Keagamaan"
+  }
+ },
+ "pool": {
+  "1": [
+   {
+    "cite": "Patricia Ewick & Susan S. Silbey, “The Common Place of Law,” in Patricia Ewick & Susan S. Silbey, The Common Place of Law: Stories from Everyday Life, ch. 2, 15–32 (University of Chicago Press, 1998)",
+    "course": "clr",
+    "session": "I"
+   },
+   {
+    "cite": "Paul W. Kahn, “Why Read the Opinions?,” in Paul W. Kahn, Making the Case: The Art of the Judicial Opinion, ch. 1, 1–17 (Yale University Press, 2016)",
+    "course": "clr",
+    "session": "I"
+   },
+   {
+    "cite": "Elizabeth Mertz, The Language of Law School: Learning to “Think Like a Lawyer”, ch. 1 (Oxford University Press, 2007)",
+    "course": "clr",
+    "session": "I"
+   },
+   {
+    "cite": "Lawrence Rosen, Law as Culture: An Invitation, ch. 2 (“Creating Facts”), 68–130 (Princeton University Press, 2006)",
+    "course": "clr",
+    "session": "III"
+   }
+  ],
+  "2": [
+   {
+    "cite": "Paul Bohannan, Justice and Judgment among the Tiv (Oxford University Press, 1957; reissued with a new preface, Waveland Press, 1989), ch IV (the jir)",
+    "course": "cjs",
+    "session": "1"
+   },
+   {
+    "cite": "Jean-Louis Halpérin, “The Concept of Law: A Western Transplant?,” (2009) 10:2 Theoretical Inquiries in Law 333–354",
+    "course": "cjs",
+    "session": "1"
+   },
+   {
+    "cite": "David Nelken, “Using the Concept of Legal Culture,” (2004) 29 Australian Journal of Legal Philosophy 1–26",
+    "course": "clr",
+    "session": "II"
+   },
+   {
+    "cite": "H. Patrick Glenn, Are Legal Traditions Incommensurable?, 49 Am. J. Comp. L. 133 (2001).",
+    "course": "clr",
+    "session": ""
+   },
+   {
+    "cite": "Frederic Charles Schaffer, “Grounding: Elucidating How People Understand a Concept,” in Frederic Charles Schaffer, Elucidating Social Science Concepts: An Interpretivist Guide, ch. 2, 26–54 (Routledge, 2016)",
+    "course": "clr",
+    "session": "III"
+   }
+  ],
+  "3": [
+   {
+    "cite": "John L. Comaroff & Jean Comaroff, “Chiefs, Capital, and the State in Contemporary Africa: An Introduction,” in The Politics of Custom: Chiefship, Capital, and the State in Contemporary Africa 1–48 (John L. Comaroff & Jean Comaroff eds.) (University of Chicago Press, 2018), ch 1",
+    "course": "cjs",
+    "session": "2"
+   },
+   {
+    "cite": "H.L.A. Hart, The Concept of Law (3d ed., Oxford University Press, 2012), ch V (“Law as the Union of Primary and Secondary Rules”)",
+    "course": "cjs",
+    "session": "1"
+   },
+   {
+    "cite": "H. Patrick Glenn, “A Transnational Concept of Law,” in The Oxford Handbook of Legal Studies 839–862 (Peter Cane & Mark Tushnet eds.) (Oxford University Press, 2003)",
+    "course": "cjs",
+    "session": "2"
+   },
+   {
+    "cite": "Robert Redfield, \"The Social Organization of Tradition,\" in Robert Redfield, Peasant Society and Culture: An Anthropological Approach to Civilization (University of Chicago Press, 1956), ch. 3",
+    "course": "lrt",
+    "session": "6"
+   },
+   {
+    "cite": "John L. Comaroff & Simon Roberts, Rules and Processes: The Cultural Logic of Dispute in an African Context (University of Chicago Press, 1981), ch 1 (“Introduction”), 3–29",
+    "course": "cjs",
+    "session": "1"
+   }
+  ],
+  "4": [
+   {
+    "cite": "Muhammad Khalid Masud, Brinkley Messick & David S. Powers, \"Muftis, Fatwas, and Islamic Legal Interpretation,\" in Islamic Legal Interpretation: Muftis and Their Fatwas 3–32 (Muhammad Khalid Masud, Brinkley Messick & David S. Powers eds.) (Harvard University Press, 1996), ch. 1",
+    "course": "lrt",
+    "session": "4"
+   },
+   {
+    "cite": "Robert M. Cover, \"Foreword: Nomos and Narrative,\" (1983) 97:1 Harvard Law Review 4–68",
+    "course": "lrt",
+    "session": "3"
+   },
+   {
+    "cite": "Moshe Halbertal, People of the Book: Canon, Meaning, and Authority (Harvard University Press, 1997), ch. 1",
+    "course": "lrt",
+    "session": "3"
+   },
+   {
+    "cite": "Richard Hyland, “Comparative Law,” in A Companion to Philosophy of Law and Legal Theory 184 (Dennis Patterson ed.) (Blackwell, 1996)",
+    "course": "clr",
+    "session": "III"
+   }
+  ],
+  "5": [
+   {
+    "cite": "Lawrence Rosen, “Reason, Intent, and the Logic of Consequence,” in Lawrence Rosen, The Anthropology of Justice: Law as Culture in Islamic Society, ch. 3, 39–57 (Cambridge University Press, 1989)",
+    "course": "clr",
+    "session": "IV"
+   },
+   {
+    "cite": "John L. Comaroff & Simon Roberts, “Rules and Outcomes,” in John L. Comaroff & Simon Roberts, Rules and Processes: The Cultural Logic of Dispute in an African Context, ch. 7, 216–242 (University of Chicago Press, 1981)",
+    "course": "clr",
+    "session": "IV"
+   },
+   {
+    "cite": "Mitchel de S.-O.-l’E. Lasser, “The French Bifurcation,” in Mitchel de S.-O.-l’E. Lasser, Judicial Deliberations: A Comparative Analysis of Judicial Transparency and Legitimacy, ch. 2, 27–61 (Oxford University Press, 2004)",
+    "course": "clr",
+    "session": "V"
+   },
+   {
+    "cite": "John R. Bowen, “The Judicial History of ‘Consensus,’” in John R. Bowen, Islam, Law, and Equality in Indonesia: An Anthropology of Public Reasoning, ch. 5, 89–122 (Cambridge University Press, 2003)",
+    "course": "clr",
+    "session": "IV"
+   },
+   {
+    "cite": "David M. Engel & Jaruwan S. Engel, “State Law and the Law of Sacred Centers,” in David M. Engel & Jaruwan S. Engel, Tort, Custom, and Karma: Globalization and Legal Consciousness in Thailand, ch. 3, 47–76 (Stanford University Press, 2010)",
+    "course": "clr",
+    "session": "II"
+   },
+   {
+    "cite": "Ronald Dworkin, “The Model of Rules I,” in Ronald Dworkin, Taking Rights Seriously 14–45 (Harvard University Press, 1977)",
+    "course": "clr",
+    "session": "I"
+   }
+  ],
+  "6": [
+   {
+    "cite": "Lawrence Rosen, Islam and the Rule of Justice: Image and Reality in Muslim Law and Culture (University of Chicago Press, 2018), Epilogue (“The Rule of Law or the Rule of Justice?”), 166–186",
+    "course": "cjs",
+    "session": "6"
+   },
+   {
+    "cite": "Paul W. Kahn, The Cultural Study of Law: Reconstructing Legal Scholarship (University of Chicago Press, 1999), ch 2 (“Imagining the Rule of Law”), 31–90",
+    "course": "cjs",
+    "session": "6"
+   },
+   {
+    "cite": "B. S. Chimni, \"Inclusion and Exclusion in International Organizations,\" in The Cambridge Companion to International Organizations Law 76–97 (Jan Klabbers ed.) (Cambridge University Press, 2022), ch. 4",
+    "course": "lit",
+    "session": "6"
+   },
+   {
+    "cite": "Carol Harlow, \"Global Administrative Law: The Quest for Principles and Values,\" (2006) 17:1 European Journal of International Law 187–214",
+    "course": "lit",
+    "session": "6"
+   },
+   {
+    "cite": "Sabino Cassese, Advanced Introduction to Global Administrative Law (Edward Elgar Publishing, 2021), ch. 1 (\"In the Labyrinth of Globalization\"), 1–18",
+    "course": "lit",
+    "session": "6"
+   }
+  ],
+  "7": [
+   {
+    "cite": "Kevin D. Ashley, “Introducing AI & Law and Its Role in Future Legal Practice,” in Kevin D. Ashley, Artificial Intelligence and Legal Analytics: New Tools for Law Practice in the Digital Age, ch. 1, 3–37 (Cambridge University Press, 2017)",
+    "course": "clr",
+    "session": "VII"
+   },
+   {
+    "cite": "Kevin D. Ashley, Modeling Legal Argument: Reasoning with Cases and Hypotheticals, ch. 1 (MIT Press, 1990)",
+    "course": "clr",
+    "session": "VII"
+   },
+   {
+    "cite": "Henry Prakken, “Logics of Argumentation and the Law,” in Law and the New Logics, ch. 1 (H. Patrick Glenn & Lionel D. Smith eds.) (Cambridge University Press, 2017)",
+    "course": "clr",
+    "session": "VII"
+   },
+   {
+    "cite": "Steven Wilf, \"The Invention of Legal Primitivism,\" (2009) 10:2 Theoretical Inquiries in Law 485–509",
+    "course": "lit",
+    "session": "7"
+   },
+   {
+    "cite": "H. Patrick Glenn, “Cosmopolitan Thought,” in H. Patrick Glenn, The Cosmopolitan State, ch. 14, 259–290 (Oxford University Press, 2013)",
+    "course": "clr",
+    "session": "VII"
+   }
+  ]
+ },
+ "traditions": [
+  {
+   "key": "adat",
+   "en": "Adat and other customary law",
+   "id": "Hukum adat dan hukum kebiasaan lain",
+   "glenn": "H. Patrick Glenn, Legal Traditions of the World: Sustainable Diversity in Law (5th ed., Oxford University Press, 2014), ch 3.",
+   "s2": [
+    {
+     "cite": "M. B. Hooker, Islamic Law in South-East Asia (Oxford University Press, 1984), ch. 1",
+     "course": "lrt",
+     "session": "6"
+    }
+   ],
+   "s5": [
+    {
+     "cite": "John R. Bowen, “The Judicial History of ‘Consensus,’” in John R. Bowen, Islam, Law, and Equality in Indonesia: An Anthropology of Public Reasoning, ch. 5, 89–122 (Cambridge University Press, 2003)",
+     "course": "clr",
+     "session": "IV"
+    }
+   ]
+  },
+  {
+   "key": "african",
+   "en": "African customary traditions",
+   "id": "Tradisi hukum adat Afrika",
+   "glenn": "H. Patrick Glenn, Legal Traditions of the World: Sustainable Diversity in Law (5th ed., Oxford University Press, 2014), ch 3.",
+   "s2": [
+    {
+     "cite": "Rodolfo Sacco, “The Sub-Saharan Legal Tradition,” in The Cambridge Companion to Comparative Law (Mauro Bussani & Ugo Mattei eds.) (Cambridge University Press, 2012), ch 15",
+     "course": "cjs",
+     "session": "1"
+    }
+   ],
+   "s5": [
+    {
+     "cite": "John L. Comaroff & Simon Roberts, “Rules and Outcomes,” in John L. Comaroff & Simon Roberts, Rules and Processes: The Cultural Logic of Dispute in an African Context, ch. 7, 216–242 (University of Chicago Press, 1981)",
+     "course": "clr",
+     "session": "IV"
+    }
+   ]
+  },
+  {
+   "key": "islamic",
+   "en": "Islamic law",
+   "id": "Hukum Islam",
+   "glenn": "H. Patrick Glenn, Legal Traditions of the World: Sustainable Diversity in Law (5th ed., Oxford University Press, 2014), ch 6.",
+   "s2": [
+    {
+     "cite": "Wael B. Hallaq, \"The Legal, the Political, and the Moral,\" in Wael B. Hallaq, The Impossible State: Islam, Politics, and Modernity's Moral Predicament 74–97 (Columbia University Press, 2013), ch. 4",
+     "course": "lrt",
+     "session": "4"
+    }
+   ],
+   "s5": [
+    {
+     "cite": "Lawrence Rosen, “Reason, Intent, and the Logic of Consequence,” in Lawrence Rosen, The Anthropology of Justice: Law as Culture in Islamic Society, ch. 3, 39–57 (Cambridge University Press, 1989)",
+     "course": "clr",
+     "session": "IV"
+    }
+   ]
+  },
+  {
+   "key": "civil",
+   "en": "Civil law",
+   "id": "Tradisi civil law",
+   "glenn": "H. Patrick Glenn, Legal Traditions of the World: Sustainable Diversity in Law (5th ed., Oxford University Press, 2014), ch 5.",
+   "s2": [
+    {
+     "cite": "John Henry Merryman & Rogelio Pérez-Perdomo, The Civil Law Tradition: An Introduction to the Legal Systems of Europe and Latin America, ch. 1 (3d ed., Stanford University Press, 2007)",
+     "course": "clr",
+     "session": "II"
+    }
+   ],
+   "s5": [
+    {
+     "cite": "Mitchel de S.-O.-l’E. Lasser, “The French Bifurcation,” in Mitchel de S.-O.-l’E. Lasser, Judicial Deliberations: A Comparative Analysis of Judicial Transparency and Legitimacy, ch. 2, 27–61 (Oxford University Press, 2004)",
+     "course": "clr",
+     "session": "V"
+    }
+   ]
+  },
+  {
+   "key": "latin",
+   "en": "Latin American civil law",
+   "id": "Civil law di Amerika Latin",
+   "glenn": "H. Patrick Glenn, Legal Traditions of the World: Sustainable Diversity in Law (5th ed., Oxford University Press, 2014), ch 5.",
+   "s2": [
+    {
+     "cite": "Diego López-Medina, \"The Latin American and Caribbean Legal Traditions,\" in The Cambridge Companion to Comparative Law 344–367 (Mauro Bussani & Ugo Mattei eds.) (Cambridge University Press, 2012), ch. 16",
+     "course": "lit",
+     "session": "4"
+    }
+   ],
+   "s5": [
+    {
+     "cite": "Mitchel de S.-O.-l’E. Lasser, “The French Bifurcation,” in Mitchel de S.-O.-l’E. Lasser, Judicial Deliberations: A Comparative Analysis of Judicial Transparency and Legitimacy, ch. 2, 27–61 (Oxford University Press, 2004)",
+     "course": "clr",
+     "session": "V"
+    }
+   ]
+  },
+  {
+   "key": "common",
+   "en": "Common law",
+   "id": "Tradisi common law",
+   "glenn": "H. Patrick Glenn, Legal Traditions of the World: Sustainable Diversity in Law (5th ed., Oxford University Press, 2014), ch 7.",
+   "s2": [
+    {
+     "cite": "Thomas J. McSweeney, Priests of the Law: Roman Law and the Making of the Common Law's First Professionals (Oxford University Press, 2019), Introduction, 1–32",
+     "course": "lit",
+     "session": "2"
+    }
+   ],
+   "s5": [
+    {
+     "cite": "Paul W. Kahn, “Why Read the Opinions?,” in Paul W. Kahn, Making the Case: The Art of the Judicial Opinion, ch. 1, 1–17 (Yale University Press, 2016)",
+     "course": "clr",
+     "session": "I"
+    }
+   ]
+  },
+  {
+   "key": "hindu",
+   "en": "Hindu law",
+   "id": "Hukum Hindu",
+   "glenn": "H. Patrick Glenn, Legal Traditions of the World: Sustainable Diversity in Law (5th ed., Oxford University Press, 2014), ch 8.",
+   "s2": [],
+   "s5": [
+    {
+     "cite": "Patrick Olivelle, \"Epistemology of Law: dharmapramāṇa,\" in Hindu Law: A New History of Dharmaśāstra 49–59 (Patrick Olivelle & Donald R. Davis Jr. eds.) (Oxford University Press, 2018), ch. 3",
+     "course": "lrt",
+     "session": "5"
+    }
+   ]
+  },
+  {
+   "key": "asian",
+   "en": "East and Southeast Asian traditions",
+   "id": "Tradisi Asia Timur dan Asia Tenggara",
+   "glenn": "H. Patrick Glenn, Legal Traditions of the World: Sustainable Diversity in Law (5th ed., Oxford University Press, 2014), ch 9.",
+   "s2": [
+    {
+     "cite": "Teemu Ruskola, “The East Asian Legal Tradition,” in The Cambridge Companion to Comparative Law, ch. 12 (Mauro Bussani & Ugo Mattei eds.) (Cambridge University Press, 2012)",
+     "course": "clr",
+     "session": "IV"
+    }
+   ],
+   "s5": [
+    {
+     "cite": "David M. Engel & Jaruwan S. Engel, “State Law and the Law of Sacred Centers,” in David M. Engel & Jaruwan S. Engel, Tort, Custom, and Karma: Globalization and Legal Consciousness in Thailand, ch. 3, 47–76 (Stanford University Press, 2010)",
+     "course": "clr",
+     "session": "II"
+    }
+   ]
+  },
+  {
+   "key": "talmudic",
+   "en": "Jewish law",
+   "id": "Hukum Yahudi",
+   "glenn": "H. Patrick Glenn, Legal Traditions of the World: Sustainable Diversity in Law (5th ed., Oxford University Press, 2014), ch 4.",
+   "s2": [
+    {
+     "cite": "Moshe Halbertal, People of the Book: Canon, Meaning, and Authority (Harvard University Press, 1997), ch. 1",
+     "course": "lrt",
+     "session": "3"
+    }
+   ],
+   "s5": [
+    {
+     "cite": "Robert M. Cover, \"Foreword: Nomos and Narrative,\" (1983) 97:1 Harvard Law Review 4–68",
+     "course": "lrt",
+     "session": "3"
+    }
+   ]
+  }
+ ]
+}

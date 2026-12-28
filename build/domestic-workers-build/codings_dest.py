@@ -213,7 +213,7 @@ pay|1|Monthly payment.|
 hrs|0|No limit.|
 rest|1|Weekly rest day by contract, which may be worked for pay.|
 leave|1|Annual leave by contract.|
-doc|2|Employers and agencies may not keep the worker's passport or residence permit.|Employment Service Act art. 54
+doc|2|Employers and agencies may not keep the worker's passport or residence permit.|Employment Service Act arts. 57(8) and 67
 live|1|Accommodation in the employer's home.|
 mob|1|Change allowed with agreement or in listed cases.|Employment Service Act art. 59
 fee|1|Service fees capped by the ministry.|

@@ -33,6 +33,7 @@
       if (my !== seq) return;
       results = res.results;
       var n = results.length;
+      try { document.dispatchEvent(new CustomEvent('imr:search', {detail: {n: n}})); } catch (e) {}
       status(n ? t(n === 1 ? '1 page found' : n.toLocaleString('en') + ' pages found', n.toLocaleString('id') + ' halaman ditemukan')
                : t('No pages found. Try fewer or different words.', 'Tidak ada halaman yang ditemukan. Coba kata lain atau lebih sedikit kata.'));
       return more();

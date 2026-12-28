@@ -76,8 +76,8 @@ GROUPS = [
 for (h, hid, d, did), _ in GROUPS: T.setdefault(h, hid); T.setdefault(d, did)
 for k, v in [('Databases', 'Basis data'), ('All databases', 'Semua basis data'), ('Welcoming remark', 'Kata sambutan'),
              ('Open legal databases on migration', 'Basis data hukum terbuka tentang migrasi'),
-             ('A welcoming remark, then the databases in five groups.', 'Kata sambutan, lalu basis data dalam lima kelompok.'), ('Open legal databases', 'Basis data hukum terbuka'), ('Court Decisions', 'Putusan Pengadilan'), ('Southeast Asia', 'Asia Tenggara'),
-             ('Go to the databases', 'Langsung ke basis data'),
+             ('The law is there, scattered everywhere. We show you where, and how to make sense of it.', 'Hukumnya ada, berserakan di mana-mana. Kami tunjukkan tempatnya, dan cara memahaminya.'), ('Courts, tribunals and ministries across Asia, Africa, the Middle East and Latin America already decide migrant workers’ cases and write the rules. Their work sits in many archives and languages, and no two countries record it the same way. We gather it in one place, code it the same way and explain it in plain words, with comparisons and short courses.', 'Pengadilan, badan peradilan khusus (tribunal) dan kementerian di Asia, Afrika, Timur Tengah dan Amerika Latin sudah memutus perkara pekerja migran dan menulis aturannya. Hasil kerja mereka tersimpan di banyak arsip dan dalam banyak bahasa, dan tidak ada dua negara yang mencatatnya dengan cara yang sama. Kami mengumpulkannya di satu tempat, mengodenya dengan cara yang seragam dan menjelaskannya dengan bahasa sederhana, dilengkapi perbandingan dan kursus singkat.'), ('Open legal databases', 'Basis data hukum terbuka'), ('Court Decisions', 'Putusan Pengadilan'), ('Southeast Asia', 'Asia Tenggara'),
+             ('Scattered wide, now side by side.', 'Dulu berserakan, kini berdampingan.'), ('Go to the databases', 'Langsung ke basis data'),
              ('Projects', 'Proyek'),
              ('Atlases of international, regional and national norms, and IMR’s research projects.', 'Atlas norma internasional, kawasan, dan nasional, serta proyek penelitian IMR.'),
              ('Migration and Labor Laws in Comparison', 'Hukum Migrasi dan Ketenagakerjaan dalam Perbandingan'),
@@ -93,8 +93,8 @@ S = rd(SITE + '/people.html')
 head = S[:S.index('</header>') + len('</header>')]
 tail = S[S.index('<div class="imr-ridge"'):]
 title = 'Migration Jurisprudence from the South · Institute for Migrant Rights'
-desc = ('Free, open legal databases on migration and migrant workers from the Institute for Migrant Rights: '
-        'atlases of migration and farmworker law, and comparisons of national laws and court decisions.')
+desc = ('Scattered wide, now side by side: free, open databases of migration law, labour law and court decisions '
+        'from across the South, by the Institute for Migrant Rights.')
 for a, b in [(r'<title>.*?</title>', '<title>%s</title>' % title),
              (r'<meta name="description" content="[^"]*">', '<meta name="description" content="%s">' % desc),
              (r'<meta property="og:title" content="[^"]*">', '<meta property="og:title" content="%s">' % title),
@@ -132,8 +132,10 @@ main = '\n'.join([
  '<section style="padding: 80px 0 24px"><div style="max-width: 760px; margin: 0 auto; padding: 0 24px; text-align: center">',
  "<p style=\"margin: 0; font-family: 'Familjen Grotesk', sans-serif; font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase; color: #1E6B4A\">Open legal databases</p>",
  '<h1 class="db-h1" style="margin: 16px 0 0; font-weight: 400; font-size: 54px; line-height: 1.1">Migration Jurisprudence from the South</h1>',
- '<p style="margin: 18px 0 0; color: #2E493D">A welcoming remark, then the databases in five groups.</p>',
- '<p style="margin: 14px 0 0; font-size: 16px; font-weight: 600"><a href="#groups">Go to the databases</a></p>',
+ '<p class="db-line" style="margin: 24px auto 0; max-width: 640px; font-family: \'Libre Caslon Display\', Georgia, serif; font-style: italic; font-size: 34px; line-height: 1.2; color: #172D24">Scattered wide, now side by side.</p>',
+ '<p class="db-line2" style="margin: 10px auto 0; max-width: 640px; font-family: \'Libre Caslon Display\', Georgia, serif; font-size: 21px; line-height: 1.35; color: #2E2116">The law is there, scattered everywhere. We show you where, and how to make sense of it.</p>',
+ '<p style="margin: 16px auto 0; max-width: 640px; color: #2E493D">Courts, tribunals and ministries across Asia, Africa, the Middle East and Latin America already decide migrant workers’ cases and write the rules. Their work sits in many archives and languages, and no two countries record it the same way. We gather it in one place, code it the same way and explain it in plain words, with comparisons and short courses.</p>',
+ '<p style="margin: 14px 0 0; font-size: 16px; font-weight: 600"><a href="#groups">Go to the databases</a> · <a href="/compare/">Compare two countries</a> · <a href="/courses/">Open courses</a></p>',
  '</div></section>',
  '<section id="remark" style="padding: 24px 0 56px"><div class="db-remark" style="max-width: 720px; margin: 0 auto; padding: 0 24px">',
  '<p class="db-eye" style="margin:0">Welcoming remark</p>',

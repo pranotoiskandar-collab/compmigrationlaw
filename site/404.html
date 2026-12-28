@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Page not found · IMR</title>
+<meta name="imr-page" content="404">
 <meta name="robots" content="noindex">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <style>body{margin:0}a{color:#1E6B4A}a:hover{color:#134A33}</style>
@@ -38,5 +39,7 @@
 </div>
 </main>
 </div>
+<!-- Declares the Netlify form for the "Did this page help you?" suggestions (sent by /assets/imr-events.js). -->
+<form name="page-suggestion" method="POST" data-netlify="true" netlify-honeypot="website" hidden><input type="text" name="page"><input type="text" name="answer"><input type="text" name="language"><textarea name="suggestion"></textarea><input type="text" name="website"></form>
 </body>
 </html>

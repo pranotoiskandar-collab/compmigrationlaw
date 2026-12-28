@@ -1,0 +1,3680 @@
+{
+ "version": "2026-12-22",
+ "entries": [
+  {
+   "id": "serrano-2009",
+   "checked": "2026-12-22",
+   "hook_en": "A sailor sent home early, and a three-month rule that would not stay dead.",
+   "hook_id": "Seorang pelaut dipulangkan lebih awal, dan aturan tiga bulan yang tak mau mati.",
+   "why_en": "It is the clearest case in Asia of a court telling a lawmaker that migrant workers cannot be paid less compensation simply because they work abroad, and of the lawmaker answering back.",
+   "why_id": "Inilah perkara paling jelas di Asia ketika pengadilan menegaskan kepada pembentuk undang-undang bahwa pekerja migran tidak boleh menerima ganti rugi lebih kecil hanya karena bekerja di luar negeri, dan pembentuk undang-undang membalasnya.",
+   "story_en": [
+    "In 1998 Antonio Serrano, a Filipino seafarer, signed on as chief officer of a ship for twelve months, at US$1,400 a month. On the day he left, 19 March 1998, he was made to accept a lower contract as second officer, at US$1,000, on a promise that he would be made chief officer by the end of April. The promise was not kept. He refused to stay on as second officer and was sent home on 26 May 1998, after two months and seven days [1].",
+    "The law said a worker fired without cause abroad could recover his salary for the rest of the contract, or three months for each year left, whichever was less. For Serrano that meant three months instead of more than nine [1]. Workers fired at home had no such ceiling.",
+    "On 24 March 2009 the Supreme Court struck the clause down. It held that singling out overseas workers for a smaller remedy broke the guarantee of equal protection, and it used its strictest test to do so [1]."
+   ],
+   "story_id": [
+    "Pada 1998 Antonio Serrano, pelaut asal Filipina, dikontrak sebagai mualim satu (chief officer) selama dua belas bulan, dengan gaji US$1.400 per bulan. Pada hari keberangkatannya, 19 Maret 1998, ia terpaksa menerima kontrak yang lebih rendah sebagai mualim dua, dengan gaji US$1.000, dengan janji akan diangkat menjadi mualim satu pada akhir April. Janji itu tidak ditepati. Ia menolak terus bekerja sebagai mualim dua dan dipulangkan pada 26 Mei 1998, setelah dua bulan tujuh hari [1].",
+    "Undang-undang menyatakan bahwa pekerja yang diberhentikan tanpa alasan di luar negeri dapat menuntut gaji untuk sisa masa kontrak, atau tiga bulan untuk setiap tahun yang tersisa, mana yang lebih kecil. Bagi Serrano, itu berarti tiga bulan, bukan lebih dari sembilan [1]. Pekerja yang diberhentikan di dalam negeri tidak dibatasi seperti itu.",
+    "Pada 24 Maret 2009 Mahkamah Agung membatalkan klausul itu. Mahkamah berpendapat bahwa memberi pekerja di luar negeri ganti rugi lebih kecil melanggar jaminan perlakuan yang sama (equal protection), dan menggunakan ujinya yang paling ketat [1]."
+   ],
+   "path": [
+    {
+     "d": "2009-03-24",
+     "kind": "decision",
+     "en": "Supreme Court strikes the three-month cap down.",
+     "id": "Mahkamah Agung membatalkan batas tiga bulan.",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "d": "2010-03-08",
+     "kind": "law",
+     "en": "Congress puts the same words back into the law, in Republic Act 10022.",
+     "id": "Kongres memasukkan kembali kata-kata yang sama ke dalam undang-undang, melalui Undang-Undang Republik 10022.",
+     "refs": [
+      2
+     ]
+    },
+    {
+     "d": "2014-02-19",
+     "kind": "law",
+     "en": "A bill is filed in the House to delete the clause for good.",
+     "id": "Rancangan undang-undang diajukan di DPR untuk menghapus klausul itu untuk selamanya.",
+     "refs": [
+      4
+     ]
+    },
+    {
+     "d": "2014-08-05",
+     "kind": "struck",
+     "en": "The Supreme Court strikes the re-enacted cap down again, in Sameer Overseas Placement Agency v. Cabiles, and says nothing has changed to justify it.",
+     "id": "Mahkamah Agung membatalkan lagi batas yang dimasukkan kembali itu, dalam perkara Sameer Overseas Placement Agency v. Cabiles, dan menyatakan tidak ada perubahan keadaan yang membenarkannya.",
+     "refs": [
+      3
+     ],
+     "link": "sameer-2014"
+    }
+   ],
+   "trivia": [
+    {
+     "en": "The same twelve words were struck down twice in five years: a rare case of a legislature re-enacting a clause its own Supreme Court had just voided [2][3].",
+     "id": "Rumusan yang sama dibatalkan dua kali dalam lima tahun: contoh langka pembentuk undang-undang memberlakukan lagi klausul yang baru saja dibatalkan Mahkamah Agungnya sendiri [2][3].",
+     "refs": [
+      2,
+      3
+     ]
+    }
+   ],
+   "refs": [
+    {
+     "t": "Serrano v. Gallant Maritime Services, G.R. No. 167614, 24 March 2009 (full text, Lawphil)",
+     "u": "https://lawphil.net/judjuris/juri2009/mar2009/gr_167614_2009.html",
+     "kind": "official"
+    },
+    {
+     "t": "Republic Act No. 10022 (2010), section 7 (Lawphil)",
+     "u": "https://lawphil.net/statutes/repacts/ra2010/ra_10022_2010.html",
+     "kind": "official"
+    },
+    {
+     "t": "Sameer Overseas Placement Agency v. Cabiles, G.R. No. 170139, 5 August 2014 (Lawphil)",
+     "u": "https://lawphil.net/judjuris/juri2014/aug2014/gr_170139_2014.html",
+     "kind": "official"
+    },
+    {
+     "t": "House Bill No. 3971, 16th Congress (Senate Legislative Reference record)",
+     "u": "https://ldr.senate.gov.ph/bills/house-bill-no-3971-16th-congress-republic",
+     "kind": "official"
+    }
+   ],
+   "rate": {
+    "reach": 1,
+    "force": 1,
+    "afterlife": 1,
+    "debate": 1,
+    "attention": 0
+   },
+   "debate_en": "Can a state give its own citizens a smaller remedy because they work abroad? Most equality cases about migrants ask how destination states treat foreigners. Serrano asks the mirror question about an origin state and its emigrants, which is why it sits beside destination-state cases on equal pay and severance.",
+   "debate_id": "Bolehkah negara memberi warganya sendiri pemulihan lebih kecil karena mereka bekerja di luar negeri? Kebanyakan perkara kesetaraan tentang migran mempersoalkan perlakuan negara tujuan terhadap orang asing. Serrano mengajukan pertanyaan cerminannya tentang negara asal dan warganya yang beremigrasi, sehingga perkara ini berdampingan dengan perkara negara tujuan tentang upah setara dan pesangon.",
+   "kin": [
+    {
+     "id": "sameer-2014",
+     "rel": "sequel"
+    },
+    {
+     "id": "kr-severance-2016",
+     "rel": "contrast"
+    },
+    {
+     "id": "za-larbi-odam-1997",
+     "rel": "same"
+    },
+    {
+     "id": "oc-18-2003",
+     "rel": "builds"
+    }
+   ],
+   "gaps": [
+    {
+     "en": "Have the struck-down words ever been removed from the printed law? A 2014 bill tried. We could not confirm whether any later law, such as the 2021 law that created the Department of Migrant Workers, did so.",
+     "id": "Apakah kata-kata yang dibatalkan itu pernah dihapus dari teks undang-undang? Sebuah RUU 2014 mencobanya. Kami belum dapat memastikan apakah undang-undang berikutnya, seperti undang-undang 2021 yang membentuk Departemen Pekerja Migran, telah menghapusnya."
+    }
+   ],
+   "stars": 4
+  },
+  {
+   "id": "vallejos-2013",
+   "checked": "2026-12-22",
+   "hook_en": "Twenty-five years in Hong Kong, and still not 'ordinarily resident'.",
+   "hook_id": "Dua puluh lima tahun di Hong Kong, tetapi tetap tidak 'biasa bertempat tinggal'.",
+   "why_en": "It decides whether long service can turn a temporary migrant worker into a resident. Hong Kong has hundreds of thousands of migrant domestic workers, many from Indonesia and the Philippines, so the answer touches a very large group.",
+   "why_id": "Perkara ini menjawab apakah masa kerja yang panjang dapat mengubah pekerja migran sementara menjadi penduduk tetap. Hong Kong mempekerjakan ratusan ribu pekerja rumah tangga migran, banyak dari Indonesia dan Filipina, sehingga jawabannya menyentuh kelompok yang sangat besar.",
+   "story_en": [
+    "Evangeline Banao Vallejos came from the Philippines to work in Hong Kong homes in 1986 [1]. Anyone else who lives in Hong Kong for seven years can ask for permanent residence. Domestic helpers cannot: the Immigration Ordinance says their time there does not count as being 'ordinarily resident' [2].",
+    "She challenged that rule under the Basic Law. In 2011 a High Court judge agreed with her. In 2012 the Court of Appeal disagreed. On 25 March 2013 the Court of Final Appeal, five judges together, ruled against her: helpers' stays are tied to one employer and one contract, and they are expected to go home, so the rule is lawful [2]. The court also declined the government's request to ask Beijing for an interpretation, because it did not need one [2]."
+   ],
+   "story_id": [
+    "Evangeline Banao Vallejos datang dari Filipina untuk bekerja di rumah tangga Hong Kong pada 1986 [1]. Siapa pun yang tinggal di Hong Kong selama tujuh tahun dapat mengajukan izin tinggal tetap. Pekerja rumah tangga tidak bisa: Ordonansi Imigrasi menyatakan masa tinggal mereka tidak dihitung sebagai 'biasa bertempat tinggal' (ordinarily resident) [2].",
+    "Ia menggugat aturan itu berdasarkan Basic Law. Pada 2011 seorang hakim Pengadilan Tinggi sependapat dengannya. Pada 2012 Pengadilan Banding berpendapat lain. Pada 25 Maret 2013 Pengadilan Banding Akhir, dengan lima hakim bulat, memutus ia kalah: tinggalnya pekerja rumah tangga terikat pada satu majikan dan satu kontrak, dan mereka diharapkan pulang, sehingga aturan itu sah [2]. Pengadilan juga menolak permintaan pemerintah untuk meminta tafsir dari Beijing, karena tidak diperlukan [2]."
+   ],
+   "path": [
+    {
+     "d": "2011-09-30",
+     "kind": "decision",
+     "en": "Court of First Instance: the exclusion breaks the Basic Law.",
+     "id": "Pengadilan tingkat pertama: pengecualian itu melanggar Basic Law.",
+     "refs": [
+      2
+     ]
+    },
+    {
+     "d": "2012-03-28",
+     "kind": "appeal",
+     "en": "Court of Appeal reverses.",
+     "id": "Pengadilan Banding membatalkan putusan itu.",
+     "refs": [
+      2
+     ]
+    },
+    {
+     "d": "2013-03-25",
+     "kind": "decision",
+     "en": "Court of Final Appeal: the exclusion stands. The law is unchanged today.",
+     "id": "Pengadilan Banding Akhir: pengecualian tetap berlaku. Hukumnya tidak berubah hingga kini.",
+     "refs": [
+      2
+     ]
+    },
+    {
+     "d": "2020-09-21",
+     "kind": "followed",
+     "en": "The same logic shapes a later loss: a challenge to the rule that helpers must live with their employer fails.",
+     "id": "Logika yang sama membentuk kekalahan berikutnya: gugatan terhadap aturan bahwa pekerja rumah tangga wajib tinggal di rumah majikan ditolak.",
+     "refs": [
+      3
+     ],
+     "link": "lubiano-2020"
+    }
+   ],
+   "trivia": [
+    {
+     "en": "The government had asked the court to refer the case to the Standing Committee of the National People's Congress in Beijing. The court said it was 'not necessary', so no referral was made [2].",
+     "id": "Pemerintah sempat meminta pengadilan merujuk perkara ini ke Komite Tetap Kongres Rakyat Nasional di Beijing. Pengadilan menyatakan hal itu 'tidak perlu', sehingga tidak ada rujukan [2].",
+     "refs": [
+      2
+     ]
+    }
+   ],
+   "refs": [
+    {
+     "t": "Vallejos v. Commissioner of Registration (Wikipedia overview of the case and its parties)",
+     "u": "https://en.wikipedia.org/wiki/Vallejos_v_Commissioner_of_Registration",
+     "kind": "secondary"
+    },
+    {
+     "t": "Vallejos Evangeline Banao v. Commissioner of Registration, FACV 19 & 20/2012, [2013] HKCFA 17 (HKLII)",
+     "u": "https://www.hklii.hk/en/cases/hkcfa/2013/17",
+     "kind": "official"
+    },
+    {
+     "t": "Lubiano v. Director of Immigration (entry in this collection)",
+     "u": "https://theimr.org/court-decisions/d/lubiano-2020/",
+     "kind": "imr"
+    }
+   ],
+   "rate": {
+    "reach": 1,
+    "force": 1,
+    "afterlife": 0,
+    "debate": 1,
+    "attention": 1
+   },
+   "debate_en": "It is a leading answer to a worldwide question: does a 'temporary' worker who stays for decades ever become a member? Hong Kong said no, as do Korea's and Japan's systems built on residence status. It is often set against settlement routes in other places, and against the idea that long residence itself creates ties a state must respect.",
+   "debate_id": "Perkara ini adalah jawaban utama atas pertanyaan sedunia: apakah pekerja 'sementara' yang tinggal puluhan tahun pada akhirnya menjadi anggota masyarakat? Hong Kong menjawab tidak, seperti juga sistem Korea dan Jepang yang dibangun di atas status izin tinggal. Perkara ini sering dibandingkan dengan jalur menetap di tempat lain, dan dengan gagasan bahwa tinggal lama itu sendiri menciptakan ikatan yang wajib dihormati negara.",
+   "kin": [
+    {
+     "id": "lubiano-2020",
+     "rel": "sequel"
+    },
+    {
+     "id": "kr-eps-2011",
+     "rel": "same"
+    },
+    {
+     "id": "jp-mclean-1978",
+     "rel": "same"
+    }
+   ],
+   "gaps": [
+    {
+     "en": "What happened to Evangeline Vallejos after 2013? Did she stay in Hong Kong?",
+     "id": "Apa yang terjadi pada Evangeline Vallejos setelah 2013? Apakah ia tetap di Hong Kong?"
+    }
+   ],
+   "stars": 4
+  },
+  {
+   "id": "brasil-verde-2016",
+   "checked": "2026-12-22",
+   "hook_en": "A farm in the Amazon, and the first time the Inter-American Court found a country responsible for slavery.",
+   "hook_id": "Sebuah perkebunan di Amazon, dan pertama kalinya Mahkamah HAM Inter-Amerika menyatakan sebuah negara bertanggung jawab atas perbudakan.",
+   "why_en": "It is the first judgment of the Inter-American Court on slavery, and it ties modern forced labour to poverty and internal migration: the workers were recruited from poorer states to work far from home.",
+   "why_id": "Inilah putusan pertama Mahkamah HAM Inter-Amerika tentang perbudakan, dan putusan ini mengaitkan kerja paksa modern dengan kemiskinan dan migrasi di dalam negeri: para pekerja direkrut dari negara bagian yang lebih miskin untuk bekerja jauh dari rumah.",
+   "story_en": [
+    "Fazenda Brasil Verde is a large farm in the state of Pará, in the Brazilian Amazon. A labour broker, a 'gato', recruited men from poorer states with promises of good pay, transport, food and lodging. They arrived already owing money for the journey and their tools, had their work papers taken, and worked under orders, threats and armed watch. Complaints reached the federal police from 1988, and labour inspectors visited in 1996 and 1997. On 15 March 2000 an inspection rescued 85 workers [1].",
+    "Nobody was punished. Sixteen years later, on 20 October 2016, the Inter-American Court found Brazil responsible for failing to prevent slavery and to investigate it, and it said the workers were targets because they were poor: a 'structural historical discrimination' [1]. It ordered Brazil to reopen the investigation and to pay the workers [1]."
+   ],
+   "story_id": [
+    "Fazenda Brasil Verde adalah sebuah perkebunan besar di negara bagian Pará, di Amazon Brasil. Seorang calo tenaga kerja, 'gato', merekrut para pria dari negara bagian yang lebih miskin dengan janji gaji yang baik, transportasi, makan, dan tempat tinggal. Mereka tiba dalam keadaan sudah berutang untuk perjalanan dan peralatan, dokumen kerja mereka diambil, dan mereka bekerja di bawah perintah, ancaman, dan penjagaan bersenjata. Pengaduan sampai ke polisi federal sejak 1988, dan pengawas ketenagakerjaan datang pada 1996 dan 1997. Pada 15 Maret 2000 sebuah pemeriksaan membebaskan 85 pekerja [1].",
+    "Tidak ada yang dihukum. Enam belas tahun kemudian, pada 20 Oktober 2016, Mahkamah Inter-Amerika menyatakan Brasil bertanggung jawab karena gagal mencegah dan menyelidiki perbudakan, dan menyatakan para pekerja menjadi sasaran karena mereka miskin: sebuah 'diskriminasi struktural historis' [1]. Mahkamah memerintahkan Brasil membuka kembali penyidikan dan membayar ganti rugi kepada para pekerja [1]."
+   ],
+   "path": [
+    {
+     "d": "2000-03",
+     "kind": "people",
+     "en": "Inspection rescues 85 workers.",
+     "id": "Pemeriksaan membebaskan 85 pekerja.",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "d": "2016-10-20",
+     "kind": "decision",
+     "en": "Judgment: Brazil responsible for slavery and trafficking (Article 6 of the American Convention).",
+     "id": "Putusan: Brasil bertanggung jawab atas perbudakan dan perdagangan orang (Pasal 6 Konvensi Amerika).",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "d": "2017-08-22",
+     "kind": "appeal",
+     "en": "The Court explains its judgment at Brazil's request (interpretation judgment).",
+     "id": "Mahkamah menjelaskan putusannya atas permintaan Brasil (putusan penafsiran).",
+     "refs": [
+      2
+     ]
+    },
+    {
+     "d": "2019-11-22",
+     "kind": "enforced",
+     "en": "First compliance review: some measures done, others open.",
+     "id": "Pemeriksaan kepatuhan pertama: sebagian langkah dijalankan, sebagian belum.",
+     "refs": [
+      2
+     ]
+    },
+    {
+     "d": "2020",
+     "kind": "followed",
+     "en": "At home, Brazil's Supreme Court upholds the public 'dirty list' of employers caught using slave labour.",
+     "id": "Di dalam negeri, Mahkamah Agung Federal Brasil menguatkan 'daftar hitam' publik pemberi kerja yang terbukti memakai kerja perbudakan.",
+     "refs": [
+      3
+     ],
+     "link": "br-stf-adpf-509-2020"
+    },
+    {
+     "d": "2023-10-18",
+     "kind": "enforced",
+     "en": "Review of the order to investigate: partial compliance. Brazil reopened the criminal investigation in 2017 and set up a Brasil Verde working group in the federal prosecution service.",
+     "id": "Pemeriksaan atas perintah penyidikan: kepatuhan sebagian. Brasil membuka kembali penyidikan pidana pada 2017 dan membentuk kelompok kerja Brasil Verde di kejaksaan federal.",
+     "refs": [
+      2
+     ]
+    }
+   ],
+   "trivia": [
+    {
+     "en": "Brazil's prosecutors answered the judgment by setting up a team named after the farm, the Brasil Verde working group, to reopen a case that had been closed for years [2].",
+     "id": "Kejaksaan Brasil menjawab putusan ini dengan membentuk tim yang dinamai sesuai perkebunan itu, kelompok kerja Brasil Verde, untuk membuka kembali perkara yang sudah bertahun-tahun ditutup [2].",
+     "refs": [
+      2
+     ]
+    }
+   ],
+   "refs": [
+    {
+     "t": "Workers of the Hacienda Brasil Verde v. Brazil, Series C No. 318, judgment of 20 October 2016 (official summary, Spanish)",
+     "u": "https://www.corteidh.or.cr/docs/casos/articulos/resumen_318_esp.pdf",
+     "kind": "official"
+    },
+    {
+     "t": "Inter-American Court, resolution on compliance with the order to investigate, 18 October 2023 (Spanish)",
+     "u": "https://www.corteidh.or.cr/docs/supervisiones/trab_fazBras_18_10_23_es.pdf",
+     "kind": "official"
+    },
+    {
+     "t": "Brazil Supreme Federal Court, ADPF 509 (entry in this collection)",
+     "u": "https://theimr.org/court-decisions/d/br-stf-adpf-509-2020/",
+     "kind": "imr"
+    }
+   ],
+   "rate": {
+    "reach": 1,
+    "force": 1,
+    "afterlife": 1,
+    "debate": 1,
+    "attention": 0
+   },
+   "debate_en": "It joins the European Court's trafficking and forced-labour cases in saying that states must prevent, protect and investigate, not only refrain from enslaving. What it adds from the South is the link to poverty: the Court named economic position as a ground of structural discrimination.",
+   "debate_id": "Perkara ini bergabung dengan perkara perdagangan orang dan kerja paksa di Mahkamah HAM Eropa yang menyatakan bahwa negara wajib mencegah, melindungi, dan menyelidiki, bukan sekadar tidak memperbudak. Yang ditambahkannya dari Selatan adalah kaitan dengan kemiskinan: Mahkamah menyebut posisi ekonomi sebagai dasar diskriminasi struktural.",
+   "kin": [
+    {
+     "id": "siliadin-2005",
+     "rel": "compare"
+    },
+    {
+     "id": "rantsev-2010",
+     "rel": "compare"
+    },
+    {
+     "id": "chowdury-2017",
+     "rel": "compare"
+    },
+    {
+     "id": "br-stf-adpf-509-2020",
+     "rel": "sequel"
+    },
+    {
+     "id": "in-asiad-1982",
+     "rel": "same"
+    }
+   ],
+   "gaps": [
+    {
+     "en": "Has the criminal conviction of the ranch owner and manager become final, and have all the workers been paid?",
+     "id": "Apakah putusan pidana terhadap pemilik dan pengelola peternakan sudah berkekuatan tetap, dan apakah semua pekerja sudah dibayar?"
+    }
+   ],
+   "stars": 4
+  },
+  {
+   "id": "za-mahlangu-2020",
+   "checked": "2026-12-22",
+   "hook_en": "A worker drowned in her employer's pool, and the law said she was not an 'employee'.",
+   "hook_id": "Seorang pekerja tenggelam di kolam renang majikannya, dan hukum menyatakan ia bukan 'pekerja'.",
+   "why_en": "Domestic work is one of the main jobs migrant women do, in South Africa and abroad. This judgment shows a court ending a household-work exclusion, and making the fix reach back 26 years.",
+   "why_id": "Pekerjaan rumah tangga adalah salah satu pekerjaan utama perempuan migran, di Afrika Selatan maupun di negara lain. Putusan ini menunjukkan pengadilan mengakhiri pengecualian pekerjaan rumah tangga, dan membuat perbaikannya berlaku surut 26 tahun.",
+   "story_en": [
+    "Maria Mahlangu worked for the same family in Pretoria for 22 years. In 2012 she drowned in their swimming pool while at work [1][2]. Her daughter Sylvia asked the Department of Labour about compensation. She was told no: the compensation law left out 'domestic employees employed as such in a private household' [2][3].",
+    "With a domestic workers' union beside her, Sylvia went to court. The High Court declared the exclusion invalid in May 2019, and on 19 November 2020 the Constitutional Court confirmed it. Because most domestic workers are Black women, it found, the rule discriminated against them on grounds of race, sex and gender. It let claims go back to 27 April 1994, the day of South Africa's first democratic election [2][3][6]."
+   ],
+   "story_id": [
+    "Maria Mahlangu bekerja pada satu keluarga yang sama di Pretoria selama 22 tahun. Pada 2012 ia tenggelam di kolam renang mereka saat bekerja [1][2]. Putrinya, Sylvia, menanyakan kompensasi kepada Departemen Tenaga Kerja. Permintaannya ditolak: undang-undang kompensasi mengecualikan 'pekerja domestik yang dipekerjakan di rumah tangga pribadi' [2].",
+    "Bersama sebuah serikat pekerja rumah tangga, Sylvia menggugat ke pengadilan. Pengadilan Tinggi menyatakan pengecualian itu tidak sah pada Mei 2019, dan pada 19 November 2020 Mahkamah Konstitusi menguatkannya. Karena sebagian besar pekerja rumah tangga adalah perempuan kulit hitam, menurut Mahkamah, aturan itu mendiskriminasi mereka atas dasar ras, jenis kelamin, dan gender. Mahkamah mengizinkan klaim berlaku surut hingga 27 April 1994, hari pemilu demokratis pertama Afrika Selatan [2][3][6]."
+   ],
+   "path": [
+    {
+     "d": "2012",
+     "kind": "people",
+     "en": "Maria Mahlangu dies at work; the claim is refused.",
+     "id": "Maria Mahlangu meninggal saat bekerja; klaim ditolak.",
+     "refs": [
+      2
+     ]
+    },
+    {
+     "d": "2020-11-19",
+     "kind": "decision",
+     "en": "Constitutional Court: the exclusion is invalid, back to 1994.",
+     "id": "Mahkamah Konstitusi: pengecualian tidak sah, berlaku surut hingga 1994.",
+     "refs": [
+      3
+     ]
+    },
+    {
+     "d": "2022",
+     "kind": "law",
+     "en": "Parliament writes domestic workers into the Act's definition of 'employee' (COIDA Amendment Act 10 of 2022).",
+     "id": "Parlemen memasukkan pekerja rumah tangga ke dalam definisi 'pekerja' dalam undang-undang itu (COIDA Amendment Act 10 of 2022).",
+     "refs": [
+      4
+     ]
+    },
+    {
+     "d": "2022-11",
+     "kind": "unenforced",
+     "en": "Two years on, fewer than ten domestic workers' claims have been processed, advocates say.",
+     "id": "Dua tahun kemudian, menurut para pendamping, kurang dari sepuluh klaim pekerja rumah tangga yang diproses.",
+     "refs": [
+      5
+     ]
+    },
+    {
+     "d": "2023-11",
+     "kind": "unenforced",
+     "en": "Three years on, fewer than 20 domestic workers' claims have been submitted, a legal aid group reports; Maria Mahlangu's own family's claim was held up because her former employers would not fill in the forms.",
+     "id": "Tiga tahun kemudian, menurut sebuah lembaga bantuan hukum, kurang dari 20 klaim pekerja rumah tangga yang diajukan; klaim keluarga Maria Mahlangu sendiri tertahan karena mantan majikannya tidak mau mengisi formulir.",
+     "refs": [
+      7,
+      8
+     ]
+    }
+   ],
+   "trivia": [
+    {
+     "en": "The cut-off date the Court chose, 27 April 1994, is Freedom Day, a public holiday in South Africa [3][6].",
+     "id": "Tanggal batas yang dipilih Mahkamah, 27 April 1994, adalah Hari Kebebasan (Freedom Day), hari libur nasional di Afrika Selatan [3][6].",
+     "refs": [
+      3,
+      6
+     ]
+    }
+   ],
+   "refs": [
+    {
+     "t": "Daily Maverick, 'Victory: ConCourt finally upholds domestic workers' right to compensation and dignity', 19 November 2020",
+     "u": "https://www.dailymaverick.co.za/article/2020-11-19-victory-concourt-finally-upholds-domestic-workers-right-to-compensation-and-dignity",
+     "kind": "news"
+    },
+    {
+     "t": "Oxford Human Rights Hub, note on the judgment",
+     "u": "https://ohrh.law.ox.ac.uk/south-african-constitutional-court-declares-exclusion-of-domestic-workers-from-occupational-injury-legislation-to-be-unconstitutional/",
+     "kind": "secondary"
+    },
+    {
+     "t": "Mahlangu and Another v. Minister of Labour and Others [2020] ZACC 24 (SAFLII)",
+     "u": "https://www.saflii.org/za/cases/ZACC/2020/24.html",
+     "kind": "official"
+    },
+    {
+     "t": "Mondaq, 'Compensation for Occupational Injuries and Diseases Amendment Act 10 of 2022'",
+     "u": "https://webiis08.mondaq.com/southafrica/employee-rights-labour-relations/1737092/compensation-for-occupational-injuries-and-diseases-amendment-act-10-of-2022",
+     "kind": "secondary"
+    },
+    {
+     "t": "Nelson Mandela Foundation, media statement two years after the judgment",
+     "u": "https://www.nelsonmandela.org/news/entry/media-statement-two-years-after-constitutional-court-victory-domestic-workers-are-yet-to-attain-justice",
+     "kind": "secondary"
+    },
+    {
+     "t": "South African Government, Public holidays (27 April: Freedom Day)",
+     "u": "https://www.gov.za/about-sa/public-holidays",
+     "kind": "official"
+    },
+    {
+     "t": "allAfrica (Daily Maverick), 'Three years after the landmark ConCourt ruling, very little has changed with their access to compensation', 28 November 2023",
+     "u": "https://allafrica.com/stories/202311280019.html",
+     "kind": "news"
+    },
+    {
+     "t": "The Citizen, 'Domestic workers need more time to lodge compensation claims, say unions'",
+     "u": "https://www.citizen.co.za/news/domestic-workers-need-more-time-to-lodge-compensation-claims-say-unions",
+     "kind": "news"
+    }
+   ],
+   "rate": {
+    "reach": 1,
+    "force": 1,
+    "afterlife": 1,
+    "debate": 1,
+    "attention": 0
+   },
+   "debate_en": "Labour laws around the world leave out domestic and farm workers, the jobs migrants most often do. Courts in Korea and Israel have upheld such exclusions; South Africa's court struck one down. That split is at the heart of the debate on ILO Convention 189 on domestic workers.",
+   "debate_id": "Hukum ketenagakerjaan di banyak negara mengecualikan pekerja rumah tangga dan pekerja pertanian, pekerjaan yang paling sering dilakukan migran. Pengadilan di Korea dan Israel menguatkan pengecualian semacam itu; pengadilan Afrika Selatan membatalkannya. Perbedaan itulah inti perdebatan seputar Konvensi ILO 189 tentang pekerja rumah tangga.",
+   "kin": [
+    {
+     "id": "kr-farm-hours-2021",
+     "rel": "contrast"
+    },
+    {
+     "id": "il-gloten-2009",
+     "rel": "contrast"
+    },
+    {
+     "id": "za-discovery-2008",
+     "rel": "same"
+    }
+   ],
+   "gaps": [
+    {
+     "en": "How many domestic workers' claims has the Compensation Fund paid since 2023? Was the Mahlangu family's own claim finally paid?",
+     "id": "Berapa banyak klaim pekerja rumah tangga yang telah dibayar Dana Kompensasi sejak 2023? Apakah klaim keluarga Mahlangu sendiri akhirnya dibayar?"
+    }
+   ],
+   "stars": 4
+  },
+  {
+   "id": "sg-parti-liyani-2020",
+   "checked": "2026-12-22",
+   "hook_en": "A domestic worker accused by a powerful family, a DVD player that did not work, and an acquittal that shook a country.",
+   "hook_id": "Seorang pekerja rumah tangga dituduh keluarga berpengaruh, pemutar DVD yang tidak berfungsi, dan pembebasan yang mengguncang sebuah negara.",
+   "why_en": "It shows how a migrant domestic worker's word can be weighed against an employer's, and what it takes to win. The worker is Indonesian, so the case matters directly to Indonesian workers and their families.",
+   "why_id": "Perkara ini menunjukkan bagaimana keterangan pekerja rumah tangga migran ditimbang terhadap keterangan majikan, dan apa yang dibutuhkan untuk menang. Pekerjanya orang Indonesia, sehingga perkara ini langsung penting bagi pekerja Indonesia dan keluarganya.",
+   "story_en": [
+    "Parti Liyani, from East Java, worked for the family of Liew Mun Leong, then chairman of Changi Airport Group, for about nine years. When she was dismissed in 2016 the family accused her of stealing clothes, bags, watches and a DVD player [1][2].",
+    "In 2019 she was convicted and sentenced to 26 months in prison. Shelter workers and volunteers stood by her and she appealed. On 4 September 2020 the High Court acquitted her on every charge, finding the evidence unsafe and that the family may have had an improper motive: she had been made to clean another house, which is illegal for a domestic worker [1]."
+   ],
+   "story_id": [
+    "Parti Liyani, asal Jawa Timur, bekerja pada keluarga Liew Mun Leong, saat itu ketua Changi Airport Group, selama sekitar sembilan tahun. Ketika ia diberhentikan pada 2016, keluarga itu menuduhnya mencuri pakaian, tas, jam tangan, dan sebuah pemutar DVD [1][2].",
+    "Pada 2019 ia dinyatakan bersalah dan dijatuhi hukuman 26 bulan penjara. Pendamping dan relawan rumah singgah tetap mendampinginya, dan ia mengajukan banding. Pada 4 September 2020 Pengadilan Tinggi membebaskannya dari semua dakwaan, karena bukti tidak dapat diandalkan dan keluarga itu mungkin punya motif tidak patut: ia pernah disuruh membersihkan rumah lain, yang dilarang bagi pekerja rumah tangga [1]."
+   ],
+   "path": [
+    {
+     "d": "2019-03",
+     "kind": "decision",
+     "en": "Convicted in the State Courts; 26 months' jail.",
+     "id": "Dinyatakan bersalah di State Courts; 26 bulan penjara.",
+     "refs": [
+      2
+     ]
+    },
+    {
+     "d": "2020-09-04",
+     "kind": "appeal",
+     "en": "High Court acquits her of all charges.",
+     "id": "Pengadilan Tinggi membebaskannya dari semua dakwaan.",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "d": "2021-06-21",
+     "kind": "unenforced",
+     "en": "Her claim for compensation from the prosecution is dismissed: misconduct was not 'frivolous or vexatious'.",
+     "id": "Tuntutan ganti ruginya kepada penuntut umum ditolak: kesalahan penuntut tidak tergolong 'sembrono atau menyusahkan'.",
+     "refs": [
+      3
+     ]
+    },
+    {
+     "d": "2022",
+     "kind": "unenforced",
+     "en": "A disciplinary tribunal finds no cause of sufficient gravity for action against the two prosecutors.",
+     "id": "Majelis disiplin tidak menemukan alasan yang cukup berat untuk menindak kedua penuntut umum.",
+     "refs": [
+      4
+     ]
+    },
+    {
+     "d": "2023-04-14",
+     "kind": "people",
+     "en": "The employer's son is jailed for two weeks for giving false information in her trial.",
+     "id": "Putra majikan dipenjara dua minggu karena memberikan keterangan palsu dalam persidangannya.",
+     "refs": [
+      5
+     ]
+    }
+   ],
+   "trivia": [
+    {
+     "en": "The DVD player became the symbol of the case: the prosecution showed it working in court, but the High Court found it did not play discs properly [1][4].",
+     "id": "Pemutar DVD menjadi simbol perkara ini: penuntut umum memperagakannya berfungsi di sidang, tetapi Pengadilan Tinggi menemukan alat itu tidak dapat memutar cakram dengan benar [1][4].",
+     "refs": [
+      1,
+      4
+     ]
+    }
+   ],
+   "refs": [
+    {
+     "t": "Parti Liyani v. Public Prosecutor [2020] SGHC 187 (Singapore Courts eLitigation)",
+     "u": "https://www.elitigation.sg/gd/s/2020_SGHC_187",
+     "kind": "official"
+    },
+    {
+     "t": "Malay Mail, 'Ex-domestic worker seeks compensation from Singapore AGC over theft acquittal', 28 October 2020",
+     "u": "https://www.malaymail.com/amp/news/singapore/2020/10/28/ex-domestic-worker-seeks-compensation-from-singapore-agc-over-theft-acquitt/1917013",
+     "kind": "news"
+    },
+    {
+     "t": "The Star, 'Singapore court dismisses domestic worker's bid against AGC for S$10,000 compensation', 21 June 2021",
+     "u": "https://www.thestar.com.my/aseanplus/aseanplus-news/2021/06/21/singapore-court-dismisses-domestic-worker039s-bid-against-agc-for-s10-000-compensation",
+     "kind": "news"
+    },
+    {
+     "t": "The Independent Singapore, report on the disciplinary tribunal's finding",
+     "u": "https://theindependent.sg/?p=413170",
+     "kind": "news"
+    },
+    {
+     "t": "The Star, 'Parti Liyani case: son of ex-Changi Airport Group chairman gets two weeks' jail for lying to judge', 14 April 2023",
+     "u": "https://thestar.com.my/aseanplus/aseanplus-news/2023/04/14/parti-liyani-case-son-of-ex-changi-airport-group-chairman-gets-two-weeks-jail-for-lying-to-judge",
+     "kind": "news"
+    }
+   ],
+   "rate": {
+    "reach": 0,
+    "force": 0,
+    "afterlife": 1,
+    "debate": 1,
+    "attention": 1
+   },
+   "debate_en": "Most court cases about domestic workers in Asia are criminal cases where the worker is the victim. Here she was the accused. It belongs to a wider debate about how much the word of a live-in worker counts against her employer's, and who pays when the system gets it wrong.",
+   "debate_id": "Kebanyakan perkara pengadilan tentang pekerja rumah tangga di Asia adalah perkara pidana dengan pekerja sebagai korban. Di sini ia justru terdakwa. Perkara ini termasuk perdebatan lebih luas tentang seberapa besar bobot keterangan pekerja yang tinggal di rumah majikan dibandingkan keterangan majikannya, dan siapa yang menanggung akibat ketika sistem keliru.",
+   "kin": [
+    {
+     "id": "hk-erwiana-2015",
+     "rel": "compare"
+    },
+    {
+     "id": "my-adelina-2019",
+     "rel": "contrast"
+    },
+    {
+     "id": "sg-gaiyathiri-2021",
+     "rel": "same"
+    }
+   ],
+   "gaps": [
+    {
+     "en": "What changed in how police and prosecutors handle employers' complaints against domestic workers after this case?",
+     "id": "Apa yang berubah dalam cara polisi dan penuntut umum menangani pengaduan majikan terhadap pekerja rumah tangga setelah perkara ini?"
+    }
+   ],
+   "stars": 3
+  },
+  {
+   "id": "hk-erwiana-2015",
+   "checked": "2026-12-22",
+   "hook_en": "She was sent home with almost nothing. Her photographs went around the world.",
+   "hook_id": "Ia dipulangkan nyaris tanpa apa-apa. Foto-fotonya menyebar ke seluruh dunia.",
+   "why_en": "It is one of the few abuse cases against a migrant domestic worker that ended in a long prison term and full civil damages, and it changed how Hong Kong and Indonesia talk about the risks of live-in work.",
+   "why_id": "Inilah salah satu dari sedikit perkara kekerasan terhadap pekerja rumah tangga migran yang berakhir dengan hukuman penjara panjang dan ganti rugi perdata penuh, dan mengubah cara Hong Kong dan Indonesia membicarakan risiko kerja yang tinggal di rumah majikan.",
+   "story_en": [
+    "Erwiana Sulistyaningsih, from Ngawi in East Java, went to Hong Kong as a domestic worker in 2013. Eight months later, in January 2014, her employer put her on a plane home, badly injured. Pictures of her injuries spread online and people marched in Hong Kong [1].",
+    "On 10 February 2015 the District Court convicted the employer, Law Wan-tung, on 18 charges, and later sentenced her to six years in prison [2]. Erwiana then sued for damages and won all she asked for [3]."
+   ],
+   "story_id": [
+    "Erwiana Sulistyaningsih, asal Ngawi, Jawa Timur, berangkat ke Hong Kong sebagai pekerja rumah tangga pada 2013. Delapan bulan kemudian, pada Januari 2014, majikannya memulangkannya dengan pesawat dalam keadaan luka parah. Foto luka-lukanya menyebar di internet dan warga berunjuk rasa di Hong Kong [1].",
+    "Pada 10 Februari 2015 Pengadilan Distrik menyatakan majikannya, Law Wan-tung, bersalah atas 18 dakwaan, lalu menjatuhkan hukuman enam tahun penjara [2]. Erwiana kemudian menggugat ganti rugi dan dikabulkan seluruhnya [3]."
+   ],
+   "path": [
+    {
+     "d": "2014-01",
+     "kind": "people",
+     "en": "Sent home to Indonesia, injured.",
+     "id": "Dipulangkan ke Indonesia dalam keadaan luka.",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "d": "2015-02-10",
+     "kind": "decision",
+     "en": "Employer convicted on 18 charges; six years' prison.",
+     "id": "Majikan dinyatakan bersalah atas 18 dakwaan; enam tahun penjara.",
+     "refs": [
+      2
+     ]
+    },
+    {
+     "d": "2016",
+     "kind": "appeal",
+     "en": "The employer's appeal against conviction and sentence is dismissed.",
+     "id": "Banding majikan atas putusan dan hukuman ditolak.",
+     "refs": [
+      4
+     ]
+    },
+    {
+     "d": "2017-12-21",
+     "kind": "enforced",
+     "en": "Civil court awards Erwiana HK$809,430 in damages.",
+     "id": "Pengadilan perdata mengabulkan ganti rugi HK$809.430 untuk Erwiana.",
+     "refs": [
+      3
+     ]
+    }
+   ],
+   "trivia": [
+    {
+     "en": "In 2014, months before the trial, TIME magazine named her one of the 100 most influential people in the world [1].",
+     "id": "Pada 2014, beberapa bulan sebelum sidang, majalah TIME memasukkannya ke dalam daftar 100 orang paling berpengaruh di dunia [1].",
+     "refs": [
+      1
+     ]
+    }
+   ],
+   "refs": [
+    {
+     "t": "TIME, 'Erwiana Sulistyaningsih: Hong Kong domestic helper and migrant worker'",
+     "u": "https://time.com/3702548/erwiana-sulistyaningsih-domestic-helper-hong-kong-migrant-worker",
+     "kind": "news"
+    },
+    {
+     "t": "HKSAR v. Law Wan-tung, District Court, 2015: the judgment is not on HKLII; search the Judiciary's legal reference system by party name (case number not confirmed)",
+     "u": "https://legalref.judiciary.hk/",
+     "kind": "official"
+    },
+    {
+     "t": "The Jakarta Post, 'Hong Kong woman ordered to pay abused Indonesian maid $100,000', 21 December 2017",
+     "u": "https://www.thejakartapost.com/news/2017/12/21/hong-kong-woman-ordered-to-pay-abused-indonesian-maid-100000-.html",
+     "kind": "news"
+    },
+    {
+     "t": "South China Morning Post, report on the employer's appeal and the second victim's damages",
+     "u": "https://www.scmp.com/print/news/hong-kong/law-crime/article/2134786/hong-kong-woman-jailed-torturing-domestic-helper-erwiana",
+     "kind": "news"
+    }
+   ],
+   "rate": {
+    "reach": 0,
+    "force": 0,
+    "afterlife": 1,
+    "debate": 1,
+    "attention": 1
+   },
+   "debate_en": "It is the best-known of a set of abuse prosecutions in Hong Kong, Malaysia and Singapore. Set side by side, they show very different results for similar facts, and they feed the debate on whether live-in rules and agency debts make abuse easier to hide.",
+   "debate_id": "Inilah yang paling dikenal di antara sejumlah penuntutan kekerasan di Hong Kong, Malaysia, dan Singapura. Jika disandingkan, hasilnya sangat berbeda untuk fakta yang mirip, dan perkara-perkara ini memberi bahan perdebatan apakah kewajiban tinggal di rumah majikan dan utang kepada agen membuat kekerasan lebih mudah disembunyikan.",
+   "kin": [
+    {
+     "id": "hk-kartika-2013",
+     "rel": "same"
+    },
+    {
+     "id": "my-nirmala-2008",
+     "rel": "same"
+    },
+    {
+     "id": "my-adelina-2019",
+     "rel": "contrast"
+    },
+    {
+     "id": "siliadin-2005",
+     "rel": "compare"
+    }
+   ],
+   "gaps": [
+    {
+     "en": "Was the HK$809,430 award actually paid in full?",
+     "id": "Apakah ganti rugi HK$809.430 itu benar-benar dibayar penuh?"
+    }
+   ],
+   "stars": 3
+  },
+  {
+   "id": "th-andy-hall-2016",
+   "checked": "2026-12-22",
+   "hook_en": "A researcher talked to migrant workers in a pineapple factory. The factory sued him.",
+   "hook_id": "Seorang peneliti mewawancarai pekerja migran di pabrik nanas. Pabrik itu menggugatnya.",
+   "why_en": "It shows what can happen to people who report on migrant workers' conditions: defamation suits, used against researchers, can chill the reporting that labour protection depends on.",
+   "why_id": "Perkara ini menunjukkan apa yang dapat menimpa orang yang melaporkan kondisi pekerja migran: gugatan pencemaran nama baik terhadap peneliti dapat membungkam pelaporan yang menjadi sandaran perlindungan pekerja.",
+   "story_en": [
+    "In 2012 Andy Hall, a British researcher, interviewed workers from Myanmar at Natural Fruit, a pineapple processor in southern Thailand, for a report by the Finnish watchdog Finnwatch. The report described long hours, low pay and confiscated documents [1].",
+    "The company brought criminal and civil cases against him. On 20 September 2016 the Bangkok South Criminal Court convicted him of criminal defamation and computer crimes and gave him a suspended prison term and a fine [1]."
+   ],
+   "story_id": [
+    "Pada 2012 Andy Hall, peneliti asal Inggris, mewawancarai pekerja asal Myanmar di Natural Fruit, pabrik pengolahan nanas di Thailand selatan, untuk laporan lembaga pemantau Finlandia, Finnwatch. Laporan itu menggambarkan jam kerja panjang, upah rendah, dan dokumen yang ditahan [1].",
+    "Perusahaan itu mengajukan perkara pidana dan perdata terhadapnya. Pada 20 September 2016 Pengadilan Pidana Bangkok Selatan menyatakannya bersalah atas pencemaran nama baik dan kejahatan komputer, serta menjatuhkan hukuman penjara bersyarat dan denda [1]."
+   ],
+   "path": [
+    {
+     "d": "2016-09-20",
+     "kind": "decision",
+     "en": "Convicted; suspended prison term and fine.",
+     "id": "Dinyatakan bersalah; hukuman penjara bersyarat dan denda.",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "d": "2018-03-26",
+     "kind": "decision",
+     "en": "In a separate civil case, a court orders him to pay 10 million baht in damages.",
+     "id": "Dalam perkara perdata terpisah, pengadilan menghukumnya membayar ganti rugi 10 juta baht.",
+     "refs": [
+      2
+     ]
+    },
+    {
+     "d": "2018-05-31",
+     "kind": "struck",
+     "en": "Appeal Court overturns the 2016 criminal conviction.",
+     "id": "Pengadilan Banding membatalkan putusan pidana 2016.",
+     "refs": [
+      2
+     ]
+    },
+    {
+     "d": "2020-06-30",
+     "kind": "struck",
+     "en": "Supreme Court upholds his acquittal.",
+     "id": "Mahkamah Agung menguatkan pembebasannya.",
+     "refs": [
+      2
+     ]
+    },
+    {
+     "d": "2021-05",
+     "kind": "struck",
+     "en": "The Supreme Court clears him in the last remaining case, including the 10 million baht award.",
+     "id": "Mahkamah Agung membebaskannya dalam perkara terakhir yang tersisa, termasuk ganti rugi 10 juta baht.",
+     "refs": [
+      3
+     ]
+    }
+   ],
+   "trivia": [
+    {
+     "en": "An earlier criminal case over an interview he gave to Al Jazeera was thrown out because the interview was given in Myanmar, outside Thai jurisdiction [1].",
+     "id": "Perkara pidana sebelumnya, terkait wawancaranya dengan Al Jazeera, gugur karena wawancara itu dilakukan di Myanmar, di luar yurisdiksi Thailand [1].",
+     "refs": [
+      1
+     ]
+    }
+   ],
+   "refs": [
+    {
+     "t": "Business & Human Rights Resource Centre, Q&A on the criminal and civil prosecutions, Natural Fruit v. Andy Hall",
+     "u": "https://www.business-humanrights.org/my/%E1%80%9E%E1%80%90%E1%80%84/qa-criminal-and-civil-prosecutions-natural-fruit-vs-andy-hall-2",
+     "kind": "secondary"
+    },
+    {
+     "t": "Business & Human Rights Resource Centre, case page on Natural Fruit's lawsuits against Andy Hall",
+     "u": "https://www.business-humanrights.org/zh-hans/%E6%9C%80%E6%96%B0%E6%B6%88%E6%81%AF/natural-fruit-company-lawsuits-re-defamation-suits-against-andy-hall-thailand/",
+     "kind": "secondary"
+    },
+    {
+     "t": "Business & Human Rights Resource Centre, 'Supreme Court clears Andy Hall of all charges in last remaining case brought against him by Thai pineapple company Natural Fruit'",
+     "u": "https://business-humanrights.org/en/latest-news/supreme-court-clears-andy-hall-of-all-charges-in-last-remaining-case-brought-against-him-by-thai-pineapple-company-natural-fruit",
+     "kind": "secondary"
+    }
+   ],
+   "rate": {
+    "reach": 0,
+    "force": 0,
+    "afterlife": 1,
+    "debate": 1,
+    "attention": 1
+   },
+   "debate_en": "It is a reference case in the international debate on lawsuits used to silence critics, often called SLAPPs, and on what buyers and brands owe to workers in their supply chains.",
+   "debate_id": "Inilah perkara rujukan dalam perdebatan internasional tentang gugatan yang dipakai untuk membungkam pengkritik, sering disebut SLAPP, dan tentang kewajiban pembeli dan merek terhadap pekerja dalam rantai pasok mereka.",
+   "kin": [
+    {
+     "id": "th-thammakaset-2019",
+     "rel": "same"
+    }
+   ],
+   "gaps": [
+    {
+     "en": "How exactly did the 10 million baht civil case end? Some reports say the company withdrew it in October 2020; others describe a Supreme Court ruling in 2021.",
+     "id": "Bagaimana tepatnya perkara perdata 10 juta baht itu berakhir? Sebagian laporan menyebut perusahaan mencabutnya pada Oktober 2020; laporan lain menyebut putusan Mahkamah Agung pada 2021."
+    }
+   ],
+   "stars": 3
+  },
+  {
+   "id": "do-tc-168-2013",
+   "checked": "2026-12-22",
+   "hook_en": "One woman asked for an ID card. The answer reached back to 1929.",
+   "hook_id": "Seorang perempuan meminta kartu identitas. Jawabannya menjangkau mundur hingga 1929.",
+   "why_en": "It is the starkest example in the collection of a court using migration status to take away citizenship, from the children and grandchildren of migrant farm workers. It also shows a national court openly defying an international one.",
+   "why_id": "Inilah contoh paling tajam dalam koleksi ini tentang pengadilan yang memakai status migrasi untuk mencabut kewarganegaraan, dari anak dan cucu buruh tani migran. Perkara ini juga menunjukkan pengadilan nasional yang terang-terangan menentang pengadilan internasional.",
+   "story_en": [
+    "Juliana Deguis Pierre was born in the Dominican Republic in 1984 to Haitian parents who had come to work on the sugar plantations. When she asked for her national identity card, the electoral board kept her birth certificate and refused [1].",
+    "On 23 September 2013 the Constitutional Tribunal ruled against her. It held that children of foreigners 'in transit', which it read to include migrants without papers, were never Dominican, and it applied this to everyone born since 1929. It ordered the civil registries to be audited [2]."
+   ],
+   "story_id": [
+    "Juliana Deguis Pierre lahir di Republik Dominika pada 1984 dari orang tua asal Haiti yang datang untuk bekerja di perkebunan tebu. Ketika ia meminta kartu identitas nasional, badan pemilu menahan akta kelahirannya dan menolak permintaannya [1].",
+    "Pada 23 September 2013 Mahkamah Konstitusi memutus ia kalah. Mahkamah berpendapat bahwa anak dari orang asing yang 'sedang transit', yang ditafsirkannya mencakup migran tanpa dokumen, tidak pernah menjadi warga Dominika, dan menerapkannya kepada semua orang yang lahir sejak 1929. Mahkamah memerintahkan audit atas catatan sipil [2]."
+   ],
+   "path": [
+    {
+     "d": "2013-09-23",
+     "kind": "decision",
+     "en": "Ruling issued; registries ordered audited back to 1929.",
+     "id": "Putusan dijatuhkan; catatan sipil diperintahkan diaudit hingga 1929.",
+     "refs": [
+      2
+     ]
+    },
+    {
+     "d": "2014-05",
+     "kind": "law",
+     "en": "Law 169-14 opens a partial route back to documents.",
+     "id": "Undang-Undang 169-14 membuka jalan sebagian untuk memperoleh kembali dokumen.",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "d": "2014-08-28",
+     "kind": "struck",
+     "en": "Inter-American Court: the approach breaches the American Convention.",
+     "id": "Mahkamah Inter-Amerika: pendekatan itu melanggar Konvensi Amerika.",
+     "refs": [
+      3
+     ],
+     "link": "expelled-dominicans-2014"
+    },
+    {
+     "d": "2014-11-04",
+     "kind": "resisted",
+     "en": "The Tribunal declares the country's acceptance of the Inter-American Court's jurisdiction invalid (TC/0256/14).",
+     "id": "Mahkamah Konstitusi menyatakan penerimaan yurisdiksi Mahkamah Inter-Amerika oleh negara itu tidak sah (TC/0256/14).",
+     "refs": [
+      3
+     ]
+    },
+    {
+     "d": "2015-02",
+     "kind": "unenforced",
+     "en": "When the deadline passed, only 8,755 of the roughly 110,000 people in 'Group B' (births never registered) had applied for the naturalisation route.",
+     "id": "Ketika batas waktu berakhir, hanya 8.755 dari sekitar 110.000 orang di 'Kelompok B' (kelahiran yang tidak pernah dicatat) yang mendaftar untuk jalur naturalisasi.",
+     "refs": [
+      5
+     ]
+    },
+    {
+     "d": "2021-03",
+     "kind": "people",
+     "en": "The Supreme Court rejects Juliana's appeal against the annulment of her original 1984 birth certificate.",
+     "id": "Mahkamah Agung menolak banding Juliana atas pembatalan akta kelahirannya yang asli dari 1984.",
+     "refs": [
+      4
+     ]
+    }
+   ],
+   "trivia": [
+    {
+     "en": "No official count of how many people the ruling affected has been published; estimates by rights groups and agencies differ widely [1].",
+     "id": "Belum ada angka resmi tentang berapa banyak orang yang terdampak putusan ini; perkiraan lembaga HAM dan badan internasional sangat berbeda-beda [1].",
+     "refs": [
+      1
+     ]
+    }
+   ],
+   "refs": [
+    {
+     "t": "Juliana Deguis (Wikipedia overview)",
+     "u": "https://en.wikipedia.org/wiki/Juliana_Deguis",
+     "kind": "secondary"
+    },
+    {
+     "t": "Tribunal Constitucional de la República Dominicana, Sentencia TC/0168/13 (court website; the ruling is also summarised in the Inter-American Court's judgment in Expelled Dominicans and Haitians, Series C No. 282)",
+     "u": "https://www.tribunalconstitucional.gob.do/",
+     "kind": "official"
+    },
+    {
+     "t": "Expelled Dominicans and Haitians v. Dominican Republic (entry in this collection)",
+     "u": "https://theimr.org/court-decisions/d/expelled-dominicans-2014/",
+     "kind": "imr"
+    },
+    {
+     "t": "Dominican Today / DR1, 'Supreme Court rejects appeal by Juliana Deguis Pierre', 22 March 2021",
+     "u": "https://dr1.com/news/2021/03/22/supreme-court-rejects-appeal-by-juliana-deguis-pierre",
+     "kind": "news"
+    },
+    {
+     "t": "Amnesty International, 'Without papers, I am no one': stateless people in the Dominican Republic (AMR 27/2755/2015)",
+     "u": "https://www.amnesty.org/ar/wp-content/uploads/2021/05/AMR2719882015ENGLISH.pdf",
+     "kind": "secondary"
+    }
+   ],
+   "rate": {
+    "reach": 1,
+    "force": 1,
+    "afterlife": 1,
+    "debate": 1,
+    "attention": 1
+   },
+   "debate_en": "It is the central example in the global debate on statelessness caused by migration status, and on what happens when a national court refuses a regional court's view. African bodies have faced similar questions about people whose parents or grandparents migrated.",
+   "debate_id": "Inilah contoh utama dalam perdebatan global tentang ketiadaan kewarganegaraan akibat status migrasi, dan tentang apa yang terjadi ketika pengadilan nasional menolak pandangan pengadilan kawasan. Badan-badan HAM Afrika menghadapi pertanyaan serupa tentang orang yang orang tua atau kakek-neneknya bermigrasi.",
+   "kin": [
+    {
+     "id": "yean-bosico-2005",
+     "rel": "contrast"
+    },
+    {
+     "id": "expelled-dominicans-2014",
+     "rel": "sequel"
+    },
+    {
+     "id": "acerwc-nubian-2011",
+     "rel": "same"
+    },
+    {
+     "id": "afct-anudo-2018",
+     "rel": "same"
+    }
+   ],
+   "gaps": [
+    {
+     "en": "How many people lost their documents because of the ruling, and how many have them back? No official count has been published.",
+     "id": "Berapa banyak orang yang kehilangan dokumen karena putusan ini, dan berapa yang sudah memperolehnya kembali? Belum ada angka resmi yang dipublikasikan."
+    }
+   ],
+   "stars": 5
+  },
+  {
+   "id": "pk-darshan-masih-1990",
+   "checked": "2026-12-22",
+   "hook_en": "Twenty brick-kiln workers sent a telegram to the Chief Justice.",
+   "hook_id": "Dua puluh pekerja tungku bata mengirim telegram kepada Ketua Mahkamah Agung.",
+   "why_en": "Debt bondage is how many internal and cross-border migrants are trapped at work. This case shows a court acting on a telegram, and a parliament following the court's lead with a new law.",
+   "why_id": "Jeratan utang adalah cara banyak migran, di dalam negeri maupun lintas negara, terperangkap dalam pekerjaan. Perkara ini menunjukkan pengadilan bertindak atas dasar sebuah telegram, dan parlemen mengikuti arahan pengadilan dengan undang-undang baru.",
+   "story_en": [
+    "In 1988 Darshan Masih and about twenty other brick-kiln workers, who had fled with their families, sent a telegram straight to the Chief Justice of Pakistan. They were bound to the kilns by 'peshgi', advance loans that could never be paid off [1].",
+    "The Supreme Court treated the telegram as a petition. It held that forcing people, women and children included, to work off such debts breached the Constitution, and it asked the legislature to define bonded labour and outlaw it [1]."
+   ],
+   "story_id": [
+    "Pada 1988 Darshan Masih dan sekitar dua puluh pekerja tungku bata lainnya, yang telah melarikan diri bersama keluarga mereka, mengirim telegram langsung kepada Ketua Mahkamah Agung Pakistan. Mereka terikat pada tungku bata karena 'peshgi', pinjaman di muka yang tidak pernah bisa lunas [1].",
+    "Mahkamah Agung memperlakukan telegram itu sebagai permohonan. Mahkamah berpendapat bahwa memaksa orang, termasuk perempuan dan anak, bekerja untuk melunasi utang semacam itu melanggar Konstitusi, dan meminta pembentuk undang-undang mendefinisikan kerja ijon dan melarangnya [1]."
+   ],
+   "path": [
+    {
+     "d": "1988",
+     "kind": "people",
+     "en": "Telegram to the Chief Justice.",
+     "id": "Telegram kepada Ketua Mahkamah Agung.",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "d": "1990",
+     "kind": "decision",
+     "en": "Judgment reported as PLD 1990 SC 513.",
+     "id": "Putusan dimuat sebagai PLD 1990 SC 513.",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "d": "1992-03",
+     "kind": "law",
+     "en": "Bonded Labour System (Abolition) Act: bonded debts cancelled, forcing work for a debt made a crime.",
+     "id": "Undang-Undang Penghapusan Sistem Kerja Ijon (Bonded Labour System (Abolition) Act): utang ijon dihapus, memaksa kerja karena utang dijadikan tindak pidana.",
+     "refs": [
+      2
+     ]
+    },
+    {
+     "d": "2020s",
+     "kind": "unenforced",
+     "en": "Commentators say enforcement remains weak and bonded labour persists in kilns.",
+     "id": "Para pengamat menyatakan penegakannya masih lemah dan kerja ijon masih ada di tungku bata.",
+     "refs": [
+      3
+     ]
+    }
+   ],
+   "trivia": [
+    {
+     "en": "It is one of the founding cases of public interest litigation in Pakistan, begun not by a lawyer's petition but by a telegram [1].",
+     "id": "Inilah salah satu perkara perintis gugatan kepentingan umum di Pakistan, yang dimulai bukan dengan permohonan pengacara, melainkan dengan sebuah telegram [1].",
+     "refs": [
+      1
+     ]
+    }
+   ],
+   "refs": [
+    {
+     "t": "Record of Law, 'Darshan Masih versus The State' (case summary)",
+     "u": "https://recordoflaw.in/darshan-masih-versus-the-state/",
+     "kind": "secondary"
+    },
+    {
+     "t": "Bonded Labour System (Abolition) Act, 1992 (Pakistan Code)",
+     "u": "https://pakistancode.gov.pk/english/UY2FqaJw1-apaUY2Fqa-apaUY2Fvbpw%3D-sg-jjjjjjjjjjjjj",
+     "kind": "official"
+    },
+    {
+     "t": "The News on Sunday, 'Combating bonded labour'",
+     "u": "https://www.thenews.com.pk/tns/detail/1037450-combating-bonded-labour",
+     "kind": "news"
+    }
+   ],
+   "rate": {
+    "reach": 1,
+    "force": 1,
+    "afterlife": 1,
+    "debate": 0,
+    "attention": 0
+   },
+   "debate_en": "With India's bonded-labour cases it forms a South Asian tradition in which top courts act on letters and telegrams from workers. The open question, then and now, is enforcement.",
+   "debate_id": "Bersama perkara-perkara kerja ijon di India, perkara ini membentuk tradisi Asia Selatan ketika mahkamah agung bertindak atas surat dan telegram dari pekerja. Pertanyaan yang masih terbuka, dulu dan kini, adalah penegakannya.",
+   "kin": [
+    {
+     "id": "in-bandhua-1983",
+     "rel": "same"
+    },
+    {
+     "id": "in-asiad-1982",
+     "rel": "same"
+    },
+    {
+     "id": "brasil-verde-2016",
+     "rel": "compare"
+    }
+   ],
+   "gaps": [
+    {
+     "en": "On what date was the judgment delivered? It is reported in the 1990 volume, but some accounts date it to 1989.",
+     "id": "Pada tanggal berapa putusan ini dibacakan? Putusan ini dimuat dalam jilid 1990, tetapi sebagian sumber menyebut 1989."
+    }
+   ],
+   "stars": 3
+  },
+  {
+   "id": "oc-18-2003",
+   "checked": "2026-12-22",
+   "hook_en": "Mexico asked a question about every worker without papers in the Americas.",
+   "hook_id": "Meksiko mengajukan pertanyaan tentang setiap pekerja tanpa dokumen di seluruh Amerika.",
+   "why_en": "It is the most quoted statement anywhere that a migrant who works has a worker's rights, papers or not. Courts, lawyers and IMR's own coding of 'arguments' lean on it.",
+   "why_id": "Inilah pernyataan yang paling sering dikutip di mana pun bahwa migran yang bekerja memiliki hak-hak pekerja, berdokumen atau tidak. Pengadilan, pengacara, dan pengodean 'argumen' oleh IMR sendiri bersandar padanya.",
+   "story_en": [
+    "In March 2002 the United States Supreme Court decided in Hoffman Plastic that a worker without papers, fired for joining a union, could not get back pay. Weeks later, Mexico asked the Inter-American Court whether a state may give undocumented workers fewer labour rights than others [1][2][3].",
+    "On 17 September 2003 the Court answered no. Equality and non-discrimination, it said, are peremptory norms that bind every state. Once a migrant is employed, they hold the labour rights of any worker, whatever their migration status [1]."
+   ],
+   "story_id": [
+    "Pada Maret 2002 Mahkamah Agung Amerika Serikat memutus dalam perkara Hoffman Plastic bahwa pekerja tanpa dokumen yang dipecat karena bergabung dengan serikat pekerja tidak berhak atas upah yang tertunda. Beberapa minggu kemudian, Meksiko bertanya kepada Mahkamah Inter-Amerika apakah suatu negara boleh memberi pekerja tanpa dokumen hak ketenagakerjaan yang lebih sedikit daripada pekerja lain [1][2][3].",
+    "Pada 17 September 2003 Mahkamah menjawab tidak. Menurut Mahkamah, kesetaraan dan nondiskriminasi adalah norma yang memaksa (peremptory norms) yang mengikat setiap negara. Begitu seorang migran bekerja, ia memegang hak-hak ketenagakerjaan seperti pekerja mana pun, apa pun status migrasinya [1]."
+   ],
+   "path": [
+    {
+     "d": "2002-03-27",
+     "kind": "origin",
+     "en": "US Supreme Court decides Hoffman Plastic.",
+     "id": "Mahkamah Agung AS memutus perkara Hoffman Plastic.",
+     "refs": [
+      3
+     ],
+     "link": "hoffman-2002"
+    },
+    {
+     "d": "2003-09-17",
+     "kind": "decision",
+     "en": "Advisory opinion: labour rights do not depend on migration status.",
+     "id": "Pendapat nasihat: hak ketenagakerjaan tidak bergantung pada status migrasi.",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "d": "2004",
+     "kind": "cited",
+     "en": "Scholars analyse it in the leading journals, including the American Journal of International Law and NYU's Review of Law and Social Change.",
+     "id": "Para sarjana mengkajinya di jurnal-jurnal terkemuka, termasuk American Journal of International Law dan Review of Law and Social Change dari NYU.",
+     "refs": [
+      2,
+      4
+     ]
+    },
+    {
+     "d": "2010-11-23",
+     "kind": "followed",
+     "en": "The Court builds on it in a contentious case: Vélez Loor v. Panama.",
+     "id": "Mahkamah mengembangkannya dalam perkara sengketa: Vélez Loor v. Panama.",
+     "refs": [
+      5
+     ],
+     "link": "velez-loor-2010"
+    }
+   ],
+   "trivia": [
+    {
+     "en": "An advisory opinion binds no one directly, and the United States has not ratified the American Convention. Yet this opinion is far better known than most judgments that do bind [1][4].",
+     "id": "Pendapat nasihat tidak mengikat siapa pun secara langsung, dan Amerika Serikat belum meratifikasi Konvensi Amerika. Namun pendapat ini jauh lebih dikenal daripada kebanyakan putusan yang mengikat [1][4].",
+     "refs": [
+      1,
+      4
+     ]
+    }
+   ],
+   "refs": [
+    {
+     "t": "Inter-American Court of Human Rights, Advisory Opinion OC-18/03, Juridical Condition and Rights of Undocumented Migrants (English)",
+     "u": "https://www.corteidh.or.cr/docs/opiniones/seriea_18_ing.pdf",
+     "kind": "official"
+    },
+    {
+     "t": "Beth Lyon, 'The Inter-American Court of Human Rights Defines Unauthorized Migrant Workers' Rights for the Hemisphere: A Comment on Advisory Opinion 18', NYU Review of Law & Social Change 28 (2004)",
+     "u": "https://socialchangenyu.com/wp-content/uploads/2017/12/BETH-LYON_RLSC_28.34.pdf",
+     "kind": "scholarly"
+    },
+    {
+     "t": "Hoffman Plastic Compounds, Inc. v. NLRB (entry in this collection)",
+     "u": "https://theimr.org/court-decisions/d/hoffman-2002/",
+     "kind": "imr"
+    },
+    {
+     "t": "Case note, 'Legal Status and Rights of Undocumented Workers. Advisory Opinion OC-18/03', American Journal of International Law (Cambridge Core)",
+     "u": "https://www.cambridge.org/core/journals/american-journal-of-international-law/article/legal-status-and-rights-of-undocumented-workers-advisory-opinion-oc1803/AFFE08D80B8C5346864C66153389F172",
+     "kind": "scholarly"
+    },
+    {
+     "t": "Vélez Loor v. Panama (entry in this collection)",
+     "u": "https://theimr.org/court-decisions/d/velez-loor-2010/",
+     "kind": "imr"
+    }
+   ],
+   "rate": {
+    "reach": 1,
+    "force": 1,
+    "afterlife": 1,
+    "debate": 1,
+    "attention": 1
+   },
+   "debate_en": "It is the counterpoint to Hoffman Plastic in almost every comparison of undocumented workers' rights. It also sits alongside the ILO Committee on Freedom of Association and the courts of Korea and Japan, which reached similar status-blind answers on unions and injury compensation.",
+   "debate_id": "Inilah tandingan Hoffman Plastic dalam hampir setiap perbandingan hak pekerja tanpa dokumen. Pendapat ini juga sejalan dengan Komite Kebebasan Berserikat ILO dan pengadilan Korea dan Jepang, yang sampai pada jawaban serupa tanpa memandang status untuk serikat pekerja dan ganti rugi kecelakaan.",
+   "kin": [
+    {
+     "id": "hoffman-2002",
+     "rel": "contrast"
+    },
+    {
+     "id": "ilo-cfa-2121",
+     "rel": "same"
+    },
+    {
+     "id": "kr-mtu-2015",
+     "rel": "same"
+    },
+    {
+     "id": "jp-lost-earnings-1997",
+     "rel": "same"
+    },
+    {
+     "id": "velez-loor-2010",
+     "rel": "builds"
+    }
+   ],
+   "gaps": [
+    {
+     "en": "Has a court in Asia, Africa or the Middle East relied on this opinion? We have not yet found one.",
+     "id": "Apakah ada pengadilan di Asia, Afrika, atau Timur Tengah yang bersandar pada pendapat ini? Kami belum menemukannya."
+    }
+   ],
+   "stars": 5
+  },
+  {
+   "id": "il-adam-2013",
+   "checked": "2026-12-22",
+   "hook_en": "Three times the court struck the law down. Three times the Knesset wrote a new one.",
+   "hook_id": "Tiga kali pengadilan membatalkan undang-undang itu. Tiga kali Knesset menulis yang baru.",
+   "why_en": "It is a textbook case of a long dialogue, or tug-of-war, between a court and a legislature over detaining people who crossed a border to find safety and work.",
+   "why_id": "Inilah contoh klasik dialog panjang, atau tarik-menarik, antara pengadilan dan pembentuk undang-undang mengenai penahanan orang yang menyeberangi perbatasan untuk mencari keselamatan dan pekerjaan.",
+   "story_en": [
+    "Between 2006 and 2012 tens of thousands of people from Eritrea and Sudan crossed from Egypt into Israel. In 2012 the Knesset allowed them to be held for up to three years [1].",
+    "On 16 September 2013 a panel of nine justices struck that down as a disproportionate violation of liberty [1]. What followed was a long back-and-forth: a new law and a desert 'open' facility called Holot, another ruling, another law, another ruling [2][3][4]."
+   ],
+   "story_id": [
+    "Antara 2006 dan 2012 puluhan ribu orang dari Eritrea dan Sudan menyeberang dari Mesir ke Israel. Pada 2012 Knesset mengizinkan mereka ditahan hingga tiga tahun [1].",
+    "Pada 16 September 2013 majelis sembilan hakim membatalkannya karena merupakan pelanggaran kebebasan yang tidak proporsional [1]. Yang menyusul adalah tarik-ulur panjang: undang-undang baru dan fasilitas 'terbuka' di gurun bernama Holot, putusan lain, undang-undang lain, putusan lain lagi [2][3][4]."
+   ],
+   "path": [
+    {
+     "d": "2013-09-16",
+     "kind": "decision",
+     "en": "Three-year detention struck down.",
+     "id": "Penahanan tiga tahun dibatalkan.",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "d": "2013-12",
+     "kind": "law",
+     "en": "New law: one year in closed detention, then the Holot facility in the Negev.",
+     "id": "Undang-undang baru: satu tahun penahanan tertutup, lalu fasilitas Holot di Negev.",
+     "refs": [
+      2
+     ]
+    },
+    {
+     "d": "2014-09-22",
+     "kind": "struck",
+     "en": "Eitan case: the court strikes the new law down and orders Holot closed within 90 days.",
+     "id": "Perkara Eitan: pengadilan membatalkan undang-undang baru dan memerintahkan Holot ditutup dalam 90 hari.",
+     "refs": [
+      2
+     ],
+     "link": "il-eitan-2014"
+    },
+    {
+     "d": "2014-12",
+     "kind": "law",
+     "en": "The Knesset passes a third version: up to 20 months at Holot.",
+     "id": "Knesset mengesahkan versi ketiga: hingga 20 bulan di Holot.",
+     "refs": [
+      3
+     ]
+    },
+    {
+     "d": "2015-08",
+     "kind": "struck",
+     "en": "Desta case: 20 months is disproportionate; the limit becomes 12 months.",
+     "id": "Perkara Desta: 20 bulan tidak proporsional; batasnya menjadi 12 bulan.",
+     "refs": [
+      3
+     ],
+     "link": "il-desta-2015"
+    },
+    {
+     "d": "2018-03-14",
+     "kind": "people",
+     "en": "Holot closes.",
+     "id": "Holot ditutup.",
+     "refs": [
+      4
+     ]
+    }
+   ],
+   "trivia": [
+    {
+     "en": "Holot was called an 'open' facility, but residents had to report there and sleep there, far out in the Negev desert, near the Egyptian border [4].",
+     "id": "Holot disebut fasilitas 'terbuka', tetapi penghuninya wajib melapor dan bermalam di sana, jauh di gurun Negev, dekat perbatasan Mesir [4].",
+     "refs": [
+      4
+     ]
+    }
+   ],
+   "refs": [
+    {
+     "t": "HCJ 7146/12 Adam v. Knesset, judgment of 16 September 2013 (Supreme Court of Israel, Hebrew)",
+     "u": "https://supremedecisions.court.gov.il/Home/Download?path=HebrewVerdicts/12/460/071/b24&fileName=12071460.B24&type=2",
+     "kind": "official"
+    },
+    {
+     "t": "JTA, 'Detention facility for African migrants ordered shut', September 2014",
+     "u": "https://jta.org/?p=911622",
+     "kind": "news"
+    },
+    {
+     "t": "The Forward, 'Israel's Supreme Court limits illegal migrants' detention to 12 months', August 2015",
+     "u": "https://forward.com/news/breaking-news/318956/israels-supreme-court-limits-illegal-migrants-detention-to-12-months",
+     "kind": "news"
+    },
+    {
+     "t": "+972 Magazine, 'In lead-up to mass deportation, Israel closes Holot detention facility', March 2018",
+     "u": "https://www.972mag.com/israel-closes-holot-the-desert-detention-facility-for-african-asylum-seekers/",
+     "kind": "news"
+    }
+   ],
+   "rate": {
+    "reach": 1,
+    "force": 1,
+    "afterlife": 1,
+    "debate": 1,
+    "attention": 0
+   },
+   "debate_en": "It is a leading example of courts limiting immigration detention. Courts in Korea and Taiwan later also demanded time limits and judicial review, so the debate is now about how long is too long, and who decides.",
+   "debate_id": "Inilah contoh utama pengadilan membatasi penahanan imigrasi. Pengadilan di Korea dan Taiwan kemudian juga menuntut batas waktu dan pengujian oleh hakim, sehingga perdebatannya kini adalah berapa lama yang terlalu lama, dan siapa yang memutuskan.",
+   "kin": [
+    {
+     "id": "il-eitan-2014",
+     "rel": "sequel"
+    },
+    {
+     "id": "il-desta-2015",
+     "rel": "sequel"
+    },
+    {
+     "id": "kr-detention-2023",
+     "rel": "same"
+    },
+    {
+     "id": "tw-jy-708-2013",
+     "rel": "same"
+    }
+   ],
+   "gaps": [
+    {
+     "en": "Where did the people held at Holot go after it closed in 2018?",
+     "id": "Ke mana orang-orang yang ditahan di Holot pergi setelah fasilitas itu ditutup pada 2018?"
+    }
+   ],
+   "stars": 4
+  },
+  {
+   "id": "afct-anudo-2018",
+   "checked": "2026-12-22",
+   "hook_en": "A man told he was not Tanzanian, pushed into Kenya, and left in no-man's land.",
+   "hook_id": "Seorang pria diberi tahu bahwa ia bukan warga Tanzania, didorong ke Kenya, dan terlantar di wilayah tak bertuan.",
+   "why_en": "Losing one's nationality is the end point of many migration stories. This is a leading African judgment on arbitrary deprivation of nationality, and its aftermath shows how states can push back against a regional court.",
+   "why_id": "Kehilangan kewarganegaraan adalah titik akhir banyak kisah migrasi. Inilah putusan Afrika terkemuka tentang pencabutan kewarganegaraan secara sewenang-wenang, dan kelanjutannya menunjukkan bagaimana negara dapat melawan pengadilan kawasan.",
+   "story_en": [
+    "Anudo Ochieng Anudo was born in Tanzania in 1979. In 2012 the authorities took his passport, said he was not a Tanzanian, and in 2014 expelled him to Kenya. Kenya did not accept him either, and he ended up living in the border zone between the two countries [1].",
+    "On 22 March 2018 the African Court found the deprivation of nationality arbitrary. Because Tanzania was questioning documents it had itself issued, the burden of proof was on Tanzania. The Court ordered Tanzania to change its law so that people can challenge such decisions before a judge [1]."
+   ],
+   "story_id": [
+    "Anudo Ochieng Anudo lahir di Tanzania pada 1979. Pada 2012 pihak berwenang menyita paspornya, menyatakan ia bukan warga Tanzania, dan pada 2014 mengusirnya ke Kenya. Kenya juga tidak menerimanya, dan ia akhirnya tinggal di zona perbatasan antara kedua negara [1].",
+    "Pada 22 Maret 2018 Mahkamah Afrika menyatakan pencabutan kewarganegaraan itu sewenang-wenang. Karena Tanzania mempersoalkan dokumen yang diterbitkannya sendiri, beban pembuktian ada pada Tanzania. Mahkamah memerintahkan Tanzania mengubah undang-undangnya agar orang dapat menggugat keputusan semacam itu di hadapan hakim [1]."
+   ],
+   "path": [
+    {
+     "d": "2014",
+     "kind": "people",
+     "en": "Expelled to Kenya; stranded at the border.",
+     "id": "Diusir ke Kenya; terlantar di perbatasan.",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "d": "2018-03-22",
+     "kind": "decision",
+     "en": "African Court: arbitrary deprivation of nationality and expulsion.",
+     "id": "Mahkamah Afrika: pencabutan kewarganegaraan dan pengusiran yang sewenang-wenang.",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "d": "2018-04",
+     "kind": "people",
+     "en": "His lawyers say the ruling means he can come back from the border zone; whether Tanzania has carried it out is not yet reported.",
+     "id": "Para pengacaranya menyatakan putusan ini berarti ia dapat kembali dari zona perbatasan; apakah Tanzania telah menjalankannya belum dilaporkan.",
+     "refs": [
+      4
+     ]
+    },
+    {
+     "d": "2019",
+     "kind": "cited",
+     "en": "Reported in the International Law Reports, the standard collection of international judgments.",
+     "id": "Dimuat dalam International Law Reports, kumpulan baku putusan internasional.",
+     "refs": [
+      3
+     ]
+    },
+    {
+     "d": "2019-11",
+     "kind": "resisted",
+     "en": "Tanzania withdraws its declaration letting individuals and NGOs bring cases to the Court.",
+     "id": "Tanzania mencabut deklarasinya yang mengizinkan individu dan LSM mengajukan perkara ke Mahkamah.",
+     "refs": [
+      2
+     ]
+    }
+   ],
+   "trivia": [
+    {
+     "en": "Tanzania hosts the African Court itself, in Arusha, yet became the second state, after Rwanda, to withdraw individual access to it [2].",
+     "id": "Tanzania adalah tuan rumah Mahkamah Afrika itu sendiri, di Arusha, tetapi menjadi negara kedua, setelah Rwanda, yang mencabut akses individu ke mahkamah tersebut [2].",
+     "refs": [
+      2
+     ]
+    }
+   ],
+   "refs": [
+    {
+     "t": "Anudo v. United Republic of Tanzania (Application No. 012/2015) [2018] AfCHPR 5 (AfricanLII)",
+     "u": "https://africanlii.org/akn/aa-au/judgment/afchpr/2018/5/eng@2018-03-22",
+     "kind": "official"
+    },
+    {
+     "t": "Centre for Human Rights, University of Pretoria, press statement on Tanzania's withdrawal, 5 December 2019",
+     "u": "https://www.chr.up.ac.za/images/centrenews/2019/files/Centre%20for%20Human%20Rights%20expresses%20concern%20about%20Tanzanias%20withdrawal%20of%20access%20to%20the%20African%20Court%20by%20individuals%20and%20NGOs.pdf",
+     "kind": "scholarly"
+    },
+    {
+     "t": "Anudo v. United Republic of Tanzania, International Law Reports (Cambridge Core)",
+     "u": "https://cambridge.org/core/journals/international-law-reports/article/anudo-v-united-republic-of-tanzania/87E81CB5152519FAAF023D64A99A4518",
+     "kind": "scholarly"
+    },
+    {
+     "t": "Asylum Access, 'A man unlawfully deported can return from no man's land on border with Kenya; Tanzania must improve immigration laws', 2018",
+     "u": "https://asylumaccess.org/?p=5160",
+     "kind": "secondary"
+    }
+   ],
+   "rate": {
+    "reach": 0,
+    "force": 1,
+    "afterlife": 1,
+    "debate": 1,
+    "attention": 0
+   },
+   "debate_en": "It is part of the African human rights system's growing body of law on nationality and expulsion, and it is read together with the Americas' cases in the global campaign against statelessness.",
+   "debate_id": "Perkara ini bagian dari kumpulan hukum sistem HAM Afrika yang terus berkembang tentang kewarganegaraan dan pengusiran, dan dibaca bersama perkara-perkara di Amerika dalam kampanye global melawan ketiadaan kewarganegaraan.",
+   "kin": [
+    {
+     "id": "acerwc-nubian-2011",
+     "rel": "same"
+    },
+    {
+     "id": "achpr-good-2010",
+     "rel": "same"
+    },
+    {
+     "id": "achpr-amnesty-zambia-1999",
+     "rel": "same"
+    },
+    {
+     "id": "do-tc-168-2013",
+     "rel": "compare"
+    }
+   ],
+   "gaps": [
+    {
+     "en": "Has Tanzania restored Anudo's nationality and changed its law, as the Court ordered?",
+     "id": "Apakah Tanzania telah memulihkan kewarganegaraan Anudo dan mengubah undang-undangnya, sebagaimana diperintahkan Mahkamah?"
+    }
+   ],
+   "stars": 3
+  },
+  {
+   "id": "jp-mclean-1978",
+   "checked": "2026-12-22",
+   "hook_en": "An English teacher joined anti-war marches. Japan would not renew his visa.",
+   "hook_id": "Seorang guru bahasa Inggris ikut demonstrasi antiperang. Jepang menolak memperpanjang visanya.",
+   "why_en": "It is still the starting point for every question about foreigners' rights in Japan, including the technical interns and specified skilled workers who now make up much of Japan's migrant workforce.",
+   "why_id": "Perkara ini masih menjadi titik awal setiap pertanyaan tentang hak orang asing di Jepang, termasuk peserta magang teknis dan pekerja berketerampilan khusus yang kini menjadi bagian besar tenaga kerja migran Jepang.",
+   "story_en": [
+    "Ronald Alan McLean, an American, came to Japan in 1969 to teach English and soon joined protests against the Vietnam War. When he applied to extend his stay, the Ministry of Justice refused, pointing to a job change it had not approved and to his political activities [1].",
+    "The Tokyo District Court sided with him. The High Court reversed. On 4 October 1978 the Grand Bench of the Supreme Court ruled against him: constitutional rights do reach foreigners, it said, but only 'within the framework of the system of residence', and the Minister has wide discretion over renewals [1][2]."
+   ],
+   "story_id": [
+    "Ronald Alan McLean, warga Amerika, datang ke Jepang pada 1969 untuk mengajar bahasa Inggris dan segera ikut berunjuk rasa menentang Perang Vietnam. Ketika ia mengajukan perpanjangan izin tinggal, Kementerian Kehakiman menolak, dengan alasan perpindahan kerja yang tidak disetujui dan kegiatan politiknya [1].",
+    "Pengadilan Distrik Tokyo memenangkannya. Pengadilan Tinggi membatalkannya. Pada 4 Oktober 1978 Majelis Besar Mahkamah Agung memutus ia kalah: hak konstitusional memang berlaku bagi orang asing, kata Mahkamah, tetapi hanya 'dalam kerangka sistem izin tinggal', dan Menteri memiliki keleluasaan luas atas perpanjangan [1][2]."
+   ],
+   "path": [
+    {
+     "d": "1973",
+     "kind": "decision",
+     "en": "Tokyo District Court rules for McLean.",
+     "id": "Pengadilan Distrik Tokyo memenangkan McLean.",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "d": "1975",
+     "kind": "appeal",
+     "en": "Tokyo High Court reverses.",
+     "id": "Pengadilan Tinggi Tokyo membatalkannya.",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "d": "1978-10-04",
+     "kind": "decision",
+     "en": "Supreme Court Grand Bench: rights 'within the framework of the residence system'.",
+     "id": "Majelis Besar Mahkamah Agung: hak 'dalam kerangka sistem izin tinggal'.",
+     "refs": [
+      2
+     ]
+    },
+    {
+     "d": "2014-07-18",
+     "kind": "followed",
+     "en": "The same reasoning runs through later rulings on foreigners' entitlements, such as public assistance for permanent residents.",
+     "id": "Penalaran yang sama mengalir dalam putusan-putusan kemudian tentang hak orang asing, seperti bantuan sosial bagi penduduk tetap.",
+     "refs": [
+      3
+     ],
+     "link": "jp-welfare-2014"
+    }
+   ],
+   "trivia": [
+    {
+     "en": "After about eight years in Japan, McLean left for Hawaii to study classical Japanese music [1].",
+     "id": "Setelah sekitar delapan tahun di Jepang, McLean pindah ke Hawaii untuk mempelajari musik klasik Jepang [1].",
+     "refs": [
+      1
+     ]
+    }
+   ],
+   "refs": [
+    {
+     "t": "Yosha Bunko, 'McLean v. Ministry of Justice (1978)', translation and commentary",
+     "u": "https://www.yoshabunko.com/yoshabunko/citizenship/McLean_v_MOJ_1978.html",
+     "kind": "secondary"
+    },
+    {
+     "t": "Supreme Court of Japan, judgments in English (search 'McLean' or 1975 (Gyo-Tsu) No. 120)",
+     "u": "https://www.courts.go.jp/app/hanrei_en/search",
+     "kind": "official"
+    },
+    {
+     "t": "Permanent residents and public assistance (entry in this collection)",
+     "u": "https://theimr.org/court-decisions/d/jp-welfare-2014/",
+     "kind": "imr"
+    }
+   ],
+   "rate": {
+    "reach": 1,
+    "force": 1,
+    "afterlife": 1,
+    "debate": 1,
+    "attention": 0
+   },
+   "debate_en": "Its formula, rights 'within the framework of the residence system', is the classic statement of a view shared well beyond Japan: that a state's control of entry and stay can limit the rights a foreigner holds. It is the opposite pole from OC-18's status-blind approach.",
+   "debate_id": "Rumusannya, hak 'dalam kerangka sistem izin tinggal', adalah pernyataan klasik pandangan yang dianut jauh di luar Jepang: bahwa kendali negara atas masuk dan tinggal dapat membatasi hak yang dimiliki orang asing. Inilah kutub yang berlawanan dengan pendekatan OC-18 yang tidak memandang status.",
+   "kin": [
+    {
+     "id": "jp-welfare-2014",
+     "rel": "builds"
+    },
+    {
+     "id": "jp-suffrage-1995",
+     "rel": "builds"
+    },
+    {
+     "id": "jp-chong-2005",
+     "rel": "builds"
+    },
+    {
+     "id": "vallejos-2013",
+     "rel": "same"
+    },
+    {
+     "id": "oc-18-2003",
+     "rel": "contrast"
+    }
+   ],
+   "gaps": [
+    {
+     "en": "Is the Supreme Court's own English translation of the judgment online? We could not find a stable link.",
+     "id": "Apakah terjemahan bahasa Inggris resmi dari Mahkamah Agung untuk putusan ini tersedia daring? Kami belum menemukan tautan yang tetap."
+    }
+   ],
+   "stars": 4
+  },
+  {
+   "id": "in-asiad-1982",
+   "checked": "2026-12-22",
+   "hook_en": "Stadiums for the Asian Games, built by workers paid less than the legal minimum.",
+   "hook_id": "Stadion untuk Asian Games, dibangun oleh pekerja yang diupah di bawah upah minimum.",
+   "why_en": "The workers were internal migrants, brought to Delhi from other states through contractors. The judgment's idea, that paying below the minimum wage is forced labour, is one of the most borrowed ideas in migrant labour law.",
+   "why_id": "Para pekerja adalah migran dalam negeri, dibawa ke Delhi dari negara bagian lain melalui kontraktor. Gagasan putusan ini, bahwa membayar di bawah upah minimum adalah kerja paksa, termasuk gagasan yang paling banyak dipinjam dalam hukum perburuhan migran.",
+   "story_en": [
+    "Delhi hosted the Asian Games in 1982. Thousands of workers built the stadiums, flyovers and hotels, recruited from other states by contractors. The People's Union for Democratic Rights sent three social scientists to look, and then wrote to the Supreme Court about what they found: wages below the minimum, children at work, no basic facilities [1][2].",
+    "On 18 September 1982 the Court, in a judgment by Justice P. N. Bhagwati, held that labour for less than the minimum wage is 'forced labour' under Article 23 of the Constitution, and that the state must make contractors obey labour law [1]."
+   ],
+   "story_id": [
+    "Delhi menjadi tuan rumah Asian Games pada 1982. Ribuan pekerja membangun stadion, jalan layang, dan hotel, direkrut dari negara bagian lain oleh kontraktor. Persatuan Rakyat untuk Hak-Hak Demokratis (People's Union for Democratic Rights) mengirim tiga ilmuwan sosial untuk meninjau, lalu menyurati Mahkamah Agung tentang temuan mereka: upah di bawah minimum, anak-anak bekerja, tanpa fasilitas dasar [1][2].",
+    "Pada 18 September 1982 Mahkamah, dalam putusan yang ditulis Hakim P. N. Bhagwati, berpendapat bahwa kerja dengan upah di bawah minimum adalah 'kerja paksa' menurut Pasal 23 Konstitusi, dan negara wajib memaksa kontraktor menaati hukum ketenagakerjaan [1]."
+   ],
+   "path": [
+    {
+     "d": "1982-09-18",
+     "kind": "decision",
+     "en": "Below-minimum pay is forced labour; the state must enforce labour law against contractors.",
+     "id": "Upah di bawah minimum adalah kerja paksa; negara wajib menegakkan hukum ketenagakerjaan terhadap kontraktor.",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "d": "1983",
+     "kind": "followed",
+     "en": "It becomes a founding case of India's public interest litigation, where a letter can start a case.",
+     "id": "Perkara ini menjadi salah satu perkara perintis gugatan kepentingan umum di India, ketika sepucuk surat dapat memulai perkara.",
+     "refs": [
+      2
+     ]
+    },
+    {
+     "d": "1983-12-16",
+     "kind": "followed",
+     "en": "The Court builds on it to free bonded quarry workers in Bandhua Mukti Morcha.",
+     "id": "Mahkamah mengembangkannya untuk membebaskan pekerja tambang batu yang terjerat ijon dalam perkara Bandhua Mukti Morcha.",
+     "refs": [
+      3
+     ],
+     "link": "in-bandhua-1983"
+    }
+   ],
+   "trivia": [
+    {
+     "en": "The Court also held that these rights bind private employers and contractors, not only the state [1].",
+     "id": "Mahkamah juga berpendapat bahwa hak-hak ini mengikat pemberi kerja dan kontraktor swasta, bukan hanya negara [1].",
+     "refs": [
+      1
+     ]
+    }
+   ],
+   "refs": [
+    {
+     "t": "People's Union for Democratic Rights v. Union of India, AIR 1982 SC 1473 (Indian Kanoon)",
+     "u": "https://indiankanoon.org/doc/496663/",
+     "kind": "official"
+    },
+    {
+     "t": "Legal Vidhiya, case summary of PUDR v. Union of India",
+     "u": "https://legalvidhiya.com/peoples-union-for-democratic-rights-and-ors-v-union-of-india-air-1982-sc-1473/?amp=1",
+     "kind": "secondary"
+    },
+    {
+     "t": "Bandhua Mukti Morcha v. Union of India (entry in this collection)",
+     "u": "https://theimr.org/court-decisions/d/in-bandhua-1983/",
+     "kind": "imr"
+    }
+   ],
+   "rate": {
+    "reach": 1,
+    "force": 1,
+    "afterlife": 1,
+    "debate": 1,
+    "attention": 0
+   },
+   "debate_en": "Its reading of forced labour, which includes work for less than the legal wage, is wider than the ILO's classic definition. It is cited in debates on whether economic pressure alone can make labour 'forced', and it began a line of Indian cases that ends, for now, with the Court's orders for migrant workers during the 2020 lockdown.",
+   "debate_id": "Tafsirnya tentang kerja paksa, yang mencakup kerja dengan upah di bawah ketentuan, lebih luas daripada definisi klasik ILO. Perkara ini dikutip dalam perdebatan apakah tekanan ekonomi saja dapat membuat kerja menjadi 'paksa', dan memulai rangkaian perkara India yang, untuk sementara, berakhir dengan perintah Mahkamah bagi pekerja migran selama karantina wilayah 2020.",
+   "kin": [
+    {
+     "id": "in-bandhua-1983",
+     "rel": "builds"
+    },
+    {
+     "id": "in-salal-1983",
+     "rel": "builds"
+    },
+    {
+     "id": "in-migrants-2021",
+     "rel": "builds"
+    },
+    {
+     "id": "pk-darshan-masih-1990",
+     "rel": "same"
+    },
+    {
+     "id": "brasil-verde-2016",
+     "rel": "same"
+    }
+   ],
+   "gaps": [
+    {
+     "en": "Did the Asiad workers receive the wages owed to them after the judgment?",
+     "id": "Apakah para pekerja Asiad menerima upah yang menjadi hak mereka setelah putusan?"
+    }
+   ],
+   "stars": 4
+  },
+  {
+   "id": "yean-bosico-2005",
+   "checked": "2026-12-22",
+   "hook_en": "Two girls, born in the country, refused birth certificates because of where their parents came from.",
+   "hook_id": "Dua anak perempuan, lahir di negara itu, ditolak akta kelahirannya karena asal orang tua mereka.",
+   "why_en": "It settles that a parent's migration status cannot be passed on to a child born in the country, a rule that matters to every family of migrant workers. Eight years later a national court went the other way.",
+   "why_id": "Perkara ini menegaskan bahwa status migrasi orang tua tidak dapat diturunkan kepada anak yang lahir di negara itu, aturan yang penting bagi setiap keluarga pekerja migran. Delapan tahun kemudian pengadilan nasional memutus sebaliknya.",
+   "story_en": [
+    "Dilcia Yean and Violeta Bosico were born in the Dominican Republic to mothers of Dominican nationality and fathers of Haitian origin. In 1997 the civil registry refused to register their births late, asking for papers families like theirs could not get [1].",
+    "Without a birth certificate Violeta could not stay in the regular day school and had to study at night. On 8 September 2005 the Inter-American Court held that the refusal was discriminatory, left the girls stateless, and that the migration status of a parent cannot be passed on to the child [1]."
+   ],
+   "story_id": [
+    "Dilcia Yean dan Violeta Bosico lahir di Republik Dominika dari ibu berkewarganegaraan Dominika dan ayah keturunan Haiti. Pada 1997 kantor catatan sipil menolak mendaftarkan kelahiran mereka secara terlambat, dengan meminta dokumen yang tidak dapat diperoleh keluarga seperti mereka [1].",
+    "Tanpa akta kelahiran, Violeta tidak dapat tetap bersekolah di sekolah siang biasa dan harus belajar di malam hari. Pada 8 September 2005 Mahkamah Inter-Amerika berpendapat bahwa penolakan itu diskriminatif, membuat kedua anak itu tanpa kewarganegaraan, dan bahwa status migrasi orang tua tidak dapat diturunkan kepada anaknya [1]."
+   ],
+   "path": [
+    {
+     "d": "2005-09-08",
+     "kind": "decision",
+     "en": "Inter-American Court: discrimination and statelessness.",
+     "id": "Mahkamah Inter-Amerika: diskriminasi dan tanpa kewarganegaraan.",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "d": "2013-09-23",
+     "kind": "resisted",
+     "en": "The Dominican Constitutional Tribunal rules the other way for a much wider group (TC/0168/13).",
+     "id": "Mahkamah Konstitusi Dominika memutus sebaliknya untuk kelompok yang jauh lebih luas (TC/0168/13).",
+     "refs": [
+      2
+     ],
+     "link": "do-tc-168-2013"
+    },
+    {
+     "d": "2014-08-28",
+     "kind": "followed",
+     "en": "The Inter-American Court repeats the rule in Expelled Dominicans and Haitians.",
+     "id": "Mahkamah Inter-Amerika menegaskan kembali aturan itu dalam perkara Expelled Dominicans and Haitians.",
+     "refs": [
+      3
+     ],
+     "link": "expelled-dominicans-2014"
+    }
+   ],
+   "trivia": [
+    {
+     "en": "Dilcia was ten months old when her mother first asked to register her birth; the case took eight years to reach judgment [1].",
+     "id": "Dilcia berusia sepuluh bulan ketika ibunya pertama kali meminta pendaftaran kelahirannya; perkara ini butuh delapan tahun hingga putusan [1].",
+     "refs": [
+      1
+     ]
+    }
+   ],
+   "refs": [
+    {
+     "t": "Case of the Girls Yean and Bosico v. Dominican Republic, Series C No. 130, 8 September 2005 (English)",
+     "u": "https://www.corteidh.or.cr/docs/casos/articulos/seriec_130_ing.pdf",
+     "kind": "official"
+    },
+    {
+     "t": "Sentencia TC/0168/13 (entry in this collection)",
+     "u": "https://theimr.org/court-decisions/d/do-tc-168-2013/",
+     "kind": "imr"
+    },
+    {
+     "t": "Expelled Dominicans and Haitians v. Dominican Republic (entry in this collection)",
+     "u": "https://theimr.org/court-decisions/d/expelled-dominicans-2014/",
+     "kind": "imr"
+    }
+   ],
+   "rate": {
+    "reach": 1,
+    "force": 1,
+    "afterlife": 1,
+    "debate": 1,
+    "attention": 0
+   },
+   "debate_en": "It is the leading regional ruling that a child's nationality cannot depend on a parent's migration status. It is read with Japan's 2008 nationality ruling and the African children's committee decision on Nubian children in Kenya.",
+   "debate_id": "Inilah putusan kawasan utama bahwa kewarganegaraan anak tidak boleh bergantung pada status migrasi orang tuanya. Putusan ini dibaca bersama putusan kewarganegaraan Jepang 2008 dan keputusan komite anak Afrika tentang anak-anak Nubia di Kenya.",
+   "kin": [
+    {
+     "id": "do-tc-168-2013",
+     "rel": "contrast"
+    },
+    {
+     "id": "expelled-dominicans-2014",
+     "rel": "sequel"
+    },
+    {
+     "id": "jp-nationality-2008",
+     "rel": "same"
+    },
+    {
+     "id": "acerwc-nubian-2011",
+     "rel": "same"
+    }
+   ],
+   "gaps": [
+    {
+     "en": "Did the Dominican Republic pay the compensation and give the two girls their documents?",
+     "id": "Apakah Republik Dominika membayar ganti rugi dan memberikan dokumen kepada kedua anak itu?"
+    }
+   ],
+   "stars": 4
+  },
+  {
+   "id": "kav-laoved-2006",
+   "checked": "2026-12-22",
+   "hook_en": "A visa that tied a worker to one boss, and a court that untied it.",
+   "hook_id": "Visa yang mengikat pekerja pada satu majikan, dan pengadilan yang melepaskan ikatan itu.",
+   "why_en": "It is one of the very few top-court rulings anywhere that struck down the 'binding' of migrant workers to a single employer, the feature at the heart of kafala and of many guest-worker schemes in Asia.",
+   "why_id": "Inilah salah satu dari sedikit putusan pengadilan tertinggi di dunia yang membatalkan 'pengikatan' pekerja migran pada satu majikan, ciri yang menjadi inti sistem kafala dan banyak skema pekerja tamu di Asia.",
+   "story_en": [
+    "In Israel in the early 2000s, a foreign worker's permit to stay named one employer. Leave that employer, for any reason, and the worker lost the right to be in the country. Kav LaOved, a workers' hotline, took the policy to the High Court of Justice in 2002 [1][2].",
+    "On 30 March 2006 a panel of President Barak, Vice-President Emeritus Cheshin and Justice Levy granted the petition. Justice Levy, writing the main opinion, held that the arrangement violated the workers' dignity and liberty under the Basic Law, and that it failed the test of proportionality: there was no rational link between binding workers and the state's stated aim of keeping track of them, and gentler means existed [1][2].",
+    "The state was told to design a new system that did not bind workers to a single employer [3]. The ruling did not end the story. A year later a majority of the same court let a different scheme for Turkish construction workers stand, over Justice Levy's dissent, and a 2020 report found the government relying more on contractor arrangements in which workers still cannot change employer [4]."
+   ],
+   "story_id": [
+    "Di Israel pada awal 2000-an, izin tinggal pekerja asing mencantumkan satu majikan. Jika pekerja meninggalkan majikan itu, apa pun alasannya, ia kehilangan hak untuk berada di negara itu. Kav LaOved, sebuah layanan pengaduan pekerja, membawa kebijakan itu ke Mahkamah Agung yang bersidang sebagai Pengadilan Tinggi Keadilan (High Court of Justice) pada 2002 [1][2].",
+    "Pada 30 Maret 2006 majelis yang terdiri atas Ketua Barak, mantan Wakil Ketua (Vice-President Emeritus) Cheshin, dan Hakim Levy mengabulkan permohonan. Hakim Levy, yang menulis pendapat utama, berpendapat bahwa pengaturan itu melanggar martabat dan kebebasan pekerja menurut Undang-Undang Dasar (Basic Law), dan tidak lolos uji proporsionalitas: tidak ada kaitan rasional antara mengikat pekerja dan tujuan negara untuk mengawasi mereka, dan tersedia cara yang lebih ringan [1][2].",
+    "Negara diperintahkan merancang sistem baru yang tidak mengikat pekerja pada satu majikan [3]. Putusan ini tidak mengakhiri cerita. Setahun kemudian, mayoritas hakim di pengadilan yang sama membiarkan skema lain untuk pekerja konstruksi asal Turki tetap berlaku, dengan Hakim Levy berbeda pendapat, dan sebuah laporan tahun 2020 menemukan bahwa pemerintah makin mengandalkan pengaturan melalui kontraktor yang pekerjanya tetap tidak dapat berganti majikan [4]."
+   ],
+   "path": [
+    {
+     "d": "2002",
+     "kind": "origin",
+     "en": "Kav LaOved challenges the binding arrangement.",
+     "id": "Kav LaOved menggugat pengaturan pengikatan.",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "d": "2006-03-30",
+     "kind": "decision",
+     "en": "The High Court of Justice holds the binding arrangement unconstitutional.",
+     "id": "Pengadilan Tinggi Keadilan menyatakan pengaturan pengikatan inkonstitusional.",
+     "refs": [
+      1,
+      2
+     ]
+    },
+    {
+     "d": "2007",
+     "kind": "resisted",
+     "en": "A majority upholds a separate scheme for Turkish construction workers; Justice Levy dissents.",
+     "id": "Mayoritas hakim menguatkan skema terpisah untuk pekerja konstruksi asal Turki; Hakim Levy berbeda pendapat.",
+     "refs": [
+      4
+     ]
+    },
+    {
+     "d": "2020",
+     "kind": "unenforced",
+     "en": "A report finds the state relying more on contractor schemes in which workers cannot change employer.",
+     "id": "Sebuah laporan menemukan negara makin mengandalkan skema kontraktor yang pekerjanya tidak dapat berganti majikan.",
+     "refs": [
+      4
+     ]
+    }
+   ],
+   "trivia": [
+    {
+     "en": "The judge who wrote the main opinion in 2006, Justice Levy, found himself in the minority a year later when the same question came back in a different form [4].",
+     "id": "Hakim yang menulis pendapat utama pada 2006, Hakim Levy, menjadi minoritas setahun kemudian ketika pertanyaan yang sama kembali dalam bentuk lain [4].",
+     "refs": [
+      4
+     ]
+    }
+   ],
+   "refs": [
+    {
+     "t": "HCJ 4542/02 Kav LaOved v. Government of Israel, 30 March 2006 (Hebrew text, Supreme Court of Israel)",
+     "u": "https://supremedecisions.court.gov.il/Home/Download?path=HebrewVerdicts/02/420/045/O28&fileName=02045420_o28.txt&type=2",
+     "kind": "official"
+    },
+    {
+     "t": "English translation, Versa: Opinions of the Supreme Court of Israel (Cardozo School of Law)",
+     "u": "https://versa.cardozo.yu.edu/sites/default/files/upload/opinions/Kav%20LaOved%20Worker%27s%20Hotline%20v.%20Government%20of%20Israel.pdf",
+     "kind": "scholarly"
+    },
+    {
+     "t": "Association for Civil Rights in Israel, 'Court orders cancellation of migrant worker binding arrangement'",
+     "u": "https://law.acri.org.il/en/?p=310",
+     "kind": "secondary"
+    },
+    {
+     "t": "Hotline for Refugees and Migrants, report on the Yilmazlar construction workers (2020)",
+     "u": "https://hotline.org.il/wp-content/uploads/2020/03/Yilmazlar-Report-Final-English-Version-for-Web.pdf",
+     "kind": "secondary"
+    }
+   ],
+   "rate": {
+    "reach": 1,
+    "force": 1,
+    "afterlife": 1,
+    "debate": 1,
+    "attention": 0
+   },
+   "debate_en": "Binding a migrant worker to one employer is the core of kafala in the Gulf and of guest-worker schemes in Korea, Taiwan and elsewhere. Kav LaOved is the strongest top-court ruling against it; Korea's Constitutional Court reached the opposite answer in 2011, and the ILO's Qatar complaint turned on the same question.",
+   "debate_id": "Mengikat pekerja migran pada satu majikan adalah inti kafala di Teluk dan skema pekerja tamu di Korea, Taiwan, dan tempat lain. Kav LaOved adalah putusan pengadilan tertinggi yang paling tegas menentangnya; Mahkamah Konstitusi Korea sampai pada jawaban sebaliknya pada 2011, dan pengaduan ILO terhadap Qatar berporos pada pertanyaan yang sama.",
+   "kin": [
+    {
+     "id": "kr-eps-2011",
+     "rel": "contrast"
+    },
+    {
+     "id": "ilo-qatar-art26-2017",
+     "rel": "same"
+    },
+    {
+     "id": "kw-dw-contract-2021",
+     "rel": "same"
+    },
+    {
+     "id": "lb-contract-2020",
+     "rel": "contrast"
+    },
+    {
+     "id": "il-adam-2013",
+     "rel": "compare"
+    }
+   ],
+   "gaps": [
+    {
+     "en": "What exactly did the state put in place after the six months the Court gave it, and do workers in Israel's farm and care sectors today change employers freely?",
+     "id": "Apa tepatnya yang diberlakukan negara setelah enam bulan yang diberikan Mahkamah, dan apakah pekerja di sektor pertanian dan perawatan di Israel kini bebas berganti majikan?"
+    }
+   ],
+   "stars": 4
+  },
+  {
+   "id": "za-khosa-2004",
+   "checked": "2026-12-22",
+   "hook_en": "Poor, old and settled in South Africa for years, but 'not citizens', so no pension. Until 2004.",
+   "hook_id": "Miskin, lanjut usia, dan sudah bertahun-tahun menetap di Afrika Selatan, tetapi 'bukan warga negara', sehingga tanpa pensiun. Sampai 2004.",
+   "why_en": "It is a leading ruling that a social right written for 'everyone' really does reach people who are not citizens, and it shows a court repairing a statute rather than simply striking it down.",
+   "why_id": "Inilah putusan utama bahwa hak sosial yang ditulis untuk 'setiap orang' benar-benar menjangkau orang yang bukan warga negara, dan memperlihatkan pengadilan memperbaiki undang-undang alih-alih sekadar membatalkannya.",
+   "story_en": [
+    "The applicants were Mozambican citizens with permanent residence in South Africa, and they were poor. The Social Assistance Act reserved the old-age grant, the child-support grant and the care-dependency grant for South African citizens [1][2].",
+    "On 4 March 2004 the Constitutional Court, by seven votes to two, held the exclusion unconstitutional. Justice Mokgoro wrote that the Constitution gives the right of access to social security to 'everyone', and permanent residents are part of 'everyone'. The exclusion also broke the right to equality [1][2].",
+    "Instead of leaving a gap, the Court read the words 'or permanent resident' into the Act, so the grants were open to permanent residents too [1]."
+   ],
+   "story_id": [
+    "Para pemohon adalah warga negara Mozambik yang memiliki izin tinggal tetap di Afrika Selatan, dan mereka miskin. Undang-Undang Bantuan Sosial (Social Assistance Act) membatasi tunjangan hari tua, tunjangan anak, dan tunjangan perawatan bagi warga negara Afrika Selatan [1][2].",
+    "Pada 4 Maret 2004 Mahkamah Konstitusi, dengan tujuh suara berbanding dua, menyatakan pengecualian itu inkonstitusional. Hakim Mokgoro menulis bahwa Konstitusi memberikan hak atas jaminan sosial kepada 'setiap orang', dan penduduk tetap termasuk 'setiap orang'. Pengecualian itu juga melanggar hak atas kesetaraan [1][2].",
+    "Alih-alih meninggalkan kekosongan, Mahkamah membaca kata-kata 'atau penduduk tetap' ke dalam undang-undang, sehingga tunjangan juga terbuka bagi penduduk tetap [1]."
+   ],
+   "path": [
+    {
+     "d": "2004-03-04",
+     "kind": "decision",
+     "en": "Constitutional Court reads 'or permanent resident' into the Social Assistance Act.",
+     "id": "Mahkamah Konstitusi membaca 'atau penduduk tetap' ke dalam Undang-Undang Bantuan Sosial.",
+     "refs": [
+      1,
+      2
+     ]
+    }
+   ],
+   "trivia": [
+    {
+     "en": "Justice Mokgoro also wrote the 1997 Larbi-Odam judgment on foreign teachers: the same judge, seven years apart, opening a door for permanent residents [1][3].",
+     "id": "Hakim Mokgoro juga menulis putusan Larbi-Odam 1997 tentang guru asing: hakim yang sama, berselang tujuh tahun, membuka pintu bagi penduduk tetap [1][3].",
+     "refs": [
+      1,
+      3
+     ]
+    }
+   ],
+   "refs": [
+    {
+     "t": "Khosa v. Minister of Social Development [2004] ZACC 11, 4 March 2004 (SAFLII)",
+     "u": "https://www.saflii.org/za/cases/ZACC/2004/11.html",
+     "kind": "official"
+    },
+    {
+     "t": "Constitutional Court of South Africa, case record (Constitutional Court collections)",
+     "u": "https://collections.concourt.org.za/handle/20.500.12144/2211",
+     "kind": "official"
+    },
+    {
+     "t": "Larbi-Odam v. MEC for Education (North-West Province) (entry in this collection)",
+     "u": "https://theimr.org/court-decisions/d/za-larbi-odam-1997/",
+     "kind": "imr"
+    }
+   ],
+   "rate": {
+    "reach": 1,
+    "force": 1,
+    "afterlife": 0,
+    "debate": 1,
+    "attention": 0
+   },
+   "debate_en": "Can a welfare state keep its benefits for citizens? Khosa says not for permanent residents, joining the European Court's Gaygusuz line and the US Supreme Court in Graham v. Richardson. Taiwan and Japan have answered the other way for foreigners' welfare claims.",
+   "debate_id": "Bolehkah negara kesejahteraan menyediakan tunjangan hanya bagi warga negara? Khosa menjawab tidak untuk penduduk tetap, sejalan dengan garis Gaygusuz di Mahkamah HAM Eropa dan Mahkamah Agung AS dalam Graham v. Richardson. Taiwan dan Jepang menjawab sebaliknya untuk klaim kesejahteraan orang asing.",
+   "kin": [
+    {
+     "id": "za-larbi-odam-1997",
+     "rel": "builds"
+    },
+    {
+     "id": "echr-gaygusuz-1996",
+     "rel": "same"
+    },
+    {
+     "id": "us-graham-1971",
+     "rel": "same"
+    },
+    {
+     "id": "tw-jy-560-2003",
+     "rel": "contrast"
+    },
+    {
+     "id": "jp-welfare-2014",
+     "rel": "contrast"
+    }
+   ],
+   "gaps": [
+    {
+     "en": "Does the Social Assistance Act of 2004, which replaced the old Act, name permanent residents expressly, and which later judgments rely on Khosa?",
+     "id": "Apakah Undang-Undang Bantuan Sosial 2004, yang menggantikan undang-undang lama, menyebut penduduk tetap secara tegas, dan putusan mana saja yang kemudian bersandar pada Khosa?"
+    }
+   ],
+   "stars": 3
+  },
+  {
+   "id": "za-larbi-odam-1997",
+   "checked": "2026-12-22",
+   "hook_en": "Ghanaian teachers in a South African classroom, and a rule that said they could never be permanent.",
+   "hook_id": "Guru-guru asal Ghana di ruang kelas Afrika Selatan, dan aturan yang menyatakan mereka tidak pernah boleh menjadi pegawai tetap.",
+   "why_en": "It is an early ruling in which South Africa's new Constitutional Court treated citizenship as a ground of unfair discrimination, though the Constitution does not list it, and it gave reasons other courts still quote: non-citizens have little political power and cannot easily change their status.",
+   "why_id": "Inilah putusan awal ketika Mahkamah Konstitusi Afrika Selatan yang baru memperlakukan kewarganegaraan sebagai dasar diskriminasi yang tidak adil, meskipun Konstitusi tidak mencantumkannya, dengan alasan yang masih dikutip: orang bukan warga negara memiliki sedikit kekuatan politik dan tidak mudah mengubah statusnya.",
+   "story_en": [
+    "Charles Kweku Larbi-Odam, Gabriel Kofi Tuglo and other teachers from abroad were working in schools in the North West Province. A 1995 regulation said no one could hold a permanent teaching post unless they were a South African citizen [1][2].",
+    "The High Court upheld the rule. On 26 November 1997 the Constitutional Court, in a unanimous judgment by Justice Mokgoro, reversed it. Citizenship is not on the list of grounds in the equality clause, but the Court found the discrimination unfair all the same: non-citizens are a minority with little political voice, and citizenship is a personal attribute that is hard to change [1][2].",
+    "The Court extended permanent posts to permanent residents, leaving the state free to treat temporary residents differently [1]."
+   ],
+   "story_id": [
+    "Charles Kweku Larbi-Odam, Gabriel Kofi Tuglo, dan guru-guru lain dari luar negeri bekerja di sekolah-sekolah di Provinsi Barat Laut. Sebuah peraturan tahun 1995 menyatakan tidak seorang pun boleh menduduki jabatan guru tetap kecuali warga negara Afrika Selatan [1][2].",
+    "Pengadilan Tinggi menguatkan aturan itu. Pada 26 November 1997 Mahkamah Konstitusi, dalam putusan bulat yang ditulis Hakim Mokgoro, membatalkannya. Kewarganegaraan tidak tercantum dalam daftar dasar diskriminasi pada klausul kesetaraan, tetapi Mahkamah tetap menilai diskriminasi itu tidak adil: orang bukan warga negara adalah minoritas dengan suara politik yang kecil, dan kewarganegaraan adalah sifat pribadi yang sulit diubah [1][2].",
+    "Mahkamah membuka jabatan tetap bagi penduduk tetap, dan tetap membolehkan negara memperlakukan penduduk sementara secara berbeda [1]."
+   ],
+   "path": [
+    {
+     "d": "1995",
+     "kind": "origin",
+     "en": "A regulation reserves permanent teaching posts for citizens.",
+     "id": "Sebuah peraturan menyediakan jabatan guru tetap hanya bagi warga negara.",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "d": "1996",
+     "kind": "appeal",
+     "en": "The High Court upholds the rule.",
+     "id": "Pengadilan Tinggi menguatkan aturan itu.",
+     "refs": [
+      2
+     ]
+    },
+    {
+     "d": "1997-11-26",
+     "kind": "decision",
+     "en": "The Constitutional Court holds the rule unfairly discriminatory against permanent residents.",
+     "id": "Mahkamah Konstitusi menyatakan aturan itu mendiskriminasi penduduk tetap secara tidak adil.",
+     "refs": [
+      1,
+      2
+     ]
+    }
+   ],
+   "trivia": [
+    {
+     "en": "The appeal came up from the Bophuthatswana Provincial Division, a court that still bore the name of an apartheid-era 'homeland' folded back into South Africa only a few years before [2].",
+     "id": "Banding ini berasal dari Divisi Provinsi Bophuthatswana, pengadilan yang masih menyandang nama salah satu 'tanah air' (homeland) era apartheid yang baru beberapa tahun sebelumnya dikembalikan ke dalam Afrika Selatan [2].",
+     "refs": [
+      2
+     ]
+    }
+   ],
+   "refs": [
+    {
+     "t": "Larbi-Odam v. MEC for Education (North-West Province) [1997] ZACC 16, 26 November 1997 (SAFLII)",
+     "u": "https://www.saflii.org/za/cases/ZACC/1997/16.html",
+     "kind": "official"
+    },
+    {
+     "t": "Constitutional Court of South Africa, case record CCT 2/97",
+     "u": "https://collections.concourt.org.za/handle/20.500.12144/2030",
+     "kind": "official"
+    }
+   ],
+   "rate": {
+    "reach": 1,
+    "force": 1,
+    "afterlife": 0,
+    "debate": 1,
+    "attention": 0
+   },
+   "debate_en": "Is citizenship a suspect ground, like race or sex? Larbi-Odam said yes in effect, for reasons close to those of the US Supreme Court in Graham v. Richardson: non-citizens are a political minority. It is a key text for anyone comparing how constitutions protect settled foreigners.",
+   "debate_id": "Apakah kewarganegaraan merupakan dasar yang patut dicurigai, seperti ras atau jenis kelamin? Larbi-Odam pada intinya menjawab ya, dengan alasan yang dekat dengan Mahkamah Agung AS dalam Graham v. Richardson: orang bukan warga negara adalah minoritas politik. Inilah teks penting bagi siapa pun yang membandingkan cara konstitusi melindungi orang asing yang menetap.",
+   "kin": [
+    {
+     "id": "za-khosa-2004",
+     "rel": "sequel"
+    },
+    {
+     "id": "us-graham-1971",
+     "rel": "same"
+    },
+    {
+     "id": "serrano-2009",
+     "rel": "compare"
+    }
+   ],
+   "gaps": [
+    {
+     "en": "Which later South African judgments cite Larbi-Odam on citizenship as a ground of discrimination? Did the teachers in the case get permanent posts?",
+     "id": "Putusan Afrika Selatan mana saja yang kemudian mengutip Larbi-Odam tentang kewarganegaraan sebagai dasar diskriminasi? Apakah para guru dalam perkara ini memperoleh jabatan tetap?"
+    }
+   ],
+   "stars": 3
+  },
+  {
+   "id": "kr-mtu-2015",
+   "checked": "2026-12-22",
+   "hook_en": "A union of migrant workers, a ten-year lawsuit, and a sit-in that won the last word.",
+   "hook_id": "Serikat pekerja migran, gugatan sepuluh tahun, dan aksi duduk yang memenangkan kata terakhir.",
+   "why_en": "Korea's Supreme Court held that a worker is anyone who lives on wages, whatever their visa. It is the clearest top-court ruling in Asia that undocumented migrants can form and join a union.",
+   "why_id": "Mahkamah Agung Korea berpendapat bahwa pekerja adalah siapa saja yang hidup dari upah, apa pun visanya. Inilah putusan pengadilan tertinggi paling jelas di Asia bahwa migran tanpa dokumen boleh membentuk dan bergabung dengan serikat pekerja.",
+   "story_en": [
+    "In 2005 migrant workers in Seoul, Gyeonggi and Incheon set up their own union and asked the Ministry of Labor to register it. On 3 June 2005 the Seoul regional labour office refused, after asking for a list of members to check their immigration status. The union sued [1][2].",
+    "It lost in the first court in 2006 and won in the Seoul High Court in February 2007, and the case reached the Supreme Court in 2007. There it waited. Meanwhile several of the union's leaders were arrested and deported [3][4]. On 25 June 2015 the Supreme Court upheld the lower court: anyone who lives on wages is a worker under the Trade Union Act, and immigration status does not change that [1][2].",
+    "The ministry still did not register the union. It asked for changes to the bylaws and turned the union down again. The union began a sit-in outside the ministry on 27 July, and on 20 August 2015 it finally received its registration [5][6]."
+   ],
+   "story_id": [
+    "Pada 2005 pekerja migran di Seoul, Gyeonggi, dan Incheon mendirikan serikat pekerja sendiri dan meminta Kementerian Tenaga Kerja mencatatkannya. Kementerian menolak dengan alasan banyak anggotanya tidak memiliki status hukum. Serikat itu menggugat [1][2].",
+    "Serikat menang di Pengadilan Tinggi, dan perkara sampai ke Mahkamah Agung pada 2007. Di sana perkara itu menunggu. Sementara itu beberapa pemimpin serikat ditangkap dan dideportasi [3][4]. Pada 25 Juni 2015 Mahkamah Agung menguatkan putusan sebelumnya: setiap orang yang hidup dari upah adalah pekerja menurut Undang-Undang Serikat Pekerja (Trade Union Act), dan status imigrasi tidak mengubahnya [1][2].",
+    "Kementerian tetap tidak mencatatkan serikat itu. Kementerian meminta perubahan anggaran dasar dan kembali menolak. Serikat memulai aksi duduk di depan kementerian pada 27 Juli, dan pada 20 Agustus 2015 akhirnya menerima pencatatan [5][6]."
+   ],
+   "path": [
+    {
+     "d": "2005",
+     "kind": "origin",
+     "en": "The ministry refuses to register the new migrants' union; the union sues.",
+     "id": "Kementerian menolak mencatat serikat migran yang baru; serikat menggugat.",
+     "refs": [
+      2
+     ]
+    },
+    {
+     "d": "2007",
+     "kind": "appeal",
+     "en": "After the union wins in the High Court, the ministry appeals to the Supreme Court.",
+     "id": "Setelah serikat menang di Pengadilan Tinggi, kementerian mengajukan kasasi ke Mahkamah Agung.",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "d": "2011-09",
+     "kind": "people",
+     "en": "A court rules against the deportation order for one of the union's leaders.",
+     "id": "Pengadilan memutus melawan perintah deportasi terhadap salah satu pemimpin serikat.",
+     "refs": [
+      4
+     ]
+    },
+    {
+     "d": "2015-06-25",
+     "kind": "decision",
+     "en": "The Supreme Court holds that migrant workers, documented or not, can form a union.",
+     "id": "Mahkamah Agung menyatakan pekerja migran, berdokumen atau tidak, boleh membentuk serikat.",
+     "refs": [
+      1,
+      2
+     ]
+    },
+    {
+     "d": "2015-07-27",
+     "kind": "resisted",
+     "en": "The ministry rejects the registration again; the union begins a sit-in.",
+     "id": "Kementerian kembali menolak pencatatan; serikat memulai aksi duduk.",
+     "refs": [
+      5
+     ]
+    },
+    {
+     "d": "2015-08-20",
+     "kind": "enforced",
+     "en": "The union receives its registration.",
+     "id": "Serikat menerima pencatatan.",
+     "refs": [
+      6
+     ]
+    }
+   ],
+   "trivia": [
+    {
+     "en": "The case number 2007Du4995 tells the story: filed at the Supreme Court in 2007, decided in 2015, eight years later [1].",
+     "id": "Nomor perkara 2007Du4995 sudah bercerita: didaftarkan di Mahkamah Agung pada 2007, diputus pada 2015, delapan tahun kemudian [1].",
+     "refs": [
+      1
+     ]
+    }
+   ],
+   "refs": [
+    {
+     "t": "Seoul High Court, 2006Nu6774, 1 February 2007, the judgment the Supreme Court upheld in 2007Du4995 on 25 June 2015 (National Law Information Center)",
+     "u": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=70668",
+     "kind": "official"
+    },
+    {
+     "t": "The Korea Times, 'Illegal aliens will be allowed to set up unions', 25 June 2015",
+     "u": "https://www.koreatimes.co.kr/southkorea/20150625/illegal-aliens-will-be-allowed-to-set-up-unions",
+     "kind": "news"
+    },
+    {
+     "t": "Amnesty International, Republic of Korea: migrant union leaders (ASA 25/009/2008)",
+     "u": "https://www.amnesty.org/en/wp-content/uploads/2021/07/asa250092008en.pdf",
+     "kind": "secondary"
+    },
+    {
+     "t": "The Korea Times, 'Court rules against deportation order for leader of Migrants' Trade Union', 15 September 2011",
+     "u": "https://www.koreatimes.co.kr/southkorea/20110915/court-rules-against-deportation-order-for-leader-of-migrants-trade-union",
+     "kind": "news"
+    },
+    {
+     "t": "The Korea Times, 'Migrant workers decry denial of labor union', 27 July 2015",
+     "u": "https://www.koreatimes.co.kr/southkorea/20150727/migrant-workers-decry-denial-of-labor-union",
+     "kind": "news"
+    },
+    {
+     "t": "ITUC Survey of violations of trade union rights, 'Ministry repeatedly blocks migrant workers' union'",
+     "u": "https://survey.ituc-csi.org/Ministry-repeatedly-blocks-migrant.html",
+     "kind": "secondary"
+    }
+   ],
+   "rate": {
+    "reach": 1,
+    "force": 1,
+    "afterlife": 1,
+    "debate": 1,
+    "attention": 1
+   },
+   "debate_en": "Do labour rights follow the work or the visa? Korea's Supreme Court said the work, in line with the ILO's freedom of association body (Spain, 2002) and the Inter-American Court's OC-18. The US Supreme Court's Hoffman ruling is the best-known answer the other way.",
+   "debate_id": "Apakah hak buruh mengikuti pekerjaan atau visa? Mahkamah Agung Korea menjawab pekerjaan, sejalan dengan badan kebebasan berserikat ILO (Spanyol, 2002) dan OC-18 Mahkamah HAM Antar-Amerika. Putusan Hoffman dari Mahkamah Agung AS adalah jawaban sebaliknya yang paling dikenal.",
+   "kin": [
+    {
+     "id": "ilo-cfa-2121",
+     "rel": "same"
+    },
+    {
+     "id": "oc-18-2003",
+     "rel": "builds"
+    },
+    {
+     "id": "hoffman-2002",
+     "rel": "contrast"
+    },
+    {
+     "id": "ilo-cfa-2227-2003",
+     "rel": "compare"
+    }
+   ],
+   "gaps": [
+    {
+     "en": "How many members does the union have today, and has the ruling been used for migrant workers in other unions?",
+     "id": "Berapa anggota serikat ini sekarang, dan apakah putusan ini dipakai bagi pekerja migran di serikat lain?"
+    }
+   ],
+   "stars": 5
+  },
+  {
+   "id": "hoffman-2002",
+   "checked": "2026-12-22",
+   "hook_en": "Fired for backing a union, owed $66,951, and paid nothing, because of a borrowed birth certificate.",
+   "hook_id": "Dipecat karena mendukung serikat, berhak atas $66.951, dan tidak dibayar sepeser pun, karena akta kelahiran pinjaman.",
+   "why_en": "It is the best-known ruling on the other side of the global debate: a top court putting immigration control ahead of labour remedies. Courts and bodies across the Americas, and the ILO, answered it.",
+   "why_id": "Inilah putusan paling terkenal di sisi lain perdebatan global: pengadilan tertinggi yang mendahulukan pengendalian imigrasi di atas pemulihan hak buruh. Pengadilan dan lembaga di seluruh Amerika, serta ILO, menjawabnya.",
+   "story_en": [
+    "In May 1988 Jose Castro was hired at a plastics plant in California after showing a birth certificate that belonged to a friend born in Texas. When a union drive began that December, he supported it, and in January 1989 he was laid off with others who did [1].",
+    "The National Labor Relations Board found the layoffs illegal and awarded Castro $66,951 in back pay, plus interest. On 27 March 2002 the Supreme Court, five votes to four, took the award away. Chief Justice Rehnquist wrote that paying wages for work not done to someone who could not lawfully work would run against immigration law. Justice Breyer, for the four dissenters, pointed out that the agencies in charge of immigration, the Justice Department among them, had said back pay would not get in the way of immigration policy [1].",
+    "Within a year the Inter-American Court, in its advisory opinion on undocumented migrants, rejected this reasoning, and the ILO's Committee on Freedom of Association found that the remedies left were not enough to protect undocumented workers from anti-union discrimination [2][3][4]."
+   ],
+   "story_id": [
+    "Pada Mei 1988 Jose Castro diterima bekerja di sebuah pabrik plastik di California setelah menunjukkan akta kelahiran milik seorang teman yang lahir di Texas. Ketika upaya pembentukan serikat dimulai pada Desember tahun itu, ia mendukungnya, dan pada Januari 1989 ia diberhentikan bersama pekerja lain yang juga mendukung [1].",
+    "Dewan Hubungan Perburuhan Nasional (National Labor Relations Board) menyatakan pemberhentian itu melanggar hukum dan memberi Castro upah tertunggak (back pay) $66.951 ditambah bunga. Pada 27 Maret 2002 Mahkamah Agung, dengan lima suara berbanding empat, membatalkan pemberian itu. Ketua Mahkamah Rehnquist menulis bahwa membayar upah untuk pekerjaan yang tidak dilakukan kepada orang yang tidak boleh bekerja secara sah bertentangan dengan hukum imigrasi. Hakim Breyer, mewakili empat hakim yang berbeda pendapat, menunjukkan bahwa lembaga yang mengurus imigrasi, termasuk Departemen Kehakiman, telah menyatakan upah tertunggak tidak akan menghambat kebijakan imigrasi [1].",
+    "Dalam setahun, Mahkamah HAM Antar-Amerika, dalam pendapat nasihatnya tentang migran tanpa dokumen, menolak penalaran ini, dan Komite Kebebasan Berserikat ILO menilai pemulihan yang tersisa tidak cukup untuk melindungi pekerja tanpa dokumen dari diskriminasi anti-serikat [2][3][4]."
+   ],
+   "path": [
+    {
+     "d": "1988-12",
+     "kind": "origin",
+     "en": "Castro backs a union drive and is laid off.",
+     "id": "Castro mendukung pembentukan serikat dan diberhentikan.",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "d": "2002-03-27",
+     "kind": "decision",
+     "en": "The Supreme Court strikes out the back-pay award, 5 to 4.",
+     "id": "Mahkamah Agung membatalkan pemberian upah tertunggak, 5 lawan 4.",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "d": "2003-09-17",
+     "kind": "resisted",
+     "en": "The Inter-American Court's Advisory Opinion OC-18 says labour rights belong to every worker, whatever their status.",
+     "id": "Pendapat Nasihat OC-18 Mahkamah HAM Antar-Amerika menyatakan hak buruh dimiliki setiap pekerja, apa pun statusnya.",
+     "refs": [
+      2
+     ],
+     "link": "oc-18-2003"
+    },
+    {
+     "d": "2003-11",
+     "kind": "resisted",
+     "en": "The ILO Committee on Freedom of Association finds the remaining remedies inadequate.",
+     "id": "Komite Kebebasan Berserikat ILO menilai pemulihan yang tersisa tidak memadai.",
+     "refs": [
+      3
+     ],
+     "link": "ilo-cfa-2227-2003"
+    },
+    {
+     "d": "2011",
+     "kind": "followed",
+     "en": "The Labor Board holds that Hoffman bars back pay even where the employer knew the worker's status when hiring (Mezonos Maven Bakery).",
+     "id": "Dewan Hubungan Perburuhan menyatakan Hoffman menutup upah tertunggak bahkan bila majikan mengetahui status pekerja saat merekrut (Mezonos Maven Bakery).",
+     "refs": [
+      5
+     ]
+    }
+   ],
+   "trivia": [
+    {
+     "en": "The back pay covered three and a half years: from the layoff until the day the company learned that Castro was undocumented, which it found out at the hearing itself [1].",
+     "id": "Upah tertunggak itu mencakup tiga setengah tahun: dari pemberhentian sampai hari perusahaan mengetahui Castro tidak berdokumen, yang baru diketahuinya dalam persidangan itu sendiri [1].",
+     "refs": [
+      1
+     ]
+    }
+   ],
+   "refs": [
+    {
+     "t": "Hoffman Plastic Compounds, Inc. v. NLRB, 535 U.S. 137 (2002) (Legal Information Institute, Cornell Law School)",
+     "u": "https://www.law.cornell.edu/supct/html/00-1595.ZO.html",
+     "kind": "official"
+    },
+    {
+     "t": "Advisory Opinion OC-18/03, Juridical Condition and Rights of Undocumented Migrants (entry in this collection)",
+     "u": "https://theimr.org/court-decisions/d/oc-18-2003/",
+     "kind": "imr"
+    },
+    {
+     "t": "ILO Committee on Freedom of Association, Case No. 2227 (United States) (entry in this collection)",
+     "u": "https://theimr.org/court-decisions/d/ilo-cfa-2227-2003/",
+     "kind": "imr"
+    },
+    {
+     "t": "Human Rights Watch, Blood, Sweat, and Fear (2005), chapter on international standards and Hoffman",
+     "u": "https://www.hrw.org/reports/2005/usa0105/8.htm",
+     "kind": "secondary"
+    },
+    {
+     "t": "NLRB, 'Board holds that Supreme Court decision forecloses backpay remedy for undocumented workers' (Mezonos Maven Bakery)",
+     "u": "https://www.nlrb.gov/news-outreach/news-story/board-holds-that-supreme-court-decision-forecloses-backpay-remedy-for",
+     "kind": "official"
+    }
+   ],
+   "rate": {
+    "reach": 1,
+    "force": 1,
+    "afterlife": 1,
+    "debate": 1,
+    "attention": 1
+   },
+   "debate_en": "Hoffman is the reference point for the view that immigration control limits labour remedies. Much of the international debate since 2002, from OC-18 to the ILO's Case 2227 and Korea's union ruling, has been an answer to it.",
+   "debate_id": "Hoffman adalah titik rujukan bagi pandangan bahwa pengendalian imigrasi membatasi pemulihan hak buruh. Sebagian besar perdebatan internasional sejak 2002, dari OC-18 hingga Kasus ILO 2227 dan putusan serikat pekerja Korea, merupakan jawaban terhadapnya.",
+   "kin": [
+    {
+     "id": "oc-18-2003",
+     "rel": "contrast"
+    },
+    {
+     "id": "ilo-cfa-2227-2003",
+     "rel": "sequel"
+    },
+    {
+     "id": "kr-mtu-2015",
+     "rel": "contrast"
+    },
+    {
+     "id": "ilo-cfa-2121",
+     "rel": "contrast"
+    }
+   ],
+   "gaps": [
+    {
+     "en": "What happened to Jose Castro after the case?",
+     "id": "Apa yang terjadi pada Jose Castro setelah perkara ini?"
+    }
+   ],
+   "stars": 5
+  },
+  {
+   "id": "in-migrants-2021",
+   "checked": "2026-12-22",
+   "hook_en": "The long walk home in 2020, and a court that asked: why does no one know who these workers are?",
+   "hook_id": "Perjalanan pulang berjalan kaki pada 2020, dan pengadilan yang bertanya: mengapa tidak ada yang tahu siapa para pekerja ini?",
+   "why_en": "It turned a humanitarian crisis into lasting duties: a national register of informal workers and food rations that travel with the worker. It is a rare case of a court tackling internal migrants, who are most of the world's migrant workers.",
+   "why_id": "Putusan ini mengubah krisis kemanusiaan menjadi kewajiban yang bertahan: daftar nasional pekerja informal dan jatah pangan yang ikut berpindah bersama pekerja. Inilah contoh langka pengadilan yang menangani migran dalam negeri, yang merupakan sebagian besar pekerja migran di dunia.",
+   "story_en": [
+    "When India locked down in March 2020, millions of migrant workers lost their work overnight and set off for their home villages, many on foot. In May 2020 the Supreme Court opened a case on its own motion: In Re Problems and Miseries of Migrant Labourers [1][2].",
+    "On 29 June 2021 Justices Ashok Bhushan and M.R. Shah gave judgment. Every state had to put 'One Nation One Ration Card' in place by 31 July 2021, so that a worker could draw subsidised grain wherever they were. The central government had to build, with the National Informatics Centre, a portal to register unorganised and migrant workers, and states had to run community kitchens while the pandemic lasted. The Court called the Labour Ministry's delay in registering workers unpardonable [2][3].",
+    "The portal, called e-Shram, went live on 26 August 2021. By April 2023 about 28.9 crore (289 million) workers had registered, and the Court ordered states to give ration cards within three months to registered workers who still lacked one [4][5]."
+   ],
+   "story_id": [
+    "Ketika India memberlakukan karantina wilayah pada Maret 2020, jutaan pekerja migran kehilangan pekerjaan dalam semalam dan berangkat pulang ke desa, banyak di antaranya berjalan kaki. Pada Mei 2020 Mahkamah Agung membuka perkara atas prakarsanya sendiri (suo motu): In Re Problems and Miseries of Migrant Labourers [1][2].",
+    "Pada 29 Juni 2021 Hakim Ashok Bhushan dan M.R. Shah menjatuhkan putusan. Setiap negara bagian wajib menerapkan 'Satu Bangsa Satu Kartu Jatah' (One Nation One Ration Card) paling lambat 31 Juli 2021, sehingga pekerja dapat mengambil beras bersubsidi di mana pun ia berada. Pemerintah pusat wajib membangun, bersama Pusat Informatika Nasional (National Informatics Centre), portal pendaftaran pekerja informal dan migran, dan negara bagian wajib menjalankan dapur umum selama pandemi berlangsung. Mahkamah menyebut kelambatan Kementerian Tenaga Kerja dalam mendaftar pekerja tidak dapat dimaafkan [2][3].",
+    "Portal itu, bernama e-Shram, mulai berjalan pada 26 Agustus 2021. Pada April 2023 sekitar 28,9 crore (289 juta) pekerja telah terdaftar, dan Mahkamah memerintahkan negara bagian memberikan kartu jatah dalam tiga bulan kepada pekerja terdaftar yang belum memilikinya [4][5]."
+   ],
+   "path": [
+    {
+     "d": "2020-05",
+     "kind": "origin",
+     "en": "The Supreme Court opens a case on its own motion as migrant workers walk home.",
+     "id": "Mahkamah Agung membuka perkara atas prakarsa sendiri ketika pekerja migran berjalan pulang.",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "d": "2021-06-29",
+     "kind": "decision",
+     "en": "Judgment: ration cards that travel, a national register, community kitchens.",
+     "id": "Putusan: kartu jatah yang dapat dibawa pindah, daftar nasional, dapur umum.",
+     "refs": [
+      2,
+      3
+     ]
+    },
+    {
+     "d": "2021-08-26",
+     "kind": "enforced",
+     "en": "The Labour Ministry launches the e-Shram portal.",
+     "id": "Kementerian Tenaga Kerja meluncurkan portal e-Shram.",
+     "refs": [
+      4
+     ]
+    },
+    {
+     "d": "2023-04-20",
+     "kind": "enforced",
+     "en": "The Court orders ration cards within three months for e-Shram registrants without one.",
+     "id": "Mahkamah memerintahkan kartu jatah dalam tiga bulan bagi pendaftar e-Shram yang belum memilikinya.",
+     "refs": [
+      4,
+      5
+     ]
+    },
+    {
+     "d": "2024-11",
+     "kind": "enforced",
+     "en": "States hold special camps to issue the cards; Nagaland cites a further Supreme Court order of 4 October 2024.",
+     "id": "Negara bagian mengadakan layanan khusus untuk menerbitkan kartu; Nagaland merujuk perintah Mahkamah Agung lebih lanjut tanggal 4 Oktober 2024.",
+     "refs": [
+      6
+     ]
+    }
+   ],
+   "trivia": [
+    {
+     "en": "The case is still open: it began in 2020 as a suo motu petition, and the Court has kept giving orders in it years after the pandemic [5][6].",
+     "id": "Perkara ini masih terbuka: dimulai pada 2020 sebagai permohonan suo motu, dan Mahkamah terus memberi perintah di dalamnya bertahun-tahun setelah pandemi [5][6].",
+     "refs": [
+      5,
+      6
+     ]
+    }
+   ],
+   "refs": [
+    {
+     "t": "Supreme Court of India, Suo Motu Writ Petition (Civil) No. 6 of 2020 (Indian Kanoon search)",
+     "u": "https://indiankanoon.org/search/?formInput=In+Re%3A+Problems+and+Miseries+of+Migrant+Labourers",
+     "kind": "official"
+    },
+    {
+     "t": "SCC Online, 'One Nation One Ration Card scheme to be a reality in all states by July 31st: read Supreme Court directions', 29 June 2021",
+     "u": "https://www.scconline.com/blog/post/2021/06/29/migrant-labourers-one-nation-one-ration-card-scheme-to-be-a-reality-in-all-states-by-july-31st-read-supreme-court-directions/",
+     "kind": "secondary"
+    },
+    {
+     "t": "The Leaflet, 'SC asks states to implement one nation one ration scheme by July 31'",
+     "u": "https://theleaflet.in/sc-asks-states-to-implement-one-nation-one-ration-scheme-by-july-31-centre-to-develop-portal-for-registration-of-unorganized-labour-migrant-workers/",
+     "kind": "news"
+    },
+    {
+     "t": "Supreme Court order of 20 April 2023 (copy at LiveLaw)",
+     "u": "https://www.livelaw.in/pdf_upload/332-in-re-problems-and-miseries-of-migrant-labourers-20-apr-2023-469618.pdf",
+     "kind": "official"
+    },
+    {
+     "t": "SCC Online, 'Register all migrants on eShram portal for ration card within 3 months: Supreme Court', 24 April 2023",
+     "u": "https://www.scconline.com/blog/post/2023/04/24/register-all-migrants-on-eshram-portal-for-ration-card-within-3-months-supreme-court-migrant-labourers-welfare-law-national-food-security-legal-updates-research-news/",
+     "kind": "secondary"
+    },
+    {
+     "t": "Government of Nagaland, Department of Information and Public Relations, notice on ration-card camps for e-Shram registrants (November 2024)",
+     "u": "https://ipr.nagaland.gov.in/node/15152",
+     "kind": "official"
+    }
+   ],
+   "rate": {
+    "reach": 1,
+    "force": 1,
+    "afterlife": 1,
+    "debate": 0,
+    "attention": 1
+   },
+   "debate_en": "Most migration case law is about people crossing borders. This case is about internal migrants, and shows a court using structural orders (registers, portable rations) of the kind India's courts first used for bonded and construction workers.",
+   "debate_id": "Sebagian besar putusan tentang migrasi menyangkut orang yang melintasi batas negara. Perkara ini tentang migran dalam negeri, dan memperlihatkan pengadilan memakai perintah struktural (pendaftaran, jatah pangan yang dapat dibawa pindah) seperti yang pertama kali dipakai pengadilan India untuk pekerja ijon dan pekerja konstruksi.",
+   "kin": [
+    {
+     "id": "in-construction-cess-2018",
+     "rel": "builds"
+    },
+    {
+     "id": "in-asiad-1982",
+     "rel": "builds"
+    },
+    {
+     "id": "in-bandhua-1983",
+     "rel": "builds"
+    }
+   ],
+   "gaps": [
+    {
+     "en": "How many e-Shram registrants still have no ration card, and what did the Court order on 4 October 2024?",
+     "id": "Berapa banyak pendaftar e-Shram yang masih belum memiliki kartu jatah, dan apa yang diperintahkan Mahkamah pada 4 Oktober 2024?"
+    }
+   ],
+   "stars": 4
+  },
+  {
+   "id": "expelled-dominicans-2014",
+   "checked": "2026-12-22",
+   "hook_en": "Six families put over the border, and a judgment the state answered by trying to leave the court.",
+   "hook_id": "Enam keluarga diusir melewati perbatasan, dan putusan yang dijawab negara dengan mencoba keluar dari pengadilan.",
+   "why_en": "It is the international court's answer to TC/0168/13, and the Dominican response is one of the starkest examples of a state resisting a regional human rights court.",
+   "why_id": "Inilah jawaban pengadilan internasional atas TC/0168/13, dan tanggapan Republik Dominika adalah salah satu contoh paling tajam negara yang melawan pengadilan HAM kawasan.",
+   "story_en": [
+    "In the 1990s and in 2000 Dominican officials rounded up members of six families of Haitian descent and expelled them to Haiti, within hours, with no hearing and no chance to appeal. Most of them were Dominican nationals; seven were Haitian nationals [1][2].",
+    "In August 2014 the Inter-American Court found the expulsions arbitrary and collective. It went further: the 2013 Constitutional Tribunal ruling TC/0168/13 and the 2014 Law 169-14 breached the rights to nationality and equality, and the state had to make sure they stopped producing legal effects [1][3].",
+    "On 4 November 2014 the Dominican Constitutional Tribunal, in TC/0256/14, declared that the country's acceptance of the Inter-American Court's jurisdiction had been unconstitutional. The Inter-American Commission said that ruling had no effect in international law, and in 2019 the Court said the same and noted that none of the reparations in this case had been carried out [4][5][6]."
+   ],
+   "story_id": [
+    "Pada 1990-an dan tahun 2000 aparat Dominika menangkap anggota enam keluarga keturunan Haiti dan mengusir mereka ke Haiti, dalam hitungan jam, tanpa pemeriksaan dan tanpa kesempatan banding. Sebagian besar dari mereka berkewarganegaraan Dominika; tujuh orang berkewarganegaraan Haiti [1][2].",
+    "Pada Agustus 2014 Mahkamah HAM Antar-Amerika menyatakan pengusiran itu sewenang-wenang dan kolektif. Mahkamah melangkah lebih jauh: putusan Mahkamah Konstitusi 2013 TC/0168/13 dan Undang-Undang 169-14 tahun 2014 melanggar hak atas kewarganegaraan dan kesetaraan, dan negara wajib memastikan keduanya tidak lagi menimbulkan akibat hukum [1][3].",
+    "Pada 4 November 2014 Mahkamah Konstitusi Dominika, dalam TC/0256/14, menyatakan bahwa penerimaan yurisdiksi Mahkamah HAM Antar-Amerika oleh negara itu inkonstitusional. Komisi HAM Antar-Amerika menyatakan putusan itu tidak berakibat apa pun menurut hukum internasional, dan pada 2019 Mahkamah menyatakan hal yang sama serta mencatat bahwa tidak satu pun pemulihan dalam perkara ini telah dilaksanakan [4][5][6]."
+   ],
+   "path": [
+    {
+     "d": "1999",
+     "kind": "origin",
+     "en": "Members of six families are expelled to Haiti without a hearing (in 1999 and 2000, and earlier for one family).",
+     "id": "Anggota enam keluarga diusir ke Haiti tanpa pemeriksaan (pada 1999 dan 2000, dan lebih awal untuk satu keluarga).",
+     "refs": [
+      1,
+      2
+     ]
+    },
+    {
+     "d": "2014-08-28",
+     "kind": "decision",
+     "en": "The Inter-American Court finds the expulsions arbitrary and orders TC/0168/13 and Law 169-14 left without effect.",
+     "id": "Mahkamah HAM Antar-Amerika menyatakan pengusiran sewenang-wenang dan memerintahkan TC/0168/13 serta UU 169-14 tidak diberlakukan.",
+     "refs": [
+      1
+     ],
+     "link": "do-tc-168-2013"
+    },
+    {
+     "d": "2014-11",
+     "kind": "resisted",
+     "en": "The Inter-American Commission says TC/0256/14 has no effect in international law.",
+     "id": "Komisi HAM Antar-Amerika menyatakan TC/0256/14 tidak berakibat menurut hukum internasional.",
+     "refs": [
+      5
+     ]
+    },
+    {
+     "d": "2014-11-04",
+     "kind": "resisted",
+     "en": "The Dominican Constitutional Tribunal declares the acceptance of the Court's jurisdiction unconstitutional (TC/0256/14).",
+     "id": "Mahkamah Konstitusi Dominika menyatakan penerimaan yurisdiksi Mahkamah inkonstitusional (TC/0256/14).",
+     "refs": [
+      4
+     ]
+    },
+    {
+     "d": "2019-04",
+     "kind": "unenforced",
+     "en": "The Court reaffirms its jurisdiction and records that no reparation in this case has been carried out.",
+     "id": "Mahkamah menegaskan kembali yurisdiksinya dan mencatat tidak ada pemulihan dalam perkara ini yang dilaksanakan.",
+     "refs": [
+      6
+     ]
+    }
+   ],
+   "trivia": [
+    {
+     "en": "The judgment is dated August 2014 but was only made public on 22 October 2014, which is why sources give different dates [3].",
+     "id": "Putusan ini bertanggal Agustus 2014 tetapi baru diumumkan pada 22 Oktober 2014, sehingga sumber-sumber menyebut tanggal yang berbeda [3].",
+     "refs": [
+      3
+     ]
+    }
+   ],
+   "refs": [
+    {
+     "t": "Inter-American Court of Human Rights, Expelled Dominicans and Haitians v. Dominican Republic, Series C No. 282 (2014)",
+     "u": "https://www.corteidh.or.cr/docs/casos/articulos/seriec_282_ing.pdf",
+     "kind": "official"
+    },
+    {
+     "t": "Open Society Justice Initiative, Expelled Dominicans and Haitians v. Dominican Republic (case page)",
+     "u": "https://www.justiceinitiative.org/litigation/expelled-dominicans-and-haitians-v-dominican-republic",
+     "kind": "secondary"
+    },
+    {
+     "t": "CEJIL, case page: Expelled Dominican and Haitian persons",
+     "u": "https://cejil.org/en/case/expelled-dominican-and-haitian-persons-from-the-dominican-republic/",
+     "kind": "secondary"
+    },
+    {
+     "t": "Americas Quarterly, 'The solitude of the Dominican Republic' (on TC/0256/14)",
+     "u": "https://americasquarterly.org/blog/the-solitude-of-the-dominican-republic/",
+     "kind": "news"
+    },
+    {
+     "t": "Inter-American Commission on Human Rights, press release 130/14 on TC/0256/14",
+     "u": "https://www.oas.org/en/iachr/media_center/PReleases/2014/130.asp",
+     "kind": "official"
+    },
+    {
+     "t": "CEJIL, 'Inter-American Court maintains its competency to hear cases from Dominican Republic' (2019)",
+     "u": "https://cejil.org/en/press-releases/inter-american-court-maintains-its-competency-to-hear-cases-from-dominican-republic",
+     "kind": "secondary"
+    }
+   ],
+   "rate": {
+    "reach": 1,
+    "force": 1,
+    "afterlife": 1,
+    "debate": 1,
+    "attention": 1
+   },
+   "debate_en": "It sits at the centre of the debate on mass denationalisation and on how far regional courts can push states that refuse. It is read with Yean and Bosico before it, and with the African Court's Anudo ruling on arbitrary loss of nationality.",
+   "debate_id": "Putusan ini berada di pusat perdebatan tentang pencabutan kewarganegaraan massal dan seberapa jauh pengadilan kawasan dapat menekan negara yang menolak. Putusan ini dibaca bersama Yean dan Bosico sebelumnya, dan putusan Anudo dari Mahkamah Afrika tentang hilangnya kewarganegaraan secara sewenang-wenang.",
+   "kin": [
+    {
+     "id": "do-tc-168-2013",
+     "rel": "contrast"
+    },
+    {
+     "id": "yean-bosico-2005",
+     "rel": "builds"
+    },
+    {
+     "id": "afct-anudo-2018",
+     "rel": "same"
+    },
+    {
+     "id": "echr-kuric-2012",
+     "rel": "compare"
+    }
+   ],
+   "gaps": [
+    {
+     "en": "Where are the six families now, and has any of them received documents or compensation?",
+     "id": "Di mana keenam keluarga itu sekarang, dan apakah ada di antara mereka yang telah menerima dokumen atau ganti rugi?"
+    }
+   ],
+   "stars": 5
+  },
+  {
+   "id": "velez-loor-2010",
+   "checked": "2026-12-22",
+   "hook_en": "An Ecuadorian traveller, a prison sentence for crossing a border, and the rule that migration is not a crime.",
+   "hook_id": "Seorang pelancong asal Ekuador, hukuman penjara karena melintasi perbatasan, dan kaidah bahwa migrasi bukan kejahatan.",
+   "why_en": "It is the Inter-American Court's leading ruling that a state may not jail people as punishment for irregular entry, and that detention of migrants must be the exception, in places separate from prisons.",
+   "why_id": "Inilah putusan utama Mahkamah HAM Antar-Amerika bahwa negara tidak boleh memenjarakan orang sebagai hukuman atas masuk secara tidak teratur, dan bahwa penahanan migran harus menjadi pengecualian, di tempat yang terpisah dari penjara.",
+   "story_en": [
+    "In November 2002 Jesús Tranquilino Vélez Loor, from Ecuador, was arrested in Panama's Darién region. He had entered without papers before and been expelled. Under a 1960 decree he was sentenced for breaking a deportation order and held in Panamanian prisons until he was deported in September 2003. He said he was tortured [1].",
+    "On 23 November 2010 the Inter-American Court, accepting Panama's partial admission of responsibility, held that the state had breached his rights to personal liberty, a fair hearing and humane treatment, and the principle of legality. Prison sentences to punish irregular migration were incompatible with the American Convention, and migrants held for migration reasons had to be kept apart from people accused or convicted of crimes [1].",
+    "Panama paid the compensation and gave the medical care the Court ordered. Two orders remained open years later: an investigation of the torture he reported, and suitable places for detained migrants [2][3]."
+   ],
+   "story_id": [
+    "Pada November 2002 Jesús Tranquilino Vélez Loor, asal Ekuador, ditangkap di wilayah Darién, Panama. Sebelumnya ia pernah masuk tanpa dokumen dan dideportasi. Berdasarkan dekret tahun 1960, ia dihukum karena melanggar perintah deportasi dan ditahan di penjara-penjara Panama sampai dideportasi pada September 2003. Ia menyatakan telah disiksa [1].",
+    "Pada 23 November 2010 Mahkamah HAM Antar-Amerika, menerima pengakuan tanggung jawab sebagian dari Panama, menyatakan negara itu melanggar hak atas kebebasan pribadi, peradilan yang adil, dan perlakuan manusiawi, serta asas legalitas. Hukuman penjara untuk menghukum migrasi tidak teratur bertentangan dengan Konvensi Amerika, dan migran yang ditahan karena alasan migrasi harus dipisahkan dari orang yang disangka atau dihukum karena kejahatan [1].",
+    "Panama membayar ganti rugi dan memberikan perawatan kesehatan yang diperintahkan Mahkamah. Dua perintah masih terbuka bertahun-tahun kemudian: penyelidikan atas penyiksaan yang dilaporkannya, dan tempat yang layak bagi migran yang ditahan [2][3]."
+   ],
+   "path": [
+    {
+     "d": "2002-11",
+     "kind": "origin",
+     "en": "Vélez Loor is arrested in Darién and later sentenced to prison.",
+     "id": "Vélez Loor ditangkap di Darién dan kemudian dijatuhi hukuman penjara.",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "d": "2010-11-23",
+     "kind": "decision",
+     "en": "The Inter-American Court: no prison as punishment for irregular migration.",
+     "id": "Mahkamah HAM Antar-Amerika: tidak boleh ada penjara sebagai hukuman atas migrasi tidak teratur.",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "d": "2012-02",
+     "kind": "people",
+     "en": "Vélez Loor holds a hunger strike in Bolivia to press for compliance.",
+     "id": "Vélez Loor melakukan mogok makan di Bolivia untuk mendesak pelaksanaan putusan.",
+     "refs": [
+      4
+     ]
+    },
+    {
+     "d": "2013-02-13",
+     "kind": "enforced",
+     "en": "The Court's first compliance review: compensation and care given, other orders open.",
+     "id": "Tinjauan pelaksanaan pertama Mahkamah: ganti rugi dan perawatan telah diberikan, perintah lain masih terbuka.",
+     "refs": [
+      2
+     ]
+    },
+    {
+     "d": "2014-08-19",
+     "kind": "followed",
+     "en": "Advisory Opinion OC-21 on migrant children builds on the same principles.",
+     "id": "Pendapat Nasihat OC-21 tentang anak migran dibangun di atas prinsip yang sama.",
+     "refs": [
+      5
+     ],
+     "link": "oc-21-2014"
+    },
+    {
+     "d": "2019-09",
+     "kind": "unenforced",
+     "en": "The victim's lawyers report that the torture investigation and proper migrant detention facilities are still pending.",
+     "id": "Kuasa hukum korban melaporkan bahwa penyelidikan penyiksaan dan fasilitas penahanan migran yang layak masih tertunda.",
+     "refs": [
+      3
+     ]
+    }
+   ],
+   "trivia": [
+    {
+     "en": "The man at the centre of a landmark on migrant detention went on hunger strike in La Paz in 2012 to ask whether the judgment was being carried out [4].",
+     "id": "Orang yang menjadi pusat putusan penting tentang penahanan migran ini melakukan mogok makan di La Paz pada 2012 untuk menanyakan apakah putusan sedang dilaksanakan [4].",
+     "refs": [
+      4
+     ]
+    }
+   ],
+   "refs": [
+    {
+     "t": "Inter-American Court of Human Rights, Vélez Loor v. Panama, Series C No. 218, 23 November 2010",
+     "u": "https://www.corteidh.or.cr/docs/casos/articulos/seriec_218_ing.pdf",
+     "kind": "official"
+    },
+    {
+     "t": "Inter-American Court, monitoring compliance resolution, 13 February 2013",
+     "u": "https://www.corteidh.or.cr/docs/supervisiones/Velez_13_02_13.pdf",
+     "kind": "official"
+    },
+    {
+     "t": "CEJIL observations on compliance, 19 September 2019 (filed with the Court)",
+     "u": "https://www.corteidh.or.cr/docs/supervisiones/escritos/velez_loor_vs_panama/obs_rep_19_sep_2019.pdf",
+     "kind": "official"
+    },
+    {
+     "t": "El Universo, 'Ecuatoriano cumple en Bolivia 40 días de huelga de hambre contra Panamá', 24 February 2012",
+     "u": "https://www.eluniverso.com/2012/02/24/1/1360/ecuatoriano-cumple-bolivia-40-dias-huelga-hambre-contra-panama.html",
+     "kind": "news"
+    },
+    {
+     "t": "Advisory Opinion OC-21/14, Rights and Guarantees of Children in the Context of Migration (entry in this collection)",
+     "u": "https://theimr.org/court-decisions/d/oc-21-2014/",
+     "kind": "imr"
+    }
+   ],
+   "rate": {
+    "reach": 1,
+    "force": 1,
+    "afterlife": 1,
+    "debate": 1,
+    "attention": 0
+   },
+   "debate_en": "Crimmigration, the use of criminal law against migration, is a worldwide trend. Vélez Loor is the Americas' clearest limit on it, close to what Taiwan's and Korea's courts later said about detention without a judge, and to the European Court's cases on detention conditions.",
+   "debate_id": "Kriminalisasi migrasi (crimmigration), yaitu pemakaian hukum pidana terhadap migrasi, adalah kecenderungan sedunia. Vélez Loor adalah batas paling jelas di Amerika terhadapnya, dekat dengan apa yang kemudian dinyatakan pengadilan Taiwan dan Korea tentang penahanan tanpa hakim, dan dengan perkara-perkara Mahkamah HAM Eropa tentang kondisi penahanan.",
+   "kin": [
+    {
+     "id": "oc-21-2014",
+     "rel": "sequel"
+    },
+    {
+     "id": "tw-jy-708-2013",
+     "rel": "same"
+    },
+    {
+     "id": "kr-detention-2023",
+     "rel": "same"
+    },
+    {
+     "id": "echr-khlaifia-2016",
+     "rel": "compare"
+    },
+    {
+     "id": "us-zadvydas-2001",
+     "rel": "compare"
+    }
+   ],
+   "gaps": [
+    {
+     "en": "Has Panama changed its law so that irregular entry can no longer lead to prison, and has the Court closed its review of the case?",
+     "id": "Apakah Panama telah mengubah undang-undangnya sehingga masuk secara tidak teratur tidak lagi dapat berujung penjara, dan apakah Mahkamah telah menutup peninjauan perkara ini?"
+    }
+   ],
+   "stars": 4
+  },
+  {
+   "id": "tw-jy-708-2013",
+   "checked": "2026-12-22",
+   "hook_en": "Held for 'a reasonable time' with no judge in sight. Taiwan's Constitutional Court said: not any more.",
+   "hook_id": "Ditahan 'selama waktu yang wajar' tanpa hakim yang memeriksa. Mahkamah Konstitusi Taiwan berkata: tidak lagi.",
+   "why_en": "It extended the constitution's guarantee of personal liberty to foreigners on the same terms as citizens, and it led directly to a new law putting immigration detention under judges.",
+   "why_id": "Putusan ini memperluas jaminan konstitusi atas kebebasan pribadi kepada orang asing dengan syarat yang sama seperti warga negara, dan langsung melahirkan undang-undang baru yang menempatkan penahanan imigrasi di bawah pengawasan hakim.",
+   "story_en": [
+    "Taiwan's Immigration Act let the National Immigration Agency hold a foreigner awaiting removal 'temporarily', and extend that detention, without any judge looking at it [1].",
+    "On 6 February 2013 the Constitutional Court (then the Justices of the Judicial Yuan) held in Interpretation No. 708 that the guarantee of personal liberty in Article 8 of the Constitution protects foreigners just as it protects citizens. Detention without a prompt chance to go to court, and extensions without judicial review, were unconstitutional. The provision would lose effect within two years [1].",
+    "Parliament amended the Immigration Act in January 2015, just before the deadline. Detention by the agency was cut to 15 days, and any longer detention now needs a judge, with an overall limit [2][3]."
+   ],
+   "story_id": [
+    "Undang-Undang Imigrasi Taiwan membolehkan Badan Imigrasi Nasional menahan orang asing yang menunggu pemulangan 'untuk sementara', dan memperpanjang penahanan itu, tanpa diperiksa hakim [1].",
+    "Pada 6 Februari 2013 Mahkamah Konstitusi (saat itu Majelis Hakim Yuan Yudisial) menyatakan dalam Interpretasi No. 708 bahwa jaminan kebebasan pribadi dalam Pasal 8 Konstitusi melindungi orang asing sama seperti warga negara. Penahanan tanpa kesempatan segera menghadap pengadilan, dan perpanjangan tanpa pengujian oleh hakim, inkonstitusional. Ketentuan itu kehilangan kekuatan paling lambat dua tahun kemudian [1].",
+    "Parlemen mengubah Undang-Undang Imigrasi pada Januari 2015, tepat sebelum batas waktu. Penahanan oleh badan imigrasi dipersingkat menjadi 15 hari, dan penahanan yang lebih lama kini memerlukan hakim, dengan batas keseluruhan [2][3]."
+   ],
+   "path": [
+    {
+     "d": "2013-02-06",
+     "kind": "decision",
+     "en": "Interpretation No. 708: foreigners' detention must face a judge promptly.",
+     "id": "Interpretasi No. 708: penahanan orang asing harus segera diperiksa hakim.",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "d": "2013-07-05",
+     "kind": "followed",
+     "en": "Interpretation No. 710 applies the same reasoning to residents from mainland China.",
+     "id": "Interpretasi No. 710 menerapkan penalaran yang sama pada penduduk dari Tiongkok daratan.",
+     "refs": [
+      4
+     ],
+     "link": "tw-jy-710-2013"
+    },
+    {
+     "d": "2015-01-23",
+     "kind": "law",
+     "en": "The Immigration Act is amended: 15 days' detention by the agency, longer only with a judge.",
+     "id": "Undang-Undang Imigrasi diubah: penahanan 15 hari oleh badan imigrasi, lebih lama hanya dengan hakim.",
+     "refs": [
+      2,
+      3
+     ]
+    }
+   ],
+   "trivia": [
+    {
+     "en": "Five months later the Court decided a second detention case, No. 710, about people from mainland China, who are not 'foreigners' under Taiwan's law and so needed a ruling of their own [4].",
+     "id": "Lima bulan kemudian Mahkamah memutus perkara penahanan kedua, No. 710, tentang orang dari Tiongkok daratan, yang menurut hukum Taiwan bukan 'orang asing' sehingga memerlukan putusan tersendiri [4].",
+     "refs": [
+      4
+     ]
+    }
+   ],
+   "refs": [
+    {
+     "t": "J.Y. Interpretation No. 708, 6 February 2013 (Constitutional Court, English)",
+     "u": "https://www2.judicial.gov.tw/FYDownload/EN/p03_01.asp?expno=708",
+     "kind": "official"
+    },
+    {
+     "t": "International Detention Coalition, visit to Taiwan (on the 2015 Immigration Act amendments)",
+     "u": "https://idcoalition.org/es/idc_visit_taiwan/",
+     "kind": "secondary"
+    },
+    {
+     "t": "Judicial Reform Foundation, Taiwan shadow report 2016, point 62 (detention periods after the amendment)",
+     "u": "https://jrf-tw.gitbooks.io/taiwan-cor-shadow-report-2016-en/content/cor-62.html",
+     "kind": "secondary"
+    },
+    {
+     "t": "J.Y. Interpretation No. 710 (entry in this collection)",
+     "u": "https://theimr.org/court-decisions/d/tw-jy-710-2013/",
+     "kind": "imr"
+    }
+   ],
+   "rate": {
+    "reach": 1,
+    "force": 1,
+    "afterlife": 1,
+    "debate": 0,
+    "attention": 0
+   },
+   "debate_en": "It is part of an East Asian wave of rulings bringing immigration detention under judges, with Korea's 2023 ruling and Hong Kong's Rbani, and it echoes Vélez Loor in the Americas.",
+   "debate_id": "Putusan ini bagian dari gelombang putusan di Asia Timur yang menempatkan penahanan imigrasi di bawah hakim, bersama putusan Korea 2023 dan Rbani di Hong Kong, dan menggemakan Vélez Loor di Amerika.",
+   "kin": [
+    {
+     "id": "tw-jy-710-2013",
+     "rel": "sequel"
+    },
+    {
+     "id": "velez-loor-2010",
+     "rel": "same"
+    },
+    {
+     "id": "kr-detention-2023",
+     "rel": "same"
+    },
+    {
+     "id": "hk-rbani-2014",
+     "rel": "same"
+    },
+    {
+     "id": "us-zadvydas-2001",
+     "rel": "compare"
+    }
+   ],
+   "gaps": [
+    {
+     "en": "What are the exact detention limits in the Immigration Act today? Sources give different figures (45 or 100 days).",
+     "id": "Berapa tepatnya batas penahanan dalam Undang-Undang Imigrasi sekarang? Sumber-sumber menyebut angka yang berbeda (45 atau 100 hari)."
+    }
+   ],
+   "stars": 3
+  },
+  {
+   "id": "kr-eps-2011",
+   "checked": "2026-12-22",
+   "hook_en": "Three chances to change job in three years. Korea's Constitutional Court said that was fair.",
+   "hook_id": "Tiga kesempatan berganti pekerjaan dalam tiga tahun. Mahkamah Konstitusi Korea menilai itu adil.",
+   "why_en": "It is the main ruling upholding a guest-worker system's limits on changing employer, and it stands opposite the Israeli Kav LaOved ruling on the same question. The limits are still argued over today.",
+   "why_id": "Inilah putusan utama yang menguatkan pembatasan sistem pekerja tamu dalam berganti majikan, dan berdiri berseberangan dengan putusan Kav LaOved di Israel atas pertanyaan yang sama. Pembatasan ini masih diperdebatkan hingga kini.",
+   "story_en": [
+    "Under Korea's Employment Permit System, a migrant worker may change workplace only for listed reasons and only a set number of times, three within the first three years. In 2007 workers challenged the limit before the Constitutional Court [1][2].",
+    "On 29 September 2011 the Court upheld it: the limit, it held, did not breach the workers' freedom to choose an occupation [1][2].",
+    "Ten years later a new challenge to the system's restrictions failed again, in December 2021, by seven votes to two [3]. Reports of abuse of workers who could not leave their employers kept the question alive in 2025 [4]."
+   ],
+   "story_id": [
+    "Dalam Sistem Izin Kerja (Employment Permit System) Korea, pekerja migran hanya boleh berganti tempat kerja karena alasan tertentu dan dalam jumlah terbatas, tiga kali dalam tiga tahun pertama. Pada 2007 para pekerja menggugat pembatasan itu ke Mahkamah Konstitusi [1][2].",
+    "Pada 29 September 2011 Mahkamah menguatkannya: menurut Mahkamah, pembatasan itu tidak melanggar kebebasan pekerja memilih pekerjaan [1][2].",
+    "Sepuluh tahun kemudian, gugatan baru atas pembatasan sistem itu kembali gagal, pada Desember 2021, dengan tujuh suara berbanding dua [3]. Laporan penganiayaan terhadap pekerja yang tidak dapat meninggalkan majikannya membuat pertanyaan ini tetap hidup pada 2025 [4]."
+   ],
+   "path": [
+    {
+     "d": "2011-09-29",
+     "kind": "decision",
+     "en": "The Constitutional Court upholds the limit on changing workplace.",
+     "id": "Mahkamah Konstitusi menguatkan pembatasan berganti tempat kerja.",
+     "refs": [
+      1,
+      2
+     ]
+    },
+    {
+     "d": "2021-12-23",
+     "kind": "followed",
+     "en": "A second challenge fails, 7 to 2.",
+     "id": "Gugatan kedua gagal, 7 lawan 2.",
+     "refs": [
+      3
+     ],
+     "link": "kr-eps-2021"
+    },
+    {
+     "d": "2025-07",
+     "kind": "people",
+     "en": "Abuse cases reignite the debate over job-transfer rules.",
+     "id": "Kasus penganiayaan menghidupkan kembali perdebatan tentang aturan pindah kerja.",
+     "refs": [
+      4
+     ]
+    }
+   ],
+   "trivia": [
+    {
+     "en": "Four years before this ruling, the same Court had recognised that migrant workers share Korean citizens' rights at work; it drew the line at the freedom to change employer [2].",
+     "id": "Empat tahun sebelum putusan ini, Mahkamah yang sama mengakui bahwa pekerja migran ikut memiliki hak-hak dalam bekerja seperti warga Korea; garisnya ditarik pada kebebasan berganti majikan [2].",
+     "refs": [
+      2
+     ]
+    }
+   ],
+   "refs": [
+    {
+     "t": "Constitutional Court of Korea, 2007Hun-Ma1083, 29 September 2011 (English case search)",
+     "u": "https://english.ccourt.go.kr/site/eng/decisions/casesearch/caseSearch.do?query2=foreigner&outmax=50#2007Hun-Ma1083",
+     "kind": "official"
+    },
+    {
+     "t": "Amnesty International, Republic of Korea: Constitutional Court ruling on the Employment Permit System (ASA 25/015/2011)",
+     "u": "https://www.amnesty.org/en/wp-content/uploads/2021/07/asa250152011en.pdf",
+     "kind": "secondary"
+    },
+    {
+     "t": "New Straits Times, 'Groups say recent court ruling against international human rights norms', December 2021",
+     "u": "https://nst.com.my/amp/world/region/2021/12/758340/groups-say-recent-court-ruling-against-international-human-rights-norms",
+     "kind": "news"
+    },
+    {
+     "t": "The Korea Times, 'No freedom to flee: Sri Lankan worker's abuse reignites debate over Korea's foreign labor system', 29 July 2025",
+     "u": "https://www.koreatimes.co.kr/southkorea/society/20250729/no-freedom-to-flee-sri-lankan-workers-abuse-reignites-debate-over-koreas-foreign-labor-system",
+     "kind": "news"
+    }
+   ],
+   "rate": {
+    "reach": 1,
+    "force": 1,
+    "afterlife": 1,
+    "debate": 1,
+    "attention": 0
+   },
+   "debate_en": "It is the leading defence by a court of tying migrant workers to employers, opposite Israel's Kav LaOved. It sits in the debate on kafala and its reforms, and on whether temporary labour schemes can ever respect free choice of employment.",
+   "debate_id": "Inilah pembelaan utama oleh pengadilan atas pengikatan pekerja migran pada majikan, berseberangan dengan Kav LaOved di Israel. Putusan ini berada dalam perdebatan tentang kafala dan reformasinya, dan tentang apakah skema kerja sementara dapat menghormati kebebasan memilih majikan.",
+   "kin": [
+    {
+     "id": "kr-eps-2021",
+     "rel": "sequel"
+    },
+    {
+     "id": "kav-laoved-2006",
+     "rel": "contrast"
+    },
+    {
+     "id": "ilo-qatar-art26-2017",
+     "rel": "compare"
+    },
+    {
+     "id": "vallejos-2013",
+     "rel": "same"
+    }
+   ],
+   "gaps": [
+    {
+     "en": "Has Korea changed the job-change rules since the 2025 abuse cases?",
+     "id": "Apakah Korea telah mengubah aturan pindah kerja sejak kasus-kasus penganiayaan 2025?"
+    }
+   ],
+   "stars": 4
+  },
+  {
+   "id": "hk-ga-2014",
+   "checked": "2026-12-22",
+   "hook_en": "Recognised refugees, stuck in Hong Kong for years, and not allowed to work.",
+   "hook_id": "Pengungsi yang sudah diakui, terjebak bertahun-tahun di Hong Kong, dan tidak boleh bekerja.",
+   "why_en": "It is Hong Kong's top ruling on whether people who cannot be sent home have a right to earn a living, and its answer, no right but a narrow discretion, shapes the lives of thousands waiting there.",
+   "why_id": "Inilah putusan tertinggi Hong Kong tentang apakah orang yang tidak dapat dipulangkan berhak mencari nafkah, dan jawabannya, tidak ada hak tetapi ada diskresi yang sempit, menentukan hidup ribuan orang yang menunggu di sana.",
+   "story_en": [
+    "Three of the appellants had been recognised as refugees by the UN refugee agency; the fourth had a torture claim accepted by Hong Kong. None could be sent back, none had been resettled, and none was allowed to work [1][2].",
+    "They argued that the Basic Law's freedom to choose an occupation, and the right to work in international law, gave them a right to take a job. On 18 February 2014 the Court of Final Appeal, in a judgment by Chief Justice Ma, disagreed: people with no right to take up employment in Hong Kong cannot rely on the freedom to choose one [1][2].",
+    "What is left is the Director of Immigration's discretion. The government told the legislature in 2015 that it may let someone work, exceptionally and case by case, when they have been stranded for a long time and departure looks unlikely [3]."
+   ],
+   "story_id": [
+    "Tiga dari para pemohon telah diakui sebagai pengungsi oleh badan pengungsi PBB; yang keempat klaim penyiksaannya diterima Hong Kong. Tidak seorang pun dapat dipulangkan, tidak seorang pun telah dimukimkan kembali, dan tidak seorang pun diizinkan bekerja [1][2].",
+    "Mereka berpendapat bahwa kebebasan memilih pekerjaan dalam Basic Law, dan hak atas pekerjaan dalam hukum internasional, memberi mereka hak untuk bekerja. Pada 18 Februari 2014 Pengadilan Banding Akhir (Court of Final Appeal), dalam putusan yang ditulis Ketua Mahkamah Ma, tidak sependapat: orang yang tidak berhak bekerja di Hong Kong tidak dapat bersandar pada kebebasan memilih pekerjaan [1][2].",
+    "Yang tersisa adalah diskresi Direktur Imigrasi. Pemerintah menyampaikan kepada Dewan Legislatif pada 2015 bahwa Direktur dapat mengizinkan seseorang bekerja, secara luar biasa dan kasus per kasus, bila ia telah terkatung-katung lama dan kepergiannya tampak tidak mungkin dalam waktu dekat [3]."
+   ],
+   "path": [
+    {
+     "d": "2014-02-18",
+     "kind": "decision",
+     "en": "The Court of Final Appeal finds no right to work for refugees and torture claimants.",
+     "id": "Pengadilan Banding Akhir menyatakan pengungsi dan pemohon klaim penyiksaan tidak berhak bekerja.",
+     "refs": [
+      1,
+      2
+     ]
+    },
+    {
+     "d": "2015-01-21",
+     "kind": "followed",
+     "en": "The government tells the legislature that work is permitted only exceptionally, case by case.",
+     "id": "Pemerintah menyampaikan kepada Dewan Legislatif bahwa bekerja hanya diizinkan secara luar biasa, kasus per kasus.",
+     "refs": [
+      3
+     ]
+    }
+   ],
+   "trivia": [
+    {
+     "en": "Hong Kong is not a party to the 1951 Refugee Convention, so recognition by the UN agency gave these refugees no status under Hong Kong law [1].",
+     "id": "Hong Kong bukan pihak pada Konvensi Pengungsi 1951, sehingga pengakuan oleh badan PBB tidak memberi para pengungsi ini status apa pun menurut hukum Hong Kong [1].",
+     "refs": [
+      1
+     ]
+    }
+   ],
+   "refs": [
+    {
+     "t": "GA v. Director of Immigration [2014] HKCFA 14, 18 February 2014 (HKLII)",
+     "u": "https://www.hklii.hk/en/cases/hkcfa/2014/14",
+     "kind": "official"
+    },
+    {
+     "t": "Judgment text, UNHCR Refworld archive",
+     "u": "https://webarchive.archive.unhcr.org/20211107094755mp_/https://www.refworld.org/cases,HK_CFA,536cb5744.html",
+     "kind": "secondary"
+    },
+    {
+     "t": "Hong Kong Government, LCQ9: Torture claims, Legislative Council reply, 21 January 2015",
+     "u": "https://www.info.gov.hk/gia/general/201501/21/P201501210634.htm",
+     "kind": "official"
+    }
+   ],
+   "rate": {
+    "reach": 1,
+    "force": 1,
+    "afterlife": 0,
+    "debate": 0,
+    "attention": 0
+   },
+   "debate_en": "Whether people who cannot be removed may work is asked across Asia, where few states have joined the Refugee Convention. GA gives Hong Kong's answer; it can be read against Korea's union ruling, which tied rights to the fact of work rather than to permission.",
+   "debate_id": "Apakah orang yang tidak dapat dipulangkan boleh bekerja adalah pertanyaan di seluruh Asia, tempat sedikit negara yang menjadi pihak Konvensi Pengungsi. GA memberi jawaban Hong Kong; putusan ini dapat dibaca berseberangan dengan putusan serikat pekerja Korea, yang mengaitkan hak dengan kenyataan bekerja, bukan dengan izin.",
+   "kin": [
+    {
+     "id": "hk-ubamaka-2012",
+     "rel": "builds"
+    },
+    {
+     "id": "vallejos-2013",
+     "rel": "same"
+    },
+    {
+     "id": "kr-mtu-2015",
+     "rel": "contrast"
+    }
+   ],
+   "gaps": [
+    {
+     "en": "How many people have been given permission to work under the Director's discretion since 2014?",
+     "id": "Berapa banyak orang yang telah diberi izin bekerja berdasarkan diskresi Direktur sejak 2014?"
+    }
+   ],
+   "stars": 2
+  },
+  {
+   "id": "jp-nationality-2008",
+   "checked": "2026-12-22",
+   "hook_en": "Ten children, Japanese fathers, Filipino mothers, and a marriage rule that kept them foreign.",
+   "hook_id": "Sepuluh anak, ayah Jepang, ibu Filipina, dan aturan pernikahan yang membuat mereka tetap orang asing.",
+   "why_en": "It is one of the few times Japan's Supreme Court has struck down a law, and the Diet changed the Nationality Act within six months. It is a landmark on children's nationality in migrant families.",
+   "why_id": "Inilah salah satu dari sedikit kesempatan Mahkamah Agung Jepang membatalkan undang-undang, dan Parlemen (Diet) mengubah Undang-Undang Kewarganegaraan dalam enam bulan. Inilah tonggak tentang kewarganegaraan anak dalam keluarga migran.",
+   "story_en": [
+    "The children were born in Japan to Filipino mothers and Japanese fathers who were not married to them. Their fathers acknowledged them, but only after birth. Under Article 3 of the Nationality Act, a child acknowledged after birth became Japanese only if the parents later married. A child acknowledged before birth did not need that [1][2].",
+    "On 4 June 2008 the Grand Bench of the Supreme Court, by 12 of its 15 justices, held that the marriage condition broke the equality guarantee in Article 14 of the Constitution, and declared the children Japanese [1][2].",
+    "The Diet acted fast. An amending law was promulgated on 12 December 2008 and came into force on 1 January 2009. It dropped the marriage condition and added a penalty for false acknowledgements [3][4]."
+   ],
+   "story_id": [
+    "Anak-anak itu lahir di Jepang dari ibu Filipina dan ayah Jepang yang tidak menikahi ibu mereka. Ayah mereka mengakui mereka, tetapi baru setelah lahir. Menurut Pasal 3 Undang-Undang Kewarganegaraan, anak yang diakui setelah lahir baru menjadi warga Jepang jika orang tuanya kemudian menikah. Anak yang diakui sebelum lahir tidak memerlukan syarat itu [1][2].",
+    "Pada 4 Juni 2008 Majelis Besar (Grand Bench) Mahkamah Agung, dengan 12 dari 15 hakim, menyatakan syarat pernikahan itu melanggar jaminan kesetaraan dalam Pasal 14 Konstitusi, dan menyatakan anak-anak itu warga negara Jepang [1][2].",
+    "Parlemen bergerak cepat. Undang-undang perubahan diundangkan pada 12 Desember 2008 dan berlaku sejak 1 Januari 2009. Undang-undang itu menghapus syarat pernikahan dan menambahkan sanksi bagi pengakuan palsu [3][4]."
+   ],
+   "path": [
+    {
+     "d": "2008-06-04",
+     "kind": "decision",
+     "en": "Grand Bench strikes down the marriage condition, 12 to 3.",
+     "id": "Majelis Besar membatalkan syarat pernikahan, 12 lawan 3.",
+     "refs": [
+      1,
+      2
+     ]
+    },
+    {
+     "d": "2008-12-12",
+     "kind": "law",
+     "en": "The Diet amends the Nationality Act; in force 1 January 2009.",
+     "id": "Diet mengubah Undang-Undang Kewarganegaraan; berlaku 1 Januari 2009.",
+     "refs": [
+      3,
+      4
+     ]
+    }
+   ],
+   "trivia": [
+    {
+     "en": "The children were aged between 8 and 14 when the Supreme Court ruled [2].",
+     "id": "Anak-anak itu berusia antara 8 dan 14 tahun ketika Mahkamah Agung memutus [2].",
+     "refs": [
+      2
+     ]
+    }
+   ],
+   "refs": [
+    {
+     "t": "Supreme Court of Japan, Grand Bench, Heisei 18 (Gyo-Tsu) No. 135, 4 June 2008 (court judgments database)",
+     "u": "https://www.courts.go.jp/app/hanrei_en/search",
+     "kind": "official"
+    },
+    {
+     "t": "The Japan Times, 'Bar to kids' citizenship ruled illegal', 5 June 2008",
+     "u": "https://www.japantimes.co.jp/news/2008/06/05/national/bar-to-kids-citizenship-ruled-illegal/",
+     "kind": "news"
+    },
+    {
+     "t": "Nationality Act (Act No. 147 of 1950, as amended), e-Gov law database",
+     "u": "https://laws.e-gov.go.jp/law/325AC0000000147",
+     "kind": "official"
+    },
+    {
+     "t": "Yosha Bunko, 'The 2009 and 2022 Nationality Law revisions'",
+     "u": "https://www.yoshabunko.com/yoshabunko/nationality/Nationality_law_2009.html",
+     "kind": "secondary"
+    }
+   ],
+   "rate": {
+    "reach": 1,
+    "force": 1,
+    "afterlife": 1,
+    "debate": 1,
+    "attention": 1
+   },
+   "debate_en": "Children of mixed and migrant families risk falling between nationality laws. This ruling stands with Yean and Bosico and the Nubian children decision in Africa, and against the Dominican TC/0168/13.",
+   "debate_id": "Anak dari keluarga campuran dan migran berisiko terjatuh di antara undang-undang kewarganegaraan. Putusan ini sejalan dengan Yean dan Bosico serta keputusan tentang anak-anak Nubia di Afrika, dan berseberangan dengan TC/0168/13 di Republik Dominika.",
+   "kin": [
+    {
+     "id": "yean-bosico-2005",
+     "rel": "same"
+    },
+    {
+     "id": "acerwc-nubian-2011",
+     "rel": "same"
+    },
+    {
+     "id": "do-tc-168-2013",
+     "rel": "contrast"
+    },
+    {
+     "id": "bw-unity-dow-1992",
+     "rel": "same"
+    },
+    {
+     "id": "jp-mclean-1978",
+     "rel": "compare"
+    }
+   ],
+   "gaps": [
+    {
+     "en": "How many children have gained Japanese nationality through the amended Article 3 since 2009?",
+     "id": "Berapa banyak anak yang memperoleh kewarganegaraan Jepang melalui Pasal 3 yang diubah sejak 2009?"
+    }
+   ],
+   "stars": 5
+  },
+  {
+   "id": "mk-127-2023",
+   "checked": "2026-12-22",
+   "hook_en": "A manning company, a seafarer and a fishers' association asked the court to take ship crew out of the migrant worker law. The court said no.",
+   "hook_id": "Sebuah perusahaan keagenan awak kapal, seorang pelaut, dan sebuah asosiasi pekerja perikanan meminta Mahkamah mengeluarkan awak kapal dari undang-undang pekerja migran. Mahkamah menolak.",
+   "why_en": "Indonesia sends many of the fishers who work on foreign fishing fleets, where abuse is well documented. This ruling keeps them inside the protection law, and it is a rare case where a court defended a migrant protection law against a challenge brought partly by the recruitment industry.",
+   "why_id": "Indonesia mengirim banyak nelayan yang bekerja di armada penangkap ikan asing, tempat penganiayaan terdokumentasi dengan baik. Putusan ini mempertahankan mereka di dalam undang-undang pelindungan, dan merupakan contoh langka pengadilan yang membela undang-undang pelindungan migran dari gugatan yang sebagian diajukan oleh industri penempatan.",
+   "story_en": [
+    "Law 18 of 2017 on the Protection of Indonesian Migrant Workers counts ship crew and fishers among migrant workers (Article 4(1)(c)). Three petitioners asked the Constitutional Court to delete the clause: the Indonesian Fisheries Workers Association (AP2I), a seafarer, and a crew-manning company, PT Mirana Nusantara Indonesia. They said it overlapped with the shipping law and its regulations. The company said the clause had got it criminalised: lacking a migrant-worker recruitment licence, its director had been named a suspect and detained in a trafficking case [1][2].",
+    "On 29 November 2024 the Court rejected the petition in full. Ship crew and fishers working abroad are migrant workers, it held, and being recognised as such is what lets them claim their constitutional rights to work and a decent living [1][3].",
+    "Mongabay called it a historic ruling, and Greenpeace Indonesia welcomed it as confirming migrant fishers' rights [3][4]."
+   ],
+   "story_id": [
+    "Undang-Undang Nomor 18 Tahun 2017 tentang Pelindungan Pekerja Migran Indonesia memasukkan awak kapal dan pelaut perikanan sebagai pekerja migran (Pasal 4 ayat (1) huruf c). Tiga pemohon meminta Mahkamah Konstitusi menghapus klausul itu: Asosiasi Pekerja Perikanan Indonesia (AP2I), seorang pelaut, dan sebuah perusahaan keagenan awak kapal, PT Mirana Nusantara Indonesia. Mereka menyatakan klausul itu tumpang tindih dengan undang-undang pelayaran dan peraturan pelaksanaannya. Perusahaan itu menyatakan klausul tersebut membuatnya dikriminalisasi: karena tidak memiliki izin perekrutan pekerja migran (SIP2MI), direkturnya ditetapkan sebagai tersangka dan ditahan dalam perkara perdagangan orang [1][2].",
+    "Pada 29 November 2024 Mahkamah menolak permohonan seluruhnya. Mahkamah berpendapat awak kapal dan pelaut perikanan yang bekerja di luar negeri adalah pekerja migran, dan pengakuan itulah yang memungkinkan mereka menuntut hak konstitusional atas pekerjaan dan penghidupan yang layak [1][3].",
+    "Mongabay menyebutnya putusan bersejarah, dan Greenpeace Indonesia menyambutnya sebagai penegasan hak pelaut migran [3][4]."
+   ],
+   "path": [
+    {
+     "d": "2017",
+     "kind": "law",
+     "en": "Law 18/2017 includes ship crew and fishers as migrant workers.",
+     "id": "UU 18/2017 memasukkan awak kapal dan pelaut perikanan sebagai pekerja migran.",
+     "refs": [
+      1
+     ]
+    },
+    {
+     "d": "2023",
+     "kind": "origin",
+     "en": "A fisheries workers' association, a seafarer and a manning company ask the Court to remove the clause.",
+     "id": "Asosiasi pekerja perikanan, seorang pelaut, dan perusahaan keagenan awak kapal meminta Mahkamah menghapus klausul itu.",
+     "refs": [
+      2
+     ]
+    },
+    {
+     "d": "2024-11-29",
+     "kind": "decision",
+     "en": "The Constitutional Court rejects the petition: fishers stay covered.",
+     "id": "Mahkamah Konstitusi menolak permohonan: pelaut perikanan tetap dilindungi.",
+     "refs": [
+      1,
+      2
+     ]
+    }
+   ],
+   "trivia": [
+    {
+     "en": "Workers stood on both sides: a fisheries workers' association and a seafarer joined the manning company in asking to take crew out of the law, while fishers' advocates welcomed the Court's refusal [1][3].",
+     "id": "Pekerja berada di kedua sisi: sebuah asosiasi pekerja perikanan dan seorang pelaut ikut bersama perusahaan keagenan meminta awak kapal dikeluarkan dari undang-undang itu, sementara para pembela nelayan menyambut penolakan Mahkamah [1][3].",
+     "refs": [
+      1,
+      3
+     ]
+    }
+   ],
+   "refs": [
+    {
+     "t": "Mahkamah Konstitusi, Putusan Nomor 127/PUU-XXI/2023, 29 November 2024",
+     "u": "https://mkri.id/public/content/persidangan/putusan/putusan_mkri_11289_1732854126.pdf",
+     "kind": "official"
+    },
+    {
+     "t": "Mahkamah Konstitusi, siaran pers putusan 127/PUU-XXI/2023, 29 November 2024",
+     "u": "https://mkri.id/public/content/infoumum/press/pdf/press_3835_29.11.24%20127.PUU.XXI.2023%20UU%20CIPTAKER%20-%20PUTUSAN%20-%20TIR.pdf",
+     "kind": "official"
+    },
+    {
+     "t": "Mongabay Indonesia, 'Putusan bersejarah MK: awak kapal dan pelaut perikanan tetap termasuk pekerja migran', 20 December 2024",
+     "u": "https://mongabay.co.id/2024/12/20/putusan-bersejarah-mk-awak-kapal-dan-pelaut-perikanan-tetap-termasuk-pekerja-migran/",
+     "kind": "news"
+    },
+    {
+     "t": "Greenpeace Indonesia, 'Mahkamah Konstitusi kukuhkan posisi dan hak pelaut migran sebagai pekerja migran dalam UU PPMI'",
+     "u": "https://www.greenpeace.org/indonesia/siaran-pers/61982/mahkamah-konstitusi-kukuhkan-posisi-dan-hak-pelaut-migran-sebagai-pekerja-migran-dalam-uu-ppmi/",
+     "kind": "secondary"
+    }
+   ],
+   "rate": {
+    "reach": 1,
+    "force": 1,
+    "afterlife": 0,
+    "debate": 0,
+    "attention": 0
+   },
+   "debate_en": "Fishers at sea often fall between maritime law and migrant worker law. Indonesia's court kept them under both. It can be read beside the Philippine Serrano ruling, which also concerned a seafarer, and the ILO's Work in Fishing Convention.",
+   "debate_id": "Nelayan di laut sering terjatuh di antara hukum maritim dan hukum pekerja migran. Mahkamah Indonesia mempertahankan mereka di bawah keduanya. Putusan ini dapat dibaca di samping putusan Serrano dari Filipina, yang juga menyangkut pelaut, dan Konvensi ILO tentang Pekerjaan dalam Penangkapan Ikan.",
+   "kin": [
+    {
+     "id": "serrano-2009",
+     "rel": "compare"
+    },
+    {
+     "id": "mk-083-2019",
+     "rel": "same"
+    },
+    {
+     "id": "mk-020-2020",
+     "rel": "same"
+    }
+   ],
+   "gaps": [
+    {
+     "en": "Has the ruling changed how manning agencies are licensed, and has the government finished moving fishers' placement under the migrant worker system?",
+     "id": "Apakah putusan ini mengubah perizinan agen awak kapal, dan apakah pemerintah telah menuntaskan pemindahan penempatan nelayan ke dalam sistem pekerja migran?"
+    }
+   ],
+   "stars": 2
+  },
+  {
+   "id": "sameer-2014",
+   "checked": "2026-12-22",
+   "hook_en": "Hired for one job in Taiwan, given another, sent home, and a struck-down rule that Congress had put back.",
+   "hook_id": "Direkrut untuk satu pekerjaan di Taiwan, diberi pekerjaan lain, lalu dipulangkan, dan aturan yang sudah dibatalkan tetapi dimasukkan kembali oleh Kongres.",
+   "why_en": "It is the second act of the Serrano story: the Supreme Court striking down the same compensation cap a second time, after the legislature re-enacted it, and making the recruitment agency answer for the foreign employer.",
+   "why_id": "Inilah babak kedua kisah Serrano: Mahkamah Agung membatalkan batas ganti rugi yang sama untuk kedua kalinya, setelah pembentuk undang-undang memberlakukannya kembali, dan membuat agen penempatan ikut bertanggung jawab atas majikan asing.",
+   "story_en": [
+    "In 1997 Joy Cabiles went to Taiwan on a one-year contract to do quality control for a garment maker, at NT$15,360 a month. There she was put to work as a cutter instead, and in July 1997 she was told she was dismissed and sent home [1].",
+    "Under the 2009 Serrano ruling she should have recovered her salary for the rest of the contract. But in 2010 Congress had put the same 'three months for every year' cap back into the law in Republic Act 10022 [2][3].",
+    "On 5 August 2014 the Supreme Court, in a decision by Justice Leonen, struck the re-enacted clause down. Nothing had changed since Serrano to justify it. Cabiles was awarded her salary for the unexpired term of the contract, and the Philippine agency was held jointly liable with the foreign employer [1]."
+   ],
+   "story_id": [
+    "Pada 1997 Joy Cabiles berangkat ke Taiwan dengan kontrak satu tahun untuk bekerja di bagian pengendalian mutu sebuah produsen pakaian, dengan gaji NT$15.360 per bulan. Di sana ia justru dipekerjakan sebagai pemotong kain, dan pada Juli 1997 ia diberi tahu bahwa ia diberhentikan dan dipulangkan [1].",
+    "Berdasarkan putusan Serrano 2009, seharusnya ia memperoleh gaji untuk sisa masa kontrak. Tetapi pada 2010 Kongres telah memasukkan kembali batas 'tiga bulan untuk setiap tahun' yang sama ke dalam Undang-Undang Republik 10022 [2][3].",
+    "Pada 5 Agustus 2014 Mahkamah Agung, dalam putusan yang ditulis Hakim Leonen, membatalkan klausul yang dimasukkan kembali itu. Tidak ada yang berubah sejak Serrano yang dapat membenarkannya. Cabiles memperoleh gaji untuk sisa masa kontrak, dan agen penempatan Filipina dinyatakan bertanggung jawab secara tanggung renteng bersama majikan asing [1]."
+   ],
+   "path": [
+    {
+     "d": "2009-03-24",
+     "kind": "origin",
+     "en": "Serrano strikes the cap down the first time.",
+     "id": "Serrano membatalkan batas itu untuk pertama kalinya.",
+     "refs": [
+      2
+     ],
+     "link": "serrano-2009"
+    },
+    {
+     "d": "2010-03-08",
+     "kind": "law",
+     "en": "Republic Act 10022 puts the same cap back.",
+     "id": "Undang-Undang Republik 10022 memasukkan kembali batas yang sama.",
+     "refs": [
+      3
+     ]
+    },
+    {
+     "d": "2014-08-05",
+     "kind": "struck",
+     "en": "The Supreme Court strikes the re-enacted cap down.",
+     "id": "Mahkamah Agung membatalkan batas yang dimasukkan kembali itu.",
+     "refs": [
+      1
+     ]
+    }
+   ],
+   "trivia": [
+    {
+     "en": "Her case took seventeen years: dismissed in 1997, vindicated in 2014 [1].",
+     "id": "Perkaranya memakan waktu tujuh belas tahun: diberhentikan pada 1997, dibenarkan pada 2014 [1].",
+     "refs": [
+      1
+     ]
+    }
+   ],
+   "refs": [
+    {
+     "t": "Sameer Overseas Placement Agency v. Cabiles, G.R. No. 170139, 5 August 2014 (Lawphil)",
+     "u": "https://lawphil.net/judjuris/juri2014/aug2014/gr_170139_2014.html",
+     "kind": "official"
+    },
+    {
+     "t": "Serrano v. Gallant Maritime Services (entry in this collection)",
+     "u": "https://theimr.org/court-decisions/d/serrano-2009/",
+     "kind": "imr"
+    },
+    {
+     "t": "Republic Act No. 10022 (2010), section 7 (Lawphil)",
+     "u": "https://lawphil.net/statutes/repacts/ra2010/ra_10022_2010.html",
+     "kind": "official"
+    }
+   ],
+   "rate": {
+    "reach": 1,
+    "force": 1,
+    "afterlife": 0,
+    "debate": 0,
+    "attention": 0
+   },
+   "debate_en": "It shows a court and a legislature in dialogue, or in a quarrel, over migrant workers' remedies, and it fixes the agency's joint liability, a tool that origin states use to make recruiters answer for employers abroad.",
+   "debate_id": "Putusan ini memperlihatkan pengadilan dan pembentuk undang-undang berdialog, atau berselisih, tentang pemulihan hak pekerja migran, dan menegaskan tanggung renteng agen, alat yang dipakai negara asal untuk membuat perekrut ikut bertanggung jawab atas majikan di luar negeri.",
+   "kin": [
+    {
+     "id": "serrano-2009",
+     "rel": "builds"
+    },
+    {
+     "id": "kr-severance-2016",
+     "rel": "compare"
+    },
+    {
+     "id": "mk-127-2023",
+     "rel": "compare"
+    }
+   ],
+   "gaps": [
+    {
+     "en": "Was Joy Cabiles actually paid? Has the clause been removed from the printed law?",
+     "id": "Apakah Joy Cabiles benar-benar dibayar? Apakah klausul itu telah dihapus dari teks undang-undang?"
+    }
+   ],
+   "stars": 2
+  },
+  {
+   "id": "br-stf-adpf-509-2020",
+   "checked": "2026-12-22",
+   "hook_en": "Builders asked Brazil's top court to scrap the public list of employers caught using slave labour. It refused.",
+   "hook_id": "Pengembang properti meminta pengadilan tertinggi Brasil menghapus daftar terbuka majikan yang tertangkap memakai kerja paksa. Pengadilan menolak.",
+   "why_en": "Brazil's 'dirty list' is one of the best-known tools against forced labour anywhere, and this ruling secured it. It shows naming and shaming backed by a court as a lawful tool, not a punishment.",
+   "why_id": "'Daftar kotor' Brasil adalah salah satu alat paling dikenal di dunia untuk melawan kerja paksa, dan putusan ini mengamankannya. Putusan ini menunjukkan bahwa mengumumkan nama pelanggar, dengan dukungan pengadilan, adalah alat yang sah, bukan hukuman.",
+   "story_en": [
+    "Since the 2000s Brazil's labour ministry has published a register of employers found, after inspection and an administrative process, to have kept workers in conditions analogous to slavery. In January 2018 the Supreme Federal Court announced that Abrainc, the Brazilian association of real estate developers, had asked it to declare the 2016 rule behind the list invalid: a register with the effect of a sanction, it argued, could only be created by statute [2][5].",
+    "In a virtual session ending on 14 September 2020 the Court, by majority, with Justice Marco Aurélio as rapporteur, rejected the claim. The list is not a sanction but active transparency about final administrative decisions, reached with a right of defence, and it rests on the Access to Information Law [1][2].",
+    "The list goes on. An employer stays on it for two years, and the ministry keeps adding names: 82 new employers in October 2026 alone [3][4]."
+   ],
+   "story_id": [
+    "Sejak 2000-an kementerian tenaga kerja Brasil menerbitkan daftar majikan yang, setelah inspeksi dan proses administratif, terbukti mempekerjakan orang dalam kondisi serupa perbudakan. Pada Januari 2018 Mahkamah Agung Federal mengumumkan bahwa asosiasi pengembang properti Brasil, Abrainc, telah memintanya menyatakan aturan tahun 2016 yang menjadi dasar daftar itu tidak sah: menurutnya, daftar yang berakibat seperti sanksi hanya dapat dibuat dengan undang-undang [2][5].",
+    "Dalam sidang virtual yang berakhir pada 14 September 2020 Mahkamah, dengan suara mayoritas dan Hakim Marco Aurélio sebagai pelapor, menolak gugatan itu. Daftar itu bukan sanksi melainkan keterbukaan aktif atas keputusan administratif yang sudah final, yang diambil dengan hak membela diri, dan berdasar pada Undang-Undang Akses Informasi [1][2].",
+    "Daftar itu terus berjalan. Majikan tercantum selama dua tahun, dan kementerian terus menambah nama: 82 majikan baru pada Oktober 2026 saja [3][4]."
+   ],
+   "path": [
+    {
+     "d": "2018-01",
+     "kind": "origin",
+     "en": "Abrainc challenges the rule behind the 'dirty list'.",
+     "id": "Abrainc menggugat aturan yang mendasari 'daftar kotor'.",
+     "refs": [
+      5
+     ]
+    },
+    {
+     "d": "2020-09-14",
+     "kind": "decision",
+     "en": "The Supreme Federal Court upholds the list as transparency, not punishment.",
+     "id": "Mahkamah Agung Federal menguatkan daftar itu sebagai keterbukaan, bukan hukuman.",
+     "refs": [
+      1,
+      2
+     ]
+    },
+    {
+     "d": "2024-09-13",
+     "kind": "law",
+     "en": "A new interministerial rule (Portaria 18/2024) now governs the list.",
+     "id": "Aturan antarkementerian baru (Portaria 18/2024) kini mengatur daftar itu.",
+     "refs": [
+      4
+     ]
+    },
+    {
+     "d": "2026-10",
+     "kind": "enforced",
+     "en": "The labour ministry adds 82 new employers to the list.",
+     "id": "Kementerian tenaga kerja menambahkan 82 majikan baru ke dalam daftar.",
+     "refs": [
+      4
+     ]
+    }
+   ],
+   "trivia": [
+    {
+     "en": "An earlier challenge to the list, ADI 5209, was dropped as moot when the 2011 rule it attacked was replaced [3].",
+     "id": "Gugatan sebelumnya terhadap daftar itu, ADI 5209, gugur karena aturan tahun 2011 yang digugatnya telah diganti [3].",
+     "refs": [
+      3
+     ]
+    }
+   ],
+   "refs": [
+    {
+     "t": "Supremo Tribunal Federal, 'Lista suja do trabalho escravo é constitucional' (STF news)",
+     "u": "https://portal.stf.jus.br/noticias/verNoticiaDetalhe.asp?idConteudo=451765&ori=1",
+     "kind": "official"
+    },
+    {
+     "t": "CBIC, 'Radar trabalhista: ministro do STF vota improcedente ADPF sobre lista suja', 15 September 2020",
+     "u": "https://cbic.org.br/relacoestrabalhistas/radar-trabalhista-ministro-do-stf-vota-improcedente-adpf-sobre-lista-suja-2/",
+     "kind": "secondary"
+    },
+    {
+     "t": "Supremo Tribunal Federal, ADI 5209 (initial petition)",
+     "u": "https://portal.stf.jus.br/peticaoInicial/verPeticaoInicial.asp?base=ADI&numProcesso=5209",
+     "kind": "official"
+    },
+    {
+     "t": "Ministério do Trabalho e Emprego, '“Lista Suja” do trabalho análogo à escravidão é atualizada com 82 novos empregadores', October 2026",
+     "u": "https://www.gov.br/trabalho-e-emprego/pt-br/noticias-e-conteudo/2026/outubro/201clista-suja201d-do-trabalho-analogo-a-escravidao-e-atualizada-com-82-novos-empregadores",
+     "kind": "official"
+    },
+    {
+     "t": "Supremo Tribunal Federal, 'Associação questiona portaria interministerial sobre trabalho análogo à escravidão' (STF news, 30 January 2018)",
+     "u": "https://portal.stf.jus.br/noticias/verNoticiaDetalhe.asp?idConteudo=368104&ori=1",
+     "kind": "official"
+    }
+   ],
+   "rate": {
+    "reach": 1,
+    "force": 1,
+    "afterlife": 1,
+    "debate": 1,
+    "attention": 0
+   },
+   "debate_en": "After Brasil Verde, the Inter-American Court's ruling against Brazil, the dirty list is one of the tools the country points to. Courts elsewhere have mostly dealt with forced labour through criminal cases; this is a rare top-court ruling on a public naming tool.",
+   "debate_id": "Setelah Brasil Verde, putusan Mahkamah HAM Antar-Amerika terhadap Brasil, daftar kotor adalah salah satu alat yang ditunjukkan negara itu. Pengadilan di tempat lain umumnya menangani kerja paksa melalui perkara pidana; inilah putusan pengadilan tertinggi yang langka tentang alat pengumuman nama secara terbuka.",
+   "kin": [
+    {
+     "id": "brasil-verde-2016",
+     "rel": "builds"
+    },
+    {
+     "id": "ecowas-koraou-2008",
+     "rel": "compare"
+    },
+    {
+     "id": "echr-vcl-2021",
+     "rel": "compare"
+    }
+   ],
+   "gaps": [
+    {
+     "en": "How many employers have been on the list in total, and how many workers were freed in the cases behind it?",
+     "id": "Berapa banyak majikan yang pernah tercantum dalam daftar itu, dan berapa banyak pekerja yang dibebaskan dalam perkara-perkara di baliknya?"
+    }
+   ],
+   "stars": 4
+  }
+ ]
+}

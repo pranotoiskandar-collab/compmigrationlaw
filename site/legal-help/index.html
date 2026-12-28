@@ -205,10 +205,10 @@ document.addEventListener('click', function (e) {
   };
   var T = {
     en: { all: "All countries", n: function (k, t) { return k + " of " + t + " places"; }, none: "Nothing matches. Try another country or clear the search.",
-      call: "Call", wa: "WhatsApp", web: "Website", mail: "Email", src: "Source", chk: "checked", noTel: "No verified phone number yet: use the website.",
+      call: "Call", wa: "WhatsApp", web: "Website", mail: "Email", src: "Source", chk: "checked", noTel: "No verified phone number yet: use the website.", by: "Gathered by",
       near: "Show the nearest first", nearOn: "Sorted by distance from you", nearErr: "Your location is not available.", km: "km away", map: "Directions" },
     id: { all: "Semua negara", n: function (k, t) { return k + " dari " + t + " tempat"; }, none: "Tidak ada yang cocok. Coba negara lain atau hapus pencarian.",
-      call: "Telepon", wa: "WhatsApp", web: "Situs", mail: "Email", src: "Sumber", chk: "diperiksa", noTel: "Belum ada nomor telepon terverifikasi: gunakan situsnya.",
+      call: "Telepon", wa: "WhatsApp", web: "Situs", mail: "Email", src: "Sumber", chk: "diperiksa", noTel: "Belum ada nomor telepon terverifikasi: gunakan situsnya.", by: "Dikumpulkan oleh",
       near: "Tampilkan yang terdekat", nearOn: "Diurutkan dari yang terdekat", nearErr: "Lokasi Anda tidak tersedia.", km: "km", map: "Petunjuk arah" }
   };
   var lang = function () { return document.documentElement.lang === "id" ? "id" : "en"; };
@@ -257,7 +257,7 @@ document.addEventListener('click', function (e) {
     if (p.lat != null && p.c !== "XB" && p.addr) o += '<a class="lh-out" href="https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(p.addr) + '" rel="noopener" target="_blank">' + t.map + '</a>';
     if (o) h += '<div>' + o + '</div>';
     if (!(p.tel || []).length && !(p.wa || []).length) h += '<p class="lh-meta">' + t.noTel + '</p>';
-    h += '<div class="lh-src">' + t.src + ": " + esc(p.src) + " · " + t.chk + " " + esc(p.checked) + '</div></li>';
+    h += '<div class="lh-src">' + t.src + ": " + esc(p.src) + " · " + t.chk + " " + esc(p.checked) + (p.by ? '<br>' + t.by + ": " + esc(p.by) + ", IMR" : "") + '</div></li>';
     return h;
   }
   function sos(L_) {

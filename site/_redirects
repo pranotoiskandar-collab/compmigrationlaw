@@ -37,3 +37,5 @@ https://www.theimr.org/press/*  https://press.theimr.org/:splat  301!
 /id/volunteer/*     /id/support/volunteer/:splat  301
 /why-we-need-you    /support/   301
 /why-we-need-you/   /support/   301
+/courses/understanding-law-beyond-the-west    /courses/#beyond-the-west   301
+/courses/understanding-law-beyond-the-west/   /courses/#beyond-the-west   301

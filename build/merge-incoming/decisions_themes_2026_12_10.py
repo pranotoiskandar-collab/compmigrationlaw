@@ -162,7 +162,7 @@ for r in rows("br_tst.tsv"):
     link = ("https://consultaprocessual.tst.jus.br/consultaProcessual/consultaTstNumUnica.do?consulta=Consultar"
             f"&conscsjt=&numeroTst={int(num)}&digitoTst={dig}&anoTst={year}&orgaoTst=5&tribunalTst={trt}&varaTst={vara}")
     out.append(entry(r["kind"], id="c-l-br-tst-" + slug(r["case"]), name=f"TST, {r['case']} ({r['topic'].split(';')[0]})",
-                     court=f"Superior Labour Court of Brazil ({r['organ']})", cc="BR", region="americas",
+                     court=f"Superior Labour Court of Brazil ({r['organ']})", cc="BR", region="latam",
                      forum=r.get("forum") or "destination", level="apex", date=r["date"], cite=r["case"], branch="private",
                      plain=f"Listing only; the official headnote (ementa) was read, not the full judgment. Subject: {r['topic']}.",
                      src=[{"t": "Superior Labour Court case record (tst.jus.br)", "u": link}]))
