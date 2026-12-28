@@ -35,9 +35,9 @@
   "status": "fail"
  },
  "ke-kenyalaw-immigration": {
-  "detail": "ok",
-  "since": "2026-11-20",
-  "status": "ok"
+  "detail": "refused (HTTP 503)",
+  "since": "2026-12-28",
+  "status": "fail"
  },
  "kr-lawgo-api": {
   "detail": "needs a key: add the repository secret LAWGO_OC (see source-watch/README.md)",
