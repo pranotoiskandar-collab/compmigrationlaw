@@ -17,5 +17,6 @@ link,"What the link is: official = government site; io = copy or notice held by 
 found_via,How the row was found,text
 summary,Plain summary written from the official page or the international organisation's record,text
 note,"Notes for editors: what was and was not opened or read, gaps",text
-verification,Unverified = found with AI help and not yet read in full by a person,Unverified
+verification,"Unverified = found with AI help and not yet checked by a person. Checked by a person = a named person opened the link, looked for the official full text, compared title, year, issuer and status with it, and wrote what it says about migrant workers, farm work or domestic work (not a reading of every page)",Unverified; Checked by a person
 last_checked,Date the row was found or last compared with its source,YYYY-MM-DD
+checked_by,"Name of the person who checked the row, credited with their agreement; empty if nobody has checked it yet",text

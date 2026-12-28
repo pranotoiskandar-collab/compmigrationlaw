@@ -28,7 +28,7 @@ TEMPLATE = ROOT / "site" / "laws" / "index.html"
 
 COLUMNS = ["id", "s", "region", "title", "title_original", "issuer", "kind", "period", "year",
            "adopted_by", "legal_force", "status", "topics", "url", "link", "found_via",
-           "summary", "note", "verification", "last_checked"]
+           "summary", "note", "verification", "last_checked", "checked_by"]
 
 REGIONS = [("international", "Regional bodies", "Badan kawasan"),
            ("africa", "Africa", "Afrika"),
@@ -88,8 +88,26 @@ def load_rows():
                 "period": period, "year": year, "adopted_by": adopted_by,
                 "legal_force": legal_force(kind, adopted_by), "status": status, "topics": topics,
                 "url": url, "link": link, "found_via": found_via, "summary": summary, "note": note,
-                "verification": "Unverified", "last_checked": checked})
+                "verification": "Unverified", "last_checked": checked, "checked_by": ""})
+    apply_checks(rows)
     return rows
+
+
+def apply_checks(rows):
+    """Mark the rows a named person has checked (checks.py) and add what they found."""
+    spec = importlib.util.spec_from_file_location("checks", HERE / "checks.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    by_id = {r["id"]: r for r in rows}
+    for rid, c in mod.CHECKS.items():
+        r = by_id[rid]  # a KeyError here means an id in checks.py is wrong
+        r["verification"] = "Checked by a person"
+        r["checked_by"] = c["by"]
+        r["last_checked"] = c["date"]
+        if c.get("url"):
+            r["url"], r["link"] = c["url"], c.get("link", r["link"])
+        if c.get("note"):
+            r["note"] = (r["note"] + " " if r["note"] else "") + "Person's check: " + c["note"]
 
 
 def existing_policy_rows():
@@ -136,7 +154,7 @@ def main_html(rows, older):
              f'<p class="ft-lede" data-id="Kebijakan, strategi, rencana aksi, kerangka kawasan dan nota kesepahaman antarpemerintah tentang migrasi dan pekerja migran. Semuanya diambil dari situs resmi atau dari salinan yang disimpan organisasi internasional.">National policies, strategies, action plans, regional frameworks and memoranda between governments on migration and migrant workers. All are taken from official sites or from copies kept by international organisations.</p></div>',
              '<div class="ft-wrap">',
              '<p class="ft-flag"><span data-id="Ini bukan hukum. Kebijakan menjelaskan apa yang ingin dilakukan pemerintah; kebijakan tidak memberi hak yang dapat dibawa ke pengadilan, kecuali jika hukum mengaturnya. Dokumen ini tidak dihitung dalam jumlah undang-undang atau putusan pengadilan kami.">These are not law. A policy says what a government means to do; it does not give rights that can be taken to court unless a law does. These documents are not counted in our figures for laws or court decisions.</span> '
-             '<span data-id="Baris-baris ini ditemukan dengan bantuan AI dan belum dibaca seluruhnya oleh seseorang.">The rows were found with the help of AI and have not yet been read in full by a person.</span> <a href="/ai-use/"><span data-id="Cara kami memakai AI">How we use AI</span></a></p>',
+             '<span data-id="Baris-baris ini ditemukan dengan bantuan AI. Baris yang bertanda &quot;Diperiksa oleh&quot; sudah dibandingkan dengan sumbernya oleh orang yang disebut namanya; baris lain belum diperiksa oleh seseorang.">The rows were found with the help of AI. Rows marked &quot;Checked by&quot; have been compared with their source by the person named; the others have not yet been checked by a person.</span> <a href="/ai-use/"><span data-id="Cara kami memakai AI">How we use AI</span></a></p>',
              f'<p class="ft-note"><span data-id="Jumlah dokumen">Documents</span>: {len(rows)} · <span data-id="Negara">Countries</span>: {n_c} · <span data-id="Diperbarui">Updated</span>: {max(r["last_checked"] for r in rows)}</p>']
     for code, en, idn in REGIONS:
         rs = [r for r in rows if r["region"] == code]
@@ -159,7 +177,9 @@ def main_html(rows, older):
                 f'<br><small>{e(r["issuer"])} · {e(src)}</small>'
                 f'<details><summary style="cursor:pointer;font-size:15px">Summary</summary><p style="margin:6px 0">{e(r["summary"])}</p>'
                 + (f'<p style="margin:6px 0;font-size:15px;color:#3D5A4D">{e(r["note"])}</p>' if r["note"] else "")
-                + '</details></td>'
+                + '</details>'
+                + (f'<p class="imr-checked-by" style="margin:4px 0 0;font-size:15px;color:#1E6B4A"><span data-id="Diperiksa oleh">Checked by</span>: {e(r["checked_by"])}, IMR · {e(r["last_checked"])}</p>' if r["checked_by"] else "")
+                + '</td>'
                 f'<td style="padding:8px">{e(KINDS.get(r["kind"], r["kind"]))}</td>'
                 f'<td style="padding:8px">{e(r["period"] or r["year"])}</td>'
                 f'<td style="padding:8px">{e(STATUS.get(r["status"], r["status"]))}</td>'
@@ -181,7 +201,8 @@ def build_page(rows, older):
     s = TEMPLATE.read_text(encoding="utf-8")
     title = "Migration policies (not law)"
     desc = ("National migration and labour migration policies, strategies, action plans, regional frameworks and "
-            "memoranda between governments, from official sources. Context for the law; not law.")
+            "memoranda between governments, from official sources, some checked by a named person. "
+            "Context for the law; not law.")
     s = s.replace("Laws in plain words (Indonesian summaries)", title)
     s = re.sub(r'(<meta name="description" content=")[^"]*', lambda m: m.group(1) + desc, s)
     s = re.sub(r'(<meta property="og:description" content=")[^"]*', lambda m: m.group(1) + desc, s)
