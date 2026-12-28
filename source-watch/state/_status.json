@@ -50,9 +50,9 @@
   "status": "fail"
  },
  "np-lawcommission": {
-  "detail": "ok",
-  "since": "2026-11-20",
-  "status": "ok"
+  "detail": "could not be read (URLError: <urlopen error timed out>)",
+  "since": "2026-12-28",
+  "status": "fail"
  },
  "om-mjla-laws": {
   "detail": "checked by hand: the law list is filled in by scripts; open it in a browser",

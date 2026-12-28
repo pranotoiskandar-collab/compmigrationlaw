@@ -1,16 +1,11 @@
-# Source watch, 2026-12-21
+# Source watch, 2026-12-28
 
-10 of 23 sources read. 4 new item(s) in `source-watch/found/new-2026-12-21.csv`.
+9 of 23 sources read. 1 new item(s) in `source-watch/found/new-2026-12-28.csv`.
 
 ## New items to read and confirm
 
-- **SG · eLitigation published judgments: foreign domestic worker** (Singapore Courts): 1 new
-  - KLERRA PTE. LTD. v CHEW SEE CHEONG DANNY  <https://www.elitigation.sg/gd/s/2026_SGDC_397>
-- **SA · Ministerial decisions** (Ministry of Human Resources and Social Development): 1 new
-  - A ministerial decision to raise the minimum wages for Saudis in the 61706 ranges  <https://www.hrsd.gov.sa/en/knowledge-centre/decisions-and-regulations/ministerial-decisions/778074>
-- **NP · Nepal Law Commission: foreign employment** (Nepal Law Commission): 2 new
-  - https://lawcommission.gov.np/content/13648/certain-nepal-acts-on-forests-and-environment-/  <https://lawcommission.gov.np/content/13648/certain-nepal-acts-on-forests-and-environment-/>
-  - https://lawcommission.gov.np/content/13647/alternative-development-finance-operational-manual--2083/  <https://lawcommission.gov.np/content/13647/alternative-development-finance-operational-manual--2083/>
+- **KE · Kenya Law: judgments on immigration and migrant workers** (National Council for Law Reporting): 1 new
+  - Platkiewicz v Industrial Promotion Services (Kenya) Limited (Petition E154 of 2025) [2026] KEELRC 15524 (KLR) (21 December 2026) (Judgment) 2026-12-21 <https://kenyalaw.org/akn/ke/judgment/keelrc/2026/15524/eng@2026-12-21>
 
 ## Work for a person
 
@@ -28,4 +23,5 @@ Sources the watch could not read. Items marked NEW stopped working this week (or
 - KW · Ministry of Justice laws (PDF list) (Ministry of Justice): checked by hand: the page shows a captcha. Check by hand: <https://www.moj.gov.kw/AR/Pages/MojLaws.aspx>
 - PH · Department of Migrant Workers issuances (official guidance) (Department of Migrant Workers): checked by hand: the issuances page is filled in by scripts; open it in a browser. Check by hand: <https://dmw.gov.ph/>
 - BD · Laws of Bangladesh, chronological index (Legislative and Parliamentary Affairs Division): checked by hand: the site does not answer GitHub within 60 seconds; open the chronological index. Check by hand: <http://bdlaws.minlaw.gov.bd/>
+- NEW NP · Nepal Law Commission: foreign employment (Nepal Law Commission): could not be read (URLError: <urlopen error timed out>). Check by hand: <https://lawcommission.gov.np/>
 - KR · law.go.kr precedents: foreign workers (Open API) (Ministry of Government Legislation): needs a key: add the repository secret LAWGO_OC (see source-watch/README.md). Check by hand: <https://www.law.go.kr/>
