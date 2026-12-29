@@ -462,6 +462,8 @@ def form_block():
 
 
 WK_CSS = """<style>
+/* No dark-mode rules here: theimr.org keeps its light cream look on dark-mode phones, so light text
+   meant for a dark page was unreadable on the white cards (oto, 30 Dec 2026). */
 .wk-grid{grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr))}
 .wk-card{display:flex;flex-direction:column;scroll-margin-top:90px}
 .wk-card p{font-size:15.5px}
@@ -486,8 +488,6 @@ WK_CSS = """<style>
 .wk-next{margin:8px 0 0;padding-left:22px}
 .wk-next li{margin:6px 0}
 .wk-next-h{margin-top:28px}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .wk-first{background:#3A3124}:root:not([data-theme="light"]) .wk-who,:root:not([data-theme="light"]) .wk-why,:root:not([data-theme="light"]) .wk-note,:root:not([data-theme="light"]) .wk-form small{color:#D8CDBA}}
-:root[data-theme="dark"] .wk-first{background:#3A3124}:root[data-theme="dark"] .wk-who,:root[data-theme="dark"] .wk-why,:root[data-theme="dark"] .wk-note,:root[data-theme="dark"] .wk-form small{color:#D8CDBA}
 </style>"""
 
 # A card's button picks its choice in the form (also from /support/?choice=research or #research links),
@@ -663,8 +663,6 @@ CSS = """<style>
 .sp-table{overflow-x:auto}
 #sp-tip{position:fixed;z-index:80;pointer-events:none;max-width:280px;padding:7px 10px;border-radius:6px;background:#2E2116;color:#FFFFFF;font:14px/1.4 'Figtree',system-ui,sans-serif;box-shadow:0 2px 8px rgba(0,0,0,.2)}
 @media (max-width:560px){.sp-years{height:200px}.sp-hrow{grid-template-columns:78px 1fr 44px}.sp-cols>div b{font-size:10.5px}}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .sp-fig{background:#2A241C;border-color:#5B5446}:root:not([data-theme="light"]) .sp-legend,:root:not([data-theme="light"]) .sp-cap,:root:not([data-theme="light"]) .sp-hrow b,:root:not([data-theme="light"]) .sp-hrow small,:root:not([data-theme="light"]) .sp-gl em,:root:not([data-theme="light"]) .sp-cols>div b,:root:not([data-theme="light"]) .sp-mini b{color:#D8CDBA}}
-:root[data-theme="dark"] .sp-fig{background:#2A241C;border-color:#5B5446}:root[data-theme="dark"] .sp-legend,:root[data-theme="dark"] .sp-cap,:root[data-theme="dark"] .sp-hrow b,:root[data-theme="dark"] .sp-hrow small,:root[data-theme="dark"] .sp-gl em,:root[data-theme="dark"] .sp-cols>div b,:root[data-theme="dark"] .sp-mini b{color:#D8CDBA}
 @media print{.sp-table[open] summary{display:none}#sp-tip{display:none}}
 </style>"""
 
