@@ -1,0 +1,236 @@
+#!/usr/bin/env python3
+"""Publish step: write a check page for every IMR certificate and the Open Badges files.
+
+Runs in the Netlify build after tools/imr_mark/run.py (so it does not mark the
+certificate PDFs, and the /v/ folder already exists). It needs no secret: the
+credentials were signed beforehand by tools/certificates/issue.py.
+
+Writes:
+  /v/<ID>/                 check page (status, details, signature check in the browser)
+  /v/<ID>/credential.json  the Open Badges 3.0 credential, readable
+  /v/<ID>/credential.jwt   the same, signed by IMR (what badge wallets and verifiers read)
+  /v/<ID>/certificate.pdf  the printed certificate, when data/certificates/pdf/<ID>.pdf exists
+  /certificates/           how IMR certificates work + "check an ID" box
+  /certificates/issuer.json, jwks.json, achievements/<programme>.json, badge-internship.png
+"""
+import html as H
+import json
+import shutil
+import sys
+import urllib.parse
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+sys.path.insert(0, str(HERE.parent / "publish"))
+import certcommon as C  # noqa: E402
+
+E = H.escape
+
+CSS = """<style>
+.cert-kicker{font-family:Figtree,system-ui,sans-serif;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#6d625a}
+.cert-sub{font-style:italic;color:#6d625a;margin:0}
+.cert-status{display:flex;gap:20px;align-items:center;background:#fff;border:1px solid #E2D6C2;border-left:6px solid #1E6B4A;border-radius:12px;padding:18px 22px;margin:24px 0}
+.cert-status.no{border-left-color:#8F4422}.cert-status.demo{border-left-color:#A88A4E}
+.cert-status .big{font-family:Figtree,system-ui,sans-serif;font-weight:700;font-size:20px;color:#1E6B4A}
+.cert-status.no .big{color:#8F4422}.cert-status.demo .big{color:#7A5E2A}
+.cert-status .big span{font-weight:400;color:#6d625a;font-size:16px}
+.cert-status p{margin:4px 0 0}
+.cert-status .id{font-style:italic;color:#6d625a;font-size:15px}
+.cert-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:26px;align-items:start}
+.cert-table{border-collapse:collapse;width:100%;font-family:Figtree,system-ui,sans-serif;font-size:15px;background:#fff;border:1px solid #E2D6C2;border-radius:12px;overflow:hidden}
+.cert-table th,.cert-table td{text-align:left;padding:10px 14px;border-top:1px solid #E2D6C2;vertical-align:top}
+.cert-table tr:first-child th,.cert-table tr:first-child td{border-top:0}
+.cert-table th{width:36%;font-weight:600;color:#6d625a}
+.cert-table th small{display:block;font-weight:400;font-style:italic;font-size:13px}
+.cert-name{font-family:'Libre Caslon Display','Caslon Display',Georgia,serif;font-size:23px}
+.cert-side{background:#fff;border:1px solid #E2D6C2;border-radius:12px;padding:16px 18px;font-family:Figtree,system-ui,sans-serif;font-size:14.5px}
+.cert-side img{display:block;margin:0 auto 10px}
+.cert-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.cert-btn{font-family:Figtree,system-ui,sans-serif;font-size:15px;font-weight:600;border:1.5px solid #2A211B;border-radius:999px;padding:8px 17px;text-decoration:none;color:#2A211B;background:transparent;cursor:pointer}
+.cert-btn.li{border-color:#0A66C2;color:#0A66C2}
+.cert-sig{font-family:Figtree,system-ui,sans-serif;margin-top:10px}.cert-sig.ok{color:#1E6B4A}.cert-sig.no{color:#8F4422}
+.cert-signers{display:flex;gap:34px;flex-wrap:wrap;font-family:Figtree,system-ui,sans-serif;font-size:14.5px}
+.cert-signers b{font-size:17px;display:block}
+.cert-check{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}
+.cert-check input{font-family:Figtree,system-ui,sans-serif;font-size:16px;padding:9px 14px;border:1.5px solid #2A211B;border-radius:999px;background:#fff;min-width:230px;letter-spacing:.05em;text-transform:uppercase}
+.cert-tech{font-family:Figtree,system-ui,sans-serif;font-size:14px}
+.cert-tech code{font-size:12.5px;word-break:break-all}
+@media (max-width:760px){.cert-grid{grid-template-columns:1fr}.cert-status{flex-direction:column;align-items:flex-start;gap:10px}}
+</style>"""
+
+TICK = ('<svg width="60" height="60" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="none" stroke="#1E6B4A" stroke-width="2"/>'
+        '<circle cx="32" cy="32" r="24" fill="#1E6B4A"/><path d="M20 33 l8 8 l16 -18" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>')
+CROSS = ('<svg width="60" height="60" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="none" stroke="#8F4422" stroke-width="2"/>'
+         '<circle cx="32" cy="32" r="24" fill="#8F4422"/><path d="M23 23 L41 41 M41 23 L23 41" stroke="#fff" stroke-width="4.5" stroke-linecap="round"/></svg>')
+DEMO = ('<svg width="60" height="60" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="none" stroke="#A88A4E" stroke-width="2"/>'
+        '<text x="32" y="40" text-anchor="middle" font-family="Figtree,sans-serif" font-size="22" font-weight="700" fill="#A88A4E">?</text></svg>')
+
+CHECK_FORM = """<form class="cert-check" onsubmit="var v=this.querySelector('input').value.trim().toUpperCase().split(' ').join('');if(v){location.href='/v/'+encodeURIComponent(v)+'/';}return false;">
+<input aria-label="Certificate ID" placeholder="C1-001-7K4Q" autocomplete="off"><button class="cert-btn" type="submit">Check · Periksa</button></form>"""
+
+# Checks IMR's RS256 signature on credential.jwt inside the reader's browser (WebCrypto), against
+# the public key IMR publishes at /certificates/jwks.json, and that the signed text matches this page.
+SIG_JS = """<script>
+(function(){
+  var box=document.getElementById('cert-sig'); if(!box||!(window.crypto&&crypto.subtle)) return;
+  function b64u(s){s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';var b=atob(s),a=new Uint8Array(b.length);for(var i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return a;}
+  function say(ok,t){box.className='cert-sig '+(ok?'ok':'no');box.innerHTML=t;}
+  Promise.all([fetch('credential.jwt').then(function(r){return r.text();}),fetch('/certificates/jwks.json').then(function(r){return r.json();})]).then(function(x){
+    var jwt=x[0].trim(),p=jwt.split('.'),key=(x[1].keys||[])[0];
+    return crypto.subtle.importKey('jwk',{kty:'RSA',n:key.n,e:key.e,alg:'RS256',ext:true},{name:'RSASSA-PKCS1-v1_5',hash:'SHA-256'},false,['verify']).then(function(k){
+      return crypto.subtle.verify('RSASSA-PKCS1-v1_5',k,b64u(p[2]),new TextEncoder().encode(p[0]+'.'+p[1]));
+    }).then(function(ok){
+      var body=JSON.parse(new TextDecoder().decode(b64u(p[1])));
+      var same=body.credentialSubject&&body.credentialSubject.identifier&&body.credentialSubject.identifier[0].identityHash===box.getAttribute('data-name');
+      if(ok&&same) say(true,'<strong>Digital signature valid.</strong> IMR&#39;s signature on this badge was checked in your browser just now. <i>Tanda tangan digital sah.</i>');
+      else say(false,'<strong>Signature check failed.</strong> Please write to secretariat@theimr.org. <i>Pemeriksaan tanda tangan gagal.</i>');
+    });
+  }).catch(function(){say(false,'The digital signature could not be checked from this browser. The details above still come from IMR&#39;s register.');});
+})();
+</script>"""
+
+
+def linkedin(row, p):
+    issued = C.date(row["issued"])
+    q = {"startTask": "CERTIFICATION_NAME", "name": f"{p['name']}, Cohort {row['cohort']}",
+         "organizationName": C.ORG, "issueYear": issued.year, "issueMonth": issued.month,
+         "certUrl": C.check_url(row["id"]), "certId": row["id"]}
+    return "https://www.linkedin.com/profile/add?" + urllib.parse.urlencode(q)
+
+
+def status_box(row, p):
+    st = row["status"]
+    if st == "withdrawn":
+        when = f" on {C.nice(row['withdrawn_on'])}" if row["withdrawn_on"] else ""
+        when_id = f" pada {C.nice(row['withdrawn_on'], 'id')}" if row["withdrawn_on"] else ""
+        return (f'<div class="cert-status no">{CROSS}<div><div class="big">Withdrawn <span>· Dicabut</span></div>'
+                f'<p>IMR issued this certificate but withdrew it{when}. It is no longer valid.</p>'
+                f'<p class="id">IMR pernah menerbitkan sertifikat ini, tetapi mencabutnya{when_id}. Sertifikat ini tidak berlaku lagi.</p></div></div>')
+    if st == "demo":
+        return (f'<div class="cert-status demo">{DEMO}<div><div class="big">Sample only <span>· Contoh saja</span></div>'
+                '<p>This page shows how a certificate check looks. It was not issued to a real person.</p>'
+                '<p class="id">Halaman ini menunjukkan tampilan pemeriksaan sertifikat. Sertifikat ini tidak diberikan kepada orang sungguhan.</p></div></div>')
+    return (f'<div class="cert-status">{TICK}<div><div class="big">Valid certificate <span>· Sertifikat sah</span></div>'
+            f'<p>The {C.ORG} issued this certificate to the person named below. These details come from IMR&#39;s own register.</p>'
+            '<p class="id">Institute for Migrant Rights menerbitkan sertifikat ini untuk orang yang namanya tercantum di bawah. '
+            'Rincian ini berasal dari catatan IMR sendiri.</p></div></div>')
+
+
+def check_page(row, has_pdf):
+    p = C.PROGRAMMES[row["programme"]]
+    cid = row["id"]
+    skills = " · ".join(E(s.strip()[:1].upper() + s.strip()[1:]) for s in row["skills"].split(";") if s.strip())
+    skills_id = " · ".join(E(s.strip()[:1].upper() + s.strip()[1:]) for s in row["skills_id"].split(";") if s.strip())
+    rows = [
+        ("Awarded to", "Diberikan kepada", f'<span class="cert-name">{E(row["name"])}</span>'
+         + (f'<br>{E(row["study"])}' if row["study"] else "")),
+        ("Programme", "Program", f'{E(p["name"])}, Cohort {E(row["cohort"])}<br><i>{E(p["name_id"])}, Angkatan {E(row["cohort"])}</i>'),
+        ("Dates", "Tanggal", f'{C.span(row)}<br><i>{C.span(row, "id")}</i>'),
+        ("Track", "Jalur", f'{E(row["track"])}<br><i>{E(row["track_id"])}</i>'),
+        ("Work done", "Hasil kerja", f'{E(row["work"])}<br><i>{E(row["work_id"])}</i>'),
+        ("Hours", "Jam kerja", f'About {E(row["hours"])} hours · <i>sekitar {E(row["hours"])} jam</i>'),
+        ("Skills", "Kompetensi", f'{skills}<br><i>{skills_id}</i>'),
+        ("Issued", "Diterbitkan", f'{C.nice(row["issued"])}, {E(row["place"])} · No. {E(row["number"])}'),
+    ]
+    table = '<table class="cert-table">' + "".join(
+        f'<tr><th>{a}<small>{b}</small></th><td>{c}</td></tr>' for a, b, c in rows) + "</table>"
+    btns = []
+    if has_pdf:
+        btns.append('<a class="cert-btn" href="certificate.pdf">Download PDF</a>')
+    if row["status"] == "valid":
+        btns.append(f'<a class="cert-btn li" href="{E(linkedin(row, p))}" rel="noopener">Add to LinkedIn</a>')
+    side = (f'<div class="cert-side"><img src="/certificates/badge-internship.png" alt="IMR seal" width="120" height="120">'
+            f'<b>Open Badge</b> · <span>digital certificate</span><br>'
+            '<span>This certificate is also a signed digital badge in the international Open Badges 3.0 format, '
+            'which badge wallets, universities and employers can read and check.</span>'
+            f'<div id="cert-sig" class="cert-sig" data-name="{E(row["name"])}">Checking IMR&#39;s digital signature…</div>'
+            f'<div class="cert-btns">{"".join(btns)}</div></div>')
+    signers = "".join(f'<div><b>{E(n)}</b>{E(r)} · <i>{E(ri)}</i></div>' for n, r, ri in C.SIGNERS)
+    body = (CSS + '<div data-noi18n>'
+            f'<div class="cert-kicker">Certificate check · Periksa sertifikat</div>'
+            f'<h1 style="margin:6px 0 2px">{E(p["title"])}</h1>'
+            f'<p class="cert-sub">{E(p["title_id"])} · ID {E(cid)}</p>'
+            + status_box(row, p)
+            + f'<div class="cert-grid"><div>{table}</div>{side}</div>'
+            f'<h2>Signed by · Ditandatangani oleh</h2><div class="cert-signers">{signers}</div>'
+            f'<h2>What this programme is · Tentang program ini</h2><p>{E(p["description"])}</p>'
+            f'<p><i>{E(p["description_id"])}</i></p>'
+            '<h2>Check another certificate · Periksa sertifikat lain</h2>'
+            '<p>Type the ID printed under the QR code on the certificate.</p>' + CHECK_FORM +
+            '<p>If a certificate you were shown does not match this page, or its ID is not found, please write to '
+            '<a href="mailto:secretariat@theimr.org">secretariat@theimr.org</a> with the ID. '
+            '<a href="/certificates/">How IMR certificates work</a>.</p>'
+            '<details class="cert-tech"><summary>Technical details (for verifiers)</summary>'
+            f'<p>Credential: <a href="credential.json">credential.json</a> · signed VC-JWT (RS256): '
+            f'<a href="credential.jwt">credential.jwt</a> · issuer: <a href="/certificates/issuer.json">issuer.json</a> · '
+            f'public key: <a href="/certificates/jwks.json">jwks.json</a></p></details>'
+            '</div>' + (SIG_JS if row["status"] != "withdrawn" else ""))
+    title = f"Certificate {cid}" + ("" if row["status"] != "demo" else " (sample)")
+    from pagekit import make_page
+    make_page(f"v/{cid}", C.check_url(cid), title,
+              f"Check an {C.ORG} certificate: {p['title']}, ID {cid}.", body,
+              extra_head='<meta name="robots" content="noindex">\n')
+
+
+def info_page(n):
+    body = (CSS + '<div data-noi18n>'
+            '<div class="cert-kicker">Certificates · Sertifikat</div>'
+            '<h1 style="margin:6px 0 10px">How IMR certificates work</h1>'
+            '<p>Every certificate IMR gives, for example to the interns of each cohort, has its own ID and QR code. '
+            'Scanning the code, or typing the ID below, opens a page on theimr.org that shows what the certificate says, '
+            'who signed it, and whether it is still valid.</p>'
+            '<p><i>Setiap sertifikat dari IMR, misalnya untuk peserta magang setiap angkatan, memiliki nomor ID dan kode QR sendiri. '
+            'Pindai kodenya, atau ketik ID-nya di bawah, untuk membuka halaman di theimr.org yang menunjukkan isi sertifikat, '
+            'siapa yang menandatanganinya, dan apakah sertifikat itu masih berlaku.</i></p>'
+            '<h2>Check a certificate · Periksa sertifikat</h2>' + CHECK_FORM +
+            '<h2>A digital badge too</h2>'
+            '<p>Each certificate is also issued as a digital badge in Open Badges 3.0, the open international format for '
+            'digital certificates (1EdTech). The badge is signed with IMR&#39;s key, so badge wallets, universities and employers '
+            'can check it without contacting us. Holders can add it to LinkedIn from their check page.</p>'
+            '<p>For verifiers: issuer profile <a href="/certificates/issuer.json">issuer.json</a>, '
+            'public key <a href="/certificates/jwks.json">jwks.json</a>. Each check page links its own signed credential.</p>'
+            '<h2>Privacy</h2><p>A check page shows only what the printed certificate itself says. Check pages are hidden from '
+            'search engines and are not listed anywhere, so a page can only be opened by someone who has the ID.</p>'
+            f'<p style="font-size:14px;color:#6d625a">Questions: <a href="mailto:secretariat@theimr.org">secretariat@theimr.org</a></p>'
+            '</div>')
+    from pagekit import make_page
+    make_page("certificates", f"{C.SITE_URL}/certificates/", "How IMR certificates work",
+              "Check that an Institute for Migrant Rights certificate is genuine: type its ID or scan its QR code. "
+              "IMR certificates are also signed Open Badges 3.0.", body)
+
+
+def main():
+    out = C.SITE / "certificates"
+    (out / "achievements").mkdir(parents=True, exist_ok=True)
+    shutil.copy(C.DATA / "badge-internship.png", out / "badge-internship.png")
+    (out / "issuer.json").write_text(json.dumps(C.issuer_profile(), indent=2, ensure_ascii=False), encoding="utf-8")
+    jwk = json.loads(C.PUBLIC_KEY.read_text(encoding="utf-8"))
+    (out / "jwks.json").write_text(json.dumps({"keys": [jwk]}, indent=2), encoding="utf-8")
+    made, skipped = 0, []
+    seen = set()
+    for row in C.rows():
+        if row["programme"] not in seen:
+            seen.add(row["programme"])
+            ach = {"@context": C.CONTEXT, **C.achievement(row)}
+            (out / "achievements" / f"{C.PROGRAMMES[row['programme']]['slug']}.json").write_text(
+                json.dumps(ach, indent=2, ensure_ascii=False), encoding="utf-8")
+        jwt = C.ISSUED / f"{row['id']}.jwt"
+        if not jwt.exists():
+            skipped.append(row["id"])
+            continue
+        pdf = C.PDF / f"{row['id']}.pdf"
+        check_page(row, pdf.exists())
+        d = C.SITE / "v" / row["id"]
+        shutil.copy(jwt, d / "credential.jwt")
+        shutil.copy(C.ISSUED / f"{row['id']}.json", d / "credential.json")
+        if pdf.exists():
+            shutil.copy(pdf, d / "certificate.pdf")
+        made += 1
+    info_page(made)
+    note = f"; not signed yet, so no page: {', '.join(skipped)}" if skipped else ""
+    print(f"Certificates: {made} check page(s) under /v/, info page /certificates/{note}")
+
+
+if __name__ == "__main__":
+    main()
