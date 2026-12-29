@@ -13,6 +13,8 @@ One shared wording, EN + ID (other pages and threads reuse HELP_EN / HELP_ID and
   link is copied).
 - Country pages (EN and ID) that hold unchecked decisions or say IMR has not coded the country yet:
   the same box, worded for the page, under the opening paragraph.
+- The interactive collection (/court-decisions/): cd.js draws the same box in the decision panel
+  (helpUs; keep its wording and languages in step with this file).
 Clicks are counted: event/help-us/<volunteer|share>/<page> (imr-events.js, [data-imr-help]).
 Runs after 99_downloads_up.py.
 """
@@ -74,7 +76,7 @@ html:not([lang="id"]) .imr-helpus .hu-id{display:none!important}html[lang="id"] 
 </style>"""
 
 # One small script per page: the share sheet on phones, otherwise copy the link.
-JS = """<script>document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest(".hu-share");if(!b)return;var u=location.href.split("#")[0],t=document.title;if(navigator.share){navigator.share({title:t,url:u}).catch(function(){});return}var done=function(){b.querySelectorAll(".hu-lbl").forEach(function(s){s.textContent=s.getAttribute("data-done")})};if(navigator.clipboard){navigator.clipboard.writeText(u).then(done,function(){prompt("",u)})}else{prompt("",u)}});</script>"""
+JS = """<script>document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest(".hu-share");if(!b)return;var u=b.getAttribute("data-url")?new URL(b.getAttribute("data-url"),location.href).href:location.href.split("#")[0],t=document.title;if(navigator.share){navigator.share({title:t,url:u}).catch(function(){});return}var done=function(){b.querySelectorAll(".hu-lbl").forEach(function(s){s.textContent=s.getAttribute("data-done")})};if(navigator.clipboard){navigator.clipboard.writeText(u).then(done,function(){prompt("",u)})}else{prompt("",u)}});</script>"""
 
 
 def both(en, id_, tag="span"):
@@ -155,6 +157,16 @@ def countries():
     print(f"  help us: box on {done} country pages (EN + ID)")
 
 
+def collection():
+    """The interactive collection draws the box itself (cd.js helpUs); it needs the style and share script."""
+    f = SITE / "court-decisions" / "index.html"
+    h = f.read_text(encoding="utf-8")
+    if ".imr-helpus{" not in h:
+        f.write_text(add_assets(h), encoding="utf-8")
+        print("  help us: style and share script on /court-decisions/ (box drawn by cd.js)")
+
+
 if __name__ == "__main__":
     decisions()
     countries()
+    collection()
