@@ -43,10 +43,10 @@ SECONDARY = {
 
 CSS_DEC = """<style>
 #imr-dl-top{margin:14px 0 18px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;font-family:'Figtree',system-ui,sans-serif}
-#imr-dl-top .dl-btn{display:inline-block;padding:10px 18px;border:2px solid #172D24;border-radius:999px;color:#172D24;font-weight:600;font-size:17px;line-height:1.3;text-decoration:none;background:#fff}
-#imr-dl-top .dl-btn:hover,#imr-dl-top .dl-btn:focus{background:#172D24;color:#fff}
+#imr-dl-top .dl-btn{display:inline-block;padding:10px 18px;border:1.5px solid #8F4422;border-radius:4px;color:#8F4422;font-weight:600;font-size:17px;line-height:1.3;text-decoration:none;background:transparent}
+#imr-dl-top .dl-btn:hover,#imr-dl-top .dl-btn:focus{background:#8F4422;color:#fff}
 #imr-dl-top .dl-from{font-size:14px;color:#3D5A4D;flex-basis:100%;margin:-2px 0 0}
-#imr-dl-top .dl-jump{font-size:16px;color:#172D24;text-underline-offset:3px}
+#imr-dl-top .dl-jump{font-size:16px;color:#8F4422;text-underline-offset:3px}
 html:not([lang="id"]) #imr-dl-top .dl-id{display:none!important}html[lang="id"] #imr-dl-top .dl-en{display:none!important}
 </style>"""
 
