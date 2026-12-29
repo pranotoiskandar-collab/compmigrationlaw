@@ -51,5 +51,6 @@ if sm.exists():
 llms = SITE / "llms.txt"
 if llms.exists() and "theimr.org/support/" not in llms.read_text(encoding="utf-8"):
     with llms.open("a", encoding="utf-8") as f:
-        f.write("\n## Support IMR\n- [Why we need you](https://theimr.org/support/): how far the court decisions have been read, "
-                "trends in migration case law, and how volunteers, partner law schools and funders can help\n")
+        f.write("\n## Work with IMR\n- [Work with us](https://theimr.org/support/): the ways to work with the Institute for Migrant Rights "
+                "(volunteer or intern, research with the data, partner law schools, NGOs, unions and public bodies, funders), "
+                "one short form, and why the court decisions still need readers\n")

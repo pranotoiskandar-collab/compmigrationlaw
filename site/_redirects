@@ -37,5 +37,12 @@ https://www.theimr.org/press/*  https://press.theimr.org/:splat  301!
 /id/volunteer/*     /id/support/volunteer/:splat  301
 /why-we-need-you    /support/   301
 /why-we-need-you/   /support/   301
+# Short addresses for flyers and emails (oto 29 Dec 2026: "Make it easy to work with us").
+/work-with-us       /support/   301
+/work-with-us/      /support/   301
+/collaborate        /support/   301
+/collaborate/       /support/   301
+/kerja-sama         /id/support/   301
+/kerja-sama/        /id/support/   301
 /courses/understanding-law-beyond-the-west    /courses/#beyond-the-west   301
 /courses/understanding-law-beyond-the-west/   /courses/#beyond-the-west   301
