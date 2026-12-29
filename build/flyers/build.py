@@ -3,6 +3,7 @@ generic (no named agency or body, no personal contact line), in the site look wi
 
 Run from the repository root:  python3 build/flyers/build.py          (HTML, PDFs, thumbnails, web pages)
                                python3 build/flyers/build.py --pages  (web pages only, no rendering)
+                               python3 build/flyers/build.py --only=students  (render one sector's PDFs)
 Needs Playwright (node) and pdftoppm for the PDFs.
 
 Writes
@@ -31,6 +32,7 @@ sys.path.insert(1, str(ROOT / "build" / "growth-pages"))
 from text_sectors import GOV_EN, GOV_ID, IO_EN, IO_ID, WORK_EN, WORK_ID, UNI_EN, UNI_ID  # noqa: E402
 from text_ngo_students import NGO_EN, NGO_ID, STU_EN, STU_ID  # noqa: E402
 from taglines import PRINT_CSS, SECTOR_TAGLINE, tagline_html  # noqa: E402
+from next_links import HEAD as NEXT_HEAD, NEXT  # noqa: E402
 
 # (slug, EN text, ID text, title EN, title ID, one line EN, one line ID)
 SECTORS = [
@@ -69,6 +71,35 @@ def pdf_name(slug, lang):
     return f"imr-flyer-{slug}-{lang}.pdf"
 
 
+def site_href(path, lang, ref=None):
+    """Link to a site page. The Indonesian flyer opens pages in Indonesian (?lang=id; there are no /id/
+    copies of most pages). With ref (PDF only) the link is absolute and says which flyer sent the reader."""
+    path = path or "/"
+    if path.startswith("/id/"):
+        path, lang = path[3:], "id"
+    if not path.endswith("/") and "." not in path.rsplit("/", 1)[-1]:
+        path += "/"
+    q = (["lang=id"] if lang == "id" else []) + ([f"ref={ref}"] if ref else [])
+    return ("https://theimr.org" if ref else "") + path + ("?" + "&".join(q) if q else "")
+
+
+def link_urls(s, lang="en", ref=None):
+    """Make theimr.org/... and the e-mail address in the text into links."""
+    s = re.sub(r"(?<!@)\btheimr\.org(/[a-z0-9\-/]*)?",
+               lambda m: f'<a href="{site_href(m.group(1), lang, ref)}">theimr.org{m.group(1) or ""}</a>', s)
+    return s.replace("secretariat@theimr.org", '<a href="mailto:secretariat@theimr.org">secretariat@theimr.org</a>')
+
+
+def next_print(slug, lang, ref):
+    items = NEXT.get(slug)
+    if not items:
+        return ""
+    cells = "".join(
+        f'<a href="{site_href(p, lang, ref)}"><b>{te if lang == "en" else ti} →</b><span>{de if lang == "en" else di}</span>'
+        f'<i>theimr.org{p.rstrip("/")}</i></a>' for te, ti, de, di, p in items)
+    return f'<div class="next"><h2>{NEXT_HEAD[lang]}</h2><div class="row">{cells}</div></div>'
+
+
 # ---------------------------------------------------------------- the printed flyer (A4, two pages)
 # Bottom of the footer on a page that fits (px at 96 dpi); and the shrink steps for page 1
 # when the tagline pushes a page past it.
@@ -80,17 +111,21 @@ FIT = [".page:first-of-type .steps,.page:first-of-type .mid{zoom:.96}",
 
 def flyer(L, fit=0):
     lang = L["lang"]
+    ref = f"flyer-{L.get('slug', 'x')}-{lang}"  # GoatCounter shows this as the referrer
+    lk = lambda t: link_urls(t, lang, ref)  # noqa: E731
     stats = "".join(f"<div><b>{n}</b><span>{t}</span></div>" for n, t in L["stats"])
     steps = "".join(f"<li><b>{h}</b>{p}</li>" for h, p in L["steps"])
-    who = "".join(f"<li><b>{h}</b>{p}" + (f"<span class='u'>{u}</span>" if u else "") + "</li>" for h, p, u in L["who"])
+    who = "".join((f"<li><a class='h' href='{site_href(u[10:], lang, ref)}'><b>{h}</b></a>{p}<span class='u'>{lk(u)}</span>" if u
+                   else f"<li><b>{h}</b>{p}") + "</li>" for h, p, u in L["who"])
     offers = "".join(f"<div><b>{h}</b>{p}</div>" for h, p in L["offers"])
-    how = "".join(f"<li>{x}</li>" for x in L["how"])
+    how = "".join(f"<li>{lk(x)}</li>" for x in L["how"])
     know = "".join(f"<li>{x}</li>" for x in L["know"])
     extra = (CSS_ID if lang == "id" else "") + PRINT_CSS + L.get("css", "") + (FIT[fit - 1] if fit else "")
     tag = tagline_html(L.get("tagline"), lang)  # one tagline per material, see taglines.py
     pg = {"en": "Page", "id": "Halaman"}[lang]
-    mast = f"""<header class="mast">{LOGO}<div><b>{ORG}</b><small>{PROJ[lang]}</small></div><div class="r"><strong>{L['tag']}</strong>{L['site']}</div></header>"""
-    wide = f"""<div class="wide" style="border-left-color:var(--amber)"><div class="kick">{L['wide_h']}</div><p>{L['wide']}</p></div>""" if L.get("wide") else ""
+    mast = f"""<header class="mast">{LOGO}<div><b>{ORG}</b><small>{PROJ[lang]}</small></div><div class="r"><strong>{L['tag']}</strong>{lk(L['site'])}</div></header>"""
+    foot = lk(FOOT[lang])
+    wide = f"""<div class="wide" style="border-left-color:var(--amber)"><div class="kick">{L['wide_h']}</div><p>{lk(L['wide'])}</p></div>""" if L.get("wide") else ""
     dest = ""
     if L.get("dest"):
         row = "".join(f"<div><b>{n}</b><span>{t}</span></div>" for n, t in L["dest"])
@@ -104,7 +139,7 @@ def flyer(L, fit=0):
 <div class="steps"><h2>{L['steps_h']}</h2><ol>{steps}</ol></div>
 <div class="mid"><div><h2>{L['who_h']}</h2><ul class="who">{who}</ul></div>
 <div><div class="box"><div class="kick">{L['ex_h']}</div><p>{L['ex']}</p></div><div class="box g"><div class="kick">{L['b2_h']}</div><p>{L['b2']}</p></div></div></div>
-<div class="foot"><span>{FOOT[lang]}</span><span class="pg">{pg} 1/2</span></div>
+<div class="foot"><span>{foot}</span><span class="pg">{pg} 1/2</span></div>
 </section>
 <section class="page p2">
 {mast}
@@ -113,9 +148,10 @@ def flyer(L, fit=0):
 <div class="sp"></div>{wide}
 <div class="sp"></div><div class="two"><div class="how"><h2>{L['how_h']}</h2><ol>{how}</ol></div>
 <div class="know"><h2>{L['know_h']}</h2><ul>{know}</ul></div></div>
-<div class="sp"></div><div class="cta" style="margin-top:auto"><h2>{L['cta_h']}</h2><p>{L['cta']}</p></div>
+{next_print(L.get('slug'), lang, ref)}
+<div class="sp"></div><div class="cta" style="margin-top:auto"><h2>{L['cta_h']}</h2><p>{lk(L['cta'])}</p></div>
 <p class="note">{L['note']}</p>
-<div class="foot"><span>{FOOT[lang]}</span><span class="pg">{pg} 2/2</span></div>
+<div class="foot"><span>{foot}</span><span class="pg">{pg} 2/2</span></div>
 </section></body></html>"""
 
 
@@ -123,10 +159,13 @@ def render():
     OUT.mkdir(exist_ok=True)
     FILES.mkdir(parents=True, exist_ok=True)
     texts = {}
+    only = [x.split("=", 1)[1] for x in sys.argv if x.startswith("--only=")]  # e.g. --only=students
     for slug, en, idn, *_ in SECTORS:
+        if only and slug not in only:
+            continue
         for L in (en, idn):
             name = f"imr-flyer-{slug}-{L['lang']}"
-            texts[name] = {"tagline": SECTOR_TAGLINE.get(slug), **L}
+            texts[name] = {"tagline": SECTOR_TAGLINE.get(slug), "slug": slug, **L}
     names = list(texts)
     # Render; a page that runs past its footer line gets its page-1 body shrunk a little, and again.
     todo, level = names, 0
@@ -192,17 +231,15 @@ WEB_CSS = """<style>
 .fl-note{color:#3D5A4D;font-size:14.5px;margin-top:22px}
 .fl-dl{margin-top:16px}
 .fl-u{display:block;color:#1E6B4A;font-size:14.5px;font-weight:600}
+.fl-cards a.fl-h{color:inherit;text-decoration:none}.fl-cards a.fl-h:hover b{text-decoration:underline}
+.fl-cards.fl-next{grid-template-columns:repeat(auto-fill,minmax(min(185px,100%),1fr))}
+.fl-next a{display:block;background:#FFFFFF;border:1px solid #1E6B4A;border-radius:6px;padding:12px 14px;font-size:15.5px;line-height:1.5;color:#172D24;text-decoration:none}
+.fl-next a b{display:block;font-size:16.5px;margin-bottom:3px;color:#1E6B4A}.fl-next a:hover{background:#EEF4F0}
 </style>"""
 
 
 def strip(s):
     return re.sub(r"<[^>]+>", "", s)
-
-
-def link_urls(s):
-    """Make theimr.org/... and the e-mail address in the text into links."""
-    s = re.sub(r"\btheimr\.org(/[a-z0-9\-/]*)?", lambda m: f'<a href="{m.group(1) or "/"}">theimr.org{m.group(1) or ""}</a>', s)
-    return s.replace("secretariat@theimr.org", '<a href="mailto:secretariat@theimr.org">secretariat@theimr.org</a>')
 
 
 def web_body(L, slug):
@@ -211,13 +248,20 @@ def web_body(L, slug):
          "id": dict(pdf="Unduh PDF (2 halaman, A4)", all="Semua selebaran", ex="Contoh")}[lang]
     stats = "".join(f"<div><b>{n}</b><span>{t}</span></div>" for n, t in L["stats"])
     steps = "".join(f"<li><b>{h}.</b> {p}</li>" for h, p in L["steps"])
-    who = "".join(f"<div><b>{h}</b>{p}" + (f'<span class="fl-u">{link_urls(u)}</span>' if u else "") + "</div>" for h, p, u in L["who"])
+    lk = lambda t: link_urls(t, lang)  # noqa: E731
+    who = "".join((f'<div><a class="fl-h" href="{site_href(u[10:], lang)}"><b>{h}</b></a>{p}<span class="fl-u">{lk(u)}</span>' if u
+                   else f"<div><b>{h}</b>{p}") + "</div>" for h, p, u in L["who"])
+    nxt = ""
+    if NEXT.get(slug):
+        nxt = f"<h2>{NEXT_HEAD[lang]}</h2><div class='fl-cards fl-next'>" + "".join(
+            f'<a href="{site_href(pa, lang)}"><b>{te if lang == "en" else ti} →</b>{de if lang == "en" else di}</a>'
+            for te, ti, de, di, pa in NEXT[slug]) + "</div>"
     offers = "".join(f"<div><b>{h}</b>{p}</div>" for h, p in L["offers"])
     dest = ""
     if L.get("dest"):
         dest = (f"<h2>{L['dest_h']}</h2><div class='fl-stats'>" + "".join(f"<div><b>{n}</b><span>{t}</span></div>" for n, t in L["dest"])
                 + f"</div><p class='fl-note'>{L['dest_note']}</p>")
-    wide = f"<div class='fl-box amber'><b>{L['wide_h']}</b><p>{link_urls(L['wide'])}</p></div>" if L.get("wide") else ""
+    wide = f"<div class='fl-box amber'><b>{L['wide_h']}</b><p>{lk(L['wide'])}</p></div>" if L.get("wide") else ""
     pdf = pdf_name(slug, lang)
     return f"""<div class="fl-{lang}" lang="{lang}" data-noi18n data-pn-skip>
 <div class="fl-top"><div><p class="fl-kick">{L['tag']}</p><h1>{L['headline']}</h1>{tagline_html(SECTOR_TAGLINE.get(slug), lang, "fl-tagline")}</div>
@@ -231,9 +275,10 @@ def web_body(L, slug):
 <div class="fl-box"><b>{L['b2_h']}</b><p>{L['b2']}</p></div>
 <h2>{L['offers_h']}</h2><div class="fl-cards">{offers}</div>
 {dest}{wide}
-<h2>{L['how_h']}</h2><ol>{''.join(f'<li>{link_urls(x)}</li>' for x in L['how'])}</ol>
+<h2>{L['how_h']}</h2><ol>{''.join(f'<li>{lk(x)}</li>' for x in L['how'])}</ol>
 <h2>{L['know_h']}</h2><ul>{''.join(f'<li>{x}</li>' for x in L['know'])}</ul>
-<h2>{L['cta_h']}</h2><p>{link_urls(L['cta'])}</p>
+{nxt}
+<h2>{L['cta_h']}</h2><p>{lk(L['cta'])}</p>
 <p class="fl-note">{L['note']}</p>
 </div>"""
 
