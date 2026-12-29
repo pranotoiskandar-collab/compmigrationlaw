@@ -104,6 +104,8 @@ def apply_checks(rows):
         r["verification"] = "Checked by a person"
         r["checked_by"] = c["by"]
         r["last_checked"] = c["date"]
+        if c.get("year"):
+            r["year"] = c["year"]
         if c.get("url"):
             r["url"], r["link"] = c["url"], c.get("link", r["link"])
         if c.get("note"):

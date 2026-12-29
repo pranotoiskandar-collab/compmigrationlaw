@@ -7,7 +7,7 @@ title_original,"Title in the original language, where recorded",text
 issuer,Ministry or body that issued the document,text
 kind,Kind of document,policy | strategy | action-plan | roadmap | programme | mechanism | response-plan | regional-framework | mou
 period,"Years the document covers, where it says so",YYYY-YYYY
-year,Year adopted or launched,YYYY
+year,"Year adopted or launched; for rows checked by a person, the year of formal approval (publication or launch date in the note). The id keeps the year it was first given",YYYY
 adopted_by,"How it was adopted (cabinet, ministry, decree, regional summit, signature)",text
 legal_force,"Plain statement of legal force. Policies are not law. Where a policy was adopted by a decree or regulation, that act binds state bodies, but the policy gives no rights by itself. Memoranda between governments are often not treaties; their force depends on their terms",text
 status,"current; ended = its period is over; superseded = replaced by a newer document; draft; unknown",current | ended | superseded | draft | unknown
