@@ -31,6 +31,7 @@
     var el = e.target.closest(DL);
     if (el) {
       var name = (el.getAttribute("href") || el.id || el.textContent || "").trim().replace(/\s+/g, " ").slice(0, 80);
+      if (el.getAttribute("data-dl-where")) name += " @" + el.getAttribute("data-dl-where"); /* e.g. the top-of-page links */
       send("event/download" + page + name, "Download: " + name + " (" + page + ")");
       return;
     }
