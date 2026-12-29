@@ -43,7 +43,11 @@ PROGRAMMES = {
 }
 
 FIELDS = ["id", "status", "name", "study", "programme", "cohort", "start", "end", "track", "track_id",
-          "work", "work_id", "hours", "skills", "skills_id", "number", "issued", "place", "withdrawn_on", "note"]
+          "work", "work_id", "hours", "skills", "skills_id", "number", "issued", "place", "withdrawn_on", "note",
+          "grade", "supervisor", "work_links", "cosigner"]
+
+GRADES = {"satisfactory": ("Satisfactory", "Cukup"), "good": ("Good", "Baik"), "very good": ("Very good", "Sangat baik"),
+          "excellent": ("Excellent", "Istimewa")}
 
 MONTHS_EN = ["January", "February", "March", "April", "May", "June", "July", "August", "September",
              "October", "November", "December"]
@@ -81,6 +85,15 @@ def span(row, lang="en"):
     return left + joiner + nice(row["end"], lang)
 
 
+def links(row):
+    return [u.strip() for u in row["work_links"].split(";") if u.strip().startswith("https://")]
+
+
+def cosigner(row):
+    parts = [x.strip() for x in row["cosigner"].split(";")]
+    return parts if len(parts) == 3 and all(parts) else None
+
+
 def check_url(cid):
     return f"{SITE_URL}/v/{cid}/"
 
@@ -101,6 +114,10 @@ def achievement(row):
         "image": {"id": BADGE_IMAGE, "type": "Image", "caption": "IMR seal"},
         "creator": issuer_ref(),
         "inLanguage": "en",
+        "resultDescription": [{"id": f"{SITE_URL}/certificates/achievements/{p['slug']}.json#assessment",
+                               "type": ["ResultDescription"], "name": "Supervisor's overall assessment",
+                               "resultType": "PerformanceLevel",
+                               "allowedValue": [v[0] for v in GRADES.values()]}],
     }
 
 
@@ -143,7 +160,10 @@ def credential(row):
             "activityStartDate": f"{row['start']}T00:00:00Z",
             "activityEndDate": f"{row['end']}T00:00:00Z",
             "narrative": narrative,
+            **({"result": [{"type": ["Result"], "resultDescription": f"{SITE_URL}/certificates/achievements/{p['slug']}.json#assessment",
+                            "value": GRADES[row["grade"]][0]}]} if row["grade"] in GRADES else {}),
         },
         "evidence": [{"id": check_url(cid), "type": ["Evidence"], "name": "IMR check page",
-                      "description": f"Certificate number {row['number']}, issued {nice(row['issued'])} in {row['place']}."}],
+                      "description": f"Certificate number {row['number']}, issued {nice(row['issued'])} in {row['place']}."}]
+                    + [{"id": u, "type": ["Evidence"], "name": "Work gathered or checked by the holder"} for u in links(row)],
     }

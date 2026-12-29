@@ -59,6 +59,22 @@
         "email": "secretariat@theimr.org"
       },
       "inLanguage": "en",
+      "resultDescription": [
+        {
+          "id": "https://theimr.org/certificates/achievements/internship.json#assessment",
+          "type": [
+            "ResultDescription"
+          ],
+          "name": "Supervisor's overall assessment",
+          "resultType": "PerformanceLevel",
+          "allowedValue": [
+            "Satisfactory",
+            "Good",
+            "Very good",
+            "Excellent"
+          ]
+        }
+      ],
       "tag": [
         "legal research with primary sources",
         "verification of court records",
@@ -69,7 +85,16 @@
     },
     "activityStartDate": "2027-01-18T00:00:00Z",
     "activityEndDate": "2027-04-09T00:00:00Z",
-    "narrative": "Institute for Migrant Rights Internship, Cohort 1, 18 January to 9 April 2027. Track: Court decision verification. Work done: Checked 42 court decisions on migrant workers against official sources. About 120 hours of work."
+    "narrative": "Institute for Migrant Rights Internship, Cohort 1, 18 January to 9 April 2027. Track: Court decision verification. Work done: Checked 42 court decisions on migrant workers against official sources. About 120 hours of work.",
+    "result": [
+      {
+        "type": [
+          "Result"
+        ],
+        "resultDescription": "https://theimr.org/certificates/achievements/internship.json#assessment",
+        "value": "Very good"
+      }
+    ]
   },
   "evidence": [
     {
@@ -79,6 +104,20 @@
       ],
       "name": "IMR check page",
       "description": "Certificate number 000/IMR/MAG/IV/2027, issued 16 April 2027 in Cianjur."
+    },
+    {
+      "id": "https://theimr.org/court-decisions/",
+      "type": [
+        "Evidence"
+      ],
+      "name": "Work gathered or checked by the holder"
+    },
+    {
+      "id": "https://theimr.org/migration-law/national-laws/",
+      "type": [
+        "Evidence"
+      ],
+      "name": "Work gathered or checked by the holder"
     }
   ]
 }

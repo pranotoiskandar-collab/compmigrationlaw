@@ -133,6 +133,18 @@ def check_page(row, has_pdf):
         ("Skills", "Kompetensi", f'{skills}<br><i>{skills_id}</i>'),
         ("Issued", "Diterbitkan", f'{C.nice(row["issued"])}, {E(row["place"])} · No. {E(row["number"])}'),
     ]
+    if row["supervisor"]:
+        rows.insert(6, ("Supervised by", "Pembimbing", E(row["supervisor"])))
+    if row["grade"] in C.GRADES:
+        g, gi = C.GRADES[row["grade"]]
+        rows.insert(7, ("Assessment", "Penilaian", f'<b>{g}</b> · <i>{gi}</i><br><span style="font-size:13px;color:#6d625a">'
+                        'Supervisor&#39;s overall assessment, from IMR&#39;s written evaluation · penilaian umum pembimbing</span>'))
+    work = C.links(row)
+    if work:
+        rows.append(("Work you can see", "Hasil kerja yang bisa dilihat",
+                     "<br>".join(f'<a href="{E(u)}">{E(u.replace("https://", ""))}</a>' for u in work)
+                     + '<br><span style="font-size:13px;color:#6d625a">Items on theimr.org that credit this person · '
+                       '<i>entri di theimr.org yang mencantumkan nama orang ini</i></span>'))
     table = '<table class="cert-table">' + "".join(
         f'<tr><th>{a}<small>{b}</small></th><td>{c}</td></tr>' for a, b, c in rows) + "</table>"
     btns = []
@@ -147,6 +159,10 @@ def check_page(row, has_pdf):
             f'<div id="cert-sig" class="cert-sig" data-name="{E(row["name"])}">Checking IMR&#39;s digital signature…</div>'
             f'<div class="cert-btns">{"".join(btns)}</div></div>')
     signers = "".join(f'<div><b>{E(n)}</b>{E(r)} · <i>{E(ri)}</i></div>' for n, r, ri in C.SIGNERS)
+    co = C.cosigner(row)
+    if co:
+        signers += f'<div><b>{E(co[0])}</b>{E(co[1])}, {E(co[2])} · <i>co-signer · turut menandatangani</i></div>'
+
     body = (CSS + '<div data-noi18n>'
             f'<div class="cert-kicker">Certificate check · Periksa sertifikat</div>'
             f'<h1 style="margin:6px 0 2px">{E(p["title"])}</h1>'
@@ -156,6 +172,8 @@ def check_page(row, has_pdf):
             f'<h2>Signed by · Ditandatangani oleh</h2><div class="cert-signers">{signers}</div>'
             f'<h2>What this programme is · Tentang program ini</h2><p>{E(p["description"])}</p>'
             f'<p><i>{E(p["description_id"])}</i></p>'
+            '<p><a href="/internship/">How the internship works: selection, supervision and assessment</a> · '
+            '<a href="/internship/#id"><i>Cara kerja program magang</i></a></p>'
             '<h2>Check another certificate · Periksa sertifikat lain</h2>'
             '<p>Type the ID printed under the QR code on the certificate.</p>' + CHECK_FORM +
             '<p>If a certificate you were shown does not match this page, or its ID is not found, please write to '
@@ -190,6 +208,7 @@ def info_page(n):
             'can check it without contacting us. Holders can add it to LinkedIn from their check page.</p>'
             '<p>For verifiers: issuer profile <a href="/certificates/issuer.json">issuer.json</a>, '
             'public key <a href="/certificates/jwks.json">jwks.json</a>. Each check page links its own signed credential.</p>'
+            '<p>How interns are chosen, supervised and assessed: <a href="/internship/">the IMR internship</a>.</p>'
             '<h2>Privacy</h2><p>A check page shows only what the printed certificate itself says. Check pages are hidden from '
             'search engines and are not listed anywhere, so a page can only be opened by someone who has the ID.</p>'
             f'<p style="font-size:14px;color:#6d625a">Questions: <a href="mailto:secretariat@theimr.org">secretariat@theimr.org</a></p>'
@@ -198,6 +217,60 @@ def info_page(n):
     make_page("certificates", f"{C.SITE_URL}/certificates/", "How IMR certificates work",
               "Check that an Institute for Migrant Rights certificate is genuine: type its ID or scan its QR code. "
               "IMR certificates are also signed Open Badges 3.0.", body)
+
+
+INTERN_EN = [
+    ("What it is", """<p>A twelve-week research internship on IMR's open databases, <i>Migration Jurisprudence from the South</i>: court decisions and laws on migrant workers from more than 120 countries. It is online, 8 to 10 hours a week, in a small group of about 8 to 12 interns. It is unpaid, and IMR never charges a fee.</p>"""),
+    ("Cohort 1", """<p>Applications by 3 January 2027 · results by 11 January 2027 · internship from 18 January to 9 April 2027.</p>"""),
+    ("How interns are chosen", """<p>By a written task, not an interview. Applicants send a one-page CV, a motivation of up to 200 words, and a plain summary (about 150 words) of one decision from <a href="/court-decisions/">theimr.org/court-decisions/</a> with a link to its official source. IMR scores every application with the same written rubric.</p>"""),
+    ("What interns do", """<p>Each intern works in one track tied to the databases: checking records against official sources, coding decisions a second time so IMR can measure how reliable its coding is, writing plain-language summaries, watching for new laws and rules, reviewing translations, or following up what happened after a case.</p>"""),
+    ("Supervision", """<p>Every intern has a named supervisor from IMR's research staff, gets feedback on each batch of work, and has their work reviewed before it is published.</p>"""),
+    ("Assessment", """<p>At the end, the intern writes a short final report (what they did, what they found, what could be better), and the supervisor fills in IMR's written evaluation: accuracy, use of primary sources, reliability, clarity of writing and teamwork. The evaluation gives an overall assessment: <b>satisfactory</b>, <b>good</b>, <b>very good</b> or <b>excellent</b>.</p>
+<p>A certificate is given to interns who complete their track and agreed hours, hand in the final report, and receive at least "satisfactory".</p>"""),
+    ("What interns receive", """<ul><li>A certificate signed by IMR's Executive Director and the Chair of its Advisory Board, with an ID and QR code that open its <a href="/certificates/">check page</a>.</li>
+<li>The same certificate as a signed digital badge (Open Badges 3.0) that can be added to LinkedIn.</li>
+<li>With their consent, their name on each item they gathered, linked from the check page, so anyone can see the work itself.</li>
+<li>A letter for their university (surat keterangan) and, on request, a reference letter from their supervisor.</li></ul>"""),
+    ("Rules that protect people", """<p>Interns never see Legal Clinic submissions or the personal data of people who ask IMR for help, and they do not give legal advice. IMR treats states neutrally: the data compares law and does not rank countries.</p>"""),
+]
+INTERN_ID = [
+    ("Apa ini", """<p>Program magang riset selama dua belas minggu pada basis data terbuka IMR, <i>Pandangan Hukum Migrasi dari Dunia Berkembang</i>: putusan pengadilan dan peraturan tentang pekerja migran dari lebih dari 120 negara. Program ini daring, 8 sampai 10 jam per minggu, dalam kelompok kecil berisi sekitar 8 sampai 12 peserta. Program ini tidak berbayar, dan IMR tidak pernah memungut biaya.</p>"""),
+    ("Angkatan 1", """<p>Pendaftaran paling lambat 3 Januari 2027 · hasil seleksi paling lambat 11 Januari 2027 · magang 18 Januari sampai 9 April 2027.</p>"""),
+    ("Cara seleksi", """<p>Melalui tugas tertulis, tanpa wawancara. Pendaftar mengirim CV satu halaman, motivasi paling banyak 200 kata, dan ringkasan sederhana (sekitar 150 kata) atas satu putusan dari <a href="/court-decisions/">theimr.org/court-decisions/</a> beserta tautan ke sumber resminya. IMR menilai setiap pendaftaran dengan rubrik tertulis yang sama.</p>"""),
+    ("Tugas peserta", """<p>Setiap peserta bekerja pada satu jalur yang terkait dengan basis data: memeriksa catatan terhadap sumber resmi, mengode ulang putusan agar IMR dapat mengukur keandalan pengodeannya, menulis ringkasan dengan bahasa sederhana, memantau peraturan baru, memeriksa terjemahan, atau menelusuri apa yang terjadi setelah suatu perkara.</p>"""),
+    ("Pendampingan", """<p>Setiap peserta memiliki pembimbing dari tim peneliti IMR, menerima masukan atas setiap kelompok pekerjaan, dan hasil kerjanya diperiksa sebelum diterbitkan.</p>"""),
+    ("Penilaian", """<p>Di akhir program, peserta menulis laporan akhir singkat (apa yang dikerjakan, apa yang ditemukan, apa yang dapat diperbaiki), dan pembimbing mengisi formulir evaluasi tertulis IMR: ketelitian, penggunaan sumber primer, keandalan, kejelasan tulisan, dan kerja sama. Evaluasi ini menghasilkan penilaian umum: <b>cukup</b>, <b>baik</b>, <b>sangat baik</b>, atau <b>istimewa</b>.</p>
+<p>Sertifikat diberikan kepada peserta yang menyelesaikan jalur dan jam kerja yang disepakati, menyerahkan laporan akhir, dan memperoleh penilaian paling rendah "cukup".</p>"""),
+    ("Yang diterima peserta", """<ul><li>Sertifikat yang ditandatangani Direktur Eksekutif IMR dan Ketua Dewan Penasihat, dengan ID dan kode QR yang membuka <a href="/certificates/">halaman pemeriksaannya</a>.</li>
+<li>Sertifikat yang sama dalam bentuk lencana digital bertanda tangan (Open Badges 3.0) yang dapat ditambahkan ke LinkedIn.</li>
+<li>Dengan persetujuan peserta, namanya dicantumkan pada setiap entri yang ia kumpulkan, dengan tautan dari halaman pemeriksaan, sehingga siapa pun dapat melihat hasil kerjanya.</li>
+<li>Surat keterangan untuk kampus dan, bila diminta, surat rekomendasi dari pembimbing.</li></ul>"""),
+    ("Aturan yang melindungi orang", """<p>Peserta tidak pernah melihat pengaduan ke Klinik Hukum atau data pribadi orang yang meminta bantuan IMR, dan tidak memberikan nasihat hukum. IMR bersikap netral terhadap negara: data ini membandingkan hukum dan tidak memeringkat negara.</p>"""),
+]
+
+
+def internship_page():
+    def sec(items):
+        return "".join(f"<h2>{h}</h2>{b}" for h, b in items)
+    body = (CSS + '<div data-noi18n>'
+            '<div class="cert-kicker">Internship · Program magang</div>'
+            '<h1 style="margin:6px 0 4px">The IMR internship</h1>'
+            '<p class="cert-sub">How interns are chosen, supervised and assessed · '
+            '<a href="#id">Baca dalam bahasa Indonesia</a></p>'
+            + sec(INTERN_EN) +
+            '<p>To apply, email <a href="mailto:secretariat@theimr.org">secretariat@theimr.org</a> with the subject '
+            '"IMR internship: [your university]".</p>'
+            '<hr style="margin:40px 0;border:0;border-top:1px solid #E2D6C2">'
+            '<h1 id="id" style="margin:6px 0 4px">Program magang IMR</h1>'
+            '<p class="cert-sub">Cara peserta dipilih, dibimbing, dan dinilai</p>'
+            + sec(INTERN_ID) +
+            '<p>Untuk mendaftar, kirim surel ke <a href="mailto:secretariat@theimr.org">secretariat@theimr.org</a> dengan subjek '
+            '"Magang IMR: [nama kampus]".</p></div>')
+    from pagekit import make_page
+    make_page("internship", f"{C.SITE_URL}/internship/", "The IMR internship",
+              "IMR's twelve-week online research internship on migrant worker law: selection by written task, "
+              "a named supervisor, written assessment, and a verifiable certificate. Cohort 1: 18 January to 9 April 2027.",
+              body)
 
 
 def main():
@@ -228,6 +301,7 @@ def main():
             shutil.copy(pdf, d / "certificate.pdf")
         made += 1
     info_page(made)
+    internship_page()
     note = f"; not signed yet, so no page: {', '.join(skipped)}" if skipped else ""
     print(f"Certificates: {made} check page(s) under /v/, info page /certificates/{note}")
 
