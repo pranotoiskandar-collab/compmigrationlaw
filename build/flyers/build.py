@@ -30,6 +30,7 @@ sys.path.insert(0, str(HERE))
 sys.path.insert(1, str(ROOT / "build" / "growth-pages"))
 from text_sectors import GOV_EN, GOV_ID, IO_EN, IO_ID, WORK_EN, WORK_ID, UNI_EN, UNI_ID  # noqa: E402
 from text_ngo_students import NGO_EN, NGO_ID, STU_EN, STU_ID  # noqa: E402
+from taglines import PRINT_CSS, SECTOR_TAGLINE, tagline_html  # noqa: E402
 
 # (slug, EN text, ID text, title EN, title ID, one line EN, one line ID)
 SECTORS = [
@@ -69,7 +70,15 @@ def pdf_name(slug, lang):
 
 
 # ---------------------------------------------------------------- the printed flyer (A4, two pages)
-def flyer(L):
+# Bottom of the footer on a page that fits (px at 96 dpi); and the shrink steps for page 1
+# when the tagline pushes a page past it.
+FOOT_BOTTOM = 1083
+FIT = [".page:first-of-type .steps,.page:first-of-type .mid{zoom:.96}",
+       ".page:first-of-type .steps,.page:first-of-type .mid{zoom:.92}.lead{line-height:1.34!important}",
+       ".page:first-of-type .steps,.page:first-of-type .mid{zoom:.88}.lead{line-height:1.3!important}"]
+
+
+def flyer(L, fit=0):
     lang = L["lang"]
     stats = "".join(f"<div><b>{n}</b><span>{t}</span></div>" for n, t in L["stats"])
     steps = "".join(f"<li><b>{h}</b>{p}</li>" for h, p in L["steps"])
@@ -77,7 +86,8 @@ def flyer(L):
     offers = "".join(f"<div><b>{h}</b>{p}</div>" for h, p in L["offers"])
     how = "".join(f"<li>{x}</li>" for x in L["how"])
     know = "".join(f"<li>{x}</li>" for x in L["know"])
-    extra = (CSS_ID if lang == "id" else "") + L.get("css", "")
+    extra = (CSS_ID if lang == "id" else "") + PRINT_CSS + L.get("css", "") + (FIT[fit - 1] if fit else "")
+    tag = tagline_html(L.get("tagline"), lang)  # one tagline per material, see taglines.py
     pg = {"en": "Page", "id": "Halaman"}[lang]
     mast = f"""<header class="mast">{LOGO}<div><b>{ORG}</b><small>{PROJ[lang]}</small></div><div class="r"><strong>{L['tag']}</strong>{L['site']}</div></header>"""
     wide = f"""<div class="wide" style="border-left-color:var(--amber)"><div class="kick">{L['wide_h']}</div><p>{L['wide']}</p></div>""" if L.get("wide") else ""
@@ -89,7 +99,7 @@ def flyer(L):
 <section class="page">
 {mast}
 <div class="top"><div><div class="kick" style="margin-top:5mm">{L['kicker']}</div>
-<h1 class="hl">{L['headline']}</h1><p class="lead">{L['lead']}</p></div><figure><img src="../assets/ship-relief-1899.jpg" alt=""><figcaption>{CAP[lang]}</figcaption></figure></div>
+<h1 class="hl">{L['headline']}</h1>{tag}<p class="lead">{L['lead']}</p></div><figure><img src="../assets/ship-relief-1899.jpg" alt=""><figcaption>{CAP[lang]}</figcaption></figure></div>
 <div class="stats">{stats}</div>
 <div class="steps"><h2>{L['steps_h']}</h2><ol>{steps}</ol></div>
 <div class="mid"><div><h2>{L['who_h']}</h2><ul class="who">{who}</ul></div>
@@ -112,13 +122,26 @@ def flyer(L):
 def render():
     OUT.mkdir(exist_ok=True)
     FILES.mkdir(parents=True, exist_ok=True)
-    names = []
+    texts = {}
     for slug, en, idn, *_ in SECTORS:
         for L in (en, idn):
             name = f"imr-flyer-{slug}-{L['lang']}"
-            (OUT / f"{name}.html").write_text(flyer(L), encoding="utf-8")
-            names.append(name)
-    subprocess.run(["node", str(HERE / "render.js"), *names], cwd=HERE, check=True)
+            texts[name] = {"tagline": SECTOR_TAGLINE.get(slug), **L}
+    names = list(texts)
+    # Render; a page that runs past its footer line gets its page-1 body shrunk a little, and again.
+    todo, level = names, 0
+    while todo:
+        for name in todo:
+            (OUT / f"{name}.html").write_text(flyer(texts[name], level), encoding="utf-8")
+        res = subprocess.run(["node", str(HERE / "render.js"), *todo], cwd=HERE, check=True,
+                             capture_output=True, text=True).stdout
+        print(res, end="")
+        over = [ln.split()[0] for ln in res.splitlines()
+                if ln.split() and any(int(x.split(":")[1].split("/")[0]) > FOOT_BOTTOM for x in ln.split()[1:])]
+        level += 1
+        todo = over if level <= len(FIT) else []
+        if over and not todo:
+            print("STILL TOO LONG:", " ".join(over))
     from PIL import Image
     for name in names:
         pdf = OUT / f"{name}.pdf"
@@ -152,6 +175,9 @@ WEB_CSS = """<style>
 .fl h2{font-weight:500;font-size:25px;line-height:1.25;margin:34px 0 10px;padding-top:22px;border-top:1px solid #B2C7BC}
 .fl .fl-kick{margin:0;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:#1E6B4A;font-weight:600}
 .fl .fl-lead{font-size:18.5px;margin:16px 0 0}
+.fl .fl-tagline{margin:14px 0 0;padding:3px 0 3px 16px;border-left:4px solid #8F4422}
+.fl .fl-tagline b{display:block;font-family:'Libre Caslon Display',Georgia,serif;font-style:italic;font-weight:400;font-size:clamp(21px,2.6vw,27px);line-height:1.25;color:#2E2116}
+.fl .fl-tagline span{display:block;font-family:'Libre Caslon Text','Libre Caslon Display',Georgia,serif;font-size:17px;line-height:1.5;color:#2E2116}
 .fl-stats{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px;margin-top:22px}
 .fl-stats div{background:#FFFFFF;border:1px solid #B2C7BC;border-radius:6px;padding:12px 14px}
 .fl-stats b{display:block;font-size:28px;line-height:1.1;font-weight:600;color:#1E6B4A}
@@ -194,7 +220,7 @@ def web_body(L, slug):
     wide = f"<div class='fl-box amber'><b>{L['wide_h']}</b><p>{link_urls(L['wide'])}</p></div>" if L.get("wide") else ""
     pdf = pdf_name(slug, lang)
     return f"""<div class="fl-{lang}" lang="{lang}" data-noi18n data-pn-skip>
-<div class="fl-top"><div><p class="fl-kick">{L['tag']}</p><h1>{L['headline']}</h1></div>
+<div class="fl-top"><div><p class="fl-kick">{L['tag']}</p><h1>{L['headline']}</h1>{tagline_html(SECTOR_TAGLINE.get(slug), lang, "fl-tagline")}</div>
 <a href="/materials/flyers/files/{pdf}"><img class="gp-thumb" src="/materials/flyers/files/{pdf.replace('.pdf', '.jpg')}" alt="{html.escape(L['tag'])}: PDF" width="480" height="679" loading="lazy"></a></div>
 <p class="fl-dl"><a class="gp-btn" href="/materials/flyers/files/{pdf}" download>{T['pdf']}</a><a class="gp-btn ghost" href="/materials/flyers/">{T['all']}</a></p>
 <p class="fl-lead">{L['lead']}</p>

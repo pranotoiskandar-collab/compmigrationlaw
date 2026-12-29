@@ -2,6 +2,12 @@
    Loaded just before /assets/lang.js. Style: "kami" voice, "anda" in lower case mid-sentence. */
 (function () {
   var A = {
+"See how →": "Lihat caranya →",
+"Scattered wide, now side by side.": "Dulu berserakan, kini berdampingan.",
+"Compare two countries": "Bandingkan dua negara",
+"Open courses": "Kursus terbuka",
+"The law is there, scattered everywhere. We show you where, and how to make sense of it.": "Hukumnya ada, berserakan di mana-mana. Kami tunjukkan tempatnya, dan cara memahaminya.",
+"Courts, tribunals and ministries across Asia, Africa, the Middle East and Latin America already decide migrant workers’ cases and write the rules. Their work sits in many archives and languages, and no two countries record it the same way. We gather it in one place, code it the same way and explain it in plain words, with comparisons and short courses.": "Pengadilan, badan peradilan khusus (tribunal) dan kementerian di Asia, Afrika, Timur Tengah dan Amerika Latin sudah memutus perkara pekerja migran dan menulis aturannya. Hasil kerja mereka tersimpan di banyak arsip dan dalam banyak bahasa, dan tidak ada dua negara yang mencatatnya dengan cara yang sama. Kami mengumpulkannya di satu tempat, mengodenya dengan cara yang seragam dan menjelaskannya dengan bahasa sederhana, dilengkapi perbandingan dan kursus singkat.",
 "From Cianjur, West Java, since 2007": "Dari Cianjur, Jawa Barat, sejak 2007",
 "Working abroad should never mean losing your rights.": "Bekerja di luar negeri tidak boleh berarti kehilangan hak.",
 "We are a small team of lawyers, researchers and students. We assist migrant workers and their families to understand the law and use it, free of charge, and we share every court decision and law we gather so others can check our work.": "Kami merupakan tim kecil yang terdiri atas ahli hukum, peneliti dan mahasiswa. Kami membantu pekerja migran dan keluarganya memahami serta memakai hukum tanpa biaya, dan kami membagikan setiap putusan pengadilan dan peraturan yang kami himpun agar pihak lain dapat memeriksa kerja kami.",

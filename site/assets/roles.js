@@ -3,6 +3,8 @@
    What it does, in plain words:
    - The homepage "Start here" box asks the visitor what brings them here: help with work
      abroad, casework, teaching or research, study, policy work, reporting, or supporting IMR.
+   - Choosing opens the first of that visitor's places straight away (for example "I want to support
+     IMR" opens /support/). A suggestion they accept while reading leaves them on their page.
    - After they choose, the homepage shows a short "desk" for that visitor (the three places
      most useful to them first, then more), and moves the homepage sections that matter most
      to them nearer the top. Nothing is hidden: every section and every page stays.
@@ -243,6 +245,14 @@
     var go = function () { render(); };
     if (doc.startViewTransition && !reduced()) doc.startViewTransition(go); else go();
     say(key && BY[key] ? t(UI.done) + t(BY[key].short) : t(UI.undone));
+    // A choice made by hand also opens the role's first place (oto, 28 Dec 2026: "I want to support"
+    // seemed to do nothing, because it only rearranged the homepage). The homepage keeps the choice,
+    // so the desk of places is there on the way back. A suggestion accepted mid-reading stays put.
+    if (key && BY[key] && how !== 'suggested') {
+      var first = BY[key].lead[0][0];
+      if (!samePage(first)) { setTimeout(function () { location.href = first; }, 150); return true; }
+    }
+    return false;
   }
   function reduced() { return window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches; }
 
@@ -349,7 +359,7 @@
       panel.addEventListener('click', function (e) {
         var b = e.target.closest('button'); if (!b) return;
         if (b.classList.contains('imr-r-change')) { picking = true; render(); var f = panel.querySelector('.imr-r-pick[aria-pressed="true"]') || panel.querySelector('.imr-r-pick'); if (f) f.focus(); return; }
-        if (b.hasAttribute('data-role')) { picking = false; choose(b.getAttribute('data-role') || null); var h2 = panel.querySelector('.imr-r-h'); if (h2) { h2.setAttribute('tabindex', '-1'); h2.focus({preventScroll: true}); } }
+        if (b.hasAttribute('data-role')) { picking = false; if (choose(b.getAttribute('data-role') || null, 'pick')) return; var h2 = panel.querySelector('.imr-r-h'); if (h2) { h2.setAttribute('tabindex', '-1'); h2.focus({preventScroll: true}); } }
       });
     }
     var showPicker = !r || picking;
@@ -371,7 +381,7 @@
       hero.parentNode.insertBefore(heroAsk, hero.nextSibling);
       heroAsk.addEventListener('click', function (e) {
         var b = e.target.closest('[data-role]'); if (!b) return;
-        choose(b.getAttribute('data-role'), 'hero');
+        if (choose(b.getAttribute('data-role'), 'hero')) return;
         var target = start || doc.querySelector('.imr-start');
         if (target) setTimeout(function () {
           target.scrollIntoView({behavior: reduced() ? 'auto' : 'smooth', block: 'start'});
@@ -414,7 +424,7 @@
     var done = function (key, how) {
       if (finished) return; finished = true;
       if (d.open) d.close(); d.remove(); doc.documentElement.classList.remove('imr-r-locked');
-      choose(key, how);
+      if (choose(key, how)) return;
       if (key) { var target = start || doc.querySelector('.imr-start'); if (target) setTimeout(function () { target.scrollIntoView({behavior: reduced() ? 'auto' : 'smooth', block: 'start'}); }, 120); }
     };
     d.addEventListener('click', function (e) {

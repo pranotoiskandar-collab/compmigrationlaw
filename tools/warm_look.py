@@ -168,6 +168,7 @@ STORIES = [
 HERO_OLD = re.compile(r'<section class="hero split">\s*<div>.*?</div>\s*(<!-- imr-home-cases:start -->.*?<!-- imr-home-cases:end -->)\s*</section>', re.S)
 HERO_NEW = """<section class="hero split wm-hero">
 <div><span class="kick">From Cianjur, West Java, since 2007</span><h1>Working abroad should never mean losing your rights.</h1>
+<div class="wm-slogan"><b>Scattered wide, now side by side.</b><span>The law is there, scattered everywhere. We show you where, and how to make sense of it.</span> <a href="/databases/">See how →</a></div>
 <p>We are a small team of lawyers, researchers and students. We assist migrant workers and their families to understand the law and use it, free of charge, and we share every court decision and law we gather so others can check our work.</p>
 <p class="wm-act"><a class="btn" href="/legal-clinic/">Get free legal assistance →</a><a class="wm-link" href="/databases/">Explore the data →</a></p></div>
 <figure class="wm-ill"><img src="/images/borobudur/ship-relief-1899.jpg" srcset="/images/borobudur/ship-relief-1899-640.jpg 640w, /images/borobudur/ship-relief-1899.jpg 1200w" sizes="(max-width:760px) 100vw, 560px" alt="Stone relief of an outrigger sailing ship at Borobudur, Central Java" width="1200" height="770" decoding="async" fetchpriority="high">
@@ -230,8 +231,13 @@ main h1{line-height:1.08}
 .wm-hero{display:-ms-grid;display:grid!important;grid-template-columns:minmax(0,7fr) minmax(0,5fr)!important;grid-gap:0 48px!important;gap:0 48px!important;align-items:start!important;padding-top:40px!important}
 .wm-hero>div{display:contents}
 .wm-hero .kick,.wm-hero h1{grid-column:1/-1}
+/* Slogan (Pranoto, 25 Dec 2026: "make sure the visitor reads it"): right under the headline, above the fold. */
+.wm-slogan{grid-column:1/-1;grid-row:3;margin:-12px 0 30px;padding:4px 0 4px 18px;border-left:4px solid #8F4422;max-width:44em}
+.wm-slogan b{display:block;font-family:SERIF;font-style:italic;font-weight:400;font-size:clamp(24px,3vw,34px);line-height:1.2;color:#2E2116}
+.wm-slogan span{font-family:TEXT;font-size:18px;line-height:1.5;color:#2E2116}
+.wm-slogan a{font-family:SANS;font-size:15px;font-weight:600;white-space:nowrap}
 .wm-hero h1{font-size:64px!important;font-size:clamp(38px,6.2vw,76px)!important;line-height:1.02!important;max-width:17ch;margin:0 0 32px!important;color:#2E2116}
-.wm-hero figure{grid-column:1;grid-row:3/6;margin:0!important}
+.wm-hero figure{grid-column:1;grid-row:4/7;margin:0!important}
 .wm-hero figure img{border-radius:0!important}
 .wm-hero p{grid-column:2;font-size:18px;line-height:1.6}
 .wm-hero p:first-of-type::first-letter{font-family:SERIF;float:left;font-size:4.1em;line-height:.82;padding:6px 8px 0 0;color:#2E2116}
@@ -272,7 +278,7 @@ header.ed-mast{font-family:SANS!important}
 .ed-brand b{font-size:21px!important}
 .hc-tiers b{font-size:26px!important}.hc-tiers div{padding:2px 10px!important}
 .wm-hero{grid-template-columns:minmax(0,1fr)!important;padding-top:24px!important}
-.wm-hero figure,.wm-hero p{grid-column:1!important;grid-row:auto!important}
+.wm-hero figure,.wm-hero p,.wm-slogan{grid-column:1!important;grid-row:auto!important}
 .wm-hero figure{margin:0 -16px 22px!important;order:1}.wm-hero p{order:2}
 .wm-hero h1{margin-bottom:22px!important}
 .wm-story{grid-template-columns:minmax(0,1fr)!important}

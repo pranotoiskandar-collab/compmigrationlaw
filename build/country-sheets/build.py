@@ -19,6 +19,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
 sys.path.insert(0, HERE)
 from text import COUNTRY_NAMES, FEATURES, LEVEL, MONTHS, T  # noqa: E402
+sys.path.insert(0, os.path.join(HERE, '..', 'flyers'))
+from taglines import TAGLINES  # noqa: E402  (country sheets carry tagline 4, for workers)
 
 OUT = os.path.join(ROOT, 'site', 'country-sheets')
 WORK = os.path.join(HERE, 'html')
@@ -257,6 +259,7 @@ def sheet_body(cc, lang, data, today, logo):
 <header class="mast"><img src="{logo}" alt="IMR" width="50" height="47"><div><b>Institute for Migrant Rights</b><small>{esc(t("proj"))}</small></div><div class="tag">{esc(t("tag"))}</div></header>
 <div class="ht">
   <h1>{esc(t("title", c=cname))}</h1>
+  <p class="cs-tagline">{esc(TAGLINES[4][lang][0])}</p>
   <p class="sub">{esc(t("sub", c=cname))}</p>
 </div>
 <div class="stats">{stats_html}</div>
