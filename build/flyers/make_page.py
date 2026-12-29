@@ -52,6 +52,7 @@ def config():
 
 
 CSS = """<style>
+@font-face{font-family:'Libre Caslon Display';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/libre-caslon-display-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Figtree';font-style:normal;font-weight:300 900;font-display:swap;src:url(/assets/fonts/figtree-latin.woff2) format('woff2')}
 .mk-id{display:none!important}html[lang="id"] .mk-id{display:revert!important}html[lang="id"] .mk-en{display:none!important}
 .mk-ctl{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:end;margin-top:18px}
 .mk-ctl label{display:flex;flex-direction:column;gap:4px;font-size:15px;font-weight:600;flex:1 1 240px}
@@ -61,10 +62,10 @@ CSS = """<style>
 #mk-flyer{margin:26px auto 0;max-width:820px}
 .mk-sheet{background:#FBF6EC;border:1px solid #D9CDB8;border-radius:6px;padding:30px 34px;font-family:'Figtree',system-ui,sans-serif;color:#2E2116;box-shadow:0 2px 10px rgba(46,33,22,.08)}
 .mk-mast{display:flex;align-items:center;gap:12px;border-bottom:1px solid #D9CDB8;padding-bottom:12px}
-.mk-mast img{width:44px;height:44px;object-fit:contain}.mk-mast b{display:block;font-family:'Libre Caslon Display',Georgia,serif;font-weight:400;font-size:21px}
+.mk-mast b{font-weight:400!important}.mk-mast img{width:44px;height:44px;object-fit:contain}.mk-mast b{display:block;font-family:'Libre Caslon Display',Georgia,serif;font-weight:400;font-size:21px}
 .mk-mast small{color:#6B5D4B;font-size:13px}.mk-mast span{margin-left:auto;color:#8F4422;font-size:12.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
-.mk-h{font-family:'Libre Caslon Display',Georgia,serif;font-weight:400;font-size:clamp(26px,4vw,36px);line-height:1.15;margin:16px 0 4px}
-.mk-sheet h3{font-family:'Libre Caslon Display',Georgia,serif;font-weight:400;font-size:20px;margin:14px 0 6px;color:#4A3423}
+.mk-h{font-family:'Libre Caslon Display',Georgia,serif;font-weight:400!important;font-synthesis:none;font-size:clamp(26px,4vw,36px);line-height:1.15;margin:16px 0 4px}
+.mk-sheet h3{font-family:'Libre Caslon Display',Georgia,serif;font-weight:400!important;font-synthesis:none;font-size:20px;margin:14px 0 6px;color:#4A3423}
 .mk-cols{display:grid;grid-template-columns:1fr 1fr;gap:20px}@media (max-width:640px){.mk-cols{grid-template-columns:1fr}}
 .mk-rules,.mk-help{list-style:none;margin:0;padding:0}
 .mk-rules li,.mk-help li{border-top:1px solid #D9CDB8;padding:7px 0;font-size:14px;line-height:1.42}

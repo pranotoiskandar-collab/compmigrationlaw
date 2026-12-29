@@ -118,7 +118,7 @@
     $('mk-t').addEventListener('change', render);
     $('mk-print').addEventListener('click', function () {
       try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: 'your-guide-print/' + $('mk-c').value + '/' + $('mk-t').value, title: 'Printed an IMR guide', event: true }); } catch (e) {}
-      window.print();
+      (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(function () { window.print(); });
     });
     new MutationObserver(function () { fill(); render(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
     render();
