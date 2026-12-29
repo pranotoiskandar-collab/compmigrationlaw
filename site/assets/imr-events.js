@@ -47,6 +47,12 @@
     once("event/out/" + host + page, "Link out to " + host + " (" + page + ")");
   }, true);
 
+  /* "Help us check this / Share this page" boxes next to unverified or uncoded entries (tools/publish/99_help_us.py). */
+  document.addEventListener("click", function (e) {
+    var h = e.target.closest && e.target.closest("[data-imr-help]");
+    if (h) send("event/help-us/" + h.getAttribute("data-imr-help") + page, "Help us: " + h.getAttribute("data-imr-help") + " (" + page + ")");
+  }, true);
+
   document.addEventListener("change", function (e) {
     var t = e.target; if (!t || !t.id) return;
     if (t.id === "migconv") send("event/tool" + page + "migrant-conventions-" + (t.checked ? "on" : "off"), "Score switch C97/C143/C189 " + (t.checked ? "on" : "off"));
