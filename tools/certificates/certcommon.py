@@ -4,7 +4,7 @@ import datetime
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent.parent
-DATA = ROOT / "data" / "certificates"
+DATA = ROOT / "records" / "certificates"   # not under data/: these are records, not an open dataset
 CSV = DATA / "certificates.csv"
 ISSUED = DATA / "issued"
 PDF = DATA / "pdf"

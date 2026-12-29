@@ -9,7 +9,7 @@ Writes:
   /v/<ID>/                 check page (status, details, signature check in the browser)
   /v/<ID>/credential.json  the Open Badges 3.0 credential, readable
   /v/<ID>/credential.jwt   the same, signed by IMR (what badge wallets and verifiers read)
-  /v/<ID>/certificate.pdf  the printed certificate, when data/certificates/pdf/<ID>.pdf exists
+  /v/<ID>/certificate.pdf  the printed certificate, when records/certificates/pdf/<ID>.pdf exists
   /certificates/           how IMR certificates work + "check an ID" box
   /certificates/issuer.json, jwks.json, achievements/<programme>.json, badge-internship.png
 """
@@ -43,6 +43,8 @@ CSS = """<style>
 .cert-table tr:first-child th,.cert-table tr:first-child td{border-top:0}
 .cert-table th{width:36%;font-weight:600;color:#6d625a}
 .cert-table th small{display:block;font-weight:400;font-style:italic;font-size:13px}
+.cert-table td{overflow-wrap:anywhere}
+@media (max-width:480px){.cert-table th,.cert-table td{display:block;width:auto}.cert-table td{border-top:0;padding-top:2px}}
 .cert-name{font-family:'Libre Caslon Display','Caslon Display',Georgia,serif;font-size:23px}
 .cert-side{background:#fff;border:1px solid #E2D6C2;border-radius:12px;padding:16px 18px;font-family:Figtree,system-ui,sans-serif;font-size:14.5px}
 .cert-side img{display:block;margin:0 auto 10px}

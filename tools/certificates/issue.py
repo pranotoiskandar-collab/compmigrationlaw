@@ -6,12 +6,12 @@
     python3 tools/certificates/issue.py --key ... --reissue-all             e.g. after a new key
     python3 tools/certificates/issue.py --key ... --public-key-only        write the public key file only
 
-What it does, for every row of data/certificates/certificates.csv that has no
+What it does, for every row of records/certificates/certificates.csv that has no
 signed file yet:
   1. builds the credential (who, what, when, hours, skills, who issued it);
   2. signs it with IMR's private key (RS256, the algorithm Open Badges 3.0 requires
      every verifier to support) as a VC-JWT;
-  3. writes data/certificates/issued/<ID>.json (readable) and <ID>.jwt (signed).
+  3. writes records/certificates/issued/<ID>.json (readable) and <ID>.jwt (signed).
 
 The private key stays outside the repository (project files, certificates-signing-key/).
 Withdrawing a certificate needs no new signature: set status to "withdrawn" in the CSV
