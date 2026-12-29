@@ -428,7 +428,7 @@
     var L = HU_LANG[d.cc], ask = L ? t("Do you read " + L[0] + "? ", "Anda bisa membaca bahasa " + L[1] + "? ") : "";
     return '<aside class="imr-helpus" aria-label="Help us"><p>' + esc(t("Help us check this. We are a small team, and every check by a person makes this summary more reliable for the workers and families who use it.",
       "Bantu kami memeriksanya. Tim kami kecil, dan setiap pemeriksaan oleh orang membuat ringkasan ini lebih andal bagi pekerja dan keluarga yang memakainya.")) +
-      '</p><p class="hu-acts"><a href="/support/#volunteer" data-imr-help="volunteer">' + esc(ask + t("Help check or translate", "Bantu memeriksa atau menerjemahkan")) + " \u2192</a>" +
+      '</p><p class="hu-acts"><a href="/support/volunteer/?about=' + encodeURIComponent(("Check decision " + d.id + (L ? " (" + L[0] + ")" : "")).slice(0, 120)) + '" data-imr-help="volunteer">' + esc(ask + t("Help check or translate", "Bantu memeriksa atau menerjemahkan")) + " \u2192</a>" +
       '<button type="button" class="hu-share" data-imr-help="share" data-url="/court-decisions/d/' + esc(d.id) + '/"><span class="hu-lbl" data-done="' + esc(t("Link copied", "Tautan tersalin")) + '">' +
       esc(t("Share this page", "Bagikan halaman ini")) + "</span></button></p></aside>";
   }

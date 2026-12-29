@@ -25,8 +25,13 @@ sys.path.insert(0, __file__.rsplit("/", 1)[0])
 from common import SITE  # noqa: E402
 
 MARK = 'class="imr-helpus"'
-# The volunteer card on /support/ (kept as #volunteer on the new "Work with us" page, PR 335)
-LINK = "/support/#volunteer"
+# The volunteer sign-up form; ?about= prefills "What would you most like to work on?" (PR 335; ignored before)
+LINK = "/support/volunteer/"
+
+
+def link_for(about):
+    from urllib.parse import quote
+    return LINK + "?about=" + quote(about[:120])
 
 HELP_EN = {
     "decision": "Help us check this. We are a small team, and every check by a person makes this summary more reliable for the workers and families who use it.",
@@ -83,14 +88,14 @@ def both(en, id_, tag="span"):
     return f'<{tag} class="hu-en" lang="en">{en}</{tag}><{tag} class="hu-id" lang="id">{id_}</{tag}>'
 
 
-def acts(lang=None, one=None):
+def acts(lang=None, one=None, about=""):
     """The two actions; one="en"/"id" for pages that exist in one language only."""
     def pick(en, id_):
         return en if one == "en" else id_ if one == "id" else both(en, id_)
     ask = ""
     if lang:
         ask = pick(HELP_EN["reads"].format(lang=lang[0]), HELP_ID["reads"].format(lang=lang[1])) + " "
-    vol = f'<a href="{LINK}" data-imr-help="volunteer">{ask}{pick(HELP_EN["volunteer"], HELP_ID["volunteer"])} →</a>'
+    vol = f'<a href="{link_for(about) if about else LINK}" data-imr-help="volunteer">{ask}{pick(HELP_EN["volunteer"], HELP_ID["volunteer"])} →</a>'
     lbl_en = f'<span class="hu-lbl hu-en" lang="en" data-done="{HELP_EN["copied"]}">{HELP_EN["share"]}</span>'
     lbl_id = f'<span class="hu-lbl hu-id" lang="id" data-done="{HELP_ID["copied"]}">{HELP_ID["share"]}</span>'
     lbl = lbl_en if one == "en" else lbl_id if one == "id" else lbl_en + lbl_id
@@ -100,9 +105,9 @@ def acts(lang=None, one=None):
     return f'<p class="hu-acts">{vol}{share}</p>'
 
 
-def box(kind, lang=None, one=None):
+def box(kind, lang=None, one=None, about=""):
     text = HELP_EN[kind] if one == "en" else HELP_ID[kind] if one == "id" else both(HELP_EN[kind], HELP_ID[kind])
-    return f'<aside {MARK} data-pn-skip data-noi18n aria-label="Help us"><p>{text}</p>{acts(lang, one)}</aside>'
+    return f'<aside {MARK} data-pn-skip data-noi18n aria-label="Help us"><p>{text}</p>{acts(lang, one, about)}</aside>'
 
 
 STATUS = re.compile(r'<p class="g-note[^"]*">(?:(?!</p>).)*?(Unverified|unchecked candidate|not checked by a person|not yet checked|not yet read)(?:(?!</p>).)*?</p>', re.S)
@@ -127,7 +132,8 @@ def decisions():
         m = STATUS.search(h, start if start > 0 else 0)
         if not m:
             continue
-        h = h[:m.end()] + "\n" + box("decision", LANG.get(country.get(f.parent.name, ""))) + h[m.end():]
+        h = h[:m.end()] + "\n" + box("decision", LANG.get(country.get(f.parent.name, "")),
+                                             about=f"Check decision {f.parent.name}" + (f" ({LANG[country[f.parent.name]][0]})" if country.get(f.parent.name) in LANG else "")) + h[m.end():]
         f.write_text(add_assets(h), encoding="utf-8")
         done += 1
     print(f"  help us: box on {done} decision pages")
@@ -151,7 +157,7 @@ def countries():
                 continue
             i = h.find('class="sp-lede"')
             end = h.find("</p>", i) + 4
-            h = h[:end] + "\n" + box("country", one=one) + h[end:]
+            h = h[:end] + "\n" + box("country", one=one, about="Country page: " + f.parent.name.replace("-", " ").title()) + h[end:]
             f.write_text(add_assets(h), encoding="utf-8")
             done += 1
     print(f"  help us: box on {done} country pages (EN + ID)")
