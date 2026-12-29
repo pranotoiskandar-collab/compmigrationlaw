@@ -214,7 +214,7 @@
 "Explore the decisions": "Telusuri putusannya",
 "Field staff": "Pendamping lapangan",
 "First step: ask for our costed plan and timeline.": "Langkah awal: mintalah rencana kami beserta anggaran dan jadwalnya.",
-"First step: check five decisions against the official court website. About one hour.": "Langkah awal: memeriksa lima putusan terhadap situs resmi pengadilan. Sekitar satu jam.",
+"First step: check five decisions against the official court website, from a country, court or language you choose. About one hour.": "Langkah awal: memeriksa lima putusan terhadap situs resmi pengadilan, dari negara, pengadilan, atau bahasa yang anda pilih. Sekitar satu jam.",
 "First step: tell us the country and the question. We reply with what our data holds on it.": "Langkah awal: beri tahu kami negara dan pertanyaannya. Kami membalas dengan apa yang ada dalam data kami tentang hal itu.",
 "First step: tell us the course and the term. We suggest a country or court that fits your students' languages.": "Langkah awal: beri tahu kami mata kuliah dan semesternya. Kami mengusulkan negara atau pengadilan yang sesuai dengan bahasa yang dikuasai mahasiswa anda.",
 "First step: tell us your research question. We reply with the part of the data that fits it and the codebook.": "Langkah awal: beri tahu kami pertanyaan penelitian anda. Kami membalas dengan bagian data yang sesuai dan buku kode (codebook)-nya.",
