@@ -241,7 +241,9 @@
     var before = load(KEY);
     if (key && BY[key]) store(KEY, key); else store(KEY, null);
     store(ASKED, '1');
-    if (key !== before) count('event/role/' + (key || 'everyone') + '/' + (how || 'pick'), 'Visitor role: ' + (key || 'everyone') + ' (' + (how || 'pick') + ')');
+    // Every answer in the welcome window is counted, "Just looking around" and closing too
+    // (oto, 30 Dec 2026), so showings can be compared with answers. Elsewhere only a change counts.
+    if (key !== before || /^welcome/.test(how || '')) count('event/role/' + (key || 'everyone') + '/' + (how || 'pick'), 'Visitor role: ' + (key || 'everyone') + ' (' + (how || 'pick') + ')');
     var go = function () { render(); };
     if (doc.startViewTransition && !reduced()) doc.startViewTransition(go); else go();
     say(key && BY[key] ? t(UI.done) + t(BY[key].short) : t(UI.undone));
@@ -429,7 +431,7 @@
     };
     d.addEventListener('click', function (e) {
       var b = e.target.closest('[data-role]'); if (b) done(b.getAttribute('data-role') || null, 'welcome');
-      else if (e.target.closest('.imr-r-m-urgent a')) { store(ASKED, '1'); count('event/role/welcome-help', 'Welcome window: Get help now'); }
+      else if (e.target.closest('.imr-r-m-urgent a')) { finished = true; store(ASKED, '1'); count('event/role/welcome-help', 'Welcome window: Get help now'); }
     });
     // Escape counts as "Just looking around", so keyboard users are never trapped.
     // (Browsers may close the window on Escape whatever the page says, so 'close' is handled too.)
@@ -440,6 +442,10 @@
     // Start on the question, not on the first answer, so nothing is picked by accident.
     var h = d.querySelector('#imr-r-modal-h'); h.setAttribute('tabindex', '-1'); h.focus();
     count('event/role-welcome/shown', 'Welcome window shown');
+    // A visitor who leaves (closes the tab, goes back) with the window still open is counted once.
+    window.addEventListener('pagehide', function () {
+      if (!finished) { finished = true; count('event/role-welcome/left', 'Welcome window: left without answering'); }
+    });
   }
 
   /* ---------- Every page: the switch in the menu, marks, the "Next, for you" band, notes ---------- */
