@@ -1,4 +1,4 @@
-/* "Make your own flyer" (oto, 29 Dec 2026). The reader picks a country and a problem; the page builds a
+/* "Your IMR guide" (oto, 29-30 Dec 2026; first called "Make your own flyer"). The reader picks a country and a problem; the page builds a
    one-page A4 flyer from IMR's own data: the rules as coded, two court decisions with plain summaries,
    and free help in that country. Data: /legal-clinic/ask/c/<CC>.json (the same files Ask IMR uses).
    The flyer carries a QR code and the address of this page with the choice in it, so a printed copy
@@ -13,14 +13,14 @@
     en: { pick: 'Choose…', rules: 'What the rules say', courts: 'What courts decided', help: 'Free help in ', next: 'Keep exploring',
       won: 'Worker won', lost: 'Worker lost', unknown: 'Outcome not coded yet', advisory: 'Advisory opinion', ai: 'First-pass summary, not yet checked by a person', read: 'Read the ruling', src: 'Source', none_r: 'We have not coded a rule on this yet for this country.',
       none_d: 'No court decision on this in our database yet for this country.', none_h: 'See theimr.org/legal-help for free legal assistance near you.',
-      qr: 'This flyer online, always up to date:', made: 'Made on', fig: 'From IMR\'s databases. Legal information, not legal advice. If you are in danger now, call the local emergency number.',
-      head: function (t, c) { return t + ' in ' + c; }, kick: 'Your flyer', empty: 'Little on this topic for this country yet. Try: ',
+      qr: 'This guide online, always up to date:', made: 'Made on', fig: 'From IMR\'s databases. Legal information, not legal advice. If you are in danger now, call the local emergency number.',
+      head: function (t, c) { return t + ' in ' + c; }, kick: 'Your IMR guide', empty: 'Little on this topic for this country yet. Try: ',
       ask: 'Ask IMR a question in your own words', probs: 'Common problems and first steps', helpall: 'All free legal assistance' },
     id: { pick: 'Pilih…', rules: 'Apa kata aturannya', courts: 'Apa putusan pengadilan', help: 'Bantuan gratis di ', next: 'Jelajahi lebih lanjut',
       won: 'Pekerja menang', lost: 'Pekerja kalah', unknown: 'Hasil belum dikode', advisory: 'Pendapat nasihat', ai: 'Ringkasan awal, belum diperiksa manusia', read: 'Baca putusannya', src: 'Sumber', none_r: 'Kami belum mengode aturan tentang hal ini untuk negara ini.',
       none_d: 'Belum ada putusan pengadilan tentang hal ini untuk negara ini dalam basis data kami.', none_h: 'Lihat theimr.org/legal-help untuk bantuan hukum gratis di dekat anda.',
-      qr: 'Selebaran ini secara daring, selalu terbaru:', made: 'Dibuat pada', fig: 'Dari basis data IMR. Informasi hukum, bukan nasihat hukum. Bila anda dalam bahaya sekarang, hubungi nomor darurat setempat.',
-      head: function (t, c) { return t + ' di ' + c; }, kick: 'Selebaran anda', empty: 'Data tentang topik ini untuk negara ini masih sedikit. Coba: ',
+      qr: 'Panduan ini secara daring, selalu terbaru:', made: 'Dibuat pada', fig: 'Dari basis data IMR. Informasi hukum, bukan nasihat hukum. Bila anda dalam bahaya sekarang, hubungi nomor darurat setempat.',
+      head: function (t, c) { return t + ' di ' + c; }, kick: 'Panduan IMR anda', empty: 'Data tentang topik ini untuk negara ini masih sedikit. Coba: ',
       ask: 'Tanya IMR dengan kata-kata anda sendiri', probs: 'Masalah yang sering terjadi dan langkah pertama', helpall: 'Semua bantuan hukum gratis' }
   };
   function name(list, code) { for (var i = 0; i < list.length; i++) if (list[i][0] === code) return list[i]; return null; }
@@ -82,13 +82,13 @@
         var link = 'https://theimr.org/court-decisions/d/' + q.id + '/', txt = L === 'id' ? (q.pi || q.pe) : (q.pe || q.pi), ai = AI.test(q.pe || '');
         txt = txt.replace(AI, '').replace(AI_ID, '');
         return '<div class="mk-dec"><span class="mk-oc mk-' + esc(q.oc) + '">' + (x[q.oc] || x.unknown) + '</span>' + (ai ? '<span class="mk-ai">' + x.ai + '</span>' : '') + '<b>' + esc(q.nm) + '</b><small>' + esc(q.ct) + ', ' + esc(q.d) + '</small><p>' +
-          esc(cut(txt, 330)) + '</p><a href="' + link + '?ref=flyer-make">' + x.read + ' → theimr.org/court-decisions/d/' + esc(q.id) + '</a></div>';
+          esc(cut(txt, 330)) + '</p><a href="' + link + '?ref=your-guide">' + x.read + ' → theimr.org/court-decisions/d/' + esc(q.id) + '</a></div>';
       }).join('') : '<p class="mk-none">' + x.none_d + '</p>';
       var hp = help.length ? '<ul class="mk-help">' + help.map(function (h) {
         return '<li><b>' + esc(h.nm) + '</b>' + (h.city ? ' · ' + esc(h.city) : '') + '<span>' + esc(L === 'id' ? (h.di || h.de) : (h.de || h.di)) + '</span>' +
           ((h.tel || []).length ? '<em>' + esc(h.tel.join(' · ')) + '</em>' : '') + (h.web ? '<a href="' + esc(h.web) + '">' + esc(h.web.replace(/^https?:\/\//, '').replace(/\/$/, '')) + '</a>' : '') + '</li>';
       }).join('') + '</ul>' : '<p class="mk-none">' + x.none_h + '</p>';
-      var q = (L === 'id' ? '&lang=id' : '') + '&ref=flyer-make', probs = CFG.problems.indexOf(cc) >= 0 ? '/legal-clinic/problems/' + cc.toLowerCase() + '/' : '/legal-clinic/problems/';
+      var q = (L === 'id' ? '&lang=id' : '') + '&ref=your-guide', probs = CFG.problems.indexOf(cc) >= 0 ? '/legal-clinic/problems/' + cc.toLowerCase() + '/' : '/legal-clinic/problems/';
       var nx = [[x.ask, '/legal-clinic/'], [x.probs, probs], [x.helpall, '/legal-help/']].map(function (n) {
         return '<a href="https://theimr.org' + n[1] + '?' + q.slice(1) + '"><b>' + esc(n[0]) + ' →</b><i>theimr.org' + n[1].replace(/\/$/, '') + '</i></a>';
       }).join('');
@@ -117,7 +117,7 @@
     $('mk-c').addEventListener('change', render);
     $('mk-t').addEventListener('change', render);
     $('mk-print').addEventListener('click', function () {
-      try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: 'flyer-make-print/' + $('mk-c').value + '/' + $('mk-t').value, title: 'Made a flyer', event: true }); } catch (e) {}
+      try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: 'your-guide-print/' + $('mk-c').value + '/' + $('mk-t').value, title: 'Printed an IMR guide', event: true }); } catch (e) {}
       window.print();
     });
     new MutationObserver(function () { fill(); render(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });

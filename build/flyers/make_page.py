@@ -1,6 +1,6 @@
-"""Page /materials/flyers/make/ "Make your own flyer" (oto, 29 Dec 2026): the reader picks a country and a
+"""Page /your-guide/ "Your IMR guide" (renamed from "Make your own flyer", oto 30 Dec) (oto, 29 Dec 2026): the reader picks a country and a
 problem and gets a one-page A4 flyer built from IMR's data (rules, two court decisions, free help), with a QR
-code back to the live version. The work happens in the browser: site/materials/flyers/make/maker.js reads
+code back to the live version. The work happens in the browser: site/your-guide/maker.js reads
 /legal-clinic/ask/c/<CC>.json. qrcode.js there is qrcode-generator 1.4.4 by Kazuhiko Arase (MIT licence).
 
 Run from the repository root:  python3 build/flyers/make_page.py   (rerun when countries or topics change)"""
@@ -99,9 +99,9 @@ CSS = """<style>
 }
 </style>"""
 
-MAIN = """<section class="gp gp-hero" data-noi18n data-pn-skip><p class="gp-eb"><span class="mk-en">Materials · Flyers</span><span class="mk-id">Bahan · Selebaran</span></p>
-<h1><span class="mk-en">Make your own flyer</span><span class="mk-id">Buat selebaran anda sendiri</span></h1>
-<p><span class="mk-en">Pick a country and a problem. You get a one-page flyer with what the rules say there, two real court decisions in plain words, and where to get free help. Print it, save it as a PDF or share the link. The QR code on it opens this page again, with the newest data.</span><span class="mk-id">Pilih negara dan masalahnya. Anda mendapat selebaran satu halaman berisi apa kata aturan di negara itu, dua putusan pengadilan nyata dengan bahasa sederhana, dan tempat meminta bantuan gratis. Cetak, simpan sebagai PDF, atau bagikan tautannya. Kode QR pada selebaran membuka halaman ini lagi, dengan data terbaru.</span></p>
+MAIN = """<section class="gp gp-hero" data-noi18n data-pn-skip><p class="gp-eb"><span class="mk-en">Free and personal</span><span class="mk-id">Gratis dan khusus untuk anda</span></p>
+<h1><span class="mk-en">Your IMR guide</span><span class="mk-id">Panduan IMR anda</span></h1>
+<p><span class="mk-en">Pick a country and a problem. You get a one-page guide with what the rules say there, two real court decisions in plain words, and where to get free help. Print it, save it as a PDF or share the link. The QR code on it opens your guide again, with the newest data.</span><span class="mk-id">Pilih negara dan masalahnya. Anda mendapat panduan satu halaman berisi apa kata aturan di negara itu, dua putusan pengadilan nyata dengan bahasa sederhana, dan tempat meminta bantuan gratis. Cetak, simpan sebagai PDF, atau bagikan tautannya. Kode QR pada panduan membuka panduan anda lagi, dengan data terbaru.</span></p>
 <div class="mk-ctl">
 <label><span><span class="mk-en">Country</span><span class="mk-id">Negara</span></span><select id="mk-c"></select></label>
 <label><span><span class="mk-en">Problem</span><span class="mk-id">Masalah</span></span><select id="mk-t"></select></label>
@@ -110,13 +110,13 @@ MAIN = """<section class="gp gp-hero" data-noi18n data-pn-skip><p class="gp-eb">
 <div class="gp" data-noi18n data-pn-skip><div id="mk-flyer" hidden aria-live="polite"></div>
 <p class="gp-note"><span class="mk-en">Built from the same data as Ask IMR. Legal information, not legal advice. Ready-made flyers for each sector are on <a href="/materials/flyers/">Flyers</a>.</span><span class="mk-id">Disusun dari data yang sama dengan Tanya IMR. Informasi hukum, bukan nasihat hukum. Selebaran siap pakai untuk setiap sektor ada di halaman <a href="/materials/flyers/">Selebaran</a>.</span></p></div>
 <script>window.IMR_MAKER=__CFG__;</script>
-<script src="/materials/flyers/make/qrcode.js" defer></script>
-<script src="/materials/flyers/make/maker.js" defer></script>"""
+<script src="/your-guide/qrcode.js" defer></script>
+<script src="/your-guide/maker.js" defer></script>"""
 
 
 if __name__ == "__main__":
     cfg = config()
-    page("materials/flyers/make", "Make your own flyer",
-         "Pick a country and a problem and get a free one-page flyer: the rules there, two court decisions in plain words, and where to get free help. English and Indonesian.",
+    page("your-guide", "Your IMR guide",
+         "Pick a country and a problem and get your free one-page IMR guide: the rules there, two court decisions in plain words, and where to get free help. English and Indonesian.",
          CSS + MAIN.replace("__CFG__", json.dumps(cfg, ensure_ascii=False)))
     print(len(cfg["countries"]), "countries,", len(cfg["topics"]), "topics")
