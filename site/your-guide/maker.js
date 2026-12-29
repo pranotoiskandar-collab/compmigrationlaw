@@ -43,11 +43,34 @@
   }
   function has(x, t) { return (x.t || []).indexOf(t) >= 0; }
   var AI = /^AI first pass, not yet checked by a person\.\s*/, AI_ID = /^(Ringkasan )?[^.]*belum diperiksa[^.]*\.\s*/i;
-  function pickDecisions(d, t) {
+  var PLACEHOLDER_ID = /sedang disiapkan|belum dibaca/;
+  var CJK = /[\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]/;
+  // The help directory writes places in Indonesian. In English: "Seluruh X" becomes "Across <country>",
+  // other Indonesian place notes are left out rather than shown half in Indonesian.
+  function cityText(c, L, cn) {
+    c = String(c || '');
+    if (L === 'id' || !/\b(seluruh|dengan|bagi|buka|terdekat|setiap|pusat|kota|dan)\b/i.test(c)) return c;
+    var out = /seluruh/i.test(c) ? 'Across ' + cn : '';
+    if (/24 jam/.test(c)) out += (out ? '; ' : '') + 'open 24 hours';
+    return out;
+  }
+  // Decision titles: names written in Chinese, Japanese or Korean become "court (topic)" with the
+  // original citation underneath; in Indonesian the title says "Putusan ..., <year>", and the name
+  // stays as a citation (source citations stay as in the original, oto 3 Dec 2026).
+  function decTitle(q, L, cn) {
+    var nm = String(q.nm || ''), topic = (nm.match(/\(([^()]*)\)\s*$/) || [])[1] || '';
+    var cite = nm.replace(/\s*\([^()]*\)\s*$/, '').replace(/^[^,]*,\s*/, '');
+    if (L === 'id') return ['Putusan pengadilan di ' + cn + ', ' + q.d, CJK.test(nm) ? cite : ''];
+    if (CJK.test(nm)) return [q.ct + (topic ? ' (' + topic + ')' : ''), nm.replace(/\s*\([^()]*\)\s*$/, '').replace(/^[^,]*,\s*/, '')];
+    return [nm, ''];
+  }
+  function pickDecisions(d, t, L) {
     // Summaries checked by a person (st S or P) first, worker wins before losses; then first-pass summaries.
     // Bare listings ("Listing only") are left out: they say nothing a reader can use.
     var rank = function (x) { return (x.st === 'C' ? 10 : 0) + ({ won: 0, advisory: 1, lost: 2 }[x.oc] || 3); };
-    return d.decisions.filter(function (x) { return has(x, t) && (x.pe || x.pi) && !/^Listing only/.test(x.pe || ''); }).sort(function (a, b) {
+    return d.decisions.filter(function (x) {
+      return has(x, t) && (x.pe || x.pi) && !/^Listing only/.test(x.pe || '') && (L !== 'id' || (x.pi && !PLACEHOLDER_ID.test(x.pi)));
+    }).sort(function (a, b) {
       return (rank(a) - rank(b)) || String(b.d).localeCompare(String(a.d));
     }).slice(0, 2);
   }
@@ -78,7 +101,7 @@
     if (!(cc && t)) { box.hidden = true; return; }
     load(cc).then(function (d) {
       var C = name(CFG.countries, cc), TP = name(CFG.topics, t), cn = L === 'id' ? C[2] : C[1], tn = L === 'id' ? TP[2] : TP[1];
-      var rules = pickRules(d, t), decs = pickDecisions(d, t), help = (d.help || []).slice(0, 3);
+      var rules = pickRules(d, t), decs = pickDecisions(d, t, L), help = (d.help || []).slice(0, 3);
       var other = CFG.topics.filter(function (p) { return p[0] !== t && (d.rules.some(function (r) { return has(r, p[0]); }) || d.decisions.some(function (r) { return has(r, p[0]); })); }).slice(0, 5);
       var r = rules.length ? '<ul class="mk-rules">' + rules.map(function (q) {
         var grp = String(q.g || '').split(' · ').slice(1).join(' · '); if (L === 'id') grp = GRP_ID[grp] || grp;
@@ -88,11 +111,11 @@
       var dc = decs.length ? decs.map(function (q) {
         var link = 'https://theimr.org/court-decisions/d/' + q.id + '/', txt = L === 'id' ? (q.pi || q.pe) : (q.pe || q.pi), ai = AI.test(q.pe || '');
         txt = txt.replace(AI, '').replace(AI_ID, '');
-        return '<div class="mk-dec"><span class="mk-oc mk-' + esc(q.oc) + '">' + (x[q.oc] || x.unknown) + '</span>' + (ai ? '<span class="mk-ai">' + x.ai + '</span>' : '') + '<b>' + esc(q.nm) + '</b><small>' + esc(q.ct) + ', ' + esc(q.d) + '</small><p>' +
+        return '<div class="mk-dec"><span class="mk-oc mk-' + esc(q.oc) + '">' + (x[q.oc] || x.unknown) + '</span>' + (ai ? '<span class="mk-ai">' + x.ai + '</span>' : '') + '<b>' + esc(decTitle(q, L, cn)[0]) + '</b><small>' + esc(L === 'id' ? decTitle(q, L, cn)[1] : (decTitle(q, L, cn)[1] ? decTitle(q, L, cn)[1] + ' · ' + q.d : q.ct + ', ' + q.d)) + '</small><p>' +
           esc(cut(txt, 240)) + '</p><a href="' + link + '?ref=your-guide">' + x.read + ' → theimr.org/court-decisions/d/' + esc(q.id) + '</a></div>';
       }).join('') : '<p class="mk-none">' + x.none_d + '</p>';
       var hp = help.length ? '<ul class="mk-help">' + help.map(function (h) {
-        return '<li><b>' + esc(h.nm) + '</b>' + (h.city ? ' · ' + esc(h.city) : '') + '<span>' + esc(L === 'id' ? (h.di || h.de) : (h.de || h.di)) + '</span>' +
+        return '<li><b>' + esc(h.nm) + '</b>' + (cityText(h.city, L, cn) ? ' · ' + esc(cityText(h.city, L, cn)) : '') + '<span>' + esc(L === 'id' ? (h.di || h.de) : (h.de || h.di)) + '</span>' +
           ((h.tel || []).length ? '<em>' + esc(h.tel.join(' · ')) + '</em>' : '') + (h.web ? '<a href="' + esc(h.web) + '">' + esc(h.web.replace(/^https?:\/\//, '').replace(/\/$/, '')) + '</a>' : '') + '</li>';
       }).join('') + '</ul>' : '<p class="mk-none">' + x.none_h + '</p>';
       var q = (L === 'id' ? '&lang=id' : '') + '&ref=your-guide', probs = CFG.problems.indexOf(cc) >= 0 ? '/legal-clinic/problems/' + cc.toLowerCase() + '/' : '/legal-clinic/problems/';
