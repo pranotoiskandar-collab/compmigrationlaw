@@ -107,9 +107,15 @@ FOOT_BOTTOM = 1083
 FIT = [".page:first-of-type .steps,.page:first-of-type .mid{zoom:.96}",
        ".page:first-of-type .steps,.page:first-of-type .mid{zoom:.92}.lead{line-height:1.34!important}",
        ".page:first-of-type .steps,.page:first-of-type .mid{zoom:.88}.lead{line-height:1.3!important}"]
+# Page 2: first drop the one-line descriptions in Keep exploring (titles and addresses stay), then shrink.
+_P2 = ".p2 .help,.p2 .dest,.p2 .wide,.p2 .two,.p2 .cta"
+FIT2 = [".next a span{display:none}",
+        ".next a span{display:none}" + _P2 + "{zoom:.96}",
+        ".next a span{display:none}" + _P2 + "{zoom:.92}",
+        ".next a span{display:none}" + _P2 + "{zoom:.88}"]
 
 
-def flyer(L, fit=0):
+def flyer(L, fit=0, fit2=0):
     lang = L["lang"]
     ref = f"flyer-{L.get('slug', 'x')}-{lang}"  # GoatCounter shows this as the referrer
     lk = lambda t: link_urls(t, lang, ref)  # noqa: E731
@@ -120,7 +126,7 @@ def flyer(L, fit=0):
     offers = "".join(f"<div><b>{h}</b>{p}</div>" for h, p in L["offers"])
     how = "".join(f"<li>{lk(x)}</li>" for x in L["how"])
     know = "".join(f"<li>{x}</li>" for x in L["know"])
-    extra = (CSS_ID if lang == "id" else "") + PRINT_CSS + L.get("css", "") + (FIT[fit - 1] if fit else "")
+    extra = (CSS_ID if lang == "id" else "") + PRINT_CSS + L.get("css", "") + (FIT[fit - 1] if fit else "") + (FIT2[fit2 - 1] if fit2 else "")
     tag = tagline_html(L.get("tagline"), lang)  # one tagline per material, see taglines.py
     pg = {"en": "Page", "id": "Halaman"}[lang]
     mast = f"""<header class="mast">{LOGO}<div><b>{ORG}</b><small>{PROJ[lang]}</small></div><div class="r"><strong>{L['tag']}</strong>{lk(L['site'])}</div></header>"""
@@ -167,20 +173,34 @@ def render():
             name = f"imr-flyer-{slug}-{L['lang']}"
             texts[name] = {"tagline": SECTOR_TAGLINE.get(slug), "slug": slug, **L}
     names = list(texts)
-    # Render; a page that runs past its footer line gets its page-1 body shrunk a little, and again.
-    todo, level = names, 0
+    # Render; a page that runs past its footer line gets its body shrunk a little, and again
+    # (page 1 and page 2 each have their own steps, FIT and FIT2).
+    lv = {n: [0, 0] for n in names}
+    todo = names
     while todo:
         for name in todo:
-            (OUT / f"{name}.html").write_text(flyer(texts[name], level), encoding="utf-8")
+            (OUT / f"{name}.html").write_text(flyer(texts[name], *lv[name]), encoding="utf-8")
         res = subprocess.run(["node", str(HERE / "render.js"), *todo], cwd=HERE, check=True,
                              capture_output=True, text=True).stdout
         print(res, end="")
-        over = [ln.split()[0] for ln in res.splitlines()
-                if ln.split() and any(int(x.split(":")[1].split("/")[0]) > FOOT_BOTTOM for x in ln.split()[1:])]
-        level += 1
-        todo = over if level <= len(FIT) else []
-        if over and not todo:
-            print("STILL TOO LONG:", " ".join(over))
+        nxt, stuck = [], []
+        for ln in res.splitlines():
+            parts = ln.split()
+            if not parts:
+                continue
+            name = parts[0]
+            for x in parts[1:]:
+                pg, used = int(x.split(":")[0]), int(x.split(":")[1].split("/")[0])
+                steps = FIT if pg == 1 else FIT2
+                if used > FOOT_BOTTOM and pg <= 2:
+                    if lv[name][pg - 1] < len(steps):
+                        lv[name][pg - 1] += 1
+                        nxt.append(name)
+                    else:
+                        stuck.append(name)
+        todo = sorted(set(nxt))
+        if stuck:
+            print("STILL TOO LONG:", " ".join(sorted(set(stuck))))
     from PIL import Image
     for name in names:
         pdf = OUT / f"{name}.pdf"
