@@ -42,3 +42,14 @@ Add a `rows_YYYY_MM_DD.py` file in `build/migration-policies/` (same tuple order
 the existing one) and run `python3 build/migration-policies/build.py`. It rewrites
 `policies.csv` and `site/migration-policies/index.html`. Columns are explained in
 `codebook.csv`.
+
+## Rows checked by a person
+
+`build/migration-policies/checks.py` lists the rows a named person has compared with
+the source (link, official full text, title, year, issuer, status, and what the
+document says about migrant workers, farm work or domestic work). The build marks
+those rows `verification = Checked by a person`, fills `checked_by` and
+`last_checked`, swaps in the official full-text link where the person found one,
+and adds the person's findings to `note`. Ids never change: a corrected title goes
+in the note. Year changes that need an IMR decision also stay in the note. Names
+are shown only with the person's agreement. First checks: 27 December 2026.
