@@ -87,6 +87,9 @@ CSS = """<style>
 .mk-foot{display:flex;gap:14px;align-items:center;margin-top:16px;padding-top:12px;border-top:1px solid #D9CDB8;font-size:13px;line-height:1.4}
 .mk-qr{flex:0 0 84px;width:84px;height:84px}.mk-qr svg{width:100%;height:100%}
 .mk-foot b{display:block}.mk-foot a{color:#8F4422;font-weight:600;word-break:break-all}.mk-foot small{display:block;color:#6B5D4B;margin-top:3px}
+.mk-helpus{margin-top:14px;background:#FBF3E4;border-left:4px solid #B7791F;border-radius:0 6px 6px 0;padding:10px 14px;font-size:14px;line-height:1.45}
+.mk-helpus p{margin:0 0 6px}.mk-helpus a{color:#8F4422;font-weight:600}.mk-helpus i{font-style:normal;font-size:12.5px;color:#6B5D4B;display:none}
+.mk-share{font:inherit;font-size:13.5px;font-weight:600;margin-left:10px;padding:4px 10px;border-radius:6px;border:1px solid #8F4422;background:#fff;color:#8F4422;cursor:pointer}
 .mk-none{color:#6B5D4B;font-size:14px}.mk-empty{background:#FBF3E4;border-left:4px solid #B7791F;padding:8px 12px;font-size:14px}
 #mk-pcopy{display:none}
 @media print{
@@ -94,8 +97,9 @@ CSS = """<style>
   body>*:not(#mk-pcopy){display:none!important}
   html,body{background:#fff!important;margin:0!important;padding:0!important}
   #mk-pcopy{display:block}
-  .mk-sheet{border:0;box-shadow:none;padding:0;background:#fff;zoom:.86}
+  .mk-sheet{border:0;box-shadow:none;padding:0;background:#fff;zoom:.82}
   .mk-cols{grid-template-columns:1fr 1fr}.mk-next div{grid-template-columns:repeat(3,1fr)}
+  .mk-share{display:none}.mk-helpus i{display:inline}
   .mk-sheet *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
 </style>"""

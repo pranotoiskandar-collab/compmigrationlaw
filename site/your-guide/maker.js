@@ -15,13 +15,20 @@
       none_d: 'No court decision on this in our database yet for this country.', none_h: 'See theimr.org/legal-help for free legal assistance near you.',
       qr: 'This guide online, always up to date:', made: 'Made on', fig: 'From IMR\'s databases. Legal information, not legal advice. If you are in danger now, call the local emergency number.',
       head: function (t, c) { return t + ' in ' + c; }, kick: 'Your IMR guide', empty: 'Little on this topic for this country yet. Try: ',
-      ask: 'Ask IMR a question in your own words', probs: 'Common problems and first steps', helpall: 'All free legal assistance' },
+      ask: 'Ask IMR a question in your own words',
+      // Shared "help us" wording (tools/publish/99_help_us.py, PR 336): copy exactly.
+      helpCheck: 'Help us check this. We are a small team, and every check by a person makes this summary more reliable for the workers and families who use it.',
+      helpWait: 'Some of this page still waits for a person to check or code it. We are a small team, and every check makes it more reliable for the workers and families who use it.',
+      helpLink: 'Help check or translate →', share: 'Share this page', copied: 'Link copied', probs: 'Common problems and first steps', helpall: 'All free legal assistance' },
     id: { pick: 'Pilih…', rules: 'Apa kata aturannya', courts: 'Apa putusan pengadilan', help: 'Bantuan gratis di ', next: 'Jelajahi lebih lanjut',
       won: 'Pekerja menang', lost: 'Pekerja kalah', unknown: 'Hasil belum dikode', advisory: 'Pendapat nasihat', ai: 'Ringkasan awal, belum diperiksa manusia', read: 'Baca putusannya', src: 'Sumber', none_r: 'Kami belum mengode aturan tentang hal ini untuk negara ini.',
       none_d: 'Belum ada putusan pengadilan tentang hal ini untuk negara ini dalam basis data kami.', none_h: 'Lihat theimr.org/legal-help untuk bantuan hukum gratis di dekat anda.',
       qr: 'Panduan ini secara daring, selalu terbaru:', made: 'Dibuat pada', fig: 'Dari basis data IMR. Informasi hukum, bukan nasihat hukum. Bila anda dalam bahaya sekarang, hubungi nomor darurat setempat.',
       head: function (t, c) { return t + ' di ' + c; }, kick: 'Panduan IMR anda', empty: 'Data tentang topik ini untuk negara ini masih sedikit. Coba: ',
-      ask: 'Tanya IMR dengan kata-kata anda sendiri', probs: 'Masalah yang sering terjadi dan langkah pertama', helpall: 'Semua bantuan hukum gratis' }
+      ask: 'Tanya IMR dengan kata-kata anda sendiri',
+      helpCheck: 'Bantu kami memeriksanya. Tim kami kecil, dan setiap pemeriksaan oleh orang membuat ringkasan ini lebih andal bagi pekerja dan keluarga yang memakainya.',
+      helpWait: 'Sebagian isi halaman ini masih menunggu diperiksa atau dikodekan oleh orang. Tim kami kecil, dan setiap pemeriksaan membuatnya lebih andal bagi pekerja dan keluarga yang memakainya.',
+      helpLink: 'Bantu memeriksa atau menerjemahkan →', share: 'Bagikan halaman ini', copied: 'Tautan tersalin', probs: 'Masalah yang sering terjadi dan langkah pertama', helpall: 'Semua bantuan hukum gratis' }
   };
   function name(list, code) { for (var i = 0; i < list.length; i++) if (list[i][0] === code) return list[i]; return null; }
   function fill() {
@@ -75,14 +82,14 @@
       var other = CFG.topics.filter(function (p) { return p[0] !== t && (d.rules.some(function (r) { return has(r, p[0]); }) || d.decisions.some(function (r) { return has(r, p[0]); })); }).slice(0, 5);
       var r = rules.length ? '<ul class="mk-rules">' + rules.map(function (q) {
         var grp = String(q.g || '').split(' · ').slice(1).join(' · '); if (L === 'id') grp = GRP_ID[grp] || grp;
-        return '<li>' + (grp ? '<i>' + esc(grp) + '</i>' : '') + '<b>' + esc(L === 'id' ? q.fi : q.f) + '</b><span>' + esc(L === 'id' ? q.vi : q.v) + '</span>' + (L === 'en' && q.n ? '<small>' + esc(cut(q.n, 200)) + '</small>' : '') +
+        return '<li>' + (grp ? '<i>' + esc(grp) + '</i>' : '') + '<b>' + esc(L === 'id' ? q.fi : q.f) + '</b><span>' + esc(L === 'id' ? q.vi : q.v) + '</span>' + (L === 'en' && q.n ? '<small>' + esc(cut(q.n, 150)) + '</small>' : '') +
           (q.s ? '<em>' + x.src + ': ' + esc(cut(q.s, 110)) + '</em>' : '') + '</li>';
       }).join('') + '</ul>' : '<p class="mk-none">' + x.none_r + '</p>';
       var dc = decs.length ? decs.map(function (q) {
         var link = 'https://theimr.org/court-decisions/d/' + q.id + '/', txt = L === 'id' ? (q.pi || q.pe) : (q.pe || q.pi), ai = AI.test(q.pe || '');
         txt = txt.replace(AI, '').replace(AI_ID, '');
         return '<div class="mk-dec"><span class="mk-oc mk-' + esc(q.oc) + '">' + (x[q.oc] || x.unknown) + '</span>' + (ai ? '<span class="mk-ai">' + x.ai + '</span>' : '') + '<b>' + esc(q.nm) + '</b><small>' + esc(q.ct) + ', ' + esc(q.d) + '</small><p>' +
-          esc(cut(txt, 330)) + '</p><a href="' + link + '?ref=your-guide">' + x.read + ' → theimr.org/court-decisions/d/' + esc(q.id) + '</a></div>';
+          esc(cut(txt, 240)) + '</p><a href="' + link + '?ref=your-guide">' + x.read + ' → theimr.org/court-decisions/d/' + esc(q.id) + '</a></div>';
       }).join('') : '<p class="mk-none">' + x.none_d + '</p>';
       var hp = help.length ? '<ul class="mk-help">' + help.map(function (h) {
         return '<li><b>' + esc(h.nm) + '</b>' + (h.city ? ' · ' + esc(h.city) : '') + '<span>' + esc(L === 'id' ? (h.di || h.de) : (h.de || h.di)) + '</span>' +
@@ -94,12 +101,16 @@
       }).join('');
       var emptyNote = (!rules.length && !decs.length && other.length) ? '<p class="mk-empty">' + x.empty + other.map(function (p) { return esc(L === 'id' ? p[2] : p[1]); }).join(', ') + '.</p>' : '';
       var today = new Date().toISOString().slice(0, 10);
+      var anyAI = decs.some(function (q) { return AI.test(q.pe || '') || q.oc === 'unknown'; });
+      var helpTxt = anyAI ? x.helpCheck : ((!rules.length || !decs.length) ? x.helpWait : '');
+      var helpBox = helpTxt ? '<div class="mk-helpus"><p>' + helpTxt + '</p><a href="https://theimr.org/support/' + (L === 'id' ? '?lang=id' : '') + '#volunteer" data-imr-help="volunteer">' + x.helpLink +
+        '</a> <i>theimr.org/support</i> <button type="button" class="mk-share" data-imr-help="share">' + x.share + '</button></div>' : '';
       box.innerHTML = '<div class="mk-sheet">' +
         '<header class="mk-mast"><img src="/country-sheets/logo-b.png" alt="IMR" width="48" height="48"><div><b>Institute for Migrant Rights</b><small>theimr.org</small></div><span>' + x.kick + '</span></header>' +
         '<h2 class="mk-h">' + esc(x.head(tn, cn)) + '</h2>' + emptyNote +
         '<div class="mk-cols"><section><h3>' + x.rules + '</h3>' + r + '</section><section><h3>' + x.courts + '</h3>' + dc + '</section></div>' +
         '<section class="mk-hp"><h3>' + x.help + esc(cn) + '</h3>' + hp + '</section>' +
-        '<section class="mk-next"><h3>' + x.next + '</h3><div>' + nx + '</div></section>' +
+        helpBox + '<section class="mk-next"><h3>' + x.next + '</h3><div>' + nx + '</div></section>' +
         '<div class="mk-foot"><div class="mk-qr">' + qr(url) + '</div><div><b>' + x.qr + '</b><a href="' + esc(url) + '">' + esc(url.replace(/^https?:\/\//, '')) + '</a><small>' + x.made + ' ' + today + '. ' + x.fig + '</small></div></div>' +
         '</div>';
       box.hidden = false;
@@ -109,6 +120,12 @@
       pc.innerHTML = box.innerHTML;
     });
   }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('.mk-share'); if (!b) return;
+    var u = location.href, x = T[lang()];
+    if (navigator.share) { navigator.share({ title: document.title, url: u }).catch(function () {}); return; }
+    (navigator.clipboard ? navigator.clipboard.writeText(u) : Promise.reject()).then(function () { b.textContent = x.copied; }).catch(function () {});
+  });
   function init() {
     fill();
     var p = new URLSearchParams(location.search);
