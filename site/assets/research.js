@@ -96,6 +96,7 @@
   function searchBar() {
     if (!DB_PAGES.test(location.pathname) || /^\/court-decisions\/(d|highlights)\//.test(location.pathname)) return;
     var bar = document.createElement('div'); bar.className = 'imr-research';
+    bar.setAttribute('role', 'region'); bar.setAttribute('aria-label', (document.documentElement.lang || '').slice(0, 2) === 'id' ? 'Alat riset' : 'Research tools');
     bar.style.cssText = 'position:fixed;left:12px;bottom:12px;z-index:70;background:#F4F8F5;border:1px solid #B2C7BC;border-radius:4px;padding:2px 8px 8px;box-shadow:0 2px 8px rgba(0,0,0,.12);max-width:calc(100vw - 24px)';
     function title() {
       var h = (document.querySelector('main h1') || {}).textContent || document.title;
