@@ -47,7 +47,7 @@ EVENTS = [
 ]
 USE = ["event/download/", "event/tool/", "event/ask/", "event/trafficking-check/start", "event/out/"]
 HELP = ["event/help/tel", "event/help/wa", "event/help/mail"]
-FORMS = [("Legal Clinic forms sent", "/legal-clinic/thanks"), ("Volunteer forms sent", "/volunteer/thanks")]
+FORMS = [("Legal Clinic forms sent", "/legal-clinic/thanks"), ("Volunteer forms sent", "/volunteer/thanks"), ("Work with us forms sent", "/support/thanks")]
 SPAM_REFS = ("aocr.org",)       # sources that send visits but never link to us (cleaning rule 3)
 TEAM_COUNTRY = "AE"             # cleaning rule 2: mostly Pranoto's own visits
 SWARM_DAY = 200                 # cleaning rule 5: more court decision pages than this in one day = crawler

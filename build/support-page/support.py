@@ -313,17 +313,233 @@ def card(h_e, h_i, p_e, p_i):
 MAIL = "mailto:secretariat@theimr.org?subject="
 
 
+# --------------------------------------------------------------------------- ways to work with us
+# One card per way of taking part (oto, 29 Dec 2026: "Make it easy to work with us"). Each card says
+# who it is for, what you would do, the small first step, and what you get, with one button.
+# The button either opens an existing page or picks the matching choice in the short form below.
+# The card ids are stable addresses for flyers and emails: /support/#research, /support/#law-schools ...
+FORM_CHOICES = [
+    ("research", "Research with us", "Meneliti bersama kami"),
+    ("law-school", "Bring my law school or class", "Mengajak fakultas hukum atau kelas saya"),
+    ("organisation", "Work with us as an NGO, union or public body", "Bekerja sama sebagai LSM, serikat pekerja, atau lembaga publik"),
+    ("fund", "Fund the work", "Danai pekerjaan ini"),
+    ("correction", "Report a mistake or a new ruling or law", "Melaporkan kekeliruan atau putusan atau undang-undang baru"),
+    ("other", "Something else", "Hal lain"),
+]
+
+
+def paths_block():
+    U = UNCHECKED
+    cards = [
+        dict(id="volunteer", k="I",
+             h=("Intern or volunteer", "Magang atau menjadi relawan"),
+             who=("For students, recent graduates, translators and anyone who reads a second language well, whether in law, languages, social science or computing.",
+                  "Untuk mahasiswa, lulusan baru, penerjemah, dan siapa saja yang membaca bahasa kedua dengan baik, baik di bidang hukum, bahasa, ilmu sosial, maupun komputer."),
+             do=("Check court decisions against the official source, translate and review our pages, or find new laws and rulings. Volunteers choose their own hours; interns follow a twelve-week program.",
+                 "Memeriksa putusan pengadilan terhadap sumber resminya, menerjemahkan dan menelaah halaman kami, atau menemukan undang-undang dan putusan baru. Relawan memilih sendiri jam kerjanya; peserta magang mengikuti program dua belas minggu."),
+             first=("First step: check five decisions against the official court website, from a country, court or language you choose. About one hour.",
+                    "Langkah awal: memeriksa lima putusan terhadap situs resmi pengadilan, dari negara, pengadilan, atau bahasa yang anda pilih. Sekitar satu jam."),
+             get=("You get feedback on your work, your name on what you gathered if you wish, and for interns a certificate.",
+                  "Anda mendapat masukan atas pekerjaan anda, nama anda dicantumkan pada data yang anda himpun bila anda menghendakinya, dan sertifikat bagi peserta magang."),
+             why=(f"Why it matters: {en(U)} decisions are still waiting for a first reader.",
+                  f"Mengapa penting: {idn(U)} putusan masih menunggu pembaca pertamanya."),
+             btn=("Sign up in three minutes", "Daftar dalam tiga menit"), href="/support/volunteer/"),
+        dict(id="research", k="II",
+             h=("Research with us", "Meneliti bersama kami"),
+             who=("For scholars and graduate students in law, migration, labor, political science or data science.",
+                  "Untuk akademisi dan mahasiswa pascasarjana di bidang hukum, migrasi, ketenagakerjaan, ilmu politik, atau ilmu data."),
+             do=("Use our data in a paper, write a joint paper with us, add a country or a court you know well, or second-code a sample to test how reliable the coding is.",
+                 "Menggunakan data kami dalam tulisan, menulis tulisan bersama kami, menambahkan negara atau pengadilan yang anda kuasai, atau melakukan pengodean kedua atas sampel untuk menguji keandalan pengodean."),
+             first=("First step: tell us your research question. We reply with the part of the data that fits it and the codebook.",
+                    "Langkah awal: beri tahu kami pertanyaan penelitian anda. Kami membalas dengan bagian data yang sesuai dan buku kode (codebook)-nya."),
+             get=("You get documented open data with a DOI, help from the people who built it, and co-authorship when you share the work.",
+                  "Anda mendapat data terbuka yang terdokumentasi dengan DOI, bantuan dari orang-orang yang membangunnya, dan kepengarangan bersama bila anda ikut mengerjakannya."),
+             why=("Why it matters: most comparative work on migration law still draws on Europe and North America. These courts are rarely studied side by side.",
+                  "Mengapa penting: sebagian besar kajian perbandingan hukum migrasi masih bertumpu pada Eropa dan Amerika Utara. Pengadilan-pengadilan ini jarang dikaji secara berdampingan."),
+             btn=("Tell us your question", "Sampaikan pertanyaan anda"), choice="research"),
+        dict(id="law-schools", k="III",
+             h=("Bring your law school or class", "Ajak fakultas hukum atau kelas anda"),
+             who=("For lecturers, clinic supervisors and deans, wherever your faculty is.",
+                  "Untuk dosen, pembimbing klinik hukum, dan dekan, di mana pun fakultas anda berada."),
+             do=("A seminar or clinic takes one country or one court for a term. Students read and code real decisions under your supervision, using our open course outlines.",
+                 "Satu seminar atau klinik hukum mengambil satu negara atau satu pengadilan selama satu semester. Mahasiswa membaca dan mengodekan putusan nyata di bawah bimbingan anda, dengan memakai garis besar mata kuliah kami yang terbuka."),
+             first=("First step: tell us the course and the term. We suggest a country or court that fits your students' languages.",
+                    "Langkah awal: beri tahu kami mata kuliah dan semesternya. Kami mengusulkan negara atau pengadilan yang sesuai dengan bahasa yang dikuasai mahasiswa anda."),
+             get=("You get ready teaching material, real research tasks, each student credited in the data, and a written agreement (MoU) if your faculty wants one.",
+                  "Anda mendapat bahan ajar yang siap pakai, tugas penelitian yang nyata, nama setiap mahasiswa dicantumkan dalam data, dan perjanjian tertulis (MoU) bila fakultas anda menghendakinya."),
+             why=("Why it matters: students learn how courts reason by reading the judgments themselves, and their work stays in use after the term ends.",
+                  "Mengapa penting: mahasiswa belajar cara pengadilan bernalar dengan membaca sendiri putusannya, dan hasil kerja mereka tetap dipakai setelah semester berakhir."),
+             btn=("Tell us about your course", "Ceritakan mata kuliah anda"), choice="law-school",
+             more=("See the course outlines", "Lihat garis besar mata kuliah", "/courses/")),
+        dict(id="organisations", k="IV",
+             h=("NGOs, unions and public bodies", "LSM, serikat pekerja, dan lembaga publik"),
+             who=("For legal aid groups, shelters, migrant worker unions, ministries, embassies and international organizations.",
+                  "Untuk lembaga bantuan hukum, rumah aman (shelter), serikat pekerja migran, kementerian, kedutaan, dan organisasi internasional."),
+             do=("Use our country data in casework or policy work, ask for a short brief on one country or one problem, or invite us to show your staff how to use the databases.",
+                 "Menggunakan data negara kami dalam penanganan perkara atau penyusunan kebijakan, meminta ringkasan singkat tentang satu negara atau satu masalah, atau mengundang kami untuk menunjukkan kepada staf anda cara memakai basis data ini."),
+             first=("First step: tell us the country and the question. We reply with what our data holds on it.",
+                    "Langkah awal: beri tahu kami negara dan pertanyaannya. Kami membalas dengan apa yang ada dalam data kami tentang hal itu."),
+             get=("You get the laws and rulings in one place with links to the official texts, free to use with credit, and a partner badge for your website.",
+                  "Anda mendapat undang-undang dan putusan di satu tempat dengan tautan ke teks resminya, bebas dipakai dengan menyebut sumbernya, dan lencana mitra untuk situs anda."),
+             why=("Why it matters: a worker's case often turns on a ruling from another country, and finding it should take minutes, not weeks.",
+                  "Mengapa penting: perkara seorang pekerja sering bergantung pada putusan dari negara lain, dan menemukannya semestinya hanya perlu beberapa menit, bukan berminggu-minggu."),
+             btn=("Tell us what you need", "Sampaikan kebutuhan anda"), choice="organisation",
+             more=("Partner badge and reuse terms", "Lencana mitra dan syarat pemakaian ulang", "/partners/")),
+        dict(id="fund", k="V",
+             h=("Fund the work", "Danai pekerjaan ini"),
+             who=("For foundations, institutions and people who give.",
+                  "Untuk yayasan, lembaga, dan perorangan yang ingin memberi."),
+             do=("Pay for reading and coding, second coding, translation and field staff. Reading, coding and checking one decision costs about US$5 in a reader's time.",
+                 "Membiayai pembacaan dan pengodean, pengodean kedua, penerjemahan, dan pendamping lapangan. Membaca, mengodekan, dan memeriksa satu putusan memerlukan waktu pembaca senilai sekitar US$5."),
+             first=("First step: ask for our costed plan and timeline.",
+                    "Langkah awal: mintalah rencana kami beserta anggaran dan jadwalnya."),
+             get=("You get a clear plan, and reports with every figure counted from the open data. IMR does not take payments on this website.",
+                  "Anda mendapat rencana yang jelas, dan laporan yang setiap angkanya dihitung dari data terbuka. IMR tidak menerima pembayaran melalui situs ini."),
+             why=("Why it matters: each decision that is read becomes evidence that workers, families and their lawyers can use.",
+                  "Mengapa penting: setiap putusan yang dibaca menjadi bukti yang dapat dipakai pekerja, keluarga, dan pengacara mereka."),
+             btn=("Ask for the plan", "Minta rencananya"), choice="fund",
+             more=("What we have built", "Apa yang telah kami bangun", "/impact/")),
+        dict(id="quick", k="VI",
+             h=("Ten minutes, no sign-up", "Sepuluh menit, tanpa mendaftar"),
+             who=("For anyone who visits the site.", "Untuk siapa saja yang mengunjungi situs ini."),
+             do=("Share a page with someone who needs it, cite the data in your work, or tell us about a mistake, a broken link or a new ruling you read about.",
+                 "Membagikan halaman kepada orang yang membutuhkannya, mengutip data dalam karya anda, atau memberi tahu kami tentang kekeliruan, tautan yang rusak, atau putusan baru yang anda baca."),
+             first=None,
+             get=("Every correction improves the data for everyone who uses it.",
+                  "Setiap koreksi memperbaiki data bagi semua orang yang memakainya."),
+             why=None,
+             btn=("Report a mistake or a new ruling", "Laporkan kekeliruan atau putusan baru"), choice="correction",
+             more=("How to cite and reuse", "Cara mengutip dan memakai ulang", "/partners/")),
+    ]
+    out = []
+    for c in cards:
+        if c.get("href"):
+            b = f'<a class="gp-btn" href="{c["href"]}" data-wk="{c["id"]}">{t(*c["btn"])}</a>'
+        else:
+            b = f'<a class="gp-btn" href="#form" data-wk="{c["id"]}" data-choice="{c["choice"]}">{t(*c["btn"])}</a>'
+        if c.get("more"):
+            me, mi, mh = c["more"]
+            b += f'<a class="gp-btn ghost" href="{mh}">{t(me, mi)}</a>'
+        first = f'<p class="wk-first">{t(*c["first"])}</p>' if c["first"] else ""
+        why = f'<p class="wk-why">{t(*c["why"])}</p>' if c["why"] else ""
+        out.append(f'''<div class="gp-card wk-card" id="{c["id"]}"><p class="wk-k">{c["k"]}</p><h3>{t(*c["h"])}</h3>
+<p class="wk-who">{t(*c["who"])}</p><p>{t(*c["do"])}</p>{first}<p>{t(*c["get"])}</p>{why}<p class="wk-btns">{b}</p></div>''')
+    return f"""<section class="gp-sec" id="choose"><span id="help"></span><h2>{t("Choose how you would like to take part", "Pilih cara anda ingin ikut serta")}</h2>
+<p><span>{t("You would join a team that so far comes from many linguistic backgrounds and reads the law in ten languages, and we still need more. Every language you bring adds to what we can read.", "Anda akan bergabung dengan tim yang sejauh ini berasal dari beragam latar belakang bahasa dan membaca hukum dalam sepuluh bahasa, dan kami masih membutuhkan lebih banyak lagi. Setiap bahasa yang anda kuasai menambah hukum yang dapat kami baca.")}</span> <span>{t("We have hosted law students from Cornell, Duke and Oxford, among others, as well as students from universities in Australia and Indonesia.", "Kami pernah menerima mahasiswa hukum dari, antara lain, Cornell, Duke, dan Oxford, serta mahasiswa dari berbagai universitas di Australia dan Indonesia.")}</span> <a href="/people.html#alumni">{t("Meet our alumni →", "Kenali alumni kami →")}</a></p>
+<div class="gp-grid wk-grid">
+{"".join(out)}
+</div>
+</section>
+"""
+
+
+def form_block():
+    opts = "".join(f'<label class="opt"><input type="radio" name="choice" value="{k}" required>{t(e, i)}</label>'
+                   for k, e, i in FORM_CHOICES)
+    return f"""<section class="gp-sec" id="form"><h2>{t("Tell us in two minutes", "Sampaikan kepada kami dalam dua menit")}</h2>
+<p>{t("One short form for every way of working with us. Want to volunteer or intern? Use the", "Satu formulir singkat untuk setiap cara bekerja sama dengan kami. Ingin menjadi relawan atau magang? Gunakan")} <a href="/support/volunteer/">{t("volunteer and internship sign-up", "formulir pendaftaran relawan dan magang")}</a>{t(", which asks about your languages and time.", ", yang menanyakan bahasa dan waktu anda.")}</p>
+<form class="wk-form" name="work-with-us" method="POST" action="/support/thanks/" data-netlify="true" netlify-honeypot="bot-field">
+<input type="hidden" name="form-name" value="work-with-us">
+<p class="wk-hide"><label>Leave this empty <input name="bot-field"></label></p>
+<fieldset><legend>{t("How would you like to work with us?", "Bagaimana anda ingin bekerja sama dengan kami?")}</legend>{opts}</fieldset>
+<label>{t("Your name", "Nama anda")}<input type="text" name="name" required autocomplete="name"></label>
+<label>{t("Email", "Email")}<input type="email" name="email" required autocomplete="email"></label>
+<label>{t("University or organization", "Universitas atau organisasi")}<small>{t("Optional", "Tidak wajib")}</small><input type="text" name="organisation" autocomplete="organization"></label>
+<label>{t("Country", "Negara")}<small>{t("Optional", "Tidak wajib")}</small><input type="text" name="country" autocomplete="country-name"></label>
+<label>{t("In one or two sentences, what would you like to do?", "Dalam satu atau dua kalimat, apa yang ingin anda lakukan?")}<small>{t("For example: a question for your research, the course and term, the country you work on, or the page with the mistake.", "Misalnya: pertanyaan penelitian anda, mata kuliah dan semesternya, negara yang anda tangani, atau halaman yang memuat kekeliruan.")}</small><textarea name="message" required></textarea></label>
+<p class="wk-note">{t("We use your details only to reply to you. Please do not write about anyone's legal case here. If you need help yourself, use the", "Kami memakai data anda hanya untuk membalas anda. Mohon jangan menulis tentang perkara hukum seseorang di sini. Bila anda sendiri memerlukan bantuan, gunakan")} <a href="/legal-clinic/">{t("Legal Clinic", "Klinik Hukum")}</a>{t(".", ".")}</p>
+<button type="submit" class="gp-btn">{t("Send", "Kirim")}</button>
+</form>
+<h3 class="wk-next-h">{t("What happens next", "Apa yang terjadi selanjutnya")}</h3>
+<ol class="wk-next">
+<li>{t("You send the form. It takes about two minutes.", "Anda mengirim formulir. Hanya perlu sekitar dua menit.")}</li>
+<li>{t("We reply by email, usually within two weeks, with one small first step that fits what you chose.", "Kami membalas melalui email, biasanya dalam dua minggu, dengan satu langkah awal yang kecil yang sesuai dengan pilihan anda.")}</li>
+<li>{t("If it works for both sides, we agree the rest in writing: a task plan, a course plan, a written agreement or a grant.", "Bila cocok bagi kedua pihak, kami menyepakati selebihnya secara tertulis: rencana tugas, rencana mata kuliah, perjanjian tertulis, atau hibah.")}</li>
+</ol>
+<p class="gp-note">{t("You can also write to secretariat@theimr.org. A small team answers every message, by email only.", "Anda juga dapat menulis ke secretariat@theimr.org. Tim kecil kami menjawab setiap pesan, hanya melalui email.")}</p>
+</section>
+"""
+
+
+WK_CSS = """<style>
+/* No dark-mode rules here: theimr.org keeps its light cream look on dark-mode phones, so light text
+   meant for a dark page was unreadable on the white cards (oto, 30 Dec 2026). */
+.wk-grid{grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr))}
+.wk-card{display:flex;flex-direction:column;scroll-margin-top:90px}
+.wk-card p{font-size:15.5px}
+.wk-k{margin:0!important;font-size:12.5px!important;letter-spacing:.14em;color:#A4492A;font-weight:600}
+.wk-who{color:#3D5A4D;font-style:italic}
+.wk-first{background:#F3EBDD;border-left:3px solid #D9A21B;padding:6px 10px;border-radius:0 4px 4px 0}
+.wk-why{color:#3D5A4D;font-size:14.5px!important}
+.wk-btns{margin-top:auto!important;padding-top:6px}
+.wk-card:target,.wk-card.wk-on{box-shadow:0 0 0 3px #D9A21B}
+#form{scroll-margin-top:80px}
+.wk-form{display:grid;gap:16px;max-width:640px;margin-top:16px}
+.wk-form label,.wk-form legend{font-weight:600;font-size:16px}
+.wk-form small{display:block;font-weight:400;color:#3D5A4D;font-size:14px}
+.wk-form input[type=text],.wk-form input[type=email],.wk-form textarea{display:block;width:100%;box-sizing:border-box;margin-top:6px;padding:11px 12px;font:inherit;font-size:17px;border:1px solid #8DA79B;background:#FFFFFF;color:#172D24;border-radius:4px}
+.wk-form textarea{min-height:96px}
+.wk-form fieldset{border:1px solid #B2C7BC;border-radius:6px;padding:10px 14px;margin:0}
+.wk-form .opt{display:flex;gap:10px;align-items:flex-start;font-weight:400;padding:6px 0}
+.wk-form .opt input{margin-top:4px;width:18px;height:18px;flex:none}
+.wk-form button{border:0;cursor:pointer;justify-self:start;font-size:17px;padding:11px 22px}
+.wk-hide{position:absolute;left:-9999px}
+.wk-note{font-size:14.5px;color:#3D5A4D;margin:0}
+.wk-next{margin:8px 0 0;padding-left:22px}
+.wk-next li{margin:6px 0}
+.wk-next-h{margin-top:28px}
+</style>"""
+
+# A card's button picks its choice in the form (also from /support/?choice=research or #research links),
+# and GoatCounter counts the pick and the send: event/work-with-us/pick/<id>, event/work-with-us/sent/<choice>.
+WK_JS = """<script>
+(function(){
+function gc(p,ti){try{if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:p,title:ti,event:true});}catch(e){}}
+function pick(v){var r=document.querySelector('.wk-form input[name=choice][value="'+v+'"]');if(r)r.checked=true;}
+var CARD={research:'research','law-schools':'law-school',organisations:'organisation',fund:'fund',quick:'correction'};
+try{var q=new URLSearchParams(location.search).get('choice');if(q)pick(q);}catch(e){}
+var h=location.hash.slice(1);if(CARD[h])pick(CARD[h]);
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-wk]');if(!a)return;
+gc('event/work-with-us/pick/'+a.getAttribute('data-wk'),'Work with us: card button '+a.getAttribute('data-wk'));
+var c=a.getAttribute('data-choice');if(c){pick(c);document.querySelectorAll('.wk-card.wk-on').forEach(function(x){x.classList.remove('wk-on');});}
+},true);
+var f=document.querySelector('.wk-form');if(f)f.addEventListener('submit',function(){var r=f.querySelector('input[name=choice]:checked');gc('event/work-with-us/sent/'+(r?r.value:'none'),'Work with us form sent');});
+})();
+</script>"""
+
+
+def thanks_page():
+    tpl = TEMPLATE.read_text(encoding="utf-8")
+    head, rest = tpl.split("</header>", 1)
+    tail = rest[rest.index("</main>"):]
+    head = (head.replace("Impact · Institute for Migrant Rights", "Thank you · Institute for Migrant Rights")
+                .replace('href="https://theimr.org/impact/"', 'href="https://theimr.org/support/thanks/"')
+                .replace("</head>", '<meta name="robots" content="noindex">\n</head>', 1))
+    t("Thank you · Institute for Migrant Rights", "Terima kasih · Institute for Migrant Rights")
+    tail = tail.replace('<script src="/assets/lang.js" defer></script>',
+                        '<script src="/assets/lang-support.js" defer></script>\n<script src="/assets/lang.js" defer></script>', 1)
+    main = f"""<section class="gp gp-hero"><p class="gp-eb">{t("Work with us", "Bekerja sama dengan kami")}</p>
+<h1>{t("Thank you, we have your message", "Terima kasih, pesan anda sudah kami terima")}</h1>
+<p>{t("We reply by email, usually within two weeks, with one small first step that fits what you chose. If you do not hear from us, please check your spam folder or write to secretariat@theimr.org.", "Kami membalas melalui email, biasanya dalam dua minggu, dengan satu langkah awal yang kecil yang sesuai dengan pilihan anda. Bila anda belum menerima kabar dari kami, mohon periksa folder spam anda atau tulis ke secretariat@theimr.org.")}</p>
+<p class="sp-cta"><a class="gp-btn" href="/court-decisions/">{t("Explore the decisions", "Telusuri putusannya")}</a><a class="gp-btn ghost" href="/support/">{t("Back to Work with us", "Kembali ke Bekerja sama dengan kami")}</a></p></section>
+"""
+    return head + "</header>\n<main id=\"support-thanks\">\n" + main + "\n" + tail
+
+
 def body():
     pct_unchecked = pct(UNCHECKED, N)
     pct_nogroup = pct(NO_GROUP, N)
-    hero = f"""<section class="gp gp-hero"><p class="gp-eb">{t("Support IMR", "Dukung IMR")}</p>
-<h1>{t("Why we need you", "Mengapa kami membutuhkan anda")}</h1>
-<p>{t(f"We have gathered {en(N)} court decisions on migrant workers, from {COUNTRIES} countries and {COURTS} courts and bodies. Almost all of them still have to be read by a person. That reading turns a long list into evidence that workers, lawyers, officials and researchers can rely on.",
-      f"Kami telah menghimpun {idn(N)} putusan pengadilan tentang pekerja migran, dari {COUNTRIES} negara dan {COURTS} pengadilan serta badan. Hampir semuanya masih harus dibaca oleh manusia. Pembacaan itulah yang mengubah daftar panjang menjadi bukti yang dapat diandalkan oleh pekerja, pengacara, pejabat, dan peneliti.")}</p>
-<p class="sp-cta"><a class="gp-btn" href="/support/volunteer/">{t("Volunteer with us", "Menjadi relawan")}</a><a class="gp-btn ghost" href="#help">{t("Fund or partner with us", "Mendanai atau bermitra dengan kami")}</a></p></section>
-<div class="gp">"""
+    hero = f"""<section class="gp gp-hero"><p class="gp-eb">{t("Work with us", "Bekerja sama dengan kami")}</p>
+<h1>{t("How would you like to work with us?", "Bagaimana anda ingin bekerja sama dengan kami?")}</h1>
+<p>{t(f"We have gathered {en(N)} court decisions on migrant workers, from {COUNTRIES} countries and {COURTS} courts and bodies, and {pct_unchecked}% of them still have to be read by a person. Pick the way that fits you. Each one starts with a short form and one small first step, and most can be done from anywhere.",
+      f"Kami telah menghimpun {idn(N)} putusan pengadilan tentang pekerja migran, dari {COUNTRIES} negara dan {COURTS} pengadilan serta badan, dan {pct_unchecked}% di antaranya masih harus dibaca oleh manusia. Pilihlah cara yang sesuai bagi anda. Setiap cara dimulai dengan formulir singkat dan satu langkah awal yang kecil, dan sebagian besar dapat dikerjakan dari mana saja.")}</p>
+<p class="sp-cta"><a class="gp-btn" href="#choose">{t("See the ways to take part", "Lihat cara untuk ikut serta")}</a><a class="gp-btn ghost" href="#why">{t("Why we need you", "Mengapa kami membutuhkan anda")}</a></p></section>
+<div class="gp">
+""" + paths_block() + form_block()
 
-    s1 = f"""<section class="gp-sec" id="growing"><p class="gp-num">I</p><h2>{t("Migration case law is growing fast", "Putusan pengadilan tentang migrasi bertambah dengan cepat")}</h2>
+    s1 = f"""<section class="gp-sec" id="why"><h2>{t("Why we need you", "Mengapa kami membutuhkan anda")}</h2>
+<p>{t("The rest of this page shows what the collection holds and how much is still to be read. Every number is counted from the open data each time the site is published.", "Bagian selanjutnya dari halaman ini menunjukkan isi koleksi dan berapa banyak yang masih harus dibaca. Setiap angka dihitung dari data terbuka setiap kali situs diterbitkan.")}</p></section>
+<section class="gp-sec" id="growing"><p class="gp-num">I</p><h2>{t("Migration case law is growing fast", "Putusan pengadilan tentang migrasi bertambah dengan cepat")}</h2>
 <p>{t(f"Only {en(PRE2000)} of the decisions we hold are from before 2000{', fewer than the ' + en(N_PREV) + ' from ' + str(PREV) + ' alone' if N_PREV > PRE2000 else ''}. {en(D2020)} are from the 2020s, and the decade is not over. Courts in countries of destination and of origin now decide more migrant-worker cases every year, and they publish more of them.",
       f"Hanya {idn(PRE2000)} putusan dalam koleksi kami berasal dari sebelum tahun 2000{', lebih sedikit daripada ' + idn(N_PREV) + ' putusan dari tahun ' + str(PREV) + ' saja' if N_PREV > PRE2000 else ''}. Sebanyak {idn(D2020)} putusan berasal dari 2020-an, padahal dasawarsa ini belum berakhir. Pengadilan di negara tujuan maupun negara asal kini memutus lebih banyak perkara pekerja migran setiap tahun, dan juga menerbitkan lebih banyak putusannya.")}</p>
 <p>{t("Part of the gap comes from access: older judgments are less often online, so we find fewer of them. Even so, the rise is steep enough to show that this body of law is still taking shape. That makes now the right time to read it carefully and to make it usable, while the patterns are forming and before they set.",
@@ -386,17 +602,7 @@ def body():
 </div>
 </section>"""
 
-    s5 = f"""<section class="gp-sec" id="help"><p class="gp-num">V</p><h2>{t("How you can help", "Bagaimana anda dapat membantu")}</h2>
-<div class="gp-grid">
-<div class="gp-card" id="volunteer"><h3>{t("Volunteer", "Relawan")}</h3><p>{t("Law students, lawyers, translators and people who work with data can read and code decisions, review Indonesian summaries or check sources, from anywhere, a few hours a week.", "Mahasiswa hukum, pengacara, penerjemah, dan mereka yang bekerja dengan data dapat membaca dan mengodekan putusan, menelaah ringkasan bahasa Indonesia, atau memeriksa sumber, dari mana saja, beberapa jam setiap minggu.")}</p><p>{t("We have hosted law students from Cornell, Duke and Oxford, among others, as well as students from universities in Australia and Indonesia.", "Kami pernah menerima mahasiswa hukum dari, antara lain, Cornell, Duke, dan Oxford, serta mahasiswa dari berbagai universitas di Australia dan Indonesia.")} <a href="/people.html#alumni">{t("Meet our alumni →", "Kenali alumni kami →")}</a></p><p><a class="gp-btn" href="/support/volunteer/">{t("Sign up as a volunteer", "Daftar sebagai relawan")}</a></p></div>
-<div class="gp-card"><h3>{t("Partner law schools", "Fakultas hukum mitra")}</h3><p>{t("A clinic or seminar can take on one country or one court. Students code decisions under a lecturer's supervision and are credited in the data.", "Klinik hukum atau seminar dapat mengambil satu negara atau satu pengadilan. Mahasiswa mengodekan putusan di bawah bimbingan dosen, dan nama mereka dicantumkan dalam data.")}</p><p><a class="gp-btn ghost" href="{MAIL}Partner%20law%20school">{t("Write to us about a partnership", "Hubungi kami tentang kemitraan")}</a></p></div>
-<div class="gp-card"><h3>{t("Funders and institutions", "Penyandang dana dan lembaga")}</h3><p>{t("Grants and institutional support pay for coders, second coding, translation and field staff. Reading, coding and checking one decision costs about US$5 in a reader's time. We can send a costed plan and timeline. IMR does not take payments on this website.", "Hibah dan dukungan kelembagaan membiayai pengode, pengodean kedua, penerjemahan, dan pendamping lapangan. Membaca, mengodekan, dan memeriksa satu putusan memerlukan waktu pembaca senilai sekitar US$5. Kami dapat mengirimkan rencana beserta anggaran dan jadwalnya. IMR tidak menerima pembayaran melalui situs ini.")}</p><p><a class="gp-btn ghost" href="{MAIL}Supporting%20IMR">{t("Ask for the plan", "Minta rencananya")}</a></p></div>
-<div class="gp-card"><h3>{t("Share, cite and correct", "Bagikan, kutip, dan koreksi")}</h3><p>{t("Share the site with people who need it, cite the data in your work, and tell us when something is wrong. Every correction improves the data for everyone.", "Bagikan situs ini kepada mereka yang membutuhkannya, kutip datanya dalam karya anda, dan beri tahu kami bila ada yang keliru. Setiap koreksi memperbaiki data bagi semua orang.")}</p><p><a class="gp-btn ghost" href="/partners/">{t("How to cite and reuse", "Cara mengutip dan memakai ulang")}</a></p></div>
-</div>
-<p class="gp-note">{t("Write to secretariat@theimr.org. We answer every message, though a small team may take a few days.", "Silakan menulis ke secretariat@theimr.org. Kami menjawab setiap pesan, meskipun tim kecil kami mungkin memerlukan beberapa hari.")}</p>
-</section>"""
-
-    s6 = f"""<section class="gp-sec" id="method"><p class="gp-num">VI</p><h2>{t("How we counted", "Cara kami menghitung")}</h2>
+    s6 = f"""<section class="gp-sec" id="method"><p class="gp-num">V</p><h2>{t("How we counted", "Cara kami menghitung")}</h2>
 <ul class="gp-list">
 <li>{t("Every number on this page is counted from the open court decisions table each time the site is published. Nothing is estimated.", "Setiap angka di halaman ini dihitung dari tabel putusan pengadilan yang terbuka setiap kali situs diterbitkan. Tidak ada yang diperkirakan.")}</li>
 <li>{t("Listed means an entry with a name, court, year and topic, still to be confirmed. Coded means read and coded from summaries and other secondary sources. Checked means compared line by line with the judgment.", "Tercatat berarti entri dengan nama, pengadilan, tahun, dan topik, yang masih harus dipastikan. Dikodekan berarti telah dibaca dan dikodekan dari ringkasan dan sumber sekunder lain. Diperiksa berarti telah dibandingkan baris demi baris dengan teks putusan.")}</li>
@@ -406,7 +612,7 @@ def body():
 <p><a class="gp-btn ghost" href="/court-decisions/">{t("Explore the decisions", "Telusuri putusannya")}</a><a class="gp-btn ghost" href="/impact/">{t("What we have built", "Apa yang telah kami bangun")}</a></p>
 </section>
 </div>"""
-    return hero + s1 + s2 + s3 + s4 + s5 + s6
+    return hero + s1 + s2 + s3 + s4 + s6
 
 
 CSS = """<style>
@@ -457,8 +663,6 @@ CSS = """<style>
 .sp-table{overflow-x:auto}
 #sp-tip{position:fixed;z-index:80;pointer-events:none;max-width:280px;padding:7px 10px;border-radius:6px;background:#2E2116;color:#FFFFFF;font:14px/1.4 'Figtree',system-ui,sans-serif;box-shadow:0 2px 8px rgba(0,0,0,.2)}
 @media (max-width:560px){.sp-years{height:200px}.sp-hrow{grid-template-columns:78px 1fr 44px}.sp-cols>div b{font-size:10.5px}}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .sp-fig{background:#2A241C;border-color:#5B5446}:root:not([data-theme="light"]) .sp-legend,:root:not([data-theme="light"]) .sp-cap,:root:not([data-theme="light"]) .sp-hrow b,:root:not([data-theme="light"]) .sp-hrow small,:root:not([data-theme="light"]) .sp-gl em,:root:not([data-theme="light"]) .sp-cols>div b,:root:not([data-theme="light"]) .sp-mini b{color:#D8CDBA}}
-:root[data-theme="dark"] .sp-fig{background:#2A241C;border-color:#5B5446}:root[data-theme="dark"] .sp-legend,:root[data-theme="dark"] .sp-cap,:root[data-theme="dark"] .sp-hrow b,:root[data-theme="dark"] .sp-hrow small,:root[data-theme="dark"] .sp-gl em,:root[data-theme="dark"] .sp-cols>div b,:root[data-theme="dark"] .sp-mini b{color:#D8CDBA}
 @media print{.sp-table[open] summary{display:none}#sp-tip{display:none}}
 </style>"""
 
@@ -509,21 +713,27 @@ BAND_CSS = """<style>
 """
 
 
+TITLE_EN = "Work with us: volunteer, intern, research or partner · Institute for Migrant Rights"
+DESC_EN = ("Work with the Institute for Migrant Rights: volunteer or intern, research with our open data on migrant workers' "
+           "court cases and laws, bring your law school, partner as an NGO, union or public body, or fund the work. One short form.")
+
+
 def page():
     tpl = TEMPLATE.read_text(encoding="utf-8")
     head, rest = tpl.split("</header>", 1)
     tail = rest[rest.index("</main>"):]
-    desc_e = "Why IMR needs volunteers, partner law schools and funders: thousands of court decisions on migrant workers are collected, and almost all still need to be read, coded and summarized."
-    head = (head.replace("Impact · Institute for Migrant Rights", "Why we need you · Institute for Migrant Rights")
+    # Meta and og description; its Indonesian is "/support/" in tools/publish/id-descriptions.json (keep both in step).
+    desc_e = DESC_EN
+    head = (head.replace("Impact · Institute for Migrant Rights", TITLE_EN)
                 .replace("https://theimr.org/impact/", "https://theimr.org/support/")
-                .replace('"name": "Impact"', '"name": "Why we need you"'))
+                .replace('"name": "Impact"', '"name": "Work with us"'))
     old_desc = "What the Institute for Migrant Rights has built and who uses it: data counted from the open databases, use counted without cookies, citations, partner sites and stories."
     head = head.replace(old_desc, desc_e)
-    head = head.replace("</head>", CSS + "\n</head>", 1)
-    t("Why we need you · Institute for Migrant Rights", "Mengapa kami membutuhkan anda · Institute for Migrant Rights")
+    head = head.replace("</head>", CSS + WK_CSS + "\n</head>", 1)
+    t(TITLE_EN, "Bekerja sama dengan kami: relawan, magang, penelitian, atau kemitraan · Institute for Migrant Rights")
     tail = tail.replace('<script src="/assets/lang.js" defer></script>',
                         '<script src="/assets/lang-support.js" defer></script>\n<script src="/assets/lang.js" defer></script>', 1)
-    tail = tail.replace("</body>", TIP_JS + "\n</body>", 1)
+    tail = tail.replace("</body>", TIP_JS + WK_JS + "\n</body>", 1)
     return head + "</header>\n<main id=\"support\">\n" + body() + "\n" + tail
 
 
@@ -549,6 +759,8 @@ def main():
     out.mkdir(exist_ok=True)
     (out / "index.html").write_text(page(), encoding="utf-8")
     (out / "home-band.inc").write_text(home_band(), encoding="utf-8")
+    (out / "thanks").mkdir(exist_ok=True)
+    (out / "thanks" / "index.html").write_text(thanks_page(), encoding="utf-8")
     t("Support us", "Dukung kami")             # main menu link (tools/publish/18_support_page.py)
     (SITE / "assets" / "lang-support.js").write_text(
         LANG_JS % json.dumps(dict(sorted(ID.items())), ensure_ascii=False, indent=0), encoding="utf-8")
