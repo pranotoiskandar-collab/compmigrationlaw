@@ -374,6 +374,7 @@ body.easy #step legend{font-size:clamp(24px,5vw,32px)}
 .ht-ctl .ht-play{background:#1E6B4A;border-color:#1E6B4A;color:#fff}
 .ht-ctl button[aria-pressed="true"]{background:#1D2A23;color:#fff}
 .ht-ctl button:focus-visible,.ht summary:focus-visible{outline:3px solid #E58A2E;outline-offset:3px}
+.ht-vlw{margin:10px 0 0;text-align:center;font-size:16px}.ht-vlw select{min-height:48px;margin-left:6px;padding:0 12px;border:1.5px solid #1D2A23;border-radius:12px;background:#fff;color:#1D2A23;font:600 16px 'Figtree',system-ui,sans-serif}
 .ht-note{margin:8px 0 0;text-align:center;font-size:14px;color:#4A5A50}
 .ht details{margin-top:12px;font-size:16px}
 .ht summary{cursor:pointer;min-height:44px;display:flex;align-items:center;justify-content:center;font-weight:600;text-decoration:underline}
@@ -477,25 +478,34 @@ body.easy #step legend{font-size:clamp(24px,5vw,32px)}
  <button type="button" class="ht-next" id="ht-nextb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg><span class="sr"></span></button>
  <button type="button" class="ht-snd" id="ht-snd" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg><span></span></button>
 </div>
+<p class="ht-vlw" id="ht-vlw" hidden><label for="ht-vl" id="ht-vll"></label> <select id="ht-vl"></select></p>
 <p class="ht-note" id="ht-note" hidden></p>
 <details><summary id="ht-sum"></summary><ol id="ht-list"></ol></details>
 
 <script>
 (function(){
 var T={
- en:{h:"How to use the Clinic",of:"Step {n} of 5.",sub:"Five steps. About 30 seconds.",play:"Play",pause:"Pause",again:"Watch again",prev:"Back",next:"Next",snd:"Read aloud",sum:"All steps in words",
+ en:{h:"How to use the Clinic",of:"Step {n} of 5.",sub:"Five steps. About 30 seconds.",play:"Play",pause:"Pause",again:"Watch again",prev:"Back",next:"Next",snd:"Read aloud",sum:"All steps in words",vl:"Listen in",
   nov:"This phone has no voice for this language. The words stay on the screen.",
   s:["Choose your language.","Tap \u201cEasy mode\u201d. You get big pictures, and the questions are read aloud.","Tap where you are now. You will see what to do and where to get help.","Answer one question at a time. Tap \u201cListen\u201d to hear the question, then tap \u201cNext\u201d.","The IMR team checks it with you. Nothing is sent without your agreement. It is free."]},
- id:{h:"Cara memakai Klinik",of:"Langkah {n} dari 5.",sub:"Lima langkah. Sekitar 30 detik.",play:"Putar",pause:"Jeda",again:"Putar lagi",prev:"Kembali",next:"Berikutnya",snd:"Bacakan",sum:"Semua langkah dalam kata-kata",
+ id:{h:"Cara memakai Klinik",of:"Langkah {n} dari 5.",sub:"Lima langkah. Sekitar 30 detik.",play:"Putar",pause:"Jeda",again:"Putar lagi",prev:"Kembali",next:"Berikutnya",snd:"Bacakan",sum:"Semua langkah dalam kata-kata",vl:"Dengarkan dalam",
   nov:"Ponsel ini tidak punya suara untuk bahasa ini. Kata-katanya tetap tampil di layar.",
-  s:["Pilih bahasa anda.","Ketuk \u201cMode mudah\u201d. Gambarnya menjadi besar, dan pertanyaan dibacakan.","Ketuk tahap tempat anda berada sekarang. Anda akan melihat apa yang bisa dilakukan dan ke mana mencari bantuan.","Jawab satu pertanyaan setiap kali. Ketuk \u201cDengarkan\u201d untuk mendengar pertanyaan, lalu ketuk \u201cBerikutnya\u201d.","Tim IMR memeriksanya bersama anda. Tidak ada yang dikirim tanpa persetujuan anda. Gratis."]}
+  s:["Pilih bahasa anda.","Ketuk \u201cMode mudah\u201d. Gambarnya menjadi besar, dan pertanyaan dibacakan.","Ketuk tahap tempat anda berada sekarang. Anda akan melihat apa yang bisa dilakukan dan ke mana mencari bantuan.","Jawab satu pertanyaan setiap kali. Ketuk \u201cDengarkan\u201d untuk mendengar pertanyaan, lalu ketuk \u201cLanjut\u201d.","Tim IMR memeriksanya bersama anda. Tidak ada yang dikirim tanpa persetujuan anda. Gratis."]}
+};
+/* Voices. Each language a team member records gets an entry: its five lines exactly as recorded (they are also the
+   captions) and audio:1 once site/audio/guide/guide-<code>-1.mp3 ... -5.mp3 are in the repo (mono MP3, 64 kbps). With audio:0 the
+   phone's own voice reads the lines. A "Listen in" list appears as soon as there are more than two entries.
+   Example: su:{name:"Basa Sunda",bcp:"su-ID",audio:1,s:[...five lines...]}, ar:{name:"العربية",bcp:"ar",dir:"rtl",audio:1,s:[...]} */
+var VO={
+ en:{name:"English",bcp:"en-GB",audio:0,s:T.en.s},
+ id:{name:"Bahasa Indonesia",bcp:"id-ID",audio:0,s:T.id.s}
 };
 var R=document.getElementById('howto');if(!R)return;
 function $(i){return document.getElementById(i)}
 var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 var canSpeak='speechSynthesis' in window; // the shared phone-voice picker /assets/voice.js (IMRVoice) is used when the page loads it
-var L='en',cur=0,playing=false,timer=null,sound=false,N=5;
-// where the finger goes in each scene: [x,y,target id, after-tap function]
+var L='en',VL='en',picked=false,cur=0,playing=false,timer=null,sound=false,N=5,clip=null;
+// where the finger goes in each scene: [x,y,target id]
 var TAPS=[
  [[137,155,'ht-l2']],
  [[100,80,'ht-sw']],
@@ -503,19 +513,24 @@ var TAPS=[
  [[82,95,'ht-listen'],[61,180,'ht-o1'],[136,278,'ht-next']],
  [[128,258,'ht-ok']]
 ];
+var codes=Object.keys(VO),anyAudio=codes.some(function(c){return VO[c].audio});
 function lang(){var l=(document.documentElement.lang||'en').slice(0,2);return T[l]?l:'en'}
+function lines(){return VO[VL].s}
 function txt(){
- L=lang();var t=T[L];
+ L=lang();if(!picked)VL=VO[L]?L:'en';var t=T[L];
  $('ht-h').textContent=t.h;$('ht-sub').textContent=t.sub;$('ht-sum').textContent=t.sum;
  $('ht-prev').setAttribute('aria-label',t.prev);$('ht-nextb').setAttribute('aria-label',t.next);
- $('ht-snd').querySelector('span').textContent=t.snd;
- var ol=$('ht-list');ol.innerHTML='';t.s.forEach(function(s){var li=document.createElement('li');li.textContent=s;ol.appendChild(li)});
+ $('ht-snd').querySelector('span').textContent=t.snd;$('ht-vll').textContent=t.vl;
+ var sel=$('ht-vl');sel.value=VL;
+ var ol=$('ht-list');ol.innerHTML='';ol.lang=VO[VL].bcp;ol.dir=VO[VL].dir||'auto';
+ lines().forEach(function(s){var li=document.createElement('li');li.textContent=s;ol.appendChild(li)});
  btn();cap(false);
 }
 function btn(){var t=T[L];var lbl=playing?t.pause:(cur===N-1&&R.classList.contains('done')?t.again:t.play);
  $('ht-play').querySelector('span').textContent=lbl;
  $('ht-pi').setAttribute('d',playing?'M6 4h4v16H6zM14 4h4v16h-4z':'M7 4l13 8-13 8z')}
-function cap(live){$('ht-cap').querySelector('.n').textContent=cur+1;$('ht-of').textContent=T[L].of.replace('{n}',cur+1)+' ';$('ht-txt').textContent=T[L].s[cur];
+function cap(live){$('ht-cap').querySelector('.n').textContent=cur+1;$('ht-of').textContent=T[L].of.replace('{n}',cur+1)+' ';
+ var x=$('ht-txt');x.textContent=lines()[cur];x.lang=VO[VL].bcp;x.dir=VO[VL].dir||'auto';
  $('ht-cap').setAttribute('aria-live',live?'polite':'off')}
 function reset(){
  ['ht-l2','ht-work','ht-o1'].forEach(function(i){$(i).style.fill='#fff'});
@@ -546,32 +561,50 @@ function show(s,animate){
   setTimeout(function(){if(!playing||cur!==s)return;R.classList.remove('tap');void R.offsetWidth;R.classList.add('tap');effect(t[2]);setTimeout(go,900)},1150)}
  setTimeout(go,400);
 }
-function say(s,cb){
- if(!sound||!canSpeak){cb&&cb();return}
- var lg=L==='id'?'id-ID':'en-GB',V=window.IMRVoice;
- if(V&&V.ok){if(!V.pick(lg)&&speechSynthesis.getVoices().length){$('ht-note').textContent=T[L].nov;$('ht-note').hidden=false}V.speak(T[L].s[s],lg,function(){cb&&cb()});return}
- speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(T[L].s[s]);u.lang=lg;u.rate=.92;
- var v=speechSynthesis.getVoices().filter(function(v){return v.lang.replace('_','-').toLowerCase().indexOf(L)===0});
- if(v.length)u.voice=v[0];else if(speechSynthesis.getVoices().length){$('ht-note').textContent=T[L].nov;$('ht-note').hidden=false}
+function hush(){if(clip){var c=clip;clip=null;c.pause()}if(window.IMRVoice)IMRVoice.stop();else if(canSpeak)speechSynthesis.cancel()}
+function noVoice(){$('ht-note').textContent=T[L].nov;$('ht-note').hidden=false}
+function tts(s,cb){
+ var v=VO[VL],lg=v.bcp,text=v.s[s],V=window.IMRVoice;
+ if(!canSpeak){noVoice();cb&&cb();return}
+ if(V&&V.ok){if(!V.pick(lg)&&speechSynthesis.getVoices().length)noVoice();V.speak(text,lg,function(){cb&&cb()});return}
+ speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(text);u.lang=lg;u.rate=.92;
+ var base=lg.split('-')[0],vs=speechSynthesis.getVoices().filter(function(x){return x.lang.replace('_','-').toLowerCase().indexOf(base)===0});
+ if(vs.length)u.voice=vs[0];else if(speechSynthesis.getVoices().length)noVoice();
  u.onend=u.onerror=function(){cb&&cb()};speechSynthesis.speak(u);
 }
+function say(s,cb){
+ if(!sound){cb&&cb();return}
+ hush();$('ht-note').hidden=true;
+ if(VO[VL].audio){ // a team member's recording
+  var url='/audio/guide/guide-'+VL+'-'+(s+1)+'.mp3',V=window.IMRVoice;
+  if(V&&V.play){V.play(url,VO[VL].s[s],VO[VL].bcp,function(){cb&&cb()});return} // shared player: falls back to the phone voice
+  var au=clip=new Audio(url);
+  au.onended=function(){if(clip===au){clip=null;cb&&cb()}};
+  au.onerror=function(){if(clip!==au)return;clip=null;tts(s,cb)};
+  var pr=au.play();if(pr&&pr.catch)pr.catch(function(){au.onerror()});return}
+ tts(s,cb);
+}
 function step(){ // run current scene, then move on
- clearTimeout(timer);var s=cur,t0=Date.now(),spoke=!sound;
+ clearTimeout(timer);var s=cur,t0=Date.now();
  show(s,true);
  function next(){if(!playing||cur!==s)return;var wait=Math.max(0,(TAPS[s].length>1?6800:5200)-(Date.now()-t0));
   timer=setTimeout(function(){if(!playing||cur!==s)return;if(s<N-1){cur=s+1;step()}else{playing=false;btn()}},wait)}
  say(s,next);
 }
 function play(){
- if(playing){playing=false;clearTimeout(timer);if(canSpeak)speechSynthesis.cancel();endState(cur);btn();cap(false);return}
+ if(playing){playing=false;clearTimeout(timer);hush();endState(cur);btn();cap(false);return}
  if(cur===N-1&&R.classList.contains('done'))cur=0;
  playing=true;btn();step();
 }
 function jump(d){var s=Math.min(N-1,Math.max(0,cur+d));if(s===cur)return;cur=s;
  if(playing){step()}else{show(s,false);cap(true);if(sound)say(s)}}
+function setSound(on){sound=on;$('ht-snd').setAttribute('aria-pressed',on);if(!on){hush();$('ht-note').hidden=true}}
 $('ht-play').onclick=play;$('ht-prev').onclick=function(){jump(-1)};$('ht-nextb').onclick=function(){jump(1)};
-if(!canSpeak)$('ht-snd').hidden=true;
-$('ht-snd').onclick=function(){sound=!sound;this.setAttribute('aria-pressed',sound);if(!sound){if(canSpeak)speechSynthesis.cancel();$('ht-note').hidden=true}else if(!playing)say(cur)};
+if(!canSpeak&&!anyAudio)$('ht-snd').hidden=true;
+$('ht-snd').onclick=function(){setSound(!sound);if(sound&&!playing)say(cur)};
+var sel=$('ht-vl');codes.forEach(function(c){var o=document.createElement('option');o.value=c;o.textContent=VO[c].name;o.lang=VO[c].bcp;sel.appendChild(o)});
+if(codes.length>2)$('ht-vlw').hidden=false;
+sel.onchange=function(){picked=true;VL=sel.value;txt();setSound(true);if(!playing)say(cur)};
 new MutationObserver(function(){if(lang()!==L)txt()}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
 txt();show(0,false);
 })();
