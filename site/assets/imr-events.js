@@ -31,6 +31,7 @@
     var el = e.target.closest(DL);
     if (el) {
       var name = (el.getAttribute("href") || el.id || el.textContent || "").trim().replace(/\s+/g, " ").slice(0, 80);
+      if (el.getAttribute("data-dl-where")) name += " @" + el.getAttribute("data-dl-where"); /* e.g. the top-of-page links */
       send("event/download" + page + name, "Download: " + name + " (" + page + ")");
       return;
     }
@@ -47,6 +48,12 @@
     if (/(^|\.)(wa\.me|whatsapp\.com)$/.test(host)) return once("event/help/wa" + page, "WhatsApp link tapped (" + page + ")");
     if (!host || host === location.hostname.replace(/^www\./, "") || /(^|\.)theimr\.(org|netlify\.app)$/.test(host) || /goatcounter|zgo\.at/.test(host)) return;
     once("event/out/" + host + page, "Link out to " + host + " (" + page + ")");
+  }, true);
+
+  /* "Help us check this / Share this page" boxes next to unverified or uncoded entries (tools/publish/99_help_us.py). */
+  document.addEventListener("click", function (e) {
+    var h = e.target.closest && e.target.closest("[data-imr-help]");
+    if (h) send("event/help-us/" + h.getAttribute("data-imr-help") + page, "Help us: " + h.getAttribute("data-imr-help") + " (" + page + ")");
   }, true);
 
   document.addEventListener("change", function (e) {

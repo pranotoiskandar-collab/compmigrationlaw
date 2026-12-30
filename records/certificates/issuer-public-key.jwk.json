@@ -1,0 +1,8 @@
+{
+  "kty": "RSA",
+  "alg": "RS256",
+  "use": "sig",
+  "kid": "https://theimr.org/certificates/issuer.json#key-1",
+  "n": "vuMCw0G0udyFuhtFZw0T1lBpAgv3M1sO8lFcOsL82ovraFyq9JIPoA7_uGfW6RaRIIjbsERl7ak5pvNGg_JC3bWg3j8T1MgtUVrBSxwhkUgx4FzYe6miELGlU8S0upjv8vs0qlm7CPxtpjLympF1TkU6gdXSUuAjxq0VB3Q1ELkGlRJAvnBliAVzR-SjkqfRvFPFK7aMSN9flON_rZegJ_yxxiFr8As223lMtLQDLjpQu8zUMXfJmNV2PB0vs_54SdP2x7M0-Mxdg4fvFL-iYxgoOKA1H3I5H6X_2_hIHfjT5swAy83VPYadAsF-hkOl7-8tc_ciNMQ6jm2tr0Apww",
+  "e": "AQAB"
+}

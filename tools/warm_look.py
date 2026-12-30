@@ -168,6 +168,7 @@ STORIES = [
 HERO_OLD = re.compile(r'<section class="hero split">\s*<div>.*?</div>\s*(<!-- imr-home-cases:start -->.*?<!-- imr-home-cases:end -->)\s*</section>', re.S)
 HERO_NEW = """<section class="hero split wm-hero">
 <div><span class="kick">From Cianjur, West Java, since 2007</span><h1>Working abroad should never mean losing your rights.</h1>
+<div class="wm-slogan"><b>Scattered wide, now side by side.</b><span>The law is there, scattered everywhere. We show you where, and how to make sense of it.</span> <a href="/databases/">See how →</a></div>
 <p>We are a small team of lawyers, researchers and students. We assist migrant workers and their families to understand the law and use it, free of charge, and we share every court decision and law we gather so others can check our work.</p>
 <p class="wm-act"><a class="btn" href="/legal-clinic/">Get free legal assistance →</a><a class="wm-link" href="/databases/">Explore the data →</a></p></div>
 <figure class="wm-ill"><img src="/images/borobudur/ship-relief-1899.jpg" srcset="/images/borobudur/ship-relief-1899-640.jpg 640w, /images/borobudur/ship-relief-1899.jpg 1200w" sizes="(max-width:760px) 100vw, 560px" alt="Stone relief of an outrigger sailing ship at Borobudur, Central Java" width="1200" height="770" decoding="async" fetchpriority="high">
@@ -230,8 +231,13 @@ main h1{line-height:1.08}
 .wm-hero{display:-ms-grid;display:grid!important;grid-template-columns:minmax(0,7fr) minmax(0,5fr)!important;grid-gap:0 48px!important;gap:0 48px!important;align-items:start!important;padding-top:40px!important}
 .wm-hero>div{display:contents}
 .wm-hero .kick,.wm-hero h1{grid-column:1/-1}
+/* Slogan (Pranoto, 25 Dec 2026: "make sure the visitor reads it"): right under the headline, above the fold. */
+.wm-slogan{grid-column:1/-1;grid-row:3;margin:-12px 0 30px;padding:4px 0 4px 18px;border-left:4px solid #8F4422;max-width:44em}
+.wm-slogan b{display:block;font-family:SERIF;font-style:italic;font-weight:400;font-size:clamp(24px,3vw,34px);line-height:1.2;color:#2E2116}
+.wm-slogan span{font-family:TEXT;font-size:18px;line-height:1.5;color:#2E2116}
+.wm-slogan a{font-family:SANS;font-size:15px;font-weight:600;white-space:nowrap}
 .wm-hero h1{font-size:64px!important;font-size:clamp(38px,6.2vw,76px)!important;line-height:1.02!important;max-width:17ch;margin:0 0 32px!important;color:#2E2116}
-.wm-hero figure{grid-column:1;grid-row:3/6;margin:0!important}
+.wm-hero figure{grid-column:1;grid-row:4/7;margin:0!important}
 .wm-hero figure img{border-radius:0!important}
 .wm-hero p{grid-column:2;font-size:18px;line-height:1.6}
 .wm-hero p:first-of-type::first-letter{font-family:SERIF;float:left;font-size:4.1em;line-height:.82;padding:6px 8px 0 0;color:#2E2116}
@@ -272,7 +278,7 @@ header.ed-mast{font-family:SANS!important}
 .ed-brand b{font-size:21px!important}
 .hc-tiers b{font-size:26px!important}.hc-tiers div{padding:2px 10px!important}
 .wm-hero{grid-template-columns:minmax(0,1fr)!important;padding-top:24px!important}
-.wm-hero figure,.wm-hero p{grid-column:1!important;grid-row:auto!important}
+.wm-hero figure,.wm-hero p,.wm-slogan{grid-column:1!important;grid-row:auto!important}
 .wm-hero figure{margin:0 -16px 22px!important;order:1}.wm-hero p{order:2}
 .wm-hero h1{margin-bottom:22px!important}
 .wm-story{grid-template-columns:minmax(0,1fr)!important}
@@ -283,7 +289,7 @@ header.ed-mast{font-family:SANS!important}
 </style>""".replace("FALLBACK_FACES", FALLBACK_FACES).replace("SERIF", SERIF).replace("TEXT", TEXT).replace("SANS", SANS)
 
 BQ = """<section class="mag-bq" aria-label="Jeremy Bentham"><q class="imr-bq">Every man his own lawyer!</q><q class="imr-bq" hidden>Whatever is not in the code of laws, ought not to be law.</q><cite><a href="/databases/#bentham">Jeremy Bentham, Legislator of the World</a></cite><button type="button" class="imr-bnext">Another maxim</button></section>
-<script>(function(){var b=document.currentScript.previousElementSibling,q=b.querySelectorAll(".imr-bq"),i=0;function sw(){q[i].hidden=true;i=(i+1)%q.length;q[i].hidden=false;}b.querySelector(".imr-bnext").addEventListener("click",sw);if(!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches))setInterval(function(){if(!b.matches(":hover"))sw();},9000);})();</script>
+<script>(function(){var b=document.currentScript.previousElementSibling,q=b.querySelectorAll(".imr-bq"),i=0;function sw(){q[i].hidden=true;i=(i+1)%q.length;q[i].hidden=false;}var st=false;b.querySelector(".imr-bnext").addEventListener("click",function(){st=true;sw();});if(!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches))setInterval(function(){if(!st&&!b.matches(":hover,:focus-within"))sw();},9000);})();</script>
 """
 BENTHAM_STRIP = re.compile(r'<nav class="imr-bentham".*?</nav>\s*<script>\(function\(\)\{var b=document\.currentScript\.previousElementSibling.*?</script>\s*', re.S)
 
@@ -433,6 +439,8 @@ SLIDE_CSS = (
     ".imr-slides .dots button{width:24px;height:24px;padding:0;border:0;background:none;cursor:pointer;display:grid;place-items:center}"
     ".imr-slides .dots button::before{content:'';width:8px;height:8px;border-radius:50%;border:1px solid #8F4422}"
     ".imr-slides .dots button[aria-current=true]::before{background:#8F4422}"
+    ".imr-slides .slp{min-height:24px;min-width:24px;padding:2px 10px;border:1px solid #8F4422;border-radius:4px;background:none;color:#5B3A1E;font:inherit;font-size:13px;cursor:pointer}"
+    ".imr-slides .slp:focus-visible,.imr-slides .dots button:focus-visible{outline:3px solid #1E6B4A;outline-offset:2px}"
     "@media (prefers-reduced-motion:reduce){.imr-slides .sl img{transition:none}}"
     ".imr-ink{margin:48px 0 0}"
     ".imr-ink{height:90px;height:clamp(90px,12vw,170px);background:#F7F0E3 url(/images/ink/hills-ink.svg) center bottom/cover no-repeat}"
@@ -445,10 +453,10 @@ function lang(){return (document.documentElement.lang||'en').slice(0,2)==='id'?'
 function load(k){var g=im[k];if(g&&!g.getAttribute('src')){g.srcset=g.dataset.srcset;g.src=g.dataset.src}}
 function show(k){im[i].classList.remove('on');im[i].setAttribute('aria-hidden','true');ds[i].removeAttribute('aria-current');i=(k+im.length)%im.length;load(i);load(i+1);
 im[i].classList.add('on');im[i].removeAttribute('aria-hidden');ds[i].setAttribute('aria-current','true');cap.textContent=im[i].dataset[lang()];cr.href=im[i].dataset.href}
-function go(){clearInterval(t);if(!rm)t=setInterval(function(){if(!paused&&!document.hidden)show(i+1)},7000)}
-ds.forEach(function(b,k){b.onclick=function(){show(k);go()}});
-f.onmouseenter=function(){paused=true};f.onmouseleave=function(){paused=false};
-window.addEventListener('load',function(){load(1)});setTimeout(function(){cap.textContent=im[i].dataset[lang()]},800);go()})();</script>"""
+function go(){clearInterval(t);if(!rm&&!stop)t=setInterval(function(){if(!paused&&!document.hidden)show(i+1)},7000)}
+ds.forEach(function(b,k){b.onclick=function(){show(k);stop=true;pl();go()}});
+var pb=f.querySelector('.slp'),stop=rm;function pl(){if(!pb)return;var e=lang()==='en';pb.setAttribute('aria-pressed',String(stop));pb.textContent=stop?(e?'Play':'Putar'):(e?'Pause':'Jeda')}if(pb){if(rm)pb.hidden=true;pb.onclick=function(){stop=!stop;pl();go()}}pl();f.onmouseenter=function(){paused=true};f.onmouseleave=function(){paused=false};f.addEventListener('focusin',function(){paused=true});f.addEventListener('focusout',function(){paused=false});
+window.addEventListener('load',function(){load(1)});setTimeout(function(){cap.textContent=im[i].dataset[lang()];pl()},800);go()})();</script>"""
 
 
 def slides_html():
@@ -466,11 +474,11 @@ def slides_html():
             imgs.append(f'<img data-src="{big}" data-srcset="{srcset}" loading="lazy" aria-hidden="true" {common}>')
         dots.append(f'<button type="button" aria-label="Photo {k + 1} of {len(SLIDES)}"' + (' aria-current="true"' if k == 0 else "") + "></button>")
     n, en, idn, f = SLIDES[0]
-    return ('<figure class="imr-band imr-slides" aria-label="Old photographs of Cianjur, where IMR was founded">'
+    return ('<div role="region" aria-label="Old photographs of Cianjur, where IMR was founded"><figure class="imr-band imr-slides">'
             '<div class="sl">' + "".join(imgs) + "</div>"
             f'<figcaption><span class="cap" data-noi18n>{en}</span>'
             f'<span>KITLV, Leiden University Libraries, <a class="cr" href="{COMMONS}{f}" rel="noopener">CC BY 4.0</a></span>'
-            '<span class="dots">' + "".join(dots) + "</span></figcaption></figure>" + SLIDE_JS)
+            '<span class="dots">' + "".join(dots) + '</span><button type="button" class="slp" aria-pressed="false" data-noi18n>Pause</button></figcaption></figure>' + SLIDE_JS + "</div>")
 
 
 # Purely decorative, so it is a CSS background rather than an <img> (an empty alt counts as "missing" in Bing).

@@ -3,6 +3,8 @@
    What it does, in plain words:
    - The homepage "Start here" box asks the visitor what brings them here: help with work
      abroad, casework, teaching or research, study, policy work, reporting, or supporting IMR.
+   - Choosing opens the first of that visitor's places straight away (for example "I want to support
+     IMR" opens /support/). A suggestion they accept while reading leaves them on their page.
    - After they choose, the homepage shows a short "desk" for that visitor (the three places
      most useful to them first, then more), and moves the homepage sections that matter most
      to them nearer the top. Nothing is hidden: every section and every page stays.
@@ -84,7 +86,7 @@
         ['/field-guide/', L('Field staff handbook', 'Buku saku pendamping lapangan')],
         ['/country-sheets/', L('Country sheets to print and share', 'Lembar negara untuk dicetak dan dibagikan')],
         ['/legal-help/', L('Refer someone to free legal assistance', 'Rujuk seseorang ke bantuan hukum gratis')],
-        ['/follow/', L('Email alerts for a country', 'Peringatan email untuk satu negara')]],
+        ['/support/#organisations', L('Work with IMR as a partner group', 'Bekerja sama dengan IMR sebagai lembaga mitra')]],
       order: ['questions', 'clinic', 'story', 'map', 'databases'],
       notes: [[/^\/court-decisions\/d\//,
         L('Building a case? See how courts treated the same argument elsewhere:', 'Sedang menyusun perkara? Lihat bagaimana pengadilan lain menanggapi argumen yang sama:'),
@@ -104,7 +106,7 @@
         ['/migration-law/', L('Migration Law Atlas', 'Atlas Hukum Migrasi')],
         ['/data-quality/', L('How we check our data', 'Cara kami memeriksa data')],
         ['/research/', L('Saved searches and reading list', 'Pencarian tersimpan dan daftar bacaan')],
-        ['/compare/', L('Compare two countries', 'Bandingkan dua negara')],
+        ['/support/#research', L('Research or teach with IMR', 'Meneliti atau mengajar bersama IMR')],
         ['/publications.html', L('Publications', 'Publikasi')]],
       order: ['databases', 'map', 'charts', 'teaching', 'ideas', 'story'],
       notes: [[/^\/court-decisions\/d\//,
@@ -149,7 +151,7 @@
         ['/migration-policies/', L('Migration policies (not law)', 'Kebijakan migrasi (bukan hukum)')],
         ['/timeline/', L('How the law changed, country by country', 'Bagaimana hukum berubah, negara demi negara')],
         ['/coverage/', L('How complete is our data?', 'Seberapa lengkap data kami?')],
-        ['/follow/', L('Email alerts for a country', 'Peringatan email untuk satu negara')],
+        ['/support/#organisations', L('Ask IMR for a country brief or a training', 'Minta ringkasan negara atau pelatihan dari IMR')],
         ['/impact/', L('Who uses IMR data', 'Siapa yang menggunakan data IMR')]],
       order: ['map', 'charts', 'databases', 'story', 'journey'],
       notes: [[/^\/(countries|corridors|id\/negara|id\/koridor)\//,
@@ -183,7 +185,7 @@
       why: L('Thousands of decisions are still unread, and each one is a person\u2019s story. A few hours, or a small grant, turns them into help someone can use.',
         'Ribuan putusan masih belum terbaca, dan setiap putusan adalah kisah seseorang. Beberapa jam, atau hibah kecil, mengubahnya menjadi bantuan yang dapat dipakai orang.'),
       lead: [
-        ['/support/', L('Why we need you', 'Mengapa kami membutuhkan anda'), L('What is done, what is left, and what support makes possible.', 'Apa yang sudah selesai, apa yang tersisa, dan apa yang dimungkinkan oleh dukungan.')],
+        ['/support/', L('Work with us', 'Bekerja sama dengan kami'), L('Six ways to take part, each with one short form and a small first step.', 'Enam cara untuk ikut serta, masing-masing dengan satu formulir singkat dan satu langkah awal yang kecil.')],
         ['/support/volunteer/', L('Volunteer with IMR', 'Menjadi relawan IMR'), L('Read decisions in a language you know, from anywhere.', 'Membaca putusan dalam bahasa yang anda kuasai, dari mana saja.')],
         ['/impact/', L('What IMR has built, and who uses it', 'Apa yang telah dibangun IMR, dan siapa penggunanya'), L('The databases, tools and the people they reach.', 'Basis data, alat, dan orang-orang yang dijangkaunya.')]],
       more: [
@@ -239,10 +241,20 @@
     var before = load(KEY);
     if (key && BY[key]) store(KEY, key); else store(KEY, null);
     store(ASKED, '1');
-    if (key !== before) count('event/role/' + (key || 'everyone') + '/' + (how || 'pick'), 'Visitor role: ' + (key || 'everyone') + ' (' + (how || 'pick') + ')');
+    // Every answer in the welcome window is counted, "Just looking around" and closing too
+    // (oto, 30 Dec 2026), so showings can be compared with answers. Elsewhere only a change counts.
+    if (key !== before || /^welcome/.test(how || '')) count('event/role/' + (key || 'everyone') + '/' + (how || 'pick'), 'Visitor role: ' + (key || 'everyone') + ' (' + (how || 'pick') + ')');
     var go = function () { render(); };
     if (doc.startViewTransition && !reduced()) doc.startViewTransition(go); else go();
     say(key && BY[key] ? t(UI.done) + t(BY[key].short) : t(UI.undone));
+    // A choice made by hand also opens the role's first place (oto, 28 Dec 2026: "I want to support"
+    // seemed to do nothing, because it only rearranged the homepage). The homepage keeps the choice,
+    // so the desk of places is there on the way back. A suggestion accepted mid-reading stays put.
+    if (key && BY[key] && how !== 'suggested') {
+      var first = BY[key].lead[0][0];
+      if (!samePage(first)) { setTimeout(function () { location.href = first; }, 150); return true; }
+    }
+    return false;
   }
   function reduced() { return window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches; }
 
@@ -349,7 +361,7 @@
       panel.addEventListener('click', function (e) {
         var b = e.target.closest('button'); if (!b) return;
         if (b.classList.contains('imr-r-change')) { picking = true; render(); var f = panel.querySelector('.imr-r-pick[aria-pressed="true"]') || panel.querySelector('.imr-r-pick'); if (f) f.focus(); return; }
-        if (b.hasAttribute('data-role')) { picking = false; choose(b.getAttribute('data-role') || null); var h2 = panel.querySelector('.imr-r-h'); if (h2) { h2.setAttribute('tabindex', '-1'); h2.focus({preventScroll: true}); } }
+        if (b.hasAttribute('data-role')) { picking = false; if (choose(b.getAttribute('data-role') || null, 'pick')) return; var h2 = panel.querySelector('.imr-r-h'); if (h2) { h2.setAttribute('tabindex', '-1'); h2.focus({preventScroll: true}); } }
       });
     }
     var showPicker = !r || picking;
@@ -371,7 +383,7 @@
       hero.parentNode.insertBefore(heroAsk, hero.nextSibling);
       heroAsk.addEventListener('click', function (e) {
         var b = e.target.closest('[data-role]'); if (!b) return;
-        choose(b.getAttribute('data-role'), 'hero');
+        if (choose(b.getAttribute('data-role'), 'hero')) return;
         var target = start || doc.querySelector('.imr-start');
         if (target) setTimeout(function () {
           target.scrollIntoView({behavior: reduced() ? 'auto' : 'smooth', block: 'start'});
@@ -414,12 +426,12 @@
     var done = function (key, how) {
       if (finished) return; finished = true;
       if (d.open) d.close(); d.remove(); doc.documentElement.classList.remove('imr-r-locked');
-      choose(key, how);
+      if (choose(key, how)) return;
       if (key) { var target = start || doc.querySelector('.imr-start'); if (target) setTimeout(function () { target.scrollIntoView({behavior: reduced() ? 'auto' : 'smooth', block: 'start'}); }, 120); }
     };
     d.addEventListener('click', function (e) {
       var b = e.target.closest('[data-role]'); if (b) done(b.getAttribute('data-role') || null, 'welcome');
-      else if (e.target.closest('.imr-r-m-urgent a')) { store(ASKED, '1'); count('event/role/welcome-help', 'Welcome window: Get help now'); }
+      else if (e.target.closest('.imr-r-m-urgent a')) { finished = true; store(ASKED, '1'); count('event/role/welcome-help', 'Welcome window: Get help now'); }
     });
     // Escape counts as "Just looking around", so keyboard users are never trapped.
     // (Browsers may close the window on Escape whatever the page says, so 'close' is handled too.)
@@ -430,6 +442,10 @@
     // Start on the question, not on the first answer, so nothing is picked by accident.
     var h = d.querySelector('#imr-r-modal-h'); h.setAttribute('tabindex', '-1'); h.focus();
     count('event/role-welcome/shown', 'Welcome window shown');
+    // A visitor who leaves (closes the tab, goes back) with the window still open is counted once.
+    window.addEventListener('pagehide', function () {
+      if (!finished) { finished = true; count('event/role-welcome/left', 'Welcome window: left without answering'); }
+    });
   }
 
   /* ---------- Every page: the switch in the menu, marks, the "Next, for you" band, notes ---------- */

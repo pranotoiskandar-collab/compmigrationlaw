@@ -82,6 +82,7 @@ dl.gloss{{margin:0}} dl.gloss dt{{font-weight:700;margin-top:2mm}} dl.gloss dd{{
 .cv-org{{font:400 13pt 'Libre Caslon Display',serif}}
 .cv-eb{{font:700 8pt 'Figtree';letter-spacing:.14em;text-transform:uppercase;color:var(--rust);margin-top:10mm}}
 .cv-title{{font-size:27pt;margin:2mm 0 3mm}}
+.cv-tagline{{font:italic 400 15pt/1.2 'Libre Caslon Display',Georgia,serif;border-left:1.6pt solid #8F4422;padding:.3mm 0 .5mm 3mm;margin:0 0 3mm;color:var(--ink)}}
 .cv-sub{{font:italic 400 11.5pt/1.4 'Libre Caslon Text',serif;color:var(--mute)}}
 .cv-fig img{{width:100%;display:block}}
 .cv-foot{{font:600 8.5pt 'Figtree';color:var(--mute);border-top:1px solid var(--ink);padding-top:2mm}}

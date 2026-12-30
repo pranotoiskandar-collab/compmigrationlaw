@@ -151,7 +151,7 @@ a{color:#1E6B4A}a:hover{color:#134A33}
 <tr><th scope="row">Time</th><td>Flexible, from about one hour a week, one task at a time.</td><td>A fixed twelve-week programme, 8 to 10 hours a week, in a small group.</td></tr>
 <tr><th scope="row">Guidance</th><td>Feedback on each batch of work you send back.</td><td>A set plan for the twelve weeks, with regular feedback.</td></tr>
 <tr><th scope="row">Data analysis</th><td>You help build and check the data: coding, checking and translating. Analysis is not part of this route.</td><td>You can take part in analysing the data.</td></tr>
-<tr><th scope="row">At the end</th><td>No certificate.</td><td>A certificate.</td></tr>
+<tr><th scope="row">At the end</th><td>No certificate.</td><td>A certificate. Interns whose work stands out can also be recognised With Distinction or as Outstanding Contributor: <a href="/internship/#recognition">see the criteria</a>.</td></tr>
 <tr><th scope="row">Credit</th><td>If you agree, we name you on each item you gathered, and on our People page once your first task has been checked.</td><td>If you agree, we name you on each item you gathered, and on our People page as an intern.</td></tr>
 <tr><th scope="row">Pay</th><td>Unpaid at present. As funding allows, we intend to pay for this work, and we never charge a fee.</td><td>Unpaid at present. As funding allows, we intend to offer interns a stipend, and we never charge a fee.</td></tr>
 </tbody></table></div>
@@ -172,6 +172,7 @@ a{color:#1E6B4A}a:hover{color:#134A33}
 <label class="opt"><input type="checkbox" name="level_research" value="yes">Legal research</label>
 <label class="opt"><input type="checkbox" name="level_data" value="yes">Data and code</label>
 </fieldset>
+<label>What would you most like to work on?<small>Optional. A country, a court, a language, or a topic such as domestic workers or recruitment fees. We pick your first task from it when we can.</small><input type="text" name="interest" id="v-interest"></label>
 <label>Time you can give<select name="time"><option value="">Choose one</option><option>About 1 hour a week</option><option>2 to 5 hours a week</option><option>More than 5 hours a week</option><option>A one-off task</option></select></label>
 <label>Background<small>Study, work or skills that may help (law school, coding, statistics, community work)</small><textarea name="background"></textarea></label>
 <label>University or organization<small>Optional. If your university needs a certificate or credit for this work, apply for the internship instead.</small><input type="text" name="organization"></label>
@@ -203,5 +204,7 @@ document.addEventListener('click', function (e) {
 });
 </script>
 <script src="/assets/lang.js" defer></script>
+<script>/* A link such as /support/volunteer/?about=Korean%20decisions (from a "Help us check this" box) fills the wish field. */
+(function(){try{var a=new URLSearchParams(location.search).get("about"),f=document.getElementById("v-interest");if(a&&f&&!f.value)f.value=a.slice(0,120);}catch(e){}})();</script>
 </body>
 </html>
