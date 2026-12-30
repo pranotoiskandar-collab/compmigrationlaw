@@ -1,0 +1,135 @@
+{
+  "@context": [
+    "https://www.w3.org/ns/credentials/v2",
+    "https://purl.imsglobal.org/spec/ob/v3p0/context-3.0.3.json"
+  ],
+  "id": "https://theimr.org/v/DEMO-0001/credential.json",
+  "type": [
+    "VerifiableCredential",
+    "OpenBadgeCredential"
+  ],
+  "issuer": {
+    "id": "https://theimr.org/certificates/issuer.json",
+    "type": [
+      "Profile"
+    ],
+    "name": "Institute for Migrant Rights",
+    "url": "https://theimr.org/",
+    "email": "secretariat@theimr.org"
+  },
+  "validFrom": "2027-04-16T00:00:00Z",
+  "name": "Certificate of Internship: Sample Intern",
+  "description": "Institute for Migrant Rights Internship, Cohort 1, 18 January to 9 April 2027. Track: Court decision verification. Work done: Checked 42 court decisions on migrant workers against official sources. About 120 hours of work.",
+  "credentialSubject": {
+    "id": "https://theimr.org/v/DEMO-0001/#holder",
+    "type": [
+      "AchievementSubject"
+    ],
+    "identifier": [
+      {
+        "type": "IdentityObject",
+        "identityType": "name",
+        "hashed": false,
+        "identityHash": "Sample Intern"
+      }
+    ],
+    "achievement": {
+      "id": "https://theimr.org/certificates/achievements/internship.json",
+      "type": [
+        "Achievement"
+      ],
+      "achievementType": "Certificate",
+      "name": "Institute for Migrant Rights Internship",
+      "description": "A supervised, unpaid research internship of about twelve weeks on IMR's open databases Migration Jurisprudence from the South. Interns find court decisions and laws about migrant workers, check them against official sources, and write plain summaries.",
+      "criteria": {
+        "narrative": "Chosen through a written selection task. Works 8 to 10 hours a week for the whole cohort, completes the assigned track, and has the work reviewed by IMR staff."
+      },
+      "image": {
+        "id": "https://theimr.org/certificates/badge-internship.png",
+        "type": "Image",
+        "caption": "IMR seal"
+      },
+      "creator": {
+        "id": "https://theimr.org/certificates/issuer.json",
+        "type": [
+          "Profile"
+        ],
+        "name": "Institute for Migrant Rights",
+        "url": "https://theimr.org/",
+        "email": "secretariat@theimr.org"
+      },
+      "inLanguage": "en",
+      "resultDescription": [
+        {
+          "id": "https://theimr.org/certificates/achievements/internship.json#assessment",
+          "type": [
+            "ResultDescription"
+          ],
+          "name": "Supervisor's overall assessment",
+          "resultType": "PerformanceLevel",
+          "allowedValue": [
+            "Satisfactory",
+            "Good",
+            "Very good",
+            "Excellent"
+          ]
+        },
+        {
+          "id": "https://theimr.org/certificates/achievements/internship.json#honour",
+          "type": [
+            "ResultDescription"
+          ],
+          "name": "Special recognition (only some interns receive one)",
+          "resultType": "PerformanceLevel",
+          "allowedValue": [
+            "With Distinction",
+            "Outstanding Contributor"
+          ]
+        }
+      ],
+      "tag": [
+        "legal research with primary sources",
+        "verification of court records",
+        "comparative reading of judgments",
+        "plain-language legal writing"
+      ],
+      "humanCode": "IMR-INTERNSHIP-C1"
+    },
+    "activityStartDate": "2027-01-18T00:00:00Z",
+    "activityEndDate": "2027-04-09T00:00:00Z",
+    "narrative": "Institute for Migrant Rights Internship, Cohort 1, 18 January to 9 April 2027. Track: Court decision verification. Work done: Checked 42 court decisions on migrant workers against official sources. About 120 hours of work.",
+    "result": [
+      {
+        "type": [
+          "Result"
+        ],
+        "resultDescription": "https://theimr.org/certificates/achievements/internship.json#assessment",
+        "value": "Very good"
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "id": "https://theimr.org/v/DEMO-0001/",
+      "type": [
+        "Evidence"
+      ],
+      "name": "IMR check page",
+      "description": "Certificate number 000/IMR/MAG/IV/2027, issued 16 April 2027 in Cianjur."
+    },
+    {
+      "id": "https://theimr.org/court-decisions/",
+      "type": [
+        "Evidence"
+      ],
+      "name": "Work gathered or checked by the holder"
+    },
+    {
+      "id": "https://theimr.org/migration-law/national-laws/",
+      "type": [
+        "Evidence"
+      ],
+      "name": "Work gathered or checked by the holder"
+    }
+  ]
+}

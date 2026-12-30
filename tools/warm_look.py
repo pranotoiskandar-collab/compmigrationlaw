@@ -289,7 +289,7 @@ header.ed-mast{font-family:SANS!important}
 </style>""".replace("FALLBACK_FACES", FALLBACK_FACES).replace("SERIF", SERIF).replace("TEXT", TEXT).replace("SANS", SANS)
 
 BQ = """<section class="mag-bq" aria-label="Jeremy Bentham"><q class="imr-bq">Every man his own lawyer!</q><q class="imr-bq" hidden>Whatever is not in the code of laws, ought not to be law.</q><cite><a href="/databases/#bentham">Jeremy Bentham, Legislator of the World</a></cite><button type="button" class="imr-bnext">Another maxim</button></section>
-<script>(function(){var b=document.currentScript.previousElementSibling,q=b.querySelectorAll(".imr-bq"),i=0;function sw(){q[i].hidden=true;i=(i+1)%q.length;q[i].hidden=false;}b.querySelector(".imr-bnext").addEventListener("click",sw);if(!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches))setInterval(function(){if(!b.matches(":hover"))sw();},9000);})();</script>
+<script>(function(){var b=document.currentScript.previousElementSibling,q=b.querySelectorAll(".imr-bq"),i=0;function sw(){q[i].hidden=true;i=(i+1)%q.length;q[i].hidden=false;}var st=false;b.querySelector(".imr-bnext").addEventListener("click",function(){st=true;sw();});if(!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches))setInterval(function(){if(!st&&!b.matches(":hover,:focus-within"))sw();},9000);})();</script>
 """
 BENTHAM_STRIP = re.compile(r'<nav class="imr-bentham".*?</nav>\s*<script>\(function\(\)\{var b=document\.currentScript\.previousElementSibling.*?</script>\s*', re.S)
 
@@ -439,6 +439,8 @@ SLIDE_CSS = (
     ".imr-slides .dots button{width:24px;height:24px;padding:0;border:0;background:none;cursor:pointer;display:grid;place-items:center}"
     ".imr-slides .dots button::before{content:'';width:8px;height:8px;border-radius:50%;border:1px solid #8F4422}"
     ".imr-slides .dots button[aria-current=true]::before{background:#8F4422}"
+    ".imr-slides .slp{min-height:24px;min-width:24px;padding:2px 10px;border:1px solid #8F4422;border-radius:4px;background:none;color:#5B3A1E;font:inherit;font-size:13px;cursor:pointer}"
+    ".imr-slides .slp:focus-visible,.imr-slides .dots button:focus-visible{outline:3px solid #1E6B4A;outline-offset:2px}"
     "@media (prefers-reduced-motion:reduce){.imr-slides .sl img{transition:none}}"
     ".imr-ink{margin:48px 0 0}"
     ".imr-ink{height:90px;height:clamp(90px,12vw,170px);background:#F7F0E3 url(/images/ink/hills-ink.svg) center bottom/cover no-repeat}"
@@ -451,10 +453,10 @@ function lang(){return (document.documentElement.lang||'en').slice(0,2)==='id'?'
 function load(k){var g=im[k];if(g&&!g.getAttribute('src')){g.srcset=g.dataset.srcset;g.src=g.dataset.src}}
 function show(k){im[i].classList.remove('on');im[i].setAttribute('aria-hidden','true');ds[i].removeAttribute('aria-current');i=(k+im.length)%im.length;load(i);load(i+1);
 im[i].classList.add('on');im[i].removeAttribute('aria-hidden');ds[i].setAttribute('aria-current','true');cap.textContent=im[i].dataset[lang()];cr.href=im[i].dataset.href}
-function go(){clearInterval(t);if(!rm)t=setInterval(function(){if(!paused&&!document.hidden)show(i+1)},7000)}
-ds.forEach(function(b,k){b.onclick=function(){show(k);go()}});
-f.onmouseenter=function(){paused=true};f.onmouseleave=function(){paused=false};
-window.addEventListener('load',function(){load(1)});setTimeout(function(){cap.textContent=im[i].dataset[lang()]},800);go()})();</script>"""
+function go(){clearInterval(t);if(!rm&&!stop)t=setInterval(function(){if(!paused&&!document.hidden)show(i+1)},7000)}
+ds.forEach(function(b,k){b.onclick=function(){show(k);stop=true;pl();go()}});
+var pb=f.querySelector('.slp'),stop=rm;function pl(){if(!pb)return;var e=lang()==='en';pb.setAttribute('aria-pressed',String(stop));pb.textContent=stop?(e?'Play':'Putar'):(e?'Pause':'Jeda')}if(pb){if(rm)pb.hidden=true;pb.onclick=function(){stop=!stop;pl();go()}}pl();f.onmouseenter=function(){paused=true};f.onmouseleave=function(){paused=false};f.addEventListener('focusin',function(){paused=true});f.addEventListener('focusout',function(){paused=false});
+window.addEventListener('load',function(){load(1)});setTimeout(function(){cap.textContent=im[i].dataset[lang()];pl()},800);go()})();</script>"""
 
 
 def slides_html():
@@ -472,11 +474,11 @@ def slides_html():
             imgs.append(f'<img data-src="{big}" data-srcset="{srcset}" loading="lazy" aria-hidden="true" {common}>')
         dots.append(f'<button type="button" aria-label="Photo {k + 1} of {len(SLIDES)}"' + (' aria-current="true"' if k == 0 else "") + "></button>")
     n, en, idn, f = SLIDES[0]
-    return ('<figure class="imr-band imr-slides" aria-label="Old photographs of Cianjur, where IMR was founded">'
+    return ('<div role="region" aria-label="Old photographs of Cianjur, where IMR was founded"><figure class="imr-band imr-slides">'
             '<div class="sl">' + "".join(imgs) + "</div>"
             f'<figcaption><span class="cap" data-noi18n>{en}</span>'
             f'<span>KITLV, Leiden University Libraries, <a class="cr" href="{COMMONS}{f}" rel="noopener">CC BY 4.0</a></span>'
-            '<span class="dots">' + "".join(dots) + "</span></figcaption></figure>" + SLIDE_JS)
+            '<span class="dots">' + "".join(dots) + '</span><button type="button" class="slp" aria-pressed="false" data-noi18n>Pause</button></figcaption></figure>' + SLIDE_JS + "</div>")
 
 
 # Purely decorative, so it is a CSS background rather than an <img> (an empty alt counts as "missing" in Bing).

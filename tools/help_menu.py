@@ -69,7 +69,7 @@ STRIP_CSS = ('<style id="imr-sos-css">.imr-sos-strip{background:#FFF6F4;border-b
              'border-radius:6px;background:#fff;border:1px solid #B3261E;color:#8C1D18;font-weight:600;text-decoration:none}'
              '.imr-sos-strip a.r{background:#B3261E;color:#fff}'
              '@media (max-width:700px){figure.imr-slides{display:none!important}}</style>')
-STRIP = '<div class="imr-sos-strip" data-noi18n><b>In danger now?</b> <a href="/help/">Get help now →</a></div>'
+STRIP = '<div class="imr-sos-strip" role="region" aria-label="In danger now?" data-noi18n><b>In danger now?</b> <a href="/help/">Get help now →</a></div>'
 
 
 def add_strip(s):

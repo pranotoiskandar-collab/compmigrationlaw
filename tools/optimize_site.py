@@ -100,6 +100,7 @@ HEAD_EXTRA = (
     ".imr-skip:focus{top:8px}"
     "#main:focus{outline:none}"
     "[data-imr-scroll]:focus-visible{outline:3px solid #172D24;outline-offset:2px}"
+    "[tabindex=\"0\"]:focus-visible{outline:3px solid #172D24;outline-offset:2px}"
     "@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}"
     "*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}"
     "</style>"
@@ -121,7 +122,7 @@ var s=d.querySelector('.imr-skip');function sl(){if(s)s.textContent=d.documentEl
 sl();try{new MutationObserver(sl).observe(d.documentElement,{attributes:true,attributeFilter:['lang']});}catch(e){}
 /* Tables that scroll sideways: reachable and scrollable with the keyboard */
 var seen={};
-function fix(){d.querySelectorAll('.g-scroll:not([data-imr-scroll]),.st-tw:not([data-imr-scroll])').forEach(function(el){el.setAttribute('data-imr-scroll','');
+function fix(){d.querySelectorAll('.g-scroll:not([data-imr-scroll]),.st-tw:not([data-imr-scroll]),.cb-scroll:not([data-imr-scroll]),.ft-scroll:not([tabindex]):not([data-imr-scroll])').forEach(function(el){el.setAttribute('data-imr-scroll','');
 if(el.querySelector('a[href],button,input,select,textarea,[tabindex]'))return;el.tabIndex=0;
 if(!el.hasAttribute('role')){el.setAttribute('role','region');var h=el.previousElementSibling;while(h&&!/^H[2-6]$/.test(h.tagName))h=h.previousElementSibling;
 var c=el.querySelector('caption'),l=((c&&c.textContent)||(h&&h.textContent)||'Table').trim().slice(0,120);
@@ -288,6 +289,9 @@ def stamp(html, page):
     return html
 
 
+BENTHAM_AUTO = re.compile(r'b\.querySelector\("\.imr-bnext"\)\.addEventListener\("click",sw\);(if\(!\(window\.matchMedia&&matchMedia\("\(prefers-reduced-motion: reduce\)"\)\.matches\)\))setInterval\(function\(\)\{if\(!b\.matches\(":hover"\)\)sw\(\);\},(\d+)\);')
+
+
 def optimize(page, report):
     html = page.read_text(encoding="utf-8")
     if MARK in html or "<head" not in html:
@@ -314,6 +318,9 @@ def optimize(page, report):
     # Landmarks for blocks that sit outside <main>, and a map whose countries can be focused.
     html = html.replace('<section id="imr-research" style=', '<section id="imr-research" role="complementary" aria-label="For researchers" style=', 1)
     html = html.replace('<svg id="map" role="img"', '<svg id="map" role="group"', 1)
+    # The rotating Bentham quote (baked into many pages): it pauses while hovered or focused and stops for good
+    # once the reader presses "Another maxim" (WCAG 2.2.2, moving content can be stopped).
+    html = BENTHAM_AUTO.sub(r'var st=false;b.querySelector(".imr-bnext").addEventListener("click",function(){st=true;sw();});\1setInterval(function(){if(!st&&!b.matches(":hover,:focus-within"))sw();},\2);', html)
 
     html = ICON_LINK.sub(lambda m: m.group(1) + "/" + m.group(2) + "?v=" + ICON_V + m.group(3), html)
     html = re.sub(r'<meta name="theme-color" content="#[0-9A-Fa-f]{6}">', THEME_COLOR, html)
