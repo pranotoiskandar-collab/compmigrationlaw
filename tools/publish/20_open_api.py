@@ -8,6 +8,7 @@
 /open-data/                            the page that explains it (EN/ID)
 """
 import datetime
+import json
 import html as H
 import io
 import re
@@ -15,7 +16,7 @@ import sys
 import zipfile
 
 sys.path.insert(0, __file__.rsplit("/", 1)[0])
-from common import BASE, BY_ISO2, DATA, SITE, iso2, name, read_csv, write_json  # noqa: E402
+from common import BASE, ROOT, BY_ISO2, DATA, SITE, iso2, name, read_csv, write_json  # noqa: E402
 from pagekit import make_page  # noqa: E402
 
 sys.path.insert(0, __file__.rsplit("/", 2)[0])
@@ -23,7 +24,12 @@ import data_use_form  # noqa: E402  (tools/data_use_form.py)
 
 TODAY = datetime.date.today().isoformat()
 LICENSE = "https://creativecommons.org/licenses/by/4.0/"
-CITE = "Institute for Migrant Rights (2026). Migration Jurisprudence from the South [Data set]. https://theimr.org/databases/"
+# Same citation as the collection "How to cite" block (tools/citation.json), with the Zenodo DOI.
+_CIT = json.loads((ROOT / "tools" / "citation.json").read_text(encoding="utf-8"))
+DOI_URL = f"https://doi.org/{_CIT['doi']}" if _CIT.get("doi") else ""
+_VER = f" (Version {_CIT['collection_version']})" if _CIT.get("collection_version") else ""
+CITE = (f"Institute for Migrant Rights ({TODAY[:4]}). {_CIT['collection_title']}{_VER} [Data set]. "
+        + (f"Zenodo. {DOI_URL}" if DOI_URL else _CIT["collection_url"]))
 API = SITE / "api" / "v1"
 TITLES = {
     "atlas": "Farmworker law view (Migration Law Atlas)", "migration-law": "Migration Law Atlas",
@@ -133,7 +139,7 @@ for code in sorted(per_country):
 write_json(API / "countries" / "index.json", {"generated": TODAY, "license": LICENSE, "countries": country_index})
 write_json(API / "index.json", {
     "name": "Migration Jurisprudence from the South: open data API", "publisher": "Institute for Migrant Rights",
-    "version": "v1", "generated": TODAY, "license": LICENSE, "cite": CITE, "documentation": f"{BASE}/open-data/",
+    "version": "v1", "generated": TODAY, "license": LICENSE, "cite": CITE, "doi": DOI_URL, "documentation": f"{BASE}/open-data/",
     "source": "https://github.com/pranotoiskandar-collab/compmigrationlaw",
     "endpoints": {"countries": f"{BASE}/api/v1/countries/index.json", "country": f"{BASE}/api/v1/countries/{{ISO2}}.json",
                   "country_zip": f"{BASE}/api/v1/countries/{{ISO2}}.zip",
@@ -198,7 +204,7 @@ decisions = pd.DataFrame(d["records"]["court-decisions/decisions.csv"])</pre>
 </ul>
 <h2>Licence and citation</h2>
 <p>CC BY 4.0: you may copy, share and adapt the data, also commercially, if you give credit. Please cite:</p>
-<p data-noi18n style="padding:10px 14px;border-left:3px solid #C8BCB1">{e(CITE)}</p>
+<p data-noi18n style="padding:10px 14px;border-left:3px solid #C8BCB1;overflow-wrap:anywhere">{e(CITE).replace(e(DOI_URL), f'<a href="{e(DOI_URL)}">{e(DOI_URL)}</a>') if DOI_URL else e(CITE)}</p>
 <script>(function(){{var q=document.getElementById('od-q'),r=[].slice.call(document.querySelectorAll('#od-t tbody tr'));q.addEventListener('input',function(){{var v=q.value.trim().toLowerCase();r.forEach(function(t){{t.hidden=v&&t.getAttribute('data-q').indexOf(v)<0;}});}});}})();</script>
 <style>#od-t td,#od-t th{{padding:7px 10px 7px 0;border-bottom:1px solid rgba(120,110,100,.25);vertical-align:top}}</style>
 """
@@ -206,6 +212,7 @@ ld = {"@context": "https://schema.org", "@type": "DataCatalog", "name": "Migrati
       "url": f"{BASE}/open-data/", "description": "Open data from the Institute for Migrant Rights databases on migration and labor law, "
       "court decisions on migrants' rights, and treaty status, downloadable per country and per database as CSV and JSON, with a static read-only API.",
       "license": LICENSE, "isAccessibleForFree": True, "inLanguage": ["en", "id"],
+      **({"identifier": DOI_URL} if DOI_URL else {}),
       "creator": {"@type": "Organization", "name": "Institute for Migrant Rights", "url": f"{BASE}/"},
       "publisher": {"@type": "Organization", "name": "Institute for Migrant Rights", "url": f"{BASE}/"},
       "dateModified": TODAY,

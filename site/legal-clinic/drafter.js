@@ -868,6 +868,8 @@
         if (!REF) { REF = newRef(); $('#reference').value = REF; $('#refshow').textContent = REF; }
         core.setStage(3); if (i != null) pickTarget(i); else if (!MECH) pickTarget(0);
         dpos = 1; drawRows(); drawD(); $('#rail').scrollIntoView();
+        // Keyboard and screen-reader users start at the first question of the draft, not at the top of the page
+        var lg = document.querySelector('.dpart:not([hidden]) legend'); if (lg) { lg.tabIndex = -1; lg.focus({preventScroll: true}); }
       },
       paint: function () { if (!$('#draftstage').hidden) { drawRows(); refresh(); } },
       ref: function () { return REF; },

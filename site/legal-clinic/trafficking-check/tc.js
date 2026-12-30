@@ -69,6 +69,7 @@
   function speak(text) {
     if (!CAN) return;
     if (speechSynthesis.speaking) { speechSynthesis.cancel(); return; }
+    if (window.IMRVoice) { IMRVoice.speak(text, lang() === 'id' ? 'id-ID' : 'en-US'); return; }
     var u = new SpeechSynthesisUtterance(text); u.lang = lang() === 'id' ? 'id-ID' : 'en-US'; u.rate = 0.9; speechSynthesis.speak(u);
   }
   function visibleText(node) {

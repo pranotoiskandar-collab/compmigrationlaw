@@ -36,7 +36,7 @@ SPAM_REFS = ("aocr.org",)
 READ = ("event/read/", "event/scroll/")
 USE = ("event/download", "event/tool/", "event/ask/", "event/trafficking-check/start", "event/out/")
 ACT = ("event/help/", "event/helpful/yes", "event/helpful/suggested")
-ACT_PAGES = ("/legal-clinic/thanks", "/volunteer/thanks", "/open-data/thanks")
+ACT_PAGES = ("/legal-clinic/thanks", "/volunteer/thanks", "/open-data/thanks", "/support/thanks")
 STEPS = ["1 Arrive", "2 Read", "3 Explore", "4 Use", "5 Act"]
 
 
