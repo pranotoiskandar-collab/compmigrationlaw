@@ -27,6 +27,7 @@ Each row of `certificates.csv` is one certificate IMR has given. The site build
 | supervisor | who supervised the work, as "Name (Role)"; shown on the check page |
 | work_links | links to the items the holder gathered or checked, separated by `;` (only items that credit them, with their consent) |
 | cosigner | optional partner-faculty co-signer, as "Name; Role; Institution" (only when that faculty has agreed) |
+| honour | optional special recognition: empty, `distinction` (With Distinction / Dengan Pujian, needs grade `excellent`) or `outstanding` (Outstanding Contributor / Kontributor Terbaik, chosen by the supervisors, at most one or two per cohort) |
 
 Only put a person here once they have agreed that the check page may show what
 their certificate says. The page is hidden from search engines and not listed.

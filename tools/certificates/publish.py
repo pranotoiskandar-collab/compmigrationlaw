@@ -141,6 +141,11 @@ def check_page(row, has_pdf):
         g, gi = C.GRADES[row["grade"]]
         rows.insert(7, ("Assessment", "Penilaian", f'<b>{g}</b> · <i>{gi}</i><br><span style="font-size:13px;color:#6d625a">'
                         'Supervisor&#39;s overall assessment, from IMR&#39;s written evaluation · penilaian umum pembimbing</span>'))
+    if row["honour"] in C.HONOURS:
+        h, hi = C.HONOURS[row["honour"]]
+        note = ("For the quality of the work, with an overall assessment of excellent · untuk mutu hasil kerja, dengan penilaian umum istimewa" if row["honour"] == "distinction"
+                else "For effort and contribution, chosen by the supervisors, at most two interns per cohort · untuk usaha dan kontribusi, dipilih para pembimbing, paling banyak dua peserta per angkatan")
+        rows.insert(8, ("Special recognition", "Penghargaan", f'<b>{h}</b> · <i>{hi}</i><br><span style="font-size:13px;color:#6d625a">{note}</span>'))
     work = C.links(row)
     if work:
         rows.append(("Work you can see", "Hasil kerja yang bisa dilihat",
@@ -222,13 +227,25 @@ def info_page(n):
 
 
 INTERN_EN = [
-    ("What it is", """<p>A twelve-week research internship on IMR's open databases, <i>Migration Jurisprudence from the South</i>: court decisions and laws on migrant workers from more than 120 countries. It is online, 8 to 10 hours a week, in a small group of about 8 to 12 interns. It is unpaid, and IMR never charges a fee.</p>"""),
+    ("What it is", """<p>A twelve-week research internship on IMR's open databases, <i>Migration Jurisprudence from the South</i>: court decisions and laws on migrant workers from more than 120 countries. It is done remotely, 8 to 10 hours a week, in a small group of about 8 to 12 interns. It is unpaid, and IMR never charges a fee.</p>"""),
     ("Cohort 1", """<p>Applications by 3 January 2027 · results by 11 January 2027 · internship from 18 January to 9 April 2027.</p>"""),
     ("How interns are chosen", """<p>By a written task, not an interview. Applicants send a one-page CV, a motivation of up to 200 words, and a plain summary (about 150 words) of one decision from <a href="/court-decisions/">theimr.org/court-decisions/</a> with a link to its official source. IMR scores every application with the same written rubric.</p>"""),
     ("What interns do", """<p>Each intern works in one track tied to the databases: checking records against official sources, coding decisions a second time so IMR can measure how reliable its coding is, writing plain-language summaries, watching for new laws and rules, reviewing translations, or following up what happened after a case.</p>"""),
     ("Supervision", """<p>Every intern has a named supervisor from IMR's research staff, gets feedback on each batch of work, and has their work reviewed before it is published.</p>"""),
     ("Assessment", """<p>At the end, the intern writes a short final report (what they did, what they found, what could be better), and the supervisor fills in IMR's written evaluation: accuracy, use of primary sources, reliability, clarity of writing and teamwork. The evaluation gives an overall assessment: <b>satisfactory</b>, <b>good</b>, <b>very good</b> or <b>excellent</b>.</p>
-<p>A certificate is given to interns who complete their track and agreed hours, hand in the final report, and receive at least "satisfactory".</p>"""),
+<p>A certificate is given to interns who complete their track and agreed hours, hand in the final report, and receive at least "satisfactory".</p>
+<p>Two kinds of special recognition are printed on the certificate and shown on its check page. An intern can receive both, and in some cohorts no one receives one.</p>
+<p><b>With Distinction</b>, for the quality of the work. An intern receives it when all of these hold:</p>
+<ul><li>the overall assessment is "excellent";</li>
+<li>each of the five points in the evaluation (accuracy, use of primary sources, reliability, clarity of writing, teamwork) is scored 3 or 4 out of 4, with at least three of them scored 4;</li>
+<li>every batch of work was handed in by its agreed date, or a new date was agreed beforehand;</li>
+<li>the final report was handed in on time.</li></ul>
+<p><b>Outstanding Contributor</b>, for effort and contribution. A supervisor nominates the intern in writing, with reasons, and the supervisors and the Executive Director decide together. The intern must have completed the track with an overall assessment of at least "very good", and done at least two of these:</p>
+<ul><li>delivered clearly more than the agreed task (for example, a quarter more items) within the agreed 8 to 10 hours a week, without lowering accuracy;</li>
+<li>found an error, a gap or a new official source that improved the databases;</li>
+<li>regularly helped other interns, for example by explaining a source or a rule of the codebook;</li>
+<li>took on a hard task by choice, such as a language, a country or a court with few published decisions.</li></ul>
+<p>At most two interns per cohort receive it (one in a cohort of fewer than eight). Working longer hours does not count: it rewards what was achieved and shared, not time spent.</p>"""),
     ("What interns receive", """<ul><li>A certificate signed by IMR's Executive Director and the Chair of its Advisory Board, with an ID and QR code that open its <a href="/certificates/">check page</a>.</li>
 <li>The same certificate as a signed digital badge (Open Badges 3.0) that can be added to LinkedIn.</li>
 <li>With their consent, their name on each item they gathered, linked from the check page, so anyone can see the work itself.</li>
@@ -236,13 +253,25 @@ INTERN_EN = [
     ("Rules that protect people", """<p>Interns never see Legal Clinic submissions or the personal data of people who ask IMR for help, and they do not give legal advice. IMR treats states neutrally: the data compares law and does not rank countries.</p>"""),
 ]
 INTERN_ID = [
-    ("Apa ini", """<p>Program magang riset selama dua belas minggu pada basis data terbuka IMR, <i>Pandangan Hukum Migrasi dari Dunia Berkembang</i>: putusan pengadilan dan peraturan tentang pekerja migran dari lebih dari 120 negara. Program ini daring, 8 sampai 10 jam per minggu, dalam kelompok kecil berisi sekitar 8 sampai 12 peserta. Program ini tidak berbayar, dan IMR tidak pernah memungut biaya.</p>"""),
+    ("Apa ini", """<p>Program magang riset selama dua belas minggu pada basis data terbuka IMR, <i>Pandangan Hukum Migrasi dari Dunia Berkembang</i>: putusan pengadilan dan peraturan tentang pekerja migran dari lebih dari 120 negara. Program ini dijalankan dari jarak jauh, 8 sampai 10 jam per minggu, dalam kelompok kecil berisi sekitar 8 sampai 12 peserta. Program ini tidak berbayar, dan IMR tidak pernah memungut biaya.</p>"""),
     ("Angkatan 1", """<p>Pendaftaran paling lambat 3 Januari 2027 · hasil seleksi paling lambat 11 Januari 2027 · magang 18 Januari sampai 9 April 2027.</p>"""),
     ("Cara seleksi", """<p>Melalui tugas tertulis, tanpa wawancara. Pendaftar mengirim CV satu halaman, motivasi paling banyak 200 kata, dan ringkasan sederhana (sekitar 150 kata) atas satu putusan dari <a href="/court-decisions/">theimr.org/court-decisions/</a> beserta tautan ke sumber resminya. IMR menilai setiap pendaftaran dengan rubrik tertulis yang sama.</p>"""),
     ("Tugas peserta", """<p>Setiap peserta bekerja pada satu jalur yang terkait dengan basis data: memeriksa catatan terhadap sumber resmi, mengode ulang putusan agar IMR dapat mengukur keandalan pengodeannya, menulis ringkasan dengan bahasa sederhana, memantau peraturan baru, memeriksa terjemahan, atau menelusuri apa yang terjadi setelah suatu perkara.</p>"""),
     ("Pendampingan", """<p>Setiap peserta memiliki pembimbing dari tim peneliti IMR, menerima masukan atas setiap kelompok pekerjaan, dan hasil kerjanya diperiksa sebelum diterbitkan.</p>"""),
     ("Penilaian", """<p>Di akhir program, peserta menulis laporan akhir singkat (apa yang dikerjakan, apa yang ditemukan, apa yang dapat diperbaiki), dan pembimbing mengisi formulir evaluasi tertulis IMR: ketelitian, penggunaan sumber primer, keandalan, kejelasan tulisan, dan kerja sama. Evaluasi ini menghasilkan penilaian umum: <b>cukup</b>, <b>baik</b>, <b>sangat baik</b>, atau <b>istimewa</b>.</p>
-<p>Sertifikat diberikan kepada peserta yang menyelesaikan jalur dan jam kerja yang disepakati, menyerahkan laporan akhir, dan memperoleh penilaian paling rendah "cukup".</p>"""),
+<p>Sertifikat diberikan kepada peserta yang menyelesaikan jalur dan jam kerja yang disepakati, menyerahkan laporan akhir, dan memperoleh penilaian paling rendah "cukup".</p>
+<p>Ada dua jenis penghargaan khusus yang dicetak pada sertifikat dan ditampilkan di halaman pemeriksaannya. Seorang peserta dapat menerima keduanya, dan pada beberapa angkatan mungkin tidak ada yang menerimanya.</p>
+<p><b>Dengan Pujian</b> (With Distinction), untuk mutu hasil kerja. Peserta menerimanya bila semua syarat berikut terpenuhi:</p>
+<ul><li>penilaian umumnya "istimewa";</li>
+<li>setiap butir dari lima butir evaluasi (ketelitian, penggunaan sumber primer, keandalan, kejelasan tulisan, kerja sama) bernilai 3 atau 4 dari 4, dan paling sedikit tiga butir bernilai 4;</li>
+<li>setiap kelompok pekerjaan diserahkan paling lambat pada tanggal yang disepakati, atau tanggal baru telah disepakati sebelumnya;</li>
+<li>laporan akhir diserahkan tepat waktu.</li></ul>
+<p><b>Kontributor Terbaik</b> (Outstanding Contributor), untuk usaha dan kontribusi. Seorang pembimbing mengusulkan peserta secara tertulis beserta alasannya, lalu para pembimbing dan Direktur Eksekutif memutuskannya bersama. Peserta harus telah menyelesaikan jalurnya dengan penilaian umum paling rendah "sangat baik", dan melakukan paling sedikit dua hal berikut:</p>
+<ul><li>menyelesaikan pekerjaan yang jelas lebih banyak daripada tugas yang disepakati (misalnya seperempat lebih banyak entri) dalam 8 sampai 10 jam per minggu yang disepakati, tanpa mengurangi ketelitian;</li>
+<li>menemukan kesalahan, kekosongan, atau sumber resmi baru yang memperbaiki basis data;</li>
+<li>secara rutin membantu peserta lain, misalnya dengan menjelaskan suatu sumber atau aturan dalam buku kode (codebook);</li>
+<li>atas pilihannya sendiri mengambil tugas yang sulit, seperti bahasa, negara, atau pengadilan yang sedikit menerbitkan putusan.</li></ul>
+<p>Paling banyak dua peserta per angkatan menerimanya (satu peserta bila angkatannya kurang dari delapan orang). Jam kerja yang lebih panjang tidak dihitung: penghargaan ini menghargai apa yang dicapai dan dibagikan, bukan lamanya waktu.</p>"""),
     ("Yang diterima peserta", """<ul><li>Sertifikat yang ditandatangani Direktur Eksekutif IMR dan Ketua Dewan Penasihat, dengan ID dan kode QR yang membuka <a href="/certificates/">halaman pemeriksaannya</a>.</li>
 <li>Sertifikat yang sama dalam bentuk lencana digital bertanda tangan (Open Badges 3.0) yang dapat ditambahkan ke LinkedIn.</li>
 <li>Dengan persetujuan peserta, namanya dicantumkan pada setiap entri yang ia kumpulkan, dengan tautan dari halaman pemeriksaan, sehingga siapa pun dapat melihat hasil kerjanya.</li>
@@ -270,7 +299,7 @@ def internship_page():
             '"Magang IMR: [nama kampus]".</p></div>')
     from pagekit import make_page
     make_page("internship", f"{C.SITE_URL}/internship/", "The IMR internship",
-              "IMR's twelve-week online research internship on migrant worker law: selection by written task, "
+              "IMR's twelve-week remote research internship on migrant worker law: selection by written task, "
               "a named supervisor, written assessment, and a verifiable certificate. Cohort 1: 18 January to 9 April 2027.",
               body)
 

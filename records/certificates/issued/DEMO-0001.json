@@ -73,6 +73,18 @@
             "Very good",
             "Excellent"
           ]
+        },
+        {
+          "id": "https://theimr.org/certificates/achievements/internship.json#honour",
+          "type": [
+            "ResultDescription"
+          ],
+          "name": "Special recognition (only some interns receive one)",
+          "resultType": "PerformanceLevel",
+          "allowedValue": [
+            "With Distinction",
+            "Outstanding Contributor"
+          ]
         }
       ],
       "tag": [

@@ -44,10 +44,15 @@ PROGRAMMES = {
 
 FIELDS = ["id", "status", "name", "study", "programme", "cohort", "start", "end", "track", "track_id",
           "work", "work_id", "hours", "skills", "skills_id", "number", "issued", "place", "withdrawn_on", "note",
-          "grade", "supervisor", "work_links", "cosigner"]
+          "grade", "supervisor", "work_links", "cosigner", "honour"]
 
 GRADES = {"satisfactory": ("Satisfactory", "Cukup"), "good": ("Good", "Baik"), "very good": ("Very good", "Sangat baik"),
           "excellent": ("Excellent", "Istimewa")}
+
+# Special recognition (oto 30 Dec 2026). "distinction" needs the grade "excellent";
+# "outstanding" is chosen by the supervisors, at most two interns per cohort. Full criteria: /internship/.
+HONOURS = {"distinction": ("With Distinction", "Dengan Pujian"),
+           "outstanding": ("Outstanding Contributor", "Kontributor Terbaik")}
 
 MONTHS_EN = ["January", "February", "March", "April", "May", "June", "July", "August", "September",
              "October", "November", "December"]
@@ -61,6 +66,10 @@ def rows():
     for r in out:
         for k in FIELDS:
             r[k] = (r.get(k) or "").strip()
+        if r["honour"] and r["honour"] not in HONOURS:
+            raise SystemExit(f"{r['id']}: honour must be empty, 'distinction' or 'outstanding', not {r['honour']!r}")
+        if r["honour"] == "distinction" and r["grade"] != "excellent":
+            raise SystemExit(f"{r['id']}: 'distinction' needs the grade 'excellent'")
     return out
 
 
@@ -117,7 +126,11 @@ def achievement(row):
         "resultDescription": [{"id": f"{SITE_URL}/certificates/achievements/{p['slug']}.json#assessment",
                                "type": ["ResultDescription"], "name": "Supervisor's overall assessment",
                                "resultType": "PerformanceLevel",
-                               "allowedValue": [v[0] for v in GRADES.values()]}],
+                               "allowedValue": [v[0] for v in GRADES.values()]},
+                              {"id": f"{SITE_URL}/certificates/achievements/{p['slug']}.json#honour",
+                               "type": ["ResultDescription"], "name": "Special recognition (only some interns receive one)",
+                               "resultType": "PerformanceLevel",
+                               "allowedValue": [v[0] for v in HONOURS.values()]}],
     }
 
 
@@ -160,8 +173,11 @@ def credential(row):
             "activityStartDate": f"{row['start']}T00:00:00Z",
             "activityEndDate": f"{row['end']}T00:00:00Z",
             "narrative": narrative,
-            **({"result": [{"type": ["Result"], "resultDescription": f"{SITE_URL}/certificates/achievements/{p['slug']}.json#assessment",
-                            "value": GRADES[row["grade"]][0]}]} if row["grade"] in GRADES else {}),
+            **({"result": ([{"type": ["Result"], "resultDescription": f"{SITE_URL}/certificates/achievements/{p['slug']}.json#assessment",
+                             "value": GRADES[row["grade"]][0]}] if row["grade"] in GRADES else [])
+                          + ([{"type": ["Result"], "resultDescription": f"{SITE_URL}/certificates/achievements/{p['slug']}.json#honour",
+                               "value": HONOURS[row["honour"]][0]}] if row.get("honour") in HONOURS else [])}
+               if row["grade"] in GRADES or row.get("honour") in HONOURS else {}),
         },
         "evidence": [{"id": check_url(cid), "type": ["Evidence"], "name": "IMR check page",
                       "description": f"Certificate number {row['number']}, issued {nice(row['issued'])} in {row['place']}."}]
