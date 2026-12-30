@@ -414,6 +414,24 @@
     return '<p class="g-note">' + esc(t("Machine-coded, not yet checked by a person: " + en + ". Filled on 8 December 2026 from this entry's own summary or the court's published headnote.",
       "Dikodekan mesin, belum diperiksa orang: " + id + ". Diisi pada 8 Desember 2026 dari ringkasan entri ini atau kaidah hukum yang diterbitkan pengadilan.")) + "</p>";
   }
+  /* "Help us check this" box next to every unverified or unchecked entry (oto 30 Dec 2026). Same wording, link and
+     languages as tools/publish/99_help_us.py (HELP_EN / HELP_ID / LANG), which also adds the box's style and share script. */
+  var HU_LANG = {TH: ["Thai", "Thai"], KR: ["Korean", "Korea"], JP: ["Japanese", "Jepang"], TW: ["Chinese", "Mandarin"], HK: ["Chinese", "Mandarin"],
+    MO: ["Chinese or Portuguese", "Mandarin atau Portugis"], CN: ["Chinese", "Mandarin"], ID: ["Indonesian", "Indonesia"], MY: ["Malay", "Melayu"],
+    VN: ["Vietnamese", "Vietnam"], MM: ["Burmese", "Myanmar"], KH: ["Khmer", "Khmer"], LA: ["Lao", "Laos"], NP: ["Nepali", "Nepal"], BD: ["Bengali", "Bengali"],
+    MV: ["Dhivehi", "Dhivehi"], LK: ["Sinhala or Tamil", "Sinhala atau Tamil"], TR: ["Turkish", "Turki"], IL: ["Hebrew", "Ibrani"], IR: ["Persian", "Persia"],
+    BR: ["Portuguese", "Portugis"], TL: ["Portuguese or Tetum", "Portugis atau Tetun"], LB: ["Arabic or French", "Arab atau Prancis"],
+    MA: ["Arabic or French", "Arab atau Prancis"], TN: ["Arabic or French", "Arab atau Prancis"], DZ: ["Arabic or French", "Arab atau Prancis"]};
+  ["AR", "BO", "CL", "CO", "CR", "DO", "EC", "GT", "MX", "PE", "PY", "UY"].forEach(function (c) { HU_LANG[c] = ["Spanish", "Spanyol"]; });
+  ["AE", "BH", "EG", "IQ", "JO", "KW", "OM", "QA", "SA", "SD"].forEach(function (c) { HU_LANG[c] = ["Arabic", "Arab"]; });
+  function helpUs(d) {
+    var L = HU_LANG[d.cc], ask = L ? t("Do you read " + L[0] + "? ", "Anda bisa membaca bahasa " + L[1] + "? ") : "";
+    return '<aside class="imr-helpus" aria-label="Help us"><p>' + esc(t("Help us check this. We are a small team, and every check by a person makes this summary more reliable for the workers and families who use it.",
+      "Bantu kami memeriksanya. Tim kami kecil, dan setiap pemeriksaan oleh orang membuat ringkasan ini lebih andal bagi pekerja dan keluarga yang memakainya.")) +
+      '</p><p class="hu-acts"><a href="/support/volunteer/?about=' + encodeURIComponent(("Check decision " + d.id + (L ? " (" + L[0] + ")" : "")).slice(0, 120)) + '" data-imr-help="volunteer">' + esc(ask + t("Help check or translate", "Bantu memeriksa atau menerjemahkan")) + " \u2192</a>" +
+      '<button type="button" class="hu-share" data-imr-help="share" data-url="/court-decisions/d/' + esc(d.id) + '/"><span class="hu-lbl" data-done="' + esc(t("Link copied", "Tautan tersalin")) + '">' +
+      esc(t("Share this page", "Bagikan halaman ini")) + "</span></button></p></aside>";
+  }
   function detail() {
     var box = $("cd-detail"), d = S.open && byId[S.open];
     if (!d) { box.hidden = true; box.innerHTML = ""; return; }
@@ -422,7 +440,7 @@
       box.innerHTML = '<div class="cd-dhead"><p class="cd-meta">' + meta(d) + '</p><span class="g-btns"><button type="button" class="g-btn" data-close>' + esc(t("Back to the list", "Kembali ke daftar")) + "</button></span></div>" +
         '<h2 id="cd-dtitle">' + esc(d.name) + "</h2>" + '<p class="cd-court">' + esc(d.court) + " · " + esc(fdate(d.date)) + " · " + esc(d.cite) + "</p>" +
         '<p class="cd-pills">' + aipill(t("Unchecked candidate: not yet verified", "Kandidat belum diperiksa: belum diverifikasi"), "s-C") + mdc(d) + "</p>" +
-        '<div class="cd-warn" style="margin-top:12px"><p>' + esc(t("This is a lead for researchers, not a checked entry. The name, court, year and citation may be wrong, and no summary of the decision has been written yet. Do not rely on it.", "Ini petunjuk untuk peneliti, bukan entri yang sudah diperiksa. Nama, pengadilan, tahun, dan sitasi bisa saja keliru, dan ringkasan putusan belum ditulis. Jangan dijadikan pegangan.")) + "</p></div>" +
+        '<div class="cd-warn" style="margin-top:12px"><p>' + esc(t("This is a lead for researchers, not a checked entry. The name, court, year and citation may be wrong, and no summary of the decision has been written yet. Do not rely on it.", "Ini petunjuk untuk peneliti, bukan entri yang sudah diperiksa. Nama, pengadilan, tahun, dan sitasi bisa saja keliru, dan ringkasan putusan belum ditulis. Jangan dijadikan pegangan.")) + "</p></div>" + helpUs(d) +
         '<h3 class="g-h4">' + esc(t("Topic", "Topik")) + "</h3><p>" + esc(t(d.plain, d.plain_id)) + "</p>" +
         (d.held ? '<h3 class="g-h4">' + esc(t("What the court decided", "Apa yang diputuskan")) + "</h3><p>" + esc(t(d.held, d.held_id)) + "</p>" : "") +
         mcNote(d) +
@@ -438,7 +456,7 @@
     box.innerHTML = '<div class="cd-dhead"><p class="cd-meta">' + meta(d) + '</p><span class="g-btns"><button type="button" class="g-btn" data-addcmp="' + esc(d.id) + '">' + esc(t("Compare with other decisions", "Bandingkan dengan putusan lain")) + '</button><button type="button" class="g-btn" data-close>' + esc(t("Back to the list", "Kembali ke daftar")) + "</button></span></div>" +
       '<h2 id="cd-dtitle">' + esc(d.name) + "</h2>" +
       '<p class="cd-court">' + esc(d.court) + " · " + esc(fdate(d.date)) + " · " + esc(d.cite) + "</p>" +
-      '<p class="cd-pills">' + pill(t(OUT[d.outcome][0], OUT[d.outcome][1]), "o-" + d.outcome) + pill(t("After: ", "Sesudahnya: ") + t(FOL[d.follow][0], FOL[d.follow][1]), "f-" + d.follow) + (d.status === "P" ? pill(t("Checked against the judgment", "Diperiksa dengan teks putusan"), "s-P") : aipill(t("Unverified: summary pre-written by AI from secondary sources, being checked against the judgment", "Belum diverifikasi: ringkasan ditulis lebih dahulu oleh AI dari sumber sekunder, sedang diperiksa dengan teks putusan"), "s-" + d.status)) + mdc(d) + "</p>" +
+      '<p class="cd-pills">' + pill(t(OUT[d.outcome][0], OUT[d.outcome][1]), "o-" + d.outcome) + pill(t("After: ", "Sesudahnya: ") + t(FOL[d.follow][0], FOL[d.follow][1]), "f-" + d.follow) + (d.status === "P" ? pill(t("Checked against the judgment", "Diperiksa dengan teks putusan"), "s-P") : aipill(t("Unverified: summary pre-written by AI from secondary sources, being checked against the judgment", "Belum diverifikasi: ringkasan ditulis lebih dahulu oleh AI dari sumber sekunder, sedang diperiksa dengan teks putusan"), "s-" + d.status)) + mdc(d) + "</p>" + (d.status === "P" ? "" : helpUs(d)) +
       (window.CD_AL && CD_AL[d.id] ? '<p class="cd-story"><a href="/court-decisions/d/' + esc(d.id) + '/#story"><b>' + esc(t("The story behind it, and what came after", "Kisah di baliknya, dan apa yang terjadi sesudahnya")) + "</b>: " + esc(t(CD_AL[d.id].en, CD_AL[d.id].id)) + "</a> " + "★★★★★".slice(0, CD_AL[d.id].s) + "☆☆☆☆☆".slice(0, 5 - CD_AL[d.id].s) + "</p>" : "") +
       '<div class="cd-plain"><h3>' + esc(t("In plain language", "Dalam bahasa sederhana")) + "</h3><p>" + esc(t(d.plain, d.plain_id)) + "</p></div>" +
       '<div class="g-grid2"><div><h3 class="g-h4">' + esc(t("Question", "Pertanyaan")) + "</h3><p>" + esc(t(d.q, d.q_id)) + '</p><h3 class="g-h4">' + esc(t("What the court decided", "Apa yang diputuskan")) + "</h3><p>" + esc(t(d.held, d.held_id)) + "</p>" +
