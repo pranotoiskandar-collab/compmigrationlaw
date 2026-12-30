@@ -493,7 +493,7 @@ var T={
 var R=document.getElementById('howto');if(!R)return;
 function $(i){return document.getElementById(i)}
 var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-var canSpeak='speechSynthesis' in window;
+var canSpeak='speechSynthesis' in window; // the shared phone-voice picker /assets/voice.js (IMRVoice) is used when the page loads it
 var L='en',cur=0,playing=false,timer=null,sound=false,N=5;
 // where the finger goes in each scene: [x,y,target id, after-tap function]
 var TAPS=[
@@ -548,7 +548,9 @@ function show(s,animate){
 }
 function say(s,cb){
  if(!sound||!canSpeak){cb&&cb();return}
- speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(T[L].s[s]);u.lang=L==='id'?'id-ID':'en-GB';u.rate=.92;
+ var lg=L==='id'?'id-ID':'en-GB',V=window.IMRVoice;
+ if(V&&V.ok){if(!V.pick(lg)&&speechSynthesis.getVoices().length){$('ht-note').textContent=T[L].nov;$('ht-note').hidden=false}V.speak(T[L].s[s],lg,function(){cb&&cb()});return}
+ speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(T[L].s[s]);u.lang=lg;u.rate=.92;
  var v=speechSynthesis.getVoices().filter(function(v){return v.lang.replace('_','-').toLowerCase().indexOf(L)===0});
  if(v.length)u.voice=v[0];else if(speechSynthesis.getVoices().length){$('ht-note').textContent=T[L].nov;$('ht-note').hidden=false}
  u.onend=u.onerror=function(){cb&&cb()};speechSynthesis.speak(u);
