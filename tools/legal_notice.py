@@ -5,7 +5,8 @@ section "Information, not advice"). The notice goes just under the page title of
 and at the end of the field handbook (a printed guide). On pages that list organisations (REFERRALS)
 a referral note follows it: the organisations are independent of IMR, unpaid for, and chosen by the reader. It says the page is general legal information,
 that it may not fit the reader's situation, and where to find help with their own case, with links to
-/legal-help/ and /terms/. Indonesian is in site/assets/lang.js.
+/legal-help/ and /terms/. Indonesian is in site/assets/lang.js. The class imr-lang lets lang.js translate the notice on the Clinic too
+(there lang.js only touches nav, footer and .imr-lang).
 
 Runs after tools/help_menu.py in the Netlify build command. Safe to run more than once (pages that
 already carry the notice are skipped). The HTML in the repository is not changed.
@@ -36,7 +37,7 @@ GUIDES = [
 ]
 
 NOTICE = (
-    '<p class="' + MARK + '" style="max-width:760px;margin:16px 0 0;padding:10px 14px;border-left:3px solid #B98A2E;'
+    '<p class="' + MARK + ' imr-lang" style="max-width:760px;margin:16px 0 0;padding:10px 14px;border-left:3px solid #B98A2E;'
     'background:rgba(185,138,46,.08);font-family:\'Figtree\',system-ui,sans-serif;font-size:15px;line-height:1.5;'
     'text-align:left;color:#2E2116">'
     '<span>This is general legal information, not legal advice. It may not fit your situation, and laws change. '
@@ -44,7 +45,7 @@ NOTICE = (
     '<a href="/legal-help/">Find free legal assistance</a> · <a href="/terms/">Terms of use</a></p>'
 )
 REFERRAL = (
-    '<p class="imr-referral-note" style="max-width:760px;margin:8px 0 0;font-family:\'Figtree\',system-ui,sans-serif;'
+    '<p class="imr-referral-note imr-lang" style="max-width:760px;margin:8px 0 0;font-family:\'Figtree\',system-ui,sans-serif;'
     'font-size:15px;line-height:1.5;text-align:left;color:#2E2116">'
     'These organisations may be able to help with your case. They are independent of IMR. We do not choose your lawyer, we are not paid for this list, and we cannot promise what they will do. Contact them yourself, or ask us to pass on your details only if you agree.</p>'
 )
