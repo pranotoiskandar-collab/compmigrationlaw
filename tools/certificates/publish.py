@@ -233,8 +233,8 @@ INTERN_EN = [
     ("What interns do", """<p>Each intern works in one track tied to the databases: checking records against official sources, coding decisions a second time so IMR can measure how reliable its coding is, writing plain-language summaries, watching for new laws and rules, reviewing translations, or following up what happened after a case.</p>"""),
     ("Supervision", """<p>Every intern has a named supervisor from IMR's research staff, gets feedback on each batch of work, and has their work reviewed before it is published.</p>"""),
     ("Assessment", """<p>At the end, the intern writes a short final report (what they did, what they found, what could be better), and the supervisor fills in IMR's written evaluation: accuracy, use of primary sources, reliability, clarity of writing and teamwork. The evaluation gives an overall assessment: <b>satisfactory</b>, <b>good</b>, <b>very good</b> or <b>excellent</b>.</p>
-<p>A certificate is given to interns who complete their track and agreed hours, hand in the final report, and receive at least "satisfactory".</p>
-<p>Two kinds of special recognition are printed on the certificate and shown on its check page. An intern can receive both, and in some cohorts no one receives one.</p>
+<p>A certificate is given to interns who complete their track and agreed hours, hand in the final report, and receive at least "satisfactory".</p>"""),
+    ("Special recognition", """<p>Two kinds of special recognition are printed on the certificate and shown on its check page. An intern can receive both, and in some cohorts no one receives one.</p>
 <p><b>With Distinction</b>, for the quality of the work. An intern receives it when all of these hold:</p>
 <ul><li>the overall assessment is "excellent";</li>
 <li>each of the five points in the evaluation (accuracy, use of primary sources, reliability, clarity of writing, teamwork) is scored 3 or 4 out of 4, with at least three of them scored 4;</li>
@@ -259,8 +259,8 @@ INTERN_ID = [
     ("Tugas peserta", """<p>Setiap peserta bekerja pada satu jalur yang terkait dengan basis data: memeriksa catatan terhadap sumber resmi, mengode ulang putusan agar IMR dapat mengukur keandalan pengodeannya, menulis ringkasan dengan bahasa sederhana, memantau peraturan baru, memeriksa terjemahan, atau menelusuri apa yang terjadi setelah suatu perkara.</p>"""),
     ("Pendampingan", """<p>Setiap peserta memiliki pembimbing dari tim peneliti IMR, menerima masukan atas setiap kelompok pekerjaan, dan hasil kerjanya diperiksa sebelum diterbitkan.</p>"""),
     ("Penilaian", """<p>Di akhir program, peserta menulis laporan akhir singkat (apa yang dikerjakan, apa yang ditemukan, apa yang dapat diperbaiki), dan pembimbing mengisi formulir evaluasi tertulis IMR: ketelitian, penggunaan sumber primer, keandalan, kejelasan tulisan, dan kerja sama. Evaluasi ini menghasilkan penilaian umum: <b>cukup</b>, <b>baik</b>, <b>sangat baik</b>, atau <b>istimewa</b>.</p>
-<p>Sertifikat diberikan kepada peserta yang menyelesaikan jalur dan jam kerja yang disepakati, menyerahkan laporan akhir, dan memperoleh penilaian paling rendah "cukup".</p>
-<p>Ada dua jenis penghargaan khusus yang dicetak pada sertifikat dan ditampilkan di halaman pemeriksaannya. Seorang peserta dapat menerima keduanya, dan pada beberapa angkatan mungkin tidak ada yang menerimanya.</p>
+<p>Sertifikat diberikan kepada peserta yang menyelesaikan jalur dan jam kerja yang disepakati, menyerahkan laporan akhir, dan memperoleh penilaian paling rendah "cukup".</p>"""),
+    ("Penghargaan khusus", """<p>Ada dua jenis penghargaan khusus yang dicetak pada sertifikat dan ditampilkan di halaman pemeriksaannya. Seorang peserta dapat menerima keduanya, dan pada beberapa angkatan mungkin tidak ada yang menerimanya.</p>
 <p><b>Dengan Pujian</b> (With Distinction), untuk mutu hasil kerja. Peserta menerimanya bila semua syarat berikut terpenuhi:</p>
 <ul><li>penilaian umumnya "istimewa";</li>
 <li>setiap butir dari lima butir evaluasi (ketelitian, penggunaan sumber primer, keandalan, kejelasan tulisan, kerja sama) bernilai 3 atau 4 dari 4, dan paling sedikit tiga butir bernilai 4;</li>
@@ -282,7 +282,8 @@ INTERN_ID = [
 
 def internship_page():
     def sec(items):
-        return "".join(f"<h2>{h}</h2>{b}" for h, b in items)
+        ids = {"Special recognition": "recognition", "Penghargaan khusus": "penghargaan"}
+        return "".join((f'<h2 id="{ids[h]}">' if h in ids else "<h2>") + f"{h}</h2>{b}" for h, b in items)
     body = (CSS + '<div data-noi18n>'
             '<div class="cert-kicker">Internship · Program magang</div>'
             '<h1 style="margin:6px 0 4px">The IMR internship</h1>'
