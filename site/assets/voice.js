@@ -2,7 +2,9 @@
    Phones have many voices. Left to itself the browser often takes a robotic one (on iPhone: Eddy, Flo, Reed and the
    other "Eloquence" voices, or joke voices like Bubbles). This picks the most natural voice the phone has for the
    language: Premium/Enhanced/Neural/Natural first, then the system's own default, never a novelty voice.
-   Use: IMRVoice.speak(text, 'id-ID', onend); IMRVoice.stop(); IMRVoice.ok (false when the phone cannot speak). */
+   Use: IMRVoice.speak(text, 'id-ID', onend); IMRVoice.stop(); IMRVoice.ok (false when the phone cannot speak).
+   Recordings by a team member sound best: IMRVoice.play('/audio/clinic/clinic-id-where.mp3', text, 'id-ID', onend) plays the
+   clip, and if it is missing or does not start within 3 seconds (weak network), reads the text with the phone voice instead. */
 (function () {
   var S = window.speechSynthesis, ok = !!(S && window.SpeechSynthesisUtterance);
   var BAD = /\b(Albert|Bad News|Bahh|Bells|Boing|Bubbles|Cellos|Good News|Jester|Organ|Superstar|Trinoids|Whisper|Wobble|Zarvox|Deranged|Hysterical|Pipe Organ|Eddy|Flo|Grandma|Grandpa|Reed|Rocko|Sandy|Shelley|eSpeak)\b/i;
@@ -39,5 +41,19 @@
     S.speak(u);
     return u;
   }
-  window.IMRVoice = { ok: ok, speak: speak, pick: pick, stop: function () { if (ok) S.cancel(); }, speaking: function () { return ok && S.speaking; } };
+  var clip = null;
+  function stop() { if (clip) { try { clip.pause(); } catch (e) {} clip = null; } if (ok) S.cancel(); }
+  function play(url, text, lang, onend) {
+    stop();
+    var a = new Audio(), started = false, gone = false, me;
+    function fallback() { if (gone || started) return; gone = true; try { a.pause(); a.removeAttribute('src'); } catch (e) {} if (clip === a) clip = null; speak(text, lang, onend); }
+    a.preload = 'auto'; a.src = url; clip = me = a;
+    a.onplaying = function () { started = true; };
+    a.onended = function () { if (clip === me) clip = null; if (onend) onend(); };
+    a.onerror = fallback;
+    setTimeout(fallback, 3000);
+    var p = a.play(); if (p && p.catch) p.catch(fallback);
+    return a;
+  }
+  window.IMRVoice = { ok: ok, speak: speak, play: play, pick: pick, stop: stop, speaking: function () { return (clip && !clip.paused) || (ok && S.speaking); } };
 })();

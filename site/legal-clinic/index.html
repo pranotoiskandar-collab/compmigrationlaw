@@ -741,15 +741,17 @@ if(!o){b.setAttribute("aria-expanded","true");r.querySelector('.jy-p[data-j="'+b
   var SPK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>';
   // Read aloud, in the page language when the device has a voice for it
   var CAN_SPEAK = 'speechSynthesis' in window;
-  function speak(text, btn) {
+  function speak(text, btn, clipId) {
     if (!CAN_SPEAK) return;
-    var on = speechSynthesis.speaking; speechSynthesis.cancel();
+    var on = window.IMRVoice ? IMRVoice.speaking() : speechSynthesis.speaking; if (window.IMRVoice) IMRVoice.stop(); else speechSynthesis.cancel();
     document.querySelectorAll('.listen').forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
     if (on && btn && btn.dataset.playing === '1') { btn.dataset.playing = ''; return; }
     // /assets/voice.js picks the most natural voice the phone has (never the robotic ones)
     if (btn) { btn.setAttribute('aria-pressed', 'true'); btn.dataset.playing = '1'; }
     var done = btn ? function () { btn.setAttribute('aria-pressed', 'false'); btn.dataset.playing = ''; } : null;
-    if (window.IMRVoice) IMRVoice.speak(text, VOICE_LANG[LANG] || 'en-GB', done);
+    // A team member's recording where there is one (/audio/clinic/clinic-<lang>-<question>.mp3, English and Indonesian only)
+    if (window.IMRVoice && clipId && (LANG === 'en' || LANG === 'id')) IMRVoice.play('/audio/clinic/clinic-' + LANG + '-' + clipId + '.mp3', text, VOICE_LANG[LANG], done);
+    else if (window.IMRVoice) IMRVoice.speak(text, VOICE_LANG[LANG] || 'en-GB', done);
     else { var u = new SpeechSynthesisUtterance(text); u.lang = VOICE_LANG[LANG] || 'en'; u.rate = 0.9; if (done) u.onend = done; speechSynthesis.speak(u); }
   }
   function listenBtn(id) { return CAN_SPEAK ? '<button type="button" class="listen" data-say="' + id + '" aria-pressed="false">' + SPK + '<span>Listen</span></button>' : ''; }
@@ -758,7 +760,7 @@ if(!o){b.setAttribute("aria-expanded","true");r.querySelector('.jy-p[data-j="'+b
     var box = b.dataset.say === 'q' ? $('#step') : b.closest('.dpart');
     var parts = [];
     box.querySelectorAll('legend, .hint, .small, .opt span.t, label > .lt').forEach(function (n) { parts.push(n.textContent.trim()); });
-    speak(parts.join('. '), b);
+    speak(parts.join('. '), b, b.dataset.say === 'q' ? (visible()[pos] || {}).id : null);
   });
   // Easy mode: bigger pictures, less text, each question read aloud
   var EASY = false; try { EASY = localStorage.getItem('imr-clinic-easy') === '1'; } catch (e) {}
@@ -766,13 +768,13 @@ if(!o){b.setAttribute("aria-expanded","true");r.querySelector('.jy-p[data-j="'+b
     if (!CAN_SPEAK) return;
     var parts = [document.querySelector('#step legend').textContent.trim()];
     document.querySelectorAll('#step .opt span.t').forEach(function (n, i) { parts.push((i + 1) + '. ' + n.textContent.trim()); });
-    speak(parts.join('. '), document.querySelector('#step .listen'));
+    speak(parts.join('. '), document.querySelector('#step .listen'), (visible()[pos] || {}).id);
   }
   function setEasy(on) {
     EASY = on; document.body.classList.toggle('easy', on); document.querySelector('#easybtn').setAttribute('aria-pressed', String(on));
     try { localStorage.setItem('imr-clinic-easy', on ? '1' : '0'); } catch (e) {}
   }
-  document.querySelector('#easybtn').addEventListener('click', function () { setEasy(!EASY); if (EASY && !document.querySelector('#wiz').hidden) sayStep(); else if (CAN_SPEAK) speechSynthesis.cancel(); });
+  document.querySelector('#easybtn').addEventListener('click', function () { setEasy(!EASY); if (EASY && !document.querySelector('#wiz').hidden) sayStep(); else if (window.IMRVoice) IMRVoice.stop(); else if (CAN_SPEAK) speechSynthesis.cancel(); });
   document.querySelector('#step').addEventListener('change', function (e) { if (EASY && CAN_SPEAK && e.target.checked) { var t = e.target.closest('.opt').querySelector('span.t'); if (t) speak(t.textContent.trim()); } });
   if (EASY) setEasy(true);
   var LABEL = {}; Q.forEach(function (q) { LABEL[q.id] = {}; q.opts.forEach(function (o) { LABEL[q.id][o[0]] = o[1]; }); });
