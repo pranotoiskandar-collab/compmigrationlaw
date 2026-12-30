@@ -170,7 +170,7 @@ STU_ID = dict(lang="id", tag="Untuk mahasiswa", site="theimr.org/support/volunte
          ("Kerja bahasa", "Penutur asli bahasa Jawa, Sunda, Madura, Minang, Bugis, Banjar, dan bahasa daerah lain sangat kami butuhkan."),
          ("Fakultas mitra", "Fakultas hukum dapat menjalin kerja sama resmi dengan IMR untuk mata kuliah, klinik hukum, dan riset mahasiswa.")],
  how_h="Cara memulai",
- how=["<b>Daftar</b> di theimr.org/id/support/volunteer. Hanya sekitar tiga menit.",
+ how=["<b>Daftar</b> di theimr.org/support/volunteer. Hanya sekitar tiga menit.",
       "<b>Sampaikan</b> bahasa, keterampilan, dan waktu yang dapat anda berikan.",
       "<b>Terima tugas pertama</b> yang sesuai. Kami membalas melalui surel dalam dua minggu.",
       "<b>Untuk magang</b>, kirim surel ke secretariat@theimr.org paling lambat 3 Januari 2027 dengan subjek \"Magang IMR: [nama kampus]\". Seleksi melalui tugas tertulis singkat."],
@@ -180,7 +180,7 @@ STU_ID = dict(lang="id", tag="Untuk mahasiswa", site="theimr.org/support/volunte
        "Asisten dan peserta magang tidak memberi nasihat hukum. Pekerja yang membutuhkan bantuan dirujuk ke Klinik Hukum dan lembaga bantuan hukum gratis.",
        "Kami bersikap netral terhadap setiap negara: data ini membandingkan hukum, bukan memeringkat negara."],
  cta_h="Bergabunglah",
- cta="Daftar di <b>theimr.org/id/support/volunteer</b> atau hubungi <b>secretariat@theimr.org</b>. Dosen dapat meminta paket mata kuliah dan paparan singkat secara daring untuk kelasnya.",
+ cta="Daftar di <b>theimr.org/support/volunteer</b> atau hubungi <b>secretariat@theimr.org</b>. Dosen dapat meminta paket mata kuliah dan paparan singkat secara daring untuk kelasnya.",
  css=".hl{font-size:18pt}.lead{font-size:8.6pt}.who li{font-size:7.7pt}.offers div{font-size:7.6pt}",
  note="Angka per 10 Desember 2026; basis data bertambah setiap pekan. Basis data ini memberi informasi hukum, bukan nasihat hukum.")
 
