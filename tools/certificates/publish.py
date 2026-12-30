@@ -236,8 +236,7 @@ INTERN_EN = [
 <p>A certificate is given to interns who complete their track and agreed hours, hand in the final report, and receive at least "satisfactory".</p>"""),
     ("Special recognition", """<p>Two kinds of special recognition are printed on the certificate and shown on its check page. An intern can receive both, and in some cohorts no one receives one.</p>
 <p><b>With Distinction</b>, for the quality of the work. An intern receives it when all of these hold:</p>
-<ul><li>the overall assessment is "excellent";</li>
-<li>each of the five points in the evaluation (accuracy, use of primary sources, reliability, clarity of writing, teamwork) is scored 3 or 4 out of 4, with at least three of them scored 4;</li>
+<ul><li>the overall assessment is "excellent", which on the evaluation form needs the top score (4 out of 4) on all five points: accuracy, use of primary sources, reliability, clarity of writing and teamwork;</li>
 <li>every batch of work was handed in by its agreed date, or a new date was agreed beforehand;</li>
 <li>the final report was handed in on time.</li></ul>
 <p><b>Outstanding Contributor</b>, for effort and contribution. A supervisor nominates the intern in writing, with reasons, and the supervisors and the Executive Director decide together. The intern must have completed the track with an overall assessment of at least "very good", and done at least two of these:</p>
@@ -262,8 +261,7 @@ INTERN_ID = [
 <p>Sertifikat diberikan kepada peserta yang menyelesaikan jalur dan jam kerja yang disepakati, menyerahkan laporan akhir, dan memperoleh penilaian paling rendah "cukup".</p>"""),
     ("Penghargaan khusus", """<p>Ada dua jenis penghargaan khusus yang dicetak pada sertifikat dan ditampilkan di halaman pemeriksaannya. Seorang peserta dapat menerima keduanya, dan pada beberapa angkatan mungkin tidak ada yang menerimanya.</p>
 <p><b>Dengan Pujian</b> (With Distinction), untuk mutu hasil kerja. Peserta menerimanya bila semua syarat berikut terpenuhi:</p>
-<ul><li>penilaian umumnya "istimewa";</li>
-<li>setiap butir dari lima butir evaluasi (ketelitian, penggunaan sumber primer, keandalan, kejelasan tulisan, kerja sama) bernilai 3 atau 4 dari 4, dan paling sedikit tiga butir bernilai 4;</li>
+<ul><li>penilaian umumnya "istimewa", yang pada formulir evaluasi mensyaratkan nilai tertinggi (4 dari 4) pada kelima butir: ketelitian, penggunaan sumber primer, keandalan, kejelasan tulisan, dan kerja sama;</li>
 <li>setiap kelompok pekerjaan diserahkan paling lambat pada tanggal yang disepakati, atau tanggal baru telah disepakati sebelumnya;</li>
 <li>laporan akhir diserahkan tepat waktu.</li></ul>
 <p><b>Kontributor Terbaik</b> (Outstanding Contributor), untuk usaha dan kontribusi. Seorang pembimbing mengusulkan peserta secara tertulis beserta alasannya, lalu para pembimbing dan Direktur Eksekutif memutuskannya bersama. Peserta harus telah menyelesaikan jalurnya dengan penilaian umum paling rendah "sangat baik", dan melakukan paling sedikit dua hal berikut:</p>
