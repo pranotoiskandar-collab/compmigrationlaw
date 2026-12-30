@@ -6,6 +6,10 @@ https://theimr.org/press/*      https://press.theimr.org/:splat  301!
 https://www.theimr.org/press    https://press.theimr.org/        301!
 https://www.theimr.org/press/*  https://press.theimr.org/:splat  301!
 
+# Recruitment dashboard lives at dashboard.theimr.org (page kept in site/dashboard/).
+https://dashboard.theimr.org/   /dashboard/index.html            200!
+https://dashboard.theimr.org/*  https://theimr.org/:splat        301!
+
 # Starting language by location: visitors in Indonesia get Indonesian (tools/geo_lang.py).
 /assets/geo.js  /assets/geo-id.js  200!  Country=id
 
