@@ -135,7 +135,7 @@
       }).join('') + '</ul>';
     }
     out += sec(FT.t('National laws and instruments', 'Undang-undang dan instrumen nasional'),
-      table(A, B, '', '<tr><th scope="row">' + FT.t('Listed in the databases', 'Tercatat di basis data') + '</th>' + cell(laws(A)) + cell(laws(B)) + '</tr>') +
+      table(A, B, FT.t('Laws', 'Undang-undang'), '<tr><th scope="row">' + FT.t('Listed in the databases', 'Tercatat di basis data') + '</th>' + cell(laws(A)) + cell(laws(B)) + '</tr>') +
       '<p class="ft-note">' + FT.t('The short Indonesian lines are plain summaries, not legal advice. ', 'Kalimat pendek berbahasa Indonesia adalah ringkasan sederhana, bukan nasihat hukum. ') + '<a href="/laws/">' + FT.t('All laws in plain words', 'Semua hukum dalam bahasa sederhana') + '</a></p>');
 
     // 5. Agreements
@@ -147,7 +147,7 @@
       }).join('') + '</ul>';
     }
     out += sec(FT.t('Bilateral and regional agreements', 'Perjanjian bilateral dan kawasan'),
-      table(A, B, '', '<tr><th scope="row">' + FT.t('Agreements recorded', 'Perjanjian yang tercatat') + '</th>' + cell(agr(A)) + cell(agr(B)) + '</tr>'));
+      table(A, B, FT.t('Agreements', 'Perjanjian'), '<tr><th scope="row">' + FT.t('Agreements recorded', 'Perjanjian yang tercatat') + '</th>' + cell(agr(A)) + cell(agr(B)) + '</tr>'));
 
     // 6. Court decisions by situation
     var sitKeys = Object.keys(META.situations).filter(function (k) {
