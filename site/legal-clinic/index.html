@@ -630,6 +630,7 @@ if(!o){b.setAttribute("aria-expanded","true");r.querySelector('.jy-p[data-j="'+b
 <div class="imr-foot-ai" style="max-width: 1120px; margin: 32px auto 0; padding: 0 24px; font-family: 'Figtree', sans-serif; font-size: 14px"><p style="margin: 0; padding-top: 16px; border-top: 1px solid #2E493D; color: #BCCFC5"><a href="/ai-use/" style="color: #FFFFFF">How we use AI</a></p></div>
 </footer>
 </div>
+<script src="/assets/voice.js"></script>
 <script src="i18n.js"></script>
 <script src="procedures.js"></script>
 <script src="drafter-i18n.js"></script>
@@ -745,9 +746,11 @@ if(!o){b.setAttribute("aria-expanded","true");r.querySelector('.jy-p[data-j="'+b
     var on = speechSynthesis.speaking; speechSynthesis.cancel();
     document.querySelectorAll('.listen').forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
     if (on && btn && btn.dataset.playing === '1') { btn.dataset.playing = ''; return; }
-    var u = new SpeechSynthesisUtterance(text); u.lang = VOICE_LANG[LANG] || 'en'; u.rate = 0.9;
-    if (btn) { btn.setAttribute('aria-pressed', 'true'); btn.dataset.playing = '1'; u.onend = function () { btn.setAttribute('aria-pressed', 'false'); btn.dataset.playing = ''; }; }
-    speechSynthesis.speak(u);
+    // /assets/voice.js picks the most natural voice the phone has (never the robotic ones)
+    if (btn) { btn.setAttribute('aria-pressed', 'true'); btn.dataset.playing = '1'; }
+    var done = btn ? function () { btn.setAttribute('aria-pressed', 'false'); btn.dataset.playing = ''; } : null;
+    if (window.IMRVoice) IMRVoice.speak(text, VOICE_LANG[LANG] || 'en-GB', done);
+    else { var u = new SpeechSynthesisUtterance(text); u.lang = VOICE_LANG[LANG] || 'en'; u.rate = 0.9; if (done) u.onend = done; speechSynthesis.speak(u); }
   }
   function listenBtn(id) { return CAN_SPEAK ? '<button type="button" class="listen" data-say="' + id + '" aria-pressed="false">' + SPK + '<span>Listen</span></button>' : ''; }
   document.addEventListener('click', function (e) {
