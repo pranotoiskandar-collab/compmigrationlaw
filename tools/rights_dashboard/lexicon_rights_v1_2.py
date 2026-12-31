@@ -1,4 +1,4 @@
-"""Rights discourse word lists, version rights-v1.1 (31 Dec 2026).
+"""Rights discourse word lists, version rights-v1.2 (31 Dec 2026; v1.1 + MASK_FOR_HR at the end).
 v1.0 was fixed before any result was seen (copy kept: lexicon_v1_0_as_first_written.py). v1.1 makes three precision
 fixes found by reading matched passages, before comparing with outcomes again: (1) Chinese 人權 no longer matches
 他人權益 ("others' rights and interests"); (2) Arabic boilerplate "كلية الحقوق" (Faculty of Law, on every Legiliban
@@ -79,3 +79,24 @@ HEAD = [(r"主\s*文", r"(事\s*實\s*及\s*理\s*由|理\s*由|事\s*實|事実
 
 # Removed from the text before matching (boilerplate or a non-rights sense of the same word).
 STRIP = [r"كلية\s+الحقوق", r"ال?حقوقي(ة|ين)?"]
+
+# rights-v1.2 (31 Dec 2026): names of treaties, courts and bodies that contain the words "human rights" are
+# masked before HR is counted, so a judgment that only cites, say, the European Convention on Human Rights is not
+# counted as human-rights talk (it still counts as citing international law). National bodies (Commission on
+# Human Rights, Ministry of Law and Human Rights) are masked too. Other features are counted on the unmasked text.
+MASK_FOR_HR = [
+ r"European\s+(Convention|Court|Commission)\s+(on|of|for\s+the\s+Protection\s+of)\s+Human\s+Rights(\s+and\s+Fundamental\s+Freedoms)?",
+ r"Universal\s+Declaration\s+of\s+Human\s+Rights", r"Inter-American\s+(Court|Commission)\s+(on|of)\s+Human\s+Rights",
+ r"American\s+Convention\s+on\s+Human\s+Rights", r"African\s+(Charter|Court|Commission)\s+on\s+Human\s+and\s+Peoples['’]?\s+Rights",
+ r"Human\s+Rights\s+(Committee|Council|Watch|Commission)", r"(High\s+Commissioner|Commission|Council|Ministry\s+of\s+Law\s+and)\s+(for|on|of)?\s*Human\s+Rights",
+ r"Arab\s+Charter\s+on\s+Human\s+Rights", r"ASEAN\s+(Intergovernmental\s+Commission\s+on\s+)?Human\s+Rights(\s+Declaration)?",
+ r"Avrupa\s+İnsan\s+Hakları\s+(Sözleşmesi|Mahkemesi|Komisyonu)\w*", r"İnsan\s+Hakları\s+Evrensel\s+Beyannamesi\w*",
+ r"(BM\s+)?İnsan\s+Hakları\s+(Komitesi|Konseyi)\w*", r"Türkiye\s+İnsan\s+Hakları\s+ve\s+Eşitlik\s+Kurumu\w*",
+ r"世界人權宣言", r"歐洲人權(公約|法院)", r"國家人權委員會", r"世界人権宣言", r"欧州人権(条約|裁判所)", r"国家人権委員会", r"국가인권위원회",
+ r"الإعلان\s+العالمي\s+لحقوق\s+(ال)?[إا]نسان", r"(المحكمة|الاتفاقية)\s+الأوروبية\s+لحقوق\s+(ال)?[إا]نسان", r"الميثاق\s+العربي\s+لحقوق\s+(ال)?[إا]نسان",
+ r"(مجلس|لجنة|المجلس\s+القومي\s+ل|المفوضية\s+السامية\s+ل)\s*حقوق\s+(ال)?[إا]نسان",
+ r"Deklarasi\s+Universal\s+Hak(-hak)?\s+Asasi\s+Manusia", r"Komisi\s+Nasional\s+Hak\s+Asasi\s+Manusia", r"Kementerian\s+Hukum\s+dan\s+Hak\s+Asasi\s+Manusia",
+ r"Convención\s+Americana\s+sobre\s+Derechos\s+Humanos", r"(Corte|Comisión)\s+Interamericana\s+de\s+Derechos\s+Humanos", r"Declaración\s+Universal\s+de\s+(los\s+)?Derechos\s+Humanos",
+ r"Convention\s+européenne\s+des\s+droits\s+de\s+l['’]homme", r"Cour\s+européenne\s+des\s+droits\s+de\s+l['’]homme", r"Déclaration\s+universelle\s+des\s+droits\s+de\s+l['’]homme",
+ r"Declaração\s+Universal\s+dos\s+Direitos\s+Humanos", r"(Corte|Comissão)\s+Interamericana\s+de\s+Direitos\s+Humanos",
+]

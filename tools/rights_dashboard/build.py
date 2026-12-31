@@ -1,5 +1,5 @@
 """Build dashboard.theimr.org/rights/ (site/dashboard/rights/index.html) from
-data/text-features/rights-v1.1.csv, data/text-features/country-context-rights.csv and
+data/text-features/rights-v1.2.csv, data/text-features/country-context-rights.csv and
 data/court-decisions/decisions.csv. Machine-made text features, not checked by a person (Codebook 3.6).
 Run from the repository root: python3 tools/rights_dashboard/build.py"""
 import csv, json, pathlib, collections
@@ -7,7 +7,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[2]
 D = {r["id"]: r for r in csv.DictReader(open(ROOT / "data/court-decisions/decisions.csv", encoding="utf-8"))}
 F = collections.defaultdict(dict)
 meta = {}
-for r in csv.DictReader(open(ROOT / "data/text-features/rights-v1.1.csv", encoding="utf-8")):
+for r in csv.DictReader(open(ROOT / "data/text-features/rights-v1.2.csv", encoding="utf-8")):
     F[r["decision_id"]][r["feature"]] = int(r["value"])
     meta[r["decision_id"]] = r
 ctx = {r["iso2"]: r for r in csv.DictReader(open(ROOT / "data/text-features/country-context-rights.csv", encoding="utf-8"))}

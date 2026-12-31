@@ -1,15 +1,16 @@
-"""Make rights-discourse text features (rights-v1.1) for every decision whose full text IMR holds.
+"""Make rights-discourse text features (rights-v1.2) for every decision whose full text IMR holds.
 Usage: python3 -I features.py TEXTS_DIR OUT_CSV   (TEXTS_DIR = decrypted texts, searched recursively)
 Machine-made text features, not checked by a person (Codebook 3.6). Second-coding items are left out."""
 import csv, glob, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from lexicon_rights_v1_1 import L, TAIL, HEAD, STRIP
+from lexicon_rights_v1_2 import L, TAIL, HEAD, STRIP, MASK_FOR_HR
 import pathlib
 REPO = str(pathlib.Path(__file__).resolve().parents[2] / "data/court-decisions/decisions.csv")
 EXCL = os.environ.get("SECOND_CODING_EXCLUDE", "second-coding-exclude-ids.txt")  # private list of sampled ids, kept outside the repository
 C = {g: [re.compile(p, re.I) for p in ps] for g, ps in L.items()}
 T = [re.compile(p) for p in TAIL]
 X = [re.compile(p) for p in STRIP]
+MK = [re.compile(p, re.I) for p in MASK_FOR_HR]
 H = [(re.compile(a), re.compile(b)) for a, b in HEAD]
 
 def lang(t):
@@ -62,8 +63,10 @@ def main(src, out):
         for p in X: t = p.sub(" ", t)
         t2, cut = strip_operative(t); w = size(t2, lg)
         r = {"id": i, "text_language": lg, "words": round(w), "operative_removed": cut, "set": f.split(os.sep)[-3]}
+        t3 = t2
+        for p in MK: t3 = p.sub(" [NAME] ", t3)
         for g, ps in C.items():
-            r[g.lower()] = sum(len(p.findall(t2)) for p in ps)
+            r[g.lower()] = sum(len(p.findall(t3 if g == "HR" else t2)) for p in ps)
         rows.append(r)
     with open(out, "w", newline="", encoding="utf-8") as fh:
         w = csv.DictWriter(fh, fieldnames=list(rows[0])); w.writeheader(); w.writerows(rows)

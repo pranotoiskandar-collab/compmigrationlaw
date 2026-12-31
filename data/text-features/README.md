@@ -5,7 +5,7 @@ IMR Codebook section 3.6: they are not codes, never change `data/court-decisions
 the operative part is removed before counting, IMR's own summaries are never read, and the judgment
 texts themselves stay private.
 
-## rights-v1.1.csv
+## rights-v1.2.csv (current; rights-v1.1.csv kept)
 
 One row per decision and feature, for the 554 decisions whose full text IMR fetched for earlier checks
 (second-coding sample left out, news pages left out). Not a random sample.
@@ -22,8 +22,10 @@ One row per decision and feature, for the 554 decisions whose full text IMR fetc
 Other columns: `version`, `text_language`, `words_counted` (Chinese and Japanese: characters / 2),
 `operative_part_removed` (head = operative block at the start removed, tail = from the marker to the
 end removed, none = no marker found), `source_url`, `fetched_utc`, `source_level` (Codebook 3.5),
-`parts_read`. Word lists: `tools/rights_dashboard/lexicon_rights_v1_1.py`; v1.0 was fixed before any
-result was seen, v1.1 made three precision fixes after reading matched passages (listed in the file).
+`parts_read`. Word lists: `tools/rights_dashboard/lexicon_rights_v1_2.py`; v1.0 was fixed before any
+result was seen, v1.1 made three precision fixes after reading matched passages (listed in the file),
+v1.2 hides names of treaties and bodies that contain "human rights" (European Convention on Human Rights,
+Universal Declaration, national human rights commissions...) before `hr` is counted; other features unchanged.
 
 ## country-context-rights.csv
 
