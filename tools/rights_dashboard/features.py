@@ -1,12 +1,12 @@
 """Make rights-discourse text features (rights-v1.2) for every decision whose full text IMR holds.
 Usage: python3 -I features.py TEXTS_DIR OUT_CSV   (TEXTS_DIR = decrypted texts, searched recursively)
-Machine-made text features, not checked by a person (Codebook 3.6). Second-coding items are left out."""
+Machine-made text features, not checked by a person (Codebook 3.6). Ids listed in EXCLUDE_IDS (kept outside the repository) are skipped."""
 import csv, glob, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from lexicon_rights_v1_2 import L, TAIL, HEAD, STRIP, MASK_FOR_HR
 import pathlib
 REPO = str(pathlib.Path(__file__).resolve().parents[2] / "data/court-decisions/decisions.csv")
-EXCL = os.environ.get("SECOND_CODING_EXCLUDE", "second-coding-exclude-ids.txt")  # private list of sampled ids, kept outside the repository
+EXCL = os.environ.get("EXCLUDE_IDS", "exclude-ids.txt")  # optional list of ids to skip, kept outside the repository
 C = {g: [re.compile(p, re.I) for p in ps] for g, ps in L.items()}
 T = [re.compile(p) for p in TAIL]
 X = [re.compile(p) for p in STRIP]

@@ -8,7 +8,7 @@ texts themselves stay private.
 ## rights-v1.2.csv (current; rights-v1.1.csv kept)
 
 One row per decision and feature, for the 554 decisions whose full text IMR fetched for earlier checks
-(second-coding sample left out, news pages left out). Not a random sample.
+(news pages left out). Not a random sample.
 
 | feature | what is counted (number of matches) |
 |---|---|
