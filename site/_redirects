@@ -9,12 +9,12 @@ https://www.theimr.org/press/*  https://press.theimr.org/:splat  301!
 # Dashboards live at dashboard.theimr.org (pages kept in site/dashboard/): the root is the
 # list of dashboards, each dashboard is a subpage (first: /recruitment/). The old address
 # theimr.org/dashboard/ showed the recruitment dashboard, so it goes there.
-# Add two lines here for each new dashboard. /assets/ is served too, for fonts and scripts
+# Add one line here for each new dashboard (with the trailing slash only: Netlify ignores
+# the trailing slash when it matches, so a separate no-slash 301 line loops forever).
+# /assets/ is served too, for fonts and scripts
 # that the publish steps add; every other address goes to theimr.org.
 https://dashboard.theimr.org/                /dashboard/index.html                  200!
-https://dashboard.theimr.org/recruitment     https://dashboard.theimr.org/recruitment/  301!
 https://dashboard.theimr.org/recruitment/    /dashboard/recruitment/index.html      200!
-https://dashboard.theimr.org/rights          https://dashboard.theimr.org/rights/       301!
 https://dashboard.theimr.org/rights/         /dashboard/rights/index.html           200!
 https://dashboard.theimr.org/assets/*        /assets/:splat                         200!
 https://dashboard.theimr.org/*               https://theimr.org/:splat              301!
