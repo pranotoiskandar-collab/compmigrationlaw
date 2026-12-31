@@ -28,6 +28,7 @@ CSS = """<link rel="stylesheet" href="/assets/notebook.css">
 <link rel="stylesheet" href="/assets/editorial.css">
 <style>
 .dash-page>.ed-mast,.dash-page>.imr-bentham{position:relative;z-index:5}
+.dash-page h1,.dash-page h2{font-weight:400!important;font-synthesis:none}
 .dash-foot{max-width:1120px;margin:0 auto;padding:24px 24px 0;font-size:15px}
 .dash-seal{display:flex;justify-content:center;margin:40px 0 -30px;position:relative;z-index:2}
 .dash-seal{justify-content:flex-end;max-width:1120px;margin:32px auto -40px;padding:0 48px}
