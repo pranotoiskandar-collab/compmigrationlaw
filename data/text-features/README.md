@@ -32,7 +32,7 @@ Universal Declaration, national human rights commissions...) before `hr` is coun
 `vdem_libdem_2025` (V-Dem liberal democracy index, from IMR's 16 December 2026 access-to-law study;
 blank where that study had no score), `imr_law_access_score_0_3`, migrant-worker treaties binding now
 (from `data/ratifications/`), `can_ratify_un_treaties`, and `religion_group` (IMR coding from each
-constitution: confessional / religion-based order / secular, with the basis in `religion_basis`;
+constitution: confessional / religion-based order / no express confession (not "secular": every state order rests on some religious assumptions; this only says none is declared), with the basis in `religion_basis`;
 to be checked against the Religion and State dataset). Describes states, never individuals.
 
 Page: https://dashboard.theimr.org/rights/ (built by `tools/rights_dashboard/build.py`).

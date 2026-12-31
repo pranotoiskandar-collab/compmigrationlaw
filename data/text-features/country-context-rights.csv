@@ -1,32 +1,32 @@
 iso2,vdem_libdem_2025,imr_law_access_score_0_3,migrant_instruments_binding,migrant_instruments_list,can_ratify_un_treaties,religion_group,religion_basis
 BD,0.116,1,1,ICRMW,yes,confessional,"Islam is the state religion (Constitution, art. 2A), alongside secularism (art. 12)"
 BN,,,0,,yes,confessional,"Islam is the official religion (Constitution, art. 3)"
-BR,0.704,0,2,C097; C189,yes,secular,No state religion named; no religious law as a source of legislation
-CA,0.736,0,1,C190,yes,secular,No state religion named; no religious law as a source of legislation
-CO,0.555,1,2,C189; ICRMW,yes,secular,No state religion named; no religious law as a source of legislation
-DO,,,1,C189,yes,secular,No state religion named; no religious law as a source of legislation
+BR,0.704,0,2,C097; C189,yes,no express confession,The constitution names no state religion and makes no religious law a source of law
+CA,0.736,0,1,C190,yes,no express confession,The constitution names no state religion and makes no religious law a source of law
+CO,0.555,1,2,C189; ICRMW,yes,no express confession,The constitution names no state religion and makes no religious law a source of law
+DO,,,1,C189,yes,no express confession,The constitution names no state religion and makes no religious law a source of law
 EG,0.115,2,1,ICRMW,yes,confessional,"Islam is the state religion; principles of sharia are the main source of legislation (Constitution 2014, art. 2)"
 GB,,,2,C097; C190,yes,confessional,Established Church of England
-GT,,,2,C097; ICRMW,yes,secular,No state religion named; no religious law as a source of legislation
+GT,,,2,C097; ICRMW,yes,no express confession,The constitution names no state religion and makes no religious law a source of law
 ID,0.296,1,1,ICRMW,yes,religion-based order,No state religion; the state is based on belief in one God (Pancasila; Constitution art. 29); officially recognised religions
 IL,0.588,1,1,C097,yes,confessional,Jewish and democratic state (Basic Laws); religious courts decide personal status
-IN,0.26,0,0,,yes,secular,No state religion named; no religious law as a source of legislation
-JP,0.734,0,0,,yes,secular,No state religion named; no religious law as a source of legislation
-KE,0.446,0,2,C097; C143,yes,secular,No state religion named; no religious law as a source of legislation
-KR,0.739,0,0,,yes,secular,No state religion named; no religious law as a source of legislation
+IN,0.26,0,0,,yes,no express confession,The constitution names no state religion and makes no religious law a source of law
+JP,0.734,0,0,,yes,no express confession,The constitution names no state religion and makes no religious law a source of law
+KE,0.446,0,2,C097; C143,yes,no express confession,The constitution names no state religion and makes no religious law a source of law
+KR,0.739,0,0,,yes,no express confession,The constitution names no state religion and makes no religious law a source of law
 LB,0.267,1,0,,yes,religion-based order,"No state religion, but public offices and seats are shared among religious communities; religious courts decide personal status"
 LK,0.613,2,1,ICRMW,yes,religion-based order,"Buddhism has the foremost place (Constitution, art. 9); no state religion"
-MO,,,0,,no,secular,No state religion named; no religious law as a source of legislation
-MU,0.639,1,3,C097; C189; C190,yes,secular,No state religion named; no religious law as a source of legislation
+MO,,,0,,no,no express confession,The constitution names no state religion and makes no religious law a source of law
+MU,0.639,1,3,C097; C189; C190,yes,no express confession,The constitution names no state religion and makes no religious law a source of law
 MV,0.416,0,0,,yes,confessional,"Islam is the state religion; no law contrary to Islam (Constitution 2008, arts. 2, 10)"
-NP,0.505,1,0,,yes,secular,No state religion named; no religious law as a source of legislation
-NZ,0.787,0,1,C097,yes,secular,No state religion named; no religious law as a source of legislation
-PE,,,3,C189; C190; ICRMW,yes,secular,No state religion named; no religious law as a source of legislation
-PH,0.291,1,5,C097; C143; C189; C190; ICRMW,yes,secular,No state religion named; no religious law as a source of legislation
+NP,0.505,1,0,,yes,no express confession,The constitution names no state religion and makes no religious law a source of law
+NZ,0.787,0,1,C097,yes,no express confession,The constitution names no state religion and makes no religious law a source of law
+PE,,,3,C189; C190; ICRMW,yes,no express confession,The constitution names no state religion and makes no religious law a source of law
+PH,0.291,1,5,C097; C143; C189; C190; ICRMW,yes,no express confession,The constitution names no state religion and makes no religious law a source of law
 PK,0.176,1,0,,yes,confessional,"Islam is the state religion (Constitution, art. 2); laws must conform to Islam (art. 227)"
-SC,0.68,1,2,C189; ICRMW,yes,secular,No state religion named; no religious law as a source of legislation
-SG,0.36,0,0,,yes,secular,No state religion named; no religious law as a source of legislation
-SL,0.348,0,3,C097; C143; C189,yes,secular,No state religion named; no religious law as a source of legislation
-TR,0.11,0,1,ICRMW,yes,secular,No state religion named; no religious law as a source of legislation
-TW,0.704,0,0,,no,secular,No state religion named; no religious law as a source of legislation
-ZA,0.633,1,2,C189; C190,yes,secular,No state religion named; no religious law as a source of legislation
+SC,0.68,1,2,C189; ICRMW,yes,no express confession,The constitution names no state religion and makes no religious law a source of law
+SG,0.36,0,0,,yes,no express confession,The constitution names no state religion and makes no religious law a source of law
+SL,0.348,0,3,C097; C143; C189,yes,no express confession,The constitution names no state religion and makes no religious law a source of law
+TR,0.11,0,1,ICRMW,yes,no express confession,The constitution names no state religion and makes no religious law a source of law
+TW,0.704,0,0,,no,no express confession,The constitution names no state religion and makes no religious law a source of law
+ZA,0.633,1,2,C189; C190,yes,no express confession,The constitution names no state religion and makes no religious law a source of law
