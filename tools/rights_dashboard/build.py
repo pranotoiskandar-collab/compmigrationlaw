@@ -17,7 +17,7 @@ for i, f in sorted(F.items()):
     w = max(int(m["words_counted"]), 1)
     rows.append({"id": i, "c": d["country"], "t": d["tier"], "b": d["branch"], "l": d["level"], "f": d["forum"],
                  "y": int(d["date"][:4]) if d["date"][:4].isdigit() else 0,
-                 "s": int(f["hr"] + f["fund"] > 0), "i": int(f["std_global"] + f["std_regional"] + f["std_generic"] > 0),
+                 "s": int(f["hr"] + f["fund"] > 0), "h": int(f["hr"] > 0), "k": int(f["fund"] > 0 and f["hr"] == 0), "o": int(f["any"] > 0 and f["hr"] + f["fund"] == 0), "i": int(f["std_global"] + f["std_regional"] + f["std_generic"] > 0),
                  "n": int(f["std_global"] + f["std_regional"] > 0), "a": int(f["any"] > 0), "ar": round(1000 * f["any"] / w, 2)})
 C = {c: {"v": r["vdem_libdem_2025"], "r": int(r["migrant_instruments_binding"]), "rl": r["migrant_instruments_list"],
          "u": r["can_ratify_un_treaties"], "g": r["religion_group"], "gb": r["religion_basis"]} for c, r in ctx.items()}
