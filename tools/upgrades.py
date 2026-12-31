@@ -97,7 +97,7 @@ def fmt_date(iso, lang):
 # ---------------------------------------------------------------- dictionary (for titles only)
 def dictionary():
     D = {}
-    for f in ("lang-pages.js", "lang-growth.js", "lang-warm.js"):
+    for f in ("lang-pages.js", "lang-growth.js", "lang-warm.js", "lang-support.js"):  # lang-support.js: /support/ title (30 Dec 2026)
         m = re.search(r"var A = (\{.*?\n\});", read(SITE / "assets" / f), re.S)
         if m:
             try:
