@@ -944,6 +944,7 @@ if(!o){b.setAttribute("aria-expanded","true");r.querySelector('.jy-p[data-j="'+b
     root.querySelectorAll('[placeholder]').forEach(function (e) { if (e._ph == null) e._ph = e.placeholder; e.placeholder = trText(e._ph); });
   }
   new MutationObserver(function (ms) { if (LANG === 'en') return; ms.forEach(function (m) { m.addedNodes.forEach(trTree); }); }).observe(document.body, {childList: true, subtree: true});
+  var TITLE0 = null;
   function setLang(l) {
     LANG = DICT[l] || l === 'en' ? l : 'en';
     document.documentElement.lang = LANG; document.documentElement.dir = RTL[LANG] ? 'rtl' : 'ltr';
@@ -951,6 +952,10 @@ if(!o){b.setAttribute("aria-expanded","true");r.querySelector('.jy-p[data-j="'+b
     $('#trnote').hidden = LANG === 'en';
     try { localStorage.setItem('imr-clinic-lang', LANG); } catch (e) {}
     trTree(document.body);
+    // The browser-tab title too: "Prepare a human rights communication · Institute for Migrant Rights".
+    if (TITLE0 == null) TITLE0 = document.title;
+    var tp = TITLE0.split(' · ');
+    document.title = LANG === 'en' ? TITLE0 : trText(tp[0]) + (tp[1] ? ' · ' + tp[1] : '');
     if (typeof paint === 'function') paint();
   }
   document.addEventListener('click', function (e) {
