@@ -42,6 +42,7 @@ TITLES = {
     "international-standards": "International standards tags",
     "migration-policies": "Migration policies (not law)",
     "country-profiles": "Country profiles",
+    "text-features": "Text features made by machine",
 }
 # Columns that name a state. Values may be names, ISO-2 or ISO-3 codes, or lists.
 COUNTRY_COLS = ["country", "iso3", "s", "state", "gcc", "gcc_state", "origin", "destination", "jurisdiction", "o",
