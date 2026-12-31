@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en" data-l="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How often courts speak of rights in migration cases | IMR</title>
+<meta name="description" content="How often courts deciding migration cases use the language of human, fundamental and constitutional rights, and how often they cite international law, by kind of case, sending or destination court, democracy, ratification and the state's religious order. Preliminary machine counts from 554 full judgments, with limits stated.">
+<link rel="canonical" href="https://dashboard.theimr.org/rights/">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Institute for Migrant Rights (IMR)">
+<meta property="og:title" content="How often courts speak of rights in migration cases">
+<meta property="og:description" content="Rights language and international law in 554 migration judgments, by kind of case, democracy, ratification and religious order. Preliminary machine counts, limits stated.">
+<meta property="og:url" content="https://dashboard.theimr.org/rights/">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="id_ID">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="https://theimr.org/favicon.svg" type="image/svg+xml">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://dashboard.theimr.org/rights/","url":"https://dashboard.theimr.org/rights/","name":"How often courts speak of rights in migration cases","alternateName":"Seberapa sering pengadilan berbicara tentang hak dalam perkara migrasi","description":"Rights language and references to international law in migration judgments, by kind of case, sending or destination court, democracy, ratification and religious order. Preliminary machine-made counts.","inLanguage":["en","id"],"dateModified":"2026-12-31","publisher":{"@type":"Organization","name":"Institute for Migrant Rights (IMR)","url":"https://theimr.org/"}}</script>
+<!-- imr-warm -->
+<style>
+@font-face{font-family:'Libre Caslon Display';font-display:swap;src:url(https://theimr.org/assets/fonts/libre-caslon-display-latin.woff2) format('woff2')}
+@font-face{font-family:Figtree;font-weight:300 900;font-display:swap;src:url(https://theimr.org/assets/fonts/figtree-latin.woff2) format('woff2')}
+:root{color-scheme:light dark;--bg:light-dark(#FBF6EC,#1d1812);--card:light-dark(#F7F0E3,#272019);--ink:light-dark(#2E2116,#F3EADB);--soft:light-dark(#5B5446,#CDBFA8);--rule:light-dark(#DCCDB4,#4a3f31);--acc:light-dark(#8F4422,#E59A6E);--sea:light-dark(#D5E3E2,#13262a);--land:light-dark(#FBF6EC,#2c251c);--dot:light-dark(#B23A1E,#F08A5D);--warn:light-dark(#7a5a00,#e8c56a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--acc)}
+h1,h2{font-family:'Libre Caslon Display',Georgia,serif;font-weight:400;line-height:1.05;margin:0 0 .4em}
+h1{font-size:clamp(32px,5vw,50px)}h2{font-size:clamp(26px,3.4vw,36px)}
+h3{font-size:18px;margin:0 0 .3em}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.top{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:flex-start;justify-content:space-between}
+.lede{max-width:68ch;font-size:17px;margin:0}
+.lang{display:flex;border:1px solid var(--ink);border-radius:999px;overflow:hidden;flex:none}
+.lang button{min-height:44px;padding:0 18px;border:0;background:none;color:var(--ink);font:600 15px Figtree,sans-serif;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.figs{display:flex;flex-wrap:wrap;gap:12px 40px;margin:24px 0 0}
+.fig b{display:block;font-family:'Libre Caslon Display',Georgia,serif;font-weight:400;font-size:clamp(30px,4vw,44px);line-height:1}
+.fig span{color:var(--soft);font-size:14px}
+.src{font-size:13px;color:var(--soft);white-space:nowrap}
+.src a{color:inherit}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:1px 8px;border-radius:999px;border:1px solid var(--rule);color:var(--soft);vertical-align:2px}
+.tag.news{border-color:var(--warn);color:var(--warn)}
+.nav{display:flex;gap:8px 20px;flex-wrap:wrap;margin-top:20px;font-weight:600}
+.nav a{text-decoration:none;border-bottom:1px solid var(--rule)}
+.mapband{background:var(--sea);padding:clamp(16px,3vw,40px) max(5vw,16px)}
+.mapgrid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:24px;max-width:1240px;margin:0 auto}
+@media(max-width:860px){.mapgrid{grid-template-columns:minmax(0,1fr)}}
+#map{width:100%;height:auto;display:block}
+#map .land{fill:var(--land);stroke:var(--rule);stroke-width:1}
+#map circle{fill:var(--dot);fill-opacity:.55;stroke:var(--dot);stroke-width:1.5;cursor:pointer}
+#map circle.on{fill-opacity:.95;stroke:var(--ink);stroke-width:2.5}
+#map circle.cj{fill-opacity:.12;stroke-dasharray:4 3;stroke-width:2}
+#map text{font:600 19px Figtree,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--land);stroke-width:4px;pointer-events:none}
+#map .hq{fill:var(--ink)}
+.panel{background:var(--bg);border-radius:8px;padding:20px;align-self:start}
+.panel h3{font-family:'Libre Caslon Display',Georgia,serif;font-weight:400;font-size:28px}
+.rows{list-style:none;margin:0;padding:0}
+.rows li{display:grid;grid-template-columns:8.5em minmax(0,1fr) 4.5em;gap:8px;align-items:center}
+.rows button{all:unset;cursor:pointer;min-height:30px;display:contents}
+.rows .nm{font-size:14px;padding:4px 0}
+.rows .bar{height:12px;background:var(--dot);opacity:.7;border-radius:6px}
+.rows .v{text-align:right;font-variant-numeric:tabular-nums;font-size:14px}
+.rows li.on .nm{font-weight:700}.rows li.on .bar{opacity:1}
+.hint{font-size:14px;color:var(--soft);margin:8px 0 0}
+dl{margin:8px 0}dt{font-size:13px;color:var(--soft);margin-top:10px}dd{margin:0}
+.back{min-height:44px;padding:0 16px;border:1px solid var(--ink);border-radius:999px;background:none;color:var(--ink);font:600 14px Figtree,sans-serif;cursor:pointer;margin-top:12px}
+.steps{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
+.steps button{min-height:44px;padding:6px 16px;border:1px solid var(--ink);border-radius:999px;background:none;color:var(--ink);font:600 15px Figtree,sans-serif;cursor:pointer}
+.steps button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--bg)}
+.step{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;border-top:2px solid var(--ink);padding-top:16px}
+@media(max-width:760px){.step{grid-template-columns:minmax(0,1fr)}}
+.step h4{margin:0 0 4px;font-size:13px;color:var(--soft);font-weight:600}
+.step p,.step ul{margin:0 0 10px}.step ul{padding-left:18px}
+.pay{display:flex;flex-direction:column;gap:6px}
+.pay div{padding:8px 12px;border-radius:8px;background:var(--card)}
+.alt{background:var(--card)}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--rule);vertical-align:top;font-size:15px}
+th{font-size:13px;color:var(--soft)}
+.dest li{grid-template-columns:7.5em minmax(0,1fr) 5em}
+.dest .bar{background:var(--acc)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+.filters{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:12px 0}
+.filters select,.filters input{min-height:44px;font:16px Figtree,sans-serif;padding:0 12px;border:1px solid var(--ink);border-radius:8px;background:var(--bg);color:var(--ink)}
+.filters input{flex:1 1 220px}
+#lawlist{list-style:none;padding:0;margin:0}
+#lawlist li{padding:10px 0;border-bottom:1px solid var(--rule)}
+.y{font-variant-numeric:tabular-nums;color:var(--soft);margin-right:8px}
+#lawlist .m{font-size:13px;color:var(--soft)}
+.more{min-height:44px;padding:0 18px;border:1px solid var(--ink);border-radius:999px;background:none;color:var(--ink);font:600 15px Figtree,sans-serif;cursor:pointer;margin-top:12px}
+.note{border-left:3px solid var(--acc);padding:4px 0 4px 14px;margin:16px 0;max-width:75ch}
+.srcs li{margin:6px 0}
+footer{font-size:14px;color:var(--soft)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--soft)}.stack td:empty{display:none}}
+tr.grp th{text-align:start;padding-top:18px;font:600 15px Figtree,sans-serif;color:var(--acc)}
+footer .imr-report-foot a{color:var(--acc)!important}
+html[data-l=en] [lang=id]:not(html),html[data-l=id] [lang=en]:not(html){display:none!important}
+
+.notice{border:1px solid var(--warn);border-radius:10px;padding:12px 16px;margin:20px 0 0;max-width:80ch;font-size:15px}
+.ctl{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin:12px 0}
+.ctl label{font-size:14px;color:var(--soft)}
+.ctl select{min-height:44px;font:16px Figtree,sans-serif;padding:0 12px;border:1px solid var(--ink);border-radius:8px;background:var(--bg);color:var(--ink)}
+.grp{margin:14px 0;padding:10px 0;border-bottom:1px solid var(--rule)}
+.grp h4{margin:0 0 6px;font-size:16px}.grp h4 small{font-weight:400;color:var(--soft)}
+.br{display:grid;grid-template-columns:13em minmax(0,1fr) 7.5em;gap:8px;align-items:center;font-size:14px}
+@media(max-width:600px){.br{grid-template-columns:8.5em minmax(0,1fr) 6.5em;font-size:13px}}
+.trk{height:12px;background:var(--card);border-radius:6px;position:relative;overflow:hidden}
+.trk i{position:absolute;left:0;top:0;bottom:0;border-radius:6px}
+.trk i.k0{background:var(--dot)}.trk i.k3{background:var(--warn)}.trk i.k1{background:var(--acc);opacity:.55}.trk i.k2{background:var(--ink);opacity:.55}
+.vv{text-align:right;font-variant-numeric:tabular-nums}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--soft);margin:6px 0}
+.key b{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:6px}
+#sc{width:100%;max-width:760px;height:auto;display:block}
+#sc .ax{stroke:var(--rule)}#sc text{font:13px Figtree,sans-serif;fill:var(--soft)}
+#sc circle{fill:var(--dot);fill-opacity:.6;stroke:var(--dot)}#sc circle.hol{fill:none;stroke-dasharray:3 2}
+#sc text.lb{fill:var(--ink);font-weight:600}
+.quad{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:640px}
+.quad div{background:var(--card);border-radius:10px;padding:14px}.quad b{font-family:'Libre Caslon Display',Georgia,serif;font-weight:400;font-size:34px;display:block}
+.small{font-size:14px;color:var(--soft)}
+details.note summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+</style></head>
+<body data-noi18n>
+<header class="band">
+<div class="wrap">
+<div class="top">
+<div>
+<h1><span lang="en">How often do courts speak of rights when they decide migrants' cases?</span><span lang="id">Seberapa sering pengadilan berbicara tentang hak saat memutus perkara pekerja migran?</span></h1>
+<p class="lede"><span lang="en">Treaties and constitutions promise migrants rights. But a worker who goes to court over unpaid wages or a deportation order meets a judge, not a treaty. Whether that judge reasons in the language of rights, or only applies a statute, shapes what the promise means in practice. We counted how often judgments use rights language and cite international law, and where that changes.</span><span lang="id">Perjanjian internasional dan konstitusi menjanjikan hak bagi pekerja migran. Namun pekerja yang menggugat upah yang tidak dibayar atau melawan perintah deportasi berhadapan dengan hakim, bukan dengan perjanjian. Apakah hakim itu bernalar dengan bahasa hak, atau hanya menerapkan undang-undang, menentukan arti janji itu dalam kenyataan. Kami menghitung seberapa sering putusan memakai bahasa hak dan mengutip hukum internasional, dan di mana hal itu berubah.</span></p>
+</div>
+<div class="lang" role="group" aria-label="Language / Bahasa"><button id="l-en" aria-pressed="true">English</button><button id="l-id" aria-pressed="false">Indonesia</button></div>
+</div>
+<div class="figs">
+<div class="fig"><b id="f-n"></b><span lang="en">national-court judgments searched in full text by computer</span><span lang="id">putusan pengadilan nasional yang teks lengkapnya ditelusuri komputer</span></div>
+<div class="fig"><b id="f-s"></b><span lang="en">speak of human or constitutional rights</span><span lang="id">menyebut hak asasi, hak dasar atau hak konstitusional</span></div>
+<div class="fig"><b id="f-i"></b><span lang="en">refer to international law</span><span lang="id">merujuk hukum internasional</span></div>
+<div class="fig"><b id="f-c"></b><span lang="en">of constitutional cases speak of rights, against</span><span lang="id">perkara konstitusional menyebut hak, dibanding</span> <b id="f-p" style="display:inline;font-size:inherit"></b><span lang="en"> of wage and contract cases</span><span lang="id"> perkara upah dan kontrak</span></div>
+</div>
+<p class="notice"><strong lang="en">Preliminary. Machine-made counts, not checked by a person.</strong><strong lang="id">Awal. Hitungan mesin, belum diperiksa manusia.</strong> <span lang="en">A computer counted fixed words in each judgment, in 11 languages. These are the judgments whose full text we already hold. They are not a random sample, and five countries make up most of them. Read the <a href="#caution">note of caution</a> before you quote a figure. You can help: send us judgments from courts we are missing, or share this page with someone who reads court decisions in another language.</span><span lang="id">Komputer menghitung kata-kata tetap dalam setiap putusan, dalam 11 bahasa. Ini adalah putusan yang teks lengkapnya sudah kami miliki. Putusan-putusan ini bukan sampel acak, dan sebagian besar berasal dari lima negara. Bacalah <a href="#caution">catatan kehati-hatian</a> sebelum mengutip angka. Anda dapat membantu: kirimkan putusan dari pengadilan yang belum kami miliki, atau bagikan halaman ini kepada orang yang membaca putusan pengadilan dalam bahasa lain.</span> <a href="mailto:secretariat@theimr.org?subject=Rights%20dashboard"><span lang="en">Write to us</span><span lang="id">Kirim pesan</span></a></p>
+<nav class="nav"><a href="#explore"><span lang="en">Compare groups</span><span lang="id">Bandingkan kelompok</span></a><a href="#context"><span lang="en">Democracy and ratification</span><span lang="id">Demokrasi dan ratifikasi</span></a><a href="#source"><span lang="en">Where rights come from</span><span lang="id">Asal hak</span></a><a href="#countries"><span lang="en">Countries</span><span lang="id">Negara</span></a><a href="#glossary"><span lang="en">Glossary</span><span lang="id">Glosarium</span></a><a href="#method"><span lang="en">How we counted</span><span lang="id">Cara kami menghitung</span></a></nav>
+</div>
+</header>
+
+<section class="band alt" id="explore"><div class="wrap">
+<h2><span lang="en">Compare groups of judgments</span><span lang="id">Bandingkan kelompok putusan</span></h2>
+<p class="lede"><span lang="en">Choose how to split the judgments. The kind of case matters most, so you can also look inside one kind of case at a time. Each line shows the share, the number of judgments, and in brackets the range where the true share very probably lies (95%).</span><span lang="id">Pilih cara membagi putusan. Jenis perkara paling berpengaruh, jadi anda juga dapat melihat satu jenis perkara saja. Setiap baris menunjukkan persentase, jumlah putusan, dan dalam kurung rentang tempat persentase sebenarnya sangat mungkin berada (95%).</span></p>
+<div class="ctl">
+<label for="split"><span lang="en">Split by</span><span lang="id">Bagi menurut</span></label>
+<select id="split"></select>
+<label for="kind"><span lang="en">Kind of case</span><span lang="id">Jenis perkara</span></label>
+<select id="kind"></select>
+</div>
+<div class="key"><span><b style="background:var(--dot)"></b><span lang="en">Human rights, named as such</span><span lang="id">Hak asasi manusia, disebut namanya</span></span><span><b style="background:var(--warn)"></b><span lang="en">Constitutional or fundamental rights, without the words "human rights"</span><span lang="id">Hak konstitusional atau hak dasar, tanpa kata "hak asasi manusia"</span></span><span><b style="background:var(--acc);opacity:.55"></b><span lang="en">Only ordinary rights, such as the right to wages owed or to a contract term</span><span lang="id">Hanya hak biasa, seperti hak atas upah yang terutang atau atas syarat kontrak</span></span><span><b style="background:var(--ink);opacity:.55"></b><span lang="en">Refers to international law</span><span lang="id">Merujuk hukum internasional</span></span></div>
+<p class="small"><span lang="en">The first three never overlap: each judgment counts in the highest one it reaches, so together they show how much of the rights talk is human rights, constitutional rights or ordinary rights.</span><span lang="id">Tiga yang pertama tidak pernah tumpang tindih: setiap putusan dihitung pada tingkat tertinggi yang dicapainya, sehingga bersama-sama ketiganya menunjukkan berapa bagian bahasa hak yang berupa hak asasi manusia, hak konstitusional atau hak biasa.</span></p>
+<details class="note"><summary><span lang="en">What the kinds of case mean</span><span lang="id">Arti jenis-jenis perkara</span></summary>
+<ul>
+<li><span lang="en"><b>Constitutional</b>: a case whose purpose is to test a law or a state act against the constitution or fundamental rights, such as a petition to a constitutional court or an individual complaint. Every case before a regional or international body is counted here too. Example: a petition asking Indonesia's Constitutional Court to change the migrant worker protection law.</span><span lang="id"><b>Konstitusional</b>: perkara yang bertujuan menguji undang-undang atau tindakan negara terhadap konstitusi atau hak dasar, seperti permohonan ke mahkamah konstitusi atau pengaduan perorangan. Setiap perkara di badan kawasan atau internasional juga dihitung di sini. Contoh: permohonan kepada Mahkamah Konstitusi Indonesia untuk mengubah undang-undang pelindungan pekerja migran.</span></li>
+<li><span lang="en"><b>Administrative (against the state)</b>: a migrant, or someone acting for them, challenges a decision of a government body on ordinary legal grounds, in any court. The other side is the state: the immigration office, a ministry, the labour authority or a social security fund. Examples: an appeal against a deportation order, a refused work permit, or a refused insurance claim. In Taiwan most of these are appeals against the labour or immigration authorities.</span><span lang="id"><b>Administratif (melawan negara)</b>: pekerja migran, atau pihak yang bertindak untuknya, menggugat keputusan badan pemerintah atas dasar hukum biasa, di pengadilan mana pun. Pihak lawannya adalah negara: kantor imigrasi, kementerian, dinas tenaga kerja atau badan jaminan sosial. Contoh: banding atas perintah deportasi, izin kerja yang ditolak, atau klaim asuransi yang ditolak. Di Taiwan, sebagian besar perkara ini adalah gugatan terhadap otoritas tenaga kerja atau imigrasi.</span></li>
+<li><span lang="en"><b>Private (wages, contracts)</b>: a dispute between private parties, usually a worker against an employer or recruitment agency, about wages, the contract, dismissal or injury, including labour courts and tribunals.</span><span lang="id"><b>Perdata (upah, kontrak)</b>: sengketa antara pihak swasta, biasanya pekerja melawan pemberi kerja atau agen perekrutan, tentang upah, kontrak, pemutusan hubungan kerja atau kecelakaan, termasuk di pengadilan dan majelis ketenagakerjaan.</span></li>
+<li><span lang="en"><b>Criminal</b>: the state prosecutes someone, for example an employer for abusing a worker, or a migrant for an immigration offence.</span><span lang="id"><b>Pidana</b>: negara menuntut seseorang, misalnya pemberi kerja karena menganiaya pekerja, atau pekerja migran karena pelanggaran keimigrasian.</span></li>
+</ul>
+<p class="small"><span lang="en">Each case keeps the kind of proceeding it started as, even if a constitutional point comes up along the way (IMR Codebook, section 4.5). For most judgments here the kind of case was set by rule or by machine and has not been checked by a person.</span><span lang="id">Setiap perkara tetap tercatat menurut jenis acara awalnya, walaupun di tengah jalan muncul persoalan konstitusional (Buku Kode IMR, bagian 4.5). Untuk sebagian besar putusan di sini, jenis perkara ditetapkan dengan aturan atau oleh mesin dan belum diperiksa manusia.</span></p>
+</details>
+<div id="groups"></div>
+<p class="hint" id="gnote"></p>
+</div></section>
+
+<section class="band" id="context"><div class="wrap">
+<h2><span lang="en">Democracy, ratification and rights talk</span><span lang="id">Demokrasi, ratifikasi dan bahasa hak</span></h2>
+<p class="lede"><span lang="en">One dot per country with at least 4 judgments of the chosen kind. Compare within one kind of case: a constitutional court speaks in rights whatever the regime, so mixing kinds of case would mostly show which courts we hold. Countries are not ranked; the chart shows context.</span><span lang="id">Satu titik untuk setiap negara yang memiliki sedikitnya 4 putusan dari jenis yang dipilih. Bandingkan dalam satu jenis perkara: mahkamah konstitusi berbicara tentang hak apa pun rezimnya, sehingga mencampur jenis perkara terutama hanya menunjukkan pengadilan mana yang kami miliki. Negara tidak diperingkat; grafik ini menunjukkan konteks.</span></p>
+<div class="ctl">
+<label for="sx"><span lang="en">Across</span><span lang="id">Sumbu datar</span></label><select id="sx"></select>
+<label for="sy"><span lang="en">Up</span><span lang="id">Sumbu tegak</span></label><select id="sy"></select>
+<label for="sk"><span lang="en">Kind of case</span><span lang="id">Jenis perkara</span></label><select id="sk"></select>
+</div>
+<svg id="sc" viewBox="0 0 760 380" role="img" aria-labelledby="sc-t"><title id="sc-t">Scatter chart of countries</title></svg>
+<p class="hint" id="snote"></p>
+<p class="small"><span lang="en">Democracy: V-Dem liberal democracy index 2025 (0 = least, 1 = most). Ratification: how many of five migrant-worker treaties the state is bound by now (UN Migrant Workers Convention; ILO Conventions 97, 143, 189 and 190), from IMR's ratification data. Taiwan and Macao cannot join UN or ILO treaties, so they are shown as open circles; Taiwan made the two UN Covenants domestic law by its own act in 2009.</span><span lang="id">Demokrasi: indeks demokrasi liberal V-Dem 2025 (0 = paling rendah, 1 = paling tinggi). Ratifikasi: berapa dari lima perjanjian tentang pekerja migran yang kini mengikat negara itu (Konvensi PBB tentang Pekerja Migran; Konvensi ILO 97, 143, 189 dan 190), dari data ratifikasi IMR. Taiwan dan Makau tidak dapat menjadi pihak perjanjian PBB atau ILO, sehingga ditampilkan sebagai lingkaran kosong; Taiwan menjadikan dua Kovenan PBB sebagai hukum nasional melalui undang-undangnya sendiri pada 2009.</span></p>
+</div></section>
+
+<section class="band alt" id="source"><div class="wrap">
+<h2><span lang="en">Where do the rights come from?</span><span lang="id">Dari mana asal hak itu?</span></h2>
+<p class="lede"><span lang="en">If rights come from international law, judgments that speak of rights should also cite it. They often do, but a large share of rights talk is domestic: rights the court finds in its own constitution, in its own words.</span><span lang="id">Jika hak berasal dari hukum internasional, putusan yang berbicara tentang hak seharusnya juga mengutipnya. Hal itu memang sering terjadi, tetapi sebagian besar bahasa hak bersifat nasional: hak yang ditemukan pengadilan dalam konstitusinya sendiri, dengan kata-katanya sendiri.</span></p>
+<div class="quad" id="quad"></div>
+<h3 style="margin-top:28px"><span lang="en">Which kind of rights talk comes with international law?</span><span lang="id">Jenis bahasa hak mana yang disertai hukum internasional?</span></h3>
+<p class="lede"><span lang="en">For each kind of rights talk, the share of judgments that refer to international law, and the share that name a specific treaty or body. If rights have an international origin, it should show most clearly where courts speak of human rights.</span><span lang="id">Untuk setiap jenis bahasa hak, persentase putusan yang merujuk hukum internasional, dan persentase yang menyebut perjanjian atau badan tertentu. Jika hak berasal dari hukum internasional, hal itu seharusnya paling jelas terlihat ketika pengadilan berbicara tentang hak asasi manusia.</span></p>
+<div class="ctl"><label for="ik"><span lang="en">Kind of case</span><span lang="id">Jenis perkara</span></label><select id="ik"></select></div>
+<div id="inv"></div>
+<h3 style="margin-top:28px"><span lang="en">Naming a treaty is not the same as using it</span><span lang="id">Menyebut perjanjian tidak sama dengan memakainya</span></h3>
+<p class="lede"><span lang="en">We checked where the words appear: in the court's own reasoning, or only where it reports the parties' arguments or lists the applicable law. In the Turkish Constitutional Court, rights words sit in the court's own assessment in 68 of 72 judgments, but a named treaty does so in only 28 of 59; in the rest the treaty appears only in the list of applicable law. In Taiwan, rights words appear in the court's own reasoning in 14 of 27 judgments; in the other 13 they appear only where the court restates what the parties argued. (This check used word lists v1.1.)</span><span lang="id">Kami memeriksa di mana kata-kata itu muncul: dalam pertimbangan pengadilan sendiri, atau hanya di bagian yang memuat dalil para pihak atau daftar hukum yang berlaku. Di Mahkamah Konstitusi Turki, kata-kata tentang hak berada dalam penilaian pengadilan sendiri pada 68 dari 72 putusan, tetapi perjanjian yang disebut namanya hanya pada 28 dari 59; sisanya muncul hanya dalam daftar hukum yang berlaku. Di Taiwan, kata-kata tentang hak muncul dalam pertimbangan pengadilan sendiri pada 14 dari 27 putusan; pada 13 lainnya hanya muncul ketika pengadilan mengulang dalil para pihak. (Pemeriksaan ini memakai daftar kata v1.1.)</span></p>
+</div></section>
+
+<section class="band" id="countries"><div class="wrap">
+<h2><span lang="en">Countries</span><span lang="id">Negara</span></h2>
+<p class="lede"><span lang="en">Countries with at least 5 national-court judgments, in alphabetical order. The kinds of case differ a lot between countries, so compare countries only within the same kind of case (above).</span><span lang="id">Negara dengan sedikitnya 5 putusan pengadilan nasional, menurut abjad. Jenis perkara sangat berbeda antarnegara, jadi bandingkan negara hanya dalam jenis perkara yang sama (di atas).</span></p>
+<table class="stack"><thead><tr><th lang="en">Country</th><th lang="id">Negara</th><th lang="en">Judgments</th><th lang="id">Putusan</th><th lang="en">Mostly</th><th lang="id">Sebagian besar</th><th lang="en">Rights language</th><th lang="id">Bahasa hak</th><th lang="en">International law</th><th lang="id">Hukum internasional</th><th lang="en">Democracy</th><th lang="id">Demokrasi</th><th lang="en">Treaties bound</th><th lang="id">Perjanjian mengikat</th><th lang="en">Religious order</th><th lang="id">Tatanan agama</th></tr></thead><tbody id="ctab"></tbody></table>
+<p class="small"><span lang="en">Religious order, coded by IMR from each constitution: <b>confessional</b> = the constitution names a state religion or makes religious law a source of law, or the state has an established church; <b>religion-based order</b> = no state religion, but the state order rests on religion (Lebanon's seats shared among religious communities, Indonesia's Pancasila, Sri Lanka's foremost place for Buddhism, Zambia as a Christian nation); <b>no express confession</b> = neither: the constitution does not expressly declare a religion. We avoid the word "secular", because every state order rests on some assumptions about religion; this category says only that none is declared. This describes the state and its legal system, never the faith of migrants or judges. To be checked against the Religion and State dataset.</span><span lang="id">Tatanan agama, dikode IMR dari konstitusi masing-masing: <b>konfesional</b> = konstitusi menyebut agama negara atau menjadikan hukum agama sumber hukum, atau negara memiliki gereja resmi; <b>tatanan berbasis agama</b> = tidak ada agama negara, tetapi tatanan negara bertumpu pada agama (pembagian kursi menurut komunitas agama di Lebanon, Pancasila di Indonesia, kedudukan utama agama Buddha di Sri Lanka, Zambia sebagai negara Kristen); <b>tanpa pengakuan agama yang tegas</b> = bukan keduanya: konstitusi tidak secara tegas menyatakan suatu agama. Kami menghindari kata "sekuler", karena setiap tatanan negara bertumpu pada anggapan tertentu tentang agama; kategori ini hanya menyatakan bahwa tidak ada agama yang dinyatakan. Ini menggambarkan negara dan sistem hukumnya, bukan keyakinan pekerja migran atau hakim. Akan diperiksa dengan data Religion and State.</span></p>
+</div></section>
+
+<section class="band" id="glossary"><div class="wrap">
+<h2><span lang="en">Glossary</span><span lang="id">Glosarium</span></h2>
+<dl style="max-width:80ch"><dt><span lang="en">Judgment</span><span lang="id">Putusan</span></dt><dd><span lang="en">A court's written decision in one case, with its reasons.</span><span lang="id">Keputusan tertulis pengadilan dalam satu perkara, beserta pertimbangannya.</span></dd><dt><span lang="en">Operative part</span><span lang="id">Amar putusan</span></dt><dd><span lang="en">The part of a judgment that says what the court orders, for example "the appeal is dismissed". We remove it before counting, so the result cannot affect the count.</span><span lang="id">Bagian putusan yang menyatakan apa yang diperintahkan pengadilan, misalnya "banding ditolak". Kami menghapusnya sebelum menghitung, agar hasil perkara tidak memengaruhi hitungan.</span></dd><dt><span lang="en">Text feature</span><span lang="id">Fitur teks</span></dt><dd><span lang="en">A number a computer makes by reading a judgment, such as how many times rights words appear. It is not a code chosen by a person.</span><span lang="id">Angka yang dibuat komputer dengan membaca putusan, misalnya berapa kali kata tentang hak muncul. Ini bukan kode yang dipilih manusia.</span></dd><dt><span lang="en">Word list</span><span lang="id">Daftar kata</span></dt><dd><span lang="en">The fixed words and phrases the computer looks for, in each language. Each version is dated and kept.</span><span lang="id">Kata dan frasa tetap yang dicari komputer, dalam setiap bahasa. Setiap versi diberi tanggal dan disimpan.</span></dd><dt><span lang="en">Human rights</span><span lang="id">Hak asasi manusia</span></dt><dd><span lang="en">Rights every person has because they are human, named with those words, for example "human rights" or 人權.</span><span lang="id">Hak yang dimiliki setiap orang karena ia manusia, disebut dengan kata itu, misalnya "hak asasi manusia" atau 人權.</span></dd><dt><span lang="en">Constitutional rights</span><span lang="id">Hak konstitusional</span></dt><dd><span lang="en">Rights a state's constitution protects, also called fundamental or basic rights, for example the right to family life in a constitution.</span><span lang="id">Hak yang dilindungi konstitusi suatu negara, disebut juga hak dasar atau hak fundamental, misalnya hak atas kehidupan keluarga dalam konstitusi.</span></dd><dt><span lang="en">Ordinary rights</span><span lang="id">Hak biasa</span></dt><dd><span lang="en">Entitlements under an ordinary law or contract, such as the right to unpaid wages or to notice before dismissal.</span><span lang="id">Hak menurut undang-undang biasa atau kontrak, seperti hak atas upah yang belum dibayar atau atas pemberitahuan sebelum pemutusan hubungan kerja.</span></dd><dt><span lang="en">International law</span><span lang="id">Hukum internasional</span></dt><dd><span lang="en">Rules made between states: treaties, the work of UN and ILO bodies, regional human rights systems, and customary international law.</span><span lang="id">Aturan yang dibuat antarnegara: perjanjian internasional, kerja badan PBB dan ILO, sistem hak asasi kawasan, dan hukum kebiasaan internasional.</span></dd><dt><span lang="en">Named treaty or body</span><span lang="id">Perjanjian atau badan yang disebut</span></dt><dd><span lang="en">The judgment names a specific instrument or institution, such as the UN Refugee Convention or the European Court of Human Rights, not only "international law" in general.</span><span lang="id">Putusan menyebut instrumen atau lembaga tertentu, seperti Konvensi Pengungsi PBB atau Pengadilan Hak Asasi Manusia Eropa, bukan hanya "hukum internasional" secara umum.</span></dd><dt><span lang="en">Ratification, bound</span><span lang="id">Ratifikasi, mengikat</span></dt><dd><span lang="en">A state ratifies a treaty when it formally agrees to it. It is bound once the treaty is in force for that state.</span><span lang="id">Negara meratifikasi perjanjian ketika secara resmi menyetujuinya. Negara itu terikat setelah perjanjian berlaku baginya.</span></dd><dt><span lang="en">Sending and destination court</span><span lang="id">Pengadilan negara asal dan tujuan</span></dt><dd><span lang="en">A sending (origin) court is in the migrant's own country. A destination court is in the country where the migrant works or lives.</span><span lang="id">Pengadilan negara asal berada di negara pekerja migran sendiri. Pengadilan negara tujuan berada di negara tempat pekerja migran bekerja atau tinggal.</span></dd><dt><span lang="en">V-Dem democracy index</span><span lang="id">Indeks demokrasi V-Dem</span></dt><dd><span lang="en">A score from 0 to 1 made by the Varieties of Democracy project, measuring elections, freedoms and limits on government. We use its liberal democracy index for 2025.</span><span lang="id">Skor dari 0 sampai 1 yang dibuat proyek Varieties of Democracy, mengukur pemilu, kebebasan dan pembatasan terhadap pemerintah. Kami memakai indeks demokrasi liberalnya untuk 2025.</span></dd><dt><span lang="en">Confessional, religion-based order, no express confession</span><span lang="id">Konfesional, tatanan berbasis agama, tanpa pengakuan agama yang tegas</span></dt><dd><span lang="en">Three groups describing what a state's constitution says about religion. See the note under the country table.</span><span lang="id">Tiga kelompok yang menggambarkan apa yang dikatakan konstitusi suatu negara tentang agama. Lihat catatan di bawah tabel negara.</span></dd><dt><span lang="en">Random sample</span><span lang="id">Sampel acak</span></dt><dd><span lang="en">Cases picked by chance, so that each had a known chance of being picked. Only a random sample lets a figure speak for a larger group.</span><span lang="id">Perkara yang dipilih secara kebetulan, sehingga masing-masing punya peluang terpilih yang diketahui. Hanya sampel acak yang memungkinkan angka mewakili kelompok yang lebih besar.</span></dd><dt><span lang="en">95% range</span><span lang="id">Rentang 95%</span></dt><dd><span lang="en">The range in which the true share very probably lies, given how many judgments there are. A wide range means few judgments.</span><span lang="id">Rentang tempat persentase sebenarnya sangat mungkin berada, mengingat jumlah putusannya. Rentang yang lebar berarti putusannya sedikit.</span></dd></dl>
+<p class="small"><span lang="en">The kinds of case (constitutional, administrative, private, criminal) are explained under "Compare groups".</span><span lang="id">Jenis-jenis perkara (konstitusional, administratif, perdata, pidana) dijelaskan di bagian "Bandingkan kelompok".</span></p>
+</div></section>
+
+<section class="band alt" id="method"><div class="wrap">
+<h2><span lang="en">How we counted, and the limits</span><span lang="id">Cara kami menghitung, dan batasannya</span></h2>
+<div class="note" id="caution"><h3 style="margin-top:0"><span lang="en">A note of caution before you use these figures</span><span lang="id">Catatan kehati-hatian sebelum memakai angka ini</span></h3>
+<ul>
+<li><span lang="en"><b>Not a picture of all courts.</b> The judgments are not a random sample of migration cases. A figure here describes these judgments only.</span><span lang="id"><b>Bukan gambaran semua pengadilan.</b> Putusan ini bukan sampel acak perkara migrasi. Angka di sini hanya menggambarkan putusan-putusan ini.</span></li>
+<li><span lang="en"><b>Words, not reasoning.</b> A count shows that rights words appear, not that the court relied on them, and not whether the migrant won. A court can protect a worker without the word "rights", and use the word while ruling against them.</span><span lang="id"><b>Kata, bukan pertimbangan.</b> Hitungan menunjukkan bahwa kata tentang hak muncul, bukan bahwa pengadilan bersandar padanya, dan bukan apakah pekerja migran menang. Pengadilan dapat melindungi pekerja tanpa kata "hak", dan memakai kata itu sambil memutus melawan mereka.</span></li>
+<li><span lang="en"><b>Machine counts, not checked by a person.</b> Word lists in 11 languages miss some phrasings and catch some wrong ones. We corrected the lists twice already and will again.</span><span lang="id"><b>Hitungan mesin, belum diperiksa manusia.</b> Daftar kata dalam 11 bahasa melewatkan sebagian ungkapan dan menangkap sebagian yang keliru. Kami sudah dua kali memperbaiki daftar itu dan akan memperbaikinya lagi.</span></li>
+<li><span lang="en"><b>Patterns, not causes.</b> Links with democracy, ratification or religious order rest on fewer than ten countries per kind of case. They show where to look, not what causes what.</span><span lang="id"><b>Pola, bukan sebab.</b> Hubungan dengan demokrasi, ratifikasi atau tatanan agama bertumpu pada kurang dari sepuluh negara per jenis perkara. Hubungan itu menunjukkan ke mana harus melihat, bukan apa yang menyebabkan apa.</span></li>
+<li><span lang="en"><b>Not a ranking.</b> Countries differ in which courts publish and which kinds of case reach us. Please do not rank countries or courts by these figures.</span><span lang="id"><b>Bukan peringkat.</b> Negara berbeda dalam pengadilan mana yang menerbitkan putusan dan jenis perkara mana yang sampai kepada kami. Mohon jangan memeringkat negara atau pengadilan berdasarkan angka ini.</span></li>
+<li><span lang="en"><b>Preliminary.</b> Figures will change as we add judgments. Quote them with the date and the number of judgments.</span><span lang="id"><b>Awal.</b> Angka akan berubah seiring bertambahnya putusan. Kutiplah dengan tanggal dan jumlah putusannya.</span></li>
+</ul></div>
+<div class="note"><h3 style="margin-top:0"><span lang="en">Why 554 judgments, and not all 12,800?</span><span lang="id">Mengapa 554 putusan, bukan semua 12.800?</span></h3>
+<p><span lang="en">To count words, a computer needs the whole judgment. For most of IMR's 12,800 decisions we hold only the listing (court, date, case number, topic) and a link to the court's own website. Many court websites block automatic downloads, so fetching full texts takes time and sometimes a person's browser. The 554 are every judgment whose full text IMR had already fetched, for three earlier checks in December 2026:</span><span lang="id">Untuk menghitung kata, komputer memerlukan putusan secara utuh. Untuk sebagian besar dari 12.800 putusan IMR, kami hanya memiliki data daftar (pengadilan, tanggal, nomor perkara, topik) dan tautan ke situs pengadilan. Banyak situs pengadilan menolak unduhan otomatis, sehingga mengambil teks lengkap memerlukan waktu dan kadang peramban seseorang. Ke-554 putusan ini adalah semua putusan yang teks lengkapnya sudah diambil IMR untuk tiga pemeriksaan sebelumnya pada Desember 2026:</span></p>
+<ul>
+<li><span lang="en"><b>89</b> drawn at random from decisions whose official judgment opened online (a first test of machine reading);</span><span lang="id"><b>89</b> diambil secara acak dari putusan yang teks resminya dapat dibuka daring (uji pertama pembacaan mesin);</span></li>
+<li><span lang="en"><b>288</b> decisions that already carry coded results, read again to check those codes;</span><span lang="id"><b>288</b> putusan yang sudah memiliki hasil berkode, dibaca ulang untuk memeriksa kode tersebut;</span></li>
+<li><span lang="en"><b>185</b> drawn at random from Taiwan, Philippine and Hong Kong cases on wages, labour standards and detention, to see how often written protections are applied (180 of them from Taiwan).</span><span lang="id"><b>185</b> diambil secara acak dari perkara Taiwan, Filipina dan Hong Kong tentang upah, standar kerja dan penahanan, untuk melihat seberapa sering perlindungan tertulis diterapkan (180 di antaranya dari Taiwan).</span></li>
+</ul>
+<p><span lang="en">That makes 562. We left out 8 that turned out to be news reports, not judgments, which leaves 554: 532 from national courts and 22 from regional or international bodies. Because the sets were built for other purposes, they lean towards a few countries and towards courts whose websites open. The next step is a random sample of about 40 judgments per region, so that every region is represented.</span><span lang="id">Jumlahnya 562. Kami mengeluarkan 8 yang ternyata berita, bukan putusan, sehingga tersisa 554: 532 dari pengadilan nasional dan 22 dari badan kawasan atau internasional. Karena kumpulan ini dibuat untuk tujuan lain, isinya condong ke beberapa negara dan ke pengadilan yang situsnya dapat dibuka. Langkah berikutnya adalah sampel acak sekitar 40 putusan per kawasan, agar setiap kawasan terwakili.</span></p></div>
+<div class="two">
+<div>
+<h3><span lang="en">What was counted</span><span lang="id">Apa yang dihitung</span></h3>
+<ul>
+<li><span lang="en"><b>Rights language</b>: the judgment names human rights, or fundamental, constitutional or basic rights (for example 人權, 基本權, حقوق الإنسان, temel hak, hak asasi).</span><span lang="id"><b>Bahasa hak</b>: putusan menyebut hak asasi manusia, atau hak dasar, hak konstitusional atau hak fundamental (misalnya 人權, 基本權, حقوق الإنسان, temel hak, hak asasi).</span></li>
+<li><span lang="en"><b>Human rights</b> and <b>constitutional rights</b> are shown apart. A judgment that names human rights counts as human rights. One that names only constitutional, fundamental or basic rights counts as constitutional rights.</span><span lang="id"><b>Hak asasi manusia</b> dan <b>hak konstitusional</b> ditampilkan terpisah. Putusan yang menyebut hak asasi manusia dihitung sebagai hak asasi manusia. Putusan yang hanya menyebut hak konstitusional, hak dasar atau hak fundamental dihitung sebagai hak konstitusional.</span></li><li><span lang="en"><b>Only ordinary rights</b>: the judgment uses a word for "right" only in the everyday legal sense, such as "the worker's right to overtime pay", and never speaks of human or constitutional rights.</span><span lang="id"><b>Hanya hak biasa</b>: putusan memakai kata "hak" hanya dalam arti hukum sehari-hari, seperti "hak pekerja atas upah lembur", dan tidak pernah berbicara tentang hak asasi atau hak konstitusional.</span></li>
+<li><span lang="en"><b>International law</b>: names a UN or ILO instrument or body, a regional human rights convention or court, or speaks of international law or international treaties in general.</span><span lang="id"><b>Hukum internasional</b>: menyebut instrumen atau badan PBB atau ILO, konvensi atau pengadilan hak asasi kawasan, atau berbicara tentang hukum internasional atau perjanjian internasional secara umum.</span></li>
+</ul>
+<h3><span lang="en">How</span><span lang="id">Caranya</span></h3>
+<ul>
+<li><span lang="en">Fixed word lists in 11 languages, written down before any result was seen (version rights-v1.0), with three corrections after reading matched passages (rights-v1.1). In rights-v1.2, names of treaties and bodies that contain "human rights", such as the European Convention on Human Rights, are hidden before human rights are counted, so citing such a treaty does not count as human-rights talk by itself. All versions are kept.</span><span lang="id">Daftar kata tetap dalam 11 bahasa, ditulis sebelum hasil apa pun dilihat (versi rights-v1.0), dengan tiga perbaikan setelah membaca kutipan yang cocok (rights-v1.1). Pada rights-v1.2, nama perjanjian dan badan yang mengandung kata "hak asasi manusia", seperti Konvensi Eropa tentang Hak Asasi Manusia, disembunyikan sebelum hak asasi manusia dihitung, sehingga mengutip perjanjian itu saja tidak dihitung sebagai bahasa hak asasi manusia. Semua versi disimpan.</span></li>
+<li><span lang="en">Words with two meanings are counted narrowly. Arabic حق also means truth, law or claim, so only حقوق and "the right to" count. Spanish derecho and French droit also mean "law", so only the plural or "right to" counts. The Lebanese database prints "Faculty of Law" (كلية الحقوق) on every page; it is removed first.</span><span lang="id">Kata dengan dua arti dihitung secara sempit. Kata Arab حق juga berarti kebenaran, hukum atau tuntutan, jadi hanya حقوق dan "hak atas" yang dihitung. Kata Spanyol derecho dan Prancis droit juga berarti "hukum", jadi hanya bentuk jamak atau "hak atas" yang dihitung. Basis data Lebanon mencetak "Fakultas Hukum" (كلية الحقوق) di setiap halaman; kata itu dihapus lebih dulu.</span></li>
+<li><span lang="en">The operative part (what the court orders) is removed before counting, as IMR's Codebook requires for every text feature (section 3.6).</span><span lang="id">Amar putusan (apa yang diperintahkan pengadilan) dihapus sebelum penghitungan, sebagaimana diwajibkan Buku Kode IMR untuk setiap fitur teks (bagian 3.6).</span></li>
+</ul>
+</div>
+<div>
+<h3><span lang="en">Limits</span><span lang="id">Batasan</span></h3>
+<ul>
+<li><span lang="en"><b>Which judgments.</b> Only judgments whose full text IMR already fetched for earlier checks: 532 national, 22 regional or international. Most of IMR's 12,800 decisions are known only from listings. Taiwan, Türkiye, Lebanon, the Philippines and Egypt make up most of the 532. Gulf, African and Latin American courts are barely present. The only random part is 180 Taiwan judgments on wages, labour standards and detention.</span><span lang="id"><b>Putusan yang mana.</b> Hanya putusan yang teks lengkapnya sudah diambil IMR untuk pemeriksaan sebelumnya: 532 nasional, 22 kawasan atau internasional. Sebagian besar dari 12.800 putusan IMR hanya dikenal dari daftar. Taiwan, Turki, Lebanon, Filipina dan Mesir mencakup sebagian besar dari 532 putusan itu. Pengadilan Teluk, Afrika dan Amerika Latin hampir tidak ada. Satu-satunya bagian acak adalah 180 putusan Taiwan tentang upah, standar kerja dan penahanan.</span></li>
+<li><span lang="en"><b>Who is speaking.</b> A word count does not show whether the court or a party used the words. The check above covers only Türkiye and Taiwan.</span><span lang="id"><b>Siapa yang berbicara.</b> Hitungan kata tidak menunjukkan apakah kata itu dipakai pengadilan atau salah satu pihak. Pemeriksaan di atas hanya mencakup Turki dan Taiwan.</span></li>
+<li><span lang="en"><b>Countries.</b> With fewer than ten countries per kind of case, the democracy, ratification and religion charts suggest questions; they do not answer them.</span><span lang="id"><b>Negara.</b> Dengan kurang dari sepuluh negara per jenis perkara, grafik demokrasi, ratifikasi dan agama memunculkan pertanyaan; grafik itu belum menjawabnya.</span></li>
+<li><span lang="en"><b>Not a code.</b> These counts never change IMR's coded data, and they are not a second coder.</span><span lang="id"><b>Bukan kode.</b> Hitungan ini tidak pernah mengubah data berkode IMR, dan bukan pengode kedua.</span></li>
+</ul>
+<h3><span lang="en">Download</span><span lang="id">Unduh</span></h3>
+<ul class="srcs">
+<li><a href="https://github.com/pranotoiskandar-collab/compmigrationlaw/blob/main/data/text-features/rights-v1.2.csv"><span lang="en">Counts for every judgment (CSV)</span><span lang="id">Hitungan untuk setiap putusan (CSV)</span></a></li>
+<li><a href="https://github.com/pranotoiskandar-collab/compmigrationlaw/blob/main/data/text-features/country-context-rights.csv"><span lang="en">Country context: democracy, treaties, religious order (CSV)</span><span lang="id">Konteks negara: demokrasi, perjanjian, tatanan agama (CSV)</span></a></li>
+<li><a href="https://github.com/pranotoiskandar-collab/compmigrationlaw/blob/main/tools/rights_dashboard/lexicon_rights_v1_2.py"><span lang="en">The word lists</span><span lang="id">Daftar kata</span></a></li>
+<li><a href="https://theimr.org/codebook/"><span lang="en">IMR Codebook, section 3.6</span><span lang="id">Buku Kode IMR, bagian 3.6</span></a></li>
+</ul>
+</div>
+</div>
+<footer><p><a href="https://dashboard.theimr.org/"><span lang="en">All IMR dashboards</span><span lang="id">Semua dasbor IMR</span></a></p><p><span lang="en">Institute for Migrant Rights (IMR). Counts made 31 December 2026. This page gives information, not legal advice.</span><span lang="id">Institute for Migrant Rights (IMR). Hitungan dibuat 31 Desember 2026. Halaman ini berisi informasi, bukan nasihat hukum.</span> <a href="https://theimr.org/">theimr.org</a></p></footer>
+</div></section>
+<script>/*DATA*/
+{
+let L='en';
+const T=(e,i)=>L==='id'?i:e;
+const nat=R.filter(r=>r.t==='national');
+const P=(k,n)=>n?Math.round(100*k/n)+'%':'–';
+function wil(k,n){if(!n)return[0,0];const z=1.96,p=k/n,d=1+z*z/n,c=(p+z*z/(2*n))/d,h=z*Math.sqrt(p*(1-p)/n+z*z/(4*n*n))/d;return[Math.max(0,Math.round(100*(c-h))),Math.min(100,Math.round(100*(c+h)))]}
+const KIND={all:['All kinds of case','Semua jenis perkara'],constitutional:['Constitutional','Konstitusional'],administrative:['Administrative (against the state)','Administratif (melawan negara)'],private:['Private (wages, contracts)','Perdata (upah, kontrak)'],criminal:['Criminal','Pidana']};
+const REL={confessional:['Confessional','Konfesional'],'religion-based order':['Religion-based order','Tatanan berbasis agama'],'no express confession':['No express confession','Tanpa pengakuan agama yang tegas']};
+const per=y=>y<2010?['Before 2010','Sebelum 2010']:y<2018?['2010 to 2017','2010 sampai 2017']:['2018 on','2018 dan sesudahnya'];
+const SPLIT={
+ b:{l:['Kind of case','Jenis perkara'],f:r=>KIND[r.b]||[r.b,r.b],k:1},
+ f:{l:['Sending or destination court','Pengadilan negara asal atau tujuan'],f:r=>r.f==='origin'?['Court of the migrant\'s own country','Pengadilan negara asal pekerja']:r.f==='destination'?['Court of the country of work or residence','Pengadilan negara tempat bekerja atau tinggal']:['Citizenship case','Perkara kewarganegaraan']},
+ g:{l:['Religious order of the state','Tatanan agama negara'],f:r=>REL[(CX[r.c]||{}).g]||['Not coded','Belum dikode']},
+ l:{l:['Level of court','Tingkat pengadilan'],f:r=>({apex:['Highest or constitutional court','Pengadilan tertinggi atau konstitusi'],appeal:['Appeal court','Pengadilan banding'],first:['First-instance court or tribunal','Pengadilan tingkat pertama']})[r.l]||[r.l,r.l]},
+ p:{l:['Period','Periode'],f:r=>per(r.y)},
+ t:{l:['National, regional or international body','Badan nasional, kawasan atau internasional'],f:r=>({national:['National court','Pengadilan nasional'],regional:['Regional body','Badan kawasan'],international:['International body','Badan internasional']})[r.t],all:1}
+};
+function opts(sel,obj,lab){sel.innerHTML='';for(const[k,v]of Object.entries(obj)){const o=document.createElement('option');o.value=k;o.textContent=T(...lab(v));sel.appendChild(o)}}
+const $=id=>document.getElementById(id);
+function bar(lbl,k,n,cls){const w=n?100*k/n:0,[lo,hi]=wil(k,n);return `<div class="br"><span>${lbl}</span><span class="trk"><i class="${cls}" style="width:${w}%"></i></span><span class="vv">${P(k,n)} <span class="small">(${lo}–${hi})</span></span></div>`}
+function groups(){
+ const sp=$('split').value,kd=$('kind').value,S=SPLIT[sp];
+ $('kind').disabled=(sp==='b');
+ let rs=S.all?R:nat; if(sp!=='b'&&kd!=='all')rs=rs.filter(r=>r.b===kd);
+ const g=new Map();for(const r of rs){const k=S.f(r),key=k[0];if(!g.has(key))g.set(key,{lab:k,v:[]});g.get(key).v.push(r)}
+ let h='';for(const {lab,v} of [...g.values()].sort((a,b)=>b.v.length-a.v.length)){const n=v.length,cs=new Set(v.map(r=>r.c)).size;
+  h+=`<div class="grp"><h4>${T(...lab)} <small>${n} ${T('judgments','putusan')}, ${cs} ${T(cs===1?'country':'countries','negara')}</small></h4>`+
+  bar(T('Human rights','Hak asasi manusia'),v.filter(r=>r.h).length,n,'k0')+bar(T('Constitutional rights','Hak konstitusional'),v.filter(r=>r.k).length,n,'k3')+bar(T('Only ordinary rights','Hanya hak biasa'),v.filter(r=>r.o).length,n,'k1')+bar(T('International law','Hukum internasional'),v.filter(r=>r.i).length,n,'k2')+'</div>'}
+ $('groups').innerHTML=h||`<p>${T('No judgments in this group yet.','Belum ada putusan dalam kelompok ini.')}</p>`;
+ $('gnote').textContent=sp==='g'?T('Religious order describes the state and its legal system, never the faith of migrants or judges.','Tatanan agama menggambarkan negara dan sistem hukumnya, bukan keyakinan pekerja migran atau hakim.'):sp==='f'?T('Uses each judgment\'s own court, not a label for the whole country: the Philippines, for example, is both a sending and a destination country.','Memakai pengadilan masing-masing putusan, bukan label untuk seluruh negara: Filipina, misalnya, adalah negara asal sekaligus negara tujuan.'):'';
+}
+const XA={v:{l:['Democracy (V-Dem, 0 to 1)','Demokrasi (V-Dem, 0 sampai 1)'],g:c=>CX[c]&&CX[c].v!==''?+CX[c].v:null,max:1,tk:[0,.25,.5,.75,1]},r:{l:['Migrant-worker treaties bound (0 to 5)','Perjanjian pekerja migran yang mengikat (0 sampai 5)'],g:c=>CX[c]?CX[c].r:null,max:5,tk:[0,1,2,3,4,5]}};
+const YA={s:['Human or constitutional rights','Hak asasi atau hak konstitusional'],h:['Human rights','Hak asasi manusia'],o:['Only ordinary rights','Hanya hak biasa'],i:['Refers to international law','Merujuk hukum internasional']};
+function scatter(){
+ const xa=XA[$('sx').value],yk=$('sy').value,kd=$('sk').value,svg=$('sc');
+ const by=new Map();for(const r of nat){if(kd!=='all'&&r.b!==kd)continue;if(!by.has(r.c))by.set(r.c,[]);by.get(r.c).push(r)}
+ const W=760,H=380,l=56,b=50,t=16,rt=20,X=x=>l+(W-l-rt)*x/xa.max,Y=y=>H-b-(H-b-t)*y/100;
+ let s=`<title id="sc-t">${T('Scatter chart of countries','Grafik sebaran negara')}</title>`;
+ for(const y of[0,25,50,75,100])s+=`<line class="ax" x1="${l}" x2="${W-rt}" y1="${Y(y)}" y2="${Y(y)}"/><text x="${l-8}" y="${Y(y)+4}" text-anchor="end">${y}%</text>`;
+ for(const x of xa.tk)s+=`<text x="${X(x)}" y="${H-b+18}" text-anchor="middle">${x}</text>`;
+ s+=`<text x="${(W+l)/2}" y="${H-8}" text-anchor="middle">${T(...xa.l)}</text><text transform="translate(14 ${(H-b)/2}) rotate(-90)" text-anchor="middle">${T(...YA[yk])}</text>`;
+ let pts=0,miss=[];
+ for(const[c,v]of[...by.entries()].sort()){if(v.length<4)continue;const x=xa.g(c);if(x===null){miss.push(c);continue}
+  const y=100*v.filter(r=>r[yk]).length/v.length,rr=Math.min(22,4+Math.sqrt(v.length)*1.6),hol=($('sx').value==='r'&&CX[c]&&CX[c].u==='no');
+  s+=`<circle cx="${X(x)}" cy="${Y(y)}" r="${rr}" class="${hol?'hol':''}"><title>${nm(c)}: ${Math.round(y)}% ${T('of','dari')} ${v.length}</title></circle><text class="lb" x="${X(x)+rr+3}" y="${Y(y)+4}">${c}</text>`;pts++}
+ svg.innerHTML=s;
+ $('snote').textContent=(pts<10?T(`${pts} countries: too few to test a link. Read it as context, not as a result.`,`${pts} negara: terlalu sedikit untuk menguji hubungan. Baca sebagai konteks, bukan hasil.`):'')+(miss.length?T(` No democracy score yet for: ${miss.join(', ')}.`,` Belum ada skor demokrasi untuk: ${miss.join(', ')}.`):'')+T(' Dot size shows the number of judgments.',' Besar titik menunjukkan jumlah putusan.');
+}
+const nm=c=>CN[c]?(L==='id'?CN[c][1]:CN[c][0]):c;
+function inv(){const kd=$('ik').value;const v0=nat.filter(r=>kd==='all'||r.b===kd);
+ const G=[['h',['Human rights','Hak asasi manusia']],['k',['Constitutional rights only','Hanya hak konstitusional']],['o',['Only ordinary rights','Hanya hak biasa']],['z',['No rights words','Tanpa kata hak']]];
+ let h='';for(const[k,lab]of G){const v=v0.filter(r=>k==='z'?!(r.h||r.k||r.o):r[k]),n=v.length;if(!n)continue;
+  h+=`<div class="grp"><h4>${T(...lab)} <small>${n} ${T('judgments','putusan')}, ${new Set(v.map(r=>r.c)).size} ${T('countries','negara')}</small></h4>`+bar(T('Refers to international law','Merujuk hukum internasional'),v.filter(r=>r.i).length,n,'k2')+bar(T('Names a treaty or body','Menyebut perjanjian atau badan'),v.filter(r=>r.n).length,n,'k1')+'</div>'}
+ $('inv').innerHTML=h;}
+function quad(){const q={tt:0,tf:0,ft:0,ff:0};for(const r of nat)q[(r.s?'t':'f')+(r.i?'t':'f')]++;
+ const it=(n,e,i)=>`<div><b>${n}</b>${T(e,i)}</div>`;
+ $('quad').innerHTML=it(q.tt,'speak of rights and cite international law','berbicara tentang hak dan mengutip hukum internasional')+it(q.tf,'speak of rights without citing international law: domestic rights','berbicara tentang hak tanpa mengutip hukum internasional: hak nasional')+it(q.ft,'cite international law without rights language','mengutip hukum internasional tanpa bahasa hak')+it(q.ff,'neither: the court applies statute only','tidak keduanya: pengadilan hanya menerapkan undang-undang');}
+function table(){const by=new Map();for(const r of nat){if(!by.has(r.c))by.set(r.c,[]);by.get(r.c).push(r)}
+ let h='';for(const[c,v]of[...by.entries()].filter(e=>e[1].length>=5).sort((a,b)=>nm(a[0]).localeCompare(nm(b[0])))){const n=v.length,cx=CX[c]||{};
+  const kc={};v.forEach(r=>kc[r.b]=(kc[r.b]||0)+1);const top=Object.entries(kc).sort((a,b)=>b[1]-a[1])[0];
+  h+=`<tr><td data-l="${T('Country','Negara')}">${nm(c)}</td><td data-l="${T('Judgments','Putusan')}">${n}</td><td data-l="${T('Mostly','Sebagian besar')}">${T(...(KIND[top[0]]||[top[0],top[0]]))} (${top[1]})</td><td data-l="${T('Rights language','Bahasa hak')}">${P(v.filter(r=>r.s).length,n)}</td><td data-l="${T('International law','Hukum internasional')}">${P(v.filter(r=>r.i).length,n)}</td><td data-l="${T('Democracy','Demokrasi')}">${cx.v||'–'}</td><td data-l="${T('Treaties bound','Perjanjian mengikat')}">${cx.u==='no'?T('cannot join','tidak dapat menjadi pihak'):cx.r}${cx.rl?' <span class="small">('+cx.rl+')</span>':''}</td><td data-l="${T('Religious order','Tatanan agama')}">${cx.g?T(...REL[cx.g]):'–'}</td></tr>`}
+ $('ctab').innerHTML=h;}
+function figs(){const n=nat.length,s=nat.filter(r=>r.s).length,i=nat.filter(r=>r.i).length,c=nat.filter(r=>r.b==='constitutional'),p=nat.filter(r=>r.b==='private');
+ $('f-n').textContent=n.toLocaleString(L==='id'?'id-ID':'en-US');$('f-s').textContent=P(s,n);$('f-i').textContent=P(i,n);$('f-c').textContent=P(c.filter(r=>r.s).length,c.length);$('f-p').textContent=P(p.filter(r=>r.s).length,p.length);}
+function all(){
+ const sv=$('split').value||'b',kv=$('kind').value||'all',xv=$('sx').value||'v',yv=$('sy').value||'s',skv=$('sk').value||'constitutional',ikv=$('ik').value||'all';
+ opts($('split'),SPLIT,v=>v.l);opts($('kind'),KIND,v=>v);opts($('sx'),XA,v=>v.l);opts($('sy'),YA,v=>v);opts($('sk'),KIND,v=>v);opts($('ik'),KIND,v=>v);
+ $('split').value=sv;$('kind').value=kv;$('sx').value=xv;$('sy').value=yv;$('sk').value=skv;$('ik').value=ikv;
+ figs();groups();scatter();quad();inv();table();}
+const set=l=>{L=l;document.documentElement.dataset.l=l;document.documentElement.lang=l;
+ $('l-en').setAttribute('aria-pressed',l==='en');$('l-id').setAttribute('aria-pressed',l==='id');try{localStorage.setItem('imr-lang',l)}catch(e){};all()};
+['split','kind'].forEach(i=>$(i).onchange=groups);['sx','sy','sk'].forEach(i=>$(i).onchange=scatter);$('ik').onchange=inv;
+$('l-en').onclick=()=>set('en');$('l-id').onclick=()=>set('id');
+try{const q=new URLSearchParams(location.search).get('lang');L=(q==='id'||q==='en')?q:(localStorage.getItem('imr-lang')||'en')}catch(e){}
+set(L);
+}</script>
+</body>
+</html>
