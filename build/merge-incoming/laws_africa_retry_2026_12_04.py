@@ -21,8 +21,9 @@ norm = lambda s: re.sub(r"[^a-z0-9]", "", s.lower())
 slug = lambda s: re.sub(r"-+", "-", re.sub(r"[^a-z0-9]+", "-", s.lower())).strip("-")
 have = {r["url"] for r in NL} | {(r["s"], norm(r["title"])) for r in NL}
 TYPE = {"law": "statute", "regulation": "regulation", "order": "regulation", "notice": "regulation",
-        "bilateral labour agreement": "agreement", "policy": "policy", "bill": "draft"}
-MIDEAST = {"TR", "MA", "TN", "DZ", "LY", "EG"}
+        "bilateral labour agreement": "agreement", "agreement": "agreement", "guidance": "guidance",
+        "policy": "policy", "bill": "draft"}
+MIDEAST = {"TR", "MA", "TN", "DZ", "LY", "EG", "SY", "YE", "IQ", "JO", "PS", "LB"}
 
 
 def link_kind(tier):
