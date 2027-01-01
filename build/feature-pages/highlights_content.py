@@ -6,6 +6,91 @@ labelled as such. After adding an entry run:  python3 build/feature-pages/highli
 
 HIGHLIGHTS = [
     {
+        "month": "2027-01",
+        "id": "c-l-ph-gr-230211-2021",
+        "title_en": "Sent home sick is still dismissed",
+        "title_id": "Dipulangkan karena sakit tetap merupakan pemecatan",
+        "court_en": "Supreme Court of the Philippines (First Division), Jerzon Manpower and Trading v. Nato, G.R. No. 230211, 6 October 2021",
+        "court_id": "Mahkamah Agung Filipina (Divisi Pertama), Jerzon Manpower and Trading v. Nato, G.R. No. 230211, 6 Oktober 2021",
+        "basis": "P",
+        "body_en": [
+            ("What the Court decided",
+             "A Filipino machine operator was deployed to a factory in Taiwan in 2008 by a Philippine recruitment agency. "
+             "About a year later he fell seriously ill. His supervisor told him to keep working; in hospital he was found to "
+             "have end-stage kidney disease and had ten days of dialysis. His broker then took him from the hospital to a "
+             "hotel and, two days later, to the airport, and he was flown home. No one from the agency met him, and when he "
+             "asked its office for help he was turned away. He died in 2013, while his claim was still pending, and his "
+             "widow continued it. The Supreme Court held that he had been dismissed, not that he had asked to go home. "
+             "Dismissal for illness is lawful only with a certificate from a competent public authority that the disease "
+             "cannot be cured within six months, and after two written notices; neither was given. The Court awarded his "
+             "pay for the whole unexpired contract (NT$102,528), not only three months, following its earlier rulings in "
+             "Serrano and Sameer. It raised moral and exemplary damages to P200,000 each, saying it was increasing the usual "
+             "amounts on purpose, and awarded P500,000 in financial assistance because he had been denied the health and "
+             "labour insurance his contract promised. The agency, the Taiwanese employer and the agency's head are liable "
+             "together for the whole sum."),
+            ("Why it matters",
+             "The ruling puts the duty of care on the agency that sends a worker abroad, not only on the employer far away. "
+             "Philippine law makes the recruitment agency jointly liable with the foreign employer for every money claim, "
+             "and the Court read that as a duty to come to the aid of a worker in distress. In our reading, that is what "
+             "makes the case matter beyond one family: it shows a court at home reaching a foreign employer through the "
+             "agency it used. Taiwan is the same destination for many Indonesians. Our corridor data count 314,751 "
+             "Indonesian workers there with valid permits in September 2026, and our database holds an earlier Supreme "
+             "Court case, Sameer (2014), about a Filipina factory worker in Taiwan who was also sent home early."),
+            ("What to watch",
+             "Two details are practical lessons. The worker's claim for a refund of his placement fee failed because he had "
+             "no receipt, so workers and those who help them should keep proof of every payment. And because neither side "
+             "proved what Taiwan's law says, the Court applied Philippine law instead. It remains to be seen whether lower "
+             "tribunals follow the higher damages the Court set as a reminder to agencies. We will record what follows, "
+             "including whether the award was paid, in the decision's follow-up field."),
+        ],
+        "body_id": [
+            ("Putusan Mahkamah",
+             "Seorang operator mesin asal Filipina ditempatkan di sebuah pabrik di Taiwan pada 2008 oleh sebuah agen "
+             "penempatan di Filipina. Sekitar satu tahun kemudian ia jatuh sakit parah. Atasannya menyuruhnya tetap bekerja; "
+             "di rumah sakit ia didiagnosis menderita penyakit ginjal stadium akhir dan menjalani cuci darah selama sepuluh "
+             "hari. Perantaranya kemudian membawanya dari rumah sakit ke sebuah hotel dan, dua hari kemudian, ke bandara, lalu "
+             "ia diterbangkan pulang. Tidak seorang pun dari agen tersebut menjemputnya, dan ketika ia meminta bantuan di "
+             "kantor agen tersebut, ia diusir. Ia meninggal dunia pada 2013, ketika tuntutannya masih diperiksa, dan istrinya "
+             "melanjutkan tuntutan tersebut. Mahkamah Agung menyatakan bahwa ia telah dipecat, bukan meminta pulang. "
+             "Pemecatan karena sakit hanya sah apabila terdapat surat keterangan dari pejabat publik yang berwenang bahwa "
+             "penyakit tersebut tidak dapat disembuhkan dalam enam bulan, serta setelah dua pemberitahuan tertulis; keduanya "
+             "tidak dipenuhi. Mahkamah memberikan upah untuk seluruh sisa masa kontrak (NT$102.528), bukan hanya tiga bulan, "
+             "sesuai dengan putusan sebelumnya dalam perkara Serrano dan Sameer. Mahkamah menaikkan ganti rugi immateriil dan "
+             "ganti rugi yang bersifat menghukum (exemplary damages) menjadi masing-masing P200.000, dengan menyatakan bahwa "
+             "kenaikan tersebut disengaja, serta memberikan bantuan keuangan P500.000 karena pekerja tersebut tidak memperoleh "
+             "asuransi kesehatan dan asuransi ketenagakerjaan yang dijanjikan dalam kontraknya. Agen, majikan di Taiwan, dan "
+             "pimpinan agen tersebut bertanggung jawab secara tanggung renteng atas seluruh jumlah tersebut."),
+            ("Mengapa penting",
+             "Putusan ini meletakkan kewajiban untuk peduli pada agen yang mengirim pekerja ke luar negeri, bukan hanya pada "
+             "majikan yang jauh. Hukum Filipina menjadikan agen penempatan bertanggung jawab secara tanggung renteng dengan "
+             "majikan asing atas setiap tuntutan uang, dan Mahkamah membaca ketentuan tersebut sebagai kewajiban untuk "
+             "menolong pekerja yang sedang kesulitan. Menurut pembacaan kami, hal tersebut yang menjadikan perkara ini penting "
+             "melampaui satu keluarga: pengadilan di negara asal dapat menjangkau majikan asing melalui agen yang dipakainya. "
+             "Taiwan merupakan negara tujuan yang sama bagi banyak warga Indonesia. Data koridor kami mencatat 314.751 pekerja "
+             "Indonesia dengan izin kerja yang sah di sana pada September 2026, dan basis data kami memuat perkara Mahkamah "
+             "Agung sebelumnya, yakni Sameer (2014), tentang seorang pekerja pabrik asal Filipina di Taiwan yang juga "
+             "dipulangkan sebelum kontraknya berakhir."),
+            ("Yang perlu dicermati",
+             "Dua hal merupakan pelajaran praktis. Tuntutan pengembalian biaya penempatan ditolak karena pekerja tersebut "
+             "tidak memiliki kuitansi, sehingga pekerja dan pendampingnya perlu menyimpan bukti setiap pembayaran. Selain itu, "
+             "karena tidak satu pihak pun membuktikan isi hukum Taiwan, Mahkamah menerapkan hukum Filipina. Masih perlu "
+             "dicermati apakah pengadilan yang lebih rendah akan mengikuti ganti rugi yang lebih tinggi yang ditetapkan "
+             "Mahkamah sebagai peringatan bagi agen. Kami akan mencatat perkembangannya, termasuk apakah putusan tersebut "
+             "telah dibayar, pada kolom tindak lanjut putusan ini."),
+        ],
+        "links": [
+            ("/court-decisions/d/c-l-ph-gr-230211-2021/", "The decision in our database", "Putusan ini dalam basis data kami"),
+            ("/countries/philippines/dismissal-and-repatriation/", "Philippines: more rulings on workers dismissed or sent home", "Filipina: putusan lain tentang pekerja yang dipecat atau dipulangkan"),
+            ("/corridors/indonesia-to-taiwan/", "Indonesian workers in Taiwan: law, decisions and legal assistance", "Pekerja Indonesia di Taiwan: hukum, putusan, dan bantuan hukum"),
+        ],
+        "post_en": "Case of the month: fell ill in Taiwan, was flown home, was turned away by his agency. The Philippine "
+                   "Supreme Court said that was an unlawful dismissal and made the agency pay with the employer. "
+                   "theimr.org/court-decisions/highlights/2027-01/",
+        "post_id": "Putusan bulan ini: sakit di Taiwan, dipulangkan, lalu diusir agennya. Mahkamah Agung Filipina menyatakan "
+                   "itu pemecatan yang tidak sah dan agen wajib membayar bersama majikan. "
+                   "theimr.org/court-decisions/highlights/2027-01/",
+    },
+    {
         "month": "2026-12",
         "id": "my-fice-2022",
         "title_en": "No permit does not mean no wages",
