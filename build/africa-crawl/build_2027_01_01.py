@@ -84,7 +84,35 @@ def laws():
     print("laws", len(rows), "skipped", len(skip))
 
 
+def natlex_laws():
+    """Rounds 14-21: full NATLEX lists (all subjects) for SY, YE, IQ, JO (Middle East) and CM, CI, GA, RW (Africa).
+    Written to a second file, laws-2027-01-01b.csv, because the AfricanLII rows were merged first."""
+    import csv
+    out = a.ROOT / "data/africa/incoming/laws-2027-01-01b.csv"
+    have, have9 = set(), set()
+    for r in csv.DictReader(open(a.ROOT / "data/migration-law/national-laws.csv", encoding="utf-8")):
+        have.add(r["url"]); have9.add((r["s"], a.norm9(r["title"])))
+    rows, skip = [], []
+    for r in a.tsv("natlex.tsv"):
+        link = f"https://natlex.ilo.org/dyn/natlex2/r/natlex/fe/details?p3_isn={r['isn']}"
+        if link in have or (r["country"], a.norm9(r["title"])) in have9:
+            skip.append(r["title"]); continue
+        have.add(link); have9.add((r["country"], a.norm9(r["title"])))
+        rows.append(dict.fromkeys(b.LAW_COLS, "") | dict(
+            country=r["country"], title=r["title"], title_original=r["title_original"], number=r["number"],
+            type=r["type"], topic=r["topic"], adopted=r["adopted"], covers_farm_or_domestic_work=r["farm"],
+            official_link=link, source_tier=d16.NATLEX_TIER, site_status="new",
+            note=f"Listed on the source on {a.TODAY}. " + (r["note"] + " " if r["note"] else "") +
+                 f"ILO NATLEX record {r['isn']}; check the official gazette text and whether it is still in force."))
+    with open(out, "w", newline="", encoding="utf-8") as fh:
+        w = csv.DictWriter(fh, b.LAW_COLS); w.writeheader(); w.writerows(rows)
+    print("natlex laws", len(rows), "skipped", len(skip), skip)
+
+
 if __name__ == "__main__":
-    a.decisions()
-    c.fix_regional()
-    laws()
+    if "--natlex" in sys.argv:  # second step, after the AfricanLII rows were merged
+        natlex_laws()
+    else:
+        a.decisions()
+        c.fix_regional()
+        laws()
