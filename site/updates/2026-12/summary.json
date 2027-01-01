@@ -1,0 +1,27 @@
+{
+ "month": "2026-12",
+ "base_commit": "b670f68230cc1e0846f7ec6eb63599608bde1103",
+ "end_commit": "861995310dd72dc9a95cba977cbfbb95152fe1b7",
+ "published": "2027-01-01",
+ "title_en": "What’s new in the databases: December 2026",
+ "title_id": "Kabar terbaru basis data: Desember 2026",
+ "brief_en": "Court Decisions now holds 12,819 decisions in all.",
+ "decisions_new": 10241,
+ "decisions_checked": 32,
+ "laws_new": 2312,
+ "developments_new": 0,
+ "incoming_new": {
+  "africa": 25,
+  "americas": 10,
+  "countries-of-origin": 75,
+  "east-asia": 11,
+  "gcc": 68,
+  "government-hate-speech": 1,
+  "health-care-workers": 6,
+  "middle-east": 37,
+  "migration-law": 5,
+  "pacific": 2,
+  "social-safeguards": 1,
+  "southeast-asia": 33
+ }
+}
