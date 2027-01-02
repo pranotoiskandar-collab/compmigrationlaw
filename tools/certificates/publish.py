@@ -228,7 +228,9 @@ def info_page(n):
 
 INTERN_EN = [
     ("What it is", """<p>A twelve-week research internship on IMR's open databases, <i>Migration Jurisprudence from the South</i>: court decisions and laws on migrant workers from more than 120 countries. It is done remotely, 8 to 10 hours a week, in a small group of about 8 to 12 interns. It is unpaid, and IMR never charges a fee.</p>"""),
-    ("Cohort 1", """<p>Applications by 3 January 2027 · results by 11 January 2027 · internship from 18 January to 9 April 2027.</p>"""),
+    ("Dates", """<p><b>Cohort 2:</b> applications by Sunday 18 April 2027 · internship from Monday 17 May to Friday 6 August 2027.</p>
+<p><b>Cohort 1:</b> internship from 18 January to 9 April 2027. Applications have closed.</p>
+<p>If you would like to start before May, you can join now as an assistant: <a href="/support/volunteer/">sign up here</a>.</p>"""),
     ("How interns are chosen", """<p>By a written task, not an interview. Applicants send a one-page CV, a motivation of up to 200 words, and a plain summary (about 150 words) of one decision from <a href="/court-decisions/">theimr.org/court-decisions/</a> with a link to its official source. IMR scores every application with the same written rubric.</p>"""),
     ("What interns do", """<p>Each intern works in one track tied to the databases: checking records against official sources, coding decisions a second time so IMR can measure how reliable its coding is, writing plain-language summaries, watching for new laws and rules, reviewing translations, or following up what happened after a case.</p>"""),
     ("Supervision", """<p>Every intern has a named supervisor from IMR's research staff, gets feedback on each batch of work, and has their work reviewed before it is published.</p>"""),
@@ -253,7 +255,9 @@ INTERN_EN = [
 ]
 INTERN_ID = [
     ("Apa ini", """<p>Program magang riset selama dua belas minggu pada basis data terbuka IMR, <i>Pandangan Hukum Migrasi dari Dunia Berkembang</i>: putusan pengadilan dan peraturan tentang pekerja migran dari lebih dari 120 negara. Program ini dijalankan dari jarak jauh, 8 sampai 10 jam per minggu, dalam kelompok kecil berisi sekitar 8 sampai 12 peserta. Program ini tidak berbayar, dan IMR tidak pernah memungut biaya.</p>"""),
-    ("Angkatan 1", """<p>Pendaftaran paling lambat 3 Januari 2027 · hasil seleksi paling lambat 11 Januari 2027 · magang 18 Januari sampai 9 April 2027.</p>"""),
+    ("Jadwal", """<p><b>Angkatan 2:</b> pendaftaran paling lambat Minggu, 18 April 2027 · magang Senin, 17 Mei sampai Jumat, 6 Agustus 2027.</p>
+<p><b>Angkatan 1:</b> magang 18 Januari sampai 9 April 2027. Pendaftaran sudah ditutup.</p>
+<p>Jika anda ingin mulai sebelum Mei, anda dapat bergabung sekarang sebagai asisten: <a href="/support/volunteer/?lang=id">daftar di sini</a>.</p>"""),
     ("Cara seleksi", """<p>Melalui tugas tertulis, tanpa wawancara. Pendaftar mengirim CV satu halaman, motivasi paling banyak 200 kata, dan ringkasan sederhana (sekitar 150 kata) atas satu putusan dari <a href="/court-decisions/">theimr.org/court-decisions/</a> beserta tautan ke sumber resminya. IMR menilai setiap pendaftaran dengan rubrik tertulis yang sama.</p>"""),
     ("Tugas peserta", """<p>Setiap peserta bekerja pada satu jalur yang terkait dengan basis data: memeriksa catatan terhadap sumber resmi, mengode ulang putusan agar IMR dapat mengukur keandalan pengodeannya, menulis ringkasan dengan bahasa sederhana, memantau peraturan baru, memeriksa terjemahan, atau menelusuri apa yang terjadi setelah suatu perkara.</p>"""),
     ("Pendampingan", """<p>Setiap peserta memiliki pembimbing dari tim peneliti IMR, menerima masukan atas setiap kelompok pekerjaan, dan hasil kerjanya diperiksa sebelum diterbitkan.</p>"""),
@@ -299,7 +303,7 @@ def internship_page():
     from pagekit import make_page
     make_page("internship", f"{C.SITE_URL}/internship/", "The IMR internship",
               "IMR's twelve-week remote research internship on migrant worker law: selection by written task, "
-              "a named supervisor, written assessment, and a verifiable certificate. Cohort 1: 18 January to 9 April 2027.",
+              "a named supervisor, written assessment, and a verifiable certificate. Cohort 2: 17 May to 6 August 2027, apply by 18 April 2027.",
               body)
 
 
