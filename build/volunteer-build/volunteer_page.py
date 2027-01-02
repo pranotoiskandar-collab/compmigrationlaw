@@ -95,6 +95,7 @@ BODY = CSS + """
 <fieldset><legend>Agreements</legend>
 <label class="opt"><input type="checkbox" name="confidentiality" value="agreed" required>I understand that volunteers do not see Legal Clinic submissions or any personal information about people who ask IMR for help, and I will not ask to.</label>
 <label class="opt"><input type="checkbox" name="credit" value="yes">You may credit me by name on the website when my work is published.</label>
+<label class="opt"><input type="checkbox" name="monthly_email" value="yes">Send me the monthly email from IMR: news, the work of interns and volunteers, and new data. I can unsubscribe at any time.</label>
 </fieldset>
 <button type="submit">Send</button>
 </form>
